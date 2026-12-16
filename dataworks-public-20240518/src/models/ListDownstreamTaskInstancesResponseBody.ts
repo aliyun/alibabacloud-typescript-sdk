@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstancesTaskInstanceDataSource extends $dara.Model {
   /**
    * @remarks
-   * The data source name.
+   * The name of the data source.
    * 
    * @example
    * mysql_test
@@ -35,7 +35,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
 export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstancesTaskInstanceRuntime extends $dara.Model {
   /**
    * @remarks
-   * The machine on which the instance runs.
+   * The machine on which the task is executed.
    * 
    * @example
    * cn-shanghai.1.2
@@ -43,7 +43,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   gateway?: string;
   /**
    * @remarks
-   * The unique run ID.
+   * The unique ID of the run.
    * 
    * @example
    * T3_123
@@ -75,7 +75,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
 export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstancesTaskInstanceRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The compute unit (CU) consumption configured for the node.
+   * The number of compute units (CUs) consumed by the task execution configuration.
    * 
    * @example
    * 0.25
@@ -83,7 +83,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   cu?: string;
   /**
    * @remarks
-   * The image ID configured for the node.
+   * The ID of the image configured for task execution.
    * 
    * @example
    * i-xxxxxx
@@ -91,7 +91,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   image?: string;
   /**
    * @remarks
-   * The identifier of the schedule resource group configured for the node.
+   * The identifier of the scheduling resource group configured for task execution.
    * 
    * @example
    * S_res_group_524258031846018_1684XXXXXXXXX
@@ -135,10 +135,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
    * @remarks
    * The business date.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -148,10 +145,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
    * @remarks
    * The creation time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -167,7 +161,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   createUser?: string;
   /**
    * @remarks
-   * The data source information associated with the instance.
+   * The data source associated with the instance.
    */
   dataSource?: ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstancesTaskInstanceDataSource;
   /**
@@ -180,13 +174,9 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   description?: string;
   /**
    * @remarks
-   * The environment of the target data source. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Dev: development environment.
-   * - Prod: production environment.
+   * The environment to which the destination data source belongs. Valid values:
+   * - Dev: Development environment.
+   * - Prod: Production environment.
    * 
    * @example
    * Prod
@@ -194,12 +184,9 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   envType?: string;
   /**
    * @remarks
-   * The time when the instance finished running.
+   * The completion time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -215,12 +202,9 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   id?: number;
   /**
    * @remarks
-   * The modification time.
+   * The update time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -228,7 +212,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the user who last modified the instance.
+   * The account ID of the user who updated the instance.
    * 
    * @example
    * 1000
@@ -236,7 +220,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   modifyUser?: string;
   /**
    * @remarks
-   * The account ID of the node owner.
+   * The account ID of the task owner.
    * 
    * @example
    * 1000
@@ -244,7 +228,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   owner?: string;
   /**
    * @remarks
-   * The period number. Indicates which scheduling cycle of the day the instance is in.
+   * The cycle sequence number. This indicates the cycle round of the task instance on the current day.
    * 
    * @example
    * 1
@@ -252,7 +236,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   periodNumber?: number;
   /**
    * @remarks
-   * The run priority of the node. Minimum value: 1. Maximum value: 8. A larger value indicates a higher priority. Default value: 1.
+   * The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
    * 
    * @example
    * 1
@@ -260,7 +244,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   priority?: number;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 100
@@ -268,7 +252,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   projectId?: number;
   /**
    * @remarks
-   * The rerun configuration of the node.
+   * The configuration that specifies whether the task can be rerun.
    * 
    * @example
    * AllAllowed
@@ -276,7 +260,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   rerunMode?: string;
   /**
    * @remarks
-   * The current run number. The default value starts from 1.
+   * The current run count. Default value: 1.
    * 
    * @example
    * 1
@@ -294,12 +278,9 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   runtimeResource?: ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstancesTaskInstanceRuntimeResource;
   /**
    * @remarks
-   * The time when the instance started running.
+   * The start time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -308,19 +289,15 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   /**
    * @remarks
    * The run status of the instance. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - NotRun: not run.
-   * - Running: running.
-   * - WaitTime: waiting for TriggerTime to arrive.
-   * - CheckingCondition: checking branch conditions.
-   * - WaitResource: waiting for resources.
-   * - Failure: execution failed.
-   * - Success: execution succeeded.
-   * - Checking: submitted for data quality check.
-   * - WaitTrigger: waiting for an external trigger. Trigger-based nodes enter this status after the waiting time elapses.
+   * - NotRun: Not run.
+   * - Running: Running.
+   * - WaitTime: Waiting for the trigger time.
+   * - CheckingCondition: Checking branch conditions.
+   * - WaitResource: Waiting for resources.
+   * - Failure: Failed.
+   * - Success: Succeeded.
+   * - Checking: Submitted for data quality check.
+   * - WaitTrigger: Waiting for an external trigger. Trigger-based nodes enter this state after the waiting period.
    * 
    * @example
    * Success
@@ -328,7 +305,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   status?: string;
   /**
    * @remarks
-   * The ID of the corresponding node.
+   * The ID of the corresponding task.
    * 
    * @example
    * 1234
@@ -336,7 +313,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   taskId?: number;
   /**
    * @remarks
-   * The name of the corresponding node.
+   * The name of the corresponding task.
    * 
    * @example
    * SQL node
@@ -344,7 +321,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   taskName?: string;
   /**
    * @remarks
-   * The type of the corresponding node.
+   * The type of the corresponding task.
    * 
    * @example
    * ODPS_SQL
@@ -352,12 +329,9 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   taskType?: string;
   /**
    * @remarks
-   * The timeout period for node execution. Unit: seconds.
+   * The timeout period for task execution, in seconds.
    * 
-   * 
-   * 
-   * 
-   * Note: The scheduling system rounds the configured value to whole hours.
+   * Note: The scheduling system rounds the configured value to a whole number of hours.
    * 
    * @example
    * 3600
@@ -365,10 +339,10 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   timeout?: number;
   /**
    * @remarks
-   * The run mode when triggered. This parameter takes effect when TriggerType is set to Scheduler. Valid values:
-   * - Pause: paused.
-   * - Skip: dry run.
-   * - Normal: normal execution.
+   * The run mode when triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
+   * - Pause: Paused.
+   * - Skip: Dry run.
+   * - Normal: Normal run.
    * 
    * @example
    * Normal
@@ -378,10 +352,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
    * @remarks
    * The scheduled trigger time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -390,12 +361,8 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   /**
    * @remarks
    * The trigger type. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Scheduler: triggered by a scheduling cycle.
-   * - Manual: manually triggered.
+   * - Scheduler: Triggered by a scheduling cycle.
+   * - Manual: Triggered manually.
    * 
    * @example
    * Scheduler
@@ -403,7 +370,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   triggerType?: string;
   /**
    * @remarks
-   * The ID of the workflow to which the instance belongs.
+   * The ID of the workflow to which the task belongs.
    * 
    * @example
    * 1234
@@ -411,7 +378,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   workflowId?: number;
   /**
    * @remarks
-   * The ID of the workflow instance to which the instance belongs.
+   * The ID of the workflow instance to which the task belongs.
    * 
    * @example
    * 1234
@@ -419,16 +386,12 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   workflowInstanceId?: number;
   /**
    * @remarks
-   * The type of the workflow instance to which the instance belongs. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Normal: scheduled execution.
-   * - Manual: manual task.
-   * - SmokeTest: test.
-   * - SupplementData: data backfill.
-   * - ManualWorkflow: manual workflow.
+   * The type of the workflow instance to which the task belongs. Valid values:
+   * - Normal: Periodic scheduling.
+   * - Manual: Manual task.
+   * - SmokeTest: Smoke test.
+   * - SupplementData: Data backfill.
+   * - ManualWorkflow: Manual workflow.
    * 
    * @example
    * Normal
@@ -436,7 +399,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   workflowInstanceType?: string;
   /**
    * @remarks
-   * The name of the workflow to which the instance belongs.
+   * The name of the workflow to which the task belongs.
    * 
    * @example
    * Test workflow
@@ -538,12 +501,8 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
   /**
    * @remarks
    * The dependency type. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Normal: dependency within the same scheduling cycle.
-   * - CrossCycle: cross-cycle dependency.
+   * - Normal: Same-cycle dependency.
+   * - CrossCycle: Cross-cycle dependency.
    * 
    * @example
    * Normal
@@ -583,7 +542,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInst
 export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesDataSource extends $dara.Model {
   /**
    * @remarks
-   * The data source name.
+   * The name of the data source.
    * 
    * @example
    * mysql_test
@@ -613,7 +572,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesDataS
 export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime extends $dara.Model {
   /**
    * @remarks
-   * The machine on which the instance runs.
+   * The machine on which the task is executed.
    * 
    * @example
    * cn-shanghai.1.2
@@ -621,7 +580,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRunti
   gateway?: string;
   /**
    * @remarks
-   * The unique run ID.
+   * The unique ID of the run.
    * 
    * @example
    * T3_123
@@ -653,7 +612,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRunti
 export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The compute unit (CU) consumption configured for the node.
+   * The number of compute units (CUs) consumed by the task execution configuration.
    * 
    * @example
    * 0.25
@@ -661,7 +620,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRunti
   cu?: string;
   /**
    * @remarks
-   * The image ID configured for the node.
+   * The ID of the image configured for task execution.
    * 
    * @example
    * i-xxxxxx
@@ -669,7 +628,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRunti
   image?: string;
   /**
    * @remarks
-   * The identifier of the schedule resource group configured for the node.
+   * The identifier of the scheduling resource group configured for task execution.
    * 
    * @example
    * S_res_group_524258031846018_1684XXXXXXXXX
@@ -713,10 +672,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
    * @remarks
    * The business date.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -726,10 +682,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
    * @remarks
    * The creation time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -745,7 +698,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   createUser?: string;
   /**
    * @remarks
-   * The data source information associated with the instance.
+   * The data source associated with the instance.
    */
   dataSource?: ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesDataSource;
   /**
@@ -758,13 +711,9 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   description?: string;
   /**
    * @remarks
-   * The environment of the target data source. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Dev: development environment.
-   * - Prod: production environment.
+   * The environment to which the destination data source belongs. Valid values:
+   * - Dev: Development environment.
+   * - Prod: Production environment.
    * 
    * @example
    * Prod
@@ -772,12 +721,9 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   envType?: string;
   /**
    * @remarks
-   * The time when the instance finished running.
+   * The completion time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -793,12 +739,9 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   id?: number;
   /**
    * @remarks
-   * The modification time.
+   * The update time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -806,7 +749,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the user who last modified the instance.
+   * The account ID of the user who updated the instance.
    * 
    * @example
    * 1000
@@ -814,7 +757,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   modifyUser?: string;
   /**
    * @remarks
-   * The account ID of the node owner.
+   * The account ID of the task owner.
    * 
    * @example
    * 100
@@ -822,7 +765,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   owner?: string;
   /**
    * @remarks
-   * The period number. Indicates which scheduling cycle of the day the instance is in.
+   * The cycle sequence number. This indicates the cycle round of the task instance on the current day.
    * 
    * @example
    * 1
@@ -830,7 +773,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   periodNumber?: number;
   /**
    * @remarks
-   * The run priority of the node. Minimum value: 1. Maximum value: 8. A larger value indicates a higher priority. Default value: 1.
+   * The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
    * 
    * @example
    * 1
@@ -838,7 +781,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   priority?: number;
   /**
    * @remarks
-   * **[Deprecated]** The project environment. This field is deprecated. Use EnvType instead.
+   * **[Deprecated]** The project environment. Use EnvType instead.
    * 
    * @example
    * Prod
@@ -848,7 +791,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   projectEnv?: string;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 100
@@ -856,7 +799,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   projectId?: number;
   /**
    * @remarks
-   * The rerun configuration of the node.
+   * The configuration that specifies whether the task can be rerun.
    * 
    * @example
    * AllAllowed
@@ -864,7 +807,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   rerunMode?: string;
   /**
    * @remarks
-   * The current run number. The default value starts from 1.
+   * The current run count. Default value: 1.
    * 
    * @example
    * 1
@@ -877,17 +820,14 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   runtime?: ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime;
   /**
    * @remarks
-   * The resource group information associated with the instance.
+   * The resource group associated with the instance.
    */
   runtimeResource?: ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntimeResource;
   /**
    * @remarks
-   * The time when the instance started running.
+   * The start time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -896,19 +836,15 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   /**
    * @remarks
    * The run status of the instance. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - NotRun: not run.
-   * - Running: running.
-   * - WaitTime: waiting for TriggerTime to arrive.
-   * - CheckingCondition: checking branch conditions.
-   * - WaitResource: waiting for resources.
-   * - Failure: execution failed.
-   * - Success: execution succeeded.
-   * - Checking: submitted for data quality check.
-   * - WaitTrigger: waiting for an external trigger. Trigger-based nodes enter this status after the waiting time elapses.
+   * - NotRun: Not run.
+   * - Running: Running.
+   * - WaitTime: Waiting for the trigger time.
+   * - CheckingCondition: Checking branch conditions.
+   * - WaitResource: Waiting for resources.
+   * - Failure: Failed.
+   * - Success: Succeeded.
+   * - Checking: Submitted for data quality check.
+   * - WaitTrigger: Waiting for an external trigger. Trigger-based nodes enter this state after the waiting period.
    * 
    * @example
    * Success
@@ -917,12 +853,8 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   /**
    * @remarks
    * The dependency type. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Normal: dependency within the same scheduling cycle.
-   * - CrossCycle: cross-cycle dependency.
+   * - Normal: Same-cycle dependency.
+   * - CrossCycle: Cross-cycle dependency.
    * 
    * @example
    * Normal
@@ -930,7 +862,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   stepType?: string;
   /**
    * @remarks
-   * The ID of the corresponding node.
+   * The ID of the corresponding task.
    * 
    * @example
    * 1234
@@ -938,7 +870,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   taskId?: number;
   /**
    * @remarks
-   * The name of the corresponding node.
+   * The name of the corresponding task.
    * 
    * @example
    * SQL node
@@ -946,7 +878,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   taskName?: string;
   /**
    * @remarks
-   * The type of the corresponding node.
+   * The type of the corresponding task.
    * 
    * @example
    * ODPS_SQL
@@ -954,12 +886,9 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   taskType?: string;
   /**
    * @remarks
-   * The timeout period for node execution. Unit: seconds.
+   * The timeout period for task execution, in seconds.
    * 
-   * 
-   * 
-   * 
-   * Note: The scheduling system rounds the configured value to whole hours.
+   * Note: The scheduling system rounds the configured value to a whole number of hours.
    * 
    * @example
    * 3600
@@ -967,7 +896,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   timeout?: number;
   /**
    * @remarks
-   * The run mode at the time of triggering. This parameter takes effect when TriggerType is set to Scheduler.
+   * The run mode when triggered. This parameter takes effect only when TriggerType is set to Scheduler.
    * 
    * @example
    * Normal
@@ -977,10 +906,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
    * @remarks
    * The scheduled trigger time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, such as 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -996,7 +922,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   triggerType?: string;
   /**
    * @remarks
-   * The ID of the workflow to which the instance belongs.
+   * The ID of the workflow to which the task belongs.
    * 
    * @example
    * 1234
@@ -1004,7 +930,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   workflowId?: number;
   /**
    * @remarks
-   * The ID of the workflow instance to which the instance belongs.
+   * The ID of the workflow instance to which the task belongs.
    * 
    * @example
    * 1234
@@ -1012,7 +938,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   workflowInstanceId?: number;
   /**
    * @remarks
-   * The type of the workflow instance to which the instance belongs.
+   * The type of the workflow instance to which the task belongs.
    * 
    * @example
    * Normal
@@ -1020,7 +946,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
   workflowInstanceType?: string;
   /**
    * @remarks
-   * The name of the workflow to which the instance belongs.
+   * The name of the workflow to which the task belongs.
    * 
    * @example
    * Test workflow
@@ -1125,7 +1051,7 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances exte
 export class ListDownstreamTaskInstancesResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The list of downstream task instances.
+   * The list of downstream task instances and their dependency types.
    */
   downstreamTaskInstances?: ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstances[];
   /**
@@ -1146,12 +1072,14 @@ export class ListDownstreamTaskInstancesResponseBodyPagingInfo extends $dara.Mod
   pageSize?: number;
   /**
    * @remarks
-   * **[Deprecated]** The list of task instances. This field is deprecated. Use DownstreamTaskInstances instead.
+   * **[Deprecated]** The list of task instances. Use DownstreamTaskInstances instead.
+   * 
+   * @deprecated
    */
   taskInstances?: ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances[];
   /**
    * @remarks
-   * The total number of records.
+   * The total number of downstream task instances for the specified task instance.
    * 
    * @example
    * 100
@@ -1200,7 +1128,7 @@ export class ListDownstreamTaskInstancesResponseBody extends $dara.Model {
   pagingInfo?: ListDownstreamTaskInstancesResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID, which is used to locate logs and troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A17XXXX

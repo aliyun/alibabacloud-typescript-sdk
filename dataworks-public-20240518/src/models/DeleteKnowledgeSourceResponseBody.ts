@@ -45,7 +45,7 @@ export class DeleteKnowledgeSourceResponseBodyData extends $dara.Model {
 export class DeleteKnowledgeSourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code, which is used to determine the error type when the request fails.
+   * The business error code, which can be used to determine the error type when the request fails.
    * 
    * @example
    * InvalidParameter
@@ -58,7 +58,7 @@ export class DeleteKnowledgeSourceResponseBody extends $dara.Model {
   data?: DeleteKnowledgeSourceResponseBodyData;
   /**
    * @remarks
-   * The error message returned when the request fails.
+   * The security error message returned when the request fails.
    * 
    * @example
    * The request parameters are invalid
@@ -66,7 +66,7 @@ export class DeleteKnowledgeSourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used to troubleshoot issues.
+   * The unique ID of the request, which can be used to troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

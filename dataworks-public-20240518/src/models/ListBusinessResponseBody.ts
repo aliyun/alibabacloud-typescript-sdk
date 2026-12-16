@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListBusinessResponseBodyDataBusiness extends $dara.Model {
   /**
    * @remarks
-   * The workflow ID.
+   * The ID of the workflow.
    * 
    * @example
    * 3000001
@@ -45,7 +45,7 @@ export class ListBusinessResponseBodyDataBusiness extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (Manually Triggered Workflow).
+   * The functional module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (manual workflow).
    * 
    * @example
    * NORMAL
@@ -85,7 +85,7 @@ export class ListBusinessResponseBodyDataBusiness extends $dara.Model {
 export class ListBusinessResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Information about the workflow list.
+   * The information about the workflows.
    */
   business?: ListBusinessResponseBodyDataBusiness[];
   /**
@@ -98,7 +98,7 @@ export class ListBusinessResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of records on the current page.
+   * The number of entries on the current page.
    * 
    * @example
    * 10
@@ -106,7 +106,7 @@ export class ListBusinessResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records that meet the query conditions.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 13
@@ -145,7 +145,7 @@ export class ListBusinessResponseBodyData extends $dara.Model {
 export class ListBusinessResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Details of workflows.
+   * The details of the workflows.
    */
   data?: ListBusinessResponseBodyData;
   /**
@@ -174,7 +174,7 @@ export class ListBusinessResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request ID. Used for troubleshooting when an error occurs.
+   * The request ID, which is used to troubleshoot issues.
    * 
    * @example
    * 0000-ABCD-EFG****
@@ -182,7 +182,7 @@ export class ListBusinessResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the call was successful.
    * 
    * @example
    * true

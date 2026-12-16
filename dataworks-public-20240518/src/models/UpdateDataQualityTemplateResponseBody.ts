@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDataQualityTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The API request ID, which is generated as a UUID.
+   * The request ID.
    * 
    * @example
    * 0bc14115***159376359
@@ -13,7 +13,7 @@ export class UpdateDataQualityTemplateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the rule template is updated successfully.
+   * Indicates whether the rule template was updated successfully.
    * 
    * @example
    * true

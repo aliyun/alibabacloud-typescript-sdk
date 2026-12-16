@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteFileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * If the file has already been submitted, the DeleteFile operation also triggers an asynchronous deletion process in the scheduling system. You must use the DeploymentId returned by the DeleteFile operation to call GetDeployment and poll the status of the triggered asynchronous deletion process.
+   * If the file has been committed, the DeleteFile operation also triggers an asynchronous process to delete the file in the scheduling system. You must use the DeploymentId returned by the DeleteFile operation to call the GetDeployment operation to poll the status of the asynchronous deletion process.
+   * 
    * 
    * If this field is empty, the file has been deleted and no further polling is required.
    * 
@@ -39,7 +40,7 @@ export class DeleteFileResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request ID. Used for troubleshooting when an error occurs.
+   * The request ID. You can use the ID to troubleshoot issues when an error occurs.
    * 
    * @example
    * 0000-ABCD-EFG****
@@ -49,9 +50,8 @@ export class DeleteFileResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the call was successful. Valid values:
    * 
-   * - true: success.
-   * 
-   * - false: failure.
+   * - true: The call was successful.
+   * - false: The call failed.
    * 
    * @example
    * true

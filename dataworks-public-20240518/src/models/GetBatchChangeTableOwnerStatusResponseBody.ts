@@ -100,7 +100,7 @@ export class GetBatchChangeTableOwnerStatusResponseBodyData extends $dara.Model 
   successCount?: number;
   /**
    * @remarks
-   * The total number of tables in the batch.
+   * The total number of tables in the current batch.
    * 
    * @example
    * 8

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMcpServersShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results to return per page.
+   * The maximum number of entries to return for this request.
    * 
    * @example
    * 20
@@ -13,7 +13,7 @@ export class ListMcpServersShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The next page token from a previous response. Use this token to retrieve the next page of results. Leave this parameter empty for the first request.
+   * The pagination token. Do not specify this parameter for the first query. For subsequent queries, specify the NextToken returned in the previous response to retrieve the next page.
    * 
    * @example
    * 12345
@@ -21,7 +21,7 @@ export class ListMcpServersShrinkRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The search keyword for a fuzzy search on MCP Server names.
+   * The search keyword for fuzzy matching by MCP server name.
    * 
    * @example
    * mcp
@@ -29,10 +29,10 @@ export class ListMcpServersShrinkRequest extends $dara.Model {
   q?: string;
   /**
    * @remarks
-   * The visibility levels for filtering the results. You can specify multiple levels.
+   * The visibility levels used to filter results. You can specify multiple values.
    * 
    * @example
-   * -
+   * ["TENANT"]
    */
   visibilityShrink?: string;
   static names(): { [key: string]: string } {

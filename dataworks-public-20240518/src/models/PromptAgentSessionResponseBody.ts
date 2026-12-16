@@ -29,7 +29,7 @@ export class PromptAgentSessionResponseBodyMetaEventCursor extends $dara.Model {
   eventType?: string;
   /**
    * @remarks
-   * The prompt execution ID.
+   * The prompt execution identifier.
    * 
    * @example
    * p1
@@ -37,7 +37,7 @@ export class PromptAgentSessionResponseBodyMetaEventCursor extends $dara.Model {
   promptId?: string;
   /**
    * @remarks
-   * The session ID.
+   * The session identifier.
    * 
    * @example
    * 79fea58a-45f5-45c6-9169-c59beac0d5b6
@@ -105,7 +105,7 @@ export class PromptAgentSessionResponseBodyMeta extends $dara.Model {
 export class PromptAgentSessionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error message in the SSE frame. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+   * The error message of the SSE frame. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
    * 
    * @example
    * {"code": 400, "errorCode": "0x50000000001", "message": "not exist session", "data": null}
@@ -113,7 +113,7 @@ export class PromptAgentSessionResponseBody extends $dara.Model {
   error?: any;
   /**
    * @remarks
-   * The ID passed by the requester, which is echoed back as is.
+   * The ID passed by the requester. This value is echoed back as is.
    * 
    * @example
    * 631478864897630XXXX
@@ -134,7 +134,7 @@ export class PromptAgentSessionResponseBody extends $dara.Model {
   meta?: PromptAgentSessionResponseBodyMeta;
   /**
    * @remarks
-   * The SSE method. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+   * The SSE method. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
    * 
    * @example
    * session/update
@@ -142,7 +142,7 @@ export class PromptAgentSessionResponseBody extends $dara.Model {
   method?: string;
   /**
    * @remarks
-   * The SSE parameters. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+   * The SSE params. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
    * 
    * @example
    * {"sessionId":"af4f5ef8-e8f5-481c-ad1f-94886c6c0aed","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"hello world"}}}
@@ -150,7 +150,7 @@ export class PromptAgentSessionResponseBody extends $dara.Model {
   params?: any;
   /**
    * @remarks
-   * The request ID of this API invocation, which is used to troubleshoot invocation issues.
+   * The request ID of this OpenAPI call. Use it to troubleshoot call failures.
    * 
    * @example
    * D5D70885-7CC7-594A-80C7-2EF1B00FFB4B
@@ -158,7 +158,7 @@ export class PromptAgentSessionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The result set of the SSE frame. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+   * The result set of the SSE frame. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
    * 
    * @example
    * {"stopReason":"end_turn"}

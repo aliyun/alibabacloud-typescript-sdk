@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateServerIdeInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The personal development environment instance ID.
+   * The ID of the personal development environment instance.
    * 
    * @example
    * 699573

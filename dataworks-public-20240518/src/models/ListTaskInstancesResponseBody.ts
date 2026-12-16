@@ -35,7 +35,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstancesDataSource exte
 export class ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime extends $dara.Model {
   /**
    * @remarks
-   * The gateway machine.
+   * The execution machine.
    * 
    * @example
    * cn-shanghai.1.2
@@ -43,7 +43,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime extends
   gateway?: string;
   /**
    * @remarks
-   * The unique ID of the run.
+   * The unique run ID.
    * 
    * @example
    * T3_123
@@ -75,7 +75,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime extends
 export class ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The number of compute units (CUs) consumed by the task run configuration.
+   * The CU consumption configured for task execution.
    * 
    * @example
    * 0.25
@@ -83,7 +83,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntimeResource
   cu?: string;
   /**
    * @remarks
-   * The ID of the image configured for the task run.
+   * The ID of the image configured for task execution.
    * 
    * @example
    * i-xxxxxx
@@ -91,7 +91,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntimeResource
   image?: string;
   /**
    * @remarks
-   * The identifier of the scheduling resource group configured for the task run.
+   * The identifier of the scheduling resource group configured for task execution.
    * 
    * @example
    * S_res_group_524258031846018_1684XXXXXXXXX
@@ -192,7 +192,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   id?: number;
   /**
    * @remarks
-   * The modification time.
+   * The update time.
    * 
    * The value is a 13-digit number, such as `1710239005403`.
    * 
@@ -202,7 +202,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the user who modified the instance.
+   * The account ID of the user who updated the instance.
    * 
    * @example
    * 1000
@@ -226,7 +226,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   owner?: string;
   /**
    * @remarks
-   * The cycle number. It indicates which scheduling cycle of the day the task instance belongs to.
+   * The cycle sequence number, which indicates the cycle round of the task instance on the current day.
    * 
    * @example
    * 1
@@ -234,7 +234,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   periodNumber?: number;
   /**
    * @remarks
-   * The priority of the task run. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+   * The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
    * 
    * @example
    * 1
@@ -242,9 +242,9 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   priority?: number;
   /**
    * @remarks
-   * The project environment.
-   * - Prod: Production.
-   * - Dev: Development.
+   * The project environment. Valid values:
+   * - Prod: Production environment.
+   * - Dev: Development environment.
    * 
    * @example
    * Prod
@@ -252,7 +252,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   projectEnv?: string;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 100
@@ -260,10 +260,10 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   projectId?: number;
   /**
    * @remarks
-   * Specifies whether the task can be rerun. Valid values:
-   * - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
-   * - FailureAllowed: The task can be rerun only when it fails.
-   * - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
+   * The rerun configuration for the task. Valid values:
+   * - AllDenied: rerun is not allowed regardless of success or failure
+   * - FailureAllowed: only failed runs can be rerun
+   * - AllAllowed: rerun is allowed regardless of success or failure
    * 
    * @example
    * AllAllowed
@@ -271,7 +271,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   rerunMode?: string;
   /**
    * @remarks
-   * The current number of runs. Default value: 1.
+   * The run sequence number of the task instance, starting from `1`. The number increments each time the instance is rerun.
    * 
    * @example
    * 1
@@ -297,7 +297,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   scriptParameters?: string;
   /**
    * @remarks
-   * The start time of the run.
+   * The start time.
    * 
    * The value is a 13-digit number, such as `1710239005403`.
    * 
@@ -307,16 +307,16 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   startedTime?: number;
   /**
    * @remarks
-   * The run status of the instance. Valid values:
-   * - NotRun: Not run.
-   * - Running: Running.
-   * - WaitTime: Waiting for the trigger time.
-   * - CheckingCondition: Checking branch conditions.
-   * - WaitResource: Waiting for resources.
-   * - Failure: Failed.
-   * - Success: Successful.
-   * - Checking: Submitted for data quality check.
-   * - WaitTrigger: Waiting for an external trigger. A trigger node changes to this status after the waiting period.
+   * The execution status of the instance. Valid values:
+   * - NotRun: not run
+   * - Running: running
+   * - WaitTime: waiting for the trigger time
+   * - CheckingCondition: checking branch conditions
+   * - WaitResource: waiting for resources
+   * - Failure: failed
+   * - Success: successful
+   * - Checking: submitted for data quality check
+   * - WaitTrigger: waiting for an external trigger (a trigger node changes to this status after the waiting period)
    * 
    * @example
    * Success
@@ -358,10 +358,10 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   timeout?: number;
   /**
    * @remarks
-   * The run mode when the node is triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
-   * - Pause: Paused.
-   * - Skip: Dry run.
-   * - Normal: Normal run.
+   * The run mode when triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
+   * - Pause: paused
+   * - Skip: dry run
+   * - Normal: normal run
    * 
    * @example
    * Normal
@@ -380,8 +380,8 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   /**
    * @remarks
    * The trigger type. Valid values:
-   * - Scheduler: Triggered by a scheduling cycle.
-   * - Manual: Triggered manually.
+   * - Scheduler: scheduled trigger
+   * - Manual: manual trigger
    * 
    * @example
    * Scheduler
@@ -397,7 +397,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   unifiedWorkflowInstanceId?: number;
   /**
    * @remarks
-   * The time when the instance starts waiting for resources.
+   * The time when the instance entered the resource waiting state. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -405,7 +405,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   waitingResourceTime?: number;
   /**
    * @remarks
-   * The time when the instance starts waiting for the scheduled time.
+   * The time when the instance entered the trigger time waiting state.
    * 
    * The value is a 13-digit number, such as `1710239005403`.
    * 
@@ -415,7 +415,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   waitingTriggerTime?: number;
   /**
    * @remarks
-   * The ID of the workflow to which the task belongs.
+   * The ID of the associated workflow.
    * 
    * @example
    * 1234
@@ -423,7 +423,7 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   workflowId?: number;
   /**
    * @remarks
-   * The ID of the workflow instance.
+   * The ID of the associated workflow instance.
    * 
    * @example
    * 1234
@@ -432,12 +432,12 @@ export class ListTaskInstancesResponseBodyPagingInfoTaskInstances extends $dara.
   /**
    * @remarks
    * The type of the workflow instance to which the task belongs. Valid values:
-   * - SmokeTest: Test.
-   * - SupplementData: Data backfill.
-   * - Manual: Manual.
-   * - ManualWorkflow: Manual workflow.
-   * - Normal: Scheduled cycle.
-   * - ManualFlow: Manually executed business flow.
+   * - SmokeTest: smoke test
+   * - SupplementData: data backfill
+   * - Manual: manual
+   * - ManualWorkflow: manual workflow
+   * - Normal: scheduled
+   * - ManualFlow: manually executed business flow
    * 
    * @example
    * Normal
@@ -577,7 +577,7 @@ export class ListTaskInstancesResponseBodyPagingInfo extends $dara.Model {
   taskInstances?: ListTaskInstancesResponseBodyPagingInfoTaskInstances[];
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of records that meet the query conditions. If `Id` is specified, this value indicates the total number of run history records for the instance.
    * 
    * @example
    * 100
@@ -621,7 +621,7 @@ export class ListTaskInstancesResponseBody extends $dara.Model {
   pagingInfo?: ListTaskInstancesResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID. You can use this ID to locate logs and troubleshoot issues.
+   * The request ID, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A17XXXX

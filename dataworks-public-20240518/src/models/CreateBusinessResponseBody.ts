@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateBusinessResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the business process.
+   * The ID of the workflow.
    * 
    * @example
    * 100001
@@ -13,11 +13,7 @@ export class CreateBusinessResponseBody extends $dara.Model {
   businessId?: number;
   /**
    * @remarks
-   * The error code. Description:
-   * - If the request was successful, this parameter is not returned.
-   * - If the request failed, this parameter is returned.
-   * 
-   * For more information, see the error codes in this topic.
+   * The error code. The `ErrorCode` field is returned only when the request fails. For details, see the error code list for this operation.
    * 
    * @example
    * Invalid.Tenant.ConnectionNotExists
@@ -41,7 +37,7 @@ export class CreateBusinessResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The unique ID of the request. You can use this ID to troubleshoot issues.
+   * The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.
    * 
    * @example
    * 0000-ABCD-EFG****
@@ -49,10 +45,10 @@ export class CreateBusinessResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Specifies whether the call was successful. Valid values:
    * 
-   * - true: The request was successful.
-   * - false: The request failed.
+   * - true: The call was successful.
+   * - false: The call failed.
    * 
    * @example
    * true

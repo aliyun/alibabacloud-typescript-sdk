@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetUpdateTaskResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The operation ID, which is used to query the result of the asynchronous node update. You can obtain this ID from the UpdateTaskAsync operation.
+   * The ID of the asynchronous update operation. You can obtain this ID from the `OperationId` parameter returned by the [UpdateTaskAsync](https://api.aliyun.com/document/dataworks-public/2024-05-18/UpdateTaskAsync) operation.
    * 
    * This parameter is required.
    * 

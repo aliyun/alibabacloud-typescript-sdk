@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDataQualityScanRequestComputeResourceRuntime extends $dara.Model {
   /**
    * @remarks
-   * The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
+   * The type of the engine. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
    * - Hive: Hive SQL
    * - Spark: Spark SQL
    * - Kyuubi
@@ -16,7 +16,7 @@ export class CreateDataQualityScanRequestComputeResourceRuntime extends $dara.Mo
   engine?: string;
   /**
    * @remarks
-   * The additional parameter settings when the Hive engine is used. Currently, only the queue can be set by using mapreduce.job.queuename.
+   * The advanced parameter settings for the Hive engine. Currently, you can only use mapreduce.job.queuename to specify a queue.
    * 
    * @example
    * {"mapreduce.job.queuename": "dq_queue"}
@@ -24,7 +24,7 @@ export class CreateDataQualityScanRequestComputeResourceRuntime extends $dara.Mo
   hiveConf?: { [key: string]: any };
   /**
    * @remarks
-   * The additional parameter settings when the Spark engine is used. Currently, only the queue can be set by using spark.yarn.queue.
+   * The advanced parameter settings for the Spark engine. Currently, you can only use spark.yarn.queue to specify a queue.
    * 
    * @example
    * {"spark.yarn.queue": "dq_queue"}
@@ -82,7 +82,7 @@ export class CreateDataQualityScanRequestComputeResource extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The additional settings for the data quality monitor at runtime.
+   * The advanced settings for the data quality monitor at runtime.
    */
   runtime?: CreateDataQualityScanRequestComputeResourceRuntime;
   static names(): { [key: string]: string } {
@@ -116,18 +116,18 @@ export class CreateDataQualityScanRequestComputeResource extends $dara.Model {
 export class CreateDataQualityScanRequestHooks extends $dara.Model {
   /**
    * @remarks
-   * The condition that triggers the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:
+   * The trigger condition for the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:
    * 
-   * Specify multiple groups of rule severity levels and rule check statuses. For example, `results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }` indicates that among the executed rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enumerations of severity in the conditional expression are consistent with those in the spec, and the enumerations of status are consistent with those in DataQualityResult.
+   * Specify multiple groups of rule severity levels and rule check statuses. For example, `results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }` indicates that the condition is met if any of the executed rules has a severity of Normal and a check result of Fail, a severity of High and a check result of Error, or a severity of High and a check result of Warn. The enumerations for severity in the conditional expression are the same as those in the spec, and the enumerations for status are the same as those in DataQualityResult.
    * 
    * @example
-   * results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }
+   * results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }
    */
   condition?: string;
   /**
    * @remarks
    * The type of the hook. Valid values:
-   * - BlockTaskInstance: blocks task instance scheduling.
+   * - BlockTaskInstance: Blocks the scheduling of task instances.
    * 
    * @example
    * BlockTaskInstance
@@ -199,7 +199,7 @@ export class CreateDataQualityScanRequestParameters extends $dara.Model {
 export class CreateDataQualityScanRequestRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The compute unit (CU) consumption of the runtime configuration.
+   * The number of compute units (CUs) consumed by the runtime configuration.
    * 
    * @example
    * 0.25
@@ -215,7 +215,7 @@ export class CreateDataQualityScanRequestRuntimeResource extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The image ID of the runtime configuration.
+   * The ID of the image used in the runtime configuration.
    * 
    * @example
    * i-xxxxxx
@@ -254,9 +254,9 @@ export class CreateDataQualityScanRequestTrigger extends $dara.Model {
   taskIds?: number[];
   /**
    * @remarks
-   * The trigger method of the data quality monitor. Valid values:
-   * - ByManual: manual trigger. This is the default value.
-   * - BySchedule: scheduled task instance trigger.
+   * The trigger method for the data quality monitor. Valid values:
+   * - ByManual: Manual trigger. This is the default value.
+   * - BySchedule: Triggered by a scheduled task instance.
    * 
    * @example
    * BySchedule
@@ -301,7 +301,7 @@ export class CreateDataQualityScanRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The compute engine used when the data quality monitor runs. This parameter is optional. If it is not specified, the data source connection specified in the Spec is used.
+   * The compute engine used when the data quality monitor runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.
    */
   computeResource?: CreateDataQualityScanRequestComputeResource;
   /**
@@ -314,7 +314,7 @@ export class CreateDataQualityScanRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The configuration for hooks that run after the data quality monitor finishes.
+   * The hook configurations after the data quality monitor finishes running.
    */
   hooks?: CreateDataQualityScanRequestHooks[];
   /**
@@ -335,12 +335,12 @@ export class CreateDataQualityScanRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The execution parameter definitions of the data quality monitor.
+   * The execution parameters for the data quality monitor.
    */
   parameters?: CreateDataQualityScanRequestParameters[];
   /**
    * @remarks
-   * The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Management page to obtain the workspace ID. This parameter specifies the DataWorks workspace for the API call.
+   * The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Configuration page to obtain the workspace ID. This parameter is used to specify the DataWorks workspace for the API operation.
    * 
    * @example
    * 101
@@ -353,7 +353,7 @@ export class CreateDataQualityScanRequest extends $dara.Model {
   runtimeResource?: CreateDataQualityScanRequestRuntimeResource;
   /**
    * @remarks
-   * The Spec code that defines the data quality monitor. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
+   * The spec code for the data quality monitor. For more information, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
    * 
    * @example
    * {
@@ -386,7 +386,7 @@ export class CreateDataQualityScanRequest extends $dara.Model {
   spec?: string;
   /**
    * @remarks
-   * The trigger settings of the data quality monitor.
+   * The trigger settings for the data quality monitor.
    */
   trigger?: CreateDataQualityScanRequestTrigger;
   static names(): { [key: string]: string } {

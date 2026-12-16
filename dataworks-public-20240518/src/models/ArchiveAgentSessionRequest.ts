@@ -63,7 +63,7 @@ export class ArchiveAgentSessionRequest extends $dara.Model {
   jsonrpc?: string;
   /**
    * @remarks
-   * The session operation parameters. The parameters are serialized as a JSON object and submitted as a form field. The parameters must include SessionId.
+   * The session operation parameters. Serialize the parameters as a JSON object and submit them as a form field. The parameters must include SessionId.
    * 
    * This parameter is required.
    */

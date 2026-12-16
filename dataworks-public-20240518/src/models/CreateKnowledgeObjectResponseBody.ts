@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKnowledgeObjectResponseBodyDataContentDocument extends $dara.Model {
   /**
    * @remarks
-   * The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.
+   * Required when Text is present. Valid values: MARKDOWN or TEXT.
    * 
    * @example
    * MARKDOWN
@@ -13,10 +13,10 @@ export class CreateKnowledgeObjectResponseBodyDataContentDocument extends $dara.
   contentFormat?: string;
   /**
    * @remarks
-   * The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.
+   * The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.
    * 
    * @example
-   * Updated full text
+   * Updated full body
    */
   text?: string;
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentDocument extends $dara.
 export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFields extends $dara.Model {
   /**
    * @remarks
-   * The data type of the field. This must be provided for publicly available model fields and is not guessed by the server.
+   * The data type of the field. This must be provided for publicly available model fields and is not inferred by the server.
    * 
    * @example
    * BIGINT
@@ -53,7 +53,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFi
   dataType?: string;
   /**
    * @remarks
-   * The description. This field is editable. Pass an empty string to clear the description.
+   * The description of the knowledge object. This field is editable. Pass an empty string to clear the description.
    * 
    * @example
    * Sales metrics and policy document
@@ -61,7 +61,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFi
   description?: string;
   /**
    * @remarks
-   * The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.
+   * The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
    * 
    * @example
    * Business description
@@ -95,7 +95,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFi
 export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets extends $dara.Model {
   /**
    * @remarks
-   * The description. This field is editable. Pass an empty string to clear the description.
+   * The description of the knowledge object. This field is editable. Pass an empty string to clear the description.
    * 
    * @example
    * Sales metrics and policy document
@@ -103,7 +103,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets e
   description?: string;
   /**
    * @remarks
-   * The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating it.
+   * The metadata entity ID returned by Data Map. The client must pass this value as-is without concatenating it.
    * 
    * @example
    * maxcompute-table:::project_name:schema_name:table_name
@@ -116,7 +116,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets e
   fields?: CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFields[];
   /**
    * @remarks
-   * The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.
+   * The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
    * 
    * @example
    * Business description
@@ -124,7 +124,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets e
   name?: string;
   /**
    * @remarks
-   * The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of this dataset.
+   * The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of the current dataset.
    */
   primaryKey?: string[];
   static names(): { [key: string]: string } {
@@ -205,7 +205,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExp
 export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpression extends $dara.Model {
   /**
    * @remarks
-   * The expressions of the same metric in different SQL dialects. At least one item is required. The same dialect is not repeated.
+   * The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.
    */
   dialects?: CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpressionDialects[];
   static names(): { [key: string]: string } {
@@ -235,7 +235,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExp
 export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics extends $dara.Model {
   /**
    * @remarks
-   * The SemanticDataset.Name to which the metric belongs. It must be locatable in the Datasets of this model.
+   * The name of the SemanticDataset to which the metric belongs. It must be locatable in the Datasets of the current model.
    * 
    * @example
    * orders
@@ -243,7 +243,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics ex
   datasetName?: string;
   /**
    * @remarks
-   * The description. This field is editable. Pass an empty string to clear the description.
+   * The description of the knowledge object. This field is editable. Pass an empty string to clear the description.
    * 
    * @example
    * Sales metrics and policy document
@@ -251,12 +251,12 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics ex
   description?: string;
   /**
    * @remarks
-   * The executable expression. It must include at least one dialect version and is not auto-completed by the model.
+   * The executable expression. It must include at least one dialect version and is not auto-generated by the model.
    */
   expression?: CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpression;
   /**
    * @remarks
-   * The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.
+   * The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
    * 
    * @example
    * Business description
@@ -313,7 +313,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationsh
   fromField?: string;
   /**
    * @remarks
-   * The name of the field in the ending dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.
+   * The name of the field in the destination dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.
    * 
    * @example
    * id
@@ -345,7 +345,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationsh
 export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationships extends $dara.Model {
   /**
    * @remarks
-   * The SemanticDataset.Name of the starting point.
+   * The name of the starting SemanticDataset.
    * 
    * @example
    * orders
@@ -358,7 +358,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationsh
   joinKeys?: CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationshipsJoinKeys[];
   /**
    * @remarks
-   * The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.
+   * The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
    * 
    * @example
    * Business description
@@ -366,7 +366,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationsh
   name?: string;
   /**
    * @remarks
-   * The SemanticDataset.Name of the ending point.
+   * The name of the destination SemanticDataset.
    * 
    * @example
    * customers
@@ -415,7 +415,7 @@ export class CreateKnowledgeObjectResponseBodyDataContentSemanticModel extends $
   metrics?: CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics[];
   /**
    * @remarks
-   * The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not guessed from graph paths.
+   * The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not inferred from graph paths.
    */
   relationships?: CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationships[];
   static names(): { [key: string]: string } {
@@ -460,7 +460,7 @@ export class CreateKnowledgeObjectResponseBodyDataContent extends $dara.Model {
   document?: CreateKnowledgeObjectResponseBodyDataContentDocument;
   /**
    * @remarks
-   * The semantic model. This field exists only when Type is set to SEMANTIC_MODEL.
+   * The semantic model structure. This field exists only when Type is set to SEMANTIC_MODEL.
    */
   semanticModel?: CreateKnowledgeObjectResponseBodyDataContentSemanticModel;
   static names(): { [key: string]: string } {
@@ -535,7 +535,7 @@ export class CreateKnowledgeObjectResponseBodyDataDownloadFiles extends $dara.Mo
 export class CreateKnowledgeObjectResponseBodyDataSourceReferences extends $dara.Model {
   /**
    * @remarks
-   * The source ID. This field exists only when the type is KNOWLEDGE_SOURCE. It represents the SourceId of the KnowledgeSource registered in the current knowledge base.
+   * The source ID registered in the knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.
    * 
    * @example
    * src-001
@@ -580,7 +580,7 @@ export class CreateKnowledgeObjectResponseBodyData extends $dara.Model {
   content?: CreateKnowledgeObjectResponseBodyDataContent;
   /**
    * @remarks
-   * The time when the object was first created.
+   * The time when the object was first created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200800000
@@ -588,7 +588,7 @@ export class CreateKnowledgeObjectResponseBodyData extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The description. This field is editable. Pass an empty string to clear the description.
+   * The description of the knowledge object. This field is editable. Pass an empty string to clear the description.
    * 
    * @example
    * Sales metrics and policy document
@@ -601,7 +601,7 @@ export class CreateKnowledgeObjectResponseBodyData extends $dara.Model {
   downloadFiles?: CreateKnowledgeObjectResponseBodyDataDownloadFiles[];
   /**
    * @remarks
-   * The temporary download URL for the original uploaded file of the DOCUMENT or the current specification YAML of the SEMANTIC_MODEL returned by GetKnowledgeObject. This is not a persistent property.
+   * The temporary download URL for the uploaded original file of a DOCUMENT or the current specification YAML of a SEMANTIC_MODEL returned by GetKnowledgeObject. This is not a persistent property.
    * 
    * @example
    * https://example.invalid/short-lived-result-download
@@ -609,12 +609,12 @@ export class CreateKnowledgeObjectResponseBodyData extends $dara.Model {
   downloadUrl?: string;
   /**
    * @remarks
-   * Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.
+   * Indicates whether the caller has full editing permissions for the content. The value is true for `OWNER` and `ADMIN`, and false for `VIEWER`. The service checks authorization again for write operations.
    */
   editable?: boolean;
   /**
    * @remarks
-   * The validity period of the download URL, in seconds. This field is returned together with DownloadUrl.
+   * The validity period of the download URL in seconds. This field is returned together with DownloadUrl.
    * 
    * @example
    * 300
@@ -638,7 +638,7 @@ export class CreateKnowledgeObjectResponseBodyData extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.
+   * The ID used to look up the knowledge object. For a semantic model, use the `modelId` from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.
    * 
    * @example
    * obj-document-001
@@ -646,7 +646,7 @@ export class CreateKnowledgeObjectResponseBodyData extends $dara.Model {
   knowledgeObjectId?: string;
   /**
    * @remarks
-   * The time when the object was last modified, in milliseconds. This value is used for conditional updates of the DOCUMENT body. This field does not indicate that optimistic locking updates are supported for semantic models.
+   * The time when the object was last modified. The value is a UNIX timestamp in milliseconds. This value is used for conditional updates of DOCUMENT content. This field does not indicate that optimistic locking updates are supported for semantic models.
    * 
    * @example
    * 1790200800000
@@ -654,7 +654,7 @@ export class CreateKnowledgeObjectResponseBodyData extends $dara.Model {
   modifyTime?: number;
   /**
    * @remarks
-   * The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.
+   * The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
    * 
    * @example
    * Business description
@@ -662,7 +662,7 @@ export class CreateKnowledgeObjectResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited body.
+   * The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited content.
    * 
    * @example
    * 10240
@@ -675,7 +675,7 @@ export class CreateKnowledgeObjectResponseBodyData extends $dara.Model {
   sourceReferences?: CreateKnowledgeObjectResponseBodyDataSourceReferences[];
   /**
    * @remarks
-   * The object type. The value is fixed to DOCUMENT.
+   * The type of the knowledge object. The value is fixed to DOCUMENT.
    * 
    * @example
    * DOCUMENT

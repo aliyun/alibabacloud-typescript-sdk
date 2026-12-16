@@ -5,27 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class GetFileResponseBodyDataFile extends $dara.Model {
   /**
    * @remarks
-   * Advanced configuration of the job.
-   * 
-   * This parameter corresponds to "Advanced Settings" in the right-side navigation bar on the editing page of an EMR Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
-   * 
-   * > Currently, EMR Shell jobs do not support advanced parameters.
-   * 
-   * For details about advanced parameters for different EMR job types, see [EMR Job Development](https://help.aliyun.com/document_detail/473077.html).
+   * The advanced settings for an EMR data development node. These correspond to Advanced Settings in the right-side pane of the node editor in the DataWorks console. EMR Shell nodes do not support advanced settings. For details about the available settings for other EMR nodes, see Develop EMR nodes.
    * 
    * @example
-   * {\\"priority\\":\\"1\\",\\"ENABLE_SPARKSQL_JDBC\\":false,\\"FLOW_SKIP_SQL_ANALYZE\\":false,\\"queue\\":\\"default\\"}
+   * {\"priority\":\"1\",\"ENABLE_SPARKSQL_JDBC\":false,\"FLOW_SKIP_SQL_ANALYZE\":false,\"queue\":\"default\"}
    */
   advancedSettings?: string;
   /**
    * @remarks
-   * Indicates whether automatic parsing is enabled for the file. Valid values:
+   * Indicates whether the automatic parsing feature is enabled for the file. Valid values:
+   * - true: The system automatically parses the code in the file.
+   * - false: The system does not automatically parse the code in the file.
    * 
-   * - true: The code in the file is automatically parsed.
-   * 
-   * - false: The code in the file is not automatically parsed.
-   * 
-   * This parameter corresponds to the "Code Parsing" option in the DataWorks console (https\\://workbench.data.aliyun.com/console) when you select "Same Cycle" under Schedule Configuration > Schedule Dependency for a Data Development job.
+   * This parameter corresponds to the Code Parsing setting when you select Same Cycle for Scheduling Dependencies in the Scheduling Configuration section of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * true
@@ -33,15 +25,17 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   autoParsing?: boolean;
   /**
    * @remarks
-   * The ID of the Business Process to which the file belongs. This field is deprecated. Use the BusinessId field instead.
+   * **[Deprecated]** The ID of the workflow to which the file belongs. Use the BusinessId parameter instead.
    * 
    * @example
    * 1000001
+   * 
+   * @deprecated
    */
   bizId?: number;
   /**
    * @remarks
-   * The Business Process ID of the file.
+   * The ID of the workflow to which the file belongs.
    * 
    * @example
    * 1000001
@@ -49,11 +43,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   businessId?: number;
   /**
    * @remarks
-   * The current commit status of the file. Valid values:
-   * 
-   * - 0: The latest code has not been submitted.
-   * 
-   * - 1: The latest code has been submitted.
+   * The current commit status of the file. A value of 0 indicates that the latest code is not committed. A value of 1 indicates that the latest code is committed.
    * 
    * @example
    * 0
@@ -61,7 +51,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   commitStatus?: number;
   /**
    * @remarks
-   * The name of the data source used when executing the job corresponding to the file.
+   * The name of the data source used when the node corresponding to the file is executed.
    * 
    * @example
    * odps_source
@@ -69,7 +59,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   connectionName?: string;
   /**
    * @remarks
-   * The code of the file.
+   * The code in the file.
    * 
    * @example
    * SHOW TABLES;
@@ -77,7 +67,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * UNIX timestamp when the file was created, in milliseconds.
+   * The timestamp when the file was created. Unit: milliseconds.
    * 
    * @example
    * 1593879116000
@@ -85,7 +75,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The Alibaba Cloud User ID of the file creator.
+   * The Alibaba Cloud user ID of the user who created the file.
    * 
    * @example
    * 424732****
@@ -93,7 +83,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   createUser?: string;
   /**
    * @remarks
-   * Version number of the latest submitted version of the file.
+   * The latest committed version number of the file.
    * 
    * @example
    * 3
@@ -102,11 +92,8 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   /**
    * @remarks
    * The deletion status of the file. Valid values:
-   * 
    * - NORMAL: Not deleted.
-   * 
    * - RECYCLE_BIN: In the recycle bin.
-   * 
    * - DELETED: Deleted.
    * 
    * @example
@@ -139,7 +126,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   fileId?: number;
   /**
    * @remarks
-   * Name of the file.
+   * The name of the file.
    * 
    * @example
    * ods_user_info_d
@@ -147,7 +134,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The code type of the file. Different file types use different code. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+   * The code type of the file. Different file types use different code. For more information, see [DataWorks node types](https://help.aliyun.com/document_detail/600169.html).
    * 
    * @example
    * 10
@@ -156,7 +143,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the resource file needs to be uploaded to MaxCompute.
-   * Configure this parameter only when the file is a MaxCompute resource file.
+   * This parameter is required only when the file is a MaxCompute resource file.
    * 
    * @example
    * true
@@ -164,7 +151,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   isMaxCompute?: boolean;
   /**
    * @remarks
-   * The UNIX timestamp of the most recent edit to the file, in milliseconds.
+   * The timestamp when the file was last edited. Unit: milliseconds.
    * 
    * @example
    * 1593879116000
@@ -172,7 +159,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   lastEditTime?: number;
   /**
    * @remarks
-   * The Alibaba Cloud User ID of the user who last edited the file.
+   * The Alibaba Cloud user ID of the user who last edited the file.
    * 
    * @example
    * 424732****
@@ -180,7 +167,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   lastEditUser?: string;
   /**
    * @remarks
-   * The ID of the scheduling task generated in the scheduling system after the file is submitted.
+   * The ID of the scheduling node generated in the scheduling system after the file is committed.
    * 
    * @example
    * 300001
@@ -188,7 +175,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   nodeId?: number;
   /**
    * @remarks
-   * Alibaba Cloud User ID of the file owner.
+   * The Alibaba Cloud user ID of the file owner.
    * 
    * @example
    * 7775674356****
@@ -196,7 +183,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * If the current file is an internal file of a combined node file, this field identifies the ID of the corresponding combined node file.
+   * The ID of the combo node file to which the current file belongs, if the current file is an internal file of a combo node.
    * 
    * @example
    * -1
@@ -204,17 +191,13 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
   parentId?: number;
   /**
    * @remarks
-   * The function module to which the file belongs. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - NORMAL: Data Studio.
-   * - MANUAL: Manually triggered task.
+   * The functional module to which the file belongs. Valid values:
+   * - NORMAL: Data development.
+   * - MANUAL: Manually triggered node.
    * - MANUAL_BIZ: Manually triggered workflow.
-   * - SKIP: Dry-run scheduling in Data Studio.
-   * - ADHOCQUERY: Ad-hoc query.
-   * - COMPONENT: Component Management.
+   * - SKIP: Dry-run scheduling in data development.
+   * - ADHOCQUERY: Ad hoc query.
+   * - COMPONENT: Component management.
    * 
    * @example
    * NORMAL
@@ -288,9 +271,9 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
 export class GetFileResponseBodyDataNodeConfigurationInputList extends $dara.Model {
   /**
    * @remarks
-   * The output name of the upstream file on which this file depends.
+   * The output name of the upstream file on which the file depends.
    * 
-   * This parameter corresponds to "Parent Node Output Name" when "Same Cycle" is selected under "Schedule Configuration > Schedule Dependency" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the Parent Node Output Name setting when you select Same Cycle for Scheduling Dependencies of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * project.001_out
@@ -298,11 +281,9 @@ export class GetFileResponseBodyDataNodeConfigurationInputList extends $dara.Mod
   input?: string;
   /**
    * @remarks
-   * The method for configuring file dependencies. Valid values:
-   * 
-   * - MANUAL: Manually configured.
-   * 
-   * - AUTO: Automatically parsed.
+   * The method used to configure the dependencies of the file. Valid values:
+   * - MANUAL: Manual configuration.
+   * - AUTO: Automatic parsing.
    * 
    * @example
    * MANUAL
@@ -334,9 +315,9 @@ export class GetFileResponseBodyDataNodeConfigurationInputList extends $dara.Mod
 export class GetFileResponseBodyDataNodeConfigurationInputParameters extends $dara.Model {
   /**
    * @remarks
-   * The parameter name of the input parameter in the node context. You can reference this parameter in code by using the ${...} syntax.
+   * The name of the input parameter in the node context. You can reference this parameter in the code by using the ${...} format.
    * 
-   * This parameter corresponds to the "Parameter Name" field under "Schedule Configuration > Node Context > Input Parameters of This Node" in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the Parameter Name setting in the Input Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * input
@@ -346,7 +327,7 @@ export class GetFileResponseBodyDataNodeConfigurationInputParameters extends $da
    * @remarks
    * The value source of the input parameter in the node context.
    * 
-   * This parameter corresponds to the "Value Source" field under "Schedule Configuration > Node Context > Input Parameters of This Node" in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the Value Source setting in the Input Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * project_001.parent_node:outputs
@@ -378,12 +359,9 @@ export class GetFileResponseBodyDataNodeConfigurationInputParameters extends $da
 export class GetFileResponseBodyDataNodeConfigurationOutputList extends $dara.Model {
   /**
    * @remarks
-   * Output name of the file.
+   * The output name of the file.
    * 
-   * 
-   * 
-   * 
-   * This parameter corresponds to the value in the "Output Name" column when "Same Cycle" is selected under "Schedule Configuration &gt; Schedule Dependency" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the value in the Output Name of Current Node column when you select Same Cycle for Scheduling Dependencies of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * dw_project.002_out
@@ -391,12 +369,9 @@ export class GetFileResponseBodyDataNodeConfigurationOutputList extends $dara.Mo
   output?: string;
   /**
    * @remarks
-   * Output value of the file.
+   * The output value of the file.
    * 
-   * 
-   * 
-   * 
-   * This parameter corresponds to the value in the "Output Table" column when "Same Cycle" is selected under "Schedule Configuration &gt; Schedule Dependency" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the value in the Output Table of Current Node column when you select Same Cycle for Scheduling Dependencies of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * ods_user_info_d
@@ -431,14 +406,14 @@ export class GetFileResponseBodyDataNodeConfigurationOutputParameters extends $d
    * The description of the output parameter in the node context.
    * 
    * @example
-   * It\\"s a context output parameter.
+   * It\"s a context output parameter.
    */
   description?: string;
   /**
    * @remarks
-   * The parameter name of the output parameter in the node context.
+   * The name of the output parameter in the node context.
    * 
-   * This parameter corresponds to the "Parameter Name" field under "Schedule Configuration > Node Context > Output Parameters of This Node" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the Parameter Name setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * output
@@ -446,19 +421,12 @@ export class GetFileResponseBodyDataNodeConfigurationOutputParameters extends $d
   parameterName?: string;
   /**
    * @remarks
-   * The type of the expression for the node context output parameter. Valid values are as follows:
+   * The type of the expression for the output parameter in the node context. Valid values:
+   * - 1: Constant.
+   * - 2: Variable.
+   * - 3: Pass-through variable of a parameter node.
    * 
-   * 
-   * 
-   * 
-   * - 1: constant
-   * - 2: variable
-   * - 3: pass-through variable from a parameter node
-   * 
-   * 
-   * 
-   * 
-   * This parameter corresponds to the "Type" field in the "Schedule Configuration &gt; Node Context &gt; Output Parameters of This Node" section for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the Type setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * 1
@@ -468,10 +436,7 @@ export class GetFileResponseBodyDataNodeConfigurationOutputParameters extends $d
    * @remarks
    * The expression of the output parameter in the node context.
    * 
-   * 
-   * 
-   * 
-   * This parameter corresponds to the "Value" field in the "Schedule Configuration &gt; Node Context &gt; Output Parameters of This Node" section for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the Value setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * ${bizdate}
@@ -507,7 +472,7 @@ export class GetFileResponseBodyDataNodeConfigurationOutputParameters extends $d
 export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Whether to apply the schedule configuration immediately after publishing.
+   * Indicates whether the scheduling configurations take effect immediately after the node is published.
    * 
    * @example
    * true
@@ -515,10 +480,10 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   applyScheduleImmediately?: string;
   /**
    * @remarks
-   * The time interval between automatic reruns after an error, in milliseconds.
+   * The interval between automatic reruns after an error occurs. Unit: milliseconds.
    * 
-   * This parameter corresponds to the "Rerun Interval" setting under "Schedule Configuration > Time Properties > Auto Rerun on Error" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).<br>
-   * Note that the time unit for "Rerun Interval" in the console is minutes; convert the time accordingly when invoking the API.
+   * This parameter corresponds to the Rerun Interval setting in the Auto Rerun upon Error section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * The time unit for the Rerun Interval setting in the console is minutes. Convert the time unit when you call the operation.
    * 
    * @example
    * 120000
@@ -526,7 +491,7 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   autoRerunIntervalMillis?: number;
   /**
    * @remarks
-   * The number of automatic reruns after an error.
+   * The number of automatic reruns after an error occurs.
    * 
    * @example
    * 3
@@ -534,7 +499,7 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   autoRerunTimes?: number;
   /**
    * @remarks
-   * The Cron Expression for timed scheduling of the file.
+   * The cron expression for the timed scheduling of the file.
    * 
    * @example
    * 00 05 00 * * ?
@@ -542,12 +507,9 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   cronExpress?: string;
   /**
    * @remarks
-   * The type of scheduling cycle, including NOT_DAY (minute, hour) and DAY (day, week, month).
+   * The type of the scheduling cycle. Valid values: NOT_DAY (minute and hour) and DAY (day, week, and month).
    * 
-   * 
-   * 
-   * 
-   * This parameter corresponds to "Schedule Configuration &gt; Time Properties &gt; Scheduling Cycle" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the Scheduling Cycle setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * DAY
@@ -555,9 +517,7 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   cycleType?: string;
   /**
    * @remarks
-   * When the DependentType parameter is set to USER_DEFINE, this parameter specifies the IDs of the nodes on which the current file depends. Separate multiple node IDs with commas (,).
-   * 
-   * This parameter corresponds to the configuration when, in the [DataWorks console](https://workbench.data.aliyun.com/console), the "Schedule Configuration > Schedule Dependency" of a Data Development job is set to "Previous Cycle" and the dependency option is set to "Other Nodes".
+   * The IDs of the nodes on which the current file depends when `DependentType` is `USER_DEFINE`. Separate multiple IDs with commas (,). This corresponds to selecting Other Nodes as the dependency for the previous cycle in the scheduling dependencies of a data development node.
    * 
    * @example
    * 5,10,15,20
@@ -565,15 +525,11 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   dependentNodeIdList?: string;
   /**
    * @remarks
-   * The method of depending on the previous cycle. Valid values:
-   * 
-   * - SELF: The dependency is the current node itself.
-   * 
-   * - CHILD: The dependency is direct child nodes.
-   * 
-   * - USER_DEFINE: The dependency is other specified nodes.
-   * 
-   * - NONE: No dependency is selected, meaning the node does not depend on the previous cycle.
+   * The dependency on the previous cycle. Valid values:
+   * - SELF: The node depends on itself.
+   * - CHILD: The node depends on its level-1 child nodes.
+   * - USER_DEFINE: The node depends on other nodes.
+   * - NONE: The node does not depend on the previous cycle.
    * 
    * @example
    * USER_DEFINE
@@ -581,12 +537,9 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   dependentType?: string;
   /**
    * @remarks
-   * The UNIX timestamp, in milliseconds, when automatic scheduling stops.
+   * The timestamp when automatic scheduling stops. Unit: milliseconds.
    * 
-   * 
-   * 
-   * 
-   * This parameter corresponds to the millisecond UNIX timestamp of the end time configured in the "Schedule Configuration &gt; Time Properties &gt; Effective Date" setting for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the end time in the Effective Date setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * 4155787800000
@@ -594,7 +547,7 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   endEffectDate?: number;
   /**
    * @remarks
-   * Schedule Configuration > Previous Cycle > Whether to ignore the upstream dry-run property.
+   * Indicates whether to skip the dry-run property of upstream nodes in the previous cycle.
    * 
    * @example
    * true
@@ -602,7 +555,7 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   ignoreParentSkipRunningProperty?: string;
   /**
    * @remarks
-   * Custom image ID
+   * The ID of the custom image.
    * 
    * @example
    * m-bp1h4b5a8ogkbll2f3tr
@@ -610,32 +563,29 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * Information about outputs from upstream files on which this file depends.
+   * The output information of the upstream files on which the file depends.
    */
   inputList?: GetFileResponseBodyDataNodeConfigurationInputList[];
   /**
    * @remarks
-   * Return Result.
+   * The returned result.
    */
   inputParameters?: GetFileResponseBodyDataNodeConfigurationInputParameters[];
   /**
    * @remarks
-   * Output information of the file.
+   * The output information of the file.
    */
   outputList?: GetFileResponseBodyDataNodeConfigurationOutputList[];
   /**
    * @remarks
-   * Return Result.
+   * The returned result.
    */
   outputParameters?: GetFileResponseBodyDataNodeConfigurationOutputParameters[];
   /**
    * @remarks
-   * Schedule parameter.
+   * The scheduling parameters.
    * 
-   * 
-   * 
-   * 
-   * This parameter corresponds to the "Schedule Configuration &gt; Parameters" setting for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console). You can refer to the [Schedule Parameters](https://help.aliyun.com/document_detail/137548.html) documentation for configuration details.
+   * This parameter corresponds to the Parameters section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console). For more information, see [Configure scheduling parameters](https://help.aliyun.com/document_detail/137548.html).
    * 
    * @example
    * a=x b=y
@@ -643,19 +593,12 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   paraValue?: string;
   /**
    * @remarks
-   * Rerun property. Valid values:
+   * The rerun policy. Valid values:
+   * - ALL_ALLOWED: The node can be rerun after it succeeds or fails.
+   * - FAILURE_ALLOWED: The node cannot be rerun after it succeeds, but can be rerun after it fails.
+   * - ALL_DENIED: The node cannot be rerun regardless of whether it succeeds or fails.
    * 
-   * 
-   * 
-   * 
-   * - ALL_ALLOWED: The job can be rerun regardless of whether it previously Succeeded or failed.
-   * - FAILURE_ALLOWED: The job cannot be rerun if it previously Succeeded, but can be rerun if it previously failed.
-   * - ALL_DENIED: The job cannot be rerun regardless of whether it previously Succeeded or failed.
-   * 
-   * 
-   * 
-   * 
-   * This parameter corresponds to the "Schedule Configuration &gt; Time Properties &gt; Rerun Property" setting for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the Rerun parameter in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * ALL_ALLOWED
@@ -663,7 +606,7 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   rerunMode?: string;
   /**
    * @remarks
-   * The resource group used when the file is published as a Job and executed. You can call [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) to obtain the list of available resource groups in the workspace.
+   * The resource group used when the node is executed after the file is published as a node. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) operation to query the available resource groups in the workspace.
    * 
    * @example
    * 375827434852437
@@ -671,15 +614,11 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   resourceGroupId?: number;
   /**
    * @remarks
-   * The schedule type. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - NORMAL: Normal scheduling task.
-   * - MANUAL: Manually triggered task, which is not included in regular scheduling and corresponds to a node in a manually triggered workflow.
-   * - PAUSE: Paused task.
-   * - SKIP: Dry-run task, which is included in regular scheduling but is immediately marked as Succeeded when scheduled.
+   * The scheduling type. Valid values:
+   * - NORMAL: Regular scheduling node.
+   * - MANUAL: Manually triggered node. It is not triggered by routine scheduling and corresponds to a node in a manually triggered workflow.
+   * - PAUSE: Paused node.
+   * - SKIP: Dry-run node. It is triggered by routine scheduling, but its status is directly set to successful when the scheduling is started.
    * 
    * @example
    * NORMAL
@@ -687,9 +626,9 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   schedulerType?: string;
   /**
    * @remarks
-   * The UNIX timestamp (in milliseconds) indicating when automatic scheduling starts.
+   * The timestamp when automatic scheduling starts. Unit: milliseconds.
    * 
-   * This parameter corresponds to the start time (as a UNIX timestamp in milliseconds) configured under "Schedule Configuration > Time Properties > Effective Date" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the start time in the Effective Date setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * 936923400000
@@ -697,9 +636,9 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   startEffectDate?: number;
   /**
    * @remarks
-   * Indicates whether to start immediately after publishing.
+   * Indicates whether the node starts immediately after it is published.
    * 
-   * This parameter corresponds to the "Start Method" setting under "Configuration > Time Properties" in the right-side navigation bar on the editing page for EMR Spark Streaming and EMR Streaming SQL Data Development jobs in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the Startup Method setting in the Schedule section of the Configuration tab for an EMR Spark Streaming or EMR Streaming SQL data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * true
@@ -707,18 +646,11 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   startImmediately?: boolean;
   /**
    * @remarks
-   * Indicates whether to pause scheduling. Valid values:
+   * Indicates whether scheduling is paused. Valid values:
+   * - true: Scheduling is paused.
+   * - false: Scheduling is not paused.
    * 
-   * 
-   * 
-   * 
-   * - true: Pause scheduling.
-   * - false: Do not pause scheduling.
-   * 
-   * 
-   * 
-   * 
-   * This parameter corresponds to the setting "Schedule Type" under "Schedule Configuration &gt; Time Properties" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console), when it is set to "pause scheduling".
+   * This parameter corresponds to the Pause Scheduling setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * false
@@ -726,7 +658,7 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   stop?: boolean;
   /**
    * @remarks
-   * Timeout definition for scheduling configuration.
+   * The timeout definition in the scheduling configurations.
    * 
    * @example
    * 1
@@ -810,7 +742,7 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
 export class GetFileResponseBodyDataResourceDownloadLink extends $dara.Model {
   /**
    * @remarks
-   * Link for downloading the resource.
+   * The link to the resource download URL.
    * 
    * @example
    * http://xx
@@ -840,17 +772,17 @@ export class GetFileResponseBodyDataResourceDownloadLink extends $dara.Model {
 export class GetFileResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Basic information about the file.
+   * The basic information about the file.
    */
   file?: GetFileResponseBodyDataFile;
   /**
    * @remarks
-   * The schedule configuration of the file.
+   * The scheduling configurations of the file.
    */
   nodeConfiguration?: GetFileResponseBodyDataNodeConfiguration;
   /**
    * @remarks
-   * Resource download link.
+   * The resource download URL.
    */
   resourceDownloadLink?: GetFileResponseBodyDataResourceDownloadLink;
   static names(): { [key: string]: string } {
@@ -890,12 +822,12 @@ export class GetFileResponseBodyData extends $dara.Model {
 export class GetFileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Details of the file.
+   * The details of the file.
    */
   data?: GetFileResponseBodyData;
   /**
    * @remarks
-   * Error code.
+   * The error code.
    * 
    * @example
    * Invalid.Tenant.ConnectionNotExists
@@ -903,7 +835,7 @@ export class GetFileResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * Error message.
+   * The error message.
    * 
    * @example
    * The connection does not exist.
@@ -911,7 +843,7 @@ export class GetFileResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * HTTP status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -919,7 +851,7 @@ export class GetFileResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Request ID. Used for troubleshooting when a fault occurs.
+   * The request ID. You can use the ID to troubleshoot issues.
    * 
    * @example
    * 0000-ABCD-EFG****
@@ -927,11 +859,9 @@ export class GetFileResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the invocation succeeded. Valid values:
-   * 
-   * - true: The invocation succeeded.
-   * 
-   * - false: Failed to invoke.
+   * Indicates whether the call was successful. Valid values:
+   * - true: The call was successful.
+   * - false: The call failed.
    * 
    * @example
    * true

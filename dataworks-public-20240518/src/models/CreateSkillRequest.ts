@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSkillRequestVisibilityScope extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the projects in which the skill is visible. This field takes effect when Visibility is set to PROJECT.
+   * The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.
    */
   projectIds?: string[];
   /**
    * @remarks
-   * The IDs of the users who can see the skill. This field takes effect when Visibility is set to USER.
+   * The list of visible user IDs. This parameter takes effect when Visibility is set to USER.
    */
   userIds?: string[];
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class CreateSkillRequestVisibilityScope extends $dara.Model {
 export class CreateSkillRequest extends $dara.Model {
   /**
    * @remarks
-   * The downloadable URL (HTTP or HTTPS) of the bundle.zip file. This parameter and SkillMdOverride are mutually exclusive.
+   * The **download URL of bundle.zip** (HTTP or HTTPS). This parameter and SkillMdOverride are mutually exclusive.
    * 
    * @example
    * https://example.com/skill.zip
@@ -53,7 +53,7 @@ export class CreateSkillRequest extends $dara.Model {
   bundleUrl?: string;
   /**
    * @remarks
-   * The description of the skill.
+   * The **skill description**.
    * 
    * @example
    * Data analytics skill
@@ -69,7 +69,7 @@ export class CreateSkillRequest extends $dara.Model {
   extra?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the skill. The name must be unique within the current account.
+   * The **skill name**, which must be unique within the current account.
    * 
    * This parameter is required.
    * 
@@ -79,7 +79,15 @@ export class CreateSkillRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The body of the SKILL.md file. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only the SKILL.md file.
+   * Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If the publication fails, the saved draft is retained and the original error is returned. Call GetSkill to read the data back before retrying.
+   * 
+   * @example
+   * false
+   */
+  publishImmediately?: boolean;
+  /**
+   * @remarks
+   * The body of SKILL.md. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only SKILL.md.
    * 
    * @example
    * ---
@@ -94,7 +102,7 @@ export class CreateSkillRequest extends $dara.Model {
   skillMdOverride?: string;
   /**
    * @remarks
-   * The release notes of the version.
+   * The **version note**.
    * 
    * @example
    * Initial version
@@ -102,7 +110,7 @@ export class CreateSkillRequest extends $dara.Model {
   versionNote?: string;
   /**
    * @remarks
-   * The visibility level. Valid values: TENANT: visible within the account. PROJECT: visible to specified projects. USER: visible to specified users.
+   * The **visibility level**. TENANT: visible to the tenant. PROJECT: visible to specified projects. USER: visible to specified users.
    * 
    * @example
    * TENANT
@@ -110,7 +118,7 @@ export class CreateSkillRequest extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The visibility scope. Specify the corresponding field based on the value of Visibility.
+   * The visibility scope. The corresponding field is used based on the value of Visibility.
    */
   visibilityScope?: CreateSkillRequestVisibilityScope;
   static names(): { [key: string]: string } {
@@ -119,6 +127,7 @@ export class CreateSkillRequest extends $dara.Model {
       description: 'Description',
       extra: 'Extra',
       name: 'Name',
+      publishImmediately: 'PublishImmediately',
       skillMdOverride: 'SkillMdOverride',
       versionNote: 'VersionNote',
       visibility: 'Visibility',
@@ -132,6 +141,7 @@ export class CreateSkillRequest extends $dara.Model {
       description: 'string',
       extra: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       name: 'string',
+      publishImmediately: 'boolean',
       skillMdOverride: 'string',
       versionNote: 'string',
       visibility: 'string',

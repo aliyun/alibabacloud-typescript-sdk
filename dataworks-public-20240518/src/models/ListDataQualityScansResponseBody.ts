@@ -5,12 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeResourceRuntime extends $dara.Model {
   /**
    * @remarks
-   * The engine type. These settings are only supported for the EMR compute engine. Valid values:
+   * The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
    * 
    * - Hive: Hive SQL
-   * 
    * - Spark: Spark SQL
-   * 
    * - Kyuubi
    * 
    * @example
@@ -19,7 +17,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeReso
   engine?: string;
   /**
    * @remarks
-   * Additional parameters for the Hive engine. Currently, only mapreduce.job.queuename is supported to set the queue.
+   * The advanced parameter settings when the Hive engine is used. Currently, only the queue can be configured by using mapreduce.job.queuename.
    * 
    * @example
    * mapreduce.job.queuename=dq_queue
@@ -27,7 +25,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeReso
   hiveConf?: string;
   /**
    * @remarks
-   * Additional parameters for the Spark engine. Currently, only spark.yarn.queue is supported to set the queue.
+   * The advanced parameter settings when the Spark engine is used. Currently, only the queue can be configured by using spark.yarn.queue.
    * 
    * @example
    * spark.yarn.queue=dq_queue
@@ -61,11 +59,10 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeReso
 export class ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeResource extends $dara.Model {
   /**
    * @remarks
-   * Workspace environment of the compute engine. Valid values:
+   * The workspace environment to which the compute engine belongs. Valid values:
    * 
-   * - Prod
-   * 
-   * - Dev
+   * - Prod: production environment
+   * - Dev: development environment
    * 
    * @example
    * Prod
@@ -73,7 +70,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeReso
   envType?: string;
   /**
    * @remarks
-   * The name of the computing engine. Uniquely identifies the engine.
+   * The name of the compute engine, which serves as a unique identifier.
    * 
    * @example
    * emr_cluster_001
@@ -81,7 +78,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeReso
   name?: string;
   /**
    * @remarks
-   * Additional runtime settings for the data quality monitor.
+   * The advanced settings for the runtime of the data quality check.
    */
   runtime?: ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeResourceRuntime;
   static names(): { [key: string]: string } {
@@ -115,19 +112,19 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeReso
 export class ListDataQualityScansResponseBodyPageInfoDataQualityScansHooks extends $dara.Model {
   /**
    * @remarks
-   * The hook trigger condition. When this condition is met, the hook is triggered. Valid expression format:
+   * The trigger condition of the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:
    * 
-   * Specifies multiple combinations of rule severity levels and rule validation statuses, such as `results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }`. This means the hook is triggered if any executed rule has Fail with Normal severity, Error with High severity, or Warn with High severity. The severity values must match those defined in the Spec. The status values must match those in DataQualityResult.
+   * Specify multiple groups of rule severity levels and rule check statuses. For example, `results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }` indicates that among the rules that execute, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The valid values of severity in the conditional expression are the same as those in the spec. The valid values of status are the same as those in DataQualityResult.
    * 
    * @example
-   * results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }
+   * results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }
    */
   condition?: string;
   /**
    * @remarks
-   * The type of the hook. Valid values:
+   * The hook type. Valid values:
    * 
-   * - BlockTaskInstance: Blocks the scheduling of the task instance.
+   * - BlockTaskInstance: blocks the scheduling of the task instance.
    * 
    * @example
    * BlockTaskInstance
@@ -199,7 +196,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScansParameters 
 export class ListDataQualityScansResponseBodyPageInfoDataQualityScansRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * CU consumption for task running.
+   * The number of compute units (CUs) consumed by the task runtime configuration.
    * 
    * @example
    * 0.25
@@ -207,7 +204,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScansRuntimeReso
   cu?: number;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * Serverless_resource_group_xxxxx
@@ -215,7 +212,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScansRuntimeReso
   id?: string;
   /**
    * @remarks
-   * The ID of the image configured for task running.
+   * The image ID of the task runtime configuration.
    * 
    * @example
    * i-xxxxx
@@ -249,16 +246,15 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScansRuntimeReso
 export class ListDataQualityScansResponseBodyPageInfoDataQualityScansTrigger extends $dara.Model {
   /**
    * @remarks
-   * If the trigger mode is BySchedule, the ID of the scheduling task that triggers the monitor must be configured.
+   * The IDs of the scheduled tasks that trigger the data quality check when the trigger method is set to BySchedule.
    */
   taskIds?: number[];
   /**
    * @remarks
-   * The trigger mode of the data quality monitor. Valid values:
+   * The trigger method of the data quality check. Valid values:
    * 
-   * - ByManual: Manually triggered. Default setting.
-   * 
-   * - BySchedule: Triggered by a scheduled task instance.
+   * - ByManual: manual trigger. This is the default value.
+   * - BySchedule: scheduled task instance trigger.
    * 
    * @example
    * BySchedule
@@ -293,12 +289,12 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScansTrigger ext
 export class ListDataQualityScansResponseBodyPageInfoDataQualityScans extends $dara.Model {
   /**
    * @remarks
-   * The compute engine used during execution. If it is not specified, the data source connection defined in the Spec will be used.
+   * The compute engine used when the data quality check runs. This parameter can be empty. If it is not specified, the data source connection specified in the spec is used.
    */
   computeResource?: ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeResource;
   /**
    * @remarks
-   * The creation time of the data quality monitor.
+   * The creation time of the data quality check. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1694512304000
@@ -306,7 +302,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScans extends $d
   createTime?: number;
   /**
    * @remarks
-   * The creator of the data quality monitor.
+   * The user who created the data quality check.
    * 
    * @example
    * 7892346529452
@@ -314,7 +310,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScans extends $d
   createUser?: string;
   /**
    * @remarks
-   * The description of the data quality scan task. Maximum length: 65,535 characters.
+   * The description of the data quality check task. The description can be up to 65,535 characters in length.
    * 
    * @example
    * This is a hourly run data quality evaluation plan.
@@ -322,12 +318,12 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScans extends $d
   description?: string;
   /**
    * @remarks
-   * The hook configuration after the data quality monitor stops.
+   * The hook configurations after the data quality check finishes running.
    */
   hooks?: ListDataQualityScansResponseBodyPageInfoDataQualityScansHooks[];
   /**
    * @remarks
-   * The ID of the data quality monitor.
+   * The data quality check ID.
    * 
    * @example
    * 26433
@@ -335,15 +331,15 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScans extends $d
   id?: number;
   /**
    * @remarks
-   * Last update time of the data quality monitor.
+   * The update time of the data quality check. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 17236236472
+   * 1731550150000
    */
   modifyTime?: number;
   /**
    * @remarks
-   * The user ID of the last person who updated the data quality monitor.
+   * The user ID of the user who last updated the data quality check.
    * 
    * @example
    * 23782382795249
@@ -351,7 +347,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScans extends $d
   modifyUser?: string;
   /**
    * @remarks
-   * The name of the data quality scan task. Can include digits, letters, Chinese characters, and both half-width and full-width punctuation marks. Maximum length: 255 characters.
+   * The name of the data quality check task. The name can contain digits, letters, Chinese characters, and half-width or full-width punctuation marks. It can be up to 255 characters in length.
    * 
    * @example
    * Hourly partition quality monitoring
@@ -359,7 +355,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScans extends $d
   name?: string;
   /**
    * @remarks
-   * The user ID of the owner responsible for the data quality monitor.
+   * The user ID of the owner of the data quality check.
    * 
    * @example
    * 23782382795249
@@ -367,7 +363,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScans extends $d
   owner?: string;
   /**
    * @remarks
-   * Execution parameter definitions for the data quality monitor.
+   * The execution parameters of the data quality check.
    */
   parameters?: ListDataQualityScansResponseBodyPageInfoDataQualityScansParameters[];
   /**
@@ -380,12 +376,12 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScans extends $d
   projectId?: number;
   /**
    * @remarks
-   * The resource group used during the execution of the data quality monitor.
+   * The resource group used when the data quality check runs.
    */
   runtimeResource?: ListDataQualityScansResponseBodyPageInfoDataQualityScansRuntimeResource;
   /**
    * @remarks
-   * Trigger settings for the data quality monitor.
+   * The trigger settings of the data quality check.
    */
   trigger?: ListDataQualityScansResponseBodyPageInfoDataQualityScansTrigger;
   static names(): { [key: string]: string } {
@@ -453,7 +449,7 @@ export class ListDataQualityScansResponseBodyPageInfoDataQualityScans extends $d
 export class ListDataQualityScansResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The list of data quality monitors.
+   * The list of data quality checks.
    */
   dataQualityScans?: ListDataQualityScansResponseBodyPageInfoDataQualityScans[];
   /**
@@ -466,7 +462,7 @@ export class ListDataQualityScansResponseBodyPageInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of records per page. Default value: 10.
+   * The number of entries per page. Default value: 10.
    * 
    * @example
    * 10
@@ -474,7 +470,7 @@ export class ListDataQualityScansResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of data quality checks that meet the query conditions.
    * 
    * @example
    * 1
@@ -513,12 +509,12 @@ export class ListDataQualityScansResponseBodyPageInfo extends $dara.Model {
 export class ListDataQualityScansResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page information.
+   * The pagination information.
    */
   pageInfo?: ListDataQualityScansResponseBodyPageInfo;
   /**
    * @remarks
-   * The API request ID, which is generated as a UUID.
+   * The request ID.
    * 
    * @example
    * 0bc14115***159376359

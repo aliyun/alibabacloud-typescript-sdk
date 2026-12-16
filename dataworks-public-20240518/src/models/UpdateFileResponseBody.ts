@@ -37,10 +37,10 @@ export class UpdateFileResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: The call was successful.
-   * - false: The call failed.
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

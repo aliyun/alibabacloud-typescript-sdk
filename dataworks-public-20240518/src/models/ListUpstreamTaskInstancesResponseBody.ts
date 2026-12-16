@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstancesDataSource extends $dara.Model {
   /**
    * @remarks
-   * The data source name.
+   * The name of the data source.
    * 
    * @example
    * mysql_test
@@ -35,7 +35,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstancesDataSou
 export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime extends $dara.Model {
   /**
    * @remarks
-   * The machine on which the task runs.
+   * The execution machine.
    * 
    * @example
    * cn-shanghai.1.2
@@ -43,7 +43,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime
   gateway?: string;
   /**
    * @remarks
-   * The unique run ID.
+   * The unique ID of the run.
    * 
    * @example
    * T3_123
@@ -75,7 +75,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime
 export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The compute unit (CU) consumption configured for the task.
+   * The CU consumption configured for the task.
    * 
    * @example
    * 0.25
@@ -83,7 +83,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime
   cu?: string;
   /**
    * @remarks
-   * The image ID configured for the task.
+   * The ID of the image configured for task execution.
    * 
    * @example
    * i-xxxxxx
@@ -135,10 +135,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
    * @remarks
    * The business date.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -148,10 +145,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
    * @remarks
    * The creation time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -167,7 +161,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   createUser?: string;
   /**
    * @remarks
-   * The data source information associated with the instance.
+   * The information about the data source associated with the instance.
    */
   dataSource?: ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstancesDataSource;
   /**
@@ -180,13 +174,9 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   description?: string;
   /**
    * @remarks
-   * The project environment.
-   * 
-   * 
-   * 
-   * 
-   * - Prod: production.
-   * - Dev: development.
+   * The project environment. Valid values:
+   * - Prod: Production.
+   * - Dev: Development.
    * 
    * @example
    * Prod
@@ -194,12 +184,9 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   envType?: string;
   /**
    * @remarks
-   * The time when the instance finished running.
+   * The completion time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -217,10 +204,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
    * @remarks
    * The modification time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -228,7 +212,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the user who last modified the instance.
+   * The account ID of the user who modified the instance.
    * 
    * @example
    * 1000
@@ -244,7 +228,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   owner?: string;
   /**
    * @remarks
-   * The period number. Indicates which scheduling cycle of the day the task instance belongs to.
+   * The cycle sequence number. This indicates the cycle round of the task instance on the current day.
    * 
    * @example
    * 1
@@ -252,7 +236,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   periodNumber?: number;
   /**
    * @remarks
-   * The task running priority. Minimum value: 1. Maximum value: 8. A larger value indicates a higher priority. Default value: 1.
+   * The running priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
    * 
    * @example
    * 1
@@ -260,13 +244,9 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   priority?: number;
   /**
    * @remarks
-   * The project environment.
-   * 
-   * 
-   * 
-   * 
-   * - Prod: production.
-   * - Dev: development.
+   * The project environment. Valid values:
+   * - Prod: Production.
+   * - Dev: Development.
    * 
    * @example
    * Prod
@@ -284,10 +264,10 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   projectId?: number;
   /**
    * @remarks
-   * The rerun configuration of the node. Valid values:
-   * - AllDenied: The node cannot be rerun regardless of whether it fails or succeeds.
-   * - FailureAllowed: The node can be rerun only after it fails.
-   * - AllAllowed: The node can be rerun regardless of whether it fails or succeeds.
+   * The configuration that specifies whether the task can be rerun. Valid values:
+   * - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
+   * - FailureAllowed: The task can be rerun only if it fails.
+   * - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
    * 
    * @example
    * AllAllowed
@@ -295,7 +275,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   rerunMode?: string;
   /**
    * @remarks
-   * The current run number, starting from 1 by default.
+   * The current run count, starting at 1 by default.
    * 
    * @example
    * 1
@@ -303,22 +283,19 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   runNumber?: number;
   /**
    * @remarks
-   * The instance runtime information.
+   * The runtime information of the instance.
    */
   runtime?: ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime;
   /**
    * @remarks
-   * The runtime environment configuration, such as resource group information.
+   * The runtime environment configuration, such as the resource group information.
    */
   runtimeResource?: ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntimeResource;
   /**
    * @remarks
-   * The time when the instance started running.
+   * The start time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -326,24 +303,15 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   startedTime?: number;
   /**
    * @remarks
-   * The instance running status.
-   * 
-   * 
-   * 
-   * 
-   * Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - NotRun: not run.
-   * - Running: running.
-   * - WaitTime: waiting for TriggerTime.
-   * - CheckingCondition: checking branch conditions.
-   * - WaitResource: waiting for resources.
-   * - Failure: execution failed.
-   * - Success: execution succeeded.
-   * - Checking: submitted for data quality checking.
+   * The running status of the instance. Valid values:
+   * - NotRun: Not run.
+   * - Running: Running.
+   * - WaitTime: Waiting for the trigger time.
+   * - CheckingCondition: Checking branch conditions.
+   * - WaitResource: Waiting for resources.
+   * - Failure: Execution failed.
+   * - Success: Execution succeeded.
+   * - Checking: Submitted for data quality check.
    * 
    * @example
    * Success
@@ -351,18 +319,9 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   status?: string;
   /**
    * @remarks
-   * The dependency type.
-   * 
-   * 
-   * 
-   * 
-   * Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Normal: same-cycle dependency.
-   * - CrossCycle: cross-cycle dependency.
+   * The dependency type. Valid values:
+   * - Normal: Same-cycle dependency.
+   * - CrossCycle: Cross-cycle dependency.
    * 
    * @example
    * Normal
@@ -394,12 +353,9 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   taskType?: string;
   /**
    * @remarks
-   * The timeout period for task execution, in seconds.
+   * The task execution timeout, in seconds.
    * 
-   * 
-   * 
-   * 
-   * Note: The scheduling system rounds the configured value to whole hours.
+   * The scheduling system rounds the configured value to a whole number of hours.
    * 
    * @example
    * 3600
@@ -407,12 +363,10 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   timeout?: number;
   /**
    * @remarks
-   * The run mode when the instance is triggered. This parameter takes effect when TriggerType is set to Scheduler.
-   * 
-   * Valid values:
-   * - Pause: paused
-   * - Skip: dry run
-   * - Normal: normal execution
+   * The running mode at the time of triggering. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
+   * - Pause: Paused.
+   * - Skip: Dry run.
+   * - Normal: Normal execution.
    * 
    * @example
    * Normal
@@ -422,10 +376,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
    * @remarks
    * The scheduled trigger time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -433,18 +384,9 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   triggerTime?: number;
   /**
    * @remarks
-   * The trigger type.
-   * 
-   * 
-   * 
-   * 
-   * Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Scheduler: triggered by a scheduling cycle.
-   * - Manual: triggered manually.
+   * The trigger type. Valid values:
+   * - Scheduler: Triggered by a scheduling cycle.
+   * - Manual: Triggered manually.
    * 
    * @example
    * Scheduler
@@ -452,7 +394,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   triggerType?: string;
   /**
    * @remarks
-   * The ID of the workflow to which the instance belongs.
+   * The ID of the workflow to which the task belongs.
    * 
    * @example
    * 1234
@@ -460,7 +402,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   workflowId?: number;
   /**
    * @remarks
-   * The ID of the workflow instance to which the instance belongs.
+   * The ID of the workflow instance to which the task belongs.
    * 
    * @example
    * 1234
@@ -468,22 +410,13 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   workflowInstanceId?: number;
   /**
    * @remarks
-   * The type of the workflow instance to which the instance belongs.
-   * 
-   * 
-   * 
-   * 
-   * Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - SmokeTest: test.
-   * - SupplementData: data backfill.
-   * - Manual: manual.
-   * - ManualWorkflow: manual workflow.
-   * - Normal: scheduled run.
-   * - ManualFlow: manually executed business workflow.
+   * The type of the workflow instance to which the task belongs. Valid values:
+   * - SmokeTest: Test.
+   * - SupplementData: Data backfill.
+   * - Manual: Manual.
+   * - ManualWorkflow: Manual workflow.
+   * - Normal: Periodic scheduling.
+   * - ManualFlow: Manually executed business flow.
    * 
    * @example
    * Normal
@@ -491,7 +424,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
   workflowInstanceType?: string;
   /**
    * @remarks
-   * The name of the workflow to which the instance belongs.
+   * The name of the workflow to which the task belongs.
    * 
    * @example
    * Test workflow
@@ -596,7 +529,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances extend
 export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstancesTaskInstanceDataSource extends $dara.Model {
   /**
    * @remarks
-   * The data source name.
+   * The name of the data source.
    * 
    * @example
    * mysql_test
@@ -626,7 +559,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
 export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstancesTaskInstanceRuntime extends $dara.Model {
   /**
    * @remarks
-   * The machine on which the task runs.
+   * The execution machine.
    * 
    * @example
    * cn-shanghai.1.2
@@ -634,7 +567,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   gateway?: string;
   /**
    * @remarks
-   * The unique run ID.
+   * The unique ID of the run.
    * 
    * @example
    * T3_123
@@ -666,7 +599,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
 export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstancesTaskInstanceRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The compute unit (CU) consumption configured for the task.
+   * The CU consumption configured for the task.
    * 
    * @example
    * 0.25
@@ -674,7 +607,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   cu?: string;
   /**
    * @remarks
-   * The image ID configured for the task.
+   * The ID of the image configured for task execution.
    * 
    * @example
    * i-xxxxxx
@@ -726,10 +659,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
    * @remarks
    * The business date.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -739,10 +669,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
    * @remarks
    * The creation time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -758,7 +685,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   createUser?: string;
   /**
    * @remarks
-   * The data source information associated with the instance.
+   * The information about the data source associated with the instance.
    */
   dataSource?: ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstancesTaskInstanceDataSource;
   /**
@@ -771,13 +698,9 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   description?: string;
   /**
    * @remarks
-   * The environment of the target data source. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Dev: development environment.
-   * - Prod: production environment.
+   * The environment to which the destination data source belongs. Valid values:
+   * - Dev: Development environment.
+   * - Prod: Production environment.
    * 
    * @example
    * Prod
@@ -785,12 +708,9 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   envType?: string;
   /**
    * @remarks
-   * The time when the instance finished running.
+   * The completion time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -808,10 +728,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
    * @remarks
    * The modification time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -819,7 +736,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the user who last modified the instance.
+   * The account ID of the user who modified the instance.
    * 
    * @example
    * 1000
@@ -835,7 +752,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   owner?: string;
   /**
    * @remarks
-   * The period number. Indicates which scheduling cycle of the day the task instance belongs to.
+   * The cycle sequence number. This indicates the cycle round of the task instance on the current day.
    * 
    * @example
    * 1
@@ -843,7 +760,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   periodNumber?: number;
   /**
    * @remarks
-   * The task running priority. Minimum value: 1. Maximum value: 8. A larger value indicates a higher priority. Default value: 1.
+   * The running priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
    * 
    * @example
    * 1
@@ -867,7 +784,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   rerunMode?: string;
   /**
    * @remarks
-   * The current run number, starting from 1 by default.
+   * The current run count, starting at 1 by default.
    * 
    * @example
    * 1
@@ -875,22 +792,19 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   runNumber?: number;
   /**
    * @remarks
-   * The instance runtime information.
+   * The runtime information of the instance.
    */
   runtime?: ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstancesTaskInstanceRuntime;
   /**
    * @remarks
-   * The runtime environment configuration, such as resource group information.
+   * The runtime environment configuration, such as the resource group information.
    */
   runtimeResource?: ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstancesTaskInstanceRuntimeResource;
   /**
    * @remarks
-   * The time when the instance started running.
+   * The start time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -898,25 +812,16 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   startedTime?: number;
   /**
    * @remarks
-   * The instance running status.
-   * 
-   * 
-   * 
-   * 
-   * Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - NotRun: not run.
-   * - Running: running.
-   * - WaitTime: waiting for TriggerTime.
-   * - CheckingCondition: checking branch conditions.
-   * - WaitResource: waiting for resources.
-   * - Failure: execution failed.
-   * - Success: execution succeeded.
-   * - Checking: submitted for data quality checking.
-   * - WaitTrigger: waiting for an external trigger. Trigger-based nodes enter this state after the waiting period.
+   * The status of the instance. Valid values:
+   * - NotRun: Not run.
+   * - Running: Running.
+   * - WaitTime: Waiting for the trigger time.
+   * - CheckingCondition: Checking branch conditions.
+   * - WaitResource: Waiting for resources.
+   * - Failure: Execution failed.
+   * - Success: Execution succeeded.
+   * - Checking: Submitted for data quality check.
+   * - WaitTrigger: Waiting for an external trigger. A trigger node changes to this status after the waiting period ends.
    * 
    * @example
    * Success
@@ -948,12 +853,9 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   taskType?: string;
   /**
    * @remarks
-   * The timeout period for task execution, in seconds.
+   * The task execution timeout, in seconds.
    * 
-   * 
-   * 
-   * 
-   * Note: The scheduling system rounds the configured value to whole hours.
+   * The scheduling system rounds the configured value to a whole number of hours.
    * 
    * @example
    * 3600
@@ -961,12 +863,10 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   timeout?: number;
   /**
    * @remarks
-   * The run mode when the instance is triggered. This parameter takes effect when TriggerType is set to Scheduler.
-   * 
-   * Valid values:
-   * - Pause: paused.
-   * - Skip: dry run.
-   * - Normal: normal run.
+   * The running mode at the time of triggering. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
+   * - Pause: Paused.
+   * - Skip: Dry run.
+   * - Normal: Normal execution.
    * 
    * @example
    * Normal
@@ -976,10 +876,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
    * @remarks
    * The scheduled trigger time.
    * 
-   * 
-   * 
-   * 
-   * The value is a 13-digit number, for example, 1710239005403.
+   * The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -987,18 +884,9 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   triggerTime?: number;
   /**
    * @remarks
-   * The trigger type.
-   * 
-   * 
-   * 
-   * 
-   * Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Scheduler: triggered by a scheduling cycle.
-   * - Manual: triggered manually.
+   * The trigger type. Valid values:
+   * - Scheduler: Triggered by a scheduling cycle.
+   * - Manual: Triggered manually.
    * 
    * @example
    * Scheduler
@@ -1006,7 +894,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   triggerType?: string;
   /**
    * @remarks
-   * The ID of the workflow to which the instance belongs.
+   * The ID of the workflow to which the task belongs.
    * 
    * @example
    * 1234
@@ -1014,7 +902,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   workflowId?: number;
   /**
    * @remarks
-   * The ID of the workflow instance to which the instance belongs.
+   * The ID of the workflow instance to which the task belongs.
    * 
    * @example
    * 1234
@@ -1022,21 +910,12 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   workflowInstanceId?: number;
   /**
    * @remarks
-   * The type of the workflow instance to which the instance belongs.
-   * 
-   * 
-   * 
-   * 
-   * Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Normal: scheduled run.
-   * - Manual: manual task.
-   * - SmokeTest: test.
-   * - SupplementData: data backfill.
-   * - ManualWorkflow: manual workflow.
+   * The type of the workflow instance to which the task belongs. Valid values:
+   * - Normal: Periodic scheduling.
+   * - Manual: Manual task.
+   * - SmokeTest: Test.
+   * - SupplementData: Data backfill.
+   * - ManualWorkflow: Manual workflow.
    * 
    * @example
    * Normal
@@ -1044,7 +923,7 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
   workflowInstanceType?: string;
   /**
    * @remarks
-   * The name of the workflow to which the instance belongs.
+   * The name of the workflow to which the task belongs.
    * 
    * @example
    * Test workflow
@@ -1145,18 +1024,9 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstance
 export class ListUpstreamTaskInstancesResponseBodyPagingInfoUpstreamTaskInstances extends $dara.Model {
   /**
    * @remarks
-   * The dependency type.
-   * 
-   * 
-   * 
-   * 
-   * Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Normal: same-cycle dependency.
-   * - CrossCycle: cross-cycle dependency.
+   * The dependency type. Valid values:
+   * - Normal: Same-cycle dependency.
+   * - CrossCycle: Cross-cycle dependency.
    * 
    * @example
    * Normal
@@ -1212,12 +1082,12 @@ export class ListUpstreamTaskInstancesResponseBodyPagingInfo extends $dara.Model
   pageSize?: number;
   /**
    * @remarks
-   * **[Deprecated]** The list of task instances. This field is deprecated. Use UpstreamTaskInstances instead.
+   * **[Deprecated]** The list of task instances. Use UpstreamTaskInstances instead.
    */
   taskInstances?: ListUpstreamTaskInstancesResponseBodyPagingInfoTaskInstances[];
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 100
@@ -1271,7 +1141,7 @@ export class ListUpstreamTaskInstancesResponseBody extends $dara.Model {
   pagingInfo?: ListUpstreamTaskInstancesResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID, which is used to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A17XXXX

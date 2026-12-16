@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDataQualityTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the custom rule template.
+   * The ID of the custom rule template. You can obtain the ID from the `PageInfo.DataQualityTemplates[].Id` parameter in the response of the [ListDataQualityTemplates](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityTemplates) operation.
    * 
    * @example
    * USER_DEFINED:2001
@@ -29,16 +29,12 @@ export class UpdateDataQualityTemplateRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * Detailed configuration Spec code of the rule template. For more information, see [Data quality Spec configuration description](~2963394~).
+   * The rule template configuration, passed as a string in YAML format. For more information about the configuration items, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
    * 
    * @example
-   * {
-   *     "assertion": "anomaly detection fro id_not_null_cnt",
-   *     "id_not_null_cnt": {
-   *         "query": "SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \\"$[yyyymmdd-1]\\";"
-   *     },
-   *     "identity": "819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a"
-   * }
+   * name: Order table row count check
+   * catalog: Data quality/Completeness
+   * assertion: "row_count > 0"
    */
   spec?: string;
   static names(): { [key: string]: string } {

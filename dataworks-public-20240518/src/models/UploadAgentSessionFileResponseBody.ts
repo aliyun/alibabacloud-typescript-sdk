@@ -65,7 +65,7 @@ export class UploadAgentSessionFileResponseBodyJsonRpcResponseError extends $dar
 export class UploadAgentSessionFileResponseBodyJsonRpcResponseResultSignature extends $dara.Model {
   /**
    * @remarks
-   * The expiration time of the current upload signature in ISO 8601 UTC string format. The trailing Z indicates UTC, and fractional seconds may be included. The signature is valid for 5 minutes. Signature expiration does not indicate that the staged object has been deleted.
+   * The expiration time of the current upload signature, represented as an ISO 8601 UTC string. The trailing Z indicates UTC, and fractional seconds may be included. The signature is valid for 5 minutes. Signature expiration does not indicate that the staged object is deleted.
    * 
    * @example
    * 2026-11-12T09:46:33.477365753Z
@@ -73,7 +73,7 @@ export class UploadAgentSessionFileResponseBodyJsonRpcResponseResultSignature ex
   expiresAt?: string;
   /**
    * @remarks
-   * All signed request headers that must be included in the PUT request. The names and values must be used exactly as provided. This includes Content-Type, Content-MD5, Content-Length, x-oss-object-acl, and x-oss-forbid-overwrite.
+   * All signed request headers that must be included in the PUT request. The names and values must be used exactly as returned. This includes Content-Type, Content-MD5, Content-Length, x-oss-object-acl, and x-oss-forbid-overwrite.
    * 
    * @example
    * {"Content-Type":"application/octet-stream","Content-MD5":"sZRqySSS0jR8YjW00mERhA==","Content-Length":"6","x-oss-object-acl":"private","x-oss-forbid-overwrite":"true"}
@@ -81,7 +81,7 @@ export class UploadAgentSessionFileResponseBodyJsonRpcResponseResultSignature ex
   headers?: { [key: string]: string };
   /**
    * @remarks
-   * The complete signed HTTPS PUT URL returned by prepare, which must be used exactly as provided for the upload. The example displayed for this field does not contain a valid signature. The actual request must use the complete signed URL returned by the current prepare call.
+   * The complete signed HTTPS PUT URL returned by the prepare stage. It must be used exactly as returned for the upload. The example displayed for this field does not contain a valid signature. For actual requests, use the value returned in the current call.
    * 
    * @example
    * https://attachments.example.test/signed
@@ -118,7 +118,7 @@ export class UploadAgentSessionFileResponseBodyJsonRpcResponseResultSignature ex
 export class UploadAgentSessionFileResponseBodyJsonRpcResponseResult extends $dara.Model {
   /**
    * @remarks
-   * The attachment identifier.
+   * The ID of the attachment.
    * 
    * @example
    * bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
@@ -134,7 +134,7 @@ export class UploadAgentSessionFileResponseBodyJsonRpcResponseResult extends $da
   name?: string;
   /**
    * @remarks
-   * The relative path in the session working directory.
+   * The relative path in the working directory of the session.
    * 
    * @example
    * upload/session_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.csv
@@ -142,12 +142,12 @@ export class UploadAgentSessionFileResponseBodyJsonRpcResponseResult extends $da
   relativePath?: string;
   /**
    * @remarks
-   * The time-limited object storage signature returned by prepare.
+   * The time-limited Object Storage Service (OSS) signature returned by the prepare stage.
    */
   signature?: UploadAgentSessionFileResponseBodyJsonRpcResponseResultSignature;
   /**
    * @remarks
-   * The number of file bytes saved in the instance.
+   * The number of bytes of the file saved in the instance.
    * 
    * @example
    * 6
@@ -155,7 +155,7 @@ export class UploadAgentSessionFileResponseBodyJsonRpcResponseResult extends $da
   size?: number;
   /**
    * @remarks
-   * The staged upload identifier issued by prepare.
+   * The staged upload ID issued by the prepare stage.
    * 
    * @example
    * bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
@@ -198,12 +198,12 @@ export class UploadAgentSessionFileResponseBodyJsonRpcResponseResult extends $da
 export class UploadAgentSessionFileResponseBodyJsonRpcResponse extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC fault message. This field is not returned on success.
+   * The JSON-RPC fault message. This field is not returned upon success.
    */
   error?: UploadAgentSessionFileResponseBodyJsonRpcResponseError;
   /**
    * @remarks
-   * The JSON-RPC correlation identifier for the current request, which is passed by the caller and returned as is.
+   * The JSON-RPC correlation ID for the current request. It is passed by the caller and returned exactly as passed.
    * 
    * @example
    * attachment-rpc-001
@@ -219,12 +219,12 @@ export class UploadAgentSessionFileResponseBodyJsonRpcResponse extends $dara.Mod
   jsonrpc?: string;
   /**
    * @remarks
-   * Issues the staged upload URL or returns the attachment information after writing to the instance.
+   * Issues a staged upload URL or returns the attachment information after the file is written to the instance.
    */
   result?: UploadAgentSessionFileResponseBodyJsonRpcResponseResult;
   /**
    * @remarks
-   * The response time as a UNIX timestamp in milliseconds.
+   * The response time, represented as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1789549200000
@@ -268,7 +268,7 @@ export class UploadAgentSessionFileResponseBodyJsonRpcResponse extends $dara.Mod
 export class UploadAgentSessionFileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC response. Returns Result on success and Error on protocol errors.
+   * The JSON-RPC response. Returns Result upon success and Error upon a protocol error.
    */
   jsonRpcResponse?: UploadAgentSessionFileResponseBodyJsonRpcResponse;
   /**

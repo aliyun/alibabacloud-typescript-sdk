@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfigsRolesUserInfo extends $dara.Model {
   /**
    * @remarks
-   * The temporary access key ID used for credential injection.
+   * The temporary AccessKey ID used for credential injection.
    * 
    * @example
    * STS.N*********7
@@ -153,7 +153,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConf
   roles?: ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfigsRoles[];
   /**
    * @remarks
-   * The type of the credential configuration. Valid values:
+   * The credential configuration type. Valid values:
    * - Role: single role assumption
    * - RoleChain: role chain assumption
    * 
@@ -192,7 +192,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConf
 export class ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfig extends $dara.Model {
   /**
    * @remarks
-   * The environment variable key for the role.
+   * The key of the environment variable role.
    * 
    * @example
    * 0
@@ -205,7 +205,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConf
   configs?: ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfigs[];
   /**
    * @remarks
-   * Specifies whether credential injection is enabled.
+   * Specifies whether to enable credential injection.
    */
   enable?: boolean;
   static names(): { [key: string]: string } {
@@ -239,7 +239,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConf
 export class ListServerIdeInstancesResponseBodyPagingInfoInstancesDatasets extends $dara.Model {
   /**
    * @remarks
-   * The custom mount properties of the dataset. The content is passed as mount options.
+   * The custom mount attributes of the dataset. The content is passed as mount options.
    * 
    * @example
    * {"fs.oss.download.thread.concurrency":"10"}
@@ -247,7 +247,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesDatasets exten
   extOptions?: string;
   /**
    * @remarks
-   * The identifier of the dataset.
+   * The dataset identifier.
    * 
    * @example
    * d-vsqjvs****rp5l206u
@@ -263,7 +263,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesDatasets exten
   mountPath?: string;
   /**
    * @remarks
-   * Specifies whether the dataset is mounted in read-only mode.
+   * Specifies whether to mount the dataset in read-only mode.
    */
   readOnly?: boolean;
   /**
@@ -276,7 +276,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesDatasets exten
   uri?: string;
   /**
    * @remarks
-   * The version number of the dataset.
+   * The dataset version number.
    * 
    * @example
    * 1
@@ -337,7 +337,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpcForward
   eipAllocationId?: string;
   /**
    * @remarks
-   * Specifies whether the port forwarding configuration is enabled.
+   * Specifies whether to enable the port forwarding configuration.
    */
   enable?: boolean;
   /**
@@ -366,7 +366,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpcForward
   name?: string;
   /**
    * @remarks
-   * The ID of the NAT gateway.
+   * The NAT gateway ID.
    * 
    * @example
    * ngw-bp1****
@@ -428,7 +428,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpc extend
   forwardInfos?: ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpcForwardInfos[];
   /**
    * @remarks
-   * The ID of the security group.
+   * The security group ID.
    * 
    * @example
    * sg-bp1****
@@ -436,7 +436,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpc extend
   securityGroupId?: string;
   /**
    * @remarks
-   * The ID of the vSwitch.
+   * The vSwitch ID.
    * 
    * @example
    * vsw-bp1****
@@ -444,7 +444,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpc extend
   vSwitchId?: string;
   /**
    * @remarks
-   * The ID of the VPC.
+   * The VPC ID.
    * 
    * @example
    * vpc-bp1****
@@ -565,7 +565,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfoInstances extends $dara
   ownerId?: string;
   /**
    * @remarks
-   * The ID of the DataWorks workspace.
+   * The DataWorks workspace ID.
    * 
    * @example
    * 10000
@@ -696,7 +696,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -704,7 +704,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries that meet the query conditions.
+   * The total number of entries that meet the conditions.
    * 
    * @example
    * 3
@@ -743,7 +743,7 @@ export class ListServerIdeInstancesResponseBodyPagingInfo extends $dara.Model {
 export class ListServerIdeInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries used for this response.
+   * The maximum number of entries returned in the current response.
    * 
    * @example
    * 20
@@ -764,7 +764,7 @@ export class ListServerIdeInstancesResponseBody extends $dara.Model {
   pagingInfo?: ListServerIdeInstancesResponseBodyPagingInfo;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * E7D55162-4489-1619-AAF5-3F97D5FCA948

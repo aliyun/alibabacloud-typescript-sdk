@@ -13,7 +13,7 @@ export class ListCrossProjectDeploymentEnvironmentsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of items per page.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class ListCrossProjectDeploymentEnvironmentsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The project workspace ID.
+   * The workspace ID.
    * 
    * This parameter is required.
    * 

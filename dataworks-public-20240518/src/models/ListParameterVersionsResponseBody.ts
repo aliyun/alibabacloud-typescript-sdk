@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListParameterVersionsResponseBodyPagingInfoParameterVersionProperties extends $dara.Model {
   /**
    * @remarks
-   * The environment type. Valid values:
-   * 
-   * - `Prod`: production environment
-   * 
-   * - `Dev`: development environment
+   * The project environment. Valid values:
+   * - Prod: production.
+   * - Dev: development.
    * 
    * @example
    * Prod
@@ -49,7 +47,7 @@ export class ListParameterVersionsResponseBodyPagingInfoParameterVersionProperti
 export class ListParameterVersionsResponseBodyPagingInfoParameterVersion extends $dara.Model {
   /**
    * @remarks
-   * The creation time.
+   * The time when the parameter was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1640000000000
@@ -57,7 +55,7 @@ export class ListParameterVersionsResponseBodyPagingInfoParameterVersion extends
   createTime?: number;
   /**
    * @remarks
-   * The ID of the creator.
+   * The user who created the parameter.
    * 
    * @example
    * 123456789
@@ -65,10 +63,10 @@ export class ListParameterVersionsResponseBodyPagingInfoParameterVersion extends
   createUser?: string;
   /**
    * @remarks
-   * The parameter description.
+   * The description.
    * 
    * @example
-   * This is a test parameter.
+   * This is a test parameter
    */
   description?: string;
   /**
@@ -81,7 +79,7 @@ export class ListParameterVersionsResponseBodyPagingInfoParameterVersion extends
   id?: number;
   /**
    * @remarks
-   * The modification time.
+   * The time when the parameter settings of this version were updated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1640000000000
@@ -89,7 +87,7 @@ export class ListParameterVersionsResponseBodyPagingInfoParameterVersion extends
   modifyTime?: number;
   /**
    * @remarks
-   * The ID of the modifier.
+   * The user who updated the parameter.
    * 
    * @example
    * 123456789
@@ -105,7 +103,7 @@ export class ListParameterVersionsResponseBodyPagingInfoParameterVersion extends
   name?: string;
   /**
    * @remarks
-   * The ID of the owner.
+   * The owner.
    * 
    * @example
    * 123456789
@@ -121,12 +119,12 @@ export class ListParameterVersionsResponseBodyPagingInfoParameterVersion extends
   projectId?: number;
   /**
    * @remarks
-   * The environment-specific configurations of the parameter value.
+   * The parameter value configurations.
    */
   properties?: ListParameterVersionsResponseBodyPagingInfoParameterVersionProperties[];
   /**
    * @remarks
-   * The scope of the parameter.
+   * The parameter scope.
    * 
    * @example
    * Project
@@ -134,13 +132,10 @@ export class ListParameterVersionsResponseBodyPagingInfoParameterVersion extends
   scope?: string;
   /**
    * @remarks
-   * The type of the parameter. Valid values:
-   * 
-   * - `PlainConstant`: a plaintext constant.
-   * 
-   * - `SecretConstant`: a secret constant.
-   * 
-   * - `Variable`: a variable.
+   * The parameter type. Valid values:
+   * - PlainConstant: plaintext constant.
+   * - SecretConstant: ciphertext constant.
+   * - Variable: variable.
    * 
    * @example
    * PlainConstant
@@ -213,7 +208,7 @@ export class ListParameterVersionsResponseBodyPagingInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries returned per page.
    * 
    * @example
    * 20
@@ -221,12 +216,12 @@ export class ListParameterVersionsResponseBodyPagingInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The list of parameter versions.
+   * The list of parameter versions. Each item contains the parameter settings of the version. You can obtain the target version number required for a rollback from the `Version` field.
    */
   parameterVersion?: ListParameterVersionsResponseBodyPagingInfoParameterVersion[];
   /**
    * @remarks
-   * The total count.
+   * The total number of versions for the parameter.
    * 
    * @example
    * 10
@@ -265,7 +260,7 @@ export class ListParameterVersionsResponseBodyPagingInfo extends $dara.Model {
 export class ListParameterVersionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination information.
+   * The response data.
    */
   pagingInfo?: ListParameterVersionsResponseBodyPagingInfo;
   /**

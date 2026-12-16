@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDataQualityScanShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The compute engine used during execution. If it\\"s not specified, the data source connection defined in the Spec will be used.
+   * The compute engine used when the data quality scan runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.
    */
   computeResourceShrink?: string;
   /**
    * @remarks
-   * Description of the data quality monitor.
+   * The description of the data quality scan.
    * 
    * @example
    * Daily data quality scanning of ods tables.
@@ -18,12 +18,12 @@ export class UpdateDataQualityScanShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The hook configuration after the data quality monitor stops.
+   * The hook configurations that take effect after the data quality scan finishes running.
    */
   hooksShrink?: string;
   /**
    * @remarks
-   * The ID of the data quality monitor.
+   * The ID of the data quality scan. You can obtain the ID from the `PageInfo.DataQualityScans[].Id` parameter returned by the [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans) operation.
    * 
    * @example
    * 10001
@@ -31,7 +31,7 @@ export class UpdateDataQualityScanShrinkRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The name of the data quality monitor.
+   * The name of the data quality scan.
    * 
    * @example
    * data_quality_scan_001
@@ -39,7 +39,7 @@ export class UpdateDataQualityScanShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The user ID of the owner of the data quality monitor.
+   * The user ID of the owner of the data quality scan.
    * 
    * @example
    * 231263586109857423
@@ -47,12 +47,12 @@ export class UpdateDataQualityScanShrinkRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The definition of execution parameters for the data quality monitor.
+   * The execution parameters defined for the data quality scan.
    */
   parametersShrink?: string;
   /**
    * @remarks
-   * The ID of the DataWorks workspace where the data quality monitor resides. You can obtain the workspace ID by calling the [ListProjects](https://help.aliyun.com/document_detail/2852607.html) operation.
+   * The ID of the DataWorks workspace to which the data quality scan belongs. You can call the [ListProjects](https://help.aliyun.com/document_detail/2852607.html) operation to obtain the workspace ID.
    * 
    * @example
    * 101
@@ -60,12 +60,12 @@ export class UpdateDataQualityScanShrinkRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The resource group used during the execution of the data quality monitor.
+   * The resource group used when the data quality scan runs.
    */
   runtimeResourceShrink?: string;
   /**
    * @remarks
-   * The Spec code of the data quality monitoring content. For more information, see [Data quality Spec configuration description](https://help.aliyun.com/document_detail/2963394.html).
+   * The spec code of the data quality scan. This parameter is required. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
    * 
    * @example
    * {
@@ -98,7 +98,7 @@ export class UpdateDataQualityScanShrinkRequest extends $dara.Model {
   spec?: string;
   /**
    * @remarks
-   * Trigger settings for the data quality monitor.
+   * The trigger settings for the data quality scan.
    */
   triggerShrink?: string;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateParameterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The parameter ID.
+   * The ID of the created parameter. You can pass this ID to [GetParameter](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetParameter) to query the parameter details.
    * 
    * @example
    * 123

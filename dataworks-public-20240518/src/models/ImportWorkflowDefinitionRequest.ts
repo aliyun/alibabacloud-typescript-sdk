@@ -104,7 +104,7 @@ export class ImportWorkflowDefinitionRequest extends $dara.Model {
    *                             "runtime": {
    *                                 "command": "ODPS_SQL"
    *                             },
-   *                             "content": "select now();\\n"
+   *                             "content": "select now();\n"
    *                         },
    *                         "trigger": {
    *                             "type": "Scheduler",
@@ -139,7 +139,7 @@ export class ImportWorkflowDefinitionRequest extends $dara.Model {
    *                             "runtime": {
    *                                 "command": "ODPS_SQL"
    *                             },
-   *                             "content": "select now();\\n select 1;"
+   *                             "content": "select now();\n select 1;"
    *                         },
    *                         "trigger": {
    *                             "type": "Scheduler",

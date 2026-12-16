@@ -13,10 +13,7 @@ export class CreateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo 
   id?: string;
   /**
    * @remarks
-   * The user type. Valid values:
-   * - customer: Alibaba Cloud account.
-   * - sub: RAM user.
-   * - AssumedRoleUser: RAM role.
+   * The user type. Valid values: customer (Alibaba Cloud account), sub (RAM user), and AssumedRoleUser (RAM role).
    * 
    * @example
    * sub
@@ -48,7 +45,7 @@ export class CreateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo 
 export class CreateServerIdeInstanceRequestCredentialConfigConfigsRoles extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the principal that owns the role to be assumed.
+   * The Alibaba Cloud account ID of the entity to which the assumed role belongs.
    * 
    * @example
    * 123456789012****
@@ -72,9 +69,7 @@ export class CreateServerIdeInstanceRequestCredentialConfigConfigsRoles extends 
   roleArn?: string;
   /**
    * @remarks
-   * The role assumption type. Valid values:
-   * - service: assumed by a service.
-   * - user: assumed by a user.
+   * The role assumption type. Valid values: service (assumed by a service) and user (assumed by a user).
    * 
    * @example
    * service
@@ -82,7 +77,7 @@ export class CreateServerIdeInstanceRequestCredentialConfigConfigsRoles extends 
   roleType?: string;
   /**
    * @remarks
-   * The information about the proxied user.
+   * The information of the proxied user.
    */
   userInfo?: CreateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo;
   static names(): { [key: string]: string } {
@@ -128,14 +123,12 @@ export class CreateServerIdeInstanceRequestCredentialConfigConfigs extends $dara
   key?: string;
   /**
    * @remarks
-   * The list of roles in the credential configuration.
+   * The roles in the credential configuration.
    */
   roles?: CreateServerIdeInstanceRequestCredentialConfigConfigsRoles[];
   /**
    * @remarks
-   * The credential configuration type. Valid values:
-   * - Role: single role assumption.
-   * - RoleChain: role chain assumption.
+   * The credential configuration type. Valid values: Role (single role assumption) and RoleChain (role chain assumption).
    * 
    * @example
    * RoleChain
@@ -172,7 +165,7 @@ export class CreateServerIdeInstanceRequestCredentialConfigConfigs extends $dara
 export class CreateServerIdeInstanceRequestCredentialConfig extends $dara.Model {
   /**
    * @remarks
-   * The environment variable role key.
+   * The key of the environment variable role.
    * 
    * @example
    * 0
@@ -180,7 +173,7 @@ export class CreateServerIdeInstanceRequestCredentialConfig extends $dara.Model 
   aliyunEnvRoleKey?: string;
   /**
    * @remarks
-   * The list of credential configurations.
+   * The credential configurations.
    */
   configs?: CreateServerIdeInstanceRequestCredentialConfigConfigs[];
   /**
@@ -254,7 +247,7 @@ export class CreateServerIdeInstanceRequestDatasets extends $dara.Model {
   readOnly?: boolean;
   /**
    * @remarks
-   * The URI of the storage service directory for direct mounting.
+   * The URI of the storage service directory used for direct mounting.
    * 
    * @example
    * oss://example-bucket/data/
@@ -302,7 +295,7 @@ export class CreateServerIdeInstanceRequestDatasets extends $dara.Model {
 export class CreateServerIdeInstanceRequestUserCommandOnStart extends $dara.Model {
   /**
    * @remarks
-   * The command content to be executed after the instance starts. The maximum length is 1024 characters.
+   * The command to run after the instance starts. The command can be up to 1,024 characters long.
    * 
    * @example
    * echo "serveride ready"
@@ -332,7 +325,7 @@ export class CreateServerIdeInstanceRequestUserCommandOnStart extends $dara.Mode
 export class CreateServerIdeInstanceRequestUserCommand extends $dara.Model {
   /**
    * @remarks
-   * The command configuration to be executed after the instance starts.
+   * The configuration for the command to run after the instance starts.
    */
   onStart?: CreateServerIdeInstanceRequestUserCommandOnStart;
   static names(): { [key: string]: string } {
@@ -362,12 +355,12 @@ export class CreateServerIdeInstanceRequestUserCommand extends $dara.Model {
 export class CreateServerIdeInstanceRequestUserVpcForwardInfos extends $dara.Model {
   /**
    * @remarks
-   * The list of access types.
+   * The access types.
    */
   accessType?: string[];
   /**
    * @remarks
-   * The name of the target container.
+   * The name of the destination container.
    * 
    * @example
    * dsw-notebook
@@ -375,7 +368,7 @@ export class CreateServerIdeInstanceRequestUserVpcForwardInfos extends $dara.Mod
   containerName?: string;
   /**
    * @remarks
-   * The instance ID of the public Elastic IP Address (EIP).
+   * The instance ID of the elastic IP address (EIP).
    * 
    * @example
    * eip-bp1****
@@ -383,7 +376,7 @@ export class CreateServerIdeInstanceRequestUserVpcForwardInfos extends $dara.Mod
   eipAllocationId?: string;
   /**
    * @remarks
-   * Specifies whether to enable this port forwarding configuration.
+   * Specifies whether to enable the port forwarding configuration.
    * 
    * @example
    * true
@@ -399,7 +392,7 @@ export class CreateServerIdeInstanceRequestUserVpcForwardInfos extends $dara.Mod
   externalPort?: string;
   /**
    * @remarks
-   * The target port in the instance container.
+   * The destination port in the instance container.
    * 
    * @example
    * 22
@@ -472,7 +465,7 @@ export class CreateServerIdeInstanceRequestUserVpcForwardInfos extends $dara.Mod
 export class CreateServerIdeInstanceRequestUserVpc extends $dara.Model {
   /**
    * @remarks
-   * The list of port forwarding configurations.
+   * The port forwarding configurations.
    */
   forwardInfos?: CreateServerIdeInstanceRequestUserVpcForwardInfos[];
   /**
@@ -532,12 +525,12 @@ export class CreateServerIdeInstanceRequestUserVpc extends $dara.Model {
 export class CreateServerIdeInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+   * The credential injection configuration of the instance. After this feature is enabled, you can use the default Resource Access Management (RAM) role chain or specify a custom RAM role.
    */
   credentialConfig?: CreateServerIdeInstanceRequestCredentialConfig;
   /**
    * @remarks
-   * The number of CUs used by the instance.
+   * The number of compute units (CUs) used by the instance.
    * 
    * @example
    * 10
@@ -545,12 +538,12 @@ export class CreateServerIdeInstanceRequest extends $dara.Model {
   cu?: number;
   /**
    * @remarks
-   * The list of datasets mounted to the instance.
+   * The datasets mounted to the instance.
    */
   datasets?: CreateServerIdeInstanceRequestDatasets[];
   /**
    * @remarks
-   * The image ID. You can call ListServerIdeImages to obtain the image ID.
+   * The image ID. You can call the ListServerIdeImages operation to obtain the image ID.
    * 
    * @example
    * System_serveride_notebook_20240822
@@ -558,7 +551,7 @@ export class CreateServerIdeInstanceRequest extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The image URL. This parameter is required when you use a non-official DataWorks image.
+   * The image URL. Specify this parameter when you use an image other than an official DataWorks image.
    * 
    * @example
    * registry.cn-hangzhou.aliyuncs.com/example/serveride:latest
@@ -576,7 +569,7 @@ export class CreateServerIdeInstanceRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the user who owns the instance. If this parameter is not specified, the current caller is used by default.
+   * The Alibaba Cloud account ID of the instance owner. If omitted, the default is the account ID of the current caller.
    * 
    * @example
    * 20933221576142****
@@ -594,7 +587,7 @@ export class CreateServerIdeInstanceRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
+   * The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
    * 
    * This parameter is required.
    * 
@@ -604,12 +597,12 @@ export class CreateServerIdeInstanceRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The user command configuration to be executed when the instance starts.
+   * The configuration for user commands to run when the instance starts.
    */
   userCommand?: CreateServerIdeInstanceRequestUserCommand;
   /**
    * @remarks
-   * The Virtual Private Cloud (VPC) configuration used by the instance.
+   * The virtual private cloud (VPC) configuration used by the instance.
    */
   userVpc?: CreateServerIdeInstanceRequestUserVpc;
   static names(): { [key: string]: string } {

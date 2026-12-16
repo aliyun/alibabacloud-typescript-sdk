@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListKnowledgeObjectsResponseBodyDataObjectsContentDocument extends $dara.Model {
   /**
    * @remarks
-   * The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.
+   * The content format. This field is required when Text exists. Valid values: MARKDOWN and TEXT.
    * 
    * @example
    * MARKDOWN
@@ -13,10 +13,10 @@ export class ListKnowledgeObjectsResponseBodyDataObjectsContentDocument extends 
   contentFormat?: string;
   /**
    * @remarks
-   * The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.
+   * The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.
    * 
    * @example
-   * Updated full body text
+   * Updated full text
    */
   text?: string;
   static names(): { [key: string]: string } {
@@ -103,7 +103,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelData
   description?: string;
   /**
    * @remarks
-   * The metadata entity ID returned by Data Map. Clients must pass this value as is and must not concatenate it.
+   * The metadata entity ID returned by Data Map. Clients must pass this value as-is and must not concatenate it.
    * 
    * @example
    * maxcompute-table:::project_name:schema_name:table_name
@@ -205,7 +205,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetr
 export class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetricsExpression extends $dara.Model {
   /**
    * @remarks
-   * The expressions of the same metric in different SQL dialects. At least one item is required. Dialects are not duplicated.
+   * The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.
    */
   dialects?: ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetricsExpressionDialects[];
   static names(): { [key: string]: string } {
@@ -235,7 +235,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetr
 export class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetrics extends $dara.Model {
   /**
    * @remarks
-   * The name of the semantic dataset to which the metric belongs. This value must be locatable in the Datasets of the current model.
+   * The name of the semantic dataset to which the metric belongs. This name must be locatable in the Datasets of the current model.
    * 
    * @example
    * orders
@@ -353,7 +353,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRela
   fromDataset?: string;
   /**
    * @remarks
-   * The equi-join pairs of fields at both ends of the relationship. For composite relationships, fields are paired one by one.
+   * The equi-join key pairs for the fields at both ends of the relationship. For composite relationships, fields are paired one by one.
    */
   joinKeys?: ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRelationshipsJoinKeys[];
   /**
@@ -405,17 +405,17 @@ export class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRela
 export class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModel extends $dara.Model {
   /**
    * @remarks
-   * The logical datasets included in the model. An empty array is returned if no public datasets are available.
+   * The logical datasets contained in the model. An empty array is returned if no public datasets are available.
    */
   datasets?: ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelDatasets[];
   /**
    * @remarks
-   * The executable metrics in the model. An empty array is returned if no metrics are available. Metrics with only candidate formulas are not included.
+   * The executable metrics in the model. An empty array is returned if no metrics exist. Metrics with only candidate formulas are not included.
    */
   metrics?: ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetrics[];
   /**
    * @remarks
-   * The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships are available. Relationships are not inferred from graph paths.
+   * The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships exist. Relationships are not inferred from graph paths.
    */
   relationships?: ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRelationships[];
   static names(): { [key: string]: string } {
@@ -495,7 +495,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjectsContent extends $dara.Mo
 export class ListKnowledgeObjectsResponseBodyDataObjectsDownloadFiles extends $dara.Model {
   /**
    * @remarks
-   * The temporary download URL of the specification YAML file. The validity period is subject to ExpiresIn.
+   * The temporary download URL for the specification YAML file. The validity period is determined by ExpiresIn.
    * 
    * @example
    * https://example.invalid/short-lived-result-download
@@ -535,7 +535,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjectsDownloadFiles extends $d
 export class ListKnowledgeObjectsResponseBodyDataObjectsSourceReferences extends $dara.Model {
   /**
    * @remarks
-   * The source ID. This field exists only when the type is KNOWLEDGE_SOURCE. It represents the SourceId of the KnowledgeSource registered in the current knowledge base.
+   * The ID of the knowledge source registered in the current knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.
    * 
    * @example
    * src-001
@@ -575,12 +575,12 @@ export class ListKnowledgeObjectsResponseBodyDataObjectsSourceReferences extends
 export class ListKnowledgeObjectsResponseBodyDataObjects extends $dara.Model {
   /**
    * @remarks
-   * The typed content of the knowledge object. The semantic model content or document content is returned based on the Type.
+   * The typed content of the knowledge object. Returns semantic model content or document content based on the Type.
    */
   content?: ListKnowledgeObjectsResponseBodyDataObjectsContent;
   /**
    * @remarks
-   * The time when the object was first created.
+   * The time when the object was first created, in Unix milliseconds.
    * 
    * @example
    * 1790200800000
@@ -601,7 +601,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjects extends $dara.Model {
   downloadFiles?: ListKnowledgeObjectsResponseBodyDataObjectsDownloadFiles[];
   /**
    * @remarks
-   * The temporary download URL of the specification YAML file. The validity period is subject to ExpiresIn.
+   * The temporary download URL for the specification YAML file. The validity period is determined by ExpiresIn.
    * 
    * @example
    * https://example.invalid/short-lived-result-download
@@ -609,12 +609,12 @@ export class ListKnowledgeObjectsResponseBodyDataObjects extends $dara.Model {
   downloadUrl?: string;
   /**
    * @remarks
-   * Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.
+   * Indicates whether the caller has full editing permissions for the content. The value is true for `OWNER` and `ADMIN`, and false for `VIEWER`. The service checks authorization again for write operations.
    */
   editable?: boolean;
   /**
    * @remarks
-   * The validity period of the knowledge object download URL in seconds. The current value is 300 seconds.
+   * The validity period of the download URL for the knowledge object, in seconds. The current value is 300 seconds.
    * 
    * @example
    * 300
@@ -630,7 +630,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjects extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The knowledge base to which the object belongs.
+   * The ID of the knowledge base to which the object belongs.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -638,7 +638,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjects extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.
+   * The ID used to look up the knowledge object. For a semantic model, use the `modelId` from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.
    * 
    * @example
    * obj-001
@@ -646,7 +646,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjects extends $dara.Model {
   knowledgeObjectId?: string;
   /**
    * @remarks
-   * The time when the current content was last updated.
+   * The time when the current content was last updated, in Unix milliseconds.
    * 
    * @example
    * 1790200800000
@@ -662,7 +662,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjects extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited body text.
+   * The size of the original uploaded file in bytes. This field is read-only and does not represent the length of the edited text.
    * 
    * @example
    * 1024
@@ -675,7 +675,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjects extends $dara.Model {
   sourceReferences?: ListKnowledgeObjectsResponseBodyDataObjectsSourceReferences[];
   /**
    * @remarks
-   * The knowledge object type. The current values are SEMANTIC_MODEL and DOCUMENT. More types may be added in the future.
+   * The type of the object. Current valid values are SEMANTIC_MODEL and DOCUMENT. This field is extensible in the future.
    * 
    * @example
    * DOCUMENT
@@ -683,7 +683,7 @@ export class ListKnowledgeObjectsResponseBodyDataObjects extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The current version of the SEMANTIC_MODEL being read. Pass this value when updating content. The version can be edited in place.
+   * The current version of the semantic model being read. Pass this value when updating content. The version can be edited in place.
    * 
    * @example
    * 1

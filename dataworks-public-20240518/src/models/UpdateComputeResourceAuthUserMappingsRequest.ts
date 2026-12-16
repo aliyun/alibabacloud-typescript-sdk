@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateComputeResourceAuthUserMappingsRequestUpserts extends $dara.Model {
   /**
    * @remarks
-   * The password of the target system for the mapping, such as an LDAP password.
+   * The password for the target system mapping, such as an LDAP password.
    * 
    * @example
    * 123xx
@@ -13,7 +13,7 @@ export class UpdateComputeResourceAuthUserMappingsRequestUpserts extends $dara.M
   password?: string;
   /**
    * @remarks
-   * The Alibaba Cloud UID.
+   * The Alibaba Cloud user ID.
    * 
    * @example
    * 12747300953xxx62
@@ -21,7 +21,7 @@ export class UpdateComputeResourceAuthUserMappingsRequestUpserts extends $dara.M
   userId?: string;
   /**
    * @remarks
-   * The username of the target system for the mapping, such as an LDAP username.
+   * The username for the target system mapping, such as an LDAP username.
    * 
    * @example
    * lisa
@@ -55,7 +55,7 @@ export class UpdateComputeResourceAuthUserMappingsRequestUpserts extends $dara.M
 export class UpdateComputeResourceAuthUserMappingsRequest extends $dara.Model {
   /**
    * @remarks
-   * The compute resource ID.
+   * The ID of the compute resource.
    * 
    * This parameter is required.
    * 
@@ -65,7 +65,7 @@ export class UpdateComputeResourceAuthUserMappingsRequest extends $dara.Model {
   computeResourceId?: number;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the workspace.
    * 
    * This parameter is required.
    * 

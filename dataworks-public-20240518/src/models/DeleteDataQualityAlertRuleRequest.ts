@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDataQualityAlertRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the data quality rule template.
+   * The ID of the data quality monitoring alert rule. You can obtain the ID from the `PageInfo.DataQualityAlertRules[].Id` parameter returned by the [ListDataQualityAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules) operation.
    * 
    * @example
-   * a7ef0634-20ec-4a7c-a214-54020f91XXXX
+   * 446899
    */
   id?: number;
   static names(): { [key: string]: string } {

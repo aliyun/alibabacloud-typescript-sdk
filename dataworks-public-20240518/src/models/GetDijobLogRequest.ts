@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDIJobLogRequest extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated. Use the Id parameter instead.
+   * **[Deprecated]** Use the Id field instead.
    * 
    * @example
    * 10000
@@ -15,7 +15,7 @@ export class GetDIJobLogRequest extends $dara.Model {
   DIJobId?: number;
   /**
    * @remarks
-   * The failover ID.
+   * The ID of the failover.
    * 
    * @example
    * 10
@@ -23,7 +23,7 @@ export class GetDIJobLogRequest extends $dara.Model {
   failoverId?: number;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the data integration synchronization task for which you want to query runtime logs. This parameter is required. You can obtain the ID from the PagingInfo.DIJobs[].Id field in the response of the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation.
    * 
    * @example
    * 10000
@@ -31,7 +31,7 @@ export class GetDIJobLogRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the instance.
    * 
    * @example
    * 6153616438
@@ -39,10 +39,9 @@ export class GetDIJobLogRequest extends $dara.Model {
   instanceId?: number;
   /**
    * @remarks
-   * The node type. This parameter is applicable only to tasks that run on resource group 2.0. Valid values:
-   * 
-   * * **MASTER**: retrieves the JobManager logs.
-   * * **WORKER**: retrieves the TaskManager logs.
+   * The node type. This parameter is applicable only to tasks in Resource Group 2.0. Valid values:
+   * * **MASTER**: Retrieves JobManager logs.
+   * * **WORKER**: Retrieves TaskManager logs.
    * 
    * @example
    * MASTER

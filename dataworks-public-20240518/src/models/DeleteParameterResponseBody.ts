@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteParameterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 6A6CBE87-9F91-1323-B680-E7A7065XXXXX
@@ -13,7 +13,7 @@ export class DeleteParameterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Whether the request was successful.
+   * Indicates whether the parameter is successfully deleted.
    * 
    * @example
    * true

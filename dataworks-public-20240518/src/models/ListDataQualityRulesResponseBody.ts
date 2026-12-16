@@ -22,8 +22,8 @@ export class ListDataQualityRulesResponseBodyPagingInfoDataQualityRulesCheckingC
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -86,8 +86,8 @@ export class ListDataQualityRulesResponseBodyPagingInfoDataQualityRulesCheckingC
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -150,8 +150,8 @@ export class ListDataQualityRulesResponseBodyPagingInfoDataQualityRulesCheckingC
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=

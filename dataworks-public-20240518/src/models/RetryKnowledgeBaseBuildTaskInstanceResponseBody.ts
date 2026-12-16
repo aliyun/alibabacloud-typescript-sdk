@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The Builder compute capacity. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The read operation returns the effective value.
+   * The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
    * 
    * @example
    * 4
@@ -45,7 +45,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRu
 export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot extends $dara.Model {
   /**
    * @remarks
-   * The content language used for the current execution.
+   * The content locale used for the current execution.
    * 
    * @example
    * zh-CN
@@ -61,7 +61,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot e
   llmModel?: string;
   /**
    * @remarks
-   * The DataWorks workspace ID used for the current execution. This ID is frozen from the task definition when the instance is created.
+   * The DataWorks workspace ID used for the current run. This ID is frozen from the task definition when the instance is created.
    * 
    * @example
    * 67890
@@ -105,7 +105,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot e
 export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataError extends $dara.Model {
   /**
    * @remarks
-   * The business error code. You can use this code to determine the error type when a request fails.
+   * The business error code, which is used to determine the error type when the request fails.
    * 
    * @example
    * InvalidParameter
@@ -113,7 +113,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataError extends $d
   code?: string;
   /**
    * @remarks
-   * The secure error message returned when the request fails.
+   * The secure error message when the request fails.
    * 
    * @example
    * The request parameters are invalid
@@ -185,7 +185,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataGeneratedModels 
 export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotResolvedEntities extends $dara.Model {
   /**
    * @remarks
-   * The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating database, schema, or table identifiers.
+   * The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.
    * 
    * @example
    * maxcompute-table:::project_name:schema_name:table_name
@@ -193,7 +193,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotRes
   entityId?: string;
   /**
    * @remarks
-   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this field based on the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.
+   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee support across all engines.
    * 
    * @example
    * TABLE
@@ -225,7 +225,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotRes
 export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedInputEntities extends $dara.Model {
   /**
    * @remarks
-   * The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating database, schema, or table identifiers.
+   * The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.
    * 
    * @example
    * maxcompute-table:::project_name:schema_name:table_name
@@ -233,7 +233,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSel
   entityId?: string;
   /**
    * @remarks
-   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this field based on the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.
+   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee support across all engines.
    * 
    * @example
    * TABLE
@@ -270,7 +270,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSel
   entities?: RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedInputEntities[];
   /**
    * @remarks
-   * Required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this field with SourceIds for external connector synchronization scopes.
+   * The knowledge object IDs required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix these IDs with SourceIds for external connector synchronization scopes.
    */
   knowledgeObjectIds?: string[];
   /**
@@ -280,7 +280,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSel
   projectIds?: number[];
   /**
    * @remarks
-   * The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types are determined by the task input scenario. Refer to the following table for details.
+   * The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. Refer to the following table.
    */
   sourceIds?: string[];
   /**
@@ -395,12 +395,12 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot ex
 export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The snapshot of the model, content language, and runtime resources for the current execution. This snapshot does not change when the task is updated.
+   * The snapshot of the model, content locale, and runtime resources for the current execution. This snapshot does not change when the task is updated.
    */
   configSnapshot?: RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot;
   /**
    * @remarks
-   * The time when the instance was created.
+   * The time when the instance was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200400000
@@ -416,12 +416,12 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.M
   currentStage?: string;
   /**
    * @remarks
-   * The error code and secure error message returned when the request fails.
+   * The error code and secure error message when the request fails.
    */
   error?: RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataError;
   /**
    * @remarks
-   * The time when the execution finished. This field is optional.
+   * The time when the execution finished. The value is a UNIX timestamp in milliseconds. This field is optional.
    * 
    * @example
    * 1790200060000
@@ -429,7 +429,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.M
   finishedTime?: number;
   /**
    * @remarks
-   * The confirmed ModelId and VersionNo for model imports only. For their structure, see GetKnowledgeBaseBuildTaskInstance.
+   * Model import only: the confirmed ModelId and VersionNo. For the structure, refer to the instance Get documentation.
    */
   generatedModels?: RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataGeneratedModels[];
   /**
@@ -447,7 +447,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.M
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The time when the execution started. This field is optional.
+   * The time when the execution started. The value is a UNIX timestamp in milliseconds. This field is optional.
    * 
    * @example
    * 1790200001000
@@ -479,7 +479,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.M
   taskInstanceId?: string;
   /**
    * @remarks
-   * The trigger type of the current execution, which can be manual, periodic, or a supported event.
+   * The trigger type of the current execution, such as manual, periodic, or supported events.
    * 
    * @example
    * MANUAL
@@ -545,7 +545,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.M
 export class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. You can use this code to determine the error type when a request fails.
+   * The business error code, which is used to determine the error type when the request fails.
    * 
    * @example
    * InvalidParameter
@@ -553,12 +553,12 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends $dara.Model
   code?: string;
   /**
    * @remarks
-   * The business data returned upon a successful request.
+   * The business data returned when the request is successful.
    */
   data?: RetryKnowledgeBaseBuildTaskInstanceResponseBodyData;
   /**
    * @remarks
-   * The secure error message returned when the request fails.
+   * The secure error message when the request fails.
    * 
    * @example
    * The request parameters are invalid
@@ -566,7 +566,7 @@ export class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends $dara.Model
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID to troubleshoot issues.
+   * The unique identifier of the request, which can be used to troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

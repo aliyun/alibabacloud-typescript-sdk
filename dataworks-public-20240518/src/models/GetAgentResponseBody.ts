@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentResponseBodyAgentCallableAgents extends $dara.Model {
   /**
    * @remarks
-   * The display name of the sub-agent.
+   * The sub-agent display name.
    * 
    * @example
    * Sub-assistant
@@ -13,7 +13,7 @@ export class GetAgentResponseBodyAgentCallableAgents extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The name of the sub-agent.
+   * The sub-agent name.
    * 
    * @example
    * sub-agent
@@ -21,7 +21,7 @@ export class GetAgentResponseBodyAgentCallableAgents extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The source of the sub-agent.
+   * The sub-agent source.
    * 
    * @example
    * custom
@@ -29,10 +29,10 @@ export class GetAgentResponseBodyAgentCallableAgents extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The version number of the sub-agent.
+   * The sub-agent version number.
    * 
    * @example
-   * -
+   * 1
    */
   version?: number;
   static names(): { [key: string]: string } {
@@ -97,7 +97,7 @@ export class GetAgentResponseBodyAgentExpertSuites extends $dara.Model {
   packageVersion?: string;
   /**
    * @remarks
-   * An optional suite summary field that is not returned by current new DataAgent applications. A missing value does not indicate version 0. This field cannot be used as the Version for UpdateAgent and must be omitted when writing back references. For the fixed version of official artifacts, read PackageVersion.
+   * An optional suite summary field. Not returned by current new Data Agent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.
    * 
    * @example
    * 1.2.0
@@ -113,7 +113,7 @@ export class GetAgentResponseBodyAgentExpertSuites extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The ID of the expert suite.
+   * The expert suite ID.
    * 
    * @example
    * suite_example
@@ -121,7 +121,7 @@ export class GetAgentResponseBodyAgentExpertSuites extends $dara.Model {
   suiteId?: string;
   /**
    * @remarks
-   * Returned only when a personal or enterprise suite explicitly specifies a fixed integer version in the reference. Not returned for official suites. A missing value is not 0. If the SDK initializes a missing integer to 0, it must be omitted when writing back. For official items, only Source and SuiteId are written back, and Version, VersionSelector, SemanticVersion, or PackageVersion are not passed.
+   * Returned only for personal or enterprise suites when a fixed integer version is explicitly specified. Not returned for official suites. An unreturned value does not mean 0. If the SDK initializes the default integer to 0, it must be omitted during write-back. For official items, only Source and SuiteId are written back. Do not pass Version, VersionSelector, SemanticVersion, or PackageVersion.
    * 
    * @example
    * 3
@@ -129,7 +129,7 @@ export class GetAgentResponseBodyAgentExpertSuites extends $dara.Model {
   version?: number;
   /**
    * @remarks
-   * Returned only for personal or enterprise resources to indicate the saved version selection policy, which is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. Not returned for official resources.
+   * Returned only for personal or enterprise resources to indicate the saved version selection policy. This parameter is mutually exclusive with the fixed integer Version and does not represent the specific revision actually loaded in a session. Not returned for official resources.
    * 
    * @example
    * ^1.2.3
@@ -172,10 +172,60 @@ export class GetAgentResponseBodyAgentExpertSuites extends $dara.Model {
   }
 }
 
+export class GetAgentResponseBodyAgentInitialConfigOptions extends $dara.Model {
+  /**
+   * @remarks
+   * The default execution mode.
+   * 
+   * @example
+   * plan
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * The default model identifier.
+   * 
+   * @example
+   * qwen4-max
+   */
+  model?: string;
+  /**
+   * @remarks
+   * The default reasoning effort.
+   * 
+   * @example
+   * high
+   */
+  reasoningEffort?: string;
+  static names(): { [key: string]: string } {
+    return {
+      mode: 'Mode',
+      model: 'Model',
+      reasoningEffort: 'ReasoningEffort',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      mode: 'string',
+      model: 'string',
+      reasoningEffort: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetAgentResponseBodyAgentModel extends $dara.Model {
   /**
    * @remarks
-   * The additional configuration of the model.
+   * The additional configuration for the model.
    * 
    * @example
    * {}
@@ -191,7 +241,7 @@ export class GetAgentResponseBodyAgentModel extends $dara.Model {
   maxTokens?: number;
   /**
    * @remarks
-   * The name of the model.
+   * The model name.
    * 
    * @example
    * qwen3-max
@@ -258,7 +308,7 @@ export class GetAgentResponseBodyAgentModel extends $dara.Model {
 export class GetAgentResponseBodyAgentSkills extends $dara.Model {
   /**
    * @remarks
-   * The name of the skill.
+   * The skill name.
    * 
    * @example
    * my-skill
@@ -266,7 +316,7 @@ export class GetAgentResponseBodyAgentSkills extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Returns the fixed official artifact version when querying a published snapshot with a specified AgentVersion. Not returned when querying a draft or a custom skill.
+   * Returns the fixed official artifact version when querying a published snapshot by specifying AgentVersion. Not returned when querying a draft or a custom skill.
    * 
    * @example
    * 0.6.0.202608201110
@@ -274,7 +324,7 @@ export class GetAgentResponseBodyAgentSkills extends $dara.Model {
   packageVersion?: string;
   /**
    * @remarks
-   * The ID of the official skill.
+   * The official skill ID.
    * 
    * @example
    * dataworks-semantic
@@ -282,7 +332,7 @@ export class GetAgentResponseBodyAgentSkills extends $dara.Model {
   skillId?: string;
   /**
    * @remarks
-   * OFFICIAL indicates an official catalog resource. Omitted or DB indicates an original personal or enterprise resource.
+   * OFFICIAL indicates an official catalog resource. Omitted or DB indicates an existing personal or enterprise resource.
    * 
    * @example
    * OFFICIAL
@@ -290,15 +340,15 @@ export class GetAgentResponseBodyAgentSkills extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The version number of the skill.
+   * The skill version number.
    * 
    * @example
-   * -
+   * 1
    */
   version?: number;
   /**
    * @remarks
-   * Returned only for personal or enterprise resources to indicate the saved version selection policy, which is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. Not returned for official resources.
+   * Returned only for personal or enterprise resources to indicate the saved version selection policy. This parameter is mutually exclusive with the fixed integer Version and does not represent the specific revision actually loaded in a session. Not returned for official resources.
    * 
    * @example
    * ^1.2.3
@@ -338,7 +388,7 @@ export class GetAgentResponseBodyAgentSkills extends $dara.Model {
 export class GetAgentResponseBodyAgentTools extends $dara.Model {
   /**
    * @remarks
-   * **The name of the built-in tool. Valid when Kind is builtin.**
+   * **The built-in tool name. Valid only when Kind is `builtin`.**
    * 
    * @example
    * builtin_sql
@@ -354,12 +404,12 @@ export class GetAgentResponseBodyAgentTools extends $dara.Model {
   kind?: string;
   /**
    * @remarks
-   * **The selected MCP tool items. Valid when Kind is mcp.**
+   * **The selected MCP tool items. Valid only when Kind is `mcp`.**
    */
   mcpItems?: string[];
   /**
    * @remarks
-   * **The name of the associated MCP server. Valid when Kind is mcp.**
+   * **The name of the associated MCP server. Valid only when Kind is `mcp`.**
    * 
    * @example
    * server-name
@@ -438,7 +488,7 @@ export class GetAgentResponseBodyAgentVisibilityScope extends $dara.Model {
 export class GetAgentResponseBodyAgent extends $dara.Model {
   /**
    * @remarks
-   * The definition version read in this request. When updating the current definition, use this value as the ExpectedVersion for UpdateAgent to prevent overwriting new versions submitted by other callers. The version read from a historical snapshot does not represent the current version.
+   * The definition version read in this request. When updating the current definition, use this value as the ExpectedVersion parameter of UpdateAgent to prevent overwriting new versions submitted by other callers. The version read from a historical snapshot does not represent the current version.
    * 
    * @example
    * 2
@@ -475,12 +525,12 @@ export class GetAgentResponseBodyAgent extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The expert suites bound to the agent definition, including a fixed integer revision number or a version selection policy. Official resources continue to use PackageVersion to indicate the artifact version.
+   * The expert suites associated with the agent definition, including fixed integer revision numbers or version selection policies. Official resources continue to use PackageVersion to indicate the artifact version.
    */
   expertSuites?: GetAgentResponseBodyAgentExpertSuites[];
   /**
    * @remarks
-   * The creation time, expressed as a timestamp in milliseconds.
+   * The creation time (millisecond timestamp).
    * 
    * @example
    * 1780555634000
@@ -488,12 +538,17 @@ export class GetAgentResponseBodyAgent extends $dara.Model {
   gmtCreateTime?: number;
   /**
    * @remarks
-   * The last modified time, expressed as a timestamp in milliseconds.
+   * The last modified time (millisecond timestamp).
    * 
    * @example
    * 1780555634000
    */
   gmtModifiedTime?: number;
+  /**
+   * @remarks
+   * The normalized default values for the agent. Sessions and single-turn prompts can override these values by field.
+   */
+  initialConfigOptions?: GetAgentResponseBodyAgentInitialConfigOptions;
   /**
    * @remarks
    * **The extended metadata.**
@@ -569,6 +624,7 @@ export class GetAgentResponseBodyAgent extends $dara.Model {
       expertSuites: 'ExpertSuites',
       gmtCreateTime: 'GmtCreateTime',
       gmtModifiedTime: 'GmtModifiedTime',
+      initialConfigOptions: 'InitialConfigOptions',
       metadata: 'Metadata',
       model: 'Model',
       modifierId: 'ModifierId',
@@ -592,6 +648,7 @@ export class GetAgentResponseBodyAgent extends $dara.Model {
       expertSuites: { 'type': 'array', 'itemType': GetAgentResponseBodyAgentExpertSuites },
       gmtCreateTime: 'number',
       gmtModifiedTime: 'number',
+      initialConfigOptions: GetAgentResponseBodyAgentInitialConfigOptions,
       metadata: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       model: GetAgentResponseBodyAgentModel,
       modifierId: 'string',
@@ -611,6 +668,9 @@ export class GetAgentResponseBodyAgent extends $dara.Model {
     }
     if(Array.isArray(this.expertSuites)) {
       $dara.Model.validateArray(this.expertSuites);
+    }
+    if(this.initialConfigOptions && typeof (this.initialConfigOptions as any).validate === 'function') {
+      (this.initialConfigOptions as any).validate();
     }
     if(this.metadata) {
       $dara.Model.validateMap(this.metadata);
@@ -641,7 +701,7 @@ export class GetAgentResponseBodyAgent extends $dara.Model {
 export class GetAgentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the created agent.
+   * The details of the agent.
    */
   agent?: GetAgentResponseBodyAgent;
   /**

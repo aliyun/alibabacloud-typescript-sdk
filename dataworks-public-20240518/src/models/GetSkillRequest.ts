@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSkillRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique name of the Skill.
+   * The name of the skill to retrieve.
    * 
    * This parameter is required.
    * 

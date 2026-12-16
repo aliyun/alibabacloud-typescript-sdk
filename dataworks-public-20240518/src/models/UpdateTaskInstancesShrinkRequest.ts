@@ -13,7 +13,7 @@ export class UpdateTaskInstancesShrinkRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The list of task instances.
+   * The list of task instances to update. You can specify up to 50 items at a time. For each item, specify the instance ID and the attributes to update.
    */
   taskInstancesShrink?: string;
   static names(): { [key: string]: string } {

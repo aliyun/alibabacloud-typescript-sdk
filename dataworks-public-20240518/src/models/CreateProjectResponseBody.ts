@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateProjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the DataWorks workspace created by this operation.
+   * The ID of the newly created workspace. After this operation returns, pass this value as the `Id` to [GetProject](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetProject) and check `Project.Status` for the initialization result.
    * 
    * @example
    * 123456
@@ -13,8 +13,7 @@ export class CreateProjectResponseBody extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The ID of the DataWorks workspace created by this operation.
-   * Note: This field is deprecated. Use the Id field instead.
+   * **[Deprecated]** The ID of the DataWorks workspace created in this request. Note: This field is deprecated. Use the Id field instead.
    * 
    * @example
    * 123456
@@ -24,7 +23,7 @@ export class CreateProjectResponseBody extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The request ID. Used for locating logs and troubleshooting issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * AFBB799F-8578-51C5-A766-E922EDB8XXXX

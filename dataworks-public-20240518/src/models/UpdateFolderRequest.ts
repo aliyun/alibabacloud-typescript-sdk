@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateFolderRequest extends $dara.Model {
   /**
    * @remarks
-   * The folder ID. You can call the [ListFolders](https://help.aliyun.com/document_detail/173955.html) operation to obtain the folder ID.
+   * The ID of the folder. You can call the [ListFolders](https://help.aliyun.com/document_detail/173955.html) operation to obtain the folder ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class UpdateFolderRequest extends $dara.Model {
   folderId?: string;
   /**
    * @remarks
-   * The folder name.
+   * The name of the folder.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class UpdateFolderRequest extends $dara.Model {
   folderName?: string;
   /**
    * @remarks
-   * The DataWorks workspace ID. You can log on to the DataWorks console and go to the workspace configuration page to query the ID. You must specify either this parameter or the ProjectIdentifier parameter to identify the DataWorks workspace when you call this operation.
+   * The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. You must specify either this parameter or the ProjectIdentifier parameter to specify the DataWorks workspace for this API call.
    * 
    * @example
    * 10000
@@ -33,7 +33,7 @@ export class UpdateFolderRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The name of the DataWorks workspace. You can log on to the DataWorks console and go to the workspace configuration page to query the workspace name. You must specify either this parameter or the ProjectId parameter to identify the DataWorks workspace when you call this operation.
+   * The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace name. You must specify either this parameter or the ProjectId parameter to specify the DataWorks workspace for this API call.
    * 
    * @example
    * dw_project

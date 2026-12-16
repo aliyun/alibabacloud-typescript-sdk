@@ -6,11 +6,14 @@ export class GetSemanticJobDetailResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The advanced runtime settings returned by the executor.
+   * 
+   * @example
+   * {}
    */
   advanceSettings?: { [key: string]: any };
   /**
    * @remarks
-   * The code parameter information returned by the executor. Used to troubleshoot the runtime configuration of this run.
+   * The code parameter information returned by the executor. You can use this information to troubleshoot the runtime configuration of the current run.
    * 
    * @example
    * --limit 100
@@ -18,7 +21,7 @@ export class GetSemanticJobDetailResponseBodyData extends $dara.Model {
   codeParameters?: string;
   /**
    * @remarks
-   * The index of the SQL fragment currently being processed by the executor.
+   * The index of the SQL snippet currently processed by the executor.
    * 
    * @example
    * 0
@@ -34,7 +37,7 @@ export class GetSemanticJobDetailResponseBodyData extends $dara.Model {
   customerName?: string;
   /**
    * @remarks
-   * The data source identifier used by the executor job.
+   * The identifier of the data source used by the executor job.
    * 
    * @example
    * maxcompute
@@ -63,7 +66,7 @@ export class GetSemanticJobDetailResponseBodyData extends $dara.Model {
   executorJobId?: string;
   /**
    * @remarks
-   * The node type code of the executor. Semantic jobs use Shell node code 6.
+   * The code of the executor node type. Semantic jobs use the Shell node code 6.
    * 
    * @example
    * 6
@@ -71,7 +74,7 @@ export class GetSemanticJobDetailResponseBodyData extends $dara.Model {
   fileType?: number;
   /**
    * @remarks
-   * The DataWorks workspace ID associated with the executor job.
+   * The ID of the DataWorks workspace associated with the executor job.
    * 
    * @example
    * 100
@@ -79,7 +82,7 @@ export class GetSemanticJobDetailResponseBodyData extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The ID of the resource group that actually executed the job.
+   * The identifier of the resource group that actually executes the job.
    * 
    * @example
    * rg-demo
@@ -92,7 +95,7 @@ export class GetSemanticJobDetailResponseBodyData extends $dara.Model {
   resourceUrls?: { [key: string]: any }[];
   /**
    * @remarks
-   * The list of status codes returned by the executor. Used to determine the current or final status of the job.
+   * The list of status codes returned by the executor. You can use this list to determine the current or final status of the job.
    */
   statuses?: number[];
   static names(): { [key: string]: string } {
@@ -155,12 +158,12 @@ export class GetSemanticJobDetailResponseBodyData extends $dara.Model {
 export class GetSemanticJobDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The job details returned by the executor. Used to determine the run status and view the actual runtime configuration.
+   * The job details returned by the executor. You can use these details to determine the run status and view the effective runtime configuration.
    */
   data?: GetSemanticJobDetailResponseBodyData;
   /**
    * @remarks
-   * The request ID. Used for locating logs and troubleshooting issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 676271D6-53B4-57BE-89FA-72F7AE1418DF
@@ -168,7 +171,7 @@ export class GetSemanticJobDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

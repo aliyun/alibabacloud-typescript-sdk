@@ -13,7 +13,7 @@ export class UpdateKnowledgeObjectShrinkRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The typed content update. Object properties are submitted as needed. Arrays are replaced in their entirety when submitted. Unspecified properties are retained.
+   * The updated content in the structure for its type. Specify only the properties you want to update. Providing an array replaces it in full. Omitted properties retain their values.
    */
   contentShrink?: string;
   /**
@@ -26,7 +26,7 @@ export class UpdateKnowledgeObjectShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the body text and optional when modifying metadata.
+   * The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the document body and optional when modifying metadata.
    * 
    * @example
    * 1790200800000

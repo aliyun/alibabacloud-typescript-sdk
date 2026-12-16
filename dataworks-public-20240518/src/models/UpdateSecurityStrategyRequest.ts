@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSecurityStrategyRequestContentControllers extends $dara.Model {
   /**
    * @remarks
-   * The default value for the Basic edition.
+   * The default value for Basic Edition.
    * 
    * @example
    * 10000
@@ -13,12 +13,12 @@ export class UpdateSecurityStrategyRequestContentControllers extends $dara.Model
   basicEditionDefaultValue?: any;
   /**
    * @remarks
-   * The value range for the Basic edition, specified as `[min, max]`.
+   * The valid value interval [min, max] for Basic Edition.
    */
   basicEditionIntervalValue?: number[];
   /**
    * @remarks
-   * The controller identifier. For valid values, see the list of controllers for each schema.
+   * The control item identifier. For valid values, see the control item list for each schema.
    * 
    * @example
    * viewCount
@@ -26,7 +26,7 @@ export class UpdateSecurityStrategyRequestContentControllers extends $dara.Model
   controller?: string;
   /**
    * @remarks
-   * The data type of the controller\\"s value. Valid values: `Boolean`, `Integer`, `Long`, and `String`.
+   * The controller value type (Boolean, Integer, Long, or String).
    * 
    * @example
    * Integer
@@ -37,7 +37,7 @@ export class UpdateSecurityStrategyRequestContentControllers extends $dara.Model
    * The display name.
    * 
    * @example
-   * Query results - Maximum number of records per display
+   * Query results - Maximum number of records displayed per query
    */
   displayName?: string;
   /**
@@ -50,7 +50,7 @@ export class UpdateSecurityStrategyRequestContentControllers extends $dara.Model
   displayNameEn?: string;
   /**
    * @remarks
-   * Indicates whether the controller is enabled.
+   * Specifies whether to enable the control item.
    * 
    * @example
    * true
@@ -58,7 +58,7 @@ export class UpdateSecurityStrategyRequestContentControllers extends $dara.Model
   enable?: boolean;
   /**
    * @remarks
-   * The default value for the Enterprise edition.
+   * The default value for Enterprise Edition.
    * 
    * @example
    * 10000
@@ -66,12 +66,12 @@ export class UpdateSecurityStrategyRequestContentControllers extends $dara.Model
   enterpriseEditionDefaultValue?: any;
   /**
    * @remarks
-   * The value range for the Enterprise edition, specified as `[min, max]`.
+   * The valid value interval [min, max] for Enterprise Edition.
    */
   enterpriseEditionIntervalValue?: number[];
   /**
    * @remarks
-   * The default value for the Professional edition.
+   * The default value for Professional Edition.
    * 
    * @example
    * 10000
@@ -79,12 +79,12 @@ export class UpdateSecurityStrategyRequestContentControllers extends $dara.Model
   professionalEditionDefaultValue?: any;
   /**
    * @remarks
-   * The value range for the Professional edition, specified as `[min, max]`.
+   * The valid value interval [min, max] for Professional Edition.
    */
   professionalEditionIntervalValue?: number[];
   /**
    * @remarks
-   * The default value for the Standard edition.
+   * The default value for Standard Edition.
    * 
    * @example
    * 10000
@@ -92,12 +92,12 @@ export class UpdateSecurityStrategyRequestContentControllers extends $dara.Model
   standardEditionDefaultValue?: any;
   /**
    * @remarks
-   * The value range for the Standard edition, specified as `[min, max]`.
+   * The valid value interval [min, max] for Standard Edition.
    */
   standardEditionIntervalValue?: number[];
   /**
    * @remarks
-   * The user-configured value. The type of this value is determined by the `ControllerValueType` parameter.
+   * The user-configured value. The data type depends on ControllerValueType.
    * 
    * @example
    * 20
@@ -165,9 +165,9 @@ export class UpdateSecurityStrategyRequestContentControllers extends $dara.Model
 export class UpdateSecurityStrategyRequestContent extends $dara.Model {
   /**
    * @remarks
-   * A list of controllers.
+   * The list of control items.
    * 
-   * Note: The valid controllers depend on the selected schema. For more information, see the controller definition and the list of controllers for each schema.
+   * Note: Valid control items depend on the selected schema. Refer to the controller definition and the control item list for each schema.
    * 
    * This parameter is required.
    */
@@ -199,7 +199,7 @@ export class UpdateSecurityStrategyRequestContent extends $dara.Model {
 export class UpdateSecurityStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * A client token to ensure request idempotence.
+   * The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.
    * 
    * @example
    * 1AFAE64E-D1BE-432B-A9*****
@@ -207,7 +207,7 @@ export class UpdateSecurityStrategyRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The policy content, which is constrained by the `SecurityStrategySchema`.
+   * The policy content. The content is constrained by SecurityStrategySchema.
    * 
    * This parameter is required.
    */
@@ -217,7 +217,7 @@ export class UpdateSecurityStrategyRequest extends $dara.Model {
    * **The policy description.**
    * 
    * @example
-   * Controls the security behavior of query results in the Data Analysis module
+   * Controls the security behavior of query results in the DataAnalysis module
    */
   description?: string;
   /**
@@ -235,12 +235,12 @@ export class UpdateSecurityStrategyRequest extends $dara.Model {
    * **The policy name.**
    * 
    * @example
-   * Default data analysis policy
+   * Default DataAnalysis policy
    */
   name?: string;
   /**
    * @remarks
-   * **A list of associated workspace IDs.**
+   * **The list of associated workspace IDs.**
    */
   workspaces?: number[];
   static names(): { [key: string]: string } {

@@ -13,7 +13,7 @@ export class ListCrossProjectDeploymentCandidatesRequest extends $dara.Model {
   changeType?: string;
   /**
    * @remarks
-   * The start time of the commit. The value is a UNIX timestamp in milliseconds.
+   * The start commit time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1788739200000
@@ -21,7 +21,7 @@ export class ListCrossProjectDeploymentCandidatesRequest extends $dara.Model {
   commitTimeFrom?: number;
   /**
    * @remarks
-   * The end time of the commit. The value is a UNIX timestamp in milliseconds.
+   * The end commit time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1788825599999

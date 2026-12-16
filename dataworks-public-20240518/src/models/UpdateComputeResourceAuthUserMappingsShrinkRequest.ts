@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateComputeResourceAuthUserMappingsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The compute resource ID.
+   * The ID of the compute resource.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class UpdateComputeResourceAuthUserMappingsShrinkRequest extends $dara.Mo
   computeResourceId?: number;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the workspace.
    * 
    * This parameter is required.
    * 

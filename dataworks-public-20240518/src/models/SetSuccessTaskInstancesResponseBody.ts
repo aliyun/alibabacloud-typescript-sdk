@@ -14,7 +14,7 @@ export class SetSuccessTaskInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The results of the batch operation. Each map entry uses a node instance ID as the key and the corresponding operation result as the value.
+   * The batch results keyed by task instance ID. In each result, `Success` indicates whether the instance was marked as successful. If an operation fails for an instance, see its `Message` field.
    * 
    * @example
    * {"10001": {"Success": false, "Message": "The instance does not exist."}}

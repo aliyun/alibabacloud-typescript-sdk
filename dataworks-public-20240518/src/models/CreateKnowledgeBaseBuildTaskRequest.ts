@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKnowledgeBaseBuildTaskRequestInputEntities extends $dara.Model {
   /**
    * @remarks
-   * The metadata entity ID returned by Data Map. The client must pass this value as is and must not concatenate database, schema, or table identifiers.
+   * The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.
    * 
    * @example
    * maxcompute-table:::project_name:schema_name:table_name
@@ -13,7 +13,7 @@ export class CreateKnowledgeBaseBuildTaskRequestInputEntities extends $dara.Mode
   entityId?: string;
   /**
    * @remarks
-   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
+   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this value by using the Data Map identity. The presence of an enumerated value does not guarantee that all engines support it.
    * 
    * @example
    * TABLE
@@ -45,17 +45,17 @@ export class CreateKnowledgeBaseBuildTaskRequestInputEntities extends $dara.Mode
 export class CreateKnowledgeBaseBuildTaskRequestInput extends $dara.Model {
   /**
    * @remarks
-   * The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The list cannot be empty and must contain unique values.
+   * The Data Map entities, such as databases, schemas, and tables, selected for data asset-scoped building. The list cannot be empty and must contain unique values.
    */
   entities?: CreateKnowledgeBaseBuildTaskRequestInputEntities[];
   /**
    * @remarks
-   * Required when building from document objects in the current knowledge base. The list cannot be empty and must contain unique values. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.
+   * The IDs of the knowledge objects. This parameter is required, cannot be empty, and must contain unique values when building from document objects in the current knowledge base. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.
    */
   knowledgeObjectIds?: string[];
   /**
    * @remarks
-   * The IDs of the DataWorks workspaces selected for workspace-scoped builds. The list cannot be empty and must contain unique values.
+   * The IDs of the DataWorks workspaces selected for workspace-scoped building. The list cannot be empty and must contain unique values.
    */
   projectIds?: number[];
   /**
@@ -115,7 +115,7 @@ export class CreateKnowledgeBaseBuildTaskRequestInput extends $dara.Model {
 export class CreateKnowledgeBaseBuildTaskRequestRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The actual valid value is returned in read operations.
+   * The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
    * 
    * @example
    * 4
@@ -123,7 +123,7 @@ export class CreateKnowledgeBaseBuildTaskRequestRuntimeResource extends $dara.Mo
   cu?: number;
   /**
    * @remarks
-   * The ID of the DataWorks resource group used by the actual Builder nodes. The server validates that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
+   * The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
    * 
    * @example
    * rg-001
@@ -155,7 +155,7 @@ export class CreateKnowledgeBaseBuildTaskRequestRuntimeResource extends $dara.Mo
 export class CreateKnowledgeBaseBuildTaskRequestTrigger extends $dara.Model {
   /**
    * @remarks
-   * The DataWorks scheduling cron expression. This parameter is provided only when the mode is set to PERIODIC.
+   * The cron expression for DataWorks scheduling. This parameter is only provided when the trigger mode is PERIODIC.
    * 
    * @example
    * 0 0 2 * * ?
@@ -163,12 +163,12 @@ export class CreateKnowledgeBaseBuildTaskRequestTrigger extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * Specifies whether to enable or disable automatic periodic triggering. This parameter is provided only when the mode is set to PERIODIC and does not indicate the instance status.
+   * Specifies whether to enable or disable automatic periodic triggering. This parameter is only provided when the trigger mode is PERIODIC and does not indicate the instance status.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.
+   * The trigger mode. Valid values: `MANUAL` and `PERIODIC`. Manual tasks do not create instances automatically.
    * 
    * @example
    * MANUAL
@@ -202,7 +202,7 @@ export class CreateKnowledgeBaseBuildTaskRequestTrigger extends $dara.Model {
 export class CreateKnowledgeBaseBuildTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The idempotency token for the creation request.
+   * The client token that is used to ensure the idempotence of the creation request.
    * 
    * @example
    * task-create-001
@@ -226,14 +226,14 @@ export class CreateKnowledgeBaseBuildTaskRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies the input scope by selecting projects, entities, sources, or files based on the type.
+   * The input scope, which includes projects, entities, sources, or files selected based on the task type.
    * 
    * This parameter is required.
    */
   input?: CreateKnowledgeBaseBuildTaskRequestInput;
   /**
    * @remarks
-   * The ID of the knowledge base to which the task belongs.
+   * The ID of the knowledge base that the task belongs to.
    * 
    * This parameter is required.
    * 
@@ -278,12 +278,12 @@ export class CreateKnowledgeBaseBuildTaskRequest extends $dara.Model {
   runtimeResource?: CreateKnowledgeBaseBuildTaskRequestRuntimeResource;
   /**
    * @remarks
-   * The manual or periodic trigger configuration.
+   * The trigger configuration, which can be manual or periodic.
    */
   trigger?: CreateKnowledgeBaseBuildTaskRequestTrigger;
   /**
    * @remarks
-   * The available build types.
+   * The supported build types.
    * 
    * This parameter is required.
    * 

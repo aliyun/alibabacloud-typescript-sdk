@@ -21,7 +21,7 @@ export class ListFileVersionsResponseBodyDataFileVersions extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The timestamp in milliseconds when the file version was generated.
+   * The timestamp when the file version was generated, in milliseconds.
    * 
    * @example
    * 1593881265000
@@ -29,7 +29,7 @@ export class ListFileVersionsResponseBodyDataFileVersions extends $dara.Model {
   commitTime?: number;
   /**
    * @remarks
-   * The Alibaba Cloud user ID that generated this file version.
+   * The ID of the Alibaba Cloud user that generated this file version.
    * 
    * @example
    * 73842342****
@@ -37,7 +37,7 @@ export class ListFileVersionsResponseBodyDataFileVersions extends $dara.Model {
   commitUser?: string;
   /**
    * @remarks
-   * The file code that generated this file version.
+   * The code of the file in this version.
    * 
    * @example
    * SHOW TABLES;
@@ -45,7 +45,7 @@ export class ListFileVersionsResponseBodyDataFileVersions extends $dara.Model {
   fileContent?: string;
   /**
    * @remarks
-   * The file name that generated this file version.
+   * The name of the file for this version.
    * 
    * @example
    * ods_user_info_d
@@ -53,7 +53,7 @@ export class ListFileVersionsResponseBodyDataFileVersions extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The basic text information that generated this file version.
+   * The basic text information of this file version.
    * 
    * @example
    * {"fileName":"ods_user_info_d","fileType":10}
@@ -69,10 +69,10 @@ export class ListFileVersionsResponseBodyDataFileVersions extends $dara.Model {
   fileVersion?: number;
   /**
    * @remarks
-   * Indicates whether this file version is the latest version in the production environment.
+   * Indicates whether this file version is the latest version in the current production environment. Valid values:
    * 
-   * - true: The version is the latest version.
-   * - false: The version is not the latest version.
+   * - true: It is the latest version.
+   * - false: It is not the latest version.
    * 
    * @example
    * false
@@ -80,7 +80,7 @@ export class ListFileVersionsResponseBodyDataFileVersions extends $dara.Model {
   isCurrentProd?: boolean;
   /**
    * @remarks
-   * The scheduling configuration that generated this file version.
+   * The scheduling configuration of this file version.
    * 
    * @example
    * {"cycleType":0,"cronExpress":"00 05 00 * * ?"}
@@ -88,7 +88,7 @@ export class ListFileVersionsResponseBodyDataFileVersions extends $dara.Model {
   nodeContent?: string;
   /**
    * @remarks
-   * The ID of the scheduling node associated with the file version.
+   * The ID of the scheduling task that corresponds to the file version.
    * 
    * @example
    * 1234
@@ -104,7 +104,7 @@ export class ListFileVersionsResponseBodyDataFileVersions extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The functional module to which the file belongs. Valid values: NORMAL (Data Studio), MANUAL (manual node), MANUAL_BIZ (manual workflow), SKIP (dry-run scheduling in Data Studio), ADHOCQUERY (ad hoc query), and COMPONENT (component management).
+   * The functional module to which the file belongs. Valid values: NORMAL (DataStudio), MANUAL (manual task), MANUAL_BIZ (manual workflow), SKIP (dry-run scheduling in DataStudio), ADHOCQUERY (ad hoc query), and COMPONENT (component management).
    * 
    * @example
    * NORMAL
@@ -171,7 +171,7 @@ export class ListFileVersionsResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The size of the current page.
+   * The number of entries on the current page.
    * 
    * @example
    * 10
@@ -218,7 +218,7 @@ export class ListFileVersionsResponseBodyData extends $dara.Model {
 export class ListFileVersionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The version list of the file.
+   * The list of file versions.
    */
   data?: ListFileVersionsResponseBodyData;
   /**

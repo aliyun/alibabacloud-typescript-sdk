@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAgentResponseBodyAgentExpertSuites extends $dara.Model {
   /**
    * @remarks
-   * This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official suite artifact version.
+   * The artifact version of the official suite.
    * 
    * @example
    * 0.1.0.202610211408
@@ -37,7 +37,7 @@ export class CreateAgentResponseBodyAgentExpertSuites extends $dara.Model {
   version?: number;
   /**
    * @remarks
-   * The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.
+   * The version selection expression.
    * 
    * @example
    * ^1.2.3
@@ -72,6 +72,56 @@ export class CreateAgentResponseBodyAgentExpertSuites extends $dara.Model {
   }
 }
 
+export class CreateAgentResponseBodyAgentInitialConfigOptions extends $dara.Model {
+  /**
+   * @remarks
+   * The default execution mode.
+   * 
+   * @example
+   * plan
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * The default model identifier.
+   * 
+   * @example
+   * qwen4-max
+   */
+  model?: string;
+  /**
+   * @remarks
+   * The default reasoning effort.
+   * 
+   * @example
+   * high
+   */
+  reasoningEffort?: string;
+  static names(): { [key: string]: string } {
+    return {
+      mode: 'Mode',
+      model: 'Model',
+      reasoningEffort: 'ReasoningEffort',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      mode: 'string',
+      model: 'string',
+      reasoningEffort: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateAgentResponseBodyAgentSkills extends $dara.Model {
   /**
    * @remarks
@@ -83,7 +133,7 @@ export class CreateAgentResponseBodyAgentSkills extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official artifact version.
+   * The artifact version of the official skill.
    * 
    * @example
    * 0.6.0.202608201110
@@ -107,7 +157,7 @@ export class CreateAgentResponseBodyAgentSkills extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The release version number of the custom skill.
+   * The published version number of the custom skill.
    * 
    * @example
    * 1
@@ -115,7 +165,7 @@ export class CreateAgentResponseBodyAgentSkills extends $dara.Model {
   version?: number;
   /**
    * @remarks
-   * The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.
+   * The version selection expression.
    * 
    * @example
    * ^1.2.3
@@ -155,12 +205,12 @@ export class CreateAgentResponseBodyAgentSkills extends $dara.Model {
 export class CreateAgentResponseBodyAgent extends $dara.Model {
   /**
    * @remarks
-   * The saved suite references. Official resources return the source and directory ID. The published artifact version is represented by PackageVersion.
+   * The associated expert suites.
    */
   expertSuites?: CreateAgentResponseBodyAgentExpertSuites[];
   /**
    * @remarks
-   * The creation time, expressed as a timestamp in milliseconds.
+   * The time when the agent was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1780555634000
@@ -168,7 +218,7 @@ export class CreateAgentResponseBodyAgent extends $dara.Model {
   gmtCreateTime?: number;
   /**
    * @remarks
-   * The last modification time, expressed as a timestamp in milliseconds.
+   * The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1780555634000
@@ -176,7 +226,12 @@ export class CreateAgentResponseBodyAgent extends $dara.Model {
   gmtModifiedTime?: number;
   /**
    * @remarks
-   * The name of the agent.
+   * The default configurations of the agent after this save operation. Sessions and single-turn prompts can overwrite the settings by field.
+   */
+  initialConfigOptions?: CreateAgentResponseBodyAgentInitialConfigOptions;
+  /**
+   * @remarks
+   * The agent name.
    * 
    * @example
    * my-agent
@@ -184,7 +239,7 @@ export class CreateAgentResponseBodyAgent extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The saved skill references. Official skills return a fixed PackageVersion after the agent is published.
+   * The associated skills.
    */
   skills?: CreateAgentResponseBodyAgentSkills[];
   static names(): { [key: string]: string } {
@@ -192,6 +247,7 @@ export class CreateAgentResponseBodyAgent extends $dara.Model {
       expertSuites: 'ExpertSuites',
       gmtCreateTime: 'GmtCreateTime',
       gmtModifiedTime: 'GmtModifiedTime',
+      initialConfigOptions: 'InitialConfigOptions',
       name: 'Name',
       skills: 'Skills',
     };
@@ -202,6 +258,7 @@ export class CreateAgentResponseBodyAgent extends $dara.Model {
       expertSuites: { 'type': 'array', 'itemType': CreateAgentResponseBodyAgentExpertSuites },
       gmtCreateTime: 'number',
       gmtModifiedTime: 'number',
+      initialConfigOptions: CreateAgentResponseBodyAgentInitialConfigOptions,
       name: 'string',
       skills: { 'type': 'array', 'itemType': CreateAgentResponseBodyAgentSkills },
     };
@@ -210,6 +267,9 @@ export class CreateAgentResponseBodyAgent extends $dara.Model {
   validate() {
     if(Array.isArray(this.expertSuites)) {
       $dara.Model.validateArray(this.expertSuites);
+    }
+    if(this.initialConfigOptions && typeof (this.initialConfigOptions as any).validate === 'function') {
+      (this.initialConfigOptions as any).validate();
     }
     if(Array.isArray(this.skills)) {
       $dara.Model.validateArray(this.skills);

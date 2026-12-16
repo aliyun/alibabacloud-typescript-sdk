@@ -10,7 +10,7 @@ export class ListParametersRequest extends $dara.Model {
   ids?: number[];
   /**
    * @remarks
-   * The list of parameter names.
+   * The list of full parameter names to query. Exact match by name.
    */
   names?: string[];
   /**
@@ -39,7 +39,7 @@ export class ListParametersRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the workspace. You can call the ListProjects operation to obtain the workspace ID.
+   * The ID of the workspace to query. This parameter is required when Scope is set to Project. You can obtain the ID by calling the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) operation.
    * 
    * @example
    * 1000
@@ -47,7 +47,7 @@ export class ListParametersRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The scope of the parameter. Default value: Project. Other types are not supported.
+   * The scope of the parameter. Default value: Project. Other types are not currently supported.
    * 
    * @example
    * Project
@@ -55,7 +55,7 @@ export class ListParametersRequest extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The list of fields by which to sort the results. Supported fields include modification time and creation time. The format is "SortField+SortOrder(Desc/Asc)". You can omit Asc. Valid values:
+   * The list of fields by which to sort the results. Fields such as modification time and creation time are supported. The format is SortField+SortOrder(Desc/Asc), where Asc can be omitted. Valid values for the sort field:
    * - ModifyTime (Desc/Asc)
    * - CreateTime (Desc/Asc)
    * - Name (Desc/Asc)
@@ -66,10 +66,10 @@ export class ListParametersRequest extends $dara.Model {
   sortBy?: string;
   /**
    * @remarks
-   * The parameter type. Valid values:
-   * - PlainConstant: plaintext constant.
-   * - SecretConstant: ciphertext constant.
-   * - Variable: variable.
+   * The type of the parameter. Valid values:
+   * - PlainConstant: plaintext constant
+   * - SecretConstant: ciphertext constant
+   * - Variable: variable
    * 
    * @example
    * PlainConstant

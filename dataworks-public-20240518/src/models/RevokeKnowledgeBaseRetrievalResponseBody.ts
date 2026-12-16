@@ -13,7 +13,7 @@ export class RevokeKnowledgeBaseRetrievalResponseBodyData extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The DataWorks user ID that receives the share. When a new user is added, the system verifies that the user is a member of the same tenant.
+   * The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.
    * 
    * @example
    * 1000000000000000
@@ -21,7 +21,7 @@ export class RevokeKnowledgeBaseRetrievalResponseBodyData extends $dara.Model {
   principalId?: string;
   /**
    * @remarks
-   * The type of principal that receives the share. This field is optional in the request. The default and the only response value is USER.
+   * The type of principal receiving the share. This field is optional in requests and defaults to `USER`. The response always returns `USER`.
    * 
    * @example
    * USER

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKnowledgeBaseBuildTaskShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The idempotency token for the creation request.
+   * The client token that is used to ensure the idempotence of the creation request.
    * 
    * @example
    * task-create-001
@@ -29,14 +29,14 @@ export class CreateKnowledgeBaseBuildTaskShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies the input scope by selecting projects, entities, sources, or files based on the type.
+   * The input scope, which includes projects, entities, sources, or files selected based on the task type.
    * 
    * This parameter is required.
    */
   inputShrink?: string;
   /**
    * @remarks
-   * The ID of the knowledge base to which the task belongs.
+   * The ID of the knowledge base that the task belongs to.
    * 
    * This parameter is required.
    * 
@@ -81,12 +81,12 @@ export class CreateKnowledgeBaseBuildTaskShrinkRequest extends $dara.Model {
   runtimeResourceShrink?: string;
   /**
    * @remarks
-   * The manual or periodic trigger configuration.
+   * The trigger configuration, which can be manual or periodic.
    */
   triggerShrink?: string;
   /**
    * @remarks
-   * The available build types.
+   * The supported build types.
    * 
    * This parameter is required.
    * 

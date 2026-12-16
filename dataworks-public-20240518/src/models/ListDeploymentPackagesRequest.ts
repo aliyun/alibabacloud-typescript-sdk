@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDeploymentPackagesRequest extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account UID of the deployment package creator.
+   * The Alibaba Cloud account ID of the creator of the deployment package.
    * 
    * @example
    * 110755000425****
@@ -29,7 +29,7 @@ export class ListDeploymentPackagesRequest extends $dara.Model {
   endExecuteTime?: number;
   /**
    * @remarks
-   * The Alibaba Cloud account UID of the deployment package executor.
+   * The Alibaba Cloud account ID of the executor of the deployment package.
    * 
    * @example
    * 2003****
@@ -37,7 +37,7 @@ export class ListDeploymentPackagesRequest extends $dara.Model {
   executor?: string;
   /**
    * @remarks
-   * The keyword in the deployment package name. DataWorks supports fuzzy match. You can enter a keyword to query deployment packages whose names contain the keyword.
+   * The keyword in the name of the deployment package. DataWorks supports fuzzy match. You can enter a keyword to query deployment packages whose names contain the keyword.
    * 
    * @example
    * abc
@@ -53,7 +53,7 @@ export class ListDeploymentPackagesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10. Maximum value: 100.
+   * The number of entries to return on each page. Default value: 10. Maximum value: 100.
    * 
    * @example
    * 10
@@ -61,7 +61,7 @@ export class ListDeploymentPackagesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace ID. You must specify either this parameter or the ProjectIdentifier parameter to determine the DataWorks workspace for this API call.
+   * The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Configuration page to obtain the workspace ID. You must specify either this parameter or the ProjectIdentifier parameter to determine the DataWorks workspace for this API call.
    * 
    * @example
    * 10003
@@ -69,7 +69,7 @@ export class ListDeploymentPackagesRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The unique identifier of the DataWorks workspace, which is the English identifier displayed in the workspace switcher at the top of the Data Studio page. You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for this API call.
+   * The unique identifier of the DataWorks workspace, which is the English identifier displayed when you switch workspaces at the top of the DataStudio page. You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for this API call.
    * 
    * @example
    * dw_project
@@ -79,8 +79,8 @@ export class ListDeploymentPackagesRequest extends $dara.Model {
    * @remarks
    * The current status of the deployment package. Valid values:
    * - 0: The deployment package is ready.
-   * - 1: The deployment package is published.
-   * - 2: The deployment package failed to be published.
+   * - 1: The deployment package is deployed.
+   * - 2: The deployment package failed to be deployed.
    * - 6: The deployment package is rejected.
    * 
    * @example

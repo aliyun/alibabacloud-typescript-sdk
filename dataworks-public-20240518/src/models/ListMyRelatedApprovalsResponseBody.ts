@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class ListMyRelatedApprovalsResponseBodyDataDataContentsGrantee extends $dara.Model {
   /**
    * @remarks
-   * The ID of the principal.
+   * The principal ID.
    * 
-   * Note: The meaning of the ID varies based on the principal type:
+   * Note: The semantics vary based on the principal type:
    * 
    * - RamUser: DataWorks user ID.
-   * - RamRole: DataWorks user ID that starts with "ROLE_".
+   * - RamRole: DataWorks user ID starting with "ROLE_".
    * - DataworksTenantMember: DataWorks user ID.
    * - DataworksTenantRole: DataWorks tenant role code.
    * - DataworksProjectRole: DataWorks workspace role code.
    * - DataworksProjectMember: DataWorks user ID.
-   * - DlfRole: DLF Next role name.
+   * - DlfRole: DlfNext role name.
    * 
    * @example
    * ROLE_3133343434
@@ -23,7 +23,7 @@ export class ListMyRelatedApprovalsResponseBodyDataDataContentsGrantee extends $
   principalId?: string;
   /**
    * @remarks
-   * The type of the principal. Valid values:
+   * The principal type. Valid values:
    * 
    * - RamRole
    * - RamUser
@@ -116,7 +116,7 @@ export class ListMyRelatedApprovalsResponseBodyDataDataContentsResource extends 
 export class ListMyRelatedApprovalsResponseBodyDataDataContents extends $dara.Model {
   /**
    * @remarks
-   * The permissions requested for the resource operations.
+   * The resource operation permissions requested in the application.
    */
   accessTypes?: string[];
   /**
@@ -129,10 +129,10 @@ export class ListMyRelatedApprovalsResponseBodyDataDataContents extends $dara.Mo
   authMethod?: string;
   /**
    * @remarks
-   * The creation time.
+   * The creation time of the application content. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2025-09-11 10:13:21
+   * 1779695088000
    */
   createTime?: number;
   /**
@@ -171,7 +171,7 @@ export class ListMyRelatedApprovalsResponseBodyDataDataContents extends $dara.Mo
   id?: string;
   /**
    * @remarks
-   * The ID of the approval process instance for the request.
+   * The ID of the approval workflow instance for the application.
    * 
    * @example
    * 777799223
@@ -194,13 +194,13 @@ export class ListMyRelatedApprovalsResponseBodyDataDataContents extends $dara.Mo
    * @remarks
    * Filters by approval status. Valid values:
    * 
-   * - WaitApproval: Pending approval.
-   * - Confirmed: Pending authorization.
-   * - RejectApproval: Rejected.
-   * - AuthorizeSucceed: Authorized.
-   * - AuthorizeFailed: Authorization failed.
-   * - Deleted: Deleted.
-   * - Canceled: Withdrawn.
+   * - WaitApproval: pending approval
+   * - Confirmed: pending authorization
+   * - RejectApproval: rejected
+   * - AuthorizeSucceed: authorized
+   * - AuthorizeFailed: authorization failed
+   * - Deleted: deleted
+   * - Canceled: withdrawn
    * 
    * @example
    * Deleted
@@ -216,10 +216,10 @@ export class ListMyRelatedApprovalsResponseBodyDataDataContents extends $dara.Mo
   tenantId?: string;
   /**
    * @remarks
-   * The update time.
+   * The update time of the application content. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2024-03-05 18:24:13
+   * 1779695148000
    */
   updateTime?: number;
   static names(): { [key: string]: string } {
@@ -284,7 +284,9 @@ export class ListMyRelatedApprovalsResponseBodyDataDataContents extends $dara.Mo
 export class ListMyRelatedApprovalsResponseBodyDataData extends $dara.Model {
   /**
    * @remarks
-   * The time when the request was submitted.
+   * The time when the application was initiated.
+   * 
+   * The value is a 13-digit number, such as `1779695088000`.
    * 
    * @example
    * 1779695088000
@@ -292,7 +294,7 @@ export class ListMyRelatedApprovalsResponseBodyDataData extends $dara.Model {
   applicationTime?: number;
   /**
    * @remarks
-   * The request details.
+   * The application content.
    */
   contents?: ListMyRelatedApprovalsResponseBodyDataDataContents[];
   /**
@@ -313,7 +315,7 @@ export class ListMyRelatedApprovalsResponseBodyDataData extends $dara.Model {
   processInstanceId?: string;
   /**
    * @remarks
-   * The reason for the request.
+   * The reason for the application.
    * 
    * @example
    * Business requirement
@@ -323,13 +325,13 @@ export class ListMyRelatedApprovalsResponseBodyDataData extends $dara.Model {
    * @remarks
    * Filters by approval status. Valid values:
    * 
-   * - WaitApproval: Pending approval.
-   * - Confirmed: Pending authorization.
-   * - RejectApproval: Rejected.
-   * - AuthorizeSucceed: Authorized.
-   * - AuthorizeFailed: Authorization failed.
-   * - Deleted: Deleted.
-   * - Canceled: Withdrawn.
+   * - WaitApproval: pending approval
+   * - Confirmed: pending authorization
+   * - RejectApproval: rejected
+   * - AuthorizeSucceed: authorized
+   * - AuthorizeFailed: authorization failed
+   * - Deleted: deleted
+   * - Canceled: withdrawn
    * 
    * @example
    * Deleted
@@ -372,7 +374,7 @@ export class ListMyRelatedApprovalsResponseBodyDataData extends $dara.Model {
 export class ListMyRelatedApprovalsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The permission request details.
+   * The application ticket details.
    */
   data?: ListMyRelatedApprovalsResponseBodyDataData[];
   /**
@@ -385,7 +387,7 @@ export class ListMyRelatedApprovalsResponseBodyData extends $dara.Model {
   hasMore?: boolean;
   /**
    * @remarks
-   * The pagination cursor.
+   * The pagination token.
    * 
    * @example
    * eyJpZCI6NDU2fQ==
@@ -437,7 +439,7 @@ export class ListMyRelatedApprovalsResponseBody extends $dara.Model {
   data?: ListMyRelatedApprovalsResponseBodyData;
   /**
    * @remarks
-   * The ID of the API request. The ID is a UUID.
+   * The API request ID, generated as a UUID.
    * 
    * @example
    * 0bc5df3a17****903790e8e8a

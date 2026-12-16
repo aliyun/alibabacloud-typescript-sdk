@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class LoadAgentSessionShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID passed by the requester. The value is returned as is.
+   * The ID provided by the requester, which is echoed back as is.
    * 
    * @example
    * 4as3dasf654a
@@ -13,7 +13,7 @@ export class LoadAgentSessionShrinkRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The JSON-RPC version. The value is fixed to 2.0.
+   * The JSON-RPC version. The value is always `2.0`.
    * 
    * @example
    * 2.0

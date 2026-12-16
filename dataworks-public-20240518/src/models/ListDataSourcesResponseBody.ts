@@ -5,41 +5,36 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource extends $dara.Model {
   /**
    * @remarks
-   * The connection configurations of the data source, including the connection address, access identity, and environment information. The envType parameter specifies the environment in which the data source is used. Valid values of the envType parameter:
+   * The detailed connection configuration of the data source, including the endpoint, access identity, and environment context. The environment type (envType) is a member property of this object. Valid values:
+   * - Dev: development environment.
+   * - Prod: production environment.
    * 
-   * - Dev: development environment
-   * 
-   * - Prod: production environment
-   * 
-   * The parameters that you need to configure for the data source vary based on the mode in which the data source is added. For more information, see [Data source connection information (ConnectionProperties)](https://help.aliyun.com/document_detail/2852465.html).
+   * Data sources of different types have different property specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see [ConnectionProperties](https://help.aliyun.com/document_detail/2852465.html).
    * 
    * @example
    * {
-   * 	"envType": "Prod",
-   * 	"regionId": "cn-beijing",
-   *     "instanceId": "hgprecn-cn-x0r3oun4k001",
-   *     "database": "testdb",
-   *     "securityProtocol": "authTypeNone",
-   *     "authType": "Executor",
-   *     "authIdentity": "1107550004253538"
+   *   "envType": "Dev",
+   *   "regionId": "cn-beijing",
+   *   "instanceId": "hgprecn-cn-x0r3oun4k001",
+   *   "database": "testdb",
+   *   "securityProtocol": "authTypeNone",
+   *   "authType": "Executor"
    * }
    */
   connectionProperties?: any;
   /**
    * @remarks
-   * The mode in which the data source is added. The mode varies based on the data source type. Valid values:
-   * 
-   * - InstanceMode: instance mode
-   * 
-   * - UrlMode: connection string mode
+   * The category in which the data source is added. Different types have different subtypes, which correspond to different parameter constraints. Examples:
+   * - InstanceMode: instance mode.
+   * - UrlMode: connection string mode.
    * 
    * @example
-   * UrlMode
+   * InstanceMode
    */
   connectionPropertiesMode?: string;
   /**
    * @remarks
-   * The time when the data source was added. This value is a UNIX timestamp.
+   * The time when the data source was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1648711113000
@@ -47,7 +42,7 @@ export class ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource extends 
   createTime?: number;
   /**
    * @remarks
-   * The ID of the user who adds the data source.
+   * The ID of the user who created the data source.
    * 
    * @example
    * 1624387842781448
@@ -63,7 +58,7 @@ export class ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource extends 
   description?: string;
   /**
    * @remarks
-   * The ID of the data source.
+   * The ID of the data source, which is the unique identifier of the data source.
    * 
    * @example
    * 16035
@@ -71,7 +66,7 @@ export class ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource extends 
   id?: number;
   /**
    * @remarks
-   * The time when the data source was last modified. This value is a UNIX timestamp.
+   * The time when the data source was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1648711113000
@@ -79,7 +74,7 @@ export class ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource extends 
   modifyTime?: number;
   /**
    * @remarks
-   * The ID of the user who modifies the data source.
+   * The ID of the user who last modified the data source.
    * 
    * @example
    * 1624387842781448
@@ -87,10 +82,10 @@ export class ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource extends 
   modifyUser?: string;
   /**
    * @remarks
-   * The unique business key of the data source. For example, the unique business key of a Hologres data source is in the `${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}` format.
+   * The unique business key of the data source. For example, the format for Hologres is `${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}`.
    * 
    * @example
-   * 1648711121000:cn-beijing:odps:yongxunQA_beijing_standard
+   * 1107550004253538:cn-beijing:holo:hgprecn-cn-x0r3oun4k001:testdb
    */
   qualifiedName?: string;
   static names(): { [key: string]: string } {
@@ -133,7 +128,7 @@ export class ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource extends 
 export class ListDataSourcesResponseBodyPagingInfoDataSources extends $dara.Model {
   /**
    * @remarks
-   * The data sources. Each element is the information of a single data source with a unique data source ID.
+   * The data sources in each environment under the data source group. When you call the API operation to query details, update, or delete a data source, use the `Id` of the entry in the corresponding environment.
    */
   dataSource?: ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource[];
   /**
@@ -149,7 +144,7 @@ export class ListDataSourcesResponseBodyPagingInfoDataSources extends $dara.Mode
    * The type of the data source.
    * 
    * @example
-   * mysql
+   * hologres
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -183,7 +178,7 @@ export class ListDataSourcesResponseBodyPagingInfoDataSources extends $dara.Mode
 export class ListDataSourcesResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The data source groups. Each element in the array indicates a data source group. Each data source group contains data sources in the development environment (if any) and the production environment.
+   * The data sources. Each element is a data source group that contains the information about the data source in the development environment (if available) and the production environment.
    */
   dataSources?: ListDataSourcesResponseBodyPagingInfoDataSources[];
   /**
@@ -204,7 +199,7 @@ export class ListDataSourcesResponseBodyPagingInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries that meet the conditions.
+   * The total number of entries.
    * 
    * @example
    * 131
@@ -248,7 +243,7 @@ export class ListDataSourcesResponseBody extends $dara.Model {
   pagingInfo?: ListDataSourcesResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID.
+   * The request ID. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 7BE1433F-6D55-5D86-9344-CA6F7DD19B13

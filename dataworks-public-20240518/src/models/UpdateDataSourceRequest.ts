@@ -5,34 +5,27 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDataSourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The specific connection configuration of the data source, including the endpoint, access identity, and environment context. The EnvType property of the data source environment is a member attribute of this object. Valid values:
-   * - Dev: development environment.
-   * - Prod: production environment.
-   * 
-   * Different types of data sources have different attribute specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see [Connection properties](https://help.aliyun.com/document_detail/2852465.html).
+   * The connection configurations of the data source. Pass a JSON string. You must specify `envType`, which must be consistent with the current environment of the data source. Specify other fields based on the data source type and connection mode. For more information, see [Connection properties of data sources](https://www.alibabacloud.com/help/en/dataworks/developer-reference/data-source-connection-information-connectionproperties/).
    * 
    * This parameter is required.
    * 
    * @example
    * {
-   * 	"envType": "Prod",
-   * 	"regionId": "cn-beijing",
-   *     "instanceId": "hgprecn-cn-x0r3oun4k001",
-   *     "database": "testdb",
-   *     "securityProtocol": "authTypeNone",
-   *     "authType": "Executor",
-   *     "authIdentity": "1107550004253538"
+   *   "envType": "Dev",
+   *   "regionId": "cn-beijing",
+   *   "instanceId": "hgprecn-cn-x0r3oun4k001",
+   *   "database": "testdb",
+   *   "securityProtocol": "authTypeNone",
+   *   "authType": "Executor"
    * }
    */
   connectionProperties?: string;
   /**
    * @remarks
-   * The category used to add the data source. Different types have different subtypes and corresponding parameter constraints. Examples:
-   * - InstanceMode: instance mode.
-   * - UrlMode: connection string mode.
+   * The connection configuration mode. If this parameter is not specified, the current mode of the data source is used. Example: Instance mode for Hologres over the Internet.
    * 
    * @example
-   * UrlMode
+   * InstanceMode
    */
   connectionPropertiesMode?: string;
   /**
@@ -45,7 +38,7 @@ export class UpdateDataSourceRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The unique identifier of the data source.
+   * The ID of the data source to be updated. Call the [ListDataSources](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataSources) operation and obtain the data source ID for the corresponding environment from `PagingInfo.DataSources[].DataSource[].Id`.
    * 
    * This parameter is required.
    * 

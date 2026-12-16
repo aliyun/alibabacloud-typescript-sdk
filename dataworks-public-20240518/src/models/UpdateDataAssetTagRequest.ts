@@ -28,7 +28,7 @@ export class UpdateDataAssetTagRequest extends $dara.Model {
   managers?: string[];
   /**
    * @remarks
-   * The list of tag values.
+   * The list of tag values. Tag values cannot change after the tag is created. Omit this parameter from update requests.
    */
   values?: string[];
   static names(): { [key: string]: string } {

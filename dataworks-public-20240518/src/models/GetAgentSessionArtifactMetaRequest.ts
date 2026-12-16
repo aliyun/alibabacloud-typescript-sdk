@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentSessionArtifactMetaRequestParams extends $dara.Model {
   /**
    * @remarks
-   * The path of the artifact. Required.
+   * The artifact path. This parameter is required.
    * 
    * @example
    * mock/mock_report.md
@@ -13,7 +13,7 @@ export class GetAgentSessionArtifactMetaRequestParams extends $dara.Model {
   artifactPath?: string;
   /**
    * @remarks
-   * The ID of the session. Required.
+   * The session ID. This parameter is required.
    * 
    * @example
    * sess_0f12abc34
@@ -45,7 +45,7 @@ export class GetAgentSessionArtifactMetaRequestParams extends $dara.Model {
 export class GetAgentSessionArtifactMetaRequest extends $dara.Model {
   /**
    * @remarks
-   * A client-provided ID that is echoed in the response.
+   * The ID provided by the requester. This value is returned as-is.
    * 
    * @example
    * 900335678024
@@ -53,7 +53,7 @@ export class GetAgentSessionArtifactMetaRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The JSON-RPC version. The value is `2.0`.
+   * The JSON-RPC version. Fixed at 2.0.
    * 
    * @example
    * 2.0
@@ -61,7 +61,7 @@ export class GetAgentSessionArtifactMetaRequest extends $dara.Model {
   jsonrpc?: string;
   /**
    * @remarks
-   * The container for business parameters.
+   * The business parameters.
    */
   params?: GetAgentSessionArtifactMetaRequestParams;
   static names(): { [key: string]: string } {

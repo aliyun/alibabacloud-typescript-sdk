@@ -40,7 +40,7 @@ export class CreateAlertRuleShrinkRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The condition that triggers the alert.
+   * The conditions that trigger the alert.
    * 
    * This parameter is required.
    */

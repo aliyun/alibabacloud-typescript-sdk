@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataQualityTemplatesRequest extends $dara.Model {
   /**
    * @remarks
-   * The catalog path to which the data quality template belongs.
+   * The directory path where the template is located. Directory levels are separated by a forward slash (/). If specified, only templates in the specified directory are queried.
    * 
    * @example
    * /timeliness/ods_layer
@@ -13,7 +13,7 @@ export class ListDataQualityTemplatesRequest extends $dara.Model {
   catalog?: string;
   /**
    * @remarks
-   * The template rule name for fuzzy match.
+   * The keyword for fuzzy matching the template rule name.
    * 
    * @example
    * table_rows

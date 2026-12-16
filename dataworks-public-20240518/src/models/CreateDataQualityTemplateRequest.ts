@@ -13,7 +13,7 @@ export class CreateDataQualityTemplateRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 10000
@@ -21,16 +21,12 @@ export class CreateDataQualityTemplateRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The Spec code for the detailed configuration of the rule template. For more information, see [Data quality Spec configuration](https://help.aliyun.com/document_detail/2963394.html).
+   * The detailed configuration spec code of the rule template. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
    * 
    * @example
-   * {
-   *     "assertion": "anomaly detection fro id_not_null_cnt",
-   *     "id_not_null_cnt": {
-   *         "query": "SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \\"$[yyyymmdd-1]\\";"
-   *     },
-   *     "identity": "819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a"
-   * }
+   * name: Order table row count check
+   * catalog: Data quality/Completeness
+   * assertion: "row_count > 0"
    */
   spec?: string;
   static names(): { [key: string]: string } {

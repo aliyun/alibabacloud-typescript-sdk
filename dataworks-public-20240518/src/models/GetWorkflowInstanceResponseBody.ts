@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetWorkflowInstanceResponseBodyWorkflowInstanceTags extends $dara.Model {
   /**
    * @remarks
-   * The key of a tag.
+   * The tag key.
    * 
    * @example
    * key1
@@ -13,7 +13,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstanceTags extends $dara.M
   key?: string;
   /**
    * @remarks
-   * The value of a tag.
+   * The tag value.
    * 
    * @example
    * value1
@@ -45,7 +45,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstanceTags extends $dara.M
 export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model {
   /**
    * @remarks
-   * The business date.
+   * The business date. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -53,7 +53,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   bizDate?: number;
   /**
    * @remarks
-   * The creation time.
+   * The time when the workflow instance was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -61,7 +61,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   createTime?: number;
   /**
    * @remarks
-   * The account ID of the creator.
+   * The account ID of the user who created the workflow instance.
    * 
    * @example
    * 1000
@@ -69,13 +69,9 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   createUser?: string;
   /**
    * @remarks
-   * The environment of the workspace. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Prod: production environment
-   * - Dev: development environment
+   * The project environment. Valid values:
+   * - Prod: Production.
+   * - Dev: Development.
    * 
    * @example
    * Prod
@@ -83,7 +79,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   envType?: string;
   /**
    * @remarks
-   * The time when the instance finished running.
+   * The time when the workflow instance finished running. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -91,7 +87,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   finishedTime?: number;
   /**
    * @remarks
-   * The ID of the workflow instance.
+   * The unique identifier of the workflow instance.
    * 
    * @example
    * 1234
@@ -99,7 +95,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   id?: number;
   /**
    * @remarks
-   * The modification time.
+   * The time when the workflow instance was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -107,7 +103,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the modifier.
+   * The account ID of the user who last modified the workflow instance.
    * 
    * @example
    * 1000
@@ -115,7 +111,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   modifyUser?: string;
   /**
    * @remarks
-   * The name of the workflow instance.
+   * The name.
    * 
    * @example
    * WorkInstance1
@@ -131,7 +127,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   owner?: string;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 100
@@ -139,7 +135,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   projectId?: number;
   /**
    * @remarks
-   * The time when the instance started to run.
+   * The time when the workflow instance started running. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -147,23 +143,15 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   startedTime?: number;
   /**
    * @remarks
-   * The status of the workflow instance. Valid values:
-   * 
-   * - NotRun: The instance is not run.
-   * 
-   * - Running: The instance is running.
-   * 
-   * - WaitTime: The instance is waiting for the scheduling time to arrive.
-   * 
-   * - CheckingCondition: Branch conditions are being checked for the instance.
-   * 
-   * - WaitResource: The instance is waiting for resources.
-   * 
-   * - Failure: The instance fails to be run.
-   * 
-   * - Success: The instance is successfully run.
-   * 
-   * - Checking: Data quality is being checked for the instance.
+   * The running status of the workflow instance. Valid values:
+   * - NotRun: Not run.
+   * - Running: Running.
+   * - WaitTime: Waiting for the trigger time.
+   * - CheckingCondition: Checking branch conditions.
+   * - WaitResource: Waiting for resources.
+   * - Failure: Failed.
+   * - Success: Successful.
+   * - Checking: Submitted for data quality check.
    * 
    * @example
    * Success
@@ -171,24 +159,18 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   status?: string;
   /**
    * @remarks
-   * The task tag.
+   * The task tags.
    */
   tags?: GetWorkflowInstanceResponseBodyWorkflowInstanceTags[];
   /**
    * @remarks
    * The type of the workflow instance. Valid values:
-   * 
-   * - Normal: Scheduled execution
-   * 
-   * - Manual: Manually triggered node
-   * 
-   * - SmokeTest: Testing
-   * 
-   * - SupplementData: Data backfill
-   * 
-   * - ManualWorkflow: Manually triggered workflow
-   * 
-   * - TriggerWorkflow: Triggered Workflow
+   * - Normal: Periodic scheduling.
+   * - Manual: Manual task.
+   * - SmokeTest: Smoke test.
+   * - SupplementData: Data backfill.
+   * - ManualWorkflow: Manual workflow.
+   * - TriggerWorkflow: Triggered workflow.
    * 
    * @example
    * Normal
@@ -196,7 +178,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
   type?: string;
   /**
    * @remarks
-   * The unified workflow instance ID. This field has the same value for all workflow instances for the same business date within a single trigger.
+   * The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.
    * 
    * @example
    * 1234
@@ -215,7 +197,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
    * The workflow parameters.
    * 
    * @example
-   * Scheduled workflow:
+   * Periodic workflow:
    * key1=value1 key2=value2
    * Manual workflow:
    * {"key1":"value1", "key2": "value2"}
@@ -292,7 +274,7 @@ export class GetWorkflowInstanceResponseBodyWorkflowInstance extends $dara.Model
 export class GetWorkflowInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A17XXXX
@@ -300,7 +282,7 @@ export class GetWorkflowInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information about the workflow instance.
+   * The details of the workflow instance.
    */
   workflowInstance?: GetWorkflowInstanceResponseBodyWorkflowInstance;
   static names(): { [key: string]: string } {

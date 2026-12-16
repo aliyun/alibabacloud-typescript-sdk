@@ -45,9 +45,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstancesTags ex
 export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extends $dara.Model {
   /**
    * @remarks
-   * The business date.
-   * 
-   * The value is a 13-digit number, such as `1710239005403`.
+   * The business date. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -55,9 +53,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extend
   bizDate?: number;
   /**
    * @remarks
-   * The creation time.
-   * 
-   * The value is a 13-digit number, such as `1710239005403`.
+   * The creation time of the workflow instance. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -74,8 +70,8 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extend
   /**
    * @remarks
    * The project environment. Valid values:
-   * - Prod (Production)
-   * - Dev (Development)
+   * - Prod: Production.
+   * - Dev: Development.
    * 
    * @example
    * Prod
@@ -83,9 +79,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extend
   envType?: string;
   /**
    * @remarks
-   * The completion time.
-   * 
-   * The value is a 13-digit number, such as `1710239005403`.
+   * The time when the workflow instance finished running. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -101,9 +95,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extend
   id?: number;
   /**
    * @remarks
-   * The update time.
-   * 
-   * The value is a 13-digit number, such as `1710239005403`.
+   * The last modification time of the workflow instance. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -111,7 +103,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extend
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the user who updated the workflow instance.
+   * The account ID of the user who last modified the workflow instance.
    * 
    * @example
    * 100
@@ -135,7 +127,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extend
   owner?: string;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 100
@@ -143,9 +135,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extend
   projectId?: number;
   /**
    * @remarks
-   * The start time.
-   * 
-   * The value is a 13-digit number, such as `1710239005403`.
+   * The time when the workflow instance started running. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -177,7 +167,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extend
    * The type of the workflow instance. Valid values:
    * - Normal: Periodic scheduling.
    * - Manual: Manual task.
-   * - SmokeTest: Smoke test.
+   * - SmokeTest: Test.
    * - SupplementData: Data backfill.
    * - ManualWorkflow: Manual workflow.
    * - TriggerWorkflow: Triggered workflow.
@@ -188,7 +178,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extend
   type?: string;
   /**
    * @remarks
-   * The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.
+   * The unified workflow instance ID. This field has the same value for all workflow instances within a specific business date under a single trigger.
    * 
    * @example
    * 1234
@@ -196,7 +186,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extend
   unifiedWorkflowInstanceId?: number;
   /**
    * @remarks
-   * The ID of the workflow to which the instance belongs.
+   * The ID of the associated workflow.
    * 
    * @example
    * 1234
@@ -215,7 +205,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances extend
   workflowParameters?: string;
   /**
    * @remarks
-   * The ID of the task instance corresponding to the workflow instance.
+   * The task instance ID corresponding to the workflow instance.
    * 
    * @example
    * 1234
@@ -300,7 +290,7 @@ export class ListWorkflowInstancesResponseBodyPagingInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of workflow instances that meet the query conditions.
    * 
    * @example
    * 100

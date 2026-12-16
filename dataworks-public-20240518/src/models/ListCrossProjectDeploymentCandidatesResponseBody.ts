@@ -168,7 +168,7 @@ export class ListCrossProjectDeploymentCandidatesResponseBodyData extends $dara.
 export class ListCrossProjectDeploymentCandidatesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data.
+   * The business response.
    * 
    * @example
    * {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PageNumber":1,"PageSize":10,"TotalCount":1,"DeploymentCandidates":[{"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","CommitUser":"operator","CommitTime":1788739200000}]}

@@ -23,7 +23,9 @@ export class UpdateComputeResourceRequest extends $dara.Model {
   connectionProperties?: string;
   /**
    * @remarks
-   * The category of the added compute resource. Different types have different subtypes, which correspond to different parameter schema constraints. Examples: InstanceMode for instance mode and UrlMode for connection string mode.
+   * The connection configuration mode of the compute resource. This parameter is required when you call this operation. Select a supported mode based on the compute resource type, such as `InstanceMode` (instance mode), `UrlMode` (connection string mode), or `CdhMode` (CDH mode), and specify `ConnectionProperties` based on the selected mode.
+   * 
+   * To use an existing connection mode, call [GetComputeResource](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetComputeResource) with the same `ProjectId` and compute resource `Id` to obtain the value of `ComputeResource.ConnectionPropertiesMode`.
    * 
    * @example
    * InstanceMode

@@ -9,11 +9,13 @@ export class DeleteDataQualityScanRequest extends $dara.Model {
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   description?: string;
   /**
    * @remarks
-   * The ID of the data quality monitor.
+   * The ID of the data quality monitoring.
    * 
    * @example
    * 123123

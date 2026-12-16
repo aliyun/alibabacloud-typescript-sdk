@@ -15,7 +15,7 @@ export class CreateDataQualityScanShrinkRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The compute engine used when the data quality monitor runs. This parameter is optional. If it is not specified, the data source connection specified in the Spec is used.
+   * The compute engine used when the data quality monitor runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.
    */
   computeResourceShrink?: string;
   /**
@@ -28,7 +28,7 @@ export class CreateDataQualityScanShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The configuration for hooks that run after the data quality monitor finishes.
+   * The hook configurations after the data quality monitor finishes running.
    */
   hooksShrink?: string;
   /**
@@ -49,12 +49,12 @@ export class CreateDataQualityScanShrinkRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The execution parameter definitions of the data quality monitor.
+   * The execution parameters for the data quality monitor.
    */
   parametersShrink?: string;
   /**
    * @remarks
-   * The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Management page to obtain the workspace ID. This parameter specifies the DataWorks workspace for the API call.
+   * The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Configuration page to obtain the workspace ID. This parameter is used to specify the DataWorks workspace for the API operation.
    * 
    * @example
    * 101
@@ -67,7 +67,7 @@ export class CreateDataQualityScanShrinkRequest extends $dara.Model {
   runtimeResourceShrink?: string;
   /**
    * @remarks
-   * The Spec code that defines the data quality monitor. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
+   * The spec code for the data quality monitor. For more information, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
    * 
    * @example
    * {
@@ -100,7 +100,7 @@ export class CreateDataQualityScanShrinkRequest extends $dara.Model {
   spec?: string;
   /**
    * @remarks
-   * The trigger settings of the data quality monitor.
+   * The trigger settings for the data quality monitor.
    */
   triggerShrink?: string;
   static names(): { [key: string]: string } {

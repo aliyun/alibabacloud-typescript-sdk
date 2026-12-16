@@ -21,12 +21,12 @@ export class UpdateKnowledgeBaseBuildTaskShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The input configuration that completely replaces the original input.
+   * The new input configuration that completely replaces the original input.
    */
   inputShrink?: string;
   /**
    * @remarks
-   * The associated knowledge base.
+   * The ID of the knowledge base that the task belongs to.
    * 
    * This parameter is required.
    * 
@@ -44,10 +44,10 @@ export class UpdateKnowledgeBaseBuildTaskShrinkRequest extends $dara.Model {
   llmModel?: string;
   /**
    * @remarks
-   * The new task name.
+   * The new name of the task.
    * 
    * @example
-   * Sales Project Knowledge Building
+   * Sales Project Knowledge Build
    */
   name?: string;
   /**
@@ -75,7 +75,7 @@ export class UpdateKnowledgeBaseBuildTaskShrinkRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The trigger configuration that completely replaces the original trigger.
+   * The new trigger configuration that completely replaces the original trigger.
    */
   triggerShrink?: string;
   static names(): { [key: string]: string } {

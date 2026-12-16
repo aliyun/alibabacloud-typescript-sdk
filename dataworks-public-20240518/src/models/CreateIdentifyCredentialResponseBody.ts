@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateIdentifyCredentialResponseBody extends $dara.Model {
   /**
    * @remarks
-   * success true or false
+   * The additional response fields. A successful response may only include `RequestId`. The result of the call is determined by the HTTP status code.
    * 
    * @example
    * {   "HttpStatusCode": 200,   "Success": true }
@@ -13,7 +13,7 @@ export class CreateIdentifyCredentialResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * Id of the request
+   * The request ID, which is used to troubleshoot API call issues.
    * 
    * @example
    * 0000-ABCD-EFG****

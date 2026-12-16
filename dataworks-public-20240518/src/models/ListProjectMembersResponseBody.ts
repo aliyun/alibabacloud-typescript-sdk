@@ -23,9 +23,9 @@ export class ListProjectMembersResponseBodyPagingInfoProjectMembersRoles extends
    * @remarks
    * The type of the workspace role. Valid values:
    * 
-   * - UserCustom: Custom role.
+   * - UserCustom: custom role.
    * 
-   * - System: System role.
+   * - System: system role.
    * 
    * @example
    * System
@@ -67,16 +67,16 @@ export class ListProjectMembersResponseBodyPagingInfoProjectMembers extends $dar
   projectId?: number;
   /**
    * @remarks
-   * The list of workspace roles assigned to the workspace member.
+   * The list of workspace roles granted to the workspace member.
    */
   roles?: ListProjectMembersResponseBodyPagingInfoProjectMembersRoles[];
   /**
    * @remarks
    * The status of the workspace member. Valid values:
    * 
-   * - Normal: Normal.
+   * - Normal: The member is normal.
    * 
-   * - Forbidden: Disabled.
+   * - Forbidden: The member is disabled.
    * 
    * @example
    * Normal

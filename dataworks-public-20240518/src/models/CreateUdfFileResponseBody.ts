@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateUdfFileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The file ID after successful creation.
+   * The ID of the created file.
    * 
    * @example
    * 100000002
@@ -37,7 +37,7 @@ export class CreateUdfFileResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The unique ID for this request. Use this ID for troubleshooting if an error occurs.
+   * The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.
    * 
    * @example
    * 0000-ABCD-EFG****
@@ -45,11 +45,9 @@ export class CreateUdfFileResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded.
-   * 
-   * - true
-   * 
-   * - false
+   * Indicates whether the call was successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

@@ -13,7 +13,7 @@ export class ListCrossProjectPipelineRunItemsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of items per page.
+   * The number of entries per page.
    * 
    * @example
    * 10

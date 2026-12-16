@@ -105,7 +105,7 @@ export class ListFoldersResponseBodyData extends $dara.Model {
 export class ListFoldersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of folders that meet the specified conditions.
+   * The list of folders that meet the query conditions.
    */
   data?: ListFoldersResponseBodyData;
   /**
@@ -134,7 +134,7 @@ export class ListFoldersResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request ID. You can use this ID to troubleshoot issues.
+   * The request ID. You can use the ID to troubleshoot issues.
    * 
    * @example
    * 0000-ABCD-****

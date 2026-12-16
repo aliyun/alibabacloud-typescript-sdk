@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKnowledgeBaseBuildTaskInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The idempotency key for this creation request. We recommend providing it for automatic retries. Reuse the same value when retrying the same operation.
+   * The idempotency token for this creation request. We recommend providing it for automatic retries. Use the same token when retrying the same operation.
    * 
    * @example
    * run-001
@@ -13,7 +13,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The knowledge base ID.
+   * The ID of the associated knowledge base.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceRequest extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The source task ID.
+   * The ID of the source task.
    * 
    * This parameter is required.
    * 

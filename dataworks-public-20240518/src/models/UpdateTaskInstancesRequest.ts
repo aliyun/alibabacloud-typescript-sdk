@@ -35,12 +35,12 @@ export class UpdateTaskInstancesRequestTaskInstancesDataSource extends $dara.Mod
 export class UpdateTaskInstancesRequestTaskInstances extends $dara.Model {
   /**
    * @remarks
-   * The associated data source information.
+   * The information about the associated data source.
    */
   dataSource?: UpdateTaskInstancesRequestTaskInstancesDataSource;
   /**
    * @remarks
-   * The node instance ID.
+   * The ID of the task instance to update. You can obtain the ID from the `PagingInfo.TaskInstances[].Id` field in the response to [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances).
    * 
    * This parameter is required.
    * 
@@ -107,7 +107,7 @@ export class UpdateTaskInstancesRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The list of task instances.
+   * The list of task instances to update. You can specify up to 50 items at a time. For each item, specify the instance ID and the attributes to update.
    */
   taskInstances?: UpdateTaskInstancesRequestTaskInstances[];
   static names(): { [key: string]: string } {

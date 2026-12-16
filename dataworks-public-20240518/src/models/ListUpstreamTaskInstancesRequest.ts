@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUpstreamTaskInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID.
+   * The task instance ID.
    * 
    * This parameter is required.
    * 

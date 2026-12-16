@@ -5,11 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDataQualityScanRequestComputeResourceRuntime extends $dara.Model {
   /**
    * @remarks
-   * The engine type. These settings are only supported for the EMR compute engine. Valid values:
-   * 
-   * 
-   * 
-   * 
+   * The type of the engine. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
    * - Hive: Hive SQL
    * - Spark: Spark SQL
    * - Kyuubi
@@ -20,18 +16,18 @@ export class UpdateDataQualityScanRequestComputeResourceRuntime extends $dara.Mo
   engine?: string;
   /**
    * @remarks
-   * Additional Hive engine parameters. Currently, only the mapreduce.job.queuename parameter is supported to configure the queue.
+   * The advanced parameter settings for the Hive engine. Currently, you can only use mapreduce.job.queuename to specify a queue.
    * 
    * @example
-   * mapreduce.job.queuename=dq_queue
+   * {"mapreduce.job.queuename": "dq_queue"}
    */
   hiveConf?: { [key: string]: any };
   /**
    * @remarks
-   * Additional Spark engine parameters. Currently, only the spark.yarn.queue parameter is supported to configure the queue.
+   * The advanced parameter settings for the Spark engine. Currently, you can only use spark.yarn.queue to specify a queue.
    * 
    * @example
-   * spark.yarn.queue=dq_queue
+   * {"spark.yarn.queue": "dq_queue"}
    */
   sparkConf?: { [key: string]: any };
   static names(): { [key: string]: string } {
@@ -68,11 +64,9 @@ export class UpdateDataQualityScanRequestComputeResourceRuntime extends $dara.Mo
 export class UpdateDataQualityScanRequestComputeResource extends $dara.Model {
   /**
    * @remarks
-   * Workspace environment of the compute engine. Valid values:
-   * 
-   * - Prod
-   * 
-   * - Dev
+   * The project environment to which the compute engine belongs. Valid values:
+   * - Prod: production environment
+   * - Dev: development environment
    * 
    * @example
    * Prod
@@ -80,7 +74,7 @@ export class UpdateDataQualityScanRequestComputeResource extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The name of the compute engine, which is a unique identifier.
+   * The name of the compute engine, which serves as a unique identifier.
    * 
    * @example
    * auto_createAlertRule_Finished_1kUTk6
@@ -88,7 +82,7 @@ export class UpdateDataQualityScanRequestComputeResource extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Additional settings for the compute engine.
+   * The advanced settings for using the compute engine.
    */
   runtime?: UpdateDataQualityScanRequestComputeResourceRuntime;
   static names(): { [key: string]: string } {
@@ -122,19 +116,18 @@ export class UpdateDataQualityScanRequestComputeResource extends $dara.Model {
 export class UpdateDataQualityScanRequestHooks extends $dara.Model {
   /**
    * @remarks
-   * The hook trigger condition. When this condition is met, the hook is triggered. Valid expression format:
+   * The trigger condition of the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:
    * 
-   * Specifies multiple combinations of rule severity levels and rule validation statuses, such as `results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }`. This means the hook is triggered if any executed rule has Fail with Normal severity, Error with High severity, or Warn with High severity. The severity values must match those defined in the Spec. The status values must match those in DataQualityResult.
+   * Specify multiple groups of rule severity levels and rule check statuses. For example, `results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }` indicates that the condition is met if any of the executed rules meet the following criteria: a rule with a severity of Normal has a check status of Fail, a rule with a severity of High has a check status of Error, or a rule with a severity of High has a check status of Warn. The enum values for severity in the conditional expression are the same as those in the spec, and the enum values for status are the same as those in DataQualityResult.
    * 
    * @example
-   * results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }
+   * results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }
    */
   condition?: string;
   /**
    * @remarks
    * The type of the hook. Valid values:
-   * 
-   * - BlockTaskInstance: Block the scheduling of the task instance.
+   * - BlockTaskInstance: Blocks the scheduling of the task instance.
    * 
    * @example
    * BlockTaskInstance
@@ -166,18 +159,18 @@ export class UpdateDataQualityScanRequestHooks extends $dara.Model {
 export class UpdateDataQualityScanRequestParameters extends $dara.Model {
   /**
    * @remarks
-   * The parameter name.
+   * The name of the parameter.
    * 
    * @example
-   * temp_237669.zip_byBwm_1734661241752
+   * dt
    */
   name?: string;
   /**
    * @remarks
-   * The parameter value.
+   * The value of the parameter.
    * 
    * @example
-   * smtp.qiye.aliyun.com
+   * $[yyyy-mm-dd-1]
    */
   value?: string;
   static names(): { [key: string]: string } {
@@ -206,7 +199,7 @@ export class UpdateDataQualityScanRequestParameters extends $dara.Model {
 export class UpdateDataQualityScanRequestRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The CU consumption configured for task execution.
+   * The number of compute units (CUs) consumed by the runtime configuration.
    * 
    * @example
    * 0.25
@@ -222,7 +215,7 @@ export class UpdateDataQualityScanRequestRuntimeResource extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The image ID of the task runtime configuration.
+   * The ID of the image used in the task runtime configuration.
    * 
    * @example
    * i-xxxxxx
@@ -256,15 +249,13 @@ export class UpdateDataQualityScanRequestRuntimeResource extends $dara.Model {
 export class UpdateDataQualityScanRequestTrigger extends $dara.Model {
   /**
    * @remarks
-   * If the trigger mode is BySchedule, the ID of the scheduling task that triggers the monitor must be configured.
+   * The IDs of the scheduled tasks that trigger the data quality scan when the trigger method is set to BySchedule.
    */
   taskIds?: number[];
   /**
    * @remarks
-   * The trigger mode of the data quality monitor. Valid values:
-   * 
-   * - ByManual: Manually triggered. Default setting.
-   * 
+   * The trigger method for the data quality scan. Valid values:
+   * - ByManual: Triggered manually. This is the default value.
    * - BySchedule: Triggered by a scheduled task instance.
    * 
    * @example
@@ -300,12 +291,12 @@ export class UpdateDataQualityScanRequestTrigger extends $dara.Model {
 export class UpdateDataQualityScanRequest extends $dara.Model {
   /**
    * @remarks
-   * The compute engine used during execution. If it\\"s not specified, the data source connection defined in the Spec will be used.
+   * The compute engine used when the data quality scan runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.
    */
   computeResource?: UpdateDataQualityScanRequestComputeResource;
   /**
    * @remarks
-   * Description of the data quality monitor.
+   * The description of the data quality scan.
    * 
    * @example
    * Daily data quality scanning of ods tables.
@@ -313,12 +304,12 @@ export class UpdateDataQualityScanRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The hook configuration after the data quality monitor stops.
+   * The hook configurations that take effect after the data quality scan finishes running.
    */
   hooks?: UpdateDataQualityScanRequestHooks[];
   /**
    * @remarks
-   * The ID of the data quality monitor.
+   * The ID of the data quality scan. You can obtain the ID from the `PageInfo.DataQualityScans[].Id` parameter returned by the [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans) operation.
    * 
    * @example
    * 10001
@@ -326,7 +317,7 @@ export class UpdateDataQualityScanRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The name of the data quality monitor.
+   * The name of the data quality scan.
    * 
    * @example
    * data_quality_scan_001
@@ -334,7 +325,7 @@ export class UpdateDataQualityScanRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The user ID of the owner of the data quality monitor.
+   * The user ID of the owner of the data quality scan.
    * 
    * @example
    * 231263586109857423
@@ -342,12 +333,12 @@ export class UpdateDataQualityScanRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The definition of execution parameters for the data quality monitor.
+   * The execution parameters defined for the data quality scan.
    */
   parameters?: UpdateDataQualityScanRequestParameters[];
   /**
    * @remarks
-   * The ID of the DataWorks workspace where the data quality monitor resides. You can obtain the workspace ID by calling the [ListProjects](https://help.aliyun.com/document_detail/2852607.html) operation.
+   * The ID of the DataWorks workspace to which the data quality scan belongs. You can call the [ListProjects](https://help.aliyun.com/document_detail/2852607.html) operation to obtain the workspace ID.
    * 
    * @example
    * 101
@@ -355,12 +346,12 @@ export class UpdateDataQualityScanRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The resource group used during the execution of the data quality monitor.
+   * The resource group used when the data quality scan runs.
    */
   runtimeResource?: UpdateDataQualityScanRequestRuntimeResource;
   /**
    * @remarks
-   * The Spec code of the data quality monitoring content. For more information, see [Data quality Spec configuration description](https://help.aliyun.com/document_detail/2963394.html).
+   * The spec code of the data quality scan. This parameter is required. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
    * 
    * @example
    * {
@@ -393,7 +384,7 @@ export class UpdateDataQualityScanRequest extends $dara.Model {
   spec?: string;
   /**
    * @remarks
-   * Trigger settings for the data quality monitor.
+   * The trigger settings for the data quality scan.
    */
   trigger?: UpdateDataQualityScanRequestTrigger;
   static names(): { [key: string]: string } {

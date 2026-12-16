@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.Model {
   /**
    * @remarks
-   * The name of the database in the destination.
+   * The name of the destination database.
    * 
    * @example
    * dst_db
@@ -13,7 +13,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   destinationDatabaseName?: string;
   /**
    * @remarks
-   * The name of the destination.
+   * The name of the destination data source.
    * 
    * @example
    * dst_name
@@ -21,7 +21,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   destinationDatasourceName?: string;
   /**
    * @remarks
-   * The name of the schema of the destination.
+   * The name of the destination schema.
    * 
    * @example
    * dst_schema
@@ -29,7 +29,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   destinationSchemaName?: string;
   /**
    * @remarks
-   * The name of the table in the destination.
+   * The name of the destination table.
    * 
    * @example
    * dst_name
@@ -37,7 +37,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   destinationTableName?: string;
   /**
    * @remarks
-   * The error message that is returned if an error occurs during full batch synchronization. If no error occurs, no value is returned for this parameter.
+   * The error message of full batch migration. This parameter is empty if no error occurs.
    * 
    * @example
    * sync table t1 fail.
@@ -45,7 +45,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   fullMigrationErrorMessage?: string;
   /**
    * @remarks
-   * The status of full batch synchronization.
+   * The status of full batch migration.
    * 
    * @example
    * Finished
@@ -53,7 +53,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   fullMigrationStatus?: string;
   /**
    * @remarks
-   * The total number of errors that occur during full synchronization.
+   * The number of error records in the full batch synchronization of the table.
    * 
    * @example
    * 0
@@ -61,7 +61,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   offlineErrorRecords?: number;
   /**
    * @remarks
-   * The total number of bytes that are synchronized during full synchronization.
+   * The total amount of data in the full batch synchronization of the table. Unit: bytes.
    * 
    * @example
    * 100
@@ -69,7 +69,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   offlineTotalBytes?: number;
   /**
    * @remarks
-   * The total number of data records that are synchronized during full synchronization.
+   * The total number of records in the full batch synchronization of the table.
    * 
    * @example
    * 10
@@ -77,7 +77,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   offlineTotalRecords?: number;
   /**
    * @remarks
-   * The error message that is returned if an error occurs during real-time synchronization. If no error occurs, no value is returned for this parameter.
+   * The error message of real-time synchronization. This parameter is empty if no error occurs.
    * 
    * @example
    * sync table t1 fail.
@@ -93,7 +93,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   realtimeMigrationStatus?: string;
   /**
    * @remarks
-   * The name of the database in the source.
+   * The name of the source database.
    * 
    * @example
    * db_name
@@ -101,7 +101,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   sourceDatabaseName?: string;
   /**
    * @remarks
-   * The name of the source.
+   * The name of the source data source.
    * 
    * @example
    * ds_name
@@ -109,7 +109,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   sourceDatasourceName?: string;
   /**
    * @remarks
-   * The name of the schema of the source.
+   * The name of the source schema.
    * 
    * @example
    * schema_name
@@ -117,7 +117,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   sourceSchemaName?: string;
   /**
    * @remarks
-   * The name of the table in the source.
+   * The name of the source table.
    * 
    * @example
    * table_name
@@ -125,7 +125,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   sourceTableName?: string;
   /**
    * @remarks
-   * The error message that is returned if an error occurs during schema synchronization. If no error occurs, no value is returned for this parameter.
+   * The error message of schema synchronization. This parameter is empty if no error occurs.
    * 
    * @example
    * create table t1 fail.
@@ -133,7 +133,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
   structureMigrationErrorMessage?: string;
   /**
    * @remarks
-   * The synchronization status of the schema.
+   * The status of schema synchronization.
    * 
    * @example
    * Finished
@@ -195,12 +195,12 @@ export class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos extends $dara.
 export class ListDIJobRunDetailsResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The running information about the synchronization task.
+   * The list of synchronization progress records returned by table, including the running information of schema synchronization, full batch synchronization, and real-time synchronization.
    */
   jobRunInfos?: ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos[];
   /**
    * @remarks
-   * The page number.
+   * The page number of the returned page.
    * 
    * @example
    * 1
@@ -216,7 +216,7 @@ export class ListDIJobRunDetailsResponseBodyPagingInfo extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The total number of entries that meet the conditions.
+   * The total number of table synchronization progress records that meet the query conditions.
    * 
    * @example
    * 131
@@ -260,7 +260,7 @@ export class ListDIJobRunDetailsResponseBody extends $dara.Model {
   pagingInfo?: ListDIJobRunDetailsResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID. You can use the ID to query logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 691CA452-D37A-4ED0-9441

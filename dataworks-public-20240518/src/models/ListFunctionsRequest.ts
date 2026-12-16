@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFunctionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The filter condition: the UDF function name. Fuzzy match is supported.
+   * The name of the UDF used as a filter condition. Fuzzy search is supported.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class ListFunctionsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The filter condition: the ID of the UDF function owner.
+   * The ID of the UDF owner used as a filter condition.
    * 
    * @example
    * 110755000425XXXX
@@ -37,12 +37,9 @@ export class ListFunctionsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Management page to obtain the ID.
+   * The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace management page to obtain the ID.
    * 
-   * 
-   * 
-   * 
-   * This parameter specifies the DataWorks workspace for this API call operation.
+   * This parameter specifies the DataWorks workspace used to invoke this API operation.
    * 
    * This parameter is required.
    * 
@@ -52,16 +49,16 @@ export class ListFunctionsRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The filter condition: the function type.
+   * The type of the function used as a filter condition.
    * 
    * Valid values:
    * 
-   * - Math: mathematical operation function
+   * - Math: mathematical operation functions
    * - Aggregate: aggregate functions
-   * - String: character string processing function
-   * - Date: date function
-   * - Analytic: window function
-   * - Other: other function
+   * - String: string processing functions
+   * - Date: date functions
+   * - Analytic: window functions
+   * - Other: other functions
    * 
    * @example
    * Math

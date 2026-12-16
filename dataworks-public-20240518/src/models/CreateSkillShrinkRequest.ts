@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSkillShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The downloadable URL (HTTP or HTTPS) of the bundle.zip file. This parameter and SkillMdOverride are mutually exclusive.
+   * The **download URL of bundle.zip** (HTTP or HTTPS). This parameter and SkillMdOverride are mutually exclusive.
    * 
    * @example
    * https://example.com/skill.zip
@@ -13,7 +13,7 @@ export class CreateSkillShrinkRequest extends $dara.Model {
   bundleUrl?: string;
   /**
    * @remarks
-   * The description of the skill.
+   * The **skill description**.
    * 
    * @example
    * Data analytics skill
@@ -29,7 +29,7 @@ export class CreateSkillShrinkRequest extends $dara.Model {
   extraShrink?: string;
   /**
    * @remarks
-   * The name of the skill. The name must be unique within the current account.
+   * The **skill name**, which must be unique within the current account.
    * 
    * This parameter is required.
    * 
@@ -39,7 +39,15 @@ export class CreateSkillShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The body of the SKILL.md file. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only the SKILL.md file.
+   * Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If the publication fails, the saved draft is retained and the original error is returned. Call GetSkill to read the data back before retrying.
+   * 
+   * @example
+   * false
+   */
+  publishImmediately?: boolean;
+  /**
+   * @remarks
+   * The body of SKILL.md. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only SKILL.md.
    * 
    * @example
    * ---
@@ -54,7 +62,7 @@ export class CreateSkillShrinkRequest extends $dara.Model {
   skillMdOverride?: string;
   /**
    * @remarks
-   * The release notes of the version.
+   * The **version note**.
    * 
    * @example
    * Initial version
@@ -62,7 +70,7 @@ export class CreateSkillShrinkRequest extends $dara.Model {
   versionNote?: string;
   /**
    * @remarks
-   * The visibility level. Valid values: TENANT: visible within the account. PROJECT: visible to specified projects. USER: visible to specified users.
+   * The **visibility level**. TENANT: visible to the tenant. PROJECT: visible to specified projects. USER: visible to specified users.
    * 
    * @example
    * TENANT
@@ -70,7 +78,7 @@ export class CreateSkillShrinkRequest extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The visibility scope. Specify the corresponding field based on the value of Visibility.
+   * The visibility scope. The corresponding field is used based on the value of Visibility.
    */
   visibilityScopeShrink?: string;
   static names(): { [key: string]: string } {
@@ -79,6 +87,7 @@ export class CreateSkillShrinkRequest extends $dara.Model {
       description: 'Description',
       extraShrink: 'Extra',
       name: 'Name',
+      publishImmediately: 'PublishImmediately',
       skillMdOverride: 'SkillMdOverride',
       versionNote: 'VersionNote',
       visibility: 'Visibility',
@@ -92,6 +101,7 @@ export class CreateSkillShrinkRequest extends $dara.Model {
       description: 'string',
       extraShrink: 'string',
       name: 'string',
+      publishImmediately: 'boolean',
       skillMdOverride: 'string',
       versionNote: 'string',
       visibility: 'string',

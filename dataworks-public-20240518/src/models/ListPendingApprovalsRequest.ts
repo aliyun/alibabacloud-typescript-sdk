@@ -47,9 +47,9 @@ export class ListPendingApprovalsRequestResource extends $dara.Model {
    * @remarks
    * The resource type.
    * 
-   * Note: The resource types for which permissions can be requested are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+   * Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * @example
    * MaxCompute
@@ -59,7 +59,7 @@ export class ListPendingApprovalsRequestResource extends $dara.Model {
    * @remarks
    * The resource parsing version is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).version.
    * 
-   * [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * @example
    * v1.0.0
@@ -71,7 +71,7 @@ export class ListPendingApprovalsRequestResource extends $dara.Model {
    * 
    * Note: The metadata is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources. A valid resource declaration must include the full-path metadata declaration from level 0 to the validLeaf level.
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * @example
    * {"workspace": "449056", "project": "sync_destination"}
@@ -108,20 +108,20 @@ export class ListPendingApprovalsRequestResource extends $dara.Model {
 export class ListPendingApprovalsRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters by requested permissions.
+   * Filters by the requested permissions.
    * 
-   * Note: The permission types supported for application vary across resource levels and are uniformly constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
+   * Note: The permission types supported for application vary by resource level and are uniformly constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    */
   accessTypes?: string[];
   /**
    * @remarks
    * Filters by resource type.
    * 
-   * Note: The resource types for which permissions can be requested are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+   * Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * This parameter is required.
    * 
@@ -131,7 +131,7 @@ export class ListPendingApprovalsRequest extends $dara.Model {
   defSchema?: string;
   /**
    * @remarks
-   * The end of the time range for request submission, as a timestamp in milliseconds.
+   * The end of the application submission time range, specified as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1779724799999
@@ -139,16 +139,16 @@ export class ListPendingApprovalsRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * Filters by authorization principal. 
+   * Filters by the authorization principal. 
    * 
    * Note: The authorization principal types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).authPrincipal.
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    */
   grantee?: ListPendingApprovalsRequestGrantee;
   /**
    * @remarks
-   * The cursor.
+   * The pagination token.
    * 
    * @example
    * eyJpZCI6MTIzfQ==
@@ -156,7 +156,7 @@ export class ListPendingApprovalsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10. Maximum value: 200.
+   * The number of items per page. Default value: 10. Maximum value: 200.
    * 
    * @example
    * 20
@@ -164,18 +164,18 @@ export class ListPendingApprovalsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Filters by exact or generalized resource. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
+   * Filters by exact or generalized resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    */
   resource?: ListPendingApprovalsRequestResource;
   /**
    * @remarks
-   * Filters by least privilege resource type.
+   * Filters by the least privilege resource type.
    * 
    * Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * This parameter is required.
    * 
@@ -185,7 +185,7 @@ export class ListPendingApprovalsRequest extends $dara.Model {
   resourceType?: string[];
   /**
    * @remarks
-   * The start of the time range for request submission, as a timestamp in milliseconds.
+   * The start of the application submission time range, specified as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1771948800000

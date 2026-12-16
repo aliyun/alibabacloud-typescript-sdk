@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTaskOperationLogsResponseBodyPagingInfoOperationLogs extends $dara.Model {
   /**
    * @remarks
-   * The time when the operation logs are generated.
-   * 
-   * The format is a 13-digit number, such as `1710239005403`.
+   * The time when the operation was performed. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -16,8 +14,8 @@ export class ListTaskOperationLogsResponseBodyPagingInfoOperationLogs extends $d
   /**
    * @remarks
    * The object type. Valid values:
-   * - Task: task.
-   * - TaskInstance: task instance.
+   * - Task: task
+   * - TaskInstance: task instance
    * 
    * @example
    * TaskInstance
@@ -25,7 +23,7 @@ export class ListTaskOperationLogsResponseBodyPagingInfoOperationLogs extends $d
   objectType?: string;
   /**
    * @remarks
-   * The operation content.
+   * The content of the operation.
    * 
    * @example
    * Freeze tasks
@@ -33,7 +31,7 @@ export class ListTaskOperationLogsResponseBodyPagingInfoOperationLogs extends $d
   operationContent?: string;
   /**
    * @remarks
-   * The operation sequence number.
+   * The serial number of the operation.
    * 
    * @example
    * 1111
@@ -41,7 +39,7 @@ export class ListTaskOperationLogsResponseBodyPagingInfoOperationLogs extends $d
   operationSeq?: number;
   /**
    * @remarks
-   * The ID of the operated task.
+   * The ID of the task on which the operation was performed.
    * 
    * @example
    * 1234
@@ -49,7 +47,7 @@ export class ListTaskOperationLogsResponseBodyPagingInfoOperationLogs extends $d
   taskId?: number;
   /**
    * @remarks
-   * The ID of the operated task instance.
+   * The ID of the task instance on which the operation was performed.
    * 
    * @example
    * 1234
@@ -57,7 +55,7 @@ export class ListTaskOperationLogsResponseBodyPagingInfoOperationLogs extends $d
   taskInstanceId?: number;
   /**
    * @remarks
-   * The account ID of the operator.
+   * The ID of the account that performed the operation.
    * 
    * @example
    * 1000
@@ -120,7 +118,7 @@ export class ListTaskOperationLogsResponseBodyPagingInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of operation logs for the scheduled task on the specified date.
    * 
    * @example
    * 100
@@ -164,7 +162,7 @@ export class ListTaskOperationLogsResponseBody extends $dara.Model {
   pagingInfo?: ListTaskOperationLogsResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID, which is used to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A17XXXX

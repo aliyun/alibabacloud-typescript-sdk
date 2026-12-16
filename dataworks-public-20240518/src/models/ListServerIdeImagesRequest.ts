@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListServerIdeImagesRequest extends $dara.Model {
   /**
    * @remarks
-   * The image label filter condition. Separate multiple Key=Value conditions with commas.
+   * The filter condition for image labels. Separate multiple key=value conditions with commas.
    * 
    * @example
    * system.chipType=GPU,system.official=true
@@ -13,7 +13,7 @@ export class ListServerIdeImagesRequest extends $dara.Model {
   labels?: string;
   /**
    * @remarks
-   * The maximum number of records to return in a single request.
+   * The maximum number of entries to return for a single request.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class ListServerIdeImagesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The image name filter condition. Supports fuzzy match.
+   * The filter condition for the image name. Fuzzy matching is supported.
    * 
    * @example
    * tensorflow_2.9
@@ -29,7 +29,7 @@ export class ListServerIdeImagesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The pagination token used to continue a query. You do not need to specify this parameter for the first request.
+   * The pagination token used to continue the query. This parameter is not required for the first call.
    * 
    * @example
    * CAESG****
@@ -37,7 +37,7 @@ export class ListServerIdeImagesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The page number. The value starts from 1.
+   * The page number. Pages start from 1.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class ListServerIdeImagesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries to return on each page.
    * 
    * @example
    * 10

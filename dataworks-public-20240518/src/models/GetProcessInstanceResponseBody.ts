@@ -7,29 +7,18 @@ export class GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinit
    * @remarks
    * The type of the approver for the node. Valid values:
    * 
-   * - `DataWorksProjectRole`: A workspace role
-   * 
-   * - `DataWorksProjectMember`: A workspace member
-   * 
-   * - `TableAdministrator`: A table administrator
-   * 
-   * - `TableOrProjectAdministrator`: A table or workspace administrator
-   * 
-   * - `AliyunResourceOwner`: An Alibaba Cloud account
-   * 
-   * - `MaxComputeRole`: A MaxCompute role
-   * 
-   * - `DLFAdmin`: A DlfLegacy administrator
-   * 
-   * - `DLFNextAdmin`: A DLFNext administrator
-   * 
-   * - `TenantRole`: A tenant role
-   * 
-   * - `EmrAdministrator`: An Emr administrator
-   * 
-   * - `LindormAdministrator`: A Lindorm administrator
-   * 
-   * - `AliyunRamUser`: A RAM user
+   * - DataWorksProjectRole: workspace role
+   * - DataWorksProjectMember: workspace member
+   * - TableAdministrator: table owner
+   * - TableOrProjectAdministrator: table or workspace administrator
+   * - AliyunResourceOwner: Alibaba Cloud account
+   * - MaxComputeRole: MaxCompute role
+   * - DLFAdmin: DlfLegacy administrator
+   * - DLFNextAdmin: DLFNext administrator
+   * - TenantRole: tenant role
+   * - EmrAdministrator: EMR administrator
+   * - LindormAdministrator: Lindorm administrator
+   * - AliyunRamUser: RAM user
    * 
    * @example
    * DataWorksProjectRole
@@ -169,10 +158,10 @@ export class GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinit
 export class GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinitionRuleConditions extends $dara.Model {
   /**
    * @remarks
-   * The expression of the rule condition. Format: `((#type==\\"typeValue\\"))`.
+   * The conditional expression for the policy to take effect, such as `((#type==\"typeValue\"))`.
    * 
    * @example
-   * ((#odpsProject==\\"PX_BEIJING_TEST\\"))
+   * ((#odpsProject==\"PX_BEIJING_TEST\"))
    */
   expression?: string;
   /**
@@ -262,7 +251,7 @@ export class GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinit
   id?: string;
   /**
    * @remarks
-   * The name of the approval policy.
+   * The approval policy name.
    * 
    * @example
    * SYSTEM_GENERATE_DEFAULT
@@ -377,29 +366,18 @@ export class GetProcessInstanceResponseBodyProcessInstanceApprovalTasksApprovalN
    * @remarks
    * The type of the approver for the node. Valid values:
    * 
-   * - `DataWorksProjectRole`: A workspace role
-   * 
-   * - `DataWorksProjectMember`: A workspace member
-   * 
-   * - `TableAdministrator`: A table administrator
-   * 
-   * - `TableOrProjectAdministrator`: A table or workspace administrator
-   * 
-   * - `AliyunResourceOwner`: An Alibaba Cloud account
-   * 
-   * - `MaxComputeRole`: A MaxCompute role
-   * 
-   * - `DLFAdmin`: A DlfLegacy administrator
-   * 
-   * - `DLFNextAdmin`: A DLFNext administrator
-   * 
-   * - `TenantRole`: A tenant role
-   * 
-   * - `EmrAdministrator`: An Emr administrator
-   * 
-   * - `LindormAdministrator`: A Lindorm administrator
-   * 
-   * - `AliyunRamUser`: A RAM user
+   * - DataWorksProjectRole: workspace role
+   * - DataWorksProjectMember: workspace member
+   * - TableAdministrator: table owner
+   * - TableOrProjectAdministrator: table or workspace administrator
+   * - AliyunResourceOwner: Alibaba Cloud account
+   * - MaxComputeRole: MaxCompute role
+   * - DLFAdmin: DlfLegacy administrator
+   * - DLFNextAdmin: DLFNext administrator
+   * - TenantRole: tenant role
+   * - EmrAdministrator: EMR administrator
+   * - LindormAdministrator: Lindorm administrator
+   * - AliyunRamUser: RAM user
    * 
    * @example
    * DataWorksProjectRole
@@ -554,6 +532,8 @@ export class GetProcessInstanceResponseBodyProcessInstanceApprovalTasks extends 
    * @remarks
    * The time when the task was completed.
    * 
+   * The value is a 13-digit number, such as `1715590800000`.
+   * 
    * @example
    * 1715590800000
    */
@@ -561,6 +541,8 @@ export class GetProcessInstanceResponseBodyProcessInstanceApprovalTasks extends 
   /**
    * @remarks
    * The time when the task was created.
+   * 
+   * The value is a 13-digit number, such as `1715587200000`.
    * 
    * @example
    * 1715587200000
@@ -649,7 +631,7 @@ export class GetProcessInstanceResponseBodyProcessInstance extends $dara.Model {
   applicator?: string;
   /**
    * @remarks
-   * The username of the applicant\\"s Alibaba Cloud account.
+   * The Alibaba Cloud account name of the applicant.
    * 
    * @example
    * test_account
@@ -677,7 +659,7 @@ export class GetProcessInstanceResponseBodyProcessInstance extends $dara.Model {
   authErrorMessage?: string;
   /**
    * @remarks
-   * The process instance ID.
+   * The ID of the process instance.
    * 
    * @example
    * 332066440109224007
@@ -693,7 +675,7 @@ export class GetProcessInstanceResponseBodyProcessInstance extends $dara.Model {
   reason?: string;
   /**
    * @remarks
-   * The time when the approval process started.
+   * The time when the application was initiated.
    * 
    * @example
    * 2026-05-25 10:20:18 CST
@@ -702,12 +684,9 @@ export class GetProcessInstanceResponseBodyProcessInstance extends $dara.Model {
   /**
    * @remarks
    * The status of the process instance. Valid values:
-   * 
-   * - `Completed`: The request is approved.
-   * 
-   * - `Running`: The request is in the approval process.
-   * 
-   * - `Aborted`: The request is withdrawn.
+   * - Completed: Approved.
+   * - Running: Under approval.
+   * - Aborted: Withdrawn.
    * 
    * @example
    * completed

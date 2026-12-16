@@ -7,12 +7,12 @@ export class ListPendingApprovalsResponseBodyDataDataContentsGrantee extends $da
    * @remarks
    * The ID of the principal.
    * 
-   * Note: When principalType is of different types, it corresponds to different semantics:
+   * Note: The semantic meaning varies based on the principalType:
    * - RamUser: DataWorks user ID
    * - RamRole: DataWorks user ID starting with "ROLE_"
    * - DataworksTenantMember: DataWorks user ID
-   * - DataworksTenantRole: DataWorks tenant roleCode
-   * - DataworksProjectRole: DataWorks workspace roleCode
+   * - DataworksTenantRole: DataWorks tenant role code
+   * - DataworksProjectRole: DataWorks workspace role code
    * - DataworksProjectMember: DataWorks user ID
    * - DlfRole: DlfNext role name
    * 
@@ -62,7 +62,7 @@ export class ListPendingApprovalsResponseBodyDataDataContentsGrantee extends $da
 export class ListPendingApprovalsResponseBodyDataDataContentsResource extends $dara.Model {
   /**
    * @remarks
-   * The ResourceSchema.name on which the resource parsing depends.
+   * The ResourceSchema.name that the resource parsing depends on.
    * 
    * @example
    * MaxCompute
@@ -70,7 +70,7 @@ export class ListPendingApprovalsResponseBodyDataDataContentsResource extends $d
   defSchema?: string;
   /**
    * @remarks
-   * The ResourceSchema.version on which the resource parsing depends.
+   * The ResourceSchema.version that the resource parsing depends on.
    * 
    * @example
    * v1.0.0
@@ -115,7 +115,7 @@ export class ListPendingApprovalsResponseBodyDataDataContentsResource extends $d
 export class ListPendingApprovalsResponseBodyDataDataContents extends $dara.Model {
   /**
    * @remarks
-   * The requested resource operation permissions.
+   * The resource operation permissions requested in the application.
    */
   accessTypes?: string[];
   /**
@@ -128,12 +128,10 @@ export class ListPendingApprovalsResponseBodyDataDataContents extends $dara.Mode
   authMethod?: string;
   /**
    * @remarks
-   * The creation time.
-   * 
-   * The format is `yyyy-MM-dd HH:mm:ss`, such as `2025-09-11 10:13:21`. This example does not include a time zone identifier.
+   * The time when the application content was created, specified as a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2025-09-11 10:13:21
+   * 1778641560000
    */
   createTime?: number;
   /**
@@ -146,7 +144,7 @@ export class ListPendingApprovalsResponseBodyDataDataContents extends $dara.Mode
   defSchema?: string;
   /**
    * @remarks
-   * The expiration date of the permissions. The value is a UNIX timestamp in milliseconds.
+   * The expiration date of the permissions, specified as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1782354014507
@@ -154,7 +152,7 @@ export class ListPendingApprovalsResponseBodyDataDataContents extends $dara.Mode
   expirationTime?: number;
   /**
    * @remarks
-   * The resource operation permissions that received final approval.
+   * The final approved resource operation permissions.
    */
   finalAccessTypes?: string[];
   /**
@@ -172,7 +170,7 @@ export class ListPendingApprovalsResponseBodyDataDataContents extends $dara.Mode
   id?: string;
   /**
    * @remarks
-   * **The approval process instance ID.**
+   * **The flow instance ID.**
    * 
    * @example
    * 176906667488145
@@ -217,12 +215,10 @@ export class ListPendingApprovalsResponseBodyDataDataContents extends $dara.Mode
   tenantId?: string;
   /**
    * @remarks
-   * The update time.
-   * 
-   * The format is `yyyy-MM-dd HH:mm:ss`, such as `2022-07-06 19:13:05`. This example does not include a time zone identifier.
+   * The time when the application content was updated, specified as a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-07-06 19:13:05
+   * 1778641620000
    */
   updateTime?: number;
   static names(): { [key: string]: string } {
@@ -287,7 +283,7 @@ export class ListPendingApprovalsResponseBodyDataDataContents extends $dara.Mode
 export class ListPendingApprovalsResponseBodyDataData extends $dara.Model {
   /**
    * @remarks
-   * The time when the application was initiated.
+   * The time when the application was initiated, specified as a 13-digit UNIX timestamp in milliseconds.
    * 
    * @example
    * 1778641560000
@@ -308,7 +304,7 @@ export class ListPendingApprovalsResponseBodyDataData extends $dara.Model {
   defSchema?: string;
   /**
    * @remarks
-   * The approval process instance ID.
+   * The flow instance ID.
    * 
    * @example
    * 176906667488145
@@ -388,7 +384,7 @@ export class ListPendingApprovalsResponseBodyData extends $dara.Model {
   hasMore?: boolean;
   /**
    * @remarks
-   * The cursor.
+   * The pagination token.
    * 
    * @example
    * eyJpZCI6MTIzfQ==
@@ -396,7 +392,7 @@ export class ListPendingApprovalsResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10. Maximum value: 200.
+   * The number of items per page. Default value: 10. Maximum value: 200.
    * 
    * @example
    * 10
@@ -440,7 +436,7 @@ export class ListPendingApprovalsResponseBody extends $dara.Model {
   data?: ListPendingApprovalsResponseBodyData;
   /**
    * @remarks
-   * The ID of the API request, generated by using a UUID.
+   * The ID of the API request, which is a UUID.
    * 
    * @example
    * 0bc5df3a17****903790e8e8a

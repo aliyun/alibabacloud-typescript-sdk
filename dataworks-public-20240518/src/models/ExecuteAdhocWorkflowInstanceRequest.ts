@@ -35,7 +35,7 @@ export class ExecuteAdhocWorkflowInstanceRequestTasksDataSource extends $dara.Mo
 export class ExecuteAdhocWorkflowInstanceRequestTasksDependencies extends $dara.Model {
   /**
    * @remarks
-   * The output identifier of the upstream task. Required when DependencyType is set to Normal.
+   * The output identifier of the upstream task.
    * 
    * @example
    * pre.odps_sql_demo_0
@@ -73,7 +73,7 @@ export class ExecuteAdhocWorkflowInstanceRequestTasksInputsVariables extends $da
   name?: string;
   /**
    * @remarks
-   * The variable value. Specify it in the `Upstream task Output:upstream task output variable name` format.
+   * The variable value. Specify the upstream task output identifier and the upstream task output variable name, separated by a colon (`:`).
    * 
    * @example
    * upstream_task_output:key1
@@ -135,7 +135,7 @@ export class ExecuteAdhocWorkflowInstanceRequestTasksInputs extends $dara.Model 
 export class ExecuteAdhocWorkflowInstanceRequestTasksOutputsTaskOutputs extends $dara.Model {
   /**
    * @remarks
-   * The output identifier. Example: pre.odps_sql_demo_0.
+   * The output identifier.
    * 
    * @example
    * pre.odps_sql_demo_0
@@ -219,7 +219,7 @@ export class ExecuteAdhocWorkflowInstanceRequestTasksOutputsVariables extends $d
 export class ExecuteAdhocWorkflowInstanceRequestTasksOutputs extends $dara.Model {
   /**
    * @remarks
-   * The list of task output definitions.
+   * The list of node output definitions.
    */
   taskOutputs?: ExecuteAdhocWorkflowInstanceRequestTasksOutputsTaskOutputs[];
   /**
@@ -351,7 +351,7 @@ export class ExecuteAdhocWorkflowInstanceRequestTasksScript extends $dara.Model 
 export class ExecuteAdhocWorkflowInstanceRequestTasks extends $dara.Model {
   /**
    * @remarks
-   * The client unique code of the task, which uniquely identifies the task.
+   * The unique identifier specified by the client for the task. The `ClientUniqueCode` of each task must be unique within the same request.
    * 
    * This parameter is required.
    * 
@@ -401,7 +401,7 @@ export class ExecuteAdhocWorkflowInstanceRequestTasks extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The runtime environment configurations, such as the resource group information.
+   * The runtime environment configuration, such as the resource group information.
    * 
    * This parameter is required.
    */
@@ -491,7 +491,7 @@ export class ExecuteAdhocWorkflowInstanceRequestTasks extends $dara.Model {
 export class ExecuteAdhocWorkflowInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The business date. The value is a timestamp.
+   * The business date of the temporary workflow instance. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -500,8 +500,8 @@ export class ExecuteAdhocWorkflowInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * The project environment. Valid values:
-   * - Prod: production.
-   * - Dev: development.
+   * - Prod: Production.
+   * - Dev: Development.
    * 
    * @example
    * Prod
@@ -529,7 +529,7 @@ export class ExecuteAdhocWorkflowInstanceRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * This parameter is required.
    * 

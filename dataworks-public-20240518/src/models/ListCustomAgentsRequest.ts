@@ -30,9 +30,6 @@ export class ListCustomAgentsRequest extends $dara.Model {
   /**
    * @remarks
    * The visibility levels used to filter results. You can specify multiple values.
-   * 
-   * @example
-   * -
    */
   visibility?: string[];
   static names(): { [key: string]: string } {

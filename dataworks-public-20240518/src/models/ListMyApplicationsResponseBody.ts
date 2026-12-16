@@ -5,14 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ListMyApplicationsResponseBodyDataDataContentsGrantee extends $dara.Model {
   /**
    * @remarks
-   * The principal ID:
-   * - RamUser: DataWorks user ID
-   * - RamRole: DataWorks user ID starting with "ROLE_"
-   * - DataworksTenantMember: DataWorks user ID
-   * - DataworksTenantRole: DataWorks tenant role code
-   * - DataworksProjectRole: DataWorks workspace role code
-   * - DataworksProjectMember: DataWorks user ID
-   * - DlfRole: DlfNext role name
+   * The principal ID. Valid values:
+   * - RamUser: DataWorks user ID.
+   * - RamRole: DataWorks user ID starting with "ROLE_".
+   * - DataworksTenantMember: DataWorks user ID.
+   * - DataworksTenantRole: DataWorks tenant roleCode.
+   * - DataworksProjectRole: DataWorks workspace roleCode.
+   * - DataworksProjectMember: DataWorks user ID.
+   * - DlfRole: DlfNext role name.
    * 
    * @example
    * ROLE_3133343434
@@ -59,7 +59,7 @@ export class ListMyApplicationsResponseBodyDataDataContentsGrantee extends $dara
 export class ListMyApplicationsResponseBodyDataDataContentsResource extends $dara.Model {
   /**
    * @remarks
-   * **The ResourceSchema.name that the resource parsing depends on**
+   * **The ResourceSchema.name on which resource parsing depends**
    * 
    * @example
    * MaxCompute
@@ -67,7 +67,7 @@ export class ListMyApplicationsResponseBodyDataDataContentsResource extends $dar
   defSchema?: string;
   /**
    * @remarks
-   * **The ResourceSchema.version that the resource parsing depends on**
+   * **The ResourceSchema.version on which resource parsing depends**
    * 
    * @example
    * v1.0.0
@@ -75,7 +75,7 @@ export class ListMyApplicationsResponseBodyDataDataContentsResource extends $dar
   defVersion?: string;
   /**
    * @remarks
-   * **The resource metadata. The data content is constrained by ResourceSchema.**
+   * **The resource metadata, where the data content is constrained by ResourceSchema**
    * 
    * @example
    * {"schema": "default", "threeTierModel": false, "project": "sync_dtestn", "workspace": "4477656", "table": "order", "tenant": "524257424864736"}
@@ -112,7 +112,7 @@ export class ListMyApplicationsResponseBodyDataDataContentsResource extends $dar
 export class ListMyApplicationsResponseBodyDataDataContents extends $dara.Model {
   /**
    * @remarks
-   * The permissions requested for the resource operations.
+   * The requested resource operation permissions.
    */
   accessTypes?: string[];
   /**
@@ -125,10 +125,10 @@ export class ListMyApplicationsResponseBodyDataDataContents extends $dara.Model 
   authMethod?: string;
   /**
    * @remarks
-   * The creation time.
+   * The creation time of the application content, as a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-11-29 15:04:52
+   * 1779695088000
    */
   createTime?: number;
   /**
@@ -141,7 +141,7 @@ export class ListMyApplicationsResponseBodyDataDataContents extends $dara.Model 
   defSchema?: string;
   /**
    * @remarks
-   * The expiration time of the permissions in milliseconds.
+   * The expiration timestamp of the permissions, in milliseconds.
    * 
    * @example
    * 1782354014507
@@ -167,7 +167,7 @@ export class ListMyApplicationsResponseBodyDataDataContents extends $dara.Model 
   id?: string;
   /**
    * @remarks
-   * The ID of the approval process instance for the request.
+   * The ID of the approval workflow instance for the application.
    * 
    * @example
    * 777799223
@@ -190,13 +190,13 @@ export class ListMyApplicationsResponseBodyDataDataContents extends $dara.Model 
    * @remarks
    * Filters by approval status. Valid values:
    * 
-   * - WaitApproval: pending approval
-   * - Confirmed: pending authorization
-   * - RejectApproval: approval rejected
-   * - AuthorizeSucceed: authorization succeeded
-   * - AuthorizeFailed: authorization failed
-   * - Deleted: deleted
-   * - Canceled: withdrawn
+   * - WaitApproval: Pending approval.
+   * - Confirmed: Pending authorization.
+   * - RejectApproval: Approval rejected.
+   * - AuthorizeSucceed: Authorization succeeded.
+   * - AuthorizeFailed: Authorization failed.
+   * - Deleted: Deleted.
+   * - Canceled: Withdrawn.
    * 
    * @example
    * Deleted
@@ -212,10 +212,10 @@ export class ListMyApplicationsResponseBodyDataDataContents extends $dara.Model 
   tenantId?: string;
   /**
    * @remarks
-   * The update time.
+   * The update time of the application content, as a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-07-08 23:58:59
+   * 1779695148000
    */
   updateTime?: number;
   static names(): { [key: string]: string } {
@@ -280,7 +280,9 @@ export class ListMyApplicationsResponseBodyDataDataContents extends $dara.Model 
 export class ListMyApplicationsResponseBodyDataData extends $dara.Model {
   /**
    * @remarks
-   * The time when the request was submitted.
+   * The time when the application was initiated.
+   * 
+   * The value is a 13-digit number, such as `1779695088000`.
    * 
    * @example
    * 1779695088000
@@ -288,7 +290,7 @@ export class ListMyApplicationsResponseBodyDataData extends $dara.Model {
   applicationTime?: number;
   /**
    * @remarks
-   * The request details.
+   * The application content.
    */
   contents?: ListMyApplicationsResponseBodyDataDataContents[];
   /**
@@ -309,23 +311,23 @@ export class ListMyApplicationsResponseBodyDataData extends $dara.Model {
   processInstanceId?: string;
   /**
    * @remarks
-   * The reason for the request.
+   * The reason for the application.
    * 
    * @example
-   * Business requirements
+   * Business requirement
    */
   reason?: string;
   /**
    * @remarks
    * Filters by approval status. Valid values:
    * 
-   * - WaitApproval: pending approval
-   * - Confirmed: pending authorization
-   * - RejectApproval: approval rejected
-   * - AuthorizeSucceed: authorization succeeded
-   * - AuthorizeFailed: authorization failed
-   * - Deleted: deleted
-   * - Canceled: withdrawn
+   * - WaitApproval: Pending approval.
+   * - Confirmed: Pending authorization.
+   * - RejectApproval: Approval rejected.
+   * - AuthorizeSucceed: Authorization succeeded.
+   * - AuthorizeFailed: Authorization failed.
+   * - Deleted: Deleted.
+   * - Canceled: Withdrawn.
    * 
    * @example
    * Deleted
@@ -368,7 +370,7 @@ export class ListMyApplicationsResponseBodyDataData extends $dara.Model {
 export class ListMyApplicationsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of request details.
+   * The list of application ticket details.
    */
   data?: ListMyApplicationsResponseBodyDataData[];
   /**
@@ -428,12 +430,12 @@ export class ListMyApplicationsResponseBodyData extends $dara.Model {
 export class ListMyApplicationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data in the paginated results.
+   * The data section of the paged result.
    */
   data?: ListMyApplicationsResponseBodyData;
   /**
    * @remarks
-   * The API request ID generated by using a UUID.
+   * The API request ID, which is a UUID.
    * 
    * @example
    * 0bc5df3a17****903790e8e8a

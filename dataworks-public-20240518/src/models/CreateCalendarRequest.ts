@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCalendarRequestSchedulePolicy extends $dara.Model {
   /**
    * @remarks
-   * The list of normal scheduling dates.
+   * The list of normal scheduling dates. For a weak constraint calendar, you must specify at least one normal scheduling date.
    */
   normalDates?: string[];
   /**
    * @remarks
-   * The list of non-scheduling dates. Tasks perform dry runs on these dates. This parameter is used only for strong constraint calendars.
+   * The list of non-scheduling dates. Tasks perform dry runs on these dates. Used only for strong constraint calendars.
    */
   skipDates?: string[];
   static names(): { [key: string]: string } {
@@ -47,8 +47,9 @@ export class CreateCalendarRequest extends $dara.Model {
    * @remarks
    * Specifies whether the calendar applies to all workspaces. Default value: false.
    * 
-   * - true: all workspaces.
-   * - false: the workspaces specified by ProjectIds.
+   * Valid values:
+   * - true: All workspaces.
+   * - false: The workspaces specified by ProjectIds.
    * 
    * @example
    * true
@@ -61,12 +62,12 @@ export class CreateCalendarRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Weekday scheduling calendar
+   * Workday scheduling calendar
    */
   description?: string;
   /**
    * @remarks
-   * The end date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
+   * The end date of the calendar validity period. Format: `yyyy-MM-dd`. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
    * 
    * @example
    * 2026-10-09
@@ -74,7 +75,7 @@ export class CreateCalendarRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The expiration reminder. This parameter is required when Type is set to StrongConstraint.
+   * The expiration reminder. Required when Type is set to StrongConstraint. Valid values:
    * 
    * - OneMonthBefore: one month in advance.
    * - OneWeekBefore: one week in advance.
@@ -86,7 +87,7 @@ export class CreateCalendarRequest extends $dara.Model {
   expirationReminder?: string;
   /**
    * @remarks
-   * The default scheduling policy for dates that are not configured. This parameter is required when Type is set to WeakConstraint.
+   * The default scheduling policy for unspecified dates. Required when Type is set to WeakConstraint. Valid values:
    * 
    * - Normal: normal scheduling.
    * - Pause: pause scheduling.
@@ -108,7 +109,7 @@ export class CreateCalendarRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The scheduling policy after the calendar expires. This parameter is required when Type is set to StrongConstraint.
+   * The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint. Valid values:
    * 
    * - Normal: normal scheduling.
    * - Pause: pause scheduling.
@@ -130,10 +131,10 @@ export class CreateCalendarRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The list of applicable workspace IDs.
+   * The IDs of the applicable workspaces.
    * 
-   * - If AllProjects is set to false or left empty: This parameter is required and cannot be empty.
-   * - If AllProjects is set to true: Leave this parameter empty or pass an empty array.
+   * - Required and cannot be empty when AllProjects is false or not specified.
+   * - Leave this parameter empty or pass an empty array when AllProjects is true.
    */
   projectIds?: number[];
   /**
@@ -145,7 +146,7 @@ export class CreateCalendarRequest extends $dara.Model {
   schedulePolicy?: CreateCalendarRequestSchedulePolicy;
   /**
    * @remarks
-   * The start date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is required when Type is set to StrongConstraint.
+   * The start date of the calendar validity period. Format: `yyyy-MM-dd`. Required when Type is set to StrongConstraint.
    * 
    * @example
    * 2026-10-08
@@ -153,7 +154,7 @@ export class CreateCalendarRequest extends $dara.Model {
   startDate?: string;
   /**
    * @remarks
-   * The type of the calendar.
+   * The calendar type. Valid values:
    * 
    * - StrongConstraint: strong constraint calendar.
    * - WeakConstraint: weak constraint calendar.

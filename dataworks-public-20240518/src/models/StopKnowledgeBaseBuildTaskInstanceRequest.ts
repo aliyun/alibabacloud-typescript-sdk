@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StopKnowledgeBaseBuildTaskInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The knowledge base.
+   * The ID of the knowledge base.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class StopKnowledgeBaseBuildTaskInstanceRequest extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The execution ID.
+   * The ID of the task instance.
    * 
    * This parameter is required.
    * 

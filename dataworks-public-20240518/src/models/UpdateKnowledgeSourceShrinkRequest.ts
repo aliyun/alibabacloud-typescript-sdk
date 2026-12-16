@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateKnowledgeSourceShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The complete configuration for Type=DATA_SOURCE.
+   * The full configuration for Type=DATA_SOURCE.
    */
   dataSourceShrink?: string;
   /**
@@ -18,7 +18,7 @@ export class UpdateKnowledgeSourceShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.
+   * The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.
    */
   documentShrink?: string;
   /**
@@ -41,12 +41,12 @@ export class UpdateKnowledgeSourceShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The complete configuration for Type=PROJECT.
+   * The full configuration for Type=PROJECT.
    */
   projectShrink?: string;
   /**
    * @remarks
-   * The source ID.
+   * The ID of the source.
    * 
    * This parameter is required.
    * 

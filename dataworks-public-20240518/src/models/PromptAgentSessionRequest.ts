@@ -2,27 +2,44 @@
 import * as $dara from '@darabonba/typescript';
 
 
-export class PromptAgentSessionRequestParamsMeta extends $dara.Model {
+export class PromptAgentSessionRequestParamsMetaInitialConfigOptions extends $dara.Model {
   /**
    * @remarks
-   * A map. In custom agent scenarios, you can use this value to replace specific placeholder parameters.
+   * Supports plan, default, auto-edit, auto, and yolo. The permission mode is not changed due to model downgrade.
    * 
    * @example
-   * {
-   *    "key1": "value1",
-   *    "key2": "value2"
-   * }
+   * plan
    */
-  context?: any;
+  mode?: string;
+  /**
+   * @remarks
+   * Specifies the model identifier to use for the current turn. If the model is offline, the runtime attempts to use the currently available default model.
+   * 
+   * @example
+   * qwen4-max
+   */
+  model?: string;
+  /**
+   * @remarks
+   * Supports none, default, low, medium, high, xhigh, and max. If the selected model does not support the specified reasoning effort, the default value of the model is used.
+   * 
+   * @example
+   * high
+   */
+  reasoningEffort?: string;
   static names(): { [key: string]: string } {
     return {
-      context: 'Context',
+      mode: 'Mode',
+      model: 'Model',
+      reasoningEffort: 'ReasoningEffort',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
-      context: 'any',
+      mode: 'string',
+      model: 'string',
+      reasoningEffort: 'string',
     };
   }
 
@@ -35,10 +52,63 @@ export class PromptAgentSessionRequestParamsMeta extends $dara.Model {
   }
 }
 
+export class PromptAgentSessionRequestParamsMeta extends $dara.Model {
+  /**
+   * @remarks
+   * The map type. In custom agent scenarios, some placeholder parameters can be replaced by using this value.
+   * 
+   * @example
+   * {
+   *    "key1": "value1",
+   *    "key2": "value2"
+   * }
+   */
+  context?: any;
+  /**
+   * @remarks
+   * Applies only to Data Agent runtimes that support turn-level configuration. A value of true requests up to three suggestions, false disables suggestions for the current turn, and omitting or passing null inherits the runtime settings. This value applies only to the current turn and is not saved as a session configuration. Subscribe to followup_suggestion through GetAgentSessionEvents, and display the suggestions for the current turn after receiving the successful final state of the Prompt. The absence of suggestions does not affect the completion of the response.
+   * 
+   * @example
+   * true
+   */
+  enableFollowupSuggestions?: boolean;
+  /**
+   * @remarks
+   * Model, Mode, and ReasoningEffort can be specified independently to overwrite the session and agent default configurations by field. These values participate only in the configuration parse for the current turn and are not saved as default values for the session or agent.
+   */
+  initialConfigOptions?: PromptAgentSessionRequestParamsMetaInitialConfigOptions;
+  static names(): { [key: string]: string } {
+    return {
+      context: 'Context',
+      enableFollowupSuggestions: 'EnableFollowupSuggestions',
+      initialConfigOptions: 'InitialConfigOptions',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      context: 'any',
+      enableFollowupSuggestions: 'boolean',
+      initialConfigOptions: PromptAgentSessionRequestParamsMetaInitialConfigOptions,
+    };
+  }
+
+  validate() {
+    if(this.initialConfigOptions && typeof (this.initialConfigOptions as any).validate === 'function') {
+      (this.initialConfigOptions as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class PromptAgentSessionRequestParamsPromptMeta extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as "Sales amount in the last 7 days", and the calling system retrieves business domain knowledge through RAG before calling the API operation to supplement the agent context without displaying it to the user, set this parameter to true.
+   * Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as "Sales in the last 7 days", and the calling system retrieves some business domain knowledge through RAG before calling the API operation, this knowledge needs to be added to the agent context but not displayed to the user. In this case, you can set this value to true.
    * 
    * @example
    * true
@@ -71,12 +141,12 @@ export class PromptAgentSessionRequestParamsPrompt extends $dara.Model {
    * The file description.
    * 
    * @example
-   * Valid when Type is set to resource_link. Example: Sales order details.csv
+   * Takes effect when Type is set to resource_link. Example value: Sales order details.csv
    */
   description?: string;
   /**
    * @remarks
-   * The DataWorks extended prompt metadata.
+   * The prompt metadata extended by DataWorks.
    */
   meta?: PromptAgentSessionRequestParamsPromptMeta;
   /**
@@ -84,7 +154,7 @@ export class PromptAgentSessionRequestParamsPrompt extends $dara.Model {
    * The MIME type of the file.
    * 
    * @example
-   * Valid when Type is set to resource_link. Example: text/csv
+   * Takes effect when Type is set to resource_link. Example value: text/csv
    */
   mimeType?: string;
   /**
@@ -92,14 +162,14 @@ export class PromptAgentSessionRequestParamsPrompt extends $dara.Model {
    * The file name.
    * 
    * @example
-   * Valid when Type is set to resource_link. Example: xxx.csv
+   * Takes effect when Type is set to resource_link. Example value: xxx.csv
    */
   name?: string;
   /**
    * @remarks
    * The size of the file, in bytes.
    * 
-   * Valid only when Type is set to `resource_link`.
+   * Takes effect only when Type is set to `resource_link`.
    * 
    * @example
    * 1231231
@@ -107,10 +177,10 @@ export class PromptAgentSessionRequestParamsPrompt extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * **Text content**
+   * **The text content.**
    * 
    * @example
-   * Valid when Type is set to text. Example: Sales amount in the last 7 days
+   * Takes effect when Type is set to text. Example value: Sales in the last 7 days
    */
   text?: string;
   /**
@@ -118,12 +188,12 @@ export class PromptAgentSessionRequestParamsPrompt extends $dara.Model {
    * The file title.
    * 
    * @example
-   * Valid when Type is set to resource_link. Example: Sales order details.csv
+   * Takes effect when Type is set to resource_link. Example value: Sales order details.csv
    */
   title?: string;
   /**
    * @remarks
-   * **Content block type**
+   * **The content block type.**
    * 
    * @example
    * Currently supported values: text and resource_link
@@ -134,7 +204,7 @@ export class PromptAgentSessionRequestParamsPrompt extends $dara.Model {
    * The URI of the file.
    * 
    * @example
-   * Valid when Type is set to resource_link. Example: oss://${bucket}/${ossKey}
+   * Takes effect when Type is set to resource_link. Example value: oss://${bucket}/${ossKey}
    */
   uri?: string;
   static names(): { [key: string]: string } {
@@ -181,7 +251,7 @@ export class PromptAgentSessionRequestParams extends $dara.Model {
   /**
    * @remarks
    * The extended metadata.
-   * >Notice: If the agent name bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice>
+   * >Notice: If the name of the agent bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice>
    */
   meta?: PromptAgentSessionRequestParamsMeta;
   /**
@@ -231,7 +301,7 @@ export class PromptAgentSessionRequestParams extends $dara.Model {
 export class PromptAgentSessionRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID passed by the requester, which is echoed back as is.
+   * The ID passed by the requester. This value is echoed back as is.
    * 
    * @example
    * 1021418411

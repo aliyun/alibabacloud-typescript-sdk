@@ -30,9 +30,6 @@ export class ListCustomAgentsShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The visibility levels used to filter results. You can specify multiple values.
-   * 
-   * @example
-   * -
    */
   visibilityShrink?: string;
   static names(): { [key: string]: string } {

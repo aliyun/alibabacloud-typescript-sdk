@@ -45,7 +45,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys extends $da
 export class GetKnowledgePointResponseBodyDataGraphEdgesJoin extends $dara.Model {
   /**
    * @remarks
-   * The association cardinality from the start node to the end node. Valid values: ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, and MANY_TO_MANY. This parameter is returned when the cardinality is reliable.
+   * The association cardinality from the start node to the end node. Returns ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, or MANY_TO_MANY when reliable.
    * 
    * @example
    * MANY_TO_ONE
@@ -53,7 +53,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdgesJoin extends $dara.Model
   cardinality?: string;
   /**
    * @remarks
-   * The equivalent association field pairing for the nodes at both ends. Composite keys are returned in full.
+   * The pairs of fields used to join the two endpoint nodes on equal values. Composite keys are returned in full.
    */
   joinKeys?: GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys[];
   static names(): { [key: string]: string } {
@@ -85,10 +85,10 @@ export class GetKnowledgePointResponseBodyDataGraphEdgesJoin extends $dara.Model
 export class GetKnowledgePointResponseBodyDataGraphEdges extends $dara.Model {
   /**
    * @remarks
-   * The readable supplementary description of the current node or relationship. This parameter is omitted when no reliable content is available.
+   * The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.
    * 
    * @example
-   * Sales revenue is calculated based on the actual paid amount of orders
+   * Sales are calculated based on the actual paid amount of orders
    */
   description?: string;
   /**
@@ -101,7 +101,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdges extends $dara.Model {
   edgeId?: string;
   /**
    * @remarks
-   * The NodeId of the start node of the relationship. The start node must exist in the Graph.Nodes of the same page.
+   * The NodeId of the start node of the relationship. The start node should exist in Graph.Nodes on the same page.
    * 
    * @example
    * node-sales
@@ -109,12 +109,12 @@ export class GetKnowledgePointResponseBodyDataGraphEdges extends $dara.Model {
   fromNodeId?: string;
   /**
    * @remarks
-   * The typed field association information for verified relationships. This parameter is omitted when no reliable and complete field pairing is available.
+   * The typed field association information of the verified relationship. This field is omitted when no reliable and complete field pairing is available.
    */
   join?: GetKnowledgePointResponseBodyDataGraphEdgesJoin;
   /**
    * @remarks
-   * The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+   * The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -122,7 +122,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdges extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The public relationship type from the start node to the end node. For example, CALCULATED_FROM indicates that the start node is calculated based on the end node. You cannot infer the complete formula based solely on the type.
+   * The public relationship type from the start node to the end node. For example, CALCULATED_FROM indicates that the start node is calculated based on the end node. You cannot infer the complete formula solely based on the type.
    * 
    * @example
    * CALCULATED_FROM
@@ -130,7 +130,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdges extends $dara.Model {
   relationType?: string;
   /**
    * @remarks
-   * The NodeId of the end node of the relationship. The end node must exist in the Graph.Nodes of the same page.
+   * The NodeId of the end node of the relationship. The end node should exist in Graph.Nodes on the same page.
    * 
    * @example
    * node-orders
@@ -175,28 +175,28 @@ export class GetKnowledgePointResponseBodyDataGraphEdges extends $dara.Model {
 export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
   /**
    * @remarks
-   * The list of reliable aliases for the node. This parameter is omitted when no aliases are available.
+   * The list of reliable aliases for the node. This field may be omitted when no aliases are available.
    */
   aliases?: string[];
   /**
    * @remarks
-   * The reliable business definition of the graph node. This parameter is omitted when no public definition is available.
+   * The reliable business definition of the graph node. This field is omitted when no public definition is available.
    * 
    * @example
-   * The sum of the actual paid amounts of paid orders
+   * Sum of the actual paid amounts of paid orders
    */
   definition?: string;
   /**
    * @remarks
-   * The readable supplementary description of the current node or relationship. This parameter is omitted when no reliable content is available.
+   * The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.
    * 
    * @example
-   * Sales revenue is calculated based on the actual paid amount of orders
+   * Sales are calculated based on the actual paid amount of orders
    */
   description?: string;
   /**
    * @remarks
-   * The asset ID in DataWorks Data Map that can be reliably located. This is not the NodeId of the graph node. This parameter is omitted when no unique and reliable asset mapping is available.
+   * The asset ID in DataWorks Data Map that can be reliably located. This is not the NodeId of the graph node. This field is omitted when no unique and reliable asset mapping is available.
    * 
    * @example
    * maxcompute-table:::sales:public:orders
@@ -204,7 +204,23 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
   entityId?: string;
   /**
    * @remarks
-   * The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+   * The published and verifiable complete metric calculation expression. This field is omitted when no reliable formula is available.
+   * 
+   * @example
+   * COUNT(DISTINCT refund_id)
+   */
+  expression?: string;
+  /**
+   * @remarks
+   * The expression dialect explicitly marked in the published definition. This field is omitted when no dialect is marked.
+   * 
+   * @example
+   * sql
+   */
+  expressionDialect?: string;
+  /**
+   * @remarks
+   * The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -215,12 +231,12 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
    * The display name of the graph node.
    * 
    * @example
-   * Sales revenue
+   * Sales
    */
   name?: string;
   /**
    * @remarks
-   * The ID of the node in the current knowledge base graph. You can use this value as the Id parameter when Type is set to GRAPH to read the local graph of this node.
+   * The ID of the node in the current knowledge base graph. You can use this value as the Id when Type is set to GRAPH to read the local graph of this node.
    * 
    * @example
    * node-sales
@@ -228,7 +244,7 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The business category of the graph node, such as TABLE for a data table. This is not the read category of the knowledge point.
+   * The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.
    * 
    * @example
    * TABLE
@@ -240,6 +256,8 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
       definition: 'Definition',
       description: 'Description',
       entityId: 'EntityId',
+      expression: 'Expression',
+      expressionDialect: 'ExpressionDialect',
       knowledgeBaseId: 'KnowledgeBaseId',
       name: 'Name',
       nodeId: 'NodeId',
@@ -253,6 +271,8 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
       definition: 'string',
       description: 'string',
       entityId: 'string',
+      expression: 'string',
+      expressionDialect: 'string',
       knowledgeBaseId: 'string',
       name: 'string',
       nodeId: 'string',
@@ -280,7 +300,7 @@ export class GetKnowledgePointResponseBodyDataGraph extends $dara.Model {
   edges?: GetKnowledgePointResponseBodyDataGraphEdges[];
   /**
    * @remarks
-   * The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+   * The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -288,7 +308,7 @@ export class GetKnowledgePointResponseBodyDataGraph extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * All visible endpoints involved by the entry node and the relationships on the current page, deduplicated by NodeId. Subsequent pages still include the entry node.
+   * The entry node and all visible endpoints involved in the relationships on the current page, deduplicated by NodeId. Subsequent pages still include the entry node.
    */
   nodes?: GetKnowledgePointResponseBodyDataGraphNodes[];
   /**
@@ -301,7 +321,7 @@ export class GetKnowledgePointResponseBodyDataGraph extends $dara.Model {
   rootNodeId?: string;
   /**
    * @remarks
-   * The time when the current graph was last published. This parameter is returned when the time is reliable.
+   * The time when the current graph was last published, in UNIX milliseconds. Returned when a valid publish time is obtained.
    * 
    * @example
    * 1794373200000
@@ -345,7 +365,7 @@ export class GetKnowledgePointResponseBodyDataGraph extends $dara.Model {
 export class GetKnowledgePointResponseBodyDataKnowledgeContentSources extends $dara.Model {
   /**
    * @remarks
-   * The temporary HTTPS download URL of the original file, which is valid for 2 hours. This parameter is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
+   * The temporary HTTPS download URL of the original file, valid for 2 hours. This field is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
    * 
    * @example
    * https://example.com/sales-policy.pdf
@@ -395,15 +415,15 @@ export class GetKnowledgePointResponseBodyDataKnowledgeContentSources extends $d
 export class GetKnowledgePointResponseBodyDataKnowledgeContent extends $dara.Model {
   /**
    * @remarks
-   * The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+   * The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
    * 
    * @example
-   * Sales revenue is aggregated based on the actual paid amount of paid orders
+   * Sales are aggregated by the actual paid amount of paid orders
    */
   content?: string;
   /**
    * @remarks
-   * The download information of the uploaded original document explicitly associated with the current content. This parameter is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
+   * The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
    */
   sources?: GetKnowledgePointResponseBodyDataKnowledgeContentSources[];
   /**
@@ -411,7 +431,7 @@ export class GetKnowledgePointResponseBodyDataKnowledgeContent extends $dara.Mod
    * The display title of the current knowledge point.
    * 
    * @example
-   * Sales revenue
+   * Sales
    */
   title?: string;
   static names(): { [key: string]: string } {
@@ -485,7 +505,7 @@ export class GetKnowledgePointResponseBodyDataWarnings extends $dara.Model {
 export class GetKnowledgePointResponseBodyDataWikiSources extends $dara.Model {
   /**
    * @remarks
-   * The temporary HTTPS download URL of the original file, which is valid for 2 hours. This parameter is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
+   * The temporary HTTPS download URL of the original file, valid for 2 hours. This field is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
    * 
    * @example
    * https://example.com/sales-policy.pdf
@@ -535,15 +555,15 @@ export class GetKnowledgePointResponseBodyDataWikiSources extends $dara.Model {
 export class GetKnowledgePointResponseBodyDataWiki extends $dara.Model {
   /**
    * @remarks
-   * The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+   * The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
    * 
    * @example
-   * Sales revenue is aggregated based on the actual paid amount of paid orders
+   * Sales are aggregated by the actual paid amount of paid orders
    */
   content?: string;
   /**
    * @remarks
-   * The download information of the uploaded original document explicitly associated with the current content. This parameter is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
+   * The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
    */
   sources?: GetKnowledgePointResponseBodyDataWikiSources[];
   /**
@@ -551,7 +571,7 @@ export class GetKnowledgePointResponseBodyDataWiki extends $dara.Model {
    * The display title of the current knowledge point.
    * 
    * @example
-   * Sales revenue
+   * Sales
    */
   title?: string;
   static names(): { [key: string]: string } {
@@ -585,7 +605,7 @@ export class GetKnowledgePointResponseBodyDataWiki extends $dara.Model {
 export class GetKnowledgePointResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The one-hop local graph with the requested Id as the entry point. This parameter is returned only when Type is set to GRAPH. It includes the entry point, the relationships on the current page, and their visible endpoints.
+   * The one-hop local graph with the requested Id as the entry point. This field is returned only when Type is set to GRAPH. It includes the entry point, the relationships on the current page, and their visible endpoints.
    */
   graph?: GetKnowledgePointResponseBodyDataGraph;
   /**
@@ -598,7 +618,7 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+   * The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -606,12 +626,12 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The title, Markdown body, and optional sources of the knowledge content. This parameter is returned only when Type is set to KNOWLEDGE_CONTENT.
+   * The title, Markdown body, and optional sources of the knowledge content. This field is returned only when Type is set to KNOWLEDGE_CONTENT.
    */
   knowledgeContent?: GetKnowledgePointResponseBodyDataKnowledgeContent;
   /**
    * @remarks
-   * The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
+   * The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ
@@ -619,7 +639,7 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The read category of the knowledge point. Valid values: GRAPH for local graphs, WIKI for topic pages, and KNOWLEDGE_CONTENT for knowledge content.
+   * The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
    * 
    * @example
    * GRAPH
@@ -632,7 +652,7 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
   warnings?: GetKnowledgePointResponseBodyDataWarnings[];
   /**
    * @remarks
-   * The title, Markdown body, and optional sources of the topic page. This parameter is returned only when Type is set to WIKI.
+   * The title, Markdown body, and optional sources of the topic page. This field is returned only when Type is set to WIKI.
    */
   wiki?: GetKnowledgePointResponseBodyDataWiki;
   static names(): { [key: string]: string } {
@@ -685,7 +705,7 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
 export class GetKnowledgePointResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+   * The business error code. This field may be omitted when the request is successful. For failures, the common error response protocol applies.
    * 
    * @example
    * InvalidParameter
@@ -698,7 +718,7 @@ export class GetKnowledgePointResponseBody extends $dara.Model {
   data?: GetKnowledgePointResponseBodyData;
   /**
    * @remarks
-   * A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+   * The readable description of the business error. This field may be omitted when the request is successful. Provide the RequestId when troubleshooting failures.
    * 
    * @example
    * The request parameters are invalid.

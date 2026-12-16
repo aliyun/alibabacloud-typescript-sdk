@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteKnowledgeBaseBuildTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the knowledge base.
+   * The ID of the knowledge base to which the task belongs.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -13,7 +13,7 @@ export class DeleteKnowledgeBaseBuildTaskResponseBodyData extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The ID of the source task.
+   * The source task ID.
    * 
    * @example
    * 10001
@@ -45,7 +45,7 @@ export class DeleteKnowledgeBaseBuildTaskResponseBodyData extends $dara.Model {
 export class DeleteKnowledgeBaseBuildTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code, which is used to determine the error type when the request fails.
+   * The business error code. This code is used to determine the error type when the request fails.
    * 
    * @example
    * InvalidParameter
@@ -66,7 +66,7 @@ export class DeleteKnowledgeBaseBuildTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used to troubleshoot issues.
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

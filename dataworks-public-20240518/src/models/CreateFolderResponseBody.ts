@@ -37,7 +37,7 @@ export class CreateFolderResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request ID. Used for troubleshooting when errors occur.
+   * The request ID. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 0000-ABCD-EFG
@@ -45,11 +45,11 @@ export class CreateFolderResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call succeeded. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
-   * true
+   * - true: The call was successful.
    * 
-   * false
+   * - false: The call failed.
    * 
    * @example
    * true

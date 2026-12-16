@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult extends $dara.Model {
   /**
    * @remarks
-   * The content of the artifact.
+   * The artifact content.
    * 
    * @example
    * This is md content
@@ -13,7 +13,7 @@ export class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult extend
   artifactContent?: string;
   /**
    * @remarks
-   * The name of the artifact.
+   * The artifact name.
    * 
    * @example
    * mock_report.md
@@ -21,7 +21,7 @@ export class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult extend
   artifactName?: string;
   /**
    * @remarks
-   * The path of the artifact.
+   * The artifact path.
    * 
    * @example
    * mock/mock_report.md
@@ -55,7 +55,7 @@ export class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult extend
 export class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse extends $dara.Model {
   /**
    * @remarks
-   * The ID from the original request.
+   * The ID provided by the requester. This value is returned as-is.
    * 
    * @example
    * 300010555
@@ -63,7 +63,7 @@ export class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse extends $dar
   id?: string;
   /**
    * @remarks
-   * The JSON-RPC version. The value is `2.0`.
+   * The JSON-RPC version. Fixed at 2.0.
    * 
    * @example
    * 2.0
@@ -71,7 +71,7 @@ export class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse extends $dar
   jsonrpc?: string;
   /**
    * @remarks
-   * Contains the metadata and content of the artifact.
+   * The metadata of the model artifact.
    */
   result?: GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult;
   static names(): { [key: string]: string } {
@@ -105,12 +105,12 @@ export class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse extends $dar
 export class GetAgentSessionArtifactMetaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC response object.
+   * The JSON-RPC response result.
    */
   jsonRpcResponse?: GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse;
   /**
    * @remarks
-   * The ID of the request. You can use it to trace the request in logs.
+   * The `trace_id` of the request. You can use it to correlate with logs.
    * 
    * @example
    * CE70C54F-A3BD-5C19-88EF-2A7D3451C449

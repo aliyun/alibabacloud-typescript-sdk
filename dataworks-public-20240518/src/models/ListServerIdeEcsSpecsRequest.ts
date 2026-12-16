@@ -6,8 +6,8 @@ export class ListServerIdeEcsSpecsRequest extends $dara.Model {
   /**
    * @remarks
    * The accelerator type. Valid values:
-   * - CPU: uses only CPU.
-   * - GPU: uses GPU acceleration.
+   * - CPU: Uses only CPUs.
+   * - GPU: Uses GPU acceleration.
    * 
    * @example
    * CPU
@@ -23,7 +23,7 @@ export class ListServerIdeEcsSpecsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token used to retrieve the next page of results. You do not need to specify this parameter for the first request.
+   * The pagination token for subsequent queries. You do not need to specify this parameter for the first call.
    * 
    * @example
    * CAESG****
@@ -31,7 +31,7 @@ export class ListServerIdeEcsSpecsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
+   * The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
    * 
    * This parameter is required.
    * 

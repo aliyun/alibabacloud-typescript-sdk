@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateWorkflowRequestDependencies extends $dara.Model {
   /**
    * @remarks
-   * The dependency type.
-   * - CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.
-   * - CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.
-   * - CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.
-   * - Normal: Same-cycle dependency.
+   * The dependency type. Valid values:
+   * - CrossCycleDependsOnChildren: cross-cycle dependency on child nodes of the first level
+   * - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
+   * - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+   * - Normal: same-cycle dependency
    * 
    * This parameter is required.
    * 
@@ -19,7 +19,7 @@ export class UpdateWorkflowRequestDependencies extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The output identifier of the upstream task. This field is returned for same-cycle dependencies with an input configured.
+   * The output identifier of the upstream node. This field is returned when the dependency type is `Normal` and the input content is specified.
    * 
    * @example
    * pre.odps_sql_demo_0
@@ -27,7 +27,7 @@ export class UpdateWorkflowRequestDependencies extends $dara.Model {
   upstreamOutput?: string;
   /**
    * @remarks
-   * The ID of the upstream task. This field is returned for a cross-cycle dependency on another node or a same-cycle dependency with no input configured.
+   * The ID of the upstream node. This field is returned when the dependency type is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not specified. This field is not returned in other cases.
    * 
    * @example
    * 1234
@@ -193,11 +193,11 @@ export class UpdateWorkflowRequestTasksDataSource extends $dara.Model {
 export class UpdateWorkflowRequestTasksDependencies extends $dara.Model {
   /**
    * @remarks
-   * The dependency type.
-   * - CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.
-   * - CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.
-   * - CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.
-   * - Normal: Same-cycle dependency.
+   * The dependency type. Valid values:
+   * - CrossCycleDependsOnChildren: cross-cycle dependency on child nodes of the first level
+   * - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
+   * - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+   * - Normal: same-cycle dependency
    * 
    * This parameter is required.
    * 
@@ -207,7 +207,7 @@ export class UpdateWorkflowRequestTasksDependencies extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The output identifier of the upstream task. This field is returned for same-cycle dependencies with an input configured.
+   * The output identifier of the upstream node. This field is returned when the dependency type is `Normal` and the input content is specified.
    * 
    * @example
    * pre.odps_sql_demo_0
@@ -215,7 +215,7 @@ export class UpdateWorkflowRequestTasksDependencies extends $dara.Model {
   upstreamOutput?: string;
   /**
    * @remarks
-   * The ID of the upstream task. This field is returned for a cross-cycle dependency on another node or a same-cycle dependency with no input configured.
+   * The ID of the upstream node. This field is returned when the dependency type is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not specified. This field is not returned in other cases.
    * 
    * @example
    * 1234
@@ -257,11 +257,11 @@ export class UpdateWorkflowRequestTasksInputsVariables extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The type. Valid values:
-   * - Constant: Constant.
-   * - PassThrough: Parameter node output.
-   * - System: Variable.
-   * - NodeOutput: Script output.
+   * The variable type. Valid values:
+   * - Constant: constant
+   * - PassThrough: parameter node output
+   * - System: variable
+   * - NodeOutput: script output
    * 
    * This parameter is required.
    * 
@@ -373,11 +373,11 @@ export class UpdateWorkflowRequestTasksOutputsVariables extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The type. Valid values:
-   * - Constant: Constant.
-   * - PassThrough: Parameter node output.
-   * - System: Variable.
-   * - NodeOutput: Script output.
+   * The variable type. Valid values:
+   * - Constant: constant
+   * - PassThrough: parameter node output
+   * - System: variable
+   * - NodeOutput: script output
    * 
    * This parameter is required.
    * 
@@ -461,7 +461,7 @@ export class UpdateWorkflowRequestTasksOutputs extends $dara.Model {
 export class UpdateWorkflowRequestTasksRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The number of compute units (CUs) consumed by the task execution configuration.
+   * The number of compute units (CUs) consumed during task execution.
    * 
    * @example
    * 0.25
@@ -595,10 +595,10 @@ export class UpdateWorkflowRequestTasksTags extends $dara.Model {
 export class UpdateWorkflowRequestTasksTrigger extends $dara.Model {
   /**
    * @remarks
-   * The running mode when the task is triggered. This parameter takes effect only when type is set to Scheduler. Valid values:
-   * - Pause: Paused.
-   * - Skip: Dry run.
-   * - Normal: Normal execution.
+   * The running mode upon triggering. This parameter takes effect only when type is set to Scheduler. Valid values:
+   * - Pause: The task is paused.
+   * - Skip: The task performs a dry run.
+   * - Normal: The task runs normally.
    * 
    * This parameter is required.
    * 
@@ -608,9 +608,9 @@ export class UpdateWorkflowRequestTasksTrigger extends $dara.Model {
   recurrence?: string;
   /**
    * @remarks
-   * The trigger type.
-   * - Scheduler: Triggered by a scheduling cycle.
-   * - Manual: Triggered manually.
+   * The trigger type. Valid values:
+   * - Scheduler: triggered by a scheduling cycle
+   * - Manual: manually triggered
    * 
    * @example
    * Scheduler
@@ -650,7 +650,7 @@ export class UpdateWorkflowRequestTasks extends $dara.Model {
   baseLineId?: number;
   /**
    * @remarks
-   * The client unique code of the task, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating a task, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+   * The client unique code of the task, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a task, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
    * 
    * @example
    * Task_0bc5213917368545132902xxxxxxxx
@@ -676,9 +676,9 @@ export class UpdateWorkflowRequestTasks extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The project environment.
-   * - Prod: Production.
-   * - Dev: Development.
+   * The project environment. Valid values:
+   * - Prod: production
+   * - Dev: development
    * 
    * @example
    * Prod
@@ -735,7 +735,7 @@ export class UpdateWorkflowRequestTasks extends $dara.Model {
    * Specifies whether the task can be rerun. Valid values:
    * - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
    * - FailureAllowed: The task can be rerun only if it fails.
-   * - AllAllowed: The task can be rerun whether it succeeds or fails.
+   * - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
    * 
    * This parameter is required.
    * 
@@ -753,7 +753,7 @@ export class UpdateWorkflowRequestTasks extends $dara.Model {
   rerunTimes?: number;
   /**
    * @remarks
-   * The runtime environment configurations, such as the resource group information.
+   * The runtime environment configuration, such as the resource group information.
    * 
    * This parameter is required.
    */
@@ -778,7 +778,7 @@ export class UpdateWorkflowRequestTasks extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The trigger mode of the task.
+   * The trigger method of the task.
    * 
    * This parameter is required.
    */
@@ -887,7 +887,7 @@ export class UpdateWorkflowRequestTrigger extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * The time when the scheduled trigger stops taking effect. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+   * The end time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
    * 
    * @example
    * 9999-01-01 00:00:00
@@ -895,7 +895,7 @@ export class UpdateWorkflowRequestTrigger extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The time when the scheduled trigger takes effect. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+   * The start time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
    * 
    * @example
    * 1970-01-01 00:00:00
@@ -903,9 +903,9 @@ export class UpdateWorkflowRequestTrigger extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The trigger type.
-   * - Scheduler: Triggered by a scheduling cycle.
-   * - Manual: Triggered manually.
+   * The trigger type. Valid values:
+   * - Scheduler: triggered by a scheduling cycle
+   * - Manual: manually triggered
    * 
    * This parameter is required.
    * 
@@ -943,7 +943,7 @@ export class UpdateWorkflowRequestTrigger extends $dara.Model {
 export class UpdateWorkflowRequest extends $dara.Model {
   /**
    * @remarks
-   * The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+   * The client unique code of the workflow, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
    * 
    * @example
    * Workflow_0bc5213917368545132902xxxxxxxx
@@ -964,9 +964,9 @@ export class UpdateWorkflowRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The project environment.
-   * - Prod: Production.
-   * - Dev: Development.
+   * The project environment. Valid values:
+   * - Prod: production
+   * - Dev: development
    * 
    * @example
    * Prod
@@ -985,8 +985,8 @@ export class UpdateWorkflowRequest extends $dara.Model {
   /**
    * @remarks
    * The instance generation mode. Valid values:
-   * - T+1: Generates the instance on the next day.
-   * - Immediately: Generates the instance immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow publish time. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.
+   * - T+1: Generated on the next day.
+   * - Immediately: Generated immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow is published. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.
    * 
    * @example
    * T+1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo extends $dara.Model {
   /**
    * @remarks
-   * The account ID of the delegated user.
+   * The account ID of the proxied user.
    * 
    * @example
    * 20933221576142****
@@ -13,10 +13,7 @@ export class UpdateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo 
   id?: string;
   /**
    * @remarks
-   * The user type. Valid values:
-   * - customer: Alibaba Cloud account.
-   * - sub: RAM user.
-   * - AssumedRoleUser: RAM role.
+   * The user type. Valid values: customer, sub, and AssumedRoleUser. A value of customer indicates an Alibaba Cloud account, a value of sub indicates a RAM user, and a value of AssumedRoleUser indicates a RAM role.
    * 
    * @example
    * sub
@@ -48,7 +45,7 @@ export class UpdateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo 
 export class UpdateServerIdeInstanceRequestCredentialConfigConfigsRoles extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the principal that owns the role to be assumed.
+   * The Alibaba Cloud account ID of the principal to which the assumed role belongs.
    * 
    * @example
    * 123456789012****
@@ -56,7 +53,7 @@ export class UpdateServerIdeInstanceRequestCredentialConfigConfigsRoles extends 
   assumeRoleFor?: string;
   /**
    * @remarks
-   * The policy used to further restrict the role permissions.
+   * The policy used to further restrict the permissions of the role.
    * 
    * @example
    * {}
@@ -72,9 +69,7 @@ export class UpdateServerIdeInstanceRequestCredentialConfigConfigsRoles extends 
   roleArn?: string;
   /**
    * @remarks
-   * The role assumption type. Valid values:
-   * - service: assumed by a service.
-   * - user: assumed by a user.
+   * The role assumption type. Valid values: service and user. A value of service indicates that the role is assumed by a service, and a value of user indicates that the role is assumed by a user.
    * 
    * @example
    * service
@@ -82,7 +77,7 @@ export class UpdateServerIdeInstanceRequestCredentialConfigConfigsRoles extends 
   roleType?: string;
   /**
    * @remarks
-   * The information of the delegated user.
+   * The information about the proxied user.
    */
   userInfo?: UpdateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo;
   static names(): { [key: string]: string } {
@@ -128,14 +123,12 @@ export class UpdateServerIdeInstanceRequestCredentialConfigConfigs extends $dara
   key?: string;
   /**
    * @remarks
-   * The list of roles in the credential configuration.
+   * The roles in the credential configuration.
    */
   roles?: UpdateServerIdeInstanceRequestCredentialConfigConfigsRoles[];
   /**
    * @remarks
-   * The credential configuration type. Valid values:
-   * - Role: single role assumption.
-   * - RoleChain: role chain assumption.
+   * The type of the credential configuration. Valid values: Role and RoleChain. A value of Role indicates single role assumption, and a value of RoleChain indicates role chain assumption.
    * 
    * @example
    * RoleChain
@@ -172,7 +165,7 @@ export class UpdateServerIdeInstanceRequestCredentialConfigConfigs extends $dara
 export class UpdateServerIdeInstanceRequestCredentialConfig extends $dara.Model {
   /**
    * @remarks
-   * The environment variable role key.
+   * The key of the environment variable role.
    * 
    * @example
    * 0
@@ -180,7 +173,7 @@ export class UpdateServerIdeInstanceRequestCredentialConfig extends $dara.Model 
   aliyunEnvRoleKey?: string;
   /**
    * @remarks
-   * The list of credential configurations.
+   * The credential configurations.
    */
   configs?: UpdateServerIdeInstanceRequestCredentialConfigConfigs[];
   /**
@@ -219,7 +212,7 @@ export class UpdateServerIdeInstanceRequestCredentialConfig extends $dara.Model 
 export class UpdateServerIdeInstanceRequestDatasets extends $dara.Model {
   /**
    * @remarks
-   * The custom mount properties of the dataset. The content is passed as mount options.
+   * The custom mount attributes of the dataset. The content is passed as mount options.
    * 
    * @example
    * {"fs.oss.download.thread.concurrency":"10"}
@@ -227,7 +220,7 @@ export class UpdateServerIdeInstanceRequestDatasets extends $dara.Model {
   extOptions?: string;
   /**
    * @remarks
-   * The dataset identifier.
+   * The identifier of the dataset.
    * 
    * @example
    * d-vsqjvs****rp5l206u
@@ -248,7 +241,7 @@ export class UpdateServerIdeInstanceRequestDatasets extends $dara.Model {
   readOnly?: boolean;
   /**
    * @remarks
-   * The storage service directory URI for direct mounting.
+   * The URI of the storage service directory used for direct mounting.
    * 
    * @example
    * oss://example-bucket/data/
@@ -256,7 +249,7 @@ export class UpdateServerIdeInstanceRequestDatasets extends $dara.Model {
   uri?: string;
   /**
    * @remarks
-   * The dataset version number.
+   * The version number of the dataset.
    * 
    * @example
    * 1
@@ -296,12 +289,12 @@ export class UpdateServerIdeInstanceRequestDatasets extends $dara.Model {
 export class UpdateServerIdeInstanceRequestUserVpcForwardInfos extends $dara.Model {
   /**
    * @remarks
-   * The list of access types.
+   * The access types.
    */
   accessType?: string[];
   /**
    * @remarks
-   * The name of the target container.
+   * The name of the destination container.
    * 
    * @example
    * dsw-notebook
@@ -309,7 +302,7 @@ export class UpdateServerIdeInstanceRequestUserVpcForwardInfos extends $dara.Mod
   containerName?: string;
   /**
    * @remarks
-   * The instance ID of the public EIP.
+   * The ID of the elastic IP address (EIP).
    * 
    * @example
    * eip-bp1****
@@ -333,7 +326,7 @@ export class UpdateServerIdeInstanceRequestUserVpcForwardInfos extends $dara.Mod
   externalPort?: string;
   /**
    * @remarks
-   * The target port in the instance container.
+   * The destination port in the instance container.
    * 
    * @example
    * 22
@@ -349,7 +342,7 @@ export class UpdateServerIdeInstanceRequestUserVpcForwardInfos extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The NAT gateway ID.
+   * The ID of the NAT gateway.
    * 
    * @example
    * ngw-bp1****
@@ -406,12 +399,12 @@ export class UpdateServerIdeInstanceRequestUserVpcForwardInfos extends $dara.Mod
 export class UpdateServerIdeInstanceRequestUserVpc extends $dara.Model {
   /**
    * @remarks
-   * The list of port forwarding configurations.
+   * The port forwarding configurations.
    */
   forwardInfos?: UpdateServerIdeInstanceRequestUserVpcForwardInfos[];
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    * 
    * @example
    * sg-bp1****
@@ -419,7 +412,7 @@ export class UpdateServerIdeInstanceRequestUserVpc extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-bp1****
@@ -427,7 +420,7 @@ export class UpdateServerIdeInstanceRequestUserVpc extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * The VPC ID.
+   * The ID of the VPC.
    * 
    * @example
    * vpc-bp1****
@@ -466,7 +459,7 @@ export class UpdateServerIdeInstanceRequestUserVpc extends $dara.Model {
 export class UpdateServerIdeInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+   * The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
    */
   credentialConfig?: UpdateServerIdeInstanceRequestCredentialConfig;
   /**
@@ -479,12 +472,12 @@ export class UpdateServerIdeInstanceRequest extends $dara.Model {
   cu?: number;
   /**
    * @remarks
-   * The list of datasets mounted to the instance.
+   * The datasets mounted to the instance.
    */
   datasets?: UpdateServerIdeInstanceRequestDatasets[];
   /**
    * @remarks
-   * The image ID. You can call ListServerIdeImages to obtain the ID.
+   * The ID of the image. You can call the ListServerIdeImages operation to obtain the image ID.
    * 
    * @example
    * System_serveride_notebook_20240822
@@ -492,7 +485,7 @@ export class UpdateServerIdeInstanceRequest extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The image URL. This parameter is required when you use a non-DataWorks official image.
+   * The URL of the image. This parameter is required when you use a non-DataWorks official image.
    * 
    * @example
    * registry.cn-hangzhou.aliyuncs.com/example/serveride:latest
@@ -500,7 +493,7 @@ export class UpdateServerIdeInstanceRequest extends $dara.Model {
   imageUrl?: string;
   /**
    * @remarks
-   * The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.
+   * The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the instance ID.
    * 
    * This parameter is required.
    * 
@@ -518,7 +511,7 @@ export class UpdateServerIdeInstanceRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The DataWorks workspace ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 10000

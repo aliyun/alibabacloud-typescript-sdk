@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetKnowledgeBaseBuildTaskInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the knowledge base.
+   * The ID of the associated knowledge base.
    * 
    * This parameter is required.
    * 

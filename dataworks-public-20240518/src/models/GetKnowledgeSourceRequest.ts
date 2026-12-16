@@ -15,7 +15,7 @@ export class GetKnowledgeSourceRequest extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The source ID.
+   * The ID of the source.
    * 
    * This parameter is required.
    * 

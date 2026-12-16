@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSemanticJobDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The executor job ID. Use the Data.ExecutorJobId from the RunSemanticJob response or the ExecutorJobId from a ListSemanticJobRuns record.
+   * The executor job ID. Use the Data.ExecutorJobId from the RunSemanticJob response or the ExecutorJobId from the ListSemanticJobRuns records.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetSemanticJobDetailRequest extends $dara.Model {
   executorJobId?: string;
   /**
    * @remarks
-   * The ID of the DataWorks workspace to which the job belongs. Use the ProjectId from the CreateSemanticJob response or a ListSemanticJobs list item.
+   * The ID of the DataWorks workspace to which the job belongs. Use the ProjectId from the CreateSemanticJob response or the ListSemanticJobs list items.
    * 
    * This parameter is required.
    * 

@@ -6,10 +6,10 @@ export class CreateDIAlarmRuleRequestNotificationSettingsNotificationChannels ex
   /**
    * @remarks
    * The notification channel. Valid values:
-   * - Mail: email.
-   * - Phone: phone call.
-   * - Sms: text message.
-   * - Ding: DingTalk.
+   * - Mail: email
+   * - Phone: phone call
+   * - Sms: text message
+   * - Ding: DingTalk
    */
   channels?: string[];
   /**
@@ -51,7 +51,7 @@ export class CreateDIAlarmRuleRequestNotificationSettingsNotificationChannels ex
 export class CreateDIAlarmRuleRequestNotificationSettingsNotificationReceivers extends $dara.Model {
   /**
    * @remarks
-   * The receiver type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
+   * The recipient type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
    * 
    * @example
    * DingToken
@@ -59,9 +59,9 @@ export class CreateDIAlarmRuleRequestNotificationSettingsNotificationReceivers e
   receiverType?: string;
   /**
    * @remarks
-   * The receiver values.
-   * - If the receiver type is AliyunUid, the value is the Alibaba Cloud account ID.
-   * - If the receiver type is DingToken, the value is the DingTalk token.
+   * The recipient value.
+   * - If the recipient type is AliyunUid, the value is the specific Alibaba Cloud user ID.
+   * - If the recipient type is DingToken, the value is the specific DingTalk token.
    */
   receiverValues?: string[];
   static names(): { [key: string]: string } {
@@ -103,7 +103,7 @@ export class CreateDIAlarmRuleRequestNotificationSettings extends $dara.Model {
   inhibitionInterval?: number;
   /**
    * @remarks
-   * The alert mute interval. Unit: minutes. Default value: 5.
+   * The alert mute interval, in minutes. Default value: 5.
    * 
    * @example
    * 5
@@ -116,7 +116,7 @@ export class CreateDIAlarmRuleRequestNotificationSettings extends $dara.Model {
   notificationChannels?: CreateDIAlarmRuleRequestNotificationSettingsNotificationChannels[];
   /**
    * @remarks
-   * The alert notification receivers.
+   * The alert notification recipients.
    */
   notificationReceivers?: CreateDIAlarmRuleRequestNotificationSettingsNotificationReceivers[];
   static names(): { [key: string]: string } {
@@ -162,12 +162,12 @@ export class CreateDIAlarmRuleRequestTriggerConditions extends $dara.Model {
   ddlReportTags?: string[];
   /**
    * @remarks
-   * The list of DDL types that take effect. This parameter takes effect only when the metric type is DDL notification.
+   * The list of DDL operations to take effect. This parameter takes effect only when DDL notifications are enabled.
    */
   ddlTypes?: string[];
   /**
    * @remarks
-   * The time window for alert calculation. Unit: minutes.
+   * The time interval for alert calculation, in minutes.
    * 
    * @example
    * 10
@@ -186,9 +186,9 @@ export class CreateDIAlarmRuleRequestTriggerConditions extends $dara.Model {
   /**
    * @remarks
    * The alert threshold.
-   * - Task status alert: no threshold is required.
-   * - Failover count alert: the threshold is the number of failovers.
-   * - Task latency alert: the threshold is the latency duration. Unit: seconds.
+   * - Task status alert: No threshold is required.
+   * - Failover count alert: The threshold is the number of failovers.
+   * - Task latency alert: The threshold is the latency duration, in seconds.
    * 
    * @example
    * 10
@@ -232,7 +232,7 @@ export class CreateDIAlarmRuleRequestTriggerConditions extends $dara.Model {
 export class CreateDIAlarmRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The idempotency parameter.
+   * The idempotency token.
    * 
    * @example
    * ABFUOEUOTRTRJKE
@@ -240,7 +240,7 @@ export class CreateDIAlarmRuleRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The task ID associated with the alert rule.
+   * The ID of the task with which the alert rule is associated.
    * 
    * This parameter is required.
    * 
@@ -250,7 +250,7 @@ export class CreateDIAlarmRuleRequest extends $dara.Model {
   DIJobId?: number;
   /**
    * @remarks
-   * The description of the alert rule.
+   * The description.
    * 
    * @example
    * Alert description
@@ -258,7 +258,7 @@ export class CreateDIAlarmRuleRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to enable the alert rule. By default, the alert rule is disabled.
+   * Specifies whether the alert rule is enabled. By default, the alert rule is disabled.
    * 
    * @example
    * true
@@ -267,11 +267,11 @@ export class CreateDIAlarmRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The alert metric type. Valid values:
-   * - Heartbeat: task status alert.
-   * - FailoverCount: failover count alert.
-   * - Delay: task latency alert.
-   * - DdlReport: DDL notification.
-   * - ResourceUtilization: resource group utilization.
+   * - Heartbeat: task status alert
+   * - FailoverCount: failover count alert
+   * - Delay: task latency alert
+   * - DdlReport: DDL notification
+   * - ResourceUtilization: resource group utilization
    * 
    * This parameter is required.
    * 

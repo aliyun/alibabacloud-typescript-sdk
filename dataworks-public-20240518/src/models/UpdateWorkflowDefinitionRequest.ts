@@ -31,7 +31,7 @@ export class UpdateWorkflowDefinitionRequest extends $dara.Model {
    * 
    * 
    * 
-   * This operation updates only the workflow\\"s own information. Internal node information described in FlowSpec is not updated.
+   * This operation updates only the workflow\"s own information. Internal node information described in FlowSpec is not updated.
    * 
    * This parameter is required.
    * 

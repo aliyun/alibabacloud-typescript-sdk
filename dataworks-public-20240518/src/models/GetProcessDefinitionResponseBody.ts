@@ -152,10 +152,10 @@ export class GetProcessDefinitionResponseBodyProcessDefinitionNotificationServic
 export class GetProcessDefinitionResponseBodyProcessDefinitionRuleConditions extends $dara.Model {
   /**
    * @remarks
-   * The conditional expression in the `((#type==\\"typeValue\\"))` format, such as `((#odpsProject==\\"PX_BEIJING_TEST\\"))`.
+   * The conditional expression in the `((#type==\"typeValue\"))` format, such as `((#odpsProject==\"PX_BEIJING_TEST\"))`.
    * 
    * @example
-   * ((#odpsProject==\\"PX_BEIJING_TEST\\"))
+   * ((#odpsProject==\"PX_BEIJING_TEST\"))
    */
   expression?: string;
   /**

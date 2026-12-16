@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListMyRelatedApprovalsRequestGrantee extends $dara.Model {
   /**
    * @remarks
-   * The ID of the authorization principal. The meaning of the ID varies based on the principal type:
+   * The authorization principal ID. The semantics vary based on the principal type:
    * 
    * - `RamUser`: DataWorks user ID.
-   * - `RamRole`: DataWorks user ID that starts with "ROLE_".
+   * - `RamRole`: DataWorks user ID starting with "ROLE_".
    * - `DataworksTenantMember`: DataWorks user ID.
    * - `DataworksTenantRole`: DataWorks tenant role code.
    * - `DataworksProjectRole`: DataWorks workspace role code.
    * - `DataworksProjectMember`: DataWorks user ID.
-   * - `DlfRole`: DLF Next role name.
+   * - `DlfRole`: DlfNext role name.
    * 
    * @example
    * ROLE_3133343434
@@ -21,7 +21,7 @@ export class ListMyRelatedApprovalsRequestGrantee extends $dara.Model {
   principalId?: string;
   /**
    * @remarks
-   * The type of the authorization principal. Valid values:
+   * The authorization principal type. Valid values:
    * 
    * - `RamRole`
    * - `RamUser`
@@ -63,9 +63,9 @@ export class ListMyRelatedApprovalsRequestResource extends $dara.Model {
    * @remarks
    * The resource type.
    * 
-   * Note: The resource types supported for application are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+   * Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
    * 
-   * Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * @example
    * MaxCompute
@@ -75,7 +75,7 @@ export class ListMyRelatedApprovalsRequestResource extends $dara.Model {
    * @remarks
    * The resource parsing version is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).version.
    * 
-   * [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * @example
    * v1.0.0
@@ -87,7 +87,7 @@ export class ListMyRelatedApprovalsRequestResource extends $dara.Model {
    * 
    * Note: The metadata is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources. A valid resource declaration must include the full-path metadata declaration from level 0 to the validLeaf level.
    * 
-   * Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * @example
    * {"workspace": "449056", "project": "sync_destination"}
@@ -124,20 +124,20 @@ export class ListMyRelatedApprovalsRequestResource extends $dara.Model {
 export class ListMyRelatedApprovalsRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters by the requested permissions.
+   * Filters by requested permissions.
    * 
-   * Note: The types of permissions that can be requested vary based on the resource level and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
+   * Note: The types of permissions that can be requested for resources at different levels vary and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
    * 
-   * Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    */
   accessTypes?: string[];
   /**
    * @remarks
    * Filters by resource type.
    * 
-   * Note: The resource types supported for application are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+   * Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
    * 
-   * Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * This parameter is required.
    * 
@@ -147,7 +147,7 @@ export class ListMyRelatedApprovalsRequest extends $dara.Model {
   defSchema?: string;
   /**
    * @remarks
-   * The end time of the application. The value is a UNIX timestamp in milliseconds.
+   * The end of the application submission time range. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1779724799999
@@ -159,12 +159,12 @@ export class ListMyRelatedApprovalsRequest extends $dara.Model {
    * 
    * Note: The authorization principal types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).authPrincipal.
    * 
-   * Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    */
   grantee?: ListMyRelatedApprovalsRequestGrantee;
   /**
    * @remarks
-   * The pagination cursor.
+   * The pagination token.
    * 
    * @example
    * eyJpZCI6MTIzfQ==
@@ -182,7 +182,7 @@ export class ListMyRelatedApprovalsRequest extends $dara.Model {
    * @remarks
    * Performs exact or generalized filtering based on resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
    * 
-   * Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    */
   resource?: ListMyRelatedApprovalsRequestResource;
   /**
@@ -191,7 +191,7 @@ export class ListMyRelatedApprovalsRequest extends $dara.Model {
    * 
    * Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
    * 
-   * Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * This parameter is required.
    * 
@@ -201,7 +201,7 @@ export class ListMyRelatedApprovalsRequest extends $dara.Model {
   resourceType?: string[];
   /**
    * @remarks
-   * The start time of the application. The value is a UNIX timestamp in milliseconds.
+   * The start of the application submission time range. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1771948800000
@@ -211,16 +211,16 @@ export class ListMyRelatedApprovalsRequest extends $dara.Model {
    * @remarks
    * Filters by approval status. Valid values:
    * 
-   * - WaitApproval: Pending approval.
-   * - Confirmed: Pending authorization.
-   * - RejectApproval: Rejected.
-   * - AuthorizeSucceed: Authorized.
-   * - AuthorizeFailed: Authorization failed.
-   * - Deleted: Deleted.
-   * - Canceled: Withdrawn.
+   * - WaitApproval: pending approval
+   * - Confirmed: pending authorization
+   * - RejectApproval: rejected
+   * - AuthorizeSucceed: authorized
+   * - AuthorizeFailed: authorization failed
+   * - Deleted: deleted
+   * - Canceled: withdrawn
    * 
    * @example
-   * WAIT_APPROVAL
+   * ["Deleted"]
    */
   statuses?: string[];
   static names(): { [key: string]: string } {

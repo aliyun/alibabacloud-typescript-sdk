@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetRerunWorkflowInstancesResultResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The failure message. Returned if the rerun fails.
+   * The failure message. This field is returned when the rerun operation fails.
    * 
    * @example
    * Invalid Param xxx
@@ -13,7 +13,7 @@ export class GetRerunWorkflowInstancesResultResponseBodyResult extends $dara.Mod
   failureMessage?: string;
   /**
    * @remarks
-   * The status. NotRun Success Failure
+   * The status of the asynchronous rerun operation. `NotRun` indicates that the operation has not been executed, `Success` indicates that the operation succeeded, and `Failure` indicates that the operation failed.
    * 
    * @example
    * Success
@@ -45,7 +45,7 @@ export class GetRerunWorkflowInstancesResultResponseBodyResult extends $dara.Mod
 export class GetRerunWorkflowInstancesResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID, used for log tracing and troubleshooting.
+   * The request ID. You can use it to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A17XXXX
@@ -53,7 +53,7 @@ export class GetRerunWorkflowInstancesResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The result of the workflow instance rerun.
+   * The rerun result of the workflow instance.
    */
   result?: GetRerunWorkflowInstancesResultResponseBodyResult;
   static names(): { [key: string]: string } {

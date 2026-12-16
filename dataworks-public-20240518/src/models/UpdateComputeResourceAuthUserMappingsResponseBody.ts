@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateComputeResourceAuthUserMappingsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The change record ID.
+   * The ID of the change record.
    * 
    * @example
    * 123xx
@@ -13,9 +13,9 @@ export class UpdateComputeResourceAuthUserMappingsResponseBodyData extends $dara
   changeRecordId?: number;
   /**
    * @remarks
-   * Indicates whether the operation succeeded. Valid values:
-   * - success: The update succeeded.
-   * - fail: The update failed.
+   * Indicates whether the operation is successful. Valid values:
+   * - success: The update is successful.
+   * - fail: The update fails.
    * 
    * @example
    * success
@@ -60,7 +60,7 @@ export class UpdateComputeResourceAuthUserMappingsResponseBody extends $dara.Mod
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

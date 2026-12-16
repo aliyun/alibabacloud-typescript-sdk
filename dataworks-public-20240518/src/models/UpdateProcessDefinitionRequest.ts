@@ -143,10 +143,10 @@ export class UpdateProcessDefinitionRequestNotificationServices extends $dara.Mo
 export class UpdateProcessDefinitionRequestRuleConditions extends $dara.Model {
   /**
    * @remarks
-   * The conditional expression, such as `((#type==\\"typeValue\\"))` or `((#odpsProject==\\"PX_BEIJING_TEST\\"))`.
+   * The conditional expression, such as `((#type==\"typeValue\"))` or `((#odpsProject==\"PX_BEIJING_TEST\"))`.
    * 
    * @example
-   * ((#odpsProject==\\"PX_BEIJING_TEST\\"))
+   * ((#odpsProject==\"PX_BEIJING_TEST\"))
    */
   expression?: string;
   /**

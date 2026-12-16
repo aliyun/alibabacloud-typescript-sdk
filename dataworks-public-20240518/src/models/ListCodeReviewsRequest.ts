@@ -39,7 +39,7 @@ export class ListCodeReviewsRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The account ID of the specified reviewer. Exact match is used.
+   * The account ID of the specified reviewer for an exact match.
    * 
    * @example
    * 209000000000000001

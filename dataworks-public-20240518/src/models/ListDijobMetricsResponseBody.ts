@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListDIJobMetricsResponseBodyPagingInfoJobMetricsSeriesList extends $dara.Model {
   /**
    * @remarks
-   * The point in time at which data is sampled based on the metric.
+   * The sampling time.
+   * 
+   * The value is a 10-digit number, such as `1716881141`.
    * 
    * @example
    * 1716881141
@@ -45,7 +47,7 @@ export class ListDIJobMetricsResponseBodyPagingInfoJobMetricsSeriesList extends 
 export class ListDIJobMetricsResponseBodyPagingInfoJobMetrics extends $dara.Model {
   /**
    * @remarks
-   * The name of the metric.
+   * The name of the queried metric.
    * 
    * @example
    * JobDelay
@@ -53,7 +55,7 @@ export class ListDIJobMetricsResponseBodyPagingInfoJobMetrics extends $dara.Mode
   name?: string;
   /**
    * @remarks
-   * The metric series, consisting of sampling times and sampled values at different points in time.
+   * The metric array, which consists of a series of sampling times and values at different points in time.
    */
   seriesList?: ListDIJobMetricsResponseBodyPagingInfoJobMetricsSeriesList[];
   static names(): { [key: string]: string } {
@@ -85,7 +87,7 @@ export class ListDIJobMetricsResponseBodyPagingInfoJobMetrics extends $dara.Mode
 export class ListDIJobMetricsResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The metrics returned.
+   * The list of task metrics.
    */
   jobMetrics?: ListDIJobMetricsResponseBodyPagingInfoJobMetrics[];
   static names(): { [key: string]: string } {
@@ -120,7 +122,7 @@ export class ListDIJobMetricsResponseBody extends $dara.Model {
   pagingInfo?: ListDIJobMetricsResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID. You can use the ID to query logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 691CA452-D37A-4ED0-9441

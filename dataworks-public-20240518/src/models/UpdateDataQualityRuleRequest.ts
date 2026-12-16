@@ -18,10 +18,10 @@ export class UpdateDataQualityRuleRequestCheckingConfigThresholdsCritical extend
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
-   * - \\<
-   * - \\<=
+   * - \>
+   * - \>=
+   * - \<
+   * - \<=
    * - !=
    * - =
    * 
@@ -78,8 +78,8 @@ export class UpdateDataQualityRuleRequestCheckingConfigThresholdsExpected extend
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -138,10 +138,10 @@ export class UpdateDataQualityRuleRequestCheckingConfigThresholdsWarned extends 
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
-   * - \\<
-   * - \\<=
+   * - \>
+   * - \>=
+   * - \<
+   * - \<=
    * - !=
    * - =
    * 

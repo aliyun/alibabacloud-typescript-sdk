@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCalendarShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the calendar applies to all workspaces. Default value: false. Valid values:
+   * Specifies whether the calendar applies to all workspaces. Default value: false.
+   * 
+   * Valid values:
    * - true: All workspaces.
    * - false: The workspaces specified by ProjectIds.
    * 
@@ -25,7 +27,7 @@ export class UpdateCalendarShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The end date of the calendar validity period, in the `yyyy-mm-dd` format. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
+   * The end date of the calendar validity period, in the yyyy-MM-dd format. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
    * 
    * @example
    * 2026-10-09
@@ -33,7 +35,9 @@ export class UpdateCalendarShrinkRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The expiration reminder. Required when Type is set to StrongConstraint. Valid values:
+   * The expiration reminder. Required when Type is set to StrongConstraint.
+   * 
+   * Valid values:
    * - OneMonthBefore: One month in advance.
    * - OneWeekBefore: One week in advance.
    * - ThreeDaysBefore: Three days in advance.
@@ -44,7 +48,9 @@ export class UpdateCalendarShrinkRequest extends $dara.Model {
   expirationReminder?: string;
   /**
    * @remarks
-   * The default scheduling policy for dates that are not configured. Required when Type is set to WeakConstraint. Valid values:
+   * The default scheduling policy for unspecified dates. Required when Type is set to WeakConstraint.
+   * 
+   * Valid values:
    * - Normal: Normal scheduling.
    * - Pause: Pause scheduling.
    * - Skip: Dry run.
@@ -55,7 +61,7 @@ export class UpdateCalendarShrinkRequest extends $dara.Model {
   fallbackPolicy?: string;
   /**
    * @remarks
-   * The ID of the scheduling calendar.
+   * The ID of the scheduling calendar to be updated. You can obtain the ID from the PagingInfo.Calendars[].Id field returned by the [ListCalendars](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendars) operation.
    * 
    * This parameter is required.
    * 
@@ -65,7 +71,9 @@ export class UpdateCalendarShrinkRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint. Valid values:
+   * The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint.
+   * 
+   * Valid values:
    * - Normal: Normal scheduling.
    * - Pause: Pause scheduling.
    * - Skip: Dry run.
@@ -87,6 +95,7 @@ export class UpdateCalendarShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The list of applicable workspace IDs.
+   * 
    * - Required and cannot be empty when AllProjects is set to false or left unspecified.
    * - Leave empty or pass an empty array when AllProjects is set to true.
    */
@@ -100,7 +109,7 @@ export class UpdateCalendarShrinkRequest extends $dara.Model {
   schedulePolicyShrink?: string;
   /**
    * @remarks
-   * The start date of the calendar validity period, in the `yyyy-mm-dd` format. Required when Type is set to StrongConstraint.
+   * The start date of the calendar validity period, in the yyyy-MM-dd format. Required when Type is set to StrongConstraint.
    * 
    * @example
    * 2026-10-08
@@ -108,7 +117,9 @@ export class UpdateCalendarShrinkRequest extends $dara.Model {
   startDate?: string;
   /**
    * @remarks
-   * The calendar type. Valid values:
+   * The calendar type.
+   * 
+   * Valid values:
    * - StrongConstraint: Strong constraint calendar.
    * - WeakConstraint: Weak constraint calendar.
    * 

@@ -31,7 +31,7 @@ export class ListKnowledgeSourcesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * Filters the results by source type.
+   * The source type used to filter results.
    * 
    * @example
    * PROJECT

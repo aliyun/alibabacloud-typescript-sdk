@@ -58,7 +58,7 @@ export class GetProjectResponseBodyProject extends $dara.Model {
   aliyunResourceTags?: GetProjectResponseBodyProjectAliyunResourceTags[];
   /**
    * @remarks
-   * The description of the workspace.
+   * The workspace description.
    * 
    * @example
    * Financial analysis group project data development
@@ -66,9 +66,9 @@ export class GetProjectResponseBodyProject extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Indicates whether the development environment is enabled. Valid values:
+   * Specifies whether the development environment is enabled. Valid values:
    * 
-   * - true: The development environment is enabled for the workspace, which supports isolation between the development and production environments.
+   * - true: The development environment is enabled for the workspace. This supports isolation between the development and production environments.
    * 
    * - false: Only the production environment is used.
    * 
@@ -78,7 +78,7 @@ export class GetProjectResponseBodyProject extends $dara.Model {
   devEnvironmentEnabled?: boolean;
   /**
    * @remarks
-   * Indicates whether the development role is disabled. Valid values:
+   * Specifies whether the development role is disabled. Valid values:
    * 
    * - false: The development role is enabled.
    * 
@@ -101,7 +101,7 @@ export class GetProjectResponseBodyProject extends $dara.Model {
    * The workspace ID.
    * 
    * @example
-   * 28477242
+   * 123456
    */
   id?: number;
   /**
@@ -122,9 +122,9 @@ export class GetProjectResponseBodyProject extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * Indicates whether PAI task scheduling is enabled. Valid values:
+   * Specifies whether Machine Learning Platform for AI (PAI) task scheduling is enabled. Valid values:
    * 
-   * - true: You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and run them on a periodic schedule based on the node configurations.
+   * - true: PAI task scheduling is enabled. You can create PAI nodes in the DataWorks workspace and schedule them to run periodically based on the node configurations.
    * 
    * - false: PAI task scheduling is disabled.
    * 
@@ -138,13 +138,13 @@ export class GetProjectResponseBodyProject extends $dara.Model {
    * 
    * - Available: The workspace is running normally.
    * - Initializing: The workspace is being initialized.
-   * - InitFailed: The workspace failed to be initialized.
+   * - InitFailed: The workspace initialization failed.
    * - Forbidden: The workspace is manually disabled.
    * - Deleting: The workspace is being deleted.
-   * - DeleteFailed: The workspace failed to be deleted.
-   * - Frozen: The workspace is frozen due to overdue payment.
+   * - DeleteFailed: The workspace deletion failed.
+   * - Frozen: The workspace is frozen due to an overdue payment.
    * - Updating: The workspace is being updated.
-   * - UpdateFailed: The workspace failed to be updated.
+   * - UpdateFailed: The workspace update failed.
    * 
    * @example
    * Available
@@ -197,12 +197,12 @@ export class GetProjectResponseBodyProject extends $dara.Model {
 export class GetProjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the workspace.
+   * The workspace details.
    */
   project?: GetProjectResponseBodyProject;
   /**
    * @remarks
-   * The request ID, which is used to locate logs and troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A1****

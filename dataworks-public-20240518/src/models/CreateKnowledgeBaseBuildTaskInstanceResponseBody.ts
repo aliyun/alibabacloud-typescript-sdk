@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the effective value is 4. The read operation returns the effective value.
+   * The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
    * 
    * @example
    * 4
@@ -45,7 +45,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotR
 export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot extends $dara.Model {
   /**
    * @remarks
-   * The content language used for this execution.
+   * The content locale used for the current execution.
    * 
    * @example
    * zh-CN
@@ -53,7 +53,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot 
   contentLocale?: string;
   /**
    * @remarks
-   * The specific model ID actually used and frozen for this execution. AUTO is not returned. This parameter can be empty for tasks that do not call models, such as pure synchronization tasks.
+   * The specific model ID actually used and frozen for the current execution. The value AUTO is not returned. This parameter can be empty for tasks that do not call models, such as pure synchronization tasks.
    * 
    * @example
    * model-001
@@ -61,7 +61,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot 
   llmModel?: string;
   /**
    * @remarks
-   * The DataWorks workspace ID used for this execution. This ID is frozen from the task definition when the instance is created.
+   * The DataWorks workspace ID used for the current execution. This ID is frozen from the task definition when the instance is created.
    * 
    * @example
    * 67890
@@ -69,7 +69,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot 
   projectId?: number;
   /**
    * @remarks
-   * The resource group and Builder CUs actually used for this execution.
+   * The resource group and Builder CUs actually used for the current execution.
    */
   runtimeResource?: CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntimeResource;
   static names(): { [key: string]: string } {
@@ -185,7 +185,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataGeneratedModels
 export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotResolvedEntities extends $dara.Model {
   /**
    * @remarks
-   * The metadata entity ID returned by Data Map. The client passes this ID as is and does not concatenate database, schema, or table identifiers.
+   * The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.
    * 
    * @example
    * maxcompute-table:::project_name:schema_name:table_name
@@ -193,7 +193,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotRe
   entityId?: string;
   /**
    * @remarks
-   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this parameter based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
+   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
    * 
    * @example
    * TABLE
@@ -225,7 +225,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotRe
 export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedInputEntities extends $dara.Model {
   /**
    * @remarks
-   * The metadata entity ID returned by Data Map. The client passes this ID as is and does not concatenate database, schema, or table identifiers.
+   * The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.
    * 
    * @example
    * maxcompute-table:::project_name:schema_name:table_name
@@ -233,7 +233,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSe
   entityId?: string;
   /**
    * @remarks
-   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this parameter based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
+   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
    * 
    * @example
    * TABLE
@@ -270,7 +270,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSe
   entities?: CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedInputEntities[];
   /**
    * @remarks
-   * The knowledge object IDs required when building from document objects in this knowledge base. The values must be non-empty and deduplicated. Each item is a KnowledgeObjectId with Type=DOCUMENT in this knowledge base. Do not mix these IDs with SourceIds for external connector synchronization scopes.
+   * The knowledge object IDs required for builds from document objects in the knowledge base. The values must be non-empty and deduplicated. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix these IDs with SourceIds for external connector synchronization scopes.
    */
   knowledgeObjectIds?: string[];
   /**
@@ -280,12 +280,12 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSe
   projectIds?: number[];
   /**
    * @remarks
-   * The IDs of registered sources in this knowledge base. The values are deduplicated. Whether this parameter is required and the allowed source types depend on the task input scenario. Refer to the following table.
+   * The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this parameter is required and the allowed source types depend on the task input scenario. For more information, see the following table.
    */
   sourceIds?: string[];
   /**
    * @remarks
-   * The YAML upload session ID in this knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
+   * The YAML upload session ID in the knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
    * 
    * @example
    * upload-yaml-001
@@ -335,7 +335,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSe
 export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot extends $dara.Model {
   /**
    * @remarks
-   * The number of external document sources selected for this execution. This parameter is not returned when it is not applicable.
+   * The number of external document sources selected for the current execution. This parameter is not returned when it is not applicable.
    * 
    * @example
    * 1
@@ -343,12 +343,12 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot e
   documentSourceCount?: number;
   /**
    * @remarks
-   * The actual Data Map entities resolved from the project, database, or schema scope for this execution. This parameter is not returned when it is not applicable.
+   * The actual Data Map entities resolved from the project, database, or schema scope for the current execution. This parameter is not returned when it is not applicable.
    */
   resolvedEntities?: CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotResolvedEntities[];
   /**
    * @remarks
-   * The total number of resolved entities. An accurate count is returned even if the array is not returned due to its size.
+   * The total number of resolved entities. This parameter returns the exact count even when the array is not returned due to its size.
    * 
    * @example
    * 42
@@ -395,12 +395,12 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot e
 export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The snapshot of the model, content language, and runtime resources for this execution. This snapshot does not change when the task is updated.
+   * The snapshot of the model, content locale, and runtime resources for the current execution. This snapshot does not change when the task is updated.
    */
   configSnapshot?: CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot;
   /**
    * @remarks
-   * The time when the instance was created.
+   * The time when the instance was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200400000
@@ -408,7 +408,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.
   createTime?: number;
   /**
    * @remarks
-   * The current business stage. This parameter is returned when reliable records are available. For common build stages and semantic model import stages, refer to the domain model. This parameter does not replace the overall status.
+   * The current business stage. This parameter is returned when a reliable record exists. For common build stages and semantic model import stages, refer to the domain model. This parameter does not replace the overall status.
    * 
    * @example
    * INITIALIZE
@@ -421,7 +421,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.
   error?: CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataError;
   /**
    * @remarks
-   * The time when the execution finished. This parameter is optional.
+   * The time when the execution finished. The value is a UNIX timestamp in milliseconds. This parameter is optional.
    * 
    * @example
    * 1790200060000
@@ -429,17 +429,17 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.
   finishedTime?: number;
   /**
    * @remarks
-   * The confirmed ModelId and VersionNo for model imports only. For their structure, see GetKnowledgeBaseBuildTaskInstance.
+   * Applicable only to model imports: the confirmed ModelId and VersionNo. For the structure, see the documentation for the Get instance operation.
    */
   generatedModels?: CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataGeneratedModels[];
   /**
    * @remarks
-   * The non-sensitive input snapshot after selection and parsing for this execution. This snapshot does not change when the task is updated.
+   * The non-sensitive input snapshot after selection and parsing for the current execution. This snapshot does not change when the task is updated.
    */
   inputSnapshot?: CreateKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot;
   /**
    * @remarks
-   * The knowledge base ID, which is used for scope validation and queries.
+   * The ID of the associated knowledge base, which facilitates scope validation and queries.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -447,7 +447,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The time when the execution started. This parameter is optional.
+   * The time when the execution started. The value is a UNIX timestamp in milliseconds. This parameter is optional.
    * 
    * @example
    * 1790200001000
@@ -455,7 +455,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.
   startedTime?: number;
   /**
    * @remarks
-   * The overall status of this execution.
+   * The overall status of the current execution.
    * 
    * @example
    * PENDING
@@ -463,7 +463,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.
   status?: string;
   /**
    * @remarks
-   * The source task ID.
+   * The ID of the source task.
    * 
    * @example
    * 10001
@@ -471,7 +471,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.
   taskId?: string;
   /**
    * @remarks
-   * The ID of this execution.
+   * The ID of the current execution.
    * 
    * @example
    * 20001
@@ -479,7 +479,7 @@ export class CreateKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.
   taskInstanceId?: string;
   /**
    * @remarks
-   * The trigger type of this execution, such as manual, periodic, or supported events.
+   * The trigger type of the current execution, which can be manual, periodic, or a supported event.
    * 
    * @example
    * MANUAL

@@ -57,12 +57,12 @@ export class DataQualityResultRuleCheckingConfigThresholdsCritical extends $dara
    * @remarks
    * The comparison operator. Valid values:
    * 
-   * *   \\>
-   * *   \\>=
+   * *   \>
+   * *   \>=
    * *   <
    * *   <=
    * *   !=
-   * *   \\=
+   * *   \=
    * 
    * @example
    * >
@@ -104,12 +104,12 @@ export class DataQualityResultRuleCheckingConfigThresholdsExpected extends $dara
    * @remarks
    * The comparison operator. Valid values:
    * 
-   * *   \\>
-   * *   \\>=
+   * *   \>
+   * *   \>=
    * *   <
    * *   <=
    * *   !=
-   * *   \\=
+   * *   \=
    * 
    * @example
    * >
@@ -151,12 +151,12 @@ export class DataQualityResultRuleCheckingConfigThresholdsWarned extends $dara.M
    * @remarks
    * The comparison operator. Valid values:
    * 
-   * *   \\>
-   * *   \\>=
+   * *   \>
+   * *   \>=
    * *   <
    * *   <=
    * *   !=
-   * *   \\=
+   * *   \=
    * 
    * @example
    * >

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitBatchChangeTableOwnerResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The batch transfer task ID. You can use this ID to call GetBatchChangeTableOwnerStatus to query the task progress.
+   * The ID of the batch transfer task. You can use this ID to call GetBatchChangeTableOwnerStatus to query the progress.
    * 
    * @example
    * 524257_xxxxx
@@ -21,7 +21,7 @@ export class SubmitBatchChangeTableOwnerResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The total number of tables submitted in this batch.
+   * The total number of tables submitted in the current batch.
    * 
    * @example
    * 13
@@ -55,7 +55,7 @@ export class SubmitBatchChangeTableOwnerResponseBodyData extends $dara.Model {
 export class SubmitBatchChangeTableOwnerResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The submit result of the batch table ownership transfer task.
+   * The submission result of the batch table owner transfer task.
    */
   data?: SubmitBatchChangeTableOwnerResponseBodyData;
   /**

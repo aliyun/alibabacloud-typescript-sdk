@@ -35,7 +35,7 @@ export class CreateAgentRequestCallableAgents extends $dara.Model {
 export class CreateAgentRequestExpertSuites extends $dara.Model {
   /**
    * @remarks
-   * OFFICIAL indicates an official catalog resource. DB indicates a personal or enterprise resource. If omitted, the original database resource query semantics are maintained. For official resources, the artifact version is fixed when the agent is published.
+   * The source of the expert suite.
    * 
    * @example
    * OFFICIAL
@@ -43,7 +43,7 @@ export class CreateAgentRequestExpertSuites extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * When passing expert suite references, each item must provide a SuiteId, which is validated by the server. When Source is OFFICIAL, this is the official catalog ID. Otherwise, this is the ID returned by expert suite management. The referenced resource must be visible to the caller.
+   * The ID of the expert suite.
    * 
    * @example
    * dataworks-data-analysis-extension
@@ -51,7 +51,7 @@ export class CreateAgentRequestExpertSuites extends $dara.Model {
   suiteId?: string;
   /**
    * @remarks
-   * Used only for personal or enterprise suites. Specifies the fixed integer revision number of a published snapshot. This parameter is mutually exclusive with VersionSelector. Publishing a new version does not change the fixed reference. If both are omitted, the latest version is used for each new session. Do not specify this parameter when Source is OFFICIAL.
+   * The published version number of the custom expert suite.
    * 
    * @example
    * 1
@@ -59,7 +59,7 @@ export class CreateAgentRequestExpertSuites extends $dara.Model {
   version?: number;
   /**
    * @remarks
-   * Used only for personal or enterprise resources. This parameter is mutually exclusive with Version. Supports exact semantic versions, latest, and full npm/node-semver range syntax, such as 1.2.*, ^1.2.3, ~1.2.3, >=1.0.0 <2.0.0, and 1.x || 2.x. If both are omitted, the latest version is used, and the highest matching published version is selected for each new session. Existing fixed integer references remain unchanged. Do not specify this parameter when Source is OFFICIAL.
+   * The version selection expression.
    * 
    * @example
    * ^1.2.3
@@ -92,6 +92,56 @@ export class CreateAgentRequestExpertSuites extends $dara.Model {
   }
 }
 
+export class CreateAgentRequestInitialConfigOptions extends $dara.Model {
+  /**
+   * @remarks
+   * The default execution mode. Valid values: plan, default, auto-edit, auto, and yolo.
+   * 
+   * @example
+   * plan
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * Saves the identifier of the default model used by the agent. The actual model selection is subject to the available models in the directory at execution time.
+   * 
+   * @example
+   * qwen4-max
+   */
+  model?: string;
+  /**
+   * @remarks
+   * The default reasoning effort. Valid values: none, default, low, medium, high, xhigh, and max.
+   * 
+   * @example
+   * high
+   */
+  reasoningEffort?: string;
+  static names(): { [key: string]: string } {
+    return {
+      mode: 'Mode',
+      model: 'Model',
+      reasoningEffort: 'ReasoningEffort',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      mode: 'string',
+      model: 'string',
+      reasoningEffort: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateAgentRequestSkills extends $dara.Model {
   /**
    * @remarks
@@ -103,7 +153,7 @@ export class CreateAgentRequestSkills extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * When Source is OFFICIAL, specify the official catalog ID. Do not specify Name, Version, or VersionSelector. Do not specify this field for personal or enterprise skills.
+   * The ID of the official skill.
    * 
    * @example
    * dataworks-semantic
@@ -111,7 +161,7 @@ export class CreateAgentRequestSkills extends $dara.Model {
   skillId?: string;
   /**
    * @remarks
-   * OFFICIAL indicates an official catalog resource. DB indicates a personal or enterprise resource. If omitted, the original query-by-name semantics are maintained.
+   * The source of the skill.
    * 
    * @example
    * OFFICIAL
@@ -119,7 +169,7 @@ export class CreateAgentRequestSkills extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * Used only for personal or enterprise skills. Specifies the fixed integer revision number of a published snapshot. This parameter is mutually exclusive with VersionSelector. Publishing a new version does not change the fixed reference. If both are omitted, the latest version is used for each new session. Do not specify this parameter when Source is OFFICIAL.
+   * The published version number of the custom skill.
    * 
    * @example
    * 1
@@ -127,7 +177,7 @@ export class CreateAgentRequestSkills extends $dara.Model {
   version?: number;
   /**
    * @remarks
-   * Used only for personal or enterprise resources. This parameter is mutually exclusive with Version. Supports exact semantic versions, latest, and full npm/node-semver range syntax, such as 1.2.*, ^1.2.3, ~1.2.3, >=1.0.0 <2.0.0, and 1.x || 2.x. If both are omitted, the latest version is used, and the highest matching published version is selected for each new session. Existing fixed integer references remain unchanged. Do not specify this parameter when Source is OFFICIAL.
+   * The version selection expression.
    * 
    * @example
    * ^1.2.3
@@ -165,7 +215,7 @@ export class CreateAgentRequestSkills extends $dara.Model {
 export class CreateAgentRequestTools extends $dara.Model {
   /**
    * @remarks
-   * Required when Kind is BUILTIN_TOOLSET. Specifies the name of the built-in toolset supported by the target server. Omit this parameter when Kind is MCP_TOOLSET.
+   * The name of the built-in toolset. Required when Kind is BUILTIN_TOOLSET. Use a name supported by the target server. Omit when Kind is MCP_TOOLSET.
    * 
    * @example
    * web_search
@@ -173,7 +223,7 @@ export class CreateAgentRequestTools extends $dara.Model {
   builtinName?: string;
   /**
    * @remarks
-   * Required for valid tool references. BUILTIN_TOOLSET indicates a built-in toolset, and BuiltinName must be specified. MCP_TOOLSET indicates an MCP toolset, and McpServerName must be specified. The target server validates the parameter based on the tool type.
+   * The tool type. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For the former, BuiltinName must also be specified. For the latter, McpServerName must also be specified. The target server validates the reference based on the tool type.
    * 
    * @example
    * MCP_TOOLSET
@@ -181,7 +231,7 @@ export class CreateAgentRequestTools extends $dara.Model {
   kind?: string;
   /**
    * @remarks
-   * Optional when Kind is MCP_TOOLSET. If specified, only the listed tools are used. If omitted or left as an empty array, tools are not filtered by name. Each item must be the name of an actual tool in the target MCP service.
+   * The list of selected MCP tool names. If omitted or an empty array, no filtering by tool name is applied. Each item must be a tool name that actually exists in the target service.
    * 
    * @example
    * ["only-this-tool"]
@@ -189,7 +239,7 @@ export class CreateAgentRequestTools extends $dara.Model {
   mcpItems?: string[];
   /**
    * @remarks
-   * Required when Kind is MCP_TOOLSET. Specifies the MCP service name that the current caller has permission to reference and that has an active published version.
+   * The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to reference and that has an available published version.
    * 
    * @example
    * mcp-a
@@ -197,10 +247,10 @@ export class CreateAgentRequestTools extends $dara.Model {
   mcpServerName?: string;
   /**
    * @remarks
-   * The name of the MCP server.
+   * A reserved field for the legacy model. Specifying Name alone does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
    * 
    * @example
-   * server-1
+   * search_tables
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -238,12 +288,12 @@ export class CreateAgentRequestTools extends $dara.Model {
 export class CreateAgentRequestVisibilityScope extends $dara.Model {
   /**
    * @remarks
-   * The list of visible project IDs. This parameter takes effect when Visibility is set to `PROJECT`.
+   * The list of visible project IDs. Takes effect when Visibility is `PROJECT`.
    */
   projectIds?: string[];
   /**
    * @remarks
-   * The list of visible user IDs. This parameter takes effect when Visibility is set to `USER`.
+   * The list of visible user IDs. Takes effect when Visibility is `USER`.
    */
   userIds?: string[];
   static names(): { [key: string]: string } {
@@ -278,10 +328,7 @@ export class CreateAgentRequestVisibilityScope extends $dara.Model {
 export class CreateAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of sub-agents that can be called by this agent.
-   * 
-   * @example
-   * -
+   * The list of sub-agents that this agent can call.
    */
   callableAgents?: CreateAgentRequestCallableAgents[];
   /**
@@ -302,12 +349,17 @@ export class CreateAgentRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The published expert suites bound to the agent. For personal or enterprise suites, use SuiteId, and optionally specify a fixed Version or VersionSelector. For official suites, you must explicitly specify Source=OFFICIAL and the SuiteId from the official catalog, and do not specify Version or VersionSelector. If not specified, an empty list is created, and all official suites are not loaded by default.
+   * The list of expert suite references.
    * 
    * @example
    * [{"Source":"OFFICIAL","SuiteId":"dataworks-data-analysis-extension"},{"SuiteId":"suite_example","Version":1}]
    */
   expertSuites?: CreateAgentRequestExpertSuites[];
+  /**
+   * @remarks
+   * Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.
+   */
+  initialConfigOptions?: CreateAgentRequestInitialConfigOptions;
   /**
    * @remarks
    * The extended metadata in key-value pairs.
@@ -338,7 +390,10 @@ export class CreateAgentRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether to publish the agent immediately after creation. A value of true publishes the created version. A value of false or omitting this parameter maintains the original behavior of creating a draft only. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Before retrying, query the agent first to avoid duplicate creation.
+   * Specifies whether to publish immediately after creation. Valid values:
+   * - true: Saves the draft and then requests publication.
+   * - false or omitted: Only saves the draft.
+   * Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back before retrying.
    * 
    * @example
    * false
@@ -346,10 +401,10 @@ export class CreateAgentRequest extends $dara.Model {
   publishImmediately?: boolean;
   /**
    * @remarks
-   * The list of skills.
+   * The list of skill references. Official references only include Source=OFFICIAL and SkillId. Custom references use Name, and can explicitly specify an existing integer Version. Official references do not carry version selection fields.
    * 
    * @example
-   * -
+   * [{"Source":"OFFICIAL","SkillId":"dataworks-semantic"}]
    */
   skills?: CreateAgentRequestSkills[];
   /**
@@ -362,15 +417,15 @@ export class CreateAgentRequest extends $dara.Model {
   systemPrompt?: string;
   /**
    * @remarks
-   * The list of tools.
+   * The list of tool references. Uses the same tool type configuration as UpdateAgent. Each item must specify Kind and the corresponding configuration, and cannot only specify Name. The MCP service and tool names in the examples should be replaced with real values available to the current identity.
    * 
    * @example
-   * -
+   * [{"Kind":"MCP_TOOLSET","McpServerName":"mcp-a","McpItems":["only-this-tool"]}]
    */
   tools?: CreateAgentRequestTools[];
   /**
    * @remarks
-   * The visibility level. Valid values:<br>
+   * The visibility level.<br>
    * `TENANT`: Visible within the account.<br>
    * `PROJECT`: Visible to specified projects.<br>
    * `USER`: Visible to specified users.
@@ -381,7 +436,7 @@ export class CreateAgentRequest extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The visibility scope. Specify the corresponding fields based on the Visibility value.
+   * The visibility scope. The corresponding fields are used based on Visibility.
    */
   visibilityScope?: CreateAgentRequestVisibilityScope;
   static names(): { [key: string]: string } {
@@ -390,6 +445,7 @@ export class CreateAgentRequest extends $dara.Model {
       description: 'Description',
       displayName: 'DisplayName',
       expertSuites: 'ExpertSuites',
+      initialConfigOptions: 'InitialConfigOptions',
       metadata: 'Metadata',
       model: 'Model',
       name: 'Name',
@@ -408,6 +464,7 @@ export class CreateAgentRequest extends $dara.Model {
       description: 'string',
       displayName: 'string',
       expertSuites: { 'type': 'array', 'itemType': CreateAgentRequestExpertSuites },
+      initialConfigOptions: CreateAgentRequestInitialConfigOptions,
       metadata: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       model: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       name: 'string',
@@ -426,6 +483,9 @@ export class CreateAgentRequest extends $dara.Model {
     }
     if(Array.isArray(this.expertSuites)) {
       $dara.Model.validateArray(this.expertSuites);
+    }
+    if(this.initialConfigOptions && typeof (this.initialConfigOptions as any).validate === 'function') {
+      (this.initialConfigOptions as any).validate();
     }
     if(this.metadata) {
       $dara.Model.validateMap(this.metadata);

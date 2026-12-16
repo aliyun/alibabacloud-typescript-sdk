@@ -35,7 +35,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTaskDataSou
 export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTaskRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The number of compute units (CUs) consumed during task execution.
+   * The number of compute units (CUs) consumed during node execution.
    * 
    * @example
    * 0.25
@@ -43,7 +43,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTaskRuntime
   cu?: string;
   /**
    * @remarks
-   * The ID of the image configured for task execution.
+   * The ID of the image configured for node execution.
    * 
    * @example
    * i-xxxxxx
@@ -51,7 +51,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTaskRuntime
   image?: string;
   /**
    * @remarks
-   * The identifier of the scheduling resource group configured for task execution.
+   * The identifier of the scheduling resource group configured for node execution.
    * 
    * @example
    * S_res_group_524258031846018_1684XXXXXXXXX
@@ -93,7 +93,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTaskTrigger
   cron?: string;
   /**
    * @remarks
-   * The expiration time of periodic triggering. This parameter takes effect only when Type is set to Scheduler.
+   * The expiration time of cycle triggering. This parameter takes effect only when Type is set to Scheduler.
    * 
    * The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
    * 
@@ -103,7 +103,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTaskTrigger
   endTime?: string;
   /**
    * @remarks
-   * The execution mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+   * The execution mode when the trigger is fired. This parameter takes effect only when Type is set to Scheduler. Valid values:
    * - Pause: Paused.
    * - Skip: Dry run.
    * - Normal: Normal execution.
@@ -114,9 +114,9 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTaskTrigger
   recurrence?: string;
   /**
    * @remarks
-   * The effective time of periodic triggering. This parameter takes effect only when Type is set to Scheduler.
+   * The start time of the periodic trigger. This field applies when `Type` is set to `Scheduler`.
    * 
-   * The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+   * The format is `yyyy-MM-dd HH:mm:ss`, for example, `1970-01-01 00:00:00`. The example does not include a time zone identifier.
    * 
    * @example
    * 1970-01-01 00:00:00
@@ -133,8 +133,8 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTaskTrigger
   /**
    * @remarks
    * The trigger type. Valid values:
-   * - Scheduler: Triggered by a scheduling cycle.
-   * - Manual: Manually triggered.
+   * - Scheduler: Triggered by a scheduled cycle.
+   * - Manual: Triggered manually.
    * 
    * @example
    * Scheduler
@@ -192,7 +192,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask extend
   createTime?: number;
   /**
    * @remarks
-   * The account ID of the user who created the task.
+   * The account ID of the user who created the node.
    * 
    * @example
    * 1000
@@ -223,7 +223,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask extend
   envType?: string;
   /**
    * @remarks
-   * The unique identifier of the task.
+   * The unique identifier of the node.
    * 
    * @example
    * 1234
@@ -251,7 +251,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask extend
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the user who updated the task.
+   * The account ID of the user who updated the node.
    * 
    * @example
    * 1000
@@ -267,7 +267,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask extend
   name?: string;
   /**
    * @remarks
-   * The account ID of the task owner.
+   * The account ID of the node owner.
    * 
    * @example
    * 1000
@@ -275,7 +275,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask extend
   owner?: string;
   /**
    * @remarks
-   * The task priority. Valid values: 1 to 8.
+   * The node priority. Valid values: 1 to 8.
    * 
    * @example
    * 1
@@ -291,7 +291,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask extend
   projectId?: number;
   /**
    * @remarks
-   * The retry interval, in seconds.
+   * The retry time interval, in seconds.
    * 
    * @example
    * 60
@@ -299,10 +299,10 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask extend
   rerunInterval?: number;
   /**
    * @remarks
-   * The rerun configuration of the task. Valid values:
-   * - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
-   * - FailureAllowed: The task can be rerun only when it fails.
-   * - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
+   * The rerun configuration of the node. Valid values:
+   * - AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.
+   * - FailureAllowed: The node can be rerun only if it fails.
+   * - AllAllowed: The node can be rerun regardless of whether it succeeds or fails.
    * 
    * @example
    * AllAllowed
@@ -310,7 +310,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask extend
   rerunMode?: string;
   /**
    * @remarks
-   * The number of retries. This parameter takes effect only when the task is configured to be rerunnable.
+   * The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
    * 
    * @example
    * 3
@@ -323,7 +323,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask extend
   runtimeResource?: ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTaskRuntimeResource;
   /**
    * @remarks
-   * The task execution timeout period, in seconds.
+   * The node execution timeout period, in seconds.
    * 
    * @example
    * 3600
@@ -331,12 +331,12 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask extend
   timeout?: number;
   /**
    * @remarks
-   * The trigger method of the task.
+   * The trigger mode of the node.
    */
   trigger?: ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTaskTrigger;
   /**
    * @remarks
-   * The task type.
+   * The node type.
    * 
    * @example
    * ODPS_SQL
@@ -344,7 +344,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask extend
   type?: string;
   /**
    * @remarks
-   * The ID of the workflow to which the task belongs.
+   * The ID of the workflow to which the node belongs.
    * 
    * @example
    * 1234
@@ -435,7 +435,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoDownstreamTasks extends $d
   dependencyType?: string;
   /**
    * @remarks
-   * The details of the task.
+   * The detailed information of the node.
    */
   task?: ListDownstreamTasksResponseBodyPagingInfoDownstreamTasksTask;
   static names(): { [key: string]: string } {
@@ -497,7 +497,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasksDataSource extends $d
 export class ListDownstreamTasksResponseBodyPagingInfoTasksRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The number of compute units (CUs) consumed during task execution.
+   * The number of compute units (CUs) consumed during node execution.
    * 
    * @example
    * 0.25
@@ -505,7 +505,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasksRuntimeResource exten
   cu?: string;
   /**
    * @remarks
-   * The ID of the image configured for task execution.
+   * The ID of the image configured for node execution.
    * 
    * @example
    * i-xxxxxx
@@ -513,7 +513,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasksRuntimeResource exten
   image?: string;
   /**
    * @remarks
-   * The identifier of the scheduling resource group configured for task execution.
+   * The identifier of the scheduling resource group configured for node execution.
    * 
    * @example
    * S_res_group_524258031846018_1684XXXXXXXXX
@@ -555,7 +555,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasksTrigger extends $dara
   cron?: string;
   /**
    * @remarks
-   * The expiration time of periodic triggering. This parameter takes effect only when Type is set to Scheduler.
+   * The expiration time of cycle triggering. This parameter takes effect only when Type is set to Scheduler.
    * 
    * The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
    * 
@@ -565,7 +565,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasksTrigger extends $dara
   endTime?: string;
   /**
    * @remarks
-   * The running mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler.
+   * The running mode upon triggering. This parameter takes effect only when Type is set to Scheduler.
    * 
    * @example
    * Normal
@@ -573,9 +573,9 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasksTrigger extends $dara
   recurrence?: string;
   /**
    * @remarks
-   * The effective time of periodic triggering. This parameter takes effect only when Type is set to Scheduler.
+   * The start time of the periodic trigger. This field applies when `Type` is set to `Scheduler`.
    * 
-   * The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+   * The format is `yyyy-MM-dd HH:mm:ss`, for example, `1970-01-01 00:00:00`. The example does not include a time zone identifier.
    * 
    * @example
    * 1970-01-01 00:00:00
@@ -649,7 +649,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
   createTime?: number;
   /**
    * @remarks
-   * The account ID of the user who created the task.
+   * The account ID of the user who created the node.
    * 
    * @example
    * 1000
@@ -680,7 +680,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
   envType?: string;
   /**
    * @remarks
-   * The unique identifier of the task.
+   * The unique identifier of the node.
    * 
    * @example
    * 1234
@@ -708,7 +708,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the user who updated the task.
+   * The account ID of the user who updated the node.
    * 
    * @example
    * 1000
@@ -724,7 +724,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
   name?: string;
   /**
    * @remarks
-   * The account ID of the task owner.
+   * The account ID of the node owner.
    * 
    * @example
    * 1000
@@ -732,7 +732,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
   owner?: string;
   /**
    * @remarks
-   * The task priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+   * The node priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
    * 
    * @example
    * 1
@@ -758,7 +758,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
   projectId?: number;
   /**
    * @remarks
-   * The retry interval, in seconds.
+   * The retry time interval, in seconds.
    * 
    * @example
    * 60
@@ -766,7 +766,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
   rerunInterval?: number;
   /**
    * @remarks
-   * The rerun configuration of the task.
+   * The rerun configuration of the node.
    * 
    * @example
    * AllAllowed
@@ -774,7 +774,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
   rerunMode?: string;
   /**
    * @remarks
-   * The number of retries. This parameter takes effect only when the task is configured to be rerunnable.
+   * The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
    * 
    * @example
    * 3
@@ -797,7 +797,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
   stepType?: string;
   /**
    * @remarks
-   * The task execution timeout period, in seconds.
+   * The node execution timeout period, in seconds.
    * 
    * @example
    * 3600
@@ -805,12 +805,12 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
   timeout?: number;
   /**
    * @remarks
-   * The trigger method of the task.
+   * The trigger mode of the node.
    */
   trigger?: ListDownstreamTasksResponseBodyPagingInfoTasksTrigger;
   /**
    * @remarks
-   * The task type.
+   * The node type.
    * 
    * @example
    * ODPS_SQL
@@ -818,7 +818,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
   type?: string;
   /**
    * @remarks
-   * The ID of the workflow to which the task belongs.
+   * The ID of the workflow to which the node belongs.
    * 
    * @example
    * 1234
@@ -903,7 +903,7 @@ export class ListDownstreamTasksResponseBodyPagingInfoTasks extends $dara.Model 
 export class ListDownstreamTasksResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The list of downstream tasks.
+   * The list of downstream nodes. Each item contains the node information and dependency type.
    */
   downstreamTasks?: ListDownstreamTasksResponseBodyPagingInfoDownstreamTasks[];
   /**
@@ -924,12 +924,14 @@ export class ListDownstreamTasksResponseBodyPagingInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * **[Deprecated]** The list of tasks. Use DownstreamTasks instead.
+   * **[Deprecated]** The list of nodes. Use DownstreamTasks instead.
+   * 
+   * @deprecated
    */
   tasks?: ListDownstreamTasksResponseBodyPagingInfoTasks[];
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of downstream nodes for this node.
    * 
    * @example
    * 100
@@ -978,7 +980,7 @@ export class ListDownstreamTasksResponseBody extends $dara.Model {
   pagingInfo?: ListDownstreamTasksResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID. You can use this ID to locate logs and troubleshoot issues.
+   * The request ID, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A17XXXX

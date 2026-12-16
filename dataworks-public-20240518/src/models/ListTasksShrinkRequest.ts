@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTasksShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of task IDs. You can query multiple tasks at a time by specifying task IDs.
+   * The list of task IDs. You can use this parameter to query multiple tasks in a batch.
    */
   idsShrink?: string;
   /**
@@ -50,7 +50,7 @@ export class ListTasksShrinkRequest extends $dara.Model {
   projectEnv?: string;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * This parameter is required.
    * 
@@ -68,7 +68,7 @@ export class ListTasksShrinkRequest extends $dara.Model {
   runtimeResource?: string;
   /**
    * @remarks
-   * The sort field. You can sort by fields such as modification time and creation time. The format is "Sort field + Sort order (Desc/Asc)". Asc can be omitted. Valid values for the sort field:
+   * The sort field. Fields such as modification time and creation time are supported. The format is "Sort field + Sort order (Desc/Asc)" (Asc can be omitted). Valid values for the sort field:
    * 
    * - `ModifyTime (Desc/Asc)`
    * - `CreateTime (Desc/Asc)`
@@ -111,7 +111,7 @@ export class ListTasksShrinkRequest extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The running mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler.
+   * The running mode upon trigger. This parameter takes effect only when TriggerType is set to Scheduler.
    * 
    * @example
    * Normal
@@ -119,7 +119,7 @@ export class ListTasksShrinkRequest extends $dara.Model {
   triggerRecurrence?: string;
   /**
    * @remarks
-   * The trigger type.
+   * Filters tasks by trigger type. `Scheduler` indicates a periodically scheduled task, and `Manual` indicates a manually triggered task.
    * 
    * @example
    * Scheduler

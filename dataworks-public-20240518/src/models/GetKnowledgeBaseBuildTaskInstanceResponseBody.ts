@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The Builder compute specifications. Valid values: 4 to 16. If this field is omitted during creation, the valid value is 4. The read operation returns the valid value.
+   * The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
    * 
    * @example
    * 4
@@ -13,7 +13,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRunt
   cu?: number;
   /**
    * @remarks
-   * The DataWorks resource group ID used by the actual Builder nodes. The server verifies that this resource group is available in the workspace corresponding to the top-level ProjectId of the task.
+   * The DataWorks resource group ID used by the actual Builder nodes. The server validates that this resource group is available in the workspace corresponding to the top-level ProjectId of the task.
    * 
    * @example
    * rg-001
@@ -45,7 +45,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRunt
 export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot extends $dara.Model {
   /**
    * @remarks
-   * The content language used for the current run.
+   * The content language used for the current execution.
    * 
    * @example
    * zh-CN
@@ -53,7 +53,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot ext
   contentLocale?: string;
   /**
    * @remarks
-   * The specific model ID actually used and frozen for the current run. The value AUTO is not returned. This field can be empty for tasks that do not call models, such as pure synchronization tasks.
+   * The specific model ID actually used and frozen for the current execution. The value AUTO is not returned. This field can be empty for tasks that do not call models, such as pure synchronization tasks.
    * 
    * @example
    * model-001
@@ -69,7 +69,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot ext
   projectId?: number;
   /**
    * @remarks
-   * The resource group and Builder compute units (CUs) actually used for the current run.
+   * The resource group and Builder CUs actually used for the current execution.
    */
   runtimeResource?: GetKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntimeResource;
   static names(): { [key: string]: string } {
@@ -105,7 +105,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot ext
 export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataError extends $dara.Model {
   /**
    * @remarks
-   * The business error code. You can use this code to determine the error type when a request fails.
+   * The business error code, which is used to determine the error type when the request fails.
    * 
    * @example
    * InvalidParameter
@@ -113,7 +113,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataError extends $dar
   code?: string;
   /**
    * @remarks
-   * The secure error message returned when the request fails.
+   * The secure error message when the request fails.
    * 
    * @example
    * The request parameters are invalid
@@ -145,7 +145,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataError extends $dar
 export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataGeneratedModels extends $dara.Model {
   /**
    * @remarks
-   * The stable model ID in the semantic layer, which can be used as a KnowledgeObjectId.
+   * The stable model ID of the semantic layer, which can be used as a KnowledgeObjectId.
    * 
    * @example
    * 01MODELULID
@@ -153,7 +153,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataGeneratedModels ex
   modelId?: string;
   /**
    * @remarks
-   * The materialization version for the current run. The same version can be edited later and does not represent an immutable file snapshot.
+   * The materialization version for the current execution. The same version can be edited later and does not represent an immutable file snapshot.
    * 
    * @example
    * 1
@@ -270,7 +270,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelec
   entities?: GetKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedInputEntities[];
   /**
    * @remarks
-   * The knowledge object IDs required when building from document objects in the current knowledge base. The values must be non-empty and deduplicated. Each item is a KnowledgeObjectId with Type=DOCUMENT in the current knowledge base. Do not mix these IDs with the SourceIds used for external connector synchronization scopes.
+   * The knowledge object IDs required for builds from document objects in the current knowledge base. The values must be non-empty and deduplicated. Each item is a KnowledgeObjectId with Type=DOCUMENT in the current knowledge base. Do not mix these IDs with SourceIds for external connector synchronization scopes.
    */
   knowledgeObjectIds?: string[];
   /**
@@ -335,7 +335,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelec
 export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot extends $dara.Model {
   /**
    * @remarks
-   * The number of external document sources selected for the current run. This field is not returned when it is not applicable.
+   * The number of external document sources selected for the current execution. This field is not returned when it is not applicable.
    * 
    * @example
    * 1
@@ -343,12 +343,12 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot exte
   documentSourceCount?: number;
   /**
    * @remarks
-   * The relative file paths within the knowledge base processed for the current page upload build. These paths are from the frozen upload list of the instance. OSS addresses or verification information is not returned, and the current task or file list is not re-read.
+   * The relative file paths within the knowledge base processed for the current page upload build. These paths are from the frozen upload list of the instance. OSS addresses or verification information are not returned, and the current task or file list is not re-read.
    */
   filePaths?: string[];
   /**
    * @remarks
-   * The actual Data Map entities resolved from the project, database, or schema scope for the current run. This field is not returned when it is not applicable.
+   * The actual Data Map entities resolved from the project, database, or schema scope for the current execution. This field is not returned when it is not applicable.
    */
   resolvedEntities?: GetKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotResolvedEntities[];
   /**
@@ -405,12 +405,12 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot exte
 export class GetKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The snapshot of the model, content language, and runtime resources for the current run. This snapshot does not change when the task is updated.
+   * The snapshot of the model, content language, and runtime resources for the current execution. This snapshot does not change when the task is updated.
    */
   configSnapshot?: GetKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot;
   /**
    * @remarks
-   * The time when the instance was created.
+   * The time when the instance was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200400000
@@ -426,12 +426,12 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.Mod
   currentStage?: string;
   /**
    * @remarks
-   * The error code and secure error message returned when the request fails.
+   * The error code and secure error message when the request fails.
    */
   error?: GetKnowledgeBaseBuildTaskInstanceResponseBodyDataError;
   /**
    * @remarks
-   * The time when the execution finished. This field is optional.
+   * The time when the execution ended. The value is a UNIX timestamp in milliseconds. This field is optional.
    * 
    * @example
    * 1790200060000
@@ -444,7 +444,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.Mod
   generatedModels?: GetKnowledgeBaseBuildTaskInstanceResponseBodyDataGeneratedModels[];
   /**
    * @remarks
-   * The non-sensitive input snapshot after selection and parsing for the current run. This snapshot does not change when the task is updated.
+   * The non-sensitive input snapshot after selection and parsing for the current execution. This snapshot does not change when the task is updated.
    */
   inputSnapshot?: GetKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot;
   /**
@@ -457,7 +457,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.Mod
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The time when the execution started. This field is optional.
+   * The time when the execution started. The value is a UNIX timestamp in milliseconds. This field is optional.
    * 
    * @example
    * 1790200001000
@@ -481,7 +481,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.Mod
   taskId?: string;
   /**
    * @remarks
-   * The execution ID.
+   * The ID of the current execution.
    * 
    * @example
    * 20001
@@ -489,7 +489,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.Mod
   taskInstanceId?: string;
   /**
    * @remarks
-   * The trigger type of the current run, such as manual, periodic, or a supported event.
+   * The trigger type of the current execution, which can be manual, periodic, or a supported event.
    * 
    * @example
    * MANUAL
@@ -555,7 +555,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBodyData extends $dara.Mod
 export class GetKnowledgeBaseBuildTaskInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. You can use this code to determine the error type when a request fails.
+   * The business error code, which is used to determine the error type when the request fails.
    * 
    * @example
    * InvalidParameter
@@ -568,7 +568,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBody extends $dara.Model {
   data?: GetKnowledgeBaseBuildTaskInstanceResponseBodyData;
   /**
    * @remarks
-   * The secure error message returned when the request fails.
+   * The secure error message when the request fails.
    * 
    * @example
    * The request parameters are invalid
@@ -576,7 +576,7 @@ export class GetKnowledgeBaseBuildTaskInstanceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID to troubleshoot issues.
+   * The unique identifier of the request, which can be used to troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

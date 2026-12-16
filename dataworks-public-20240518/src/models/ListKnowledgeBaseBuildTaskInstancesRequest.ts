@@ -23,7 +23,7 @@ export class ListKnowledgeBaseBuildTaskInstancesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token.
+   * The pagination cursor.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ
@@ -31,7 +31,7 @@ export class ListKnowledgeBaseBuildTaskInstancesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The task ID used to filter results.
+   * The task ID used to filter the results.
    * 
    * @example
    * 10001

@@ -41,7 +41,7 @@ export class CreateComponentRequest extends $dara.Model {
    *                 "script": {
    *                     "language": "odps-sql",
    *                     "path": "test11",
-   *                     "content": "select \\"@@{bizdate}\\", \\"@@{my_input_table}\\"",
+   *                     "content": "select \"@@{bizdate}\", \"@@{my_input_table}\"",
    *                     "runtime": {
    *                         "command": "SQL_COMPONENT"
    *                     }

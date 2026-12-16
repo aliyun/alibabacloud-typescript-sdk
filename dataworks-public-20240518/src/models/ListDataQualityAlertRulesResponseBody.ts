@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesNotificationReceivers extends $dara.Model {
   /**
    * @remarks
-   * Additional configurations required for the alert recipients. When ReceiverType is DingdingUrl, you can set `{"atAll":true}` to mention all members.
+   * The additional configuration required for the alert recipient. If ReceiverType is DingdingUrl, you can set this parameter to `{"atAll":true}` to mention all members.
    * 
    * @example
    * {"atAll":true}
@@ -13,22 +13,14 @@ export class ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesN
   extension?: string;
   /**
    * @remarks
-   * The type of alert recipients.
-   * 
+   * The type of the alert recipient. Valid values:
    * - ShiftSchedule
-   * 
    * - WebhookUrl
-   * 
    * - FeishuUrl
-   * 
    * - TaskOwner
-   * 
    * - WeixinUrl
-   * 
    * - DingdingUrl
-   * 
    * - DataQualityScanOwner
-   * 
    * - AliUid
    * 
    * @example
@@ -37,7 +29,7 @@ export class ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesN
   receiverType?: string;
   /**
    * @remarks
-   * The value of alert recipients.
+   * The value of the alert recipient.
    */
   receiverValues?: string[];
   static names(): { [key: string]: string } {
@@ -71,7 +63,7 @@ export class ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesN
 export class ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesNotification extends $dara.Model {
   /**
    * @remarks
-   * In Channels, you can set both Email and Sms at the same time. In other cases, only one channel can be set.
+   * The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
    */
   channels?: string[];
   /**
@@ -111,12 +103,12 @@ export class ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesN
 export class ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesTarget extends $dara.Model {
   /**
    * @remarks
-   * The list of monitored target IDs
+   * The list of monitored target IDs.
    */
   ids?: number[];
   /**
    * @remarks
-   * The type of the monitored target. Only DataQualityScan is supported.
+   * The type of the monitored object. Only DataQualityScan is supported.
    * 
    * @example
    * DataQualityScan
@@ -151,15 +143,15 @@ export class ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesT
 export class ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRules extends $dara.Model {
   /**
    * @remarks
-   * The alert conditions.
+   * The alert condition of the data quality alert rule.
    * 
    * @example
-   * results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+   * results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
    */
   condition?: string;
   /**
    * @remarks
-   * The ID of the data quality monitor alert rule.
+   * The ID of the data quality alert rule.
    * 
    * @example
    * 26433
@@ -167,12 +159,12 @@ export class ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRules 
   id?: number;
   /**
    * @remarks
-   * Alert notification configurations.
+   * The alert notification configuration.
    */
   notification?: ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesNotification;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 59094
@@ -180,7 +172,7 @@ export class ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRules 
   projectId?: number;
   /**
    * @remarks
-   * Monitored targets of the data quality alert rule.
+   * The monitored target of the data quality alert rule.
    */
   target?: ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesTarget;
   static names(): { [key: string]: string } {
@@ -226,7 +218,7 @@ export class ListDataQualityAlertRulesResponseBodyPageInfo extends $dara.Model {
   dataQualityAlertRules?: ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRules[];
   /**
    * @remarks
-   * The current page number.
+   * The page number.
    * 
    * @example
    * 1
@@ -234,7 +226,7 @@ export class ListDataQualityAlertRulesResponseBodyPageInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -242,7 +234,7 @@ export class ListDataQualityAlertRulesResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries that meet the conditions.
+   * The total number of data quality alert rules that meet the query conditions.
    * 
    * @example
    * 335
@@ -281,7 +273,7 @@ export class ListDataQualityAlertRulesResponseBodyPageInfo extends $dara.Model {
 export class ListDataQualityAlertRulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Alert rule configurations.
+   * The paging query results of the alert rules.
    */
   pageInfo?: ListDataQualityAlertRulesResponseBodyPageInfo;
   /**

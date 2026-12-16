@@ -13,7 +13,7 @@ export class DeleteDataQualityAlertRuleResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the alert rule is deleted.
+   * Indicates whether the alert rule was successfully deleted.
    * 
    * @example
    * true

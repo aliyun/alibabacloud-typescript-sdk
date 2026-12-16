@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DissociateProjectFromImageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Whether the image was successfully disassociated from the workspace.
+   * The API request result.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class DissociateProjectFromImageResponseBody extends $dara.Model {
   data?: boolean;
   /**
    * @remarks
-   * The request ID. Use this ID to locate logs and troubleshoot issues.
+   * The request ID, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * 6A6CBE87-9F91-1323-B680-E7A7065XXXXX
@@ -21,7 +21,7 @@ export class DissociateProjectFromImageResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

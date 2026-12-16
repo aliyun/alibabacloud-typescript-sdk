@@ -13,7 +13,7 @@ export class SuspendTaskInstancesRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The list of task instance IDs.
+   * The IDs of the task instances to pause. You can specify up to 100 IDs per request. To obtain the IDs, call the [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) operation and use the values of `PagingInfo.TaskInstances[].Id` in the response.
    */
   ids?: number[];
   static names(): { [key: string]: string } {

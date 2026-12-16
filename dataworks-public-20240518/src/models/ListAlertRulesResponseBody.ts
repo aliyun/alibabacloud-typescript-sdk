@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycleUnfinishedCycleAndTime extends $dara.Model {
   /**
    * @remarks
-   * The ID of the scheduling cycle of the instance. Valid values: [1,288].
+   * The cycle ID. Valid values: 1 to 288.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExten
   cycleId?: number;
   /**
    * @remarks
-   * The latest completion time of the instance within the scheduling cycle. The time is in the hh:mm format. Valid values of hh: [0,47]. Valid values of mm: [0,59].
+   * The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
    * 
    * @example
    * 01:00
@@ -45,7 +45,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExten
 export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycleUnfinished extends $dara.Model {
   /**
    * @remarks
-   * The configurations of the scheduling cycle and timeout period of the instance.
+   * The list of cycle and time configurations.
    */
   cycleAndTime?: ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycleUnfinishedCycleAndTime[];
   static names(): { [key: string]: string } {
@@ -75,7 +75,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExten
 export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionError extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether an alert is triggered if a batch task is automatically rerun upon a failure.
+   * Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.
    * 
    * @example
    * false
@@ -83,7 +83,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExten
   autoRerunAlertEnabled?: boolean;
   /**
    * @remarks
-   * The IDs of the real-time computing tasks. This parameter is required when you monitor real-time computing tasks.
+   * The IDs of the real-time computing tasks to be monitored.
    */
   streamTaskIds?: number[];
   static names(): { [key: string]: string } {
@@ -115,7 +115,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExten
 export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorCount extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of instances on which an error occurs. Valid values: [1,10000].
+   * The number of error task instances. Valid values: 1 to 10000.
    * 
    * @example
    * 10
@@ -145,7 +145,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExten
 export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorPercentage extends $dara.Model {
   /**
    * @remarks
-   * The maximum percentage of instances on which an error occurs in the workspace to the total number of instances. Valid values: [1-100].
+   * The proportion of error instances. Valid values: 1 to 100.
    * 
    * @example
    * 10
@@ -175,7 +175,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExten
 export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceTransferFluctuate extends $dara.Model {
   /**
    * @remarks
-   * The maximum percentage of fluctuation in the number of auto triggered node instances that are generated in your workspace. Valid values: [1-100].
+   * The percentage of fluctuation in task-to-instance transfers. Valid values: 1 to 100.
    * 
    * @example
    * 10
@@ -183,13 +183,10 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExten
   percentage?: number;
   /**
    * @remarks
-   * The way in which the number of auto triggered node instances that are generated in your workspace fluctuates. Valid values:
-   * 
-   * - abs: the absolute value. The number of instances increases or decreases.
-   * 
-   * - increase: The number of instances increases.
-   * 
-   * - decrease: The number of instances decreases.
+   * The type of fluctuation in task-to-instance transfers. Valid values:
+   * - abs: Absolute value.
+   * - increase: Increase.
+   * - decrease: Decrease.
    * 
    * @example
    * abs
@@ -251,7 +248,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExten
 export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished extends $dara.Model {
   /**
    * @remarks
-   * The latest completion time of the instance. The period is in the hh:mm format. Valid values of hh: [0,47]. Valid values of mm: [0,59].
+   * The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
    * 
    * @example
    * 12:00
@@ -281,37 +278,37 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExten
 export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension extends $dara.Model {
   /**
    * @remarks
-   * The configuration for an alert of the CycleUnfinished type.
+   * The settings for alerts when a cycle has not finished.
    */
   cycleUnfinished?: ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycleUnfinished;
   /**
    * @remarks
-   * The configuration for an alert of the Error type.
+   * The error alert configuration.
    */
   error?: ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionError;
   /**
    * @remarks
-   * The configuration for an alert of the InstanceErrorCount type.
+   * The alert configuration for the number of error task instances.
    */
   instanceErrorCount?: ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorCount;
   /**
    * @remarks
-   * The configuration for an alert of the InstanceErrorPercentage type.
+   * The alert configuration for the proportion of error task instances.
    */
   instanceErrorPercentage?: ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorPercentage;
   /**
    * @remarks
-   * The configuration for an alert of the InstanceTransferFluctuate type.
+   * The alert configuration for the fluctuation in the number of task-to-instance transfers.
    */
   instanceTransferFluctuate?: ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceTransferFluctuate;
   /**
    * @remarks
-   * The configuration for an alert of the Timeout type.
+   * The timeout alert configuration.
    */
   timeout?: ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionTimeout;
   /**
    * @remarks
-   * The configuration for an alert of the UnFinished type.
+   * The settings for alerts when an instance has not finished.
    */
   unFinished?: ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished;
   static names(): { [key: string]: string } {
@@ -371,25 +368,21 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExten
 export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionTarget extends $dara.Model {
   /**
    * @remarks
-   * The nodes that are not to be monitored.
+   * The whitelist of monitored nodes.
    */
   allowTasks?: number[];
   /**
    * @remarks
-   * The IDs of monitored objects.
+   * The IDs of the monitored objects.
    */
   ids?: number[];
   /**
    * @remarks
-   * The type of the monitored objects. Valid values:
-   * 
-   * - Task: node
-   * 
-   * - Baseline: baseline
-   * 
-   * - Project: workspace
-   * 
-   * - BizProcess: workflow
+   * The monitored object type. Valid values:
+   * - Task: Node.
+   * - Baseline: Baseline.
+   * - Project: Workspace.
+   * - BizProcess: Business flow.
    * 
    * @example
    * Task
@@ -429,34 +422,30 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionTarge
 export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition extends $dara.Model {
   /**
    * @remarks
-   * The extended information about the rule. This parameter is required for specific types of alerts.
+   * The extension information. Some trigger conditions require configuration.
    */
   extension?: ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension;
   /**
    * @remarks
-   * The monitored objects.
+   * The monitored object.
    */
   target?: ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionTarget;
   /**
    * @remarks
-   * The alert type. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Finished: An instance finishes running.
-   * - UnFinished: An instance does not finish running before a specified point in time.
-   * - Error: An error occurs on an instance.
-   * - CycleUnfinished: An instance does not finish running as expected within a specific cycle.
-   * - Timeout: An instance times out.
-   * - InstanceTransferComplete: An instance is generated by the auto triggered node.
-   * - InstanceTransferFluctuate: The number of generated instances fluctuates.
-   * - ExhaustedError: An error persists after an instance is automatically rerun.
-   * - InstanceKeyword: An instance with errors contains specified keywords.
-   * - InstanceErrorCount: The number of instances on which an error occurs reaches a specified threshold.
-   * - InstanceErrorPercentage: The proportion of instances on which an error occurs in the workspace to the total number of instances reaches a specified threshold.
-   * - ResourceGroupPercentage: The usage rate of the resource group reaches a specified threshold.
-   * - ResourceGroupWaitCount: The number of instances that are waiting for resources in the resource group reaches a specified threshold.
+   * The type of the alert trigger. Valid values:
+   * - Finished: The instance is completed.
+   * - UnFinished: The instance is not completed.
+   * - Error: An error occurs on the instance.
+   * - CycleUnfinished: The instance cycle is not completed.
+   * - Timeout: The instance times out.
+   * - InstanceTransferComplete: The task-to-instance transfer is completed.
+   * - InstanceTransferFluctuate: The number of instances fluctuates.
+   * - ExhaustedError: An error still occurs after automatic reruns.
+   * - InstanceKeyword: The error instance contains a keyword.
+   * - InstanceErrorCount: The number of error instances.
+   * - InstanceErrorPercentage: The proportion of error instances. 
+   * - ResourceGroupPercentage: The resource group utilization rate.
+   * - ResourceGroupWaitCount: The number of instances waiting for resources in the resource group.
    * 
    * @example
    * Error
@@ -496,7 +485,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition exte
 export class ListAlertRulesResponseBodyPagingInfoAlertRules extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the rule is enabled.
+   * Indicates whether the alert rule is enabled.
    * 
    * @example
    * true
@@ -504,7 +493,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRules extends $dara.Model 
   enabled?: boolean;
   /**
    * @remarks
-   * The rule ID.
+   * The ID of the custom rule.
    * 
    * @example
    * 22125
@@ -512,7 +501,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRules extends $dara.Model 
   id?: number;
   /**
    * @remarks
-   * The name of the rule.
+   * The name of the custom rule.
    * 
    * @example
    * error_test
@@ -520,7 +509,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRules extends $dara.Model 
   name?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account used by the owner of the rule.
+   * The Alibaba Cloud UID of the owner of the custom rule.
    * 
    * @example
    * 1933790683****
@@ -528,7 +517,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRules extends $dara.Model 
   owner?: string;
   /**
    * @remarks
-   * The alert triggering condition.
+   * The condition that triggers the alert.
    */
   triggerCondition?: ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition;
   static names(): { [key: string]: string } {
@@ -566,7 +555,7 @@ export class ListAlertRulesResponseBodyPagingInfoAlertRules extends $dara.Model 
 export class ListAlertRulesResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The rules.
+   * The list of alert rules that meet the query conditions. You can pass the `Id` of a list item to [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) to query details such as notification configurations.
    */
   alertRules?: ListAlertRulesResponseBodyPagingInfoAlertRules[];
   /**
@@ -587,7 +576,7 @@ export class ListAlertRulesResponseBodyPagingInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries that meet the conditions.
+   * The total number of alert rules that meet the query conditions.
    * 
    * @example
    * 5
@@ -631,10 +620,10 @@ export class ListAlertRulesResponseBody extends $dara.Model {
   pagingInfo?: ListAlertRulesResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
-   * A6C6B486-E3A2-5D52-9E76-D9380485D946
+   * A6C6B486-E3A2-5D52-9E76-D938048****
    */
   requestId?: string;
   static names(): { [key: string]: string } {

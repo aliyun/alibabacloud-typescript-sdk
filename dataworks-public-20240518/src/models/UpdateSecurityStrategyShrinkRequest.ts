@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSecurityStrategyShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * A client token to ensure request idempotence.
+   * The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.
    * 
    * @example
    * 1AFAE64E-D1BE-432B-A9*****
@@ -13,7 +13,7 @@ export class UpdateSecurityStrategyShrinkRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The policy content, which is constrained by the `SecurityStrategySchema`.
+   * The policy content. The content is constrained by SecurityStrategySchema.
    * 
    * This parameter is required.
    */
@@ -23,7 +23,7 @@ export class UpdateSecurityStrategyShrinkRequest extends $dara.Model {
    * **The policy description.**
    * 
    * @example
-   * Controls the security behavior of query results in the Data Analysis module
+   * Controls the security behavior of query results in the DataAnalysis module
    */
   description?: string;
   /**
@@ -41,12 +41,12 @@ export class UpdateSecurityStrategyShrinkRequest extends $dara.Model {
    * **The policy name.**
    * 
    * @example
-   * Default data analysis policy
+   * Default DataAnalysis policy
    */
   name?: string;
   /**
    * @remarks
-   * **A list of associated workspace IDs.**
+   * **The list of associated workspace IDs.**
    */
   workspacesShrink?: string;
   static names(): { [key: string]: string } {

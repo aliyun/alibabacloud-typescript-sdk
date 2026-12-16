@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotificationReceivers extends $dara.Model {
   /**
    * @remarks
-   * Additional configurations required for the alert recipients. When ReceiverType is DingdingUrl, you can set `{"atAll":true}` to mention all members.
+   * The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set this parameter to `{"atAll":true}` to mention all members.
    * 
    * @example
    * {"atAll":true}
@@ -13,22 +13,14 @@ export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification
   extension?: string;
   /**
    * @remarks
-   * The type of alert recipients.
-   * 
+   * The type of the alert recipient. Valid values:
    * - ShiftSchedule
-   * 
    * - WebhookUrl
-   * 
    * - FeishuUrl
-   * 
    * - TaskOwner
-   * 
    * - WeixinUrl
-   * 
    * - DingdingUrl
-   * 
    * - DataQualityScanOwner
-   * 
    * - AliUid
    * 
    * @example
@@ -37,7 +29,7 @@ export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification
   receiverType?: string;
   /**
    * @remarks
-   * The value of alert recipients.
+   * The value of the alert recipient.
    */
   receiverValues?: string[];
   static names(): { [key: string]: string } {
@@ -71,12 +63,12 @@ export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification
 export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification extends $dara.Model {
   /**
    * @remarks
-   * In Channels, you can set both Email and Sms at the same time. In other cases, only one channel can be set.
+   * The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
    */
   channels?: string[];
   /**
    * @remarks
-   * The alert recipients.
+   * The list of recipients for this alert rule. The list contains one recipient.
    */
   receivers?: GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotificationReceivers[];
   static names(): { [key: string]: string } {
@@ -111,12 +103,12 @@ export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification
 export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleTarget extends $dara.Model {
   /**
    * @remarks
-   * The list of monitored target IDs.
+   * The list of data quality monitoring IDs associated with this alert rule. The list contains one ID.
    */
   ids?: number[];
   /**
    * @remarks
-   * The type of the monitored target. Only `DataQualityScan` is supported.
+   * The type of the monitored object. Only `DataQualityScan` is supported.
    * 
    * @example
    * DataQualityScan
@@ -151,15 +143,15 @@ export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleTarget exten
 export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRule extends $dara.Model {
   /**
    * @remarks
-   * Alert conditions of the data quality monitoring alert rule.
+   * The alert condition of the data quality alert rule.
    * 
    * @example
-   * results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+   * results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
    */
   condition?: string;
   /**
    * @remarks
-   * The ID of the data quality monitoring alert rule.
+   * The ID of the data quality alert rule.
    * 
    * @example
    * 21045
@@ -167,12 +159,12 @@ export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRule extends $da
   id?: number;
   /**
    * @remarks
-   * Alert notification settings.
+   * The alert notification configuration.
    */
   notification?: GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 90912
@@ -180,7 +172,7 @@ export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRule extends $da
   projectId?: number;
   /**
    * @remarks
-   * The monitored target of the data quality monitoring alert rule.
+   * The target of the data quality alert rule.
    */
   target?: GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleTarget;
   static names(): { [key: string]: string } {
@@ -221,7 +213,7 @@ export class GetDataQualityAlertRuleResponseBodyDataQualityAlertRule extends $da
 export class GetDataQualityAlertRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Data quality monitoring alert rules.
+   * The data quality alert rule.
    */
   dataQualityAlertRule?: GetDataQualityAlertRuleResponseBodyDataQualityAlertRule;
   /**

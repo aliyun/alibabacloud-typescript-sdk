@@ -5,20 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class ListPendingApprovalsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters by requested permissions.
+   * Filters by the requested permissions.
    * 
-   * Note: The permission types supported for application vary across resource levels and are uniformly constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
+   * Note: The permission types supported for application vary by resource level and are uniformly constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    */
   accessTypesShrink?: string;
   /**
    * @remarks
    * Filters by resource type.
    * 
-   * Note: The resource types for which permissions can be requested are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+   * Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * This parameter is required.
    * 
@@ -28,7 +28,7 @@ export class ListPendingApprovalsShrinkRequest extends $dara.Model {
   defSchema?: string;
   /**
    * @remarks
-   * The end of the time range for request submission, as a timestamp in milliseconds.
+   * The end of the application submission time range, specified as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1779724799999
@@ -36,16 +36,16 @@ export class ListPendingApprovalsShrinkRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * Filters by authorization principal. 
+   * Filters by the authorization principal. 
    * 
    * Note: The authorization principal types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).authPrincipal.
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    */
   granteeShrink?: string;
   /**
    * @remarks
-   * The cursor.
+   * The pagination token.
    * 
    * @example
    * eyJpZCI6MTIzfQ==
@@ -53,7 +53,7 @@ export class ListPendingApprovalsShrinkRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10. Maximum value: 200.
+   * The number of items per page. Default value: 10. Maximum value: 200.
    * 
    * @example
    * 20
@@ -61,18 +61,18 @@ export class ListPendingApprovalsShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Filters by exact or generalized resource. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
+   * Filters by exact or generalized resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    */
   resourceShrink?: string;
   /**
    * @remarks
-   * Filters by least privilege resource type.
+   * Filters by the least privilege resource type.
    * 
    * Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
    * 
-   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * This parameter is required.
    * 
@@ -82,7 +82,7 @@ export class ListPendingApprovalsShrinkRequest extends $dara.Model {
   resourceTypeShrink?: string;
   /**
    * @remarks
-   * The start of the time range for request submission, as a timestamp in milliseconds.
+   * The start of the application submission time range, specified as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1771948800000

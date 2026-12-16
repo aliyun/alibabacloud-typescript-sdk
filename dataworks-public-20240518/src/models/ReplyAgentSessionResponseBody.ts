@@ -65,7 +65,7 @@ export class ReplyAgentSessionResponseBodyJsonRpcResponseError extends $dara.Mod
 export class ReplyAgentSessionResponseBodyJsonRpcResponseResult extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the daemon accepts the current reply. A value of true indicates that the reply is accepted. A value of false indicates that the reply is not accepted, which may be because the request is unknown, already processed, expired, or the session does not exist. The specific cause cannot be distinguished based on this value.
+   * Indicates whether the daemon accepts the current reply. A value of true indicates that the reply is accepted. A value of false indicates that the reply is not accepted, which may be because the request is unknown, already processed, expired, or the session does not exist. You cannot determine the specific cause based on this value.
    * 
    * @example
    * true
@@ -100,7 +100,7 @@ export class ReplyAgentSessionResponseBodyJsonRpcResponse extends $dara.Model {
   error?: ReplyAgentSessionResponseBodyJsonRpcResponseError;
   /**
    * @remarks
-   * The JSON-RPC correlation ID for the current reply request.
+   * The JSON-RPC correlation ID for this reply request.
    * 
    * @example
    * reply-rpc-001
@@ -116,7 +116,7 @@ export class ReplyAgentSessionResponseBodyJsonRpcResponse extends $dara.Model {
   jsonrpc?: string;
   /**
    * @remarks
-   * The reply processing result. It only indicates whether the current reply is accepted, and does not indicate that the original task execution is completed.
+   * The reply processing result. It only indicates whether the current reply is accepted and does not indicate that the original task execution is completed.
    */
   result?: ReplyAgentSessionResponseBodyJsonRpcResponseResult;
   /**
@@ -170,7 +170,7 @@ export class ReplyAgentSessionResponseBody extends $dara.Model {
   jsonRpcResponse?: ReplyAgentSessionResponseBodyJsonRpcResponse;
   /**
    * @remarks
-   * The request ID for the current call, which can be used for troubleshooting.
+   * The request ID for this call, which can be used for troubleshooting.
    * 
    * @example
    * request-001

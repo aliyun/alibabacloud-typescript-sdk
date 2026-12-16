@@ -43,7 +43,7 @@ export class CreateKnowledgeSourceResponseBodyDataDocumentDingTalk extends $dara
   appId?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   static names(): { [key: string]: string } {
@@ -83,7 +83,7 @@ export class CreateKnowledgeSourceResponseBodyDataDocumentFeishu extends $dara.M
   appId?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   static names(): { [key: string]: string } {
@@ -123,7 +123,7 @@ export class CreateKnowledgeSourceResponseBodyDataDocumentLark extends $dara.Mod
   appId?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   static names(): { [key: string]: string } {
@@ -243,7 +243,7 @@ export class CreateKnowledgeSourceResponseBodyDataDocumentYuqueTeams extends $da
   host?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   /**
@@ -335,7 +335,7 @@ export class CreateKnowledgeSourceResponseBodyDataDocumentYuque extends $dara.Mo
 export class CreateKnowledgeSourceResponseBodyDataDocument extends $dara.Model {
   /**
    * @remarks
-   * The type of the connector. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
+   * The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
    * 
    * @example
    * WECOM
@@ -483,7 +483,7 @@ export class CreateKnowledgeSourceResponseBodyData extends $dara.Model {
   dataSource?: CreateKnowledgeSourceResponseBodyDataDataSource;
   /**
    * @remarks
-   * The description of the source’s purpose. This field is optional.
+   * The description of the purpose. This field is optional.
    * 
    * @example
    * Sales metrics and policy documents
@@ -512,7 +512,7 @@ export class CreateKnowledgeSourceResponseBodyData extends $dara.Model {
   modifyTime?: number;
   /**
    * @remarks
-   * The name used to identify the source.
+   * The name used by users to identify the source.
    * 
    * @example
    * Sales topic project
@@ -533,7 +533,7 @@ export class CreateKnowledgeSourceResponseBodyData extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The type of the source. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
+   * The source type. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
    * 
    * @example
    * PROJECT
@@ -592,7 +592,7 @@ export class CreateKnowledgeSourceResponseBodyData extends $dara.Model {
 export class CreateKnowledgeSourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. It is used to determine the error type when the request fails.
+   * The business error code. You can use this code to determine the error type when a request fails.
    * 
    * @example
    * InvalidParameter
@@ -600,7 +600,7 @@ export class CreateKnowledgeSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data returned upon success.
+   * The business data returned when the request succeeds.
    */
   data?: CreateKnowledgeSourceResponseBodyData;
   /**
@@ -613,7 +613,7 @@ export class CreateKnowledgeSourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used to troubleshoot issues.
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

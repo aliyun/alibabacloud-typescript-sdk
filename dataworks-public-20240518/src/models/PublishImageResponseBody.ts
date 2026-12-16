@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PublishImageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The image publishing execution ID.
+   * The image publication execution ID.
    * 
    * @example
    * 582d4896-d224-413b-b883-239eeebe0bc5
@@ -13,7 +13,7 @@ export class PublishImageResponseBodyData extends $dara.Model {
   processId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was triggered successfully.
+   * Indicates whether the trigger was successful.
    * 
    * @example
    * true

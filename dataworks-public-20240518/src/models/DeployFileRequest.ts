@@ -13,7 +13,7 @@ export class DeployFileRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The ID of the file. You can call [ListFiles](https://help.aliyun.com/document_detail/173942.html) to query the file ID. You need to specify only one of this parameter and the NodeId parameter settings.
+   * The ID of the file. You can invoke the [ListFiles](https://help.aliyun.com/document_detail/173942.html) operation to query the file ID. You only need to specify the parameter settings for either this parameter or NodeId.
    * 
    * @example
    * 10000001
@@ -21,9 +21,7 @@ export class DeployFileRequest extends $dara.Model {
   fileId?: number;
   /**
    * @remarks
-   * The ID of the node in the scheduling system that corresponds to the file to be published.
-   * 
-   * You need to specify only one of this parameter and the FileId parameter settings.
+   * The ID of the node that corresponds to the file to be published in the scheduling system. You only need to specify the parameter settings for either this parameter or FileId.
    * 
    * @example
    * 2000001
@@ -31,9 +29,7 @@ export class DeployFileRequest extends $dara.Model {
   nodeId?: number;
   /**
    * @remarks
-   * The ID of the DataWorks workspace.
-   * 
-   * You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace ID. You must specify either this parameter or ProjectIdentifier to determine the DataWorks workspace for this API call.
+   * The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. You must specify either this parameter or ProjectIdentifier to determine the DataWorks workspace for this API operation.
    * 
    * @example
    * 10000
@@ -41,9 +37,7 @@ export class DeployFileRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The name of the DataWorks workspace.
-   * 
-   * You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace name. You must specify either this parameter or ProjectId to determine the DataWorks workspace for this API call.
+   * The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace name. You must specify either this parameter or ProjectId to determine the DataWorks workspace for this API operation.
    * 
    * @example
    * dw_project

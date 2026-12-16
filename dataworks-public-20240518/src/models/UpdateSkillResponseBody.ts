@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSkillResponseBodySkillVisibilityScope extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the projects in which the Skill is visible.
+   * The list of visible project IDs.
    */
   projectIds?: string[];
   /**
    * @remarks
-   * The IDs of the users to whom the Skill is visible.
+   * The list of visible user IDs.
    */
   userIds?: string[];
   static names(): { [key: string]: string } {
@@ -45,15 +45,15 @@ export class UpdateSkillResponseBodySkillVisibilityScope extends $dara.Model {
 export class UpdateSkillResponseBodySkill extends $dara.Model {
   /**
    * @remarks
-   * The SKILL.md body content.
+   * The body of SKILL.md.
    * 
    * @example
-   * Putting an elephant in a refrigerator takes three steps: open the refrigerator door, put the elephant in, and close the refrigerator door
+   * Putting an elephant into a refrigerator involves three steps: open the refrigerator door, put the elephant in, and close the refrigerator door
    */
   body?: string;
   /**
    * @remarks
-   * The creator ID.
+   * The ID of the creator.
    * 
    * @example
    * 123456
@@ -61,7 +61,7 @@ export class UpdateSkillResponseBodySkill extends $dara.Model {
   creatorId?: string;
   /**
    * @remarks
-   * The Skill description.
+   * The description of the skill.
    * 
    * @example
    * Data analytics skill
@@ -69,7 +69,7 @@ export class UpdateSkillResponseBodySkill extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The creation time (millisecond timestamp).
+   * The creation time as a timestamp in milliseconds.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -79,7 +79,7 @@ export class UpdateSkillResponseBodySkill extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The last modification time (millisecond timestamp).
+   * The last modification time as a timestamp in milliseconds.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -89,7 +89,7 @@ export class UpdateSkillResponseBodySkill extends $dara.Model {
   gmtModifiedTime?: string;
   /**
    * @remarks
-   * The last modifier ID.
+   * The ID of the last modifier.
    * 
    * @example
    * 123456
@@ -97,12 +97,44 @@ export class UpdateSkillResponseBodySkill extends $dara.Model {
   modifierId?: string;
   /**
    * @remarks
-   * The Skill name.
+   * The name of the skill.
    * 
    * @example
    * my-skill
    */
   name?: string;
+  /**
+   * @remarks
+   * The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+   * 
+   * @example
+   * 2
+   */
+  publishedVersion?: number;
+  /**
+   * @remarks
+   * The stable resource identifier of the skill.
+   * 
+   * @example
+   * skill_mj7a4p2x9k3q
+   */
+  skillId?: string;
+  /**
+   * @remarks
+   * The integer definition version saved in this request. You can use it as ExpectedVersion for concurrency control in subsequent updates.
+   * 
+   * @example
+   * 2
+   */
+  skillVersion?: number;
+  /**
+   * @remarks
+   * The current status of the skill. Saving a new draft does not automatically clear the existing publish pointer. Check both SkillVersion and PublishedVersion to determine the status.
+   * 
+   * @example
+   * PUBLISHED
+   */
+  status?: string;
   /**
    * @remarks
    * The visibility level.
@@ -125,6 +157,10 @@ export class UpdateSkillResponseBodySkill extends $dara.Model {
       gmtModifiedTime: 'GmtModifiedTime',
       modifierId: 'ModifierId',
       name: 'Name',
+      publishedVersion: 'PublishedVersion',
+      skillId: 'SkillId',
+      skillVersion: 'SkillVersion',
+      status: 'Status',
       visibility: 'Visibility',
       visibilityScope: 'VisibilityScope',
     };
@@ -139,6 +175,10 @@ export class UpdateSkillResponseBodySkill extends $dara.Model {
       gmtModifiedTime: 'string',
       modifierId: 'string',
       name: 'string',
+      publishedVersion: 'number',
+      skillId: 'string',
+      skillVersion: 'number',
+      status: 'string',
       visibility: 'string',
       visibilityScope: UpdateSkillResponseBodySkillVisibilityScope,
     };
@@ -167,7 +207,7 @@ export class UpdateSkillResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The Skill details.
+   * The skill details.
    */
   skill?: UpdateSkillResponseBodySkill;
   static names(): { [key: string]: string } {

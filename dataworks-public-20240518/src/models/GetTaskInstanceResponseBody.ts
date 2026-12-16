@@ -44,10 +44,10 @@ export class GetTaskInstanceResponseBodyTaskInstanceInputsVariables extends $dar
   /**
    * @remarks
    * The type of the variable. Valid values:
-   * - Constant: The variable is a constant.
-   * - PassThrough: The variable is the output of a parameter node.
-   * - System: The variable is a system variable.
-   * - NodeOutput: The variable is the script output.
+   * - Constant: Constant.
+   * - PassThrough: Output of a parameter node.
+   * - System: System variable.
+   * - NodeOutput: Script output.
    * 
    * @example
    * Constant
@@ -158,10 +158,10 @@ export class GetTaskInstanceResponseBodyTaskInstanceOutputsVariables extends $da
   /**
    * @remarks
    * The type of the variable. Valid values:
-   * - Constant: The variable is a constant.
-   * - PassThrough: The variable is the output of a parameter node.
-   * - System: The variable is a system variable.
-   * - NodeOutput: The variable is the script output.
+   * - Constant: Constant.
+   * - PassThrough: Output of a parameter node.
+   * - System: System variable.
+   * - NodeOutput: Script output.
    * 
    * @example
    * Constant
@@ -243,7 +243,7 @@ export class GetTaskInstanceResponseBodyTaskInstanceOutputs extends $dara.Model 
 export class GetTaskInstanceResponseBodyTaskInstanceRuntime extends $dara.Model {
   /**
    * @remarks
-   * The machine on which the task is executed.
+   * The machine where the task is executed.
    * 
    * @example
    * cn-shanghai.1.2
@@ -445,7 +445,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   createUser?: string;
   /**
    * @remarks
-   * The information about the data source associated with the instance.
+   * The data source associated with the instance.
    */
   dataSource?: GetTaskInstanceResponseBodyTaskInstanceDataSource;
   /**
@@ -516,7 +516,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The period number. This indicates the sequence of the execution cycle for the task instance on the current day.
+   * The period sequence number, which indicates the cycle round of the task instance on the current day.
    * 
    * @example
    * 1
@@ -524,7 +524,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   periodNumber?: number;
   /**
    * @remarks
-   * The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+   * The running priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
    * 
    * @example
    * 1
@@ -542,7 +542,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   projectEnv?: string;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 100
@@ -550,9 +550,9 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The configuration that specifies whether the task can be rerun. Valid values:
-   * - AllDenied: The task cannot be rerun regardless of whether it fails or succeeds.
-   * - AllAllowed: The task can be rerun regardless of whether it fails or succeeds.
+   * Specifies whether the task can be rerun. Valid values:
+   * - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
+   * - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
    * - FailureAllowed: The task can be rerun only if it fails.
    * 
    * @example
@@ -561,7 +561,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   rerunMode?: string;
   /**
    * @remarks
-   * The current number of runs. Default value: 1.
+   * The run sequence number of the task instance, starting from `1`. The sequence number increments each time the task is rerun.
    * 
    * @example
    * 1
@@ -574,12 +574,12 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   runtime?: GetTaskInstanceResponseBodyTaskInstanceRuntime;
   /**
    * @remarks
-   * The information about the resource group associated with the instance.
+   * The resource group associated with the instance.
    */
   runtimeResource?: GetTaskInstanceResponseBodyTaskInstanceRuntimeResource;
   /**
    * @remarks
-   * The information about the execution script.
+   * The script execution information.
    */
   script?: GetTaskInstanceResponseBodyTaskInstanceScript;
   /**
@@ -593,15 +593,15 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   /**
    * @remarks
    * The running status of the instance. Valid values:
-   * - NotRun: Not run.
-   * - Running: Running.
-   * - WaitTime: Waiting for the trigger time.
-   * - CheckingCondition: Checking branch conditions.
-   * - WaitResource: Waiting for resources.
-   * - Failure: Execution failed.
-   * - Success: Execution succeeded.
-   * - Checking: Submitted for data quality check.
-   * - WaitTrigger: Waiting for an external trigger. Triggered nodes change to this status after the waiting time.
+   * - NotRun: The instance is not run.
+   * - Running: The instance is running.
+   * - WaitTime: The instance is waiting for the trigger time.
+   * - CheckingCondition: The branch condition is being checked.
+   * - WaitResource: The instance is waiting for resources.
+   * - Failure: The execution failed.
+   * - Success: The execution succeeded.
+   * - Checking: The instance is submitted for data quality check.
+   * - WaitTrigger: The instance is waiting for an external trigger. A trigger node changes to this status after the waiting time.
    * 
    * @example
    * Success
@@ -609,7 +609,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The list of task tags.
+   * The list of node tags.
    */
   tags?: GetTaskInstanceResponseBodyTaskInstanceTags[];
   /**
@@ -638,9 +638,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The timeout period for task execution, in seconds.
-   * 
-   * Note: The scheduling system rounds the configured value to the nearest hour.
+   * The timeout period for task execution, in seconds. Note: The scheduling system rounds the configured value to a whole number of hours.
    * 
    * @example
    * 3600
@@ -648,18 +646,17 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The run mode upon trigger. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
-   * 
-   * - Normal: The task is a normal scheduled task and is scheduled on a daily basis.
-   * - Manual: The task is a manual task and is not scheduled on a daily basis.
-   * - Pause: The task is paused. It is scheduled on a daily basis, but is directly set to failed when the scheduling is triggered.
-   * - Skip: The task performs a dry run. It is scheduled on a daily basis, but is directly set to successful when the scheduling is triggered.
-   * - SkipUnchoose: The task is an unselected task in a temporary workflow. It exists only in temporary workflows and is directly set to successful when the scheduling is triggered.
-   * - SkipCycle: The task is a weekly or monthly task that has not reached its execution cycle. It is scheduled on a daily basis, but is directly set to successful when the scheduling is triggered.
-   * - ConditionUnchoose: The downstream node is not selected by an upstream branch (IF) node. The task is directly set to a dry run.
-   * - RealtimeDeprecated: The task is an expired periodic instance generated in real time. It is directly set to successful.
-   * - PauseCalendar: The instance is paused due to a referenced calendar.
-   * - SkipCalendar: The instance performs a dry run due to a referenced calendar.
+   * The running mode when the task is triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
+   * - Normal: Normal scheduled task, which is scheduled on a daily basis.
+   * - Manual: Manual task, which is not scheduled on a daily basis.
+   * - Pause: Paused task, which is scheduled on a daily basis but is directly set to failed when the scheduling starts.
+   * - Skip: Dry-run task, which is scheduled on a daily basis but is directly set to successful when the scheduling starts.
+   * - SkipUnchoose: Unselected task in a temporary workflow. This type of task exists only in temporary workflows and is directly set to successful when the scheduling starts.
+   * - SkipCycle: Weekly or monthly task that has not reached its running cycle. It is scheduled on a daily basis but is directly set to successful when the scheduling starts.
+   * - ConditionUnchoose: Downstream node that is not selected by an upstream branch (IF) node. The task directly becomes a dry-run task.
+   * - RealtimeDeprecated: Real-time generated periodic instance that has expired. Instances of this type are directly set to successful.
+   * - PauseCalendar: Instance paused due to a referenced calendar.
+   * - SkipCalendar: Instance set to dry-run due to a referenced calendar.
    * 
    * @example
    * Normal
@@ -676,8 +673,8 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   /**
    * @remarks
    * The trigger type. You can obtain the trigger type from the Trigger.Type response parameter of the GetTask operation. Valid values:
-   * - Scheduler: The task is triggered by a scheduling cycle.
-   * - Manual: The task is triggered manually.
+   * - Scheduler: Triggered by a scheduling cycle.
+   * - Manual: Manually triggered.
    * 
    * @example
    * Scheduler
@@ -693,7 +690,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   unifiedWorkflowInstanceId?: number;
   /**
    * @remarks
-   * The time when the instance starts waiting for resources.
+   * The time when the instance entered the resource waiting state. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -701,7 +698,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   waitingResourceTime?: number;
   /**
    * @remarks
-   * The time when the instance starts waiting for the scheduled trigger. The value is a 13-digit UNIX timestamp in milliseconds.
+   * The time when the instance entered the trigger waiting state. The value is a 13-digit UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -709,7 +706,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   waitingTriggerTime?: number;
   /**
    * @remarks
-   * The ID of the workflow to which the task instance belongs.
+   * The ID of the workflow.
    * 
    * @example
    * 1234
@@ -717,7 +714,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   workflowId?: number;
   /**
    * @remarks
-   * The ID of the workflow instance to which the task instance belongs.
+   * The ID of the workflow instance.
    * 
    * @example
    * 1234
@@ -725,13 +722,13 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   workflowInstanceId?: number;
   /**
    * @remarks
-   * The type of the workflow instance to which the task instance belongs. Valid values:
-   * - SmokeTest: The instance is a smoke test.
-   * - SupplementData: The instance is for data backfill.
-   * - Manual: The instance is a manual task.
-   * - ManualWorkflow: The instance is a manual workflow.
-   * - Normal: The instance uses periodic scheduling.
-   * - ManualFlow: The instance is a manually executed business flow.
+   * The type of the workflow instance. Valid values:
+   * - SmokeTest: Test.
+   * - SupplementData: Data backfill.
+   * - Manual: Manual task.
+   * - ManualWorkflow: Manual workflow.
+   * - Normal: Periodic scheduling.
+   * - ManualFlow: Manually executed business flow.
    * 
    * @example
    * Normal
@@ -739,7 +736,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
   workflowInstanceType?: string;
   /**
    * @remarks
-   * The name of the workflow to which the task instance belongs.
+   * The name of the workflow.
    * 
    * @example
    * Test workflow
@@ -868,7 +865,7 @@ export class GetTaskInstanceResponseBodyTaskInstance extends $dara.Model {
 export class GetTaskInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77****

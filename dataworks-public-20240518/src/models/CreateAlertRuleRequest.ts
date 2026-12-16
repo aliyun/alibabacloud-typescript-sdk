@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAlertRuleRequestNotificationReceivers extends $dara.Model {
   /**
    * @remarks
-   * The additional configuration required for the alert recipient. If ReceiverType is DingdingUrl, you can set {"atAll":true} to @ all members.
+   * The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {"atAll":true} to @all.
    * 
    * @example
    * {"atAll":true}
@@ -13,11 +13,11 @@ export class CreateAlertRuleRequestNotificationReceivers extends $dara.Model {
   extension?: string;
   /**
    * @remarks
-   * The alert recipient type. Valid values:
+   * The type of the alert recipient. Valid values:
    * - AliUid: Alibaba Cloud UID
    * - ShiftSchedule: shift schedule
-   * - TaskOwner: node owner, applicable to custom alerting and event alerting
-   * - Owner: owner, applicable to baseline alerting
+   * - TaskOwner: node owner, applicable to custom alerts and event alerts
+   * - Owner: owner, applicable to baseline alerts
    * - WebhookUrl: custom webhook URL
    * - DingdingUrl: DingTalk webhook URL
    * - FeishuUrl: Lark webhook URL
@@ -29,7 +29,7 @@ export class CreateAlertRuleRequestNotificationReceivers extends $dara.Model {
   receiverType?: string;
   /**
    * @remarks
-   * The values of the alert recipient.
+   * The values of the alert recipients.
    */
   receiverValues?: string[];
   static names(): { [key: string]: string } {
@@ -70,7 +70,7 @@ export class CreateAlertRuleRequestNotification extends $dara.Model {
   channels?: string[];
   /**
    * @remarks
-   * The alert interval, in minutes. Valid values: 5 to 10000.
+   * The alert interval in minutes. Valid values: 5 to 10000.
    * 
    * @example
    * 30
@@ -78,7 +78,7 @@ export class CreateAlertRuleRequestNotification extends $dara.Model {
   intervalInMinutes?: number;
   /**
    * @remarks
-   * The maximum number of alerts within a calendar day. Valid values: 1 to 10000.
+   * The maximum number of alerts per calendar day. Valid values: 1 to 10000.
    * 
    * @example
    * 3
@@ -93,18 +93,18 @@ export class CreateAlertRuleRequestNotification extends $dara.Model {
   receivers?: CreateAlertRuleRequestNotificationReceivers[];
   /**
    * @remarks
-   * The end time of the alert silence period, in the format of HH:mm.
+   * The end time of the alert silence period in the 24-hour format `HH:mm`.
    * 
    * @example
-   * 00:00
+   * 23:00
    */
   silenceEndTime?: string;
   /**
    * @remarks
-   * The start time of the alert silence period, in the format of HH:mm.
+   * The start time of the alert silence period in the 24-hour format `HH:mm`.
    * 
    * @example
-   * 00:00
+   * 22:00
    */
   silenceStartTime?: string;
   static names(): { [key: string]: string } {
@@ -155,7 +155,7 @@ export class CreateAlertRuleRequestTriggerConditionExtensionCycleUnfinishedCycle
   cycleId?: number;
   /**
    * @remarks
-   * The timeout time, in the format of hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.
+   * The deadline in the hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
    * 
    * @example
    * 12:00
@@ -217,7 +217,7 @@ export class CreateAlertRuleRequestTriggerConditionExtensionCycleUnfinished exte
 export class CreateAlertRuleRequestTriggerConditionExtensionError extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to generate an alert when an offline task is automatically rerun due to failure.
+   * Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.
    * 
    * @example
    * false
@@ -225,7 +225,7 @@ export class CreateAlertRuleRequestTriggerConditionExtensionError extends $dara.
   autoRerunAlertEnabled?: boolean;
   /**
    * @remarks
-   * The IDs of real-time computing tasks to monitor.
+   * The IDs of the real-time computing tasks to be monitored.
    */
   streamTaskIds?: number[];
   static names(): { [key: string]: string } {
@@ -317,7 +317,7 @@ export class CreateAlertRuleRequestTriggerConditionExtensionInstanceErrorPercent
 export class CreateAlertRuleRequestTriggerConditionExtensionInstanceTransferFluctuate extends $dara.Model {
   /**
    * @remarks
-   * The percentage of instance transfer fluctuation. Valid values: 1 to 100.
+   * The percentage of fluctuation in the number of transferred instances. Valid values: 1 to 100.
    * 
    * @example
    * 10
@@ -325,7 +325,7 @@ export class CreateAlertRuleRequestTriggerConditionExtensionInstanceTransferFluc
   percentage?: number;
   /**
    * @remarks
-   * The type of instance transfer fluctuation. Valid values:
+   * The type of fluctuation in the number of transferred instances. Valid values:
    * - abs: absolute value
    * - increase: increase
    * - decrease: decrease
@@ -360,7 +360,7 @@ export class CreateAlertRuleRequestTriggerConditionExtensionInstanceTransferFluc
 export class CreateAlertRuleRequestTriggerConditionExtensionTimeout extends $dara.Model {
   /**
    * @remarks
-   * The timeout duration, in minutes. Valid values: 1 to 21600.
+   * The timeout period in minutes. Valid values: 1 to 21600.
    * 
    * @example
    * 10
@@ -390,7 +390,7 @@ export class CreateAlertRuleRequestTriggerConditionExtensionTimeout extends $dar
 export class CreateAlertRuleRequestTriggerConditionExtensionUnFinished extends $dara.Model {
   /**
    * @remarks
-   * The unfinished time, in the format of hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.
+   * The deadline for completion in the hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
    * 
    * @example
    * 30:00
@@ -420,37 +420,37 @@ export class CreateAlertRuleRequestTriggerConditionExtensionUnFinished extends $
 export class CreateAlertRuleRequestTriggerConditionExtension extends $dara.Model {
   /**
    * @remarks
-   * The cycle unfinished alert configuration.
+   * The settings for alerts when a cycle has not finished.
    */
   cycleUnfinished?: CreateAlertRuleRequestTriggerConditionExtensionCycleUnfinished;
   /**
    * @remarks
-   * The error alert configuration.
+   * The alert configuration for error alerting.
    */
   error?: CreateAlertRuleRequestTriggerConditionExtensionError;
   /**
    * @remarks
-   * The instance error count alert configuration.
+   * The alert configuration for instance error count alerting.
    */
   instanceErrorCount?: CreateAlertRuleRequestTriggerConditionExtensionInstanceErrorCount;
   /**
    * @remarks
-   * The instance error percentage alert configuration.
+   * The alert configuration for instance error percentage alerting.
    */
   instanceErrorPercentage?: CreateAlertRuleRequestTriggerConditionExtensionInstanceErrorPercentage;
   /**
    * @remarks
-   * The instance transfer fluctuation alert configuration.
+   * The alert configuration for instance transfer fluctuation alerting.
    */
   instanceTransferFluctuate?: CreateAlertRuleRequestTriggerConditionExtensionInstanceTransferFluctuate;
   /**
    * @remarks
-   * The timeout alert configuration.
+   * The alert configuration for timeout alerting.
    */
   timeout?: CreateAlertRuleRequestTriggerConditionExtensionTimeout;
   /**
    * @remarks
-   * The unfinished alert configuration.
+   * The settings for alerts when an instance has not finished.
    */
   unFinished?: CreateAlertRuleRequestTriggerConditionExtensionUnFinished;
   static names(): { [key: string]: string } {
@@ -520,11 +520,11 @@ export class CreateAlertRuleRequestTriggerConditionTarget extends $dara.Model {
   ids?: number[];
   /**
    * @remarks
-   * The monitored object type. Valid values:
+   * The type of the monitored object. Valid values:
    * - Task: node
    * - Baseline: baseline
    * - Project: workspace
-   * - BizProcess: business process
+   * - BizProcess: business flow
    * 
    * @example
    * Task
@@ -564,7 +564,7 @@ export class CreateAlertRuleRequestTriggerConditionTarget extends $dara.Model {
 export class CreateAlertRuleRequestTriggerCondition extends $dara.Model {
   /**
    * @remarks
-   * The extension information. This parameter is required for certain trigger condition configurations.
+   * The extension information. Some trigger conditions require configuration.
    */
   extension?: CreateAlertRuleRequestTriggerConditionExtension;
   /**
@@ -574,20 +574,19 @@ export class CreateAlertRuleRequestTriggerCondition extends $dara.Model {
   target?: CreateAlertRuleRequestTriggerConditionTarget;
   /**
    * @remarks
-   * The type of alert trigger. Valid values:
-   * - Finished: Instance completed.
-   * - UnFinished: Instance not completed.
-   * - Error: Instance error.
-   * - CycleUnfinished: Instance cycle not completed.
-   * - Timeout: Instance timeout.
-   * - InstanceTransferComplete: Node-to-instance conversion completed.
-   * - InstanceTransferFluctuate: Instance count fluctuation.
-   * - ExhaustedError: Error persists after automatic reruns.
-   * - InstanceKeyword: Error instance contains keyword.
-   * - InstanceErrorCount: Number of error instances.
-   * - InstanceErrorPercentage: Percentage of error instances.
-   * - ResourceGroupPercentage: Resource group utilization.
-   * - ResourceGroupWaitCount: Number of instances waiting for resources in the resource group.
+   * The type of the trigger condition. The value is case-sensitive. Valid values:
+   * 
+   * - `Finished`: Indicates that the instance is completed.
+   * - `UnFinished`: Indicates that the instance is not completed.
+   * - `Error`: Indicates that an error occurs on the instance.
+   * - `CycleUnfinished`: Indicates that the instance cycle is not completed.
+   * - `Timeout`: Indicates that the instance times out.
+   * - `InstanceTransferComplete`: Indicates that the task-to-instance transfer is completed.
+   * - `InstanceTransferFluctuate`: Indicates that the number of instances fluctuates.
+   * - `ExhaustedError`: Indicates that an error still occurs after automatic reruns.
+   * - `InstanceKeyword`: Indicates that the error instance contains a keyword.
+   * - `InstanceErrorCount`: Indicates the number of error instances.
+   * - `InstanceErrorPercentage`: Indicates the percentage of error instances.
    * 
    * @example
    * Error
@@ -662,7 +661,7 @@ export class CreateAlertRuleRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The condition that triggers the alert.
+   * The conditions that trigger the alert.
    * 
    * This parameter is required.
    */

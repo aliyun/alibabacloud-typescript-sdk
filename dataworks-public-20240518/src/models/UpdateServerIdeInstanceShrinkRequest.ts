@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateServerIdeInstanceShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+   * The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
    */
   credentialConfigShrink?: string;
   /**
@@ -18,12 +18,12 @@ export class UpdateServerIdeInstanceShrinkRequest extends $dara.Model {
   cu?: number;
   /**
    * @remarks
-   * The list of datasets mounted to the instance.
+   * The datasets mounted to the instance.
    */
   datasetsShrink?: string;
   /**
    * @remarks
-   * The image ID. You can call ListServerIdeImages to obtain the ID.
+   * The ID of the image. You can call the ListServerIdeImages operation to obtain the image ID.
    * 
    * @example
    * System_serveride_notebook_20240822
@@ -31,7 +31,7 @@ export class UpdateServerIdeInstanceShrinkRequest extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The image URL. This parameter is required when you use a non-DataWorks official image.
+   * The URL of the image. This parameter is required when you use a non-DataWorks official image.
    * 
    * @example
    * registry.cn-hangzhou.aliyuncs.com/example/serveride:latest
@@ -39,7 +39,7 @@ export class UpdateServerIdeInstanceShrinkRequest extends $dara.Model {
   imageUrl?: string;
   /**
    * @remarks
-   * The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.
+   * The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the instance ID.
    * 
    * This parameter is required.
    * 
@@ -57,7 +57,7 @@ export class UpdateServerIdeInstanceShrinkRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The DataWorks workspace ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 10000

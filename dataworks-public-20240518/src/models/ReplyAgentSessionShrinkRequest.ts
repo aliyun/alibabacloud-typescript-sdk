@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReplyAgentSessionShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC correlation ID for the current reply request. It is returned as-is in the response and is different from PermissionRequestId.
+   * The JSON-RPC correlation ID for this reply request. It is returned as-is in the response and is different from PermissionRequestId.
    * 
    * This parameter is required.
    * 

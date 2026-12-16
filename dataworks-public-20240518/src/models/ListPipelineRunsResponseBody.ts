@@ -13,7 +13,7 @@ export class ListPipelineRunsResponseBodyPagingInfoPipelineRunsStages extends $d
   code?: string;
   /**
    * @remarks
-   * The description of the deployment stage.
+   * The description of the stage.
    * 
    * @example
    * Check before going online to development
@@ -29,7 +29,7 @@ export class ListPipelineRunsResponseBodyPagingInfoPipelineRunsStages extends $d
   detail?: { [key: string]: any };
   /**
    * @remarks
-   * The error message returned when an error occurs during a deployment stage.
+   * The error message returned when an error occurs in the deployment stage.
    * 
    * @example
    * Error message
@@ -37,7 +37,7 @@ export class ListPipelineRunsResponseBodyPagingInfoPipelineRunsStages extends $d
   message?: string;
   /**
    * @remarks
-   * The name of the deployment stage.
+   * The name of the stage.
    * 
    * @example
    * Check before going online to development
@@ -49,12 +49,12 @@ export class ListPipelineRunsResponseBodyPagingInfoPipelineRunsStages extends $d
    * 
    * Valid values:
    * 
-   * - Init: Initialized.
-   * - Running: Running.
-   * - Success: Succeeded.
-   * - Fail: Failed.
-   * - Termination: Terminated.
-   * - Cancel: Canceled.
+   * - Init: The stage is initialized.
+   * - Running: The stage is running.
+   * - Success: The stage succeeded.
+   * - Fail: The stage failed.
+   * - Termination: The stage is terminated.
+   * - Cancel: The stage is canceled.
    * 
    * @example
    * Running
@@ -70,15 +70,15 @@ export class ListPipelineRunsResponseBodyPagingInfoPipelineRunsStages extends $d
   step?: number;
   /**
    * @remarks
-   * The type of the deployment stage. This parameter categorizes the operation type of the deployment stage.
+   * The type of the deployment stage. This parameter classifies the operation type of the deployment stage.
    * 
    * Valid values:
    * 
-   * - Deploy: Deployment operation.
-   * - Check: Check operation.
-   * - Offline: Undeployment operation.
-   * - Build: Build operation.
-   * - Delete: Delete operation.
+   * - Deploy: The deployment operation.
+   * - Check: The check operation.
+   * - Offline: The offline operation.
+   * - Build: The build operation.
+   * - Delete: The delete operation.
    * 
    * @example
    * Check
@@ -157,7 +157,7 @@ export class ListPipelineRunsResponseBodyPagingInfoPipelineRuns extends $dara.Mo
   id?: string;
   /**
    * @remarks
-   * The error message returned when an error occurs during a deployment stage.
+   * The error message returned when an error occurs in the deployment stage.
    * 
    * @example
    * Error message
@@ -165,9 +165,9 @@ export class ListPipelineRunsResponseBodyPagingInfoPipelineRuns extends $dara.Mo
   message?: string;
   /**
    * @remarks
-   * The time when the deployment pipeline was updated.
+   * The update time.
    * 
-   * The value is a 13-digit timestamp, such as `1702736654000`.
+   * The value is a 13-digit number, such as `1702736654000`.
    * 
    * @example
    * 1702736654000
@@ -192,12 +192,12 @@ export class ListPipelineRunsResponseBodyPagingInfoPipelineRuns extends $dara.Mo
    * 
    * Valid values:
    * 
-   * - Init: Initialized.
-   * - Running: Running.
-   * - Success: Succeeded.
-   * - Fail: Failed.
-   * - Termination: Terminated.
-   * - Cancel: Canceled.
+   * - Init: The pipeline is initialized.
+   * - Running: The pipeline is running.
+   * - Success: The pipeline succeeded.
+   * - Fail: The pipeline failed.
+   * - Termination: The pipeline is terminated.
+   * - Cancel: The pipeline is canceled.
    * 
    * @example
    * Running

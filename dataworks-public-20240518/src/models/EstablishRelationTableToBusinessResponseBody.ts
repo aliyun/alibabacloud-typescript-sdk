@@ -29,7 +29,7 @@ export class EstablishRelationTableToBusinessResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The unique ID of this request. You can use this ID to troubleshoot issues if errors occur.
+   * The unique ID of the request. You can use this ID to troubleshoot issues when an error occurs.
    * 
    * @example
    * 0000-ABCD-EFG
@@ -37,11 +37,10 @@ export class EstablishRelationTableToBusinessResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded. Valid values:
+   * Indicates whether the request was successful. Valid values:
    * 
-   * - true
-   * 
-   * - false
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

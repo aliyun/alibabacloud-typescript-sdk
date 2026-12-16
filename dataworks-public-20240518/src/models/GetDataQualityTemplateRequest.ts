@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GetDataQualityTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * The data quality rule template ID.
+   * The ID of the data quality rule template. You can use the `Id` returned when the template is created, or obtain it from `PageInfo.DataQualityTemplates[].Id` in the response of [ListDataQualityTemplates](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityTemplates).
    * 
    * @example
-   * a7ef0634-20ec-4a7c-a214-54020f91XXXX
+   * USER_DEFINED:2001
    */
   id?: string;
   static names(): { [key: string]: string } {

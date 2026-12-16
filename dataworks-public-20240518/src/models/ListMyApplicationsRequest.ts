@@ -7,9 +7,9 @@ export class ListMyApplicationsRequestResource extends $dara.Model {
    * @remarks
    * The resource type.
    * 
-   * Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+   * Note: The resource types supported by the system for applications are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
    * 
-   * For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * @example
    * MaxCompute
@@ -19,7 +19,7 @@ export class ListMyApplicationsRequestResource extends $dara.Model {
    * @remarks
    * The resource parsing version is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).version.
    * 
-   * [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+   * [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * @example
    * v1.0.0
@@ -31,7 +31,7 @@ export class ListMyApplicationsRequestResource extends $dara.Model {
    * 
    * Note: The metadata is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources. A valid resource declaration must include the full-path metadata declaration from level 0 to the validLeaf level.
    * 
-   * For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * @example
    * {"workspace": "449056", "project": "sync_destination"}
@@ -70,9 +70,9 @@ export class ListMyApplicationsRequest extends $dara.Model {
    * @remarks
    * Filters by resource type.
    * 
-   * Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+   * Note: The resource types supported by the system for applications are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
    * 
-   * For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * This parameter is required.
    * 
@@ -82,7 +82,7 @@ export class ListMyApplicationsRequest extends $dara.Model {
   defSchema?: string;
   /**
    * @remarks
-   * The end of the request submission time range, as a timestamp in milliseconds.
+   * The end of the application submission time range, as a timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -108,25 +108,25 @@ export class ListMyApplicationsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Filters by exact or generalized resource. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
+   * Performs exact or generalized filtering based on resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
    * 
-   * For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    */
   resource?: ListMyApplicationsRequestResource;
   /**
    * @remarks
-   * Filters by least privilege resource type.
+   * Filters by the least privilege resource type.
    * 
    * Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
    * 
-   * For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+   * Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
    * 
    * This parameter is required.
    */
   resourceType?: string[];
   /**
    * @remarks
-   * The start of the request submission time range, as a timestamp in milliseconds.
+   * The start of the application submission time range, as a timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -138,16 +138,16 @@ export class ListMyApplicationsRequest extends $dara.Model {
    * @remarks
    * Filters by approval status. Valid values:
    * 
-   * - WaitApproval: pending approval
-   * - Confirmed: pending authorization
-   * - RejectApproval: approval rejected
-   * - AuthorizeSucceed: authorization succeeded
-   * - AuthorizeFailed: authorization failed
-   * - Deleted: deleted
-   * - Canceled: withdrawn
+   * - WaitApproval: Pending approval.
+   * - Confirmed: Pending authorization.
+   * - RejectApproval: Approval rejected.
+   * - AuthorizeSucceed: Authorization succeeded.
+   * - AuthorizeFailed: Authorization failed.
+   * - Deleted: Deleted.
+   * - Canceled: Withdrawn.
    * 
    * @example
-   * Deleted
+   * ["Deleted"]
    */
   statuses?: string[];
   static names(): { [key: string]: string } {

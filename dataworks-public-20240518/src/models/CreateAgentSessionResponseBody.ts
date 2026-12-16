@@ -32,7 +32,7 @@ export class CreateAgentSessionResponseBodyJsonRpcResponseError extends $dara.Mo
    * The error message.
    * 
    * @example
-   * To create a DataAgent instance, you must specify a resource group. Pass the resource group ID in _meta.dataAgent.resourceGroupId of the request
+   * A resource group must be specified to create a DataAgent instance. Pass the resource group ID in _meta.dataAgent.resourceGroupId of the request
    */
   message?: string;
   static names(): { [key: string]: string } {
@@ -95,12 +95,12 @@ export class CreateAgentSessionResponseBodyJsonRpcResponseResult extends $dara.M
 export class CreateAgentSessionResponseBodyJsonRpcResponse extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC error message. This field is not returned when the request is successful.
+   * The JSON-RPC error message. Not returned on success.
    */
   error?: CreateAgentSessionResponseBodyJsonRpcResponseError;
   /**
    * @remarks
-   * The ID passed by the requester. The value is returned as is.
+   * The ID passed by the requester, which is returned as-is.
    * 
    * @example
    * 1
@@ -116,12 +116,12 @@ export class CreateAgentSessionResponseBodyJsonRpcResponse extends $dara.Model {
   jsonrpc?: string;
   /**
    * @remarks
-   * The business data. The value is null when an error occurs.
+   * The business data. Null if an error occurs.
    */
   result?: CreateAgentSessionResponseBodyJsonRpcResponseResult;
   /**
    * @remarks
-   * The response time. It is a UNIX timestamp in milliseconds.
+   * The response time, which is a Unix timestamp in milliseconds.
    * 
    * @example
    * 1789549200000
@@ -170,7 +170,7 @@ export class CreateAgentSessionResponseBody extends $dara.Model {
   jsonRpcResponse?: CreateAgentSessionResponseBodyJsonRpcResponse;
   /**
    * @remarks
-   * The request ID for this OpenAPI call. You can use it to troubleshoot issues with the call.
+   * The request ID of this API call, which is used to troubleshoot call issues.
    * 
    * @example
    * 8A9D5E6C-5817-5837-9715-6E3967EC6123

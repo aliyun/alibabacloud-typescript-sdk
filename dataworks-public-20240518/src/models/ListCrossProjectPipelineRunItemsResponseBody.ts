@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCrossProjectPipelineRunItemsResponseBodyDataPipelineRunItems extends $dara.Model {
   /**
    * @remarks
-   * The type of the change.
+   * The change type.
    * 
    * @example
    * ADD
@@ -29,7 +29,7 @@ export class ListCrossProjectPipelineRunItemsResponseBodyDataPipelineRunItems ex
   errorMessage?: string;
   /**
    * @remarks
-   * Indicates whether the object is a root object.
+   * Specifies whether the object is a root object.
    * 
    * @example
    * true
@@ -133,7 +133,7 @@ export class ListCrossProjectPipelineRunItemsResponseBodyData extends $dara.Mode
   pageNumber?: number;
   /**
    * @remarks
-   * The number of items per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -141,7 +141,7 @@ export class ListCrossProjectPipelineRunItemsResponseBodyData extends $dara.Mode
   pageSize?: number;
   /**
    * @remarks
-   * The list of deployment items for the root object and its child objects snapshotted in the cross-workspace deployment pipeline.
+   * The list of deployment items recorded in the cross-workspace deployment pipeline for the root object and its child objects.
    * 
    * @example
    * [{"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","IsRoot":true,"Status":"Ready"}]
@@ -198,7 +198,7 @@ export class ListCrossProjectPipelineRunItemsResponseBodyData extends $dara.Mode
 export class ListCrossProjectPipelineRunItemsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business response.
+   * The response data.
    * 
    * @example
    * {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PageNumber":1,"PageSize":10,"TotalCount":1,"PipelineRunItems":[{"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","IsRoot":true,"Status":"Ready"}]}
@@ -214,7 +214,7 @@ export class ListCrossProjectPipelineRunItemsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Specifies whether the request is successful.
    * 
    * @example
    * true

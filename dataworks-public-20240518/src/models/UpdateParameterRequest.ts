@@ -6,10 +6,8 @@ export class UpdateParameterRequestProperties extends $dara.Model {
   /**
    * @remarks
    * The project environment.
-   * 
-   * - `Prod`: the production environment
-   * 
-   * - `Dev`: the development environment
+   * - Prod: Production.
+   * - Dev: Development.
    * 
    * @example
    * Prod
@@ -49,15 +47,15 @@ export class UpdateParameterRequestProperties extends $dara.Model {
 export class UpdateParameterRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameter description.
+   * The description.
    * 
    * @example
-   * This is a test parameter.
+   * This is a test parameter
    */
   description?: string;
   /**
    * @remarks
-   * The parameter ID.
+   * The ID of the parameter to be updated. You can obtain the ID from the `PagingInfo.Parameters[].Id` field in the response of the [ListParameters](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters) operation.
    * 
    * This parameter is required.
    * 
@@ -67,7 +65,7 @@ export class UpdateParameterRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The owner\\"s account ID.
+   * The account ID of the owner.
    * 
    * @example
    * 123456789
@@ -75,7 +73,7 @@ export class UpdateParameterRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The parameter value configuration. This parameter is required for the production environment. If you specify the same environment multiple times, only the first configuration is used.
+   * The property configurations of the parameter values to be updated. You can omit this parameter if you only update the owner or description. If you specify `Prod`, the value cannot be empty. If the same environment is specified multiple times, the last item is used.
    */
   properties?: UpdateParameterRequestProperties[];
   static names(): { [key: string]: string } {

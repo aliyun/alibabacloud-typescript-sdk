@@ -62,9 +62,10 @@ export class TagDataAssetsRequest extends $dara.Model {
   dataAssetIds?: string[];
   /**
    * @remarks
-   * The data asset type. Valid values:
-   * - Data table (ACS::DataWorks::Table)
-   * - Scheduling task (ACS::DataWorks::Task)
+   * The data asset type.
+   * 
+   * - DataWorks table (`ACS::DataWorks::Table`)
+   * - DataWorks scheduled task (`ACS::DataWorks::Task`)
    * 
    * This parameter is required.
    * 
@@ -75,8 +76,8 @@ export class TagDataAssetsRequest extends $dara.Model {
   /**
    * @remarks
    * The workspace environment to which the data asset belongs. Valid values:
-   * - Dev: development environment
-   * - Prod: production environment
+   * - Dev (development environment)
+   * - Prod (production environment)
    * 
    * @example
    * Prod

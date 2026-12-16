@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListKnowledgeBaseAdministratorsResponseBodyDataKnowledgeBaseAdministrators extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the record, represented as a UNIX timestamp in milliseconds.
+   * The time when the record was created, represented as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200400000
@@ -13,7 +13,7 @@ export class ListKnowledgeBaseAdministratorsResponseBodyDataKnowledgeBaseAdminis
   createTime?: number;
   /**
    * @remarks
-   * The display name of the user. This field is optional and is not used to verify the user’s identity.
+   * The display name of the user. This parameter is optional and is not used to identify the user.
    * 
    * @example
    * User A
@@ -70,7 +70,7 @@ export class ListKnowledgeBaseAdministratorsResponseBodyData extends $dara.Model
   knowledgeBaseAdministrators?: ListKnowledgeBaseAdministratorsResponseBodyDataKnowledgeBaseAdministrators[];
   /**
    * @remarks
-   * The maximum number of entries per page used for the current request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.
+   * The maximum number of entries per page used for this request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.
    * 
    * @example
    * 20
@@ -78,7 +78,7 @@ export class ListKnowledgeBaseAdministratorsResponseBodyData extends $dara.Model
   maxResults?: number;
   /**
    * @remarks
-   * The cursor for the next page. If no subsequent pages exist, null is returned.
+   * The pagination token for the next page. If no subsequent pages exist, null is returned.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ

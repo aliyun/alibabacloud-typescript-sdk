@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDataQualityScanRunShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the data quality monitoring task.
+   * The ID of the data quality monitoring task to run. This parameter is required. Call the [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans) operation to query the quality monitoring tasks in the destination workspace, read the `Id` from the target record in `PageInfo.DataQualityScans[]`, and use the corresponding `ProjectId` to submit the run.
    * 
    * @example
    * 20000001
@@ -26,7 +26,7 @@ export class CreateDataQualityScanRunShrinkRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The schedule resource group used when the data quality monitoring task runs. This shares the same data structure as the scheduling API.
+   * The scheduling resource group used during the runtime of the data quality monitoring task. This parameter shares the same data structure as the scheduling API.
    */
   runtimeResourceShrink?: string;
   static names(): { [key: string]: string } {

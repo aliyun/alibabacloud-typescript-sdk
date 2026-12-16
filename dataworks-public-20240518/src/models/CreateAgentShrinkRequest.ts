@@ -5,10 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAgentShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of sub-agents that can be called by this agent.
-   * 
-   * @example
-   * -
+   * The list of sub-agents that this agent can call.
    */
   callableAgentsShrink?: string;
   /**
@@ -29,12 +26,17 @@ export class CreateAgentShrinkRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The published expert suites bound to the agent. For personal or enterprise suites, use SuiteId, and optionally specify a fixed Version or VersionSelector. For official suites, you must explicitly specify Source=OFFICIAL and the SuiteId from the official catalog, and do not specify Version or VersionSelector. If not specified, an empty list is created, and all official suites are not loaded by default.
+   * The list of expert suite references.
    * 
    * @example
    * [{"Source":"OFFICIAL","SuiteId":"dataworks-data-analysis-extension"},{"SuiteId":"suite_example","Version":1}]
    */
   expertSuitesShrink?: string;
+  /**
+   * @remarks
+   * Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.
+   */
+  initialConfigOptionsShrink?: string;
   /**
    * @remarks
    * The extended metadata in key-value pairs.
@@ -65,7 +67,10 @@ export class CreateAgentShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether to publish the agent immediately after creation. A value of true publishes the created version. A value of false or omitting this parameter maintains the original behavior of creating a draft only. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Before retrying, query the agent first to avoid duplicate creation.
+   * Specifies whether to publish immediately after creation. Valid values:
+   * - true: Saves the draft and then requests publication.
+   * - false or omitted: Only saves the draft.
+   * Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back before retrying.
    * 
    * @example
    * false
@@ -73,10 +78,10 @@ export class CreateAgentShrinkRequest extends $dara.Model {
   publishImmediately?: boolean;
   /**
    * @remarks
-   * The list of skills.
+   * The list of skill references. Official references only include Source=OFFICIAL and SkillId. Custom references use Name, and can explicitly specify an existing integer Version. Official references do not carry version selection fields.
    * 
    * @example
-   * -
+   * [{"Source":"OFFICIAL","SkillId":"dataworks-semantic"}]
    */
   skillsShrink?: string;
   /**
@@ -89,15 +94,15 @@ export class CreateAgentShrinkRequest extends $dara.Model {
   systemPrompt?: string;
   /**
    * @remarks
-   * The list of tools.
+   * The list of tool references. Uses the same tool type configuration as UpdateAgent. Each item must specify Kind and the corresponding configuration, and cannot only specify Name. The MCP service and tool names in the examples should be replaced with real values available to the current identity.
    * 
    * @example
-   * -
+   * [{"Kind":"MCP_TOOLSET","McpServerName":"mcp-a","McpItems":["only-this-tool"]}]
    */
   toolsShrink?: string;
   /**
    * @remarks
-   * The visibility level. Valid values:<br>
+   * The visibility level.<br>
    * `TENANT`: Visible within the account.<br>
    * `PROJECT`: Visible to specified projects.<br>
    * `USER`: Visible to specified users.
@@ -108,7 +113,7 @@ export class CreateAgentShrinkRequest extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The visibility scope. Specify the corresponding fields based on the Visibility value.
+   * The visibility scope. The corresponding fields are used based on Visibility.
    */
   visibilityScopeShrink?: string;
   static names(): { [key: string]: string } {
@@ -117,6 +122,7 @@ export class CreateAgentShrinkRequest extends $dara.Model {
       description: 'Description',
       displayName: 'DisplayName',
       expertSuitesShrink: 'ExpertSuites',
+      initialConfigOptionsShrink: 'InitialConfigOptions',
       metadataShrink: 'Metadata',
       modelShrink: 'Model',
       name: 'Name',
@@ -135,6 +141,7 @@ export class CreateAgentShrinkRequest extends $dara.Model {
       description: 'string',
       displayName: 'string',
       expertSuitesShrink: 'string',
+      initialConfigOptionsShrink: 'string',
       metadataShrink: 'string',
       modelShrink: 'string',
       name: 'string',

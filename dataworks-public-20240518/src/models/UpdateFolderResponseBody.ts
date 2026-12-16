@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateFolderResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code
+   * The error code.
    * 
    * @example
    * Invalid.Tenant.ConnectionNotExists
@@ -37,7 +37,7 @@ export class UpdateFolderResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful
+   * Indicates whether the call was successful.
    * 
    * @example
    * true

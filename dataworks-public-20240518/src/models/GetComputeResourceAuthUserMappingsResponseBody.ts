@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetComputeResourceAuthUserMappingsResponseBodyDataAccounts extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud user ID.
+   * The Alibaba Cloud UID.
    * 
    * @example
    * 12747300953xxx62

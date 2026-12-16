@@ -181,7 +181,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops the cross-workspace deployment pipeline.
+   * Terminates a cross-workspace deployment pipeline run.
    * 
    * @param request - AbolishCrossProjectPipelineRunRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -220,7 +220,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops the cross-workspace deployment pipeline.
+   * Terminates a cross-workspace deployment pipeline run.
    * 
    * @param request - AbolishCrossProjectPipelineRunRequest
    * @returns AbolishCrossProjectPipelineRunResponse
@@ -342,7 +342,7 @@ export default class Client extends OpenApi {
    * Adds an administrator to a specified knowledge base.
    * 
    * @remarks
-   * Adds an administrator. Only the owner or an administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+   * Adds an administrator. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
    * 
    * @param request - AddKnowledgeBaseAdministratorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -380,7 +380,7 @@ export default class Client extends OpenApi {
    * Adds an administrator to a specified knowledge base.
    * 
    * @remarks
-   * Adds an administrator. Only the owner or an administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+   * Adds an administrator. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
    * 
    * @param request - AddKnowledgeBaseAdministratorRequest
    * @returns AddKnowledgeBaseAdministratorResponse
@@ -475,9 +475,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This operation allows you to approve or reject a specified approval process instance by passing in the ProcessInstanceId and approval information (including ApprovalComment and ApprovalAction).
-   * - ApprovalAction can be `Agree` or `Deny`, indicating approval or rejection respectively.
-   * - ApprovalComment is required and records the specific approval opinion.
+   * - This operation allows you to approve or reject a specified approval process instance by specifying the `ProcessInstanceId` and approval information, including `ApprovalComment` and `ApprovalAction`.
+   * - You can set `ApprovalAction` to `Agree` or `Deny` to approve or reject the request.
+   * - The `ApprovalComment` parameter is required and used to record specific comments for the approval.
    * 
    * @param request - ApproveProcessInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -528,9 +528,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This operation allows you to approve or reject a specified approval process instance by passing in the ProcessInstanceId and approval information (including ApprovalComment and ApprovalAction).
-   * - ApprovalAction can be `Agree` or `Deny`, indicating approval or rejection respectively.
-   * - ApprovalComment is required and records the specific approval opinion.
+   * - This operation allows you to approve or reject a specified approval process instance by specifying the `ProcessInstanceId` and approval information, including `ApprovalComment` and `ApprovalAction`.
+   * - You can set `ApprovalAction` to `Agree` or `Deny` to approve or reject the request.
+   * - The `ApprovalComment` parameter is required and used to record specific comments for the approval.
    * 
    * @param request - ApproveProcessInstanceRequest
    * @returns ApproveProcessInstanceResponse
@@ -541,12 +541,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the archive status of a specified agent session to archived or unarchived. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
+   * Sets the archive status of a specified agent session. You can archive or unarchive the session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
    * 
    * @remarks
    * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
    * Archiving only modifies the archive flag of the session and does not stop or delete the session. If Archived is set to true, the session is archived. If Archived is set to false, the session is unarchived. If this parameter is omitted, the default value true is used. You can use the Archived parameter of ListAgentSessions to query archived and unarchived sessions separately.
-   * The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate that the business operation is successful. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
+   * The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
    * 
    * @param tmpReq - ArchiveAgentSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -591,12 +591,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the archive status of a specified agent session to archived or unarchived. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
+   * Sets the archive status of a specified agent session. You can archive or unarchive the session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
    * 
    * @remarks
    * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
    * Archiving only modifies the archive flag of the session and does not stop or delete the session. If Archived is set to true, the session is archived. If Archived is set to false, the session is unarchived. If this parameter is omitted, the default value true is used. You can use the Archived parameter of ListAgentSessions to query archived and unarchived sessions separately.
-   * The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate that the business operation is successful. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
+   * The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
    * 
    * @param request - ArchiveAgentSessionRequest
    * @returns ArchiveAgentSessionResponse
@@ -610,8 +610,8 @@ export default class Client extends OpenApi {
    * Associates an image with a workspace.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
-   * 2. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks has been created.**
+   * 1. DataWorks Basic Edition or higher is required.
+   * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
    * 
    * @param request - AssociateProjectToImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -649,8 +649,8 @@ export default class Client extends OpenApi {
    * Associates an image with a workspace.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
-   * 2. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks has been created.**
+   * 1. DataWorks Basic Edition or higher is required.
+   * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
    * 
    * @param request - AssociateProjectToImageRequest
    * @returns AssociateProjectToImageResponse
@@ -784,10 +784,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates metadata entities in batches. All entities in the same batch must be of the same type. Currently, only custom entity types and extension table types (corresponding to Database/Table) are supported.
+   * Creates metadata entities in batches. All entities in a batch must be of the same type. Currently, only pure custom types and extended table types (corresponding to databases and tables) are supported.
    * 
    * @remarks
-   * DataWorks Professional Edition or a higher edition is required.
+   * DataWorks Professional Edition or higher is required to use this feature.
    * 
    * @param tmpReq - BatchCreateMetaEntitiesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -824,10 +824,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates metadata entities in batches. All entities in the same batch must be of the same type. Currently, only custom entity types and extension table types (corresponding to Database/Table) are supported.
+   * Creates metadata entities in batches. All entities in a batch must be of the same type. Currently, only pure custom types and extended table types (corresponding to databases and tables) are supported.
    * 
    * @remarks
-   * DataWorks Professional Edition or a higher edition is required.
+   * DataWorks Professional Edition or higher is required to use this feature.
    * 
    * @param request - BatchCreateMetaEntitiesRequest
    * @returns BatchCreateMetaEntitiesResponse
@@ -838,10 +838,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes metadata entity objects in batches. Supports deleting custom entities and extension table type objects (Database/Table). Does not support deleting columns individually. You can delete associated Column objects by deleting the Table.
+   * Deletes metadata entity objects in batches. This operation supports deleting purely custom entities and extended table-type objects (Database/Table). It does not support deleting columns individually. To delete associated columns, delete the parent table.
    * 
    * @remarks
-   * Requires DataWorks Professional Edition or a higher edition.
+   * You must purchase DataWorks Professional Edition or higher to use this operation.
    * 
    * @param tmpReq - BatchDeleteMetaEntitiesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -878,10 +878,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes metadata entity objects in batches. Supports deleting custom entities and extension table type objects (Database/Table). Does not support deleting columns individually. You can delete associated Column objects by deleting the Table.
+   * Deletes metadata entity objects in batches. This operation supports deleting purely custom entities and extended table-type objects (Database/Table). It does not support deleting columns individually. To delete associated columns, delete the parent table.
    * 
    * @remarks
-   * Requires DataWorks Professional Edition or a higher edition.
+   * You must purchase DataWorks Professional Edition or higher to use this operation.
    * 
    * @param request - BatchDeleteMetaEntitiesRequest
    * @returns BatchDeleteMetaEntitiesResponse
@@ -892,10 +892,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Applies incremental updates to multiple tasks in a batch.
+   * Applies incremental updates to multiple nodes.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required.
+   * This operation requires DataWorks Basic Edition or a higher edition.
    * 
    * @param tmpReq - BatchUpdateTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -936,10 +936,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Applies incremental updates to multiple tasks in a batch.
+   * Applies incremental updates to multiple nodes.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required.
+   * This operation requires DataWorks Basic Edition or a higher edition.
    * 
    * @param request - BatchUpdateTasksRequest
    * @returns BatchUpdateTasksResponse
@@ -1081,7 +1081,7 @@ export default class Client extends OpenApi {
    * Cancels an image test.
    * 
    * @remarks
-   * 1. DataWorks Basic Edition or a higher edition is required.
+   * 1. You must purchase DataWorks Basic Edition or higher to use this feature.
    * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
    * 
    * @param request - CancelImageTestRequest
@@ -1120,7 +1120,7 @@ export default class Client extends OpenApi {
    * Cancels an image test.
    * 
    * @remarks
-   * 1. DataWorks Basic Edition or a higher edition is required.
+   * 1. You must purchase DataWorks Basic Edition or higher to use this feature.
    * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
    * 
    * @param request - CancelImageTestRequest
@@ -1132,12 +1132,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Clones an existing data source to create a new one.
+   * Clones a data source based on an existing data source.
    * 
    * @remarks
-   * 1. DataWorks Basic Edition or higher is required.
+   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
-   * - Tenant owner, workspace administrator, project owner, or O&M engineer.
+   * - tenant owner, workspace administrator, project owner, or operator.
    * 
    * @param request - CloneDataSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1172,12 +1172,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Clones an existing data source to create a new one.
+   * Clones a data source based on an existing data source.
    * 
    * @remarks
-   * 1. DataWorks Basic Edition or higher is required.
+   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
-   * - Tenant owner, workspace administrator, project owner, or O&M engineer.
+   * - tenant owner, workspace administrator, project owner, or operator.
    * 
    * @param request - CloneDataSourceRequest
    * @returns CloneDataSourceResponse
@@ -1191,12 +1191,9 @@ export default class Client extends OpenApi {
    * Creates an agent.
    * 
    * @remarks
-   * ## Request description
-   * - **Agent name**: Must be unique within the current account.
-   * - **Model configuration**: Optional. Specifies the model used by the agent and its related settings.
-   * - **Visibility level**: Defines who can access the agent. Supports account-wide, project-specific, or user-specific visibility.
-   * - **Visibility scope**: When `PROJECT` or `USER` is selected as the visibility level, you must specify the specific project IDs or user IDs.
-   * - **Other parameters**: Parameters such as the display name and description are optional. Specify them as needed.
+   * Creates a custom agent. Name must be unique within the current account. Tools use the same tool type configuration as UpdateAgent.
+   * For official skills, only specify Source=OFFICIAL and SkillId. For official expert suites, only specify Source=OFFICIAL and SuiteId. Do not include Name, Version, VersionSelector, or client artifact fields. For custom resources, the integer Version and VersionSelector cannot be passed at the same time. The version selection capability is subject to the deployment on the target server. Replace the sample resource identifiers with real values that the current identity has permission to use.
+   * If PublishImmediately is omitted or set to false, only a draft is saved. If set to true, the draft is saved first and then a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back first. Do not blindly retry creation.
    * 
    * @param tmpReq - CreateAgentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1212,6 +1209,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(tmpReq.expertSuites)) {
       request.expertSuitesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.expertSuites, "ExpertSuites", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.initialConfigOptions)) {
+      request.initialConfigOptionsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.initialConfigOptions, "InitialConfigOptions", "json");
     }
 
     if (!$dara.isNull(tmpReq.metadata)) {
@@ -1249,6 +1250,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.expertSuitesShrink)) {
       body["ExpertSuites"] = request.expertSuitesShrink;
+    }
+
+    if (!$dara.isNull(request.initialConfigOptionsShrink)) {
+      body["InitialConfigOptions"] = request.initialConfigOptionsShrink;
     }
 
     if (!$dara.isNull(request.metadataShrink)) {
@@ -1308,12 +1313,9 @@ export default class Client extends OpenApi {
    * Creates an agent.
    * 
    * @remarks
-   * ## Request description
-   * - **Agent name**: Must be unique within the current account.
-   * - **Model configuration**: Optional. Specifies the model used by the agent and its related settings.
-   * - **Visibility level**: Defines who can access the agent. Supports account-wide, project-specific, or user-specific visibility.
-   * - **Visibility scope**: When `PROJECT` or `USER` is selected as the visibility level, you must specify the specific project IDs or user IDs.
-   * - **Other parameters**: Parameters such as the display name and description are optional. Specify them as needed.
+   * Creates a custom agent. Name must be unique within the current account. Tools use the same tool type configuration as UpdateAgent.
+   * For official skills, only specify Source=OFFICIAL and SkillId. For official expert suites, only specify Source=OFFICIAL and SuiteId. Do not include Name, Version, VersionSelector, or client artifact fields. For custom resources, the integer Version and VersionSelector cannot be passed at the same time. The version selection capability is subject to the deployment on the target server. Replace the sample resource identifiers with real values that the current identity has permission to use.
+   * If PublishImmediately is omitted or set to false, only a draft is saved. If set to true, the draft is saved first and then a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back first. Do not blindly retry creation.
    * 
    * @param request - CreateAgentRequest
    * @returns CreateAgentResponse
@@ -1329,13 +1331,13 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This operation creates a new agent session.
-   * - Specify the name of the bound agent by using `Params.Meta.Agent.AgentName`. This parameter is required.
-   *   - dataworks_data_agent: DataWorks built-in agent - Data Agent. It provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
-   *   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI. Based on natural language processing and intelligent analysis technologies, it automates the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
-   *   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant. An enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
-   * - You can specify the session source by using `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
-   * - You can pass session tags by using `Params.Meta.Config.SessionTags[].SessionTagCode`.
-   * - Set optional initial session configurations by using `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
+   * - Specify the bound agent name in `Params.Meta.Agent.AgentName`. This parameter is required.
+   *   - dataworks_data_agent: DataWorks built-in agent - Data Agent, which provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
+   *   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI, which uses natural language processing and intelligent analysis technologies to automate the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
+   *   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant Service, an enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
+   * - You can specify the session source in `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
+   * - You can pass session tags in `Params.Meta.Config.SessionTags[].SessionTagCode`.
+   * - Set optional initial session configurations in `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
    * 
    * @param tmpReq - CreateAgentSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1385,13 +1387,13 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This operation creates a new agent session.
-   * - Specify the name of the bound agent by using `Params.Meta.Agent.AgentName`. This parameter is required.
-   *   - dataworks_data_agent: DataWorks built-in agent - Data Agent. It provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
-   *   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI. Based on natural language processing and intelligent analysis technologies, it automates the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
-   *   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant. An enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
-   * - You can specify the session source by using `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
-   * - You can pass session tags by using `Params.Meta.Config.SessionTags[].SessionTagCode`.
-   * - Set optional initial session configurations by using `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
+   * - Specify the bound agent name in `Params.Meta.Agent.AgentName`. This parameter is required.
+   *   - dataworks_data_agent: DataWorks built-in agent - Data Agent, which provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
+   *   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI, which uses natural language processing and intelligent analysis technologies to automate the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
+   *   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant Service, an enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
+   * - You can specify the session source in `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
+   * - You can pass session tags in `Params.Meta.Config.SessionTags[].SessionTagCode`.
+   * - Set optional initial session configurations in `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
    * 
    * @param request - CreateAgentSessionRequest
    * @returns CreateAgentSessionResponse
@@ -1470,7 +1472,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a business process in Data Studio for data development.
+   * Creates a workflow in Data Studio.
    * 
    * @param request - CreateBusinessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1521,7 +1523,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a business process in Data Studio for data development.
+   * Creates a workflow in Data Studio.
    * 
    * @param request - CreateBusinessRequest
    * @returns CreateBusinessResponse
@@ -1535,7 +1537,7 @@ export default class Client extends OpenApi {
    * Creates a scheduling calendar.
    * 
    * @remarks
-   * You must purchase DataWorks Enterprise Edition to use this feature.
+   * DataWorks Enterprise Edition is required.
    * 
    * @param tmpReq - CreateCalendarRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1623,7 +1625,7 @@ export default class Client extends OpenApi {
    * Creates a scheduling calendar.
    * 
    * @remarks
-   * You must purchase DataWorks Enterprise Edition to use this feature.
+   * DataWorks Enterprise Edition is required.
    * 
    * @param request - CreateCalendarRequest
    * @returns CreateCalendarResponse
@@ -1746,11 +1748,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a compute resource in a specified workspace. The compute resource can be used in the development or production environment.
+   * Creates a compute resource in a specified workspace for the development or production environment.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required.
-   * You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * You must have at least one of the following roles in the DataWorks workspace: Tenant Owner, Workspace Administrator, Project Owner, or O&M engineer.
    * 
    * @param request - CreateComputeResourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1801,11 +1803,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a compute resource in a specified workspace. The compute resource can be used in the development or production environment.
+   * Creates a compute resource in a specified workspace for the development or production environment.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required.
-   * You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * You must have at least one of the following roles in the DataWorks workspace: Tenant Owner, Workspace Administrator, Project Owner, or O&M engineer.
    * 
    * @param request - CreateComputeResourceRequest
    * @returns CreateComputeResourceResponse
@@ -1924,10 +1926,214 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a cross-workspace deployment pipeline.
+   * Creates an export pipeline run for a cross-cloud deployment package.
+   * 
+   * @param tmpReq - CreateCrossCloudExportPipelineRunRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateCrossCloudExportPipelineRunResponse
+   */
+  async createCrossCloudExportPipelineRunWithOptions(tmpReq: $_model.CreateCrossCloudExportPipelineRunRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateCrossCloudExportPipelineRunResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateCrossCloudExportPipelineRunShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.objectIds)) {
+      request.objectIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.objectIds, "ObjectIds", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.deploymentEnvironmentId)) {
+      body["DeploymentEnvironmentId"] = request.deploymentEnvironmentId;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.objectIdsShrink)) {
+      body["ObjectIds"] = request.objectIdsShrink;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateCrossCloudExportPipelineRun",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateCrossCloudExportPipelineRunResponse>(await this.callApi(params, req, runtime), new $_model.CreateCrossCloudExportPipelineRunResponse({}));
+  }
+
+  /**
+   * Creates an export pipeline run for a cross-cloud deployment package.
+   * 
+   * @param request - CreateCrossCloudExportPipelineRunRequest
+   * @returns CreateCrossCloudExportPipelineRunResponse
+   */
+  async createCrossCloudExportPipelineRun(request: $_model.CreateCrossCloudExportPipelineRunRequest): Promise<$_model.CreateCrossCloudExportPipelineRunResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createCrossCloudExportPipelineRunWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates an import pipeline for a cross-cloud release package.
+   * 
+   * @param request - CreateCrossCloudImportPipelineRunRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateCrossCloudImportPipelineRunResponse
+   */
+  async createCrossCloudImportPipelineRunWithOptions(request: $_model.CreateCrossCloudImportPipelineRunRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateCrossCloudImportPipelineRunResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.description)) {
+      body["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.packageSource)) {
+      body["PackageSource"] = request.packageSource;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateCrossCloudImportPipelineRun",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateCrossCloudImportPipelineRunResponse>(await this.callApi(params, req, runtime), new $_model.CreateCrossCloudImportPipelineRunResponse({}));
+  }
+
+  /**
+   * Creates an import pipeline for a cross-cloud release package.
+   * 
+   * @param request - CreateCrossCloudImportPipelineRunRequest
+   * @returns CreateCrossCloudImportPipelineRunResponse
+   */
+  async createCrossCloudImportPipelineRun(request: $_model.CreateCrossCloudImportPipelineRunRequest): Promise<$_model.CreateCrossCloudImportPipelineRunResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createCrossCloudImportPipelineRunWithOptions(request, runtime);
+  }
+
+  async createCrossCloudImportPipelineRunAdvance(request: $_model.CreateCrossCloudImportPipelineRunAdvanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateCrossCloudImportPipelineRunResponse> {
+    // Step 0: init client
+    if ($dara.isNull(this._credential)) {
+      throw new $OpenApi.ClientError({
+        code: "InvalidCredentials",
+        message: "Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.",
+      });
+    }
+
+    let credentialModel = await this._credential.getCredential();
+    let accessKeyId = credentialModel.accessKeyId;
+    let accessKeySecret = credentialModel.accessKeySecret;
+    let securityToken = credentialModel.securityToken;
+    let credentialType = credentialModel.type;
+    let openPlatformEndpoint = this._openPlatformEndpoint;
+    if ($dara.isNull(openPlatformEndpoint) || openPlatformEndpoint == "") {
+      openPlatformEndpoint = "openplatform.aliyuncs.com";
+    }
+
+    if ($dara.isNull(credentialType)) {
+      credentialType = "access_key";
+    }
+
+    let authConfig = new $OpenApiUtil.Config({
+      accessKeyId: accessKeyId,
+      accessKeySecret: accessKeySecret,
+      securityToken: securityToken,
+      type: credentialType,
+      endpoint: openPlatformEndpoint,
+      protocol: this._protocol,
+      regionId: this._regionId,
+    });
+    let authClient = new OpenApi(authConfig);
+    let authRequest = {
+      Product: "dataworks-public",
+      RegionId: this._regionId,
+    };
+    let authReq = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(authRequest),
+    });
+    let authParams = new $OpenApiUtil.Params({
+      action: "AuthorizeFileUpload",
+      version: "2019-12-19",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "GET",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    let authResponse : {[key: string]: any} = { };
+    let fileObj = new $dara.FileField({ });
+    let ossHeader : {[key: string]: any} = { };
+    let tmpBody : {[key: string]: any} = { };
+    let useAccelerate : boolean = false;
+    let authResponseBody : {[key: string ]: string} = { };
+    let createCrossCloudImportPipelineRunReq = new $_model.CreateCrossCloudImportPipelineRunRequest({ });
+    OpenApiUtil.convert(request, createCrossCloudImportPipelineRunReq);
+    if (!$dara.isNull(request.packageSourceObject)) {
+      authResponse = await authClient.callApi(authParams, authReq, runtime);
+      tmpBody = authResponse["body"];
+      useAccelerate = Boolean(tmpBody["UseAccelerate"]);
+      authResponseBody = OpenApiUtil.stringifyMapValue(tmpBody);
+      fileObj = new $dara.FileField({
+        filename: authResponseBody["ObjectKey"],
+        content: request.packageSourceObject,
+        contentType: "",
+      });
+      ossHeader = {
+        host: authResponseBody["Endpoint"],
+        OSSAccessKeyId: authResponseBody["AccessKeyId"],
+        policy: authResponseBody["EncodedPolicy"],
+        Signature: authResponseBody["Signature"],
+        key: authResponseBody["ObjectKey"],
+        file: fileObj,
+        success_action_status: "201",
+      };
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
+      createCrossCloudImportPipelineRunReq.packageSource = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
+    }
+
+    let createCrossCloudImportPipelineRunResp = await this.createCrossCloudImportPipelineRunWithOptions(createCrossCloudImportPipelineRunReq, runtime);
+    return createCrossCloudImportPipelineRunResp;
+  }
+
+  /**
+   * Creates a cross-workspace deployment pipeline run.
    * 
    * @remarks
-   * Creates and finalizes a cross-workspace deployment pipeline. The ObjectIds parameter must contain one and only one top-level object ID from the source workspace. Sub-objects of composite objects such as workflows are automatically included by the system. Passing multiple objects causes parameter validation to fail. You can call ListCrossProjectDeploymentCandidates to query candidate objects. After creation, call ExecCrossProjectPipelineRun to execute the deployment, and call GetCrossProjectPipelineRun to query the status.
+   * Creates and finalizes a cross-workspace deployment pipeline run. `ObjectIds` must contain exactly one top-level object ID from the source workspace. Child objects of composite objects such as workflows are included automatically. Specifying more than one object causes parameter validation to fail. Call ListCrossProjectDeploymentCandidates to list candidate objects. After you create the run, call ExecCrossProjectPipelineRun to execute it and GetCrossProjectPipelineRun to check its status.
    * 
    * @param tmpReq - CreateCrossProjectPipelineRunRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1980,10 +2186,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a cross-workspace deployment pipeline.
+   * Creates a cross-workspace deployment pipeline run.
    * 
    * @remarks
-   * Creates and finalizes a cross-workspace deployment pipeline. The ObjectIds parameter must contain one and only one top-level object ID from the source workspace. Sub-objects of composite objects such as workflows are automatically included by the system. Passing multiple objects causes parameter validation to fail. You can call ListCrossProjectDeploymentCandidates to query candidate objects. After creation, call ExecCrossProjectPipelineRun to execute the deployment, and call GetCrossProjectPipelineRun to query the status.
+   * Creates and finalizes a cross-workspace deployment pipeline run. `ObjectIds` must contain exactly one top-level object ID from the source workspace. Child objects of composite objects such as workflows are included automatically. Specifying more than one object causes parameter validation to fail. Call ListCrossProjectDeploymentCandidates to list candidate objects. After you create the run, call ExecCrossProjectPipelineRun to execute it and GetCrossProjectPipelineRun to check its status.
    * 
    * @param request - CreateCrossProjectPipelineRunRequest
    * @returns CreateCrossProjectPipelineRunResponse
@@ -2074,10 +2280,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an alert rule for a data integration task.
+   * Creates a Data Integration alert rule.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * DataWorks Basic Edition or a higher edition is required.
+   * ## Before you begin
+   * Use [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) to query the target workspace and obtain the ID of an existing synchronization task from `PagingInfo.DIJobs[].Id`. Then, specify the ID in `DIJobId`. The target task must be a new-version Data Integration task that supports alerting. Some offline synchronization channels do not support alert creation.
+   * To create a synchronization task, use [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query the workspace ID, and configure an available resource group for the task according to the resource settings required by [CreateDIJob](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateDIJob). After the task is created, use the `Id` in the response as `DIJobId`.
    * 
    * @param tmpReq - CreateDIAlarmRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2114,10 +2323,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an alert rule for a data integration task.
+   * Creates a Data Integration alert rule.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * DataWorks Basic Edition or a higher edition is required.
+   * ## Before you begin
+   * Use [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) to query the target workspace and obtain the ID of an existing synchronization task from `PagingInfo.DIJobs[].Id`. Then, specify the ID in `DIJobId`. The target task must be a new-version Data Integration task that supports alerting. Some offline synchronization channels do not support alert creation.
+   * To create a synchronization task, use [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query the workspace ID, and configure an available resource group for the task according to the resource settings required by [CreateDIJob](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateDIJob). After the task is created, use the `Id` in the response as `DIJobId`.
    * 
    * @param request - CreateDIAlarmRuleRequest
    * @returns CreateDIAlarmRuleResponse
@@ -2128,11 +2340,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a task in the new version of Data Integration.
+   * Creates a Data Integration task.
    * 
    * @remarks
-   * - You must purchase DataWorks Basic Edition or a higher edition to use this feature.
-   * - This operation creates a data integration synchronization task. Parameters include the source configuration SourceDataSourceSettings and the destination configuration DestinationDataSourceSettings, the supported synchronization type MigrationType, transformation rules defined through TransformationRules for mapping operations such as adding columns and renaming tables, specific tables to synchronize and the mapping rules to apply defined in TableMappings, and task-level settings such as column mappings and scheduling configurations defined in JobSettings.
+   * - You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
+   * - This operation creates a Data Integration synchronization task. The parameters include the source data source settings (SourceDataSourceSettings) and destination data source settings (DestinationDataSourceSettings) of the synchronization task, as well as the supported synchronization type (MigrationType). TransformationRules defines mapping rules applied to synchronized tables, such as adding columns and replacing table names. TableMappings defines the specific tables to be synchronized and the mapping rules to be applied to the tables. JobSettings defines the column mappings and cycle settings of the task.
    * 
    * @param tmpReq - CreateDIJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2251,11 +2463,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a task in the new version of Data Integration.
+   * Creates a Data Integration task.
    * 
    * @remarks
-   * - You must purchase DataWorks Basic Edition or a higher edition to use this feature.
-   * - This operation creates a data integration synchronization task. Parameters include the source configuration SourceDataSourceSettings and the destination configuration DestinationDataSourceSettings, the supported synchronization type MigrationType, transformation rules defined through TransformationRules for mapping operations such as adding columns and renaming tables, specific tables to synchronize and the mapping rules to apply defined in TableMappings, and task-level settings such as column mappings and scheduling configurations defined in JobSettings.
+   * - You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
+   * - This operation creates a Data Integration synchronization task. The parameters include the source data source settings (SourceDataSourceSettings) and destination data source settings (DestinationDataSourceSettings) of the synchronization task, as well as the supported synchronization type (MigrationType). TransformationRules defines mapping rules applied to synchronized tables, such as adding columns and replacing table names. TableMappings defines the specific tables to be synchronized and the mapping rules to be applied to the tables. JobSettings defines the column mappings and cycle settings of the task.
    * 
    * @param request - CreateDIJobRequest
    * @returns CreateDIJobResponse
@@ -2340,10 +2552,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a data quality monitoring alert rule in a specified project.
+   * Creates a data quality monitoring alert rule in a specified workspace.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param tmpReq - CreateDataQualityAlertRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2396,10 +2608,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a data quality monitoring alert rule in a specified project.
+   * Creates a data quality monitoring alert rule in a specified workspace.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - CreateDataQualityAlertRuleRequest
    * @returns CreateDataQualityAlertRuleResponse
@@ -2785,7 +2997,7 @@ export default class Client extends OpenApi {
    * Creates a data quality monitor.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this feature.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
    * 
    * @param tmpReq - CreateDataQualityScanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2881,7 +3093,7 @@ export default class Client extends OpenApi {
    * Creates a data quality monitor.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this feature.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
    * 
    * @param request - CreateDataQualityScanRequest
    * @returns CreateDataQualityScanResponse
@@ -2895,7 +3107,7 @@ export default class Client extends OpenApi {
    * Triggers the execution of a specified data quality monitoring task and returns the run instance ID.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
    * 
    * @param tmpReq - CreateDataQualityScanRunRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2951,7 +3163,7 @@ export default class Client extends OpenApi {
    * Triggers the execution of a specified data quality monitoring task and returns the run instance ID.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
    * 
    * @param request - CreateDataQualityScanRunRequest
    * @returns CreateDataQualityScanRunResponse
@@ -2962,10 +3174,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a data quality rule template in a specified project.
+   * Creates a data quality rule template in a specified workspace.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - CreateDataQualityTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3004,10 +3216,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a data quality rule template in a specified project.
+   * Creates a data quality rule template in a specified workspace.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - CreateDataQualityTemplateRequest
    * @returns CreateDataQualityTemplateResponse
@@ -3021,7 +3233,7 @@ export default class Client extends OpenApi {
    * Creates a data source in a specified workspace for the development or production environment.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this API.
+   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
    * - tenant owner, workspace administrator, project owner, or operator.
    * 
@@ -3077,7 +3289,7 @@ export default class Client extends OpenApi {
    * Creates a data source in a specified workspace for the development or production environment.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this API.
+   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
    * - tenant owner, workspace administrator, project owner, or operator.
    * 
@@ -3290,7 +3502,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a file in Data Studio. This operation does not support creating data integration node tasks.
+   * Creates a file in Data Studio. This operation does not support creating Data Integration nodes.
    * 
    * @param request - CreateFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3457,7 +3669,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a file in Data Studio. This operation does not support creating data integration node tasks.
+   * Creates a file in Data Studio. This operation does not support creating Data Integration nodes.
    * 
    * @param request - CreateFileRequest
    * @returns CreateFileResponse
@@ -3570,6 +3782,106 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Initiates a merge request preview.
+   * 
+   * @param request - CreateGitMergeRequestRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateGitMergeRequestResponse
+   */
+  async createGitMergeRequestWithOptions(request: $_model.CreateGitMergeRequestRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateGitMergeRequestResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.gitRepositoryId)) {
+      body["GitRepositoryId"] = request.gitRepositoryId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.sourceBranchName)) {
+      body["SourceBranchName"] = request.sourceBranchName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateGitMergeRequest",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateGitMergeRequestResponse>(await this.callApi(params, req, runtime), new $_model.CreateGitMergeRequestResponse({}));
+  }
+
+  /**
+   * Initiates a merge request preview.
+   * 
+   * @param request - CreateGitMergeRequestRequest
+   * @returns CreateGitMergeRequestResponse
+   */
+  async createGitMergeRequest(request: $_model.CreateGitMergeRequestRequest): Promise<$_model.CreateGitMergeRequestResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createGitMergeRequestWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a code repository configuration.
+   * 
+   * @param request - CreateGitRepositoryRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateGitRepositoryResponse
+   */
+  async createGitRepositoryWithOptions(request: $_model.CreateGitRepositoryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateGitRepositoryResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.connectionProperties)) {
+      body["ConnectionProperties"] = request.connectionProperties;
+    }
+
+    if (!$dara.isNull(request.connectionPropertiesMode)) {
+      body["ConnectionPropertiesMode"] = request.connectionPropertiesMode;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateGitRepository",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateGitRepositoryResponse>(await this.callApi(params, req, runtime), new $_model.CreateGitRepositoryResponse({}));
+  }
+
+  /**
+   * Creates a code repository configuration.
+   * 
+   * @param request - CreateGitRepositoryRequest
+   * @returns CreateGitRepositoryResponse
+   */
+  async createGitRepository(request: $_model.CreateGitRepositoryRequest): Promise<$_model.CreateGitRepositoryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createGitRepositoryWithOptions(request, runtime);
+  }
+
+  /**
    * Creates an identity credential.
    * 
    * @remarks
@@ -3627,7 +3939,7 @@ export default class Client extends OpenApi {
    * Creates an image.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
+   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
    * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
    * 
    * @param tmpReq - CreateImageRequest
@@ -3724,7 +4036,7 @@ export default class Client extends OpenApi {
    * Creates an image.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
+   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
    * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
    * 
    * @param request - CreateImageRequest
@@ -3736,7 +4048,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. This operation does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
+   * Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. The creation process does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
    * 
    * @remarks
    * Creates a knowledge base. The tenant and caller identity are determined by the POP authentication context.
@@ -3782,7 +4094,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. This operation does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
+   * Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. The creation process does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
    * 
    * @remarks
    * Creates a knowledge base. The tenant and caller identity are determined by the POP authentication context.
@@ -3796,10 +4108,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a repeatable knowledge build task and configures the input scope, trigger mode, and runtime resources.
+   * Creates a reusable knowledge base build task with the specified input scope, trigger mode, and runtime resources.
    * 
    * @remarks
-   * Creates a knowledge base build task. The tenant and caller identities are determined by the POP authentication context.
+   * Creates a knowledge base build task. The POP authentication context identifies the tenant and the caller.
    * 
    * @param tmpReq - CreateKnowledgeBaseBuildTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3884,10 +4196,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a repeatable knowledge build task and configures the input scope, trigger mode, and runtime resources.
+   * Creates a reusable knowledge base build task with the specified input scope, trigger mode, and runtime resources.
    * 
    * @remarks
-   * Creates a knowledge base build task. The tenant and caller identities are determined by the POP authentication context.
+   * Creates a knowledge base build task. The POP authentication context identifies the tenant and the caller.
    * 
    * @param request - CreateKnowledgeBaseBuildTaskRequest
    * @returns CreateKnowledgeBaseBuildTaskResponse
@@ -3898,7 +4210,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a build instance based on the current configuration of a specified task, and freezes the input and runtime configurations for this execution.
+   * Creates a build instance based on the current configuration of a specified task and freezes the input and runtime configurations for the current execution.
    * 
    * @remarks
    * Creates a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
@@ -3940,7 +4252,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a build instance based on the current configuration of a specified task, and freezes the input and runtime configurations for this execution.
+   * Creates a build instance based on the current configuration of a specified task and freezes the input and runtime configurations for the current execution.
    * 
    * @remarks
    * Creates a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
@@ -3954,7 +4266,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a document object in a knowledge base by using the document body or an uploaded file.
+   * Creates a document object in a knowledge base by using the document content or an uploaded file.
    * 
    * @remarks
    * Creates a knowledge object. The tenant and caller identities are determined by the POP authentication context.
@@ -4018,7 +4330,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a document object in a knowledge base by using the document body or an uploaded file.
+   * Creates a document object in a knowledge base by using the document content or an uploaded file.
    * 
    * @remarks
    * Creates a knowledge object. The tenant and caller identities are determined by the POP authentication context.
@@ -4107,7 +4419,7 @@ export default class Client extends OpenApi {
    * Registers projects, data sources, or external document sources that can be referenced by a knowledge base.
    * 
    * @remarks
-   * Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in query responses.
+   * Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
    * 
    * @param tmpReq - CreateKnowledgeSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4183,7 +4495,7 @@ export default class Client extends OpenApi {
    * Registers projects, data sources, or external document sources that can be referenced by a knowledge base.
    * 
    * @remarks
-   * Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in query responses.
+   * Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
    * 
    * @param request - CreateKnowledgeSourceRequest
    * @returns CreateKnowledgeSourceResponse
@@ -4472,10 +4784,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a network and associates the network with a general resource group.
+   * Creates and associates a network resource with a general-purpose resource group.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - CreateNetworkRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4518,10 +4830,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a network and associates the network with a general resource group.
+   * Creates and associates a network resource with a general-purpose resource group.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - CreateNetworkRequest
    * @returns CreateNetworkResponse
@@ -4595,7 +4907,7 @@ export default class Client extends OpenApi {
    * Creates a parameter.
    * 
    * @remarks
-   * DataWorks Professional Edition or higher is required.
+   * You must purchase DataWorks Professional Edition or higher to use this feature.
    * 
    * @param tmpReq - CreateParameterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4659,7 +4971,7 @@ export default class Client extends OpenApi {
    * Creates a parameter.
    * 
    * @remarks
-   * DataWorks Professional Edition or higher is required.
+   * You must purchase DataWorks Professional Edition or higher to use this feature.
    * 
    * @param request - CreateParameterRequest
    * @returns CreateParameterResponse
@@ -4746,15 +5058,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an approval flow definition with custom approval rules and notification services.
+   * Creates an approval process definition with custom approval rules and notification services.
    * 
    * @remarks
+   * ## Before you begin
+   * Activate DataWorks in the target region and call this operation by using an identity that has the permission to manage approval policies in the current tenant. The process definition is created in the tenant to which the calling identity belongs.
    * ## Request description
-   * - This API allows you to create an approval flow definition, including setting basic information such as the policy name, description, type, and subtype.
-   * - You can define a list of condition rules (RuleConditions) to specify the conditions under which the approval flow is triggered.
-   * - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval flow.
-   * - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information.
-   * - You can choose whether to immediately enable the newly created approval flow definition.
+   * - This operation allows you to create an approval process definition, including settings such as the policy name, description, type, and subtype.
+   * - You can define a list of rule conditions (RuleConditions) to specify the conditions under which the approval process is triggered.
+   * - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval process.
+   * - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information for each node.
+   * - The approval process definition is enabled immediately after it is created. To disable it, you can call [DisableProcessDefinition](https://api.aliyun.com/document/dataworks-public/2024-05-18/DisableProcessDefinition) by using the returned Id.
    * - Note: Some fields, such as Type, have specific value limits. Refer to the constraint description section in the documentation.
    * 
    * @param tmpReq - CreateProcessDefinitionRequest
@@ -4832,15 +5146,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an approval flow definition with custom approval rules and notification services.
+   * Creates an approval process definition with custom approval rules and notification services.
    * 
    * @remarks
+   * ## Before you begin
+   * Activate DataWorks in the target region and call this operation by using an identity that has the permission to manage approval policies in the current tenant. The process definition is created in the tenant to which the calling identity belongs.
    * ## Request description
-   * - This API allows you to create an approval flow definition, including setting basic information such as the policy name, description, type, and subtype.
-   * - You can define a list of condition rules (RuleConditions) to specify the conditions under which the approval flow is triggered.
-   * - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval flow.
-   * - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information.
-   * - You can choose whether to immediately enable the newly created approval flow definition.
+   * - This operation allows you to create an approval process definition, including settings such as the policy name, description, type, and subtype.
+   * - You can define a list of rule conditions (RuleConditions) to specify the conditions under which the approval process is triggered.
+   * - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval process.
+   * - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information for each node.
+   * - The approval process definition is enabled immediately after it is created. To disable it, you can call [DisableProcessDefinition](https://api.aliyun.com/document/dataworks-public/2024-05-18/DisableProcessDefinition) by using the returned Id.
    * - Note: Some fields, such as Type, have specific value limits. Refer to the constraint description section in the documentation.
    * 
    * @param request - CreateProcessDefinitionRequest
@@ -4855,7 +5171,7 @@ export default class Client extends OpenApi {
    * Creates a workspace.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param tmpReq - CreateProjectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4923,7 +5239,7 @@ export default class Client extends OpenApi {
    * Creates a workspace.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - CreateProjectRequest
    * @returns CreateProjectResponse
@@ -4934,10 +5250,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a workspace member and grants workspace roles to the member.
+   * Adds a member to a workspace and assigns workspace roles.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param tmpReq - CreateProjectMemberRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4982,10 +5298,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a workspace member and grants workspace roles to the member.
+   * Adds a member to a workspace and assigns workspace roles.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - CreateProjectMemberRequest
    * @returns CreateProjectMemberResponse
@@ -5055,6 +5371,158 @@ export default class Client extends OpenApi {
   async createProjectRole(request: $_model.CreateProjectRoleRequest): Promise<$_model.CreateProjectRoleResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.createProjectRoleWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a local document knowledge reference file.
+   * 
+   * @remarks
+   * Creates a reference file under a node or workflow. The maximum file size is 10 MiB. A successful creation indicates that the upload task has been accepted. You must call GetReferenceFile or ListReferenceFiles to query the UploadingStatus. The file content is fully uploaded only when the status is Uploaded. Files with the same name cannot be repeatedly created within the same object.
+   * 
+   * @param request - CreateReferenceFileRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateReferenceFileResponse
+   */
+  async createReferenceFileWithOptions(request: $_model.CreateReferenceFileRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateReferenceFileResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientToken)) {
+      body["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.fileName)) {
+      body["FileName"] = request.fileName;
+    }
+
+    if (!$dara.isNull(request.objectId)) {
+      body["ObjectId"] = request.objectId;
+    }
+
+    if (!$dara.isNull(request.resourceFile)) {
+      body["ResourceFile"] = request.resourceFile;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateReferenceFile",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateReferenceFileResponse>(await this.callApi(params, req, runtime), new $_model.CreateReferenceFileResponse({}));
+  }
+
+  /**
+   * Creates a local document knowledge reference file.
+   * 
+   * @remarks
+   * Creates a reference file under a node or workflow. The maximum file size is 10 MiB. A successful creation indicates that the upload task has been accepted. You must call GetReferenceFile or ListReferenceFiles to query the UploadingStatus. The file content is fully uploaded only when the status is Uploaded. Files with the same name cannot be repeatedly created within the same object.
+   * 
+   * @param request - CreateReferenceFileRequest
+   * @returns CreateReferenceFileResponse
+   */
+  async createReferenceFile(request: $_model.CreateReferenceFileRequest): Promise<$_model.CreateReferenceFileResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createReferenceFileWithOptions(request, runtime);
+  }
+
+  async createReferenceFileAdvance(request: $_model.CreateReferenceFileAdvanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateReferenceFileResponse> {
+    // Step 0: init client
+    if ($dara.isNull(this._credential)) {
+      throw new $OpenApi.ClientError({
+        code: "InvalidCredentials",
+        message: "Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.",
+      });
+    }
+
+    let credentialModel = await this._credential.getCredential();
+    let accessKeyId = credentialModel.accessKeyId;
+    let accessKeySecret = credentialModel.accessKeySecret;
+    let securityToken = credentialModel.securityToken;
+    let credentialType = credentialModel.type;
+    let openPlatformEndpoint = this._openPlatformEndpoint;
+    if ($dara.isNull(openPlatformEndpoint) || openPlatformEndpoint == "") {
+      openPlatformEndpoint = "openplatform.aliyuncs.com";
+    }
+
+    if ($dara.isNull(credentialType)) {
+      credentialType = "access_key";
+    }
+
+    let authConfig = new $OpenApiUtil.Config({
+      accessKeyId: accessKeyId,
+      accessKeySecret: accessKeySecret,
+      securityToken: securityToken,
+      type: credentialType,
+      endpoint: openPlatformEndpoint,
+      protocol: this._protocol,
+      regionId: this._regionId,
+    });
+    let authClient = new OpenApi(authConfig);
+    let authRequest = {
+      Product: "dataworks-public",
+      RegionId: this._regionId,
+    };
+    let authReq = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(authRequest),
+    });
+    let authParams = new $OpenApiUtil.Params({
+      action: "AuthorizeFileUpload",
+      version: "2019-12-19",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "GET",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    let authResponse : {[key: string]: any} = { };
+    let fileObj = new $dara.FileField({ });
+    let ossHeader : {[key: string]: any} = { };
+    let tmpBody : {[key: string]: any} = { };
+    let useAccelerate : boolean = false;
+    let authResponseBody : {[key: string ]: string} = { };
+    let createReferenceFileReq = new $_model.CreateReferenceFileRequest({ });
+    OpenApiUtil.convert(request, createReferenceFileReq);
+    if (!$dara.isNull(request.resourceFileObject)) {
+      authResponse = await authClient.callApi(authParams, authReq, runtime);
+      tmpBody = authResponse["body"];
+      useAccelerate = Boolean(tmpBody["UseAccelerate"]);
+      authResponseBody = OpenApiUtil.stringifyMapValue(tmpBody);
+      fileObj = new $dara.FileField({
+        filename: authResponseBody["ObjectKey"],
+        content: request.resourceFileObject,
+        contentType: "",
+      });
+      ossHeader = {
+        host: authResponseBody["Endpoint"],
+        OSSAccessKeyId: authResponseBody["AccessKeyId"],
+        policy: authResponseBody["EncodedPolicy"],
+        Signature: authResponseBody["Signature"],
+        key: authResponseBody["ObjectKey"],
+        file: fileObj,
+        success_action_status: "201",
+      };
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
+      createReferenceFileReq.resourceFile = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
+    }
+
+    let createReferenceFileResp = await this.createReferenceFileWithOptions(createReferenceFileReq, runtime);
+    return createReferenceFileResp;
   }
 
   /**
@@ -5183,7 +5651,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -5191,7 +5659,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       createResourceReq.resourceFile = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -5200,7 +5668,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Supports users in specifying their own files (such as JAR, PY, archive, or file) to create Data Studio resource files.
+   * Creates a resource file in Data Studio from a file you provide, such as a JAR file, Python file, archive, or other file.
    * 
    * @param request - CreateResourceFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5275,7 +5743,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Supports users in specifying their own files (such as JAR, PY, archive, or file) to create Data Studio resource files.
+   * Creates a resource file in Data Studio from a file you provide, such as a JAR file, Python file, archive, or other file.
    * 
    * @param request - CreateResourceFileRequest
    * @returns CreateResourceFileResponse
@@ -5355,7 +5823,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -5363,7 +5831,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       createResourceFileReq.resourceFile = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -5731,7 +6199,7 @@ export default class Client extends OpenApi {
    * Creates a personal development environment instance.
    * 
    * @remarks
-   * Creates a personal development environment (ServerIDE) instance. After you specify the DataWorks workspace, resource group, image, and specifications, the instance is created and the instance ID is returned.
+   * Creates a personal development environment (ServerIDE) instance using the specified DataWorks workspace, resource group, image, and specifications. Returns the instance ID.
    * 
    * @param tmpReq - CreateServerIdeInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5823,7 +6291,7 @@ export default class Client extends OpenApi {
    * Creates a personal development environment instance.
    * 
    * @remarks
-   * Creates a personal development environment (ServerIDE) instance. After you specify the DataWorks workspace, resource group, image, and specifications, the instance is created and the instance ID is returned.
+   * Creates a personal development environment (ServerIDE) instance using the specified DataWorks workspace, resource group, image, and specifications. Returns the instance ID.
    * 
    * @param request - CreateServerIdeInstanceRequest
    * @returns CreateServerIdeInstanceResponse
@@ -5834,13 +6302,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a skill in DataWorks.
+   * Creates a new skill in DataWorks.
    * 
    * @remarks
    * ## Request description
    * - You must specify either the SkillMdOverride or BundleUrl parameter.
-   * - You can set Visibility to TENANT, PROJECT, or USER, which indicates that the skill is visible within the account, visible to specified projects, or visible to specified users, respectively.
-   * - If Visibility is set to PROJECT, you must specify the IDs of the projects in which the skill is visible by using VisibilityScope.ProjectIds. If Visibility is set to USER, you must specify the IDs of the users who can see the skill by using VisibilityScope.UserIds.
+   * - The Visibility parameter can be set to TENANT, PROJECT, or USER. These values indicate that the skill is visible to the tenant, specific projects, or specific users, respectively.
+   * - When Visibility is set to PROJECT, you must use VisibilityScope.ProjectIds to specify the list of visible project IDs. When Visibility is set to USER, you must use VisibilityScope.UserIds to specify the list of visible user IDs.
    * 
    * @param tmpReq - CreateSkillRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5873,6 +6341,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.name)) {
       body["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.publishImmediately)) {
+      body["PublishImmediately"] = request.publishImmediately;
     }
 
     if (!$dara.isNull(request.skillMdOverride)) {
@@ -5909,13 +6381,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a skill in DataWorks.
+   * Creates a new skill in DataWorks.
    * 
    * @remarks
    * ## Request description
    * - You must specify either the SkillMdOverride or BundleUrl parameter.
-   * - You can set Visibility to TENANT, PROJECT, or USER, which indicates that the skill is visible within the account, visible to specified projects, or visible to specified users, respectively.
-   * - If Visibility is set to PROJECT, you must specify the IDs of the projects in which the skill is visible by using VisibilityScope.ProjectIds. If Visibility is set to USER, you must specify the IDs of the users who can see the skill by using VisibilityScope.UserIds.
+   * - The Visibility parameter can be set to TENANT, PROJECT, or USER. These values indicate that the skill is visible to the tenant, specific projects, or specific users, respectively.
+   * - When Visibility is set to PROJECT, you must use VisibilityScope.ProjectIds to specify the list of visible project IDs. When Visibility is set to USER, you must use VisibilityScope.UserIds to specify the list of visible user IDs.
    * 
    * @param request - CreateSkillRequest
    * @returns CreateSkillResponse
@@ -5926,7 +6398,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a file for a function in Data Studio.
+   * Creates a function file in Data Studio.
    * 
    * @param request - CreateUdfFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6005,7 +6477,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a file for a function in Data Studio.
+   * Creates a function file in Data Studio.
    * 
    * @param request - CreateUdfFileRequest
    * @returns CreateUdfFileResponse
@@ -6070,7 +6542,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a workflow instance from the specified configuration, for example, a data backfill workflow instance.
+   * Creates a workflow instance based on configurations, such as a data backfill workflow instance.
    * 
    * @remarks
    * You must purchase DataWorks Basic Edition or higher to use this operation.
@@ -6166,7 +6638,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a workflow instance from the specified configuration, for example, a data backfill workflow instance.
+   * Creates a workflow instance based on configurations, such as a data backfill workflow instance.
    * 
    * @remarks
    * You must purchase DataWorks Basic Edition or higher to use this operation.
@@ -6230,10 +6702,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
    * 
    * @remarks
-   * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
    * Verify the target session before proceeding. A deleted session cannot be recovered by unarchiving it through ArchiveAgentSession. To temporarily hide a session, use ArchiveAgentSession. To stop the current execution, use CancelAgentSession.
    * The caller must have access permissions for the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error for errors. Successful results are located in JsonRpcResponse.Result.
    * 
@@ -6280,10 +6752,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
    * 
    * @remarks
-   * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
    * Verify the target session before proceeding. A deleted session cannot be recovered by unarchiving it through ArchiveAgentSession. To temporarily hide a session, use ArchiveAgentSession. To stop the current execution, use CancelAgentSession.
    * The caller must have access permissions for the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error for errors. Successful results are located in JsonRpcResponse.Result.
    * 
@@ -6338,7 +6810,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a workflow.
+   * Deletes a business flow.
    * 
    * @param request - DeleteBusinessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6377,7 +6849,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a workflow.
+   * Deletes a business flow.
    * 
    * @param request - DeleteBusinessRequest
    * @returns DeleteBusinessResponse
@@ -6392,7 +6864,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * DataWorks Enterprise Edition is required.
-   * You cannot delete a scheduling calendar that is referenced by nodes. Remove the node references first.
+   * You cannot delete a scheduling calendar that is referenced by nodes. Dissociate the nodes from the calendar first.
    * 
    * @param request - DeleteCalendarRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6427,7 +6899,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * DataWorks Enterprise Edition is required.
-   * You cannot delete a scheduling calendar that is referenced by nodes. Remove the node references first.
+   * You cannot delete a scheduling calendar that is referenced by nodes. Dissociate the nodes from the calendar first.
    * 
    * @param request - DeleteCalendarRequest
    * @returns DeleteCalendarResponse
@@ -6857,7 +7329,7 @@ export default class Client extends OpenApi {
    * Deletes a data quality monitoring alert rule based on the specified ID.
    * 
    * @remarks
-   * DataWorks Basic Edition or a more advanced edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - DeleteDataQualityAlertRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6891,7 +7363,7 @@ export default class Client extends OpenApi {
    * Deletes a data quality monitoring alert rule based on the specified ID.
    * 
    * @remarks
-   * DataWorks Basic Edition or a more advanced edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - DeleteDataQualityAlertRuleRequest
    * @returns DeleteDataQualityAlertRuleResponse
@@ -7068,10 +7540,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a data quality monitor.
+   * Deletes data quality monitoring.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 
    * @param request - DeleteDataQualityScanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7106,10 +7578,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a data quality monitor.
+   * Deletes data quality monitoring.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 
    * @param request - DeleteDataQualityScanRequest
    * @returns DeleteDataQualityScanResponse
@@ -7174,12 +7646,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a data source by data source ID.
+   * Deletes a specified data source based on the data source ID.
    * 
    * @remarks
    * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
-   * 2. To call this operation, you must have one of the following roles in DataWorks:
-   * - Tenant Owner, Workspace Administrator, Workspace Owner, and O&amp;M
+   * 2. You must have at least one of the following roles in the DataWorks workspace:
+   * - tenant owner, workspace administrator, project owner, or operator.
    * 
    * @param request - DeleteDataSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7206,12 +7678,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a data source by data source ID.
+   * Deletes a specified data source based on the data source ID.
    * 
    * @remarks
    * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
-   * 2. To call this operation, you must have one of the following roles in DataWorks:
-   * - Tenant Owner, Workspace Administrator, Workspace Owner, and O&amp;M
+   * 2. You must have at least one of the following roles in the DataWorks workspace:
+   * - tenant owner, workspace administrator, project owner, or operator.
    * 
    * @param request - DeleteDataSourceRequest
    * @returns DeleteDataSourceResponse
@@ -7358,7 +7830,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a file from Data Studio. If the file has been committed, an asynchronous process is triggered to delete the file in the scheduling system. The value of the DeploymentId parameter returned is used to call the GetDeployment operation to poll the status of the asynchronous process.
+   * Deletes a file in Data Studio. If the file has been committed, this operation also starts an asynchronous deletion in the scheduling system. To check its status, call `GetDeployment` with the `DeploymentId` returned by `DeleteFile`.
    * 
    * @param request - DeleteFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7397,7 +7869,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a file from Data Studio. If the file has been committed, an asynchronous process is triggered to delete the file in the scheduling system. The value of the DeploymentId parameter returned is used to call the GetDeployment operation to poll the status of the asynchronous process.
+   * Deletes a file in Data Studio. If the file has been committed, this operation also starts an asynchronous deletion in the scheduling system. To check its status, call `GetDeployment` with the `DeploymentId` returned by `DeleteFile`.
    * 
    * @param request - DeleteFileRequest
    * @returns DeleteFileResponse
@@ -7408,7 +7880,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invoke DeleteFolder to delete a folder on the Data Studio page.
+   * Deletes a folder in Data Studio.
    * 
    * @param request - DeleteFolderRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7447,7 +7919,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invoke DeleteFolder to delete a folder on the Data Studio page.
+   * Deletes a folder in Data Studio.
    * 
    * @param request - DeleteFolderRequest
    * @returns DeleteFolderResponse
@@ -7509,6 +7981,52 @@ export default class Client extends OpenApi {
   async deleteFunction(request: $_model.DeleteFunctionRequest): Promise<$_model.DeleteFunctionResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteFunctionWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes the code repository configuration.
+   * 
+   * @param request - DeleteGitRepositoryRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteGitRepositoryResponse
+   */
+  async deleteGitRepositoryWithOptions(request: $_model.DeleteGitRepositoryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteGitRepositoryResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.id)) {
+      body["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteGitRepository",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteGitRepositoryResponse>(await this.callApi(params, req, runtime), new $_model.DeleteGitRepositoryResponse({}));
+  }
+
+  /**
+   * Deletes the code repository configuration.
+   * 
+   * @param request - DeleteGitRepositoryRequest
+   * @returns DeleteGitRepositoryResponse
+   */
+  async deleteGitRepository(request: $_model.DeleteGitRepositoryRequest): Promise<$_model.DeleteGitRepositoryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteGitRepositoryWithOptions(request, runtime);
   }
 
   /**
@@ -7662,7 +8180,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes a document object from a knowledge base or archives a semantic model object.
+   * Removes document objects from a knowledge base, or archives semantic model objects.
    * 
    * @remarks
    * Deletes a knowledge object. The tenant and caller identities are determined by the POP authentication context.
@@ -7700,7 +8218,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes a document object from a knowledge base or archives a semantic model object.
+   * Removes document objects from a knowledge base, or archives semantic model objects.
    * 
    * @remarks
    * Deletes a knowledge object. The tenant and caller identities are determined by the POP authentication context.
@@ -7717,7 +8235,7 @@ export default class Client extends OpenApi {
    * Deletes a knowledge source from a specified knowledge base.
    * 
    * @remarks
-   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
    * 
    * @param request - DeleteKnowledgeSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7755,7 +8273,7 @@ export default class Client extends OpenApi {
    * Deletes a knowledge source from a specified knowledge base.
    * 
    * @remarks
-   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
    * 
    * @param request - DeleteKnowledgeSourceRequest
    * @returns DeleteKnowledgeSourceResponse
@@ -7814,14 +8332,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete MCP Server
+   * Deletes an MCP server.
    * 
    * @remarks
-   * ## Request Description
-   * This API allows you to delete the corresponding MCP Server instance based on the provided MCP Server name. Make sure you have the appropriate permissions and verify that the MCP Server name to be deleted is correct before calling.
-   * ### Notes
-   * - The deletion operation is irreversible. Proceed with caution.
-   * - Ensure that you have sufficient permissions (`dataworks:DeleteMcpServer`) to perform this operation.
+   * ## Request description
+   * Deletes a custom MCP server of the current tenant by using the name of the MCP server (`Name`). The caller must have the `dataworks:DeleteMcpServer` permission. Built-in MCP servers cannot be deleted by calling this operation.
+   * Before deleting an MCP server, remove the references to the target MCP server from agents. If the MCP server is still referenced by any agent, the deletion request fails. The deletion operation is irreversible.
    * 
    * @param request - DeleteMcpServerRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7852,14 +8368,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete MCP Server
+   * Deletes an MCP server.
    * 
    * @remarks
-   * ## Request Description
-   * This API allows you to delete the corresponding MCP Server instance based on the provided MCP Server name. Make sure you have the appropriate permissions and verify that the MCP Server name to be deleted is correct before calling.
-   * ### Notes
-   * - The deletion operation is irreversible. Proceed with caution.
-   * - Ensure that you have sufficient permissions (`dataworks:DeleteMcpServer`) to perform this operation.
+   * ## Request description
+   * Deletes a custom MCP server of the current tenant by using the name of the MCP server (`Name`). The caller must have the `dataworks:DeleteMcpServer` permission. Built-in MCP servers cannot be deleted by calling this operation.
+   * Before deleting an MCP server, remove the references to the target MCP server from agents. If the MCP server is still referenced by any agent, the deletion request fails. The deletion operation is irreversible.
    * 
    * @param request - DeleteMcpServerRequest
    * @returns DeleteMcpServerResponse
@@ -7975,7 +8489,9 @@ export default class Client extends OpenApi {
    * Disassociates and deletes a network resource from a general-purpose resource group.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * Requires DataWorks Basic Edition or higher.
+   * ## Pre-deletion checks
+   * Use [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups) to check the `Status` of the general-purpose resource group to which the network resource belongs. The resource group must be in the `Normal` state and must have completed the current creation or modification process. If the resource group creation fails or the resource group is frozen, resolve the resource group status before you delete the network binding.
    * 
    * @param request - DeleteNetworkRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8009,7 +8525,9 @@ export default class Client extends OpenApi {
    * Disassociates and deletes a network resource from a general-purpose resource group.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * Requires DataWorks Basic Edition or higher.
+   * ## Pre-deletion checks
+   * Use [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups) to check the `Status` of the general-purpose resource group to which the network resource belongs. The resource group must be in the `Normal` state and must have completed the current creation or modification process. If the resource group creation fails or the resource group is frozen, resolve the resource group status before you delete the network binding.
    * 
    * @param request - DeleteNetworkRequest
    * @returns DeleteNetworkResponse
@@ -8075,7 +8593,7 @@ export default class Client extends OpenApi {
    * Deletes a specified parameter.
    * 
    * @remarks
-   * This operation is available only in DataWorks Professional Edition and later versions.
+   * Requires DataWorks Professional Edition or higher.
    * 
    * @param request - DeleteParameterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8109,7 +8627,7 @@ export default class Client extends OpenApi {
    * Deletes a specified parameter.
    * 
    * @remarks
-   * This operation is available only in DataWorks Professional Edition and later versions.
+   * Requires DataWorks Professional Edition or higher.
    * 
    * @param request - DeleteParameterRequest
    * @returns DeleteParameterResponse
@@ -8224,10 +8742,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes a workspace member and the workspace roles granted to the member.
+   * Removes a workspace member and the workspace roles assigned to the member.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - DeleteProjectMemberRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8262,10 +8780,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes a workspace member and the workspace roles granted to the member.
+   * Removes a workspace member and the workspace roles assigned to the member.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - DeleteProjectMemberRequest
    * @returns DeleteProjectMemberResponse
@@ -8319,6 +8837,62 @@ export default class Client extends OpenApi {
   async deleteProjectRole(request: $_model.DeleteProjectRoleRequest): Promise<$_model.DeleteProjectRoleResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteProjectRoleWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a resource file.
+   * 
+   * @remarks
+   * Deletes a resource file with a specified name in the associated object.
+   * 
+   * @param request - DeleteReferenceFileRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteReferenceFileResponse
+   */
+  async deleteReferenceFileWithOptions(request: $_model.DeleteReferenceFileRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteReferenceFileResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.fileName)) {
+      query["FileName"] = request.fileName;
+    }
+
+    if (!$dara.isNull(request.objectId)) {
+      query["ObjectId"] = request.objectId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteReferenceFile",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteReferenceFileResponse>(await this.callApi(params, req, runtime), new $_model.DeleteReferenceFileResponse({}));
+  }
+
+  /**
+   * Deletes a resource file.
+   * 
+   * @remarks
+   * Deletes a resource file with a specified name in the associated object.
+   * 
+   * @param request - DeleteReferenceFileRequest
+   * @returns DeleteReferenceFileResponse
+   */
+  async deleteReferenceFile(request: $_model.DeleteReferenceFileRequest): Promise<$_model.DeleteReferenceFileResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteReferenceFileWithOptions(request, runtime);
   }
 
   /**
@@ -8379,9 +8953,14 @@ export default class Client extends OpenApi {
    * Deletes a general-purpose resource group.
    * 
    * @remarks
-   * 1. This operation requires DataWorks Basic Edition or a later version.
-   * 2. **Before you use this operation, ensure you understand the billing method and [pricing](https://help.aliyun.com/document_detail/2680173.html) for DataWorks general-purpose resource groups.**
-   * 3. **Before you use this operation, ensure you have created the Service-Linked Role AliyunServiceRoleForDataWorks.**
+   * 1. Before calling this operation, make sure that DataWorks is activated in the requested region. The Basic Edition is sufficient.
+   * 2. **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2680173.html) of DataWorks general-purpose resource groups.**
+   * 3. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
+   * ## Troubleshoot 403 errors
+   * If `AccessDeniedDetail.AuthAction` in the response is `dataworks:DeleteResourceGroup`, troubleshoot RAM permissions by following these steps.
+   * 1. Use `PolicyType` to determine the policy to check. For `AccountLevelIdentityBasedPolicy`, check the RAM access policy of the identity used to invoke the operation. For `SessionPolicy`, check the session policy attached when assuming a role. For `ControlPolicy`, check the control policy of the resource directory. For other types, refer to [Troubleshoot access denied errors in RAM](https://www.alibabacloud.com/help/en/ram/support/how-to-troubleshoot-an-access-denied-error).
+   * 2. Use `NoPermissionType` to determine the rule to check. If the value is `ImplicitDeny`, check whether the `Allow` rule covers the current operation, resource, and condition. If the value is `ExplicitDeny`, check the matched `Deny` rule. If it is a control policy of the resource directory, also check whether the operation is within the allowed scope.
+   * If the response only returns a generic 403 error, the error code itself cannot distinguish between RAM permission issues and service activation issues. You can switch to the requested region in the DataWorks console and check the DataWorks edition and activation status for that region in the Purchased Resources and Services section.
    * 
    * @param request - DeleteResourceGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8415,9 +8994,14 @@ export default class Client extends OpenApi {
    * Deletes a general-purpose resource group.
    * 
    * @remarks
-   * 1. This operation requires DataWorks Basic Edition or a later version.
-   * 2. **Before you use this operation, ensure you understand the billing method and [pricing](https://help.aliyun.com/document_detail/2680173.html) for DataWorks general-purpose resource groups.**
-   * 3. **Before you use this operation, ensure you have created the Service-Linked Role AliyunServiceRoleForDataWorks.**
+   * 1. Before calling this operation, make sure that DataWorks is activated in the requested region. The Basic Edition is sufficient.
+   * 2. **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2680173.html) of DataWorks general-purpose resource groups.**
+   * 3. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
+   * ## Troubleshoot 403 errors
+   * If `AccessDeniedDetail.AuthAction` in the response is `dataworks:DeleteResourceGroup`, troubleshoot RAM permissions by following these steps.
+   * 1. Use `PolicyType` to determine the policy to check. For `AccountLevelIdentityBasedPolicy`, check the RAM access policy of the identity used to invoke the operation. For `SessionPolicy`, check the session policy attached when assuming a role. For `ControlPolicy`, check the control policy of the resource directory. For other types, refer to [Troubleshoot access denied errors in RAM](https://www.alibabacloud.com/help/en/ram/support/how-to-troubleshoot-an-access-denied-error).
+   * 2. Use `NoPermissionType` to determine the rule to check. If the value is `ImplicitDeny`, check whether the `Allow` rule covers the current operation, resource, and condition. If the value is `ExplicitDeny`, check the matched `Deny` rule. If it is a control policy of the resource directory, also check whether the operation is within the allowed scope.
+   * If the response only returns a generic 403 error, the error code itself cannot distinguish between RAM permission issues and service activation issues. You can switch to the requested region in the DataWorks console and check the DataWorks edition and activation status for that region in the Purchased Resources and Services section.
    * 
    * @param request - DeleteResourceGroupRequest
    * @returns DeleteResourceGroupResponse
@@ -8638,14 +9222,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete Skill
+   * Deletes a skill.
    * 
    * @remarks
-   * ## Request Description
-   * This API is used to delete a Skill with the specified name from DataWorks. The exact name of the Skill to delete must be provided when invoking this API.
-   * ### Notes
+   * ## Operation description
+   * This operation deletes a skill with a specified name from DataWorks. You must specify the exact name of the skill to delete when you call this operation.
+   * ### Precautions
    * - Ensure that you have sufficient permissions to perform the delete operation.
-   * - The delete operation is irreversible. Use it with caution.
+   * - The delete operation is irreversible. Proceed with caution.
    * 
    * @param request - DeleteSkillRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8676,14 +9260,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete Skill
+   * Deletes a skill.
    * 
    * @remarks
-   * ## Request Description
-   * This API is used to delete a Skill with the specified name from DataWorks. The exact name of the Skill to delete must be provided when invoking this API.
-   * ### Notes
+   * ## Operation description
+   * This operation deletes a skill with a specified name from DataWorks. You must specify the exact name of the skill to delete when you call this operation.
+   * ### Precautions
    * - Ensure that you have sufficient permissions to perform the delete operation.
-   * - The delete operation is irreversible. Use it with caution.
+   * - The delete operation is irreversible. Proceed with caution.
    * 
    * @param request - DeleteSkillRequest
    * @returns DeleteSkillResponse
@@ -8697,7 +9281,7 @@ export default class Client extends OpenApi {
    * Deletes a specified task.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this feature.
+   * This operation requires DataWorks Basic Edition or a higher edition.
    * 
    * @param request - DeleteTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8735,7 +9319,7 @@ export default class Client extends OpenApi {
    * Deletes a specified task.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this feature.
+   * This operation requires DataWorks Basic Edition or a higher edition.
    * 
    * @param request - DeleteTaskRequest
    * @returns DeleteTaskResponse
@@ -8981,6 +9565,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Disables code synchronization.
+   * 
+   * @param request - DisableGitRepositoryCodeSyncRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DisableGitRepositoryCodeSyncResponse
+   */
+  async disableGitRepositoryCodeSyncWithOptions(request: $_model.DisableGitRepositoryCodeSyncRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DisableGitRepositoryCodeSyncResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.id)) {
+      body["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DisableGitRepositoryCodeSync",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DisableGitRepositoryCodeSyncResponse>(await this.callApi(params, req, runtime), new $_model.DisableGitRepositoryCodeSyncResponse({}));
+  }
+
+  /**
+   * Disables code synchronization.
+   * 
+   * @param request - DisableGitRepositoryCodeSyncRequest
+   * @returns DisableGitRepositoryCodeSyncResponse
+   */
+  async disableGitRepositoryCodeSync(request: $_model.DisableGitRepositoryCodeSyncRequest): Promise<$_model.DisableGitRepositoryCodeSyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.disableGitRepositoryCodeSyncWithOptions(request, runtime);
+  }
+
+  /**
    * Disables an image.
    * 
    * @remarks
@@ -9089,11 +9719,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disassociates an image from a workspace.
+   * Dissociates an image from a workspace.
    * 
    * @remarks
-   * 1. This operation requires DataWorks Basic Edition or a later version.
-   * 2. **Before calling this operation, ensure you have created the AliyunServiceRoleForDataWorks service-linked role.**
+   * 1. DataWorks Basic Edition or a higher edition is required.
+   * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+   * ## Before dissociation
+   * Call [ListImageAssociatedProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageAssociatedProjects) to query the workspaces associated with a custom image. Specify the ID of the image to be dissociated and the workspace ID in the `Id` and `ProjectId` parameters, respectively. To associate an image with a workspace, call [AssociateProjectToImage](https://api.aliyun.com/document/dataworks-public/2024-05-18/AssociateProjectToImage).
+   * If the association between the image and the workspace is not deleted after the pre-check, the returned value of `Data` is `false`.
    * 
    * @param request - DissociateProjectFromImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9128,11 +9761,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disassociates an image from a workspace.
+   * Dissociates an image from a workspace.
    * 
    * @remarks
-   * 1. This operation requires DataWorks Basic Edition or a later version.
-   * 2. **Before calling this operation, ensure you have created the AliyunServiceRoleForDataWorks service-linked role.**
+   * 1. DataWorks Basic Edition or a higher edition is required.
+   * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+   * ## Before dissociation
+   * Call [ListImageAssociatedProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageAssociatedProjects) to query the workspaces associated with a custom image. Specify the ID of the image to be dissociated and the workspace ID in the `Id` and `ProjectId` parameters, respectively. To associate an image with a workspace, call [AssociateProjectToImage](https://api.aliyun.com/document/dataworks-public/2024-05-18/AssociateProjectToImage).
+   * If the association between the image and the workspace is not deleted after the pre-check, the returned value of `Data` is `false`.
    * 
    * @param request - DissociateProjectFromImageRequest
    * @returns DissociateProjectFromImageResponse
@@ -9265,6 +9901,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables code synchronization.
+   * 
+   * @param request - EnableGitRepositoryCodeSyncRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns EnableGitRepositoryCodeSyncResponse
+   */
+  async enableGitRepositoryCodeSyncWithOptions(request: $_model.EnableGitRepositoryCodeSyncRequest, runtime: $dara.RuntimeOptions): Promise<$_model.EnableGitRepositoryCodeSyncResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.id)) {
+      body["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "EnableGitRepositoryCodeSync",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.EnableGitRepositoryCodeSyncResponse>(await this.callApi(params, req, runtime), new $_model.EnableGitRepositoryCodeSyncResponse({}));
+  }
+
+  /**
+   * Enables code synchronization.
+   * 
+   * @param request - EnableGitRepositoryCodeSyncRequest
+   * @returns EnableGitRepositoryCodeSyncResponse
+   */
+  async enableGitRepositoryCodeSync(request: $_model.EnableGitRepositoryCodeSyncRequest): Promise<$_model.EnableGitRepositoryCodeSyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.enableGitRepositoryCodeSyncWithOptions(request, runtime);
+  }
+
+  /**
    * Enables an image.
    * 
    * @remarks
@@ -9369,7 +10051,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Imports a table to a workflow. Calling this operation is equivalent to right-clicking a workflow on the Data Studio page and selecting Import Table.
+   * Imports a table to a workflow. This operation is equivalent to right-clicking a workflow on the DataStudio page and selecting Import Table.
+   * 
+   * @remarks
+   * ## Prerequisites and common errors when you invoke the API
+   * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
    * 
    * @param request - EstablishRelationTableToBusinessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9416,7 +10102,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Imports a table to a workflow. Calling this operation is equivalent to right-clicking a workflow on the Data Studio page and selecting Import Table.
+   * Imports a table to a workflow. This operation is equivalent to right-clicking a workflow on the DataStudio page and selecting Import Table.
+   * 
+   * @remarks
+   * ## Prerequisites and common errors when you invoke the API
+   * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
    * 
    * @param request - EstablishRelationTableToBusinessRequest
    * @returns EstablishRelationTableToBusinessResponse
@@ -9427,7 +10117,53 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes a cross-workspace deployment flow.
+   * Executes the import pipeline run for a cross-cloud deployment package.
+   * 
+   * @param request - ExecCrossCloudImportPipelineRunRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ExecCrossCloudImportPipelineRunResponse
+   */
+  async execCrossCloudImportPipelineRunWithOptions(request: $_model.ExecCrossCloudImportPipelineRunRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ExecCrossCloudImportPipelineRunResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.importPipelineRunId)) {
+      body["ImportPipelineRunId"] = request.importPipelineRunId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ExecCrossCloudImportPipelineRun",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ExecCrossCloudImportPipelineRunResponse>(await this.callApi(params, req, runtime), new $_model.ExecCrossCloudImportPipelineRunResponse({}));
+  }
+
+  /**
+   * Executes the import pipeline run for a cross-cloud deployment package.
+   * 
+   * @param request - ExecCrossCloudImportPipelineRunRequest
+   * @returns ExecCrossCloudImportPipelineRunResponse
+   */
+  async execCrossCloudImportPipelineRun(request: $_model.ExecCrossCloudImportPipelineRunRequest): Promise<$_model.ExecCrossCloudImportPipelineRunResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.execCrossCloudImportPipelineRunWithOptions(request, runtime);
+  }
+
+  /**
+   * Runs a cross-workspace deployment flow.
    * 
    * @param request - ExecCrossProjectPipelineRunRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9462,7 +10198,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes a cross-workspace deployment flow.
+   * Runs a cross-workspace deployment flow.
    * 
    * @param request - ExecCrossProjectPipelineRunRequest
    * @returns ExecCrossProjectPipelineRunResponse
@@ -9473,11 +10209,61 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Executes a merge request.
+   * 
+   * @param request - ExecGitMergeRequestRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ExecGitMergeRequestResponse
+   */
+  async execGitMergeRequestWithOptions(request: $_model.ExecGitMergeRequestRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ExecGitMergeRequestResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.gitRepositoryId)) {
+      body["GitRepositoryId"] = request.gitRepositoryId;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      body["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ExecGitMergeRequest",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ExecGitMergeRequestResponse>(await this.callApi(params, req, runtime), new $_model.ExecGitMergeRequestResponse({}));
+  }
+
+  /**
+   * Executes a merge request.
+   * 
+   * @param request - ExecGitMergeRequestRequest
+   * @returns ExecGitMergeRequestResponse
+   */
+  async execGitMergeRequest(request: $_model.ExecGitMergeRequestRequest): Promise<$_model.ExecGitMergeRequestResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.execGitMergeRequestWithOptions(request, runtime);
+  }
+
+  /**
    * Executes a specified stage of a deployment pipeline.
    * 
    * @remarks
-   * >Notice: The stages in a deployment pipeline are sequential. For more information, see the return values of GetPipelineRun. You cannot skip or repeatedly execute a stage.
-   * >Notice: The execution process is asynchronous. The return value only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. The execution result is subject to the return values of GetPipelineRun.
+   * >Notice: The stages in a deployment pipeline are executed in sequence. For more information, see the response of GetPipelineRun. You cannot skip or repeatedly execute a stage.
+   * >Notice: The execution is asynchronous. The response only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. Check the response of GetPipelineRun for the actual execution result.
    * >Notice: This operation may not be available in earlier SDK versions. In this case, use the ExecDeploymentStage operation, which uses the same parameters as described in this document.
    * 
    * @param request - ExecPipelineRunStageRequest
@@ -9498,6 +10284,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.id)) {
       body["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.skip)) {
+      body["Skip"] = request.skip;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -9522,8 +10312,8 @@ export default class Client extends OpenApi {
    * Executes a specified stage of a deployment pipeline.
    * 
    * @remarks
-   * >Notice: The stages in a deployment pipeline are sequential. For more information, see the return values of GetPipelineRun. You cannot skip or repeatedly execute a stage.
-   * >Notice: The execution process is asynchronous. The return value only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. The execution result is subject to the return values of GetPipelineRun.
+   * >Notice: The stages in a deployment pipeline are executed in sequence. For more information, see the response of GetPipelineRun. You cannot skip or repeatedly execute a stage.
+   * >Notice: The execution is asynchronous. The response only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. Check the response of GetPipelineRun for the actual execution result.
    * >Notice: This operation may not be available in earlier SDK versions. In this case, use the ExecDeploymentStage operation, which uses the same parameters as described in this document.
    * 
    * @param request - ExecPipelineRunStageRequest
@@ -9535,10 +10325,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a temporary workflow instance based on the specified configurations.
+   * Creates a temporary workflow instance based on the configuration.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param tmpReq - ExecuteAdhocWorkflowInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9595,10 +10385,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a temporary workflow instance based on the specified configurations.
+   * Creates a temporary workflow instance based on the configuration.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - ExecuteAdhocWorkflowInstanceRequest
    * @returns ExecuteAdhocWorkflowInstanceResponse
@@ -9609,11 +10399,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the best-matching security policy based on specified conditions.
+   * Retrieves the best-matching security policy based on the specified conditions.
    * 
    * @remarks
-   * ## Operation description
-   * This API operation queries the most suitable security policy based on the provided control module, submodule, and workspace ID. If a workspace ID is provided, the system preferentially matches policies at the specified workspace level. Otherwise, tenant-level policies are returned. Note that system policies cannot be deleted or modified.
+   * ## Before you begin
+   * Activate DataWorks in the target region. To query the effective policy for a workspace, obtain the workspace ID from PagingInfo.Projects[].Id in the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) API and specify it in WorkspaceId.
+   * ## Matching rules
+   * If WorkspaceId is specified, the system preferentially matches custom policies applicable to the workspace, and then matches tenant-level global policies. If no custom policy is matched, the system default policy is used. If WorkspaceId is omitted, the service matches policies by module and submodule under the current tenant without filtering by workspace. If ControlSubModule is specified, an exact match is required. If it is omitted, only policies without a specified submodule are matched.
    * 
    * @param request - FindBestMatchSecurityStrategyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9652,11 +10444,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the best-matching security policy based on specified conditions.
+   * Retrieves the best-matching security policy based on the specified conditions.
    * 
    * @remarks
-   * ## Operation description
-   * This API operation queries the most suitable security policy based on the provided control module, submodule, and workspace ID. If a workspace ID is provided, the system preferentially matches policies at the specified workspace level. Otherwise, tenant-level policies are returned. Note that system policies cannot be deleted or modified.
+   * ## Before you begin
+   * Activate DataWorks in the target region. To query the effective policy for a workspace, obtain the workspace ID from PagingInfo.Projects[].Id in the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) API and specify it in WorkspaceId.
+   * ## Matching rules
+   * If WorkspaceId is specified, the system preferentially matches custom policies applicable to the workspace, and then matches tenant-level global policies. If no custom policy is matched, the system default policy is used. If WorkspaceId is omitted, the service matches policies by module and submodule under the current tenant without filtering by workspace. If ControlSubModule is specified, an exact match is required. If it is omitted, only policies without a specified submodule are matched.
    * 
    * @param request - FindBestMatchSecurityStrategyRequest
    * @returns FindBestMatchSecurityStrategyResponse
@@ -9671,7 +10465,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API operation retrieves the detailed configuration information of an agent by its name, including but not limited to model configurations, system prompts, and tool lists. You must provide the exact agent name as a parameter in the request.
+   * This API operation retrieves the detailed configuration information of an agent based on the specified agent name. The configuration information includes but is not limited to the model configuration, system prompt, and tool list. You must provide the exact agent name as a parameter in the request.
+   * To query a custom agent, you can first call [ListCustomAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCustomAgents) to obtain the agent name. [ListAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgents) returns the agents available for a session. However, you may not be able to retrieve the configurations of system agents by using this API operation.
    * 
    * @param request - GetAgentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9710,7 +10505,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API operation retrieves the detailed configuration information of an agent by its name, including but not limited to model configurations, system prompts, and tool lists. You must provide the exact agent name as a parameter in the request.
+   * This API operation retrieves the detailed configuration information of an agent based on the specified agent name. The configuration information includes but is not limited to the model configuration, system prompt, and tool list. You must provide the exact agent name as a parameter in the request.
+   * To query a custom agent, you can first call [ListCustomAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCustomAgents) to obtain the agent name. [ListAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgents) returns the agents available for a session. However, you may not be able to retrieve the configurations of system agents by using this API operation.
    * 
    * @param request - GetAgentRequest
    * @returns GetAgentResponse
@@ -9721,12 +10517,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the metadata and content of an artifact based on a session ID and artifact path.
+   * Retrieves the metadata and body content of an artifact based on the session ID and file path.
    * 
    * @remarks
-   * ## Description
-   * - This operation retrieves the metadata and content of a single artifact based on `SessionId` and `ArtifactPath`.
-   * - `SessionId` and `ArtifactPath` are required.
+   * ## Request description
+   * Retrieves the metadata and body content of a single artifact by using `Params.SessionId` and `Params.ArtifactPath`. Both parameters are required.
+   * ## Before you begin
+   * If you do not have a session and an artifact, obtain them in the following order:
+   * 1. Call [CreateAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateAgentSession) to create a session and record the returned `JsonRpcResponse.Result.SessionId`.
+   * 2. Use the session ID to call [PromptAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/PromptAgentSession) to instruct the agent to generate an artifact. Use the ACS v3 signature when you call this streaming API operation.
+   * 3. After the artifact is generated, call [ListAgentSessionArtifacts](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgentSessionArtifacts) to list the artifacts in the session.
+   * 4. Pass the same session ID and the `JsonRpcResponse.Result.Artifacts[].ArtifactPath` returned in the list to this API operation. If you already have these two values, you can directly call this API operation.
    * 
    * @param tmpReq - GetAgentSessionArtifactMetaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9771,12 +10572,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the metadata and content of an artifact based on a session ID and artifact path.
+   * Retrieves the metadata and body content of an artifact based on the session ID and file path.
    * 
    * @remarks
-   * ## Description
-   * - This operation retrieves the metadata and content of a single artifact based on `SessionId` and `ArtifactPath`.
-   * - `SessionId` and `ArtifactPath` are required.
+   * ## Request description
+   * Retrieves the metadata and body content of a single artifact by using `Params.SessionId` and `Params.ArtifactPath`. Both parameters are required.
+   * ## Before you begin
+   * If you do not have a session and an artifact, obtain them in the following order:
+   * 1. Call [CreateAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateAgentSession) to create a session and record the returned `JsonRpcResponse.Result.SessionId`.
+   * 2. Use the session ID to call [PromptAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/PromptAgentSession) to instruct the agent to generate an artifact. Use the ACS v3 signature when you call this streaming API operation.
+   * 3. After the artifact is generated, call [ListAgentSessionArtifacts](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgentSessionArtifacts) to list the artifacts in the session.
+   * 4. Pass the same session ID and the `JsonRpcResponse.Result.Artifacts[].ArtifactPath` returned in the list to this API operation. If you already have these two values, you can directly call this API operation.
    * 
    * @param request - GetAgentSessionArtifactMetaRequest
    * @returns GetAgentSessionArtifactMetaResponse
@@ -9787,15 +10593,77 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resumption using a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+   * Queries the active model, execution mode, and reasoning effort of a ready agent session.
    * 
    * @remarks
-   * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
-   * This API operation provides a read-only SSE subscription and does not submit questions. Use a GET request and maintain streaming reads. Do not read the response as a standard JSON object at once. For long-running tasks that may exceed the timeout of a single request, establish an independent event subscription before calling PromptAgentSession. After creating a session, set SessionCode to the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the built-in SSE of the Prompt stream is used to read the final state and business errors of the current turn.
-   * Events display messages, tool invoke, and execution progress. The establishment of a subscription connection, heartbeats, or an HTTP 200 status code does not indicate task completion. Determine task completion based on the actual final state events and the Prompt invoke results.
-   * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if the server has returned it. When subscribing for the first time without a cursor, omit these two parameters to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id to 0 attempts to replay from the starting point still in the cache, which does not mean the complete history can be retrieved. Retrieve the complete history by calling LoadAgentSession. Do not generate cursors or epochs yourself, or use local message sequence numbers as replacements.
-   * The event cache is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor is no longer available, restore the history by calling LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refreshing and exception recovery, and should not be called repeatedly to replace real-time event subscriptions. If the Prompt stream times out or disconnects before receiving the business final state, the result of the current turn is unknown, and you can continue to observe the progress through the Events stream. Avoid automatically resending the Prompt. Closing the Events subscription does not trigger CancelAgentSession.
-   * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session, and cannot be reused across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
+   * Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.
+   * 
+   * @param tmpReq - GetAgentSessionConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAgentSessionConfigResponse
+   */
+  async getAgentSessionConfigWithOptions(tmpReq: $_model.GetAgentSessionConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAgentSessionConfigResponse> {
+    tmpReq.validate();
+    let request = new $_model.GetAgentSessionConfigShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.params)) {
+      request.paramsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.params, "Params", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.id)) {
+      body["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.jsonrpc)) {
+      body["Jsonrpc"] = request.jsonrpc;
+    }
+
+    if (!$dara.isNull(request.paramsShrink)) {
+      body["Params"] = request.paramsShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAgentSessionConfig",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAgentSessionConfigResponse>(await this.callApi(params, req, runtime), new $_model.GetAgentSessionConfigResponse({}));
+  }
+
+  /**
+   * Queries the active model, execution mode, and reasoning effort of a ready agent session.
+   * 
+   * @remarks
+   * Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.
+   * 
+   * @param request - GetAgentSessionConfigRequest
+   * @returns GetAgentSessionConfigResponse
+   */
+  async getAgentSessionConfig(request: $_model.GetAgentSessionConfigRequest): Promise<$_model.GetAgentSessionConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getAgentSessionConfigWithOptions(request, runtime);
+  }
+
+  /**
+   * Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resuming via a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * 
+   * @remarks
+   * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * This API operation provides a read-only SSE subscription and does not submit prompts. Use the GET method and maintain streaming reads. Do not read the response as a single JSON object. When initiating direct HTTP requests, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`). For long-running tasks that may exceed a single request timeout, establish an independent event subscription before sending PromptAgentSession. After creating the session, populate SessionCode with the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the Prompt SSE stream provides the final state and business errors for the current turn.
+   * The Events stream displays messages, tool calls, and execution progress. Use the final-state events and the result of the Prompt call to determine whether the task has completed. A subscription connection, a heartbeat, and an HTTP 200 status code only indicate connection or response status.
+   * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if returned by the server. Omit both parameters during the initial subscription when no cursor is available to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id=0 attempts to replay from the starting point still in the cache, which does not guarantee retrieval of the complete history. Retrieve the complete history by using LoadAgentSession. Do not generate cursors or epochs, or use local message sequence numbers as replacements.
+   * Event caching is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor becomes unavailable, restore the history by using LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refresh and exception recovery. Do not call it repeatedly to replace real-time event subscriptions. If the Prompt times out or the stream disconnects before receiving the business final state, the result of the current turn is unknown. You can continue to monitor progress through Events. Avoid automatically resending the Prompt. Closing the Events subscription does not initiate CancelAgentSession.
+   * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session. Do not reuse them across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
    * 
    * @param request - GetAgentSessionEventsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9844,15 +10712,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resumption using a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+   * Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resuming via a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
    * 
    * @remarks
-   * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
-   * This API operation provides a read-only SSE subscription and does not submit questions. Use a GET request and maintain streaming reads. Do not read the response as a standard JSON object at once. For long-running tasks that may exceed the timeout of a single request, establish an independent event subscription before calling PromptAgentSession. After creating a session, set SessionCode to the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the built-in SSE of the Prompt stream is used to read the final state and business errors of the current turn.
-   * Events display messages, tool invoke, and execution progress. The establishment of a subscription connection, heartbeats, or an HTTP 200 status code does not indicate task completion. Determine task completion based on the actual final state events and the Prompt invoke results.
-   * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if the server has returned it. When subscribing for the first time without a cursor, omit these two parameters to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id to 0 attempts to replay from the starting point still in the cache, which does not mean the complete history can be retrieved. Retrieve the complete history by calling LoadAgentSession. Do not generate cursors or epochs yourself, or use local message sequence numbers as replacements.
-   * The event cache is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor is no longer available, restore the history by calling LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refreshing and exception recovery, and should not be called repeatedly to replace real-time event subscriptions. If the Prompt stream times out or disconnects before receiving the business final state, the result of the current turn is unknown, and you can continue to observe the progress through the Events stream. Avoid automatically resending the Prompt. Closing the Events subscription does not trigger CancelAgentSession.
-   * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session, and cannot be reused across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
+   * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * This API operation provides a read-only SSE subscription and does not submit prompts. Use the GET method and maintain streaming reads. Do not read the response as a single JSON object. When initiating direct HTTP requests, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`). For long-running tasks that may exceed a single request timeout, establish an independent event subscription before sending PromptAgentSession. After creating the session, populate SessionCode with the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the Prompt SSE stream provides the final state and business errors for the current turn.
+   * The Events stream displays messages, tool calls, and execution progress. Use the final-state events and the result of the Prompt call to determine whether the task has completed. A subscription connection, a heartbeat, and an HTTP 200 status code only indicate connection or response status.
+   * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if returned by the server. Omit both parameters during the initial subscription when no cursor is available to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id=0 attempts to replay from the starting point still in the cache, which does not guarantee retrieval of the complete history. Retrieve the complete history by using LoadAgentSession. Do not generate cursors or epochs, or use local message sequence numbers as replacements.
+   * Event caching is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor becomes unavailable, restore the history by using LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refresh and exception recovery. Do not call it repeatedly to replace real-time event subscriptions. If the Prompt times out or the stream disconnects before receiving the business final state, the result of the current turn is unknown. You can continue to monitor progress through Events. Avoid automatically resending the Prompt. Closing the Events subscription does not initiate CancelAgentSession.
+   * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session. Do not reuse them across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
    * 
    * @param request - GetAgentSessionEventsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9887,15 +10755,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resumption using a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+   * Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resuming via a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
    * 
    * @remarks
-   * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
-   * This API operation provides a read-only SSE subscription and does not submit questions. Use a GET request and maintain streaming reads. Do not read the response as a standard JSON object at once. For long-running tasks that may exceed the timeout of a single request, establish an independent event subscription before calling PromptAgentSession. After creating a session, set SessionCode to the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the built-in SSE of the Prompt stream is used to read the final state and business errors of the current turn.
-   * Events display messages, tool invoke, and execution progress. The establishment of a subscription connection, heartbeats, or an HTTP 200 status code does not indicate task completion. Determine task completion based on the actual final state events and the Prompt invoke results.
-   * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if the server has returned it. When subscribing for the first time without a cursor, omit these two parameters to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id to 0 attempts to replay from the starting point still in the cache, which does not mean the complete history can be retrieved. Retrieve the complete history by calling LoadAgentSession. Do not generate cursors or epochs yourself, or use local message sequence numbers as replacements.
-   * The event cache is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor is no longer available, restore the history by calling LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refreshing and exception recovery, and should not be called repeatedly to replace real-time event subscriptions. If the Prompt stream times out or disconnects before receiving the business final state, the result of the current turn is unknown, and you can continue to observe the progress through the Events stream. Avoid automatically resending the Prompt. Closing the Events subscription does not trigger CancelAgentSession.
-   * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session, and cannot be reused across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
+   * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * This API operation provides a read-only SSE subscription and does not submit prompts. Use the GET method and maintain streaming reads. Do not read the response as a single JSON object. When initiating direct HTTP requests, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`). For long-running tasks that may exceed a single request timeout, establish an independent event subscription before sending PromptAgentSession. After creating the session, populate SessionCode with the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the Prompt SSE stream provides the final state and business errors for the current turn.
+   * The Events stream displays messages, tool calls, and execution progress. Use the final-state events and the result of the Prompt call to determine whether the task has completed. A subscription connection, a heartbeat, and an HTTP 200 status code only indicate connection or response status.
+   * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if returned by the server. Omit both parameters during the initial subscription when no cursor is available to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id=0 attempts to replay from the starting point still in the cache, which does not guarantee retrieval of the complete history. Retrieve the complete history by using LoadAgentSession. Do not generate cursors or epochs, or use local message sequence numbers as replacements.
+   * Event caching is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor becomes unavailable, restore the history by using LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refresh and exception recovery. Do not call it repeatedly to replace real-time event subscriptions. If the Prompt times out or the stream disconnects before receiving the business final state, the result of the current turn is unknown. You can continue to monitor progress through Events. Avoid automatically resending the Prompt. Closing the Events subscription does not initiate CancelAgentSession.
+   * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session. Do not reuse them across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
    * 
    * @param request - GetAgentSessionEventsRequest
    * @returns GetAgentSessionEventsResponse
@@ -10064,6 +10932,9 @@ export default class Client extends OpenApi {
   /**
    * Queries the status of a batch table owner transfer task.
    * 
+   * @remarks
+   * Queries the progress of a batch table owner transfer task. First, prepare a DataWorks workspace and the MaxCompute tables. Then call SubmitBatchChangeTableOwner to submit the transfer and obtain the BatchId. Use the BatchId to poll this operation until the task reaches a terminal state.
+   * 
    * @param request - GetBatchChangeTableOwnerStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetBatchChangeTableOwnerStatusResponse
@@ -10095,6 +10966,9 @@ export default class Client extends OpenApi {
   /**
    * Queries the status of a batch table owner transfer task.
    * 
+   * @remarks
+   * Queries the progress of a batch table owner transfer task. First, prepare a DataWorks workspace and the MaxCompute tables. Then call SubmitBatchChangeTableOwner to submit the transfer and obtain the BatchId. Use the BatchId to poll this operation until the task reaches a terminal state.
+   * 
    * @param request - GetBatchChangeTableOwnerStatusRequest
    * @returns GetBatchChangeTableOwnerStatusResponse
    */
@@ -10104,7 +10978,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a business flow.
+   * Queries the details of a workflow.
    * 
    * @param request - GetBusinessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10143,7 +11017,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a business flow.
+   * Queries the details of a workflow.
    * 
    * @param request - GetBusinessRequest
    * @returns GetBusinessResponse
@@ -10157,7 +11031,7 @@ export default class Client extends OpenApi {
    * Retrieves the current configuration of a specified scheduling calendar.
    * 
    * @remarks
-   * DataWorks Enterprise Edition is required to use this API.
+   * DataWorks Enterprise Edition is required.
    * 
    * @param request - GetCalendarRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10191,7 +11065,7 @@ export default class Client extends OpenApi {
    * Retrieves the current configuration of a specified scheduling calendar.
    * 
    * @remarks
-   * DataWorks Enterprise Edition is required to use this API.
+   * DataWorks Enterprise Edition is required.
    * 
    * @param request - GetCalendarRequest
    * @returns GetCalendarResponse
@@ -10490,12 +11364,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the user mappings for compute resources, supporting EMR and Serverless Spark resource types.
+   * Queries the user mappings for compute resources. EMR and Serverless Spark resources are supported.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * 1. You must purchase DataWorks Basic Edition or higher to use this operation.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
-   * - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
+   *    - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
    * 
    * @param request - GetComputeResourceAuthUserMappingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10530,12 +11404,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the user mappings for compute resources, supporting EMR and Serverless Spark resource types.
+   * Queries the user mappings for compute resources. EMR and Serverless Spark resources are supported.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * 1. You must purchase DataWorks Basic Edition or higher to use this operation.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
-   * - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
+   *    - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
    * 
    * @param request - GetComputeResourceAuthUserMappingsRequest
    * @returns GetComputeResourceAuthUserMappingsResponse
@@ -10669,10 +11543,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the result of asynchronously creating a workflow instance.
+   * Queries the results of asynchronously creating workflow instances.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * DataWorks Basic Edition or higher is required to use this operation.
    * 
    * @param request - GetCreateWorkflowInstancesResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10699,10 +11573,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the result of asynchronously creating a workflow instance.
+   * Queries the results of asynchronously creating workflow instances.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * DataWorks Basic Edition or higher is required to use this operation.
    * 
    * @param request - GetCreateWorkflowInstancesResultRequest
    * @returns GetCreateWorkflowInstancesResultResponse
@@ -10710,6 +11584,98 @@ export default class Client extends OpenApi {
   async getCreateWorkflowInstancesResult(request: $_model.GetCreateWorkflowInstancesResultRequest): Promise<$_model.GetCreateWorkflowInstancesResultResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getCreateWorkflowInstancesResultWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries an export run for a cross-cloud deployment package.
+   * 
+   * @param request - GetCrossCloudExportPipelineRunRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetCrossCloudExportPipelineRunResponse
+   */
+  async getCrossCloudExportPipelineRunWithOptions(request: $_model.GetCrossCloudExportPipelineRunRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetCrossCloudExportPipelineRunResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.exportPipelineRunId)) {
+      body["ExportPipelineRunId"] = request.exportPipelineRunId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetCrossCloudExportPipelineRun",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetCrossCloudExportPipelineRunResponse>(await this.callApi(params, req, runtime), new $_model.GetCrossCloudExportPipelineRunResponse({}));
+  }
+
+  /**
+   * Queries an export run for a cross-cloud deployment package.
+   * 
+   * @param request - GetCrossCloudExportPipelineRunRequest
+   * @returns GetCrossCloudExportPipelineRunResponse
+   */
+  async getCrossCloudExportPipelineRun(request: $_model.GetCrossCloudExportPipelineRunRequest): Promise<$_model.GetCrossCloudExportPipelineRunResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getCrossCloudExportPipelineRunWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the import pipeline run for a cross-cloud deployment package.
+   * 
+   * @param request - GetCrossCloudImportPipelineRunRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetCrossCloudImportPipelineRunResponse
+   */
+  async getCrossCloudImportPipelineRunWithOptions(request: $_model.GetCrossCloudImportPipelineRunRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetCrossCloudImportPipelineRunResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.importPipelineRunId)) {
+      body["ImportPipelineRunId"] = request.importPipelineRunId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetCrossCloudImportPipelineRun",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetCrossCloudImportPipelineRunResponse>(await this.callApi(params, req, runtime), new $_model.GetCrossCloudImportPipelineRunResponse({}));
+  }
+
+  /**
+   * Queries the import pipeline run for a cross-cloud deployment package.
+   * 
+   * @param request - GetCrossCloudImportPipelineRunRequest
+   * @returns GetCrossCloudImportPipelineRunResponse
+   */
+  async getCrossCloudImportPipelineRun(request: $_model.GetCrossCloudImportPipelineRunRequest): Promise<$_model.GetCrossCloudImportPipelineRunResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getCrossCloudImportPipelineRunWithOptions(request, runtime);
   }
 
   /**
@@ -10801,10 +11767,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a data integration task.
+   * Queries a data integration task.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - GetDIJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10831,10 +11797,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a data integration task.
+   * Queries a data integration task.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - GetDIJobRequest
    * @returns GetDIJobResponse
@@ -10848,7 +11814,7 @@ export default class Client extends OpenApi {
    * Retrieves the logs of a data integration task.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - GetDIJobLogRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10878,7 +11844,7 @@ export default class Client extends OpenApi {
    * Retrieves the logs of a data integration task.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - GetDIJobLogRequest
    * @returns GetDIJobLogResponse
@@ -10889,10 +11855,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a data quality alert rule by rule ID.
+   * Queries the details of a data quality alert rule by alert rule ID.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - GetDataQualityAlertRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10923,10 +11889,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a data quality alert rule by rule ID.
+   * Queries the details of a data quality alert rule by alert rule ID.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - GetDataQualityAlertRuleRequest
    * @returns GetDataQualityAlertRuleResponse
@@ -11133,10 +12099,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets data quality monitoring details.
+   * Retrieves the details of a data quality scan.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - GetDataQualityScanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11167,10 +12133,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets data quality monitoring details.
+   * Retrieves the details of a data quality scan.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - GetDataQualityScanRequest
    * @returns GetDataQualityScanResponse
@@ -11181,10 +12147,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a data quality monitoring run instance.
+   * Queries the details of a specified data quality scan run.
    * 
    * @remarks
-   * DataWorks Basic Edition or higher is required.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
    * 
    * @param request - GetDataQualityScanRunRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11215,10 +12181,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a data quality monitoring run instance.
+   * Queries the details of a specified data quality scan run.
    * 
    * @remarks
-   * DataWorks Basic Edition or higher is required.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
    * 
    * @param request - GetDataQualityScanRunRequest
    * @returns GetDataQualityScanRunResponse
@@ -11232,7 +12198,7 @@ export default class Client extends OpenApi {
    * Queries the log content of a specified data quality monitoring task instance.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this API.
    * 
    * @param request - GetDataQualityScanRunLogRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11270,7 +12236,7 @@ export default class Client extends OpenApi {
    * Queries the log content of a specified data quality monitoring task instance.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this API.
    * 
    * @param request - GetDataQualityScanRunLogRequest
    * @returns GetDataQualityScanRunLogResponse
@@ -11281,10 +12247,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a data quality rule template by template ID.
+   * Queries the details of a specified data quality rule template by ID.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - GetDataQualityTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11315,10 +12281,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a data quality rule template by template ID.
+   * Queries the details of a specified data quality rule template by ID.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - GetDataQualityTemplateRequest
    * @returns GetDataQualityTemplateResponse
@@ -11329,12 +12295,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a specified data source by data source ID.
+   * Queries a specified data source by its ID.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
-   * - Tenant Owner, Workspace Administrator, Deployment, Developer, Project Owner, or O&M Engineer
+   * - tenant owner, workspace administrator, deployer, developer, project owner, or operator.
    * 
    * @param request - GetDataSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11361,12 +12327,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a specified data source by data source ID.
+   * Queries a specified data source by its ID.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
-   * - Tenant Owner, Workspace Administrator, Deployment, Developer, Project Owner, or O&M Engineer
+   * - tenant owner, workspace administrator, deployer, developer, project owner, or operator.
    * 
    * @param request - GetDataSourceRequest
    * @returns GetDataSourceResponse
@@ -11507,6 +12473,10 @@ export default class Client extends OpenApi {
   /**
    * Retrieves the details of a deployment package.
    * 
+   * @remarks
+   * ## Invocation prerequisites and common errors
+   * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+   * 
    * @param request - GetDeploymentPackageRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetDeploymentPackageResponse
@@ -11545,6 +12515,10 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves the details of a deployment package.
+   * 
+   * @remarks
+   * ## Invocation prerequisites and common errors
+   * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
    * 
    * @param request - GetDeploymentPackageRequest
    * @returns GetDeploymentPackageResponse
@@ -11663,7 +12637,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about a folder.
+   * Retrieves the details of a folder.
    * 
    * @param request - GetFolderRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11706,7 +12680,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about a folder.
+   * Retrieves the details of a folder.
    * 
    * @param request - GetFolderRequest
    * @returns GetFolderResponse
@@ -11755,7 +12729,157 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the data snapshot of an extension point based on the ID of a message in DataWorks OpenEvent when the related extension point event is triggered.
+   * Retrieves a merge request.
+   * 
+   * @param request - GetGitMergeRequestRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetGitMergeRequestResponse
+   */
+  async getGitMergeRequestWithOptions(request: $_model.GetGitMergeRequestRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetGitMergeRequestResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.gitRepositoryId)) {
+      query["GitRepositoryId"] = request.gitRepositoryId;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetGitMergeRequest",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetGitMergeRequestResponse>(await this.callApi(params, req, runtime), new $_model.GetGitMergeRequestResponse({}));
+  }
+
+  /**
+   * Retrieves a merge request.
+   * 
+   * @param request - GetGitMergeRequestRequest
+   * @returns GetGitMergeRequestResponse
+   */
+  async getGitMergeRequest(request: $_model.GetGitMergeRequestRequest): Promise<$_model.GetGitMergeRequestResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getGitMergeRequestWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves the code repository configuration.
+   * 
+   * @param request - GetGitRepositoryRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetGitRepositoryResponse
+   */
+  async getGitRepositoryWithOptions(request: $_model.GetGitRepositoryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetGitRepositoryResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetGitRepository",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetGitRepositoryResponse>(await this.callApi(params, req, runtime), new $_model.GetGitRepositoryResponse({}));
+  }
+
+  /**
+   * Retrieves the code repository configuration.
+   * 
+   * @param request - GetGitRepositoryRequest
+   * @returns GetGitRepositoryResponse
+   */
+  async getGitRepository(request: $_model.GetGitRepositoryRequest): Promise<$_model.GetGitRepositoryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getGitRepositoryWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves the code synchronization logs.
+   * 
+   * @param request - GetGitRepositoryLogRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetGitRepositoryLogResponse
+   */
+  async getGitRepositoryLogWithOptions(request: $_model.GetGitRepositoryLogRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetGitRepositoryLogResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.gitRepositoryId)) {
+      query["GitRepositoryId"] = request.gitRepositoryId;
+    }
+
+    if (!$dara.isNull(request.length)) {
+      query["Length"] = request.length;
+    }
+
+    if (!$dara.isNull(request.offset)) {
+      query["Offset"] = request.offset;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetGitRepositoryLog",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetGitRepositoryLogResponse>(await this.callApi(params, req, runtime), new $_model.GetGitRepositoryLogResponse({}));
+  }
+
+  /**
+   * Retrieves the code synchronization logs.
+   * 
+   * @param request - GetGitRepositoryLogRequest
+   * @returns GetGitRepositoryLogResponse
+   */
+  async getGitRepositoryLog(request: $_model.GetGitRepositoryLogRequest): Promise<$_model.GetGitRepositoryLogResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getGitRepositoryLogWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves the data snapshot captured when an extension point event was triggered. Use the ID of the DataWorks event message to retrieve the snapshot.
    * 
    * @param request - GetIDEEventDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11790,7 +12914,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the data snapshot of an extension point based on the ID of a message in DataWorks OpenEvent when the related extension point event is triggered.
+   * Retrieves the data snapshot captured when an extension point event was triggered. Use the ID of the DataWorks event message to retrieve the snapshot.
    * 
    * @param request - GetIDEEventDetailRequest
    * @returns GetIDEEventDetailResponse
@@ -11855,11 +12979,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of the image test result.
+   * Retrieves the details of image test results.
    * 
    * @remarks
    * 1. DataWorks Basic Edition or higher is required.
-   * 2. **Ensure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+   * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
    * 
    * @param request - GetImageTestResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11894,11 +13018,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of the image test result.
+   * Retrieves the details of image test results.
    * 
    * @remarks
    * 1. DataWorks Basic Edition or higher is required.
-   * 2. **Ensure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+   * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
    * 
    * @param request - GetImageTestResultRequest
    * @returns GetImageTestResultResponse
@@ -11947,7 +13071,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about a specified knowledge base and the current caller’s access role.
+   * Retrieves the information of a specified knowledge base and the access role of the current caller.
    * 
    * @remarks
    * Retrieves a knowledge base. The tenant and caller identities are determined by the POP authentication context.
@@ -11981,7 +13105,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about a specified knowledge base and the current caller’s access role.
+   * Retrieves the information of a specified knowledge base and the access role of the current caller.
    * 
    * @remarks
    * Retrieves a knowledge base. The tenant and caller identities are determined by the POP authentication context.
@@ -11998,7 +13122,7 @@ export default class Client extends OpenApi {
    * Retrieves the current configuration of a specified knowledge base build task.
    * 
    * @remarks
-   * Reads a knowledge base build task or instance. The tenant and caller identity are determined by the POP authentication context.
+   * Retrieves a knowledge base build task or instance. The tenant and caller identities are determined by the POP authentication context.
    * 
    * @param request - GetKnowledgeBaseBuildTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12036,7 +13160,7 @@ export default class Client extends OpenApi {
    * Retrieves the current configuration of a specified knowledge base build task.
    * 
    * @remarks
-   * Reads a knowledge base build task or instance. The tenant and caller identity are determined by the POP authentication context.
+   * Retrieves a knowledge base build task or instance. The tenant and caller identities are determined by the POP authentication context.
    * 
    * @param request - GetKnowledgeBaseBuildTaskRequest
    * @returns GetKnowledgeBaseBuildTaskResponse
@@ -12047,7 +13171,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the execution status, input and configuration snapshots, and failure details for a build.
+   * Retrieves the running status, input and configuration snapshots, and failure information of a build.
    * 
    * @remarks
    * Retrieves a knowledge base build task or instance. The tenant and caller identities are determined by the POP authentication context.
@@ -12085,7 +13209,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the execution status, input and configuration snapshots, and failure details for a build.
+   * Retrieves the running status, input and configuration snapshots, and failure information of a build.
    * 
    * @remarks
    * Retrieves a knowledge base build task or instance. The tenant and caller identities are determined by the POP authentication context.
@@ -12099,10 +13223,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the original artifact information and temporary download URL of a successful build.
+   * Retrieves the original artifact information and temporary download URL for a successful build.
    * 
    * @remarks
-   * Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not included in the TGZ result of this API.
+   * Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not part of the TGZ result returned by this API.
    * 
    * @param request - GetKnowledgeBaseBuildTaskResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12137,10 +13261,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the original artifact information and temporary download URL of a successful build.
+   * Retrieves the original artifact information and temporary download URL for a successful build.
    * 
    * @remarks
-   * Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not included in the TGZ result of this API.
+   * Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not part of the TGZ result returned by this API.
    * 
    * @param request - GetKnowledgeBaseBuildTaskResultRequest
    * @returns GetKnowledgeBaseBuildTaskResultResponse
@@ -12154,7 +13278,7 @@ export default class Client extends OpenApi {
    * Retrieves the current content and available download URLs of a document or semantic model.
    * 
    * @remarks
-   * Retrieves a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+   * Retrieves a knowledge object. The tenant and caller identity are determined by the POP authentication context.
    * 
    * @param request - GetKnowledgeObjectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12196,7 +13320,7 @@ export default class Client extends OpenApi {
    * Retrieves the current content and available download URLs of a document or semantic model.
    * 
    * @remarks
-   * Retrieves a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+   * Retrieves a knowledge object. The tenant and caller identity are determined by the POP authentication context.
    * 
    * @param request - GetKnowledgeObjectRequest
    * @returns GetKnowledgeObjectResponse
@@ -12274,7 +13398,7 @@ export default class Client extends OpenApi {
    * Retrieves the current configuration of a knowledge source without returning connector credentials.
    * 
    * @remarks
-   * Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
    * 
    * @param request - GetKnowledgeSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12312,7 +13436,7 @@ export default class Client extends OpenApi {
    * Retrieves the current configuration of a knowledge source without returning connector credentials.
    * 
    * @remarks
-   * Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
    * 
    * @param request - GetKnowledgeSourceRequest
    * @returns GetKnowledgeSourceResponse
@@ -12633,10 +13757,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets the details of a parameter by its ID.
+   * Retrieves the details of a parameter by ID.
    * 
    * @remarks
-   * This operation is available only in DataWorks Professional Edition or later.
+   * DataWorks Professional Edition or higher is required.
    * 
    * @param request - GetParameterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12667,10 +13791,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets the details of a parameter by its ID.
+   * Retrieves the details of a parameter by ID.
    * 
    * @remarks
-   * This operation is available only in DataWorks Professional Edition or later.
+   * DataWorks Professional Edition or higher is required.
    * 
    * @param request - GetParameterRequest
    * @returns GetParameterResponse
@@ -12830,8 +13954,13 @@ export default class Client extends OpenApi {
    * Retrieves details for a specified approval process instance, including its approval nodes and task list.
    * 
    * @remarks
-   * ## Request
-   * This API is used to monitor and manage the status of an approval process. By providing the approval process instance ID, you can query for related information, such as the approval process definition, current approval nodes, and the tasks on each node.
+   * ## Request description
+   * By providing the approval process instance ID, you can query all related information about the instance, such as the approval process definition, approval nodes in the current state, and details of approval tasks on each node. This API operation is primarily used to monitor and manage the status of approval processes.
+   * ## Before you begin
+   * Before calling this API operation, you must activate DataWorks and have the permissions to view the target approval ticket. If the approval ticket involves a workspace, make sure that the calling account has been added to the corresponding workspace.
+   * You can obtain the `ProcessInstanceId` required for this API operation from the following sources:
+   * - After submitting a resource permission application, you can obtain the approval process instance ID from `Data[]` in the response of [ApplyResourceAccessPermission](https://api.aliyun.com/document/dataworks-public/2024-05-18/ApplyResourceAccessPermission).
+   * - When querying existing approval tickets, you can use [ListMyApplications](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyApplications), [ListMyRelatedApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyRelatedApprovals), or [ListPendingApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListPendingApprovals) and extract `Data.Data[].ProcessInstanceId` from the list items. When querying the list, you must pass in `DefSchema` and `ResourceType`.
    * 
    * @param request - GetProcessInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12865,8 +13994,13 @@ export default class Client extends OpenApi {
    * Retrieves details for a specified approval process instance, including its approval nodes and task list.
    * 
    * @remarks
-   * ## Request
-   * This API is used to monitor and manage the status of an approval process. By providing the approval process instance ID, you can query for related information, such as the approval process definition, current approval nodes, and the tasks on each node.
+   * ## Request description
+   * By providing the approval process instance ID, you can query all related information about the instance, such as the approval process definition, approval nodes in the current state, and details of approval tasks on each node. This API operation is primarily used to monitor and manage the status of approval processes.
+   * ## Before you begin
+   * Before calling this API operation, you must activate DataWorks and have the permissions to view the target approval ticket. If the approval ticket involves a workspace, make sure that the calling account has been added to the corresponding workspace.
+   * You can obtain the `ProcessInstanceId` required for this API operation from the following sources:
+   * - After submitting a resource permission application, you can obtain the approval process instance ID from `Data[]` in the response of [ApplyResourceAccessPermission](https://api.aliyun.com/document/dataworks-public/2024-05-18/ApplyResourceAccessPermission).
+   * - When querying existing approval tickets, you can use [ListMyApplications](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyApplications), [ListMyRelatedApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyRelatedApprovals), or [ListPendingApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListPendingApprovals) and extract `Data.Data[].ProcessInstanceId` from the list items. When querying the list, you must pass in `DefSchema` and `ResourceType`.
    * 
    * @param request - GetProcessInstanceRequest
    * @returns GetProcessInstanceResponse
@@ -12880,7 +14014,7 @@ export default class Client extends OpenApi {
    * Queries the details of a DataWorks workspace.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - GetProjectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12910,7 +14044,7 @@ export default class Client extends OpenApi {
    * Queries the details of a DataWorks workspace.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - GetProjectRequest
    * @returns GetProjectResponse
@@ -12924,7 +14058,7 @@ export default class Client extends OpenApi {
    * Queries the details of a workspace member.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - GetProjectMemberRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12962,7 +14096,7 @@ export default class Client extends OpenApi {
    * Queries the details of a workspace member.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - GetProjectMemberRequest
    * @returns GetProjectMemberResponse
@@ -13025,7 +14159,63 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query the result of an asynchronous rerun workflow instance
+   * Queries the reference file and its upload status.
+   * 
+   * @remarks
+   * Queries the metadata and upload status of a reference file. If the file content exists, returns a temporary HTTPS download URL valid for 5 minutes.
+   * 
+   * @param request - GetReferenceFileRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetReferenceFileResponse
+   */
+  async getReferenceFileWithOptions(request: $_model.GetReferenceFileRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetReferenceFileResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.fileName)) {
+      query["FileName"] = request.fileName;
+    }
+
+    if (!$dara.isNull(request.objectId)) {
+      query["ObjectId"] = request.objectId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetReferenceFile",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetReferenceFileResponse>(await this.callApi(params, req, runtime), new $_model.GetReferenceFileResponse({}));
+  }
+
+  /**
+   * Queries the reference file and its upload status.
+   * 
+   * @remarks
+   * Queries the metadata and upload status of a reference file. If the file content exists, returns a temporary HTTPS download URL valid for 5 minutes.
+   * 
+   * @param request - GetReferenceFileRequest
+   * @returns GetReferenceFileResponse
+   */
+  async getReferenceFile(request: $_model.GetReferenceFileRequest): Promise<$_model.GetReferenceFileResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getReferenceFileWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the result of an asynchronous workflow instance rerun operation.
    * 
    * @param request - GetRerunWorkflowInstancesResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13056,7 +14246,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query the result of an asynchronous rerun workflow instance
+   * Queries the result of an asynchronous workflow instance rerun operation.
    * 
    * @param request - GetRerunWorkflowInstancesResultRequest
    * @returns GetRerunWorkflowInstancesResultResponse
@@ -13299,13 +14489,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Scenarios
-   * Queries the detailed status and runtime information of a semantic job run on the executor side. This is used to poll execution progress or troubleshoot run failures.
-   * ## Procedure
+   * Queries the detailed status and runtime information of a specific semantic job run on the executor side to poll the execution progress or troubleshoot run failures.
+   * ## Call procedure
    * 1. Call `RunSemanticJob` or `ListSemanticJobRuns` to obtain the `ExecutorJobId`.
    * 2. Use the `ProjectId` returned by the job definition as the `ProjectId` for this operation.
-   * 3. Determine the current status based on the executor details in `Data`. If the job is still running, continue polling this operation.
+   * 3. Determine the current status based on the executor details in `Data`. If the job is still running, you can continue to poll this operation.
    * ## Related operations
-   * To retrieve logs, call `GetSemanticJobLog`. To stop a run, call `KillSemanticJob`.
+   * Call `GetSemanticJobLog` to retrieve logs. Call `KillSemanticJob` to stop the run.
    * 
    * @param request - GetSemanticJobDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13344,13 +14534,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Scenarios
-   * Queries the detailed status and runtime information of a semantic job run on the executor side. This is used to poll execution progress or troubleshoot run failures.
-   * ## Procedure
+   * Queries the detailed status and runtime information of a specific semantic job run on the executor side to poll the execution progress or troubleshoot run failures.
+   * ## Call procedure
    * 1. Call `RunSemanticJob` or `ListSemanticJobRuns` to obtain the `ExecutorJobId`.
    * 2. Use the `ProjectId` returned by the job definition as the `ProjectId` for this operation.
-   * 3. Determine the current status based on the executor details in `Data`. If the job is still running, continue polling this operation.
+   * 3. Determine the current status based on the executor details in `Data`. If the job is still running, you can continue to poll this operation.
    * ## Related operations
-   * To retrieve logs, call `GetSemanticJobLog`. To stop a run, call `KillSemanticJob`.
+   * Call `GetSemanticJobLog` to retrieve logs. Call `KillSemanticJob` to stop the run.
    * 
    * @param request - GetSemanticJobDetailRequest
    * @returns GetSemanticJobDetailResponse
@@ -13430,7 +14620,7 @@ export default class Client extends OpenApi {
    * Queries the details of a specified personal development environment instance.
    * 
    * @remarks
-   * Queries the basic information, running status, image, network, dataset, and credential configurations of a specified personal development environment (ServerIDE) instance.
+   * Queries the basic information, running status, image, network, datasets, and credential configurations of a specified personal development environment (ServerIDE) instance.
    * 
    * @param request - GetServerIdeInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13464,7 +14654,7 @@ export default class Client extends OpenApi {
    * Queries the details of a specified personal development environment instance.
    * 
    * @remarks
-   * Queries the basic information, running status, image, network, dataset, and credential configurations of a specified personal development environment (ServerIDE) instance.
+   * Queries the basic information, running status, image, network, datasets, and credential configurations of a specified personal development environment (ServerIDE) instance.
    * 
    * @param request - GetServerIdeInstanceRequest
    * @returns GetServerIdeInstanceResponse
@@ -13475,13 +14665,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a specified Skill by name, including the body of the SKILL.md file and the bundle\\"s download link.
+   * Retrieves the details of a single skill by name, including the SKILL.md body and the bundle download URL.
    * 
    * @remarks
-   * ## Overview
-   * - **request parameters**: The name of the target Skill.
-   * - **response parameters**: The details of the Skill, including its name, description, creator ID, modifier ID, visibility level, visibility scope, the body of the SKILL.md file, a temporary download link for bundle.zip (which requires no authentication and will expire), the creation time, and the last modified time.
-   * - **Note**: The `BundleUrl` is a temporary download link. Once the link expires, you must call this operation again to get a new one.
+   * ## Request description
+   * - **Request parameters**: The name of the skill to retrieve is required.
+   * - **Response parameters**: Returns the details of the skill, including the name, description, creator ID, last modifier ID, visibility level and scope, SKILL.md body, temporary download URL for bundle.zip (no additional authentication is required, but the URL has an expiration time), creation time, and last modification time.
+   * - **Precautions**: BundleUrl is a temporary download URL. If the URL expires, you must call this operation again to obtain a new URL.
    * 
    * @param request - GetSkillRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13512,13 +14702,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a specified Skill by name, including the body of the SKILL.md file and the bundle\\"s download link.
+   * Retrieves the details of a single skill by name, including the SKILL.md body and the bundle download URL.
    * 
    * @remarks
-   * ## Overview
-   * - **request parameters**: The name of the target Skill.
-   * - **response parameters**: The details of the Skill, including its name, description, creator ID, modifier ID, visibility level, visibility scope, the body of the SKILL.md file, a temporary download link for bundle.zip (which requires no authentication and will expire), the creation time, and the last modified time.
-   * - **Note**: The `BundleUrl` is a temporary download link. Once the link expires, you must call this operation again to get a new one.
+   * ## Request description
+   * - **Request parameters**: The name of the skill to retrieve is required.
+   * - **Response parameters**: Returns the details of the skill, including the name, description, creator ID, last modifier ID, visibility level and scope, SKILL.md body, temporary download URL for bundle.zip (no additional authentication is required, but the URL has an expiration time), creation time, and last modification time.
+   * - **Precautions**: BundleUrl is a temporary download URL. If the URL expires, you must call this operation again to obtain a new URL.
    * 
    * @param request - GetSkillRequest
    * @returns GetSkillResponse
@@ -13615,10 +14805,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about a task.
+   * Retrieves the details of a specified task.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - GetTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13645,10 +14835,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about a task.
+   * Retrieves the details of a specified task.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - GetTaskRequest
    * @returns GetTaskResponse
@@ -13662,7 +14852,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a specified task instance.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this feature.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - GetTaskInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13692,7 +14882,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a specified task instance.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this feature.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - GetTaskInstanceRequest
    * @returns GetTaskInstanceResponse
@@ -13703,10 +14893,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the run log generated during a specific run of an instance.
+   * Retrieves the runtime log of a specific run for a specified task instance.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * This operation requires DataWorks Basic Edition or higher.
    * 
    * @param request - GetTaskInstanceLogRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13733,10 +14923,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the run log generated during a specific run of an instance.
+   * Retrieves the runtime log of a specific run for a specified task instance.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * This operation requires DataWorks Basic Edition or higher.
    * 
    * @param request - GetTaskInstanceLogRequest
    * @returns GetTaskInstanceLogResponse
@@ -13747,10 +14937,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the result of asynchronously creating a workflow instance.
+   * Queries the result of an asynchronous task update.
    * 
    * @remarks
-   * DataWorks Basic Edition or a more advanced edition is required.
+   * This operation requires DataWorks Basic Edition or a higher edition.
    * 
    * @param request - GetUpdateTaskResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13781,10 +14971,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the result of asynchronously creating a workflow instance.
+   * Queries the result of an asynchronous task update.
    * 
    * @remarks
-   * DataWorks Basic Edition or a more advanced edition is required.
+   * This operation requires DataWorks Basic Edition or a higher edition.
    * 
    * @param request - GetUpdateTaskResultRequest
    * @returns GetUpdateTaskResultResponse
@@ -13798,7 +14988,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a specified workflow.
    * 
    * @remarks
-   * DataWorks Basic Edition or higher is required to use this feature.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - GetWorkflowRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13828,7 +15018,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a specified workflow.
    * 
    * @remarks
-   * DataWorks Basic Edition or higher is required to use this feature.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - GetWorkflowRequest
    * @returns GetWorkflowResponse
@@ -13877,10 +15067,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about a workflow instance.
+   * Retrieves the details of a specified workflow instance.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * This feature requires DataWorks Basic Edition or higher. Before calling this operation, call ListWorkflowInstances with ProjectId and BizDate to obtain the workflow instance ID. You can query ProjectId by calling ListProjects.
    * 
    * @param request - GetWorkflowInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13907,10 +15097,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about a workflow instance.
+   * Retrieves the details of a specified workflow instance.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * This feature requires DataWorks Basic Edition or higher. Before calling this operation, call ListWorkflowInstances with ProjectId and BizDate to obtain the workflow instance ID. You can query ProjectId by calling ListProjects.
    * 
    * @param request - GetWorkflowInstanceRequest
    * @returns GetWorkflowInstanceResponse
@@ -13921,7 +15111,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Grants a specified user retrieval access to a knowledge base.
+   * Grants knowledge base retrieval permissions to a specified user.
    * 
    * @remarks
    * Grants retrieval permissions to a user. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
@@ -13963,7 +15153,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Grants a specified user retrieval access to a knowledge base.
+   * Grants knowledge base retrieval permissions to a specified user.
    * 
    * @remarks
    * Grants retrieval permissions to a user. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
@@ -13977,10 +15167,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Assigns roles to members in a workspace.
+   * Grants workspace roles to a workspace member.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param tmpReq - GrantMemberProjectRolesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14025,10 +15215,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Assigns roles to members in a workspace.
+   * Grants workspace roles to a workspace member.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - GrantMemberProjectRolesRequest
    * @returns GrantMemberProjectRolesResponse
@@ -14042,8 +15232,29 @@ export default class Client extends OpenApi {
    * Imports a certificate file.
    * 
    * @remarks
-   * 1. This feature requires DataWorks Basic Edition or a higher edition.
-   * 2. You must be assigned one of the following roles in the DataWorks project: Tenant Owner, Space Administrator, Project Owner, or O&amp;M.
+   * 1. You must purchase DataWorks Basic Edition or higher to use this feature.
+   * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+   * ## Java SDK file upload example
+   * Pass the `client` initialized for the target region. Before you call the operation, replace `0L` in the example with the ID of the DataWorks workspace where you want to import the certificate, and update the local certificate file path `ca.crt` as needed. This method does not require an OSS bucket or a public download URL.
+   * ```java
+   * import com.aliyun.dataworks_public20240518.Client;
+   * import com.aliyun.dataworks_public20240518.models.ImportCertificateAdvanceRequest;
+   * import com.aliyun.teautil.models.RuntimeOptions;
+   * import java.io.InputStream;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * public final class ImportCertificateExample {
+   *     public static void importLocalCertificate(Client client) throws Exception {
+   *         try (InputStream file = Files.newInputStream(Paths.get("ca.crt"))) {
+   *             ImportCertificateAdvanceRequest request = new ImportCertificateAdvanceRequest()
+   *                 .setProjectId(0L) // Replace with your DataWorks workspace ID
+   *                 .setName("ca.crt")
+   *                 .setCertificateFileObject(file);
+   *             client.importCertificateAdvance(request, new RuntimeOptions());
+   *         }
+   *     }
+   * }
+   * ```
    * 
    * @param request - ImportCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14089,8 +15300,29 @@ export default class Client extends OpenApi {
    * Imports a certificate file.
    * 
    * @remarks
-   * 1. This feature requires DataWorks Basic Edition or a higher edition.
-   * 2. You must be assigned one of the following roles in the DataWorks project: Tenant Owner, Space Administrator, Project Owner, or O&amp;M.
+   * 1. You must purchase DataWorks Basic Edition or higher to use this feature.
+   * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+   * ## Java SDK file upload example
+   * Pass the `client` initialized for the target region. Before you call the operation, replace `0L` in the example with the ID of the DataWorks workspace where you want to import the certificate, and update the local certificate file path `ca.crt` as needed. This method does not require an OSS bucket or a public download URL.
+   * ```java
+   * import com.aliyun.dataworks_public20240518.Client;
+   * import com.aliyun.dataworks_public20240518.models.ImportCertificateAdvanceRequest;
+   * import com.aliyun.teautil.models.RuntimeOptions;
+   * import java.io.InputStream;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * public final class ImportCertificateExample {
+   *     public static void importLocalCertificate(Client client) throws Exception {
+   *         try (InputStream file = Files.newInputStream(Paths.get("ca.crt"))) {
+   *             ImportCertificateAdvanceRequest request = new ImportCertificateAdvanceRequest()
+   *                 .setProjectId(0L) // Replace with your DataWorks workspace ID
+   *                 .setName("ca.crt")
+   *                 .setCertificateFileObject(file);
+   *             client.importCertificateAdvance(request, new RuntimeOptions());
+   *         }
+   *     }
+   * }
+   * ```
    * 
    * @param request - ImportCertificateRequest
    * @returns ImportCertificateResponse
@@ -14170,7 +15402,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -14178,7 +15410,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       importCertificateReq.certificateFile = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -14314,6 +15546,58 @@ export default class Client extends OpenApi {
   async killSemanticJob(request: $_model.KillSemanticJobRequest): Promise<$_model.KillSemanticJobResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.killSemanticJobWithOptions(request, runtime);
+  }
+
+  /**
+   * Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.
+   * 
+   * @remarks
+   * Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.
+   * 
+   * @param request - ListAgentModelsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAgentModelsResponse
+   */
+  async listAgentModelsWithOptions(request: $_model.ListAgentModelsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAgentModelsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      body["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      body["NextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAgentModels",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAgentModelsResponse>(await this.callApi(params, req, runtime), new $_model.ListAgentModelsResponse({}));
+  }
+
+  /**
+   * Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.
+   * 
+   * @remarks
+   * Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.
+   * 
+   * @param request - ListAgentModelsRequest
+   * @returns ListAgentModelsResponse
+   */
+  async listAgentModels(request: $_model.ListAgentModelsRequest): Promise<$_model.ListAgentModelsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listAgentModelsWithOptions(request, runtime);
   }
 
   /**
@@ -14521,7 +15805,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of custom monitoring alert rules.
+   * Retrieves a paginated list of custom monitoring alert rules.
    * 
    * @param tmpReq - ListAlertRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14586,7 +15870,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of custom monitoring alert rules.
+   * Retrieves a paginated list of custom monitoring alert rules.
    * 
    * @param request - ListAlertRulesRequest
    * @returns ListAlertRulesResponse
@@ -14598,6 +15882,10 @@ export default class Client extends OpenApi {
 
   /**
    * Queries a list of workflows.
+   * 
+   * @remarks
+   * ## Prerequisites and common errors
+   * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
    * 
    * @param request - ListBusinessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14646,6 +15934,10 @@ export default class Client extends OpenApi {
   /**
    * Queries a list of workflows.
    * 
+   * @remarks
+   * ## Prerequisites and common errors
+   * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+   * 
    * @param request - ListBusinessRequest
    * @returns ListBusinessResponse
    */
@@ -14658,7 +15950,7 @@ export default class Client extends OpenApi {
    * Queries the versions of a specified scheduling calendar.
    * 
    * @remarks
-   * DataWorks Enterprise Edition is required.
+   * DataWorks Enterprise Edition is required. Before calling this operation, you must create a scheduling calendar by calling CreateCalendar, or query existing calendars and obtain the calendar ID by calling ListCalendars.
    * 
    * @param request - ListCalendarVersionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14700,7 +15992,7 @@ export default class Client extends OpenApi {
    * Queries the versions of a specified scheduling calendar.
    * 
    * @remarks
-   * DataWorks Enterprise Edition is required.
+   * DataWorks Enterprise Edition is required. Before calling this operation, you must create a scheduling calendar by calling CreateCalendar, or query existing calendars and obtain the calendar ID by calling ListCalendars.
    * 
    * @param request - ListCalendarVersionsRequest
    * @returns ListCalendarVersionsResponse
@@ -14711,7 +16003,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of scheduling calendars.
+   * Retrieves a list of scheduling calendars.
    * 
    * @remarks
    * DataWorks Enterprise Edition is required.
@@ -14765,7 +16057,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of scheduling calendars.
+   * Retrieves a list of scheduling calendars.
    * 
    * @remarks
    * DataWorks Enterprise Edition is required.
@@ -14875,7 +16167,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query of code reviews.
+   * Lists code reviews with pagination.
    * 
    * @param request - ListCodeReviewsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14926,7 +16218,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query of code reviews.
+   * Lists code reviews with pagination.
    * 
    * @param request - ListCodeReviewsRequest
    * @returns ListCodeReviewsResponse
@@ -15346,6 +16638,218 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries cross-cloud deployment candidates.
+   * 
+   * @param request - ListCrossCloudDeploymentCandidatesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListCrossCloudDeploymentCandidatesResponse
+   */
+  async listCrossCloudDeploymentCandidatesWithOptions(request: $_model.ListCrossCloudDeploymentCandidatesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListCrossCloudDeploymentCandidatesResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.deploymentEnvironmentId)) {
+      body["DeploymentEnvironmentId"] = request.deploymentEnvironmentId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      body["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListCrossCloudDeploymentCandidates",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListCrossCloudDeploymentCandidatesResponse>(await this.callApi(params, req, runtime), new $_model.ListCrossCloudDeploymentCandidatesResponse({}));
+  }
+
+  /**
+   * Queries cross-cloud deployment candidates.
+   * 
+   * @param request - ListCrossCloudDeploymentCandidatesRequest
+   * @returns ListCrossCloudDeploymentCandidatesResponse
+   */
+  async listCrossCloudDeploymentCandidates(request: $_model.ListCrossCloudDeploymentCandidatesRequest): Promise<$_model.ListCrossCloudDeploymentCandidatesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listCrossCloudDeploymentCandidatesWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries cross-cloud deployment environments.
+   * 
+   * @param request - ListCrossCloudDeploymentEnvironmentsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListCrossCloudDeploymentEnvironmentsResponse
+   */
+  async listCrossCloudDeploymentEnvironmentsWithOptions(request: $_model.ListCrossCloudDeploymentEnvironmentsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListCrossCloudDeploymentEnvironmentsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      body["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListCrossCloudDeploymentEnvironments",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListCrossCloudDeploymentEnvironmentsResponse>(await this.callApi(params, req, runtime), new $_model.ListCrossCloudDeploymentEnvironmentsResponse({}));
+  }
+
+  /**
+   * Queries cross-cloud deployment environments.
+   * 
+   * @param request - ListCrossCloudDeploymentEnvironmentsRequest
+   * @returns ListCrossCloudDeploymentEnvironmentsResponse
+   */
+  async listCrossCloudDeploymentEnvironments(request: $_model.ListCrossCloudDeploymentEnvironmentsRequest): Promise<$_model.ListCrossCloudDeploymentEnvironmentsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listCrossCloudDeploymentEnvironmentsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the deployment items of a cross-cloud export pipeline.
+   * 
+   * @param request - ListCrossCloudExportPipelineRunItemsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListCrossCloudExportPipelineRunItemsResponse
+   */
+  async listCrossCloudExportPipelineRunItemsWithOptions(request: $_model.ListCrossCloudExportPipelineRunItemsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListCrossCloudExportPipelineRunItemsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.exportPipelineRunId)) {
+      body["ExportPipelineRunId"] = request.exportPipelineRunId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      body["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListCrossCloudExportPipelineRunItems",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListCrossCloudExportPipelineRunItemsResponse>(await this.callApi(params, req, runtime), new $_model.ListCrossCloudExportPipelineRunItemsResponse({}));
+  }
+
+  /**
+   * Queries the deployment items of a cross-cloud export pipeline.
+   * 
+   * @param request - ListCrossCloudExportPipelineRunItemsRequest
+   * @returns ListCrossCloudExportPipelineRunItemsResponse
+   */
+  async listCrossCloudExportPipelineRunItems(request: $_model.ListCrossCloudExportPipelineRunItemsRequest): Promise<$_model.ListCrossCloudExportPipelineRunItemsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listCrossCloudExportPipelineRunItemsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the release items of a cross-cloud import pipeline.
+   * 
+   * @param request - ListCrossCloudImportPipelineRunItemsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListCrossCloudImportPipelineRunItemsResponse
+   */
+  async listCrossCloudImportPipelineRunItemsWithOptions(request: $_model.ListCrossCloudImportPipelineRunItemsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListCrossCloudImportPipelineRunItemsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.importPipelineRunId)) {
+      body["ImportPipelineRunId"] = request.importPipelineRunId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      body["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListCrossCloudImportPipelineRunItems",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListCrossCloudImportPipelineRunItemsResponse>(await this.callApi(params, req, runtime), new $_model.ListCrossCloudImportPipelineRunItemsResponse({}));
+  }
+
+  /**
+   * Queries the release items of a cross-cloud import pipeline.
+   * 
+   * @param request - ListCrossCloudImportPipelineRunItemsRequest
+   * @returns ListCrossCloudImportPipelineRunItemsResponse
+   */
+  async listCrossCloudImportPipelineRunItems(request: $_model.ListCrossCloudImportPipelineRunItemsRequest): Promise<$_model.ListCrossCloudImportPipelineRunItemsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listCrossCloudImportPipelineRunItemsWithOptions(request, runtime);
+  }
+
+  /**
    * Queries candidate objects for cross-workspace deployment.
    * 
    * @param request - ListCrossProjectDeploymentCandidatesRequest
@@ -15478,7 +16982,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the deployment items of a cross-workspace deployment pipeline.
+   * Lists deployment items in a cross-workspace deployment pipeline.
    * 
    * @param request - ListCrossProjectPipelineRunItemsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15521,7 +17025,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the deployment items of a cross-workspace deployment pipeline.
+   * Lists deployment items in a cross-workspace deployment pipeline.
    * 
    * @param request - ListCrossProjectPipelineRunItemsRequest
    * @returns ListCrossProjectPipelineRunItemsResponse
@@ -15532,7 +17036,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of cross-workspace publish flows.
+   * Queries cross-workspace publishing flows.
    * 
    * @param request - ListCrossProjectPipelineRunsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15603,7 +17107,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of cross-workspace publish flows.
+   * Queries cross-workspace publishing flows.
    * 
    * @param request - ListCrossProjectPipelineRunsRequest
    * @returns ListCrossProjectPipelineRunsResponse
@@ -15754,7 +17258,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Views alert rules configured for a synchronization task.
+   * Queries the alert rules for data integration.
    * 
    * @remarks
    * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
@@ -15784,7 +17288,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Views alert rules configured for a synchronization task.
+   * Queries the alert rules for data integration.
    * 
    * @remarks
    * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
@@ -15798,10 +17302,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries events for a synchronization task.
+   * Retrieves data integration task events.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 
    * @param request - ListDIJobEventsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15828,10 +17332,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries events for a synchronization task.
+   * Retrieves data integration task events.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 
    * @param request - ListDIJobEventsRequest
    * @returns ListDIJobEventsResponse
@@ -15842,10 +17346,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries metrics for a synchronization task.
+   * Retrieves the metrics of a data integration task.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param tmpReq - ListDIJobMetricsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15878,10 +17382,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries metrics for a synchronization task.
+   * Retrieves the metrics of a data integration task.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - ListDIJobMetricsRequest
    * @returns ListDIJobMetricsResponse
@@ -15892,10 +17396,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the running information about a synchronization task.
+   * Retrieves runtime information for data integration tasks.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - ListDIJobRunDetailsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15922,10 +17426,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the running information about a synchronization task.
+   * Retrieves runtime information for data integration tasks.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - ListDIJobRunDetailsRequest
    * @returns ListDIJobRunDetailsResponse
@@ -15936,10 +17440,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries synchronization tasks in the new version of Data Integration, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
+   * Queries a list of new-version data integration tasks, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * To use this API, you must purchase DataWorks Basic Edition or a higher edition.
    * 
    * @param request - ListDIJobsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15966,10 +17470,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries synchronization tasks in the new version of Data Integration, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
+   * Queries a list of new-version data integration tasks, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * To use this API, you must purchase DataWorks Basic Edition or a higher edition.
    * 
    * @param request - ListDIJobsRequest
    * @returns ListDIJobsResponse
@@ -15980,10 +17484,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of tags.
+   * Queries the list of tags.
    * 
    * @remarks
-   * You must purchase DataWorks Enterprise Edition or higher to use this operation.
+   * Requires DataWorks Enterprise Edition or later.
    * 
    * @param request - ListDataAssetTagsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16010,10 +17514,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of tags.
+   * Queries the list of tags.
    * 
    * @remarks
-   * You must purchase DataWorks Enterprise Edition or higher to use this operation.
+   * Requires DataWorks Enterprise Edition or later.
    * 
    * @param request - ListDataAssetTagsRequest
    * @returns ListDataAssetTagsResponse
@@ -16024,7 +17528,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on DataWorks data assets associated with tags.
+   * Lists DataWorks data assets associated with tags, with pagination.
    * 
    * @remarks
    * You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
@@ -16064,7 +17568,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on DataWorks data assets associated with tags.
+   * Lists DataWorks data assets associated with tags, with pagination.
    * 
    * @remarks
    * You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
@@ -16078,10 +17582,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of data quality alert rules in a project.
+   * Queries the data quality alert rules in a specified workspace.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - ListDataQualityAlertRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16128,10 +17632,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of data quality alert rules in a project.
+   * Queries the data quality alert rules in a specified workspace.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - ListDataQualityAlertRulesRequest
    * @returns ListDataQualityAlertRulesResponse
@@ -16387,10 +17891,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the data quality scan run records of a specified project.
+   * Lists data quality scan runs for the specified project.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this feature.
+   * This operation is available in DataWorks Basic Edition and higher editions.
    * 
    * @param tmpReq - ListDataQualityScanRunsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16459,10 +17963,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the data quality scan run records of a specified project.
+   * Lists data quality scan runs for the specified project.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this feature.
+   * This operation is available in DataWorks Basic Edition and higher editions.
    * 
    * @param request - ListDataQualityScanRunsRequest
    * @returns ListDataQualityScanRunsResponse
@@ -16473,10 +17977,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of data quality scan tasks in a project.
+   * Queries the list of data quality check tasks in a specified project.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - ListDataQualityScansRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16527,10 +18031,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of data quality scan tasks in a project.
+   * Queries the list of data quality check tasks in a specified project.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - ListDataQualityScansRequest
    * @returns ListDataQualityScansResponse
@@ -16541,10 +18045,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of data quality rule templates in a specified project.
+   * Queries the data quality rule templates in a specified workspace.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - ListDataQualityTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16591,10 +18095,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of data quality rule templates in a specified project.
+   * Queries the data quality rule templates in a specified workspace.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - ListDataQualityTemplatesRequest
    * @returns ListDataQualityTemplatesResponse
@@ -16653,12 +18157,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of data sources that match the specified filter conditions.
+   * Queries the data sources that match the specified business information.
    * 
    * @remarks
    * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
-   * 2. To call this operation, you must have one of the following roles in DataWorks:
-   * - Tenant Owner, Workspace Administrator, Deploy, Develop, Visitor, Workspace Owner, O&amp;M, Model Designer, Security Administrator, Data Analyst, OpenPlatform Administrator, and Data Governance Administrator
+   * 2. You must have at least one of the following roles in the DataWorks workspace:
+   * - tenant owner, workspace administrator, deployer, developer, guest, project owner, operator, model designer, security administrator, data analyst, development platform administrator, or data governance administrator.
    * 
    * @param tmpReq - ListDataSourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16691,12 +18195,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of data sources that match the specified filter conditions.
+   * Queries the data sources that match the specified business information.
    * 
    * @remarks
    * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
-   * 2. To call this operation, you must have one of the following roles in DataWorks:
-   * - Tenant Owner, Workspace Administrator, Deploy, Develop, Visitor, Workspace Owner, O&amp;M, Model Designer, Security Administrator, Data Analyst, OpenPlatform Administrator, and Data Governance Administrator
+   * 2. You must have at least one of the following roles in the DataWorks workspace:
+   * - tenant owner, workspace administrator, deployer, developer, guest, project owner, operator, model designer, security administrator, data analyst, development platform administrator, or data governance administrator.
    * 
    * @param request - ListDataSourcesRequest
    * @returns ListDataSourcesResponse
@@ -16997,6 +18501,10 @@ export default class Client extends OpenApi {
   /**
    * Queries a list of deployment packages.
    * 
+   * @remarks
+   * ## Prerequisites and common errors
+   * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+   * 
    * @param request - ListDeploymentPackagesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListDeploymentPackagesResponse
@@ -17064,6 +18572,10 @@ export default class Client extends OpenApi {
   /**
    * Queries a list of deployment packages.
    * 
+   * @remarks
+   * ## Prerequisites and common errors
+   * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+   * 
    * @param request - ListDeploymentPackagesRequest
    * @returns ListDeploymentPackagesResponse
    */
@@ -17073,10 +18585,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of downstream instances for a specified instance.
+   * Retrieves a paginated list of downstream task instances for a specified task instance.
    * 
    * @remarks
-   * DataWorks Basic Edition or a more advanced edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - ListDownstreamTaskInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17103,10 +18615,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of downstream instances for a specified instance.
+   * Retrieves a paginated list of downstream task instances for a specified task instance.
    * 
    * @remarks
-   * DataWorks Basic Edition or a more advanced edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - ListDownstreamTaskInstancesRequest
    * @returns ListDownstreamTaskInstancesResponse
@@ -17117,10 +18629,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of downstream tasks for a specified task.
+   * Retrieves a paginated list of downstream nodes for a specified node.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * This operation requires DataWorks Basic Edition or a higher edition.
    * 
    * @param request - ListDownstreamTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17147,10 +18659,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of downstream tasks for a specified task.
+   * Retrieves a paginated list of downstream nodes for a specified node.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * This operation requires DataWorks Basic Edition or a higher edition.
    * 
    * @param request - ListDownstreamTasksRequest
    * @returns ListDownstreamTasksResponse
@@ -17205,7 +18717,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the version list of a file.
+   * Queries the versions of a file.
+   * 
+   * @remarks
+   * ## Prerequisites to invoke the operation and common errors
+   * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
    * 
    * @param request - ListFileVersionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17252,7 +18768,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the version list of a file.
+   * Queries the versions of a file.
+   * 
+   * @remarks
+   * ## Prerequisites to invoke the operation and common errors
+   * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
    * 
    * @param request - ListFileVersionsRequest
    * @returns ListFileVersionsResponse
@@ -17263,7 +18783,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of files by calling ListFiles.
+   * Queries a list of files.
    * 
    * @param request - ListFilesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17354,7 +18874,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of files by calling ListFiles.
+   * Queries a list of files.
    * 
    * @param request - ListFilesRequest
    * @returns ListFilesResponse
@@ -17366,6 +18886,10 @@ export default class Client extends OpenApi {
 
   /**
    * Queries a list of folders.
+   * 
+   * @remarks
+   * ## Prerequisites to invoke and common faults
+   * - This API requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` fault (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
    * 
    * @param request - ListFoldersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17414,6 +18938,10 @@ export default class Client extends OpenApi {
   /**
    * Queries a list of folders.
    * 
+   * @remarks
+   * ## Prerequisites to invoke and common faults
+   * - This API requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` fault (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+   * 
    * @param request - ListFoldersRequest
    * @returns ListFoldersResponse
    */
@@ -17423,7 +18951,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of UDF functions in Data Studio. You can also use filter conditions to filter UDF functions.
+   * Queries a paginated list of user-defined functions (UDFs) in data development, or filters UDFs based on specified conditions.
+   * 
+   * @remarks
+   * Use the DataWorks endpoint in the region where the target workspace resides. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) in the same region to obtain the `ProjectId` from `PagingInfo.Projects[].Id`, and then pass `Name`, `Owner`, or `Type` as needed to query data development functions in the workspace. If you encounter a `Forbidden.Access` error, verify the endpoint region, workspace ID, and access permissions of the calling identity.
    * 
    * @param request - ListFunctionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17450,7 +18981,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of UDF functions in Data Studio. You can also use filter conditions to filter UDF functions.
+   * Queries a paginated list of user-defined functions (UDFs) in data development, or filters UDFs based on specified conditions.
+   * 
+   * @remarks
+   * Use the DataWorks endpoint in the region where the target workspace resides. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) in the same region to obtain the `ProjectId` from `PagingInfo.Projects[].Id`, and then pass `Name`, `Owner`, or `Type` as needed to query data development functions in the workspace. If you encounter a `Forbidden.Access` error, verify the endpoint region, workspace ID, and access permissions of the calling identity.
    * 
    * @param request - ListFunctionsRequest
    * @returns ListFunctionsResponse
@@ -17458,6 +18992,284 @@ export default class Client extends OpenApi {
   async listFunctions(request: $_model.ListFunctionsRequest): Promise<$_model.ListFunctionsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listFunctionsWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves a paginated list of change plans.
+   * 
+   * @param request - ListGitMergeRequestChangesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListGitMergeRequestChangesResponse
+   */
+  async listGitMergeRequestChangesWithOptions(request: $_model.ListGitMergeRequestChangesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListGitMergeRequestChangesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.gitMergeRequestId)) {
+      query["GitMergeRequestId"] = request.gitMergeRequestId;
+    }
+
+    if (!$dara.isNull(request.gitRepositoryId)) {
+      query["GitRepositoryId"] = request.gitRepositoryId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListGitMergeRequestChanges",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListGitMergeRequestChangesResponse>(await this.callApi(params, req, runtime), new $_model.ListGitMergeRequestChangesResponse({}));
+  }
+
+  /**
+   * Retrieves a paginated list of change plans.
+   * 
+   * @param request - ListGitMergeRequestChangesRequest
+   * @returns ListGitMergeRequestChangesResponse
+   */
+  async listGitMergeRequestChanges(request: $_model.ListGitMergeRequestChangesRequest): Promise<$_model.ListGitMergeRequestChangesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listGitMergeRequestChangesWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves the source and target files for changed objects.
+   * 
+   * @param request - ListGitMergeRequestFileDetailsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListGitMergeRequestFileDetailsResponse
+   */
+  async listGitMergeRequestFileDetailsWithOptions(request: $_model.ListGitMergeRequestFileDetailsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListGitMergeRequestFileDetailsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.gitMergeRequestId)) {
+      query["GitMergeRequestId"] = request.gitMergeRequestId;
+    }
+
+    if (!$dara.isNull(request.gitRepositoryId)) {
+      query["GitRepositoryId"] = request.gitRepositoryId;
+    }
+
+    if (!$dara.isNull(request.logicalNames)) {
+      query["LogicalNames"] = request.logicalNames;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListGitMergeRequestFileDetails",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListGitMergeRequestFileDetailsResponse>(await this.callApi(params, req, runtime), new $_model.ListGitMergeRequestFileDetailsResponse({}));
+  }
+
+  /**
+   * Retrieves the source and target files for changed objects.
+   * 
+   * @param request - ListGitMergeRequestFileDetailsRequest
+   * @returns ListGitMergeRequestFileDetailsResponse
+   */
+  async listGitMergeRequestFileDetails(request: $_model.ListGitMergeRequestFileDetailsRequest): Promise<$_model.ListGitMergeRequestFileDetailsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listGitMergeRequestFileDetailsWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves the paginated object-level execution results.
+   * 
+   * @param request - ListGitMergeRequestResultsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListGitMergeRequestResultsResponse
+   */
+  async listGitMergeRequestResultsWithOptions(request: $_model.ListGitMergeRequestResultsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListGitMergeRequestResultsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.gitMergeRequestId)) {
+      query["GitMergeRequestId"] = request.gitMergeRequestId;
+    }
+
+    if (!$dara.isNull(request.gitRepositoryId)) {
+      query["GitRepositoryId"] = request.gitRepositoryId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListGitMergeRequestResults",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListGitMergeRequestResultsResponse>(await this.callApi(params, req, runtime), new $_model.ListGitMergeRequestResultsResponse({}));
+  }
+
+  /**
+   * Retrieves the paginated object-level execution results.
+   * 
+   * @param request - ListGitMergeRequestResultsRequest
+   * @returns ListGitMergeRequestResultsResponse
+   */
+  async listGitMergeRequestResults(request: $_model.ListGitMergeRequestResultsRequest): Promise<$_model.ListGitMergeRequestResultsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listGitMergeRequestResultsWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves a paginated list of merge requests.
+   * 
+   * @param request - ListGitMergeRequestsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListGitMergeRequestsResponse
+   */
+  async listGitMergeRequestsWithOptions(request: $_model.ListGitMergeRequestsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListGitMergeRequestsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.gitRepositoryId)) {
+      query["GitRepositoryId"] = request.gitRepositoryId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListGitMergeRequests",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListGitMergeRequestsResponse>(await this.callApi(params, req, runtime), new $_model.ListGitMergeRequestsResponse({}));
+  }
+
+  /**
+   * Retrieves a paginated list of merge requests.
+   * 
+   * @param request - ListGitMergeRequestsRequest
+   * @returns ListGitMergeRequestsResponse
+   */
+  async listGitMergeRequests(request: $_model.ListGitMergeRequestsRequest): Promise<$_model.ListGitMergeRequestsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listGitMergeRequestsWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves code repository configurations with pagination.
+   * 
+   * @param request - ListGitRepositoriesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListGitRepositoriesResponse
+   */
+  async listGitRepositoriesWithOptions(request: $_model.ListGitRepositoriesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListGitRepositoriesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListGitRepositories",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListGitRepositoriesResponse>(await this.callApi(params, req, runtime), new $_model.ListGitRepositoriesResponse({}));
+  }
+
+  /**
+   * Retrieves code repository configurations with pagination.
+   * 
+   * @param request - ListGitRepositoriesRequest
+   * @returns ListGitRepositoriesResponse
+   */
+  async listGitRepositories(request: $_model.ListGitRepositoriesRequest): Promise<$_model.ListGitRepositoriesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listGitRepositoriesWithOptions(request, runtime);
   }
 
   /**
@@ -17511,11 +19323,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of image test results.
+   * Retrieves a list of image test results.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or later to use this API operation.
-   * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+   * 1. DataWorks Basic Edition or higher is required.
+   * 2. **Before you call this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
    * 
    * @param request - ListImageTestResultsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17554,11 +19366,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of image test results.
+   * Retrieves a list of image test results.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or later to use this API operation.
-   * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+   * 1. DataWorks Basic Edition or higher is required.
+   * 2. **Before you call this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
    * 
    * @param request - ListImageTestResultsRequest
    * @returns ListImageTestResultsResponse
@@ -17751,10 +19563,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists administrators of a specified knowledge base with pagination.
+   * Performs a paging query for the administrators of a specified knowledge base.
    * 
    * @remarks
-   * Lists the administrators. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+   * Lists the administrators. Only the knowledge base owner or administrators can perform this operation. The caller and tenant are determined by the POP authentication context.
    * 
    * @param request - ListKnowledgeBaseAdministratorsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17793,10 +19605,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists administrators of a specified knowledge base with pagination.
+   * Performs a paging query for the administrators of a specified knowledge base.
    * 
    * @remarks
-   * Lists the administrators. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+   * Lists the administrators. Only the knowledge base owner or administrators can perform this operation. The caller and tenant are determined by the POP authentication context.
    * 
    * @param request - ListKnowledgeBaseAdministratorsRequest
    * @returns ListKnowledgeBaseAdministratorsResponse
@@ -17807,7 +19619,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists knowledge base build task instances and their run statuses with pagination.
+   * Lists knowledge base build task instances and their execution statuses with pagination.
    * 
    * @remarks
    * Reads knowledge base build tasks or instances. The tenant and caller identities are determined by the POP authentication context.
@@ -17853,7 +19665,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists knowledge base build task instances and their run statuses with pagination.
+   * Lists knowledge base build task instances and their execution statuses with pagination.
    * 
    * @remarks
    * Reads knowledge base build tasks or instances. The tenant and caller identities are determined by the POP authentication context.
@@ -17867,7 +19679,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the build tasks for a specified knowledge base with pagination.
+   * Lists the build tasks of the specified knowledge base with pagination.
    * 
    * @remarks
    * Reads knowledge base build tasks or instances. The tenant and caller identities are determined by the POP authentication context.
@@ -17909,7 +19721,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the build tasks for a specified knowledge base with pagination.
+   * Lists the build tasks of the specified knowledge base with pagination.
    * 
    * @remarks
    * Reads knowledge base build tasks or instances. The tenant and caller identities are determined by the POP authentication context.
@@ -17923,7 +19735,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists retrieval grants for a specified knowledge base with pagination.
+   * Lists the retrieval grants for a specified knowledge base with pagination.
    * 
    * @remarks
    * Lists user retrieval authorizations. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
@@ -17969,7 +19781,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists retrieval grants for a specified knowledge base with pagination.
+   * Lists the retrieval grants for a specified knowledge base with pagination.
    * 
    * @remarks
    * Lists user retrieval authorizations. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
@@ -17983,7 +19795,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the knowledge bases that the current caller can view in the specified region, with pagination.
+   * Performs a paging query for the knowledge bases that the current caller has permission to view in a specified region.
    * 
    * @remarks
    * Lists knowledge bases. The tenant and caller identities are determined by the POP authentication context.
@@ -18021,7 +19833,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the knowledge bases that the current caller can view in the specified region, with pagination.
+   * Performs a paging query for the knowledge bases that the current caller has permission to view in a specified region.
    * 
    * @remarks
    * Lists knowledge bases. The tenant and caller identities are determined by the POP authentication context.
@@ -18035,7 +19847,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists knowledge objects in a knowledge base with pagination.
+   * Lists the knowledge objects in a knowledge base with pagination.
    * 
    * @remarks
    * Lists knowledge objects. The tenant and caller identities are determined by the POP authentication context.
@@ -18081,7 +19893,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists knowledge objects in a knowledge base with pagination.
+   * Lists the knowledge objects in a knowledge base with pagination.
    * 
    * @remarks
    * Lists knowledge objects. The tenant and caller identities are determined by the POP authentication context.
@@ -18095,10 +19907,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists knowledge points in a knowledge base by type with pagination.
+   * Lists the knowledge points in a knowledge base by type, with pagination.
    * 
    * @remarks
-   * Lists the currently visible knowledge points in a knowledge base in a paginated manner. You can filter the knowledge points by type, such as GRAPH, WIKI, and KNOWLEDGE_CONTENT.
+   * Lists the currently visible knowledge points in a knowledge base with pagination. You can filter the knowledge points by GRAPH, WIKI, and KNOWLEDGE_CONTENT.
    * 
    * @param request - ListKnowledgePointsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18141,10 +19953,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists knowledge points in a knowledge base by type with pagination.
+   * Lists the knowledge points in a knowledge base by type, with pagination.
    * 
    * @remarks
-   * Lists the currently visible knowledge points in a knowledge base in a paginated manner. You can filter the knowledge points by type, such as GRAPH, WIKI, and KNOWLEDGE_CONTENT.
+   * Lists the currently visible knowledge points in a knowledge base with pagination. You can filter the knowledge points by GRAPH, WIKI, and KNOWLEDGE_CONTENT.
    * 
    * @param request - ListKnowledgePointsRequest
    * @returns ListKnowledgePointsResponse
@@ -18155,10 +19967,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the registered knowledge sources for a specified knowledge base with pagination.
+   * Lists the registered sources for the specified knowledge base with pagination.
    * 
    * @remarks
-   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+   * Manages knowledge sources for a knowledge base. The identity is determined by the POP context. Credentials are not returned in the response.
    * 
    * @param request - ListKnowledgeSourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18201,10 +20013,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the registered knowledge sources for a specified knowledge base with pagination.
+   * Lists the registered sources for the specified knowledge base with pagination.
    * 
    * @remarks
-   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+   * Manages knowledge sources for a knowledge base. The identity is determined by the POP context. Credentials are not returned in the response.
    * 
    * @param request - ListKnowledgeSourcesRequest
    * @returns ListKnowledgeSourcesResponse
@@ -18305,15 +20117,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of MCP servers.
+   * Lists MCP servers with pagination.
    * 
    * @remarks
-   * ## Request
-   * This operation retrieves a paginated list of all MCP Servers within your account. You can filter the list by search keyword and visibility level, and control pagination by specifying the maximum number of results and a next page token.
-   * - **Q**: Optional. The search keyword for a fuzzy search on MCP Server names.
-   * - **Visibility**: Optional. The visibility levels for filtering the results. You can specify multiple levels, such as TENANT, PROJECT, or USER.
-   * - **MaxResults**: Optional. The maximum number of results to return per page. By default, no limit is applied.
-   * - **NextToken**: Optional. The next page token from a previous response. Use this parameter to retrieve the next page of results.
+   * Call this operation in the target region where the MCP server feature is enabled. Results are returned based on the visibility scope of the current caller identity. You can use Q to search by name, or use Visibility to filter by TENANT, PROJECT, or USER.
+   * For pagination, omit NextToken in the first request. The default value of MaxResults is 20, and the maximum value is 100. For subsequent pages, use the PagingInfo.NextToken returned in the previous response. Keep the caller identity, region, and filter conditions consistent within the same pagination session. An empty cursor indicates that the last page has been reached.
    * 
    * @param tmpReq - ListMcpServersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18364,15 +20172,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of MCP servers.
+   * Lists MCP servers with pagination.
    * 
    * @remarks
-   * ## Request
-   * This operation retrieves a paginated list of all MCP Servers within your account. You can filter the list by search keyword and visibility level, and control pagination by specifying the maximum number of results and a next page token.
-   * - **Q**: Optional. The search keyword for a fuzzy search on MCP Server names.
-   * - **Visibility**: Optional. The visibility levels for filtering the results. You can specify multiple levels, such as TENANT, PROJECT, or USER.
-   * - **MaxResults**: Optional. The maximum number of results to return per page. By default, no limit is applied.
-   * - **NextToken**: Optional. The next page token from a previous response. Use this parameter to retrieve the next page of results.
+   * Call this operation in the target region where the MCP server feature is enabled. Results are returned based on the visibility scope of the current caller identity. You can use Q to search by name, or use Visibility to filter by TENANT, PROJECT, or USER.
+   * For pagination, omit NextToken in the first request. The default value of MaxResults is 20, and the maximum value is 100. For subsequent pages, use the PagingInfo.NextToken returned in the previous response. Keep the caller identity, region, and filter conditions consistent within the same pagination session. An empty cursor indicates that the last page has been reached.
    * 
    * @param request - ListMcpServersRequest
    * @returns ListMcpServersResponse
@@ -18577,16 +20381,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists all requests for resource access permissions submitted by the current user.
+   * Queries all application tickets for resource access permissions initiated by the current user.
    * 
    * @remarks
    * ## Request description
-   * - Use `NextToken` and `PageSize` to paginate the results.
+   * - This operation supports pagination, controlled by the `NextToken` and `PageSize` parameters.
    * - `DefSchema` is required and specifies the resource type.
-   * - Specify multiple resource types in `ResourceType` to narrow the results.
-   * - Use `StartTime` and `EndTime` to restrict the query to a time range.
-   * - Use `Statuses` to filter requests by status, such as pending approval or authorization succeeded.
-   * - To filter by specific resources or grantees, specify the details in `Resource` and `Grantee`.
+   * - The `ResourceType` list can contain multiple resource types for more precise filtering of application tickets.
+   * - You can limit the query time range by setting `StartTime` and `EndTime`.
+   * - `Statuses` allows you to filter application tickets in specific states, such as pending approval or authorized.
+   * - If you need to filter by specific resources or authorization objects, you can provide detailed information through the `Resource` and `Grantee` fields.
    * 
    * @param tmpReq - ListMyApplicationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18659,16 +20463,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists all requests for resource access permissions submitted by the current user.
+   * Queries all application tickets for resource access permissions initiated by the current user.
    * 
    * @remarks
    * ## Request description
-   * - Use `NextToken` and `PageSize` to paginate the results.
+   * - This operation supports pagination, controlled by the `NextToken` and `PageSize` parameters.
    * - `DefSchema` is required and specifies the resource type.
-   * - Specify multiple resource types in `ResourceType` to narrow the results.
-   * - Use `StartTime` and `EndTime` to restrict the query to a time range.
-   * - Use `Statuses` to filter requests by status, such as pending approval or authorization succeeded.
-   * - To filter by specific resources or grantees, specify the details in `Resource` and `Grantee`.
+   * - The `ResourceType` list can contain multiple resource types for more precise filtering of application tickets.
+   * - You can limit the query time range by setting `StartTime` and `EndTime`.
+   * - `Statuses` allows you to filter application tickets in specific states, such as pending approval or authorized.
+   * - If you need to filter by specific resources or authorization objects, you can provide detailed information through the `Resource` and `Grantee` fields.
    * 
    * @param request - ListMyApplicationsRequest
    * @returns ListMyApplicationsResponse
@@ -18679,14 +20483,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists all permission requests for which the current user is an approver or a related party.
+   * Queries all permission application tickets where the current user is an approver or a related party.
    * 
    * @remarks
    * ## Request description
-   * - This operation lists permission requests for which the current user is an approver, including requests pending approval and requests that have already been reviewed.
-   * - Use `Statuses` to filter requests by status.
-   * - For the first page, omit `NextToken` or set it to `null`. For subsequent pages, pass the `NextToken` value returned in the previous response.
-   * - `PageSize` defaults to 10 and supports a maximum of 200.
+   * - This operation retrieves all permission application tickets where the current user is an approver, including pending and approved tickets.
+   * - You can use the `Statuses` parameter to filter tickets by specific statuses.
+   * - `NextToken` is used for pagination. You can omit it or set it to `null` in the first request, and pass the `NextToken` value from the previous response in subsequent requests.
+   * - The default value of `PageSize` is 10, and the maximum value is 200.
    * - `DefSchema` and `ResourceType` are required. Other parameters are optional.
    * 
    * @param tmpReq - ListMyRelatedApprovalsRequest
@@ -18776,14 +20580,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists all permission requests for which the current user is an approver or a related party.
+   * Queries all permission application tickets where the current user is an approver or a related party.
    * 
    * @remarks
    * ## Request description
-   * - This operation lists permission requests for which the current user is an approver, including requests pending approval and requests that have already been reviewed.
-   * - Use `Statuses` to filter requests by status.
-   * - For the first page, omit `NextToken` or set it to `null`. For subsequent pages, pass the `NextToken` value returned in the previous response.
-   * - `PageSize` defaults to 10 and supports a maximum of 200.
+   * - This operation retrieves all permission application tickets where the current user is an approver, including pending and approved tickets.
+   * - You can use the `Statuses` parameter to filter tickets by specific statuses.
+   * - `NextToken` is used for pagination. You can omit it or set it to `null` in the first request, and pass the `NextToken` value from the previous response in subsequent requests.
+   * - The default value of `PageSize` is 10, and the maximum value is 200.
    * - `DefSchema` and `ResourceType` are required. Other parameters are optional.
    * 
    * @param request - ListMyRelatedApprovalsRequest
@@ -18877,7 +20681,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of data development nodes with paging. You can also perform a filtered query on the list by using specified conditions.
+   * Lists data development nodes with pagination and optional filters.
    * 
    * @param request - ListNodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18904,7 +20708,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of data development nodes with paging. You can also perform a filtered query on the list by using specified conditions.
+   * Lists data development nodes with pagination and optional filters.
    * 
    * @param request - ListNodesRequest
    * @returns ListNodesResponse
@@ -18915,10 +20719,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists parameter versions.
+   * Queries the list of parameter versions.
    * 
    * @remarks
-   * This feature is available in DataWorks Professional Edition and higher editions.
+   * You must purchase DataWorks Professional Edition or higher to use this feature.
    * 
    * @param request - ListParameterVersionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18961,10 +20765,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists parameter versions.
+   * Queries the list of parameter versions.
    * 
    * @remarks
-   * This feature is available in DataWorks Professional Edition and higher editions.
+   * You must purchase DataWorks Professional Edition or higher to use this feature.
    * 
    * @param request - ListParameterVersionsRequest
    * @returns ListParameterVersionsResponse
@@ -18975,10 +20779,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of query parameters.
+   * Queries a list of parameters.
    * 
    * @remarks
-   * DataWorks Professional Edition or later is required.
+   * You must purchase DataWorks Professional Edition or higher to use this feature.
    * 
    * @param tmpReq - ListParametersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19051,10 +20855,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of query parameters.
+   * Queries a list of parameters.
    * 
    * @remarks
-   * DataWorks Professional Edition or later is required.
+   * You must purchase DataWorks Professional Edition or higher to use this feature.
    * 
    * @param request - ListParametersRequest
    * @returns ListParametersResponse
@@ -19113,27 +20917,27 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the pending permission requests for which the current user is the approver.
+   * Retrieves the list of pending permission applications where the current user is the approver.
    * 
    * @remarks
    * ## Request description
-   * This operation queries all pending permission requests for which the current logged-on user is the approver. You can filter the applications by using various conditions, such as resource type, time range, and approval status, to accurately locate specific applications.
-   * - **ResourceType**: specifies the resource types, such as tables. Multiple values are supported.
-   * - **Resource**: specifies the exact resource search conditions, such as the project, database, or table name.
-   * - **StartTime and EndTime**: define the time range when the applications were initiated.
-   * - **Statuses**: filters the results by approval status, such as viewing only the pending approval status.
-   * - **Grantee**: filters the applications based on the grantee information.
-   * - **AccessTypes**: filters the applications based on the specific permission types requested, such as read or update.
-   * - **PageSize and NextToken**: are used for pagination control. PageSize specifies the number of entries to return per page, and NextToken specifies the cursor required to retrieve the next page.
+   * This operation queries all pending permission applications where the current logged-on user is the approver. You can filter the applications by multiple conditions, such as resource type, time range, and approval status, to locate specific applications.
+   * - **ResourceType**: Specifies the resource types, such as tables. Multiple values are supported.
+   * - **Resource**: Specifies the specific resource search conditions, such as the project, database, or table name.
+   * - **StartTime and EndTime**: Defines the time range when the applications were initiated.
+   * - **Statuses**: Filters the results by approval status, such as viewing only the pending approval status.
+   * - **Grantee**: Filters the applications by the grantee information.
+   * - **AccessTypes**: Filters the applications by the specific permission types requested, such as read or update.
+   * - **PageSize and NextToken**: Used for pagination control. Specifies the number of items returned per request and the cursor required to retrieve the next page.
    * Precautions:
    * - If no filter conditions are provided, all matching records are returned by default.
-   * - The `NextToken` parameter can be left empty or omitted in the first call. For subsequent page requests, you must use the `NextToken` value provided in the previous response.
+   * - The `NextToken` parameter can be empty or omitted in the first call. For subsequent page requests, use the `NextToken` value provided in the previous response.
    * - The default value of `PageSize` is 10, and the maximum value is 200. If the specified value exceeds the maximum limit, the maximum value is used.
    * - When no more data is available, the `HasMore` field is set to `false`, and `NextToken` is empty or does not exist.
    * ## Response description
-   * After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. In addition, the status of the approval process and other related metadata are provided.
-   * - **Data**: the paginated result set, which includes information such as the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
-   * - **ApplicationQueryResponse**: the specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
+   * After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. It also provides the status of the approval process and other related metadata.
+   * - **Data**: The paginated result set, including the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
+   * - **ApplicationQueryResponse**: The specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
    * 
    * @param tmpReq - ListPendingApprovalsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19214,27 +21018,27 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the pending permission requests for which the current user is the approver.
+   * Retrieves the list of pending permission applications where the current user is the approver.
    * 
    * @remarks
    * ## Request description
-   * This operation queries all pending permission requests for which the current logged-on user is the approver. You can filter the applications by using various conditions, such as resource type, time range, and approval status, to accurately locate specific applications.
-   * - **ResourceType**: specifies the resource types, such as tables. Multiple values are supported.
-   * - **Resource**: specifies the exact resource search conditions, such as the project, database, or table name.
-   * - **StartTime and EndTime**: define the time range when the applications were initiated.
-   * - **Statuses**: filters the results by approval status, such as viewing only the pending approval status.
-   * - **Grantee**: filters the applications based on the grantee information.
-   * - **AccessTypes**: filters the applications based on the specific permission types requested, such as read or update.
-   * - **PageSize and NextToken**: are used for pagination control. PageSize specifies the number of entries to return per page, and NextToken specifies the cursor required to retrieve the next page.
+   * This operation queries all pending permission applications where the current logged-on user is the approver. You can filter the applications by multiple conditions, such as resource type, time range, and approval status, to locate specific applications.
+   * - **ResourceType**: Specifies the resource types, such as tables. Multiple values are supported.
+   * - **Resource**: Specifies the specific resource search conditions, such as the project, database, or table name.
+   * - **StartTime and EndTime**: Defines the time range when the applications were initiated.
+   * - **Statuses**: Filters the results by approval status, such as viewing only the pending approval status.
+   * - **Grantee**: Filters the applications by the grantee information.
+   * - **AccessTypes**: Filters the applications by the specific permission types requested, such as read or update.
+   * - **PageSize and NextToken**: Used for pagination control. Specifies the number of items returned per request and the cursor required to retrieve the next page.
    * Precautions:
    * - If no filter conditions are provided, all matching records are returned by default.
-   * - The `NextToken` parameter can be left empty or omitted in the first call. For subsequent page requests, you must use the `NextToken` value provided in the previous response.
+   * - The `NextToken` parameter can be empty or omitted in the first call. For subsequent page requests, use the `NextToken` value provided in the previous response.
    * - The default value of `PageSize` is 10, and the maximum value is 200. If the specified value exceeds the maximum limit, the maximum value is used.
    * - When no more data is available, the `HasMore` field is set to `false`, and `NextToken` is empty or does not exist.
    * ## Response description
-   * After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. In addition, the status of the approval process and other related metadata are provided.
-   * - **Data**: the paginated result set, which includes information such as the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
-   * - **ApplicationQueryResponse**: the specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
+   * After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. It also provides the status of the approval process and other related metadata.
+   * - **Data**: The paginated result set, including the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
+   * - **ApplicationQueryResponse**: The specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
    * 
    * @param request - ListPendingApprovalsRequest
    * @returns ListPendingApprovalsResponse
@@ -19283,10 +21087,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of deployment pipelines. You can also filter the results.
+   * Queries a paginated list of deployment pipelines and allows you to filter the pipelines by using filter conditions.
    * 
    * @remarks
-   * >Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which uses the same parameters as described in this document.</notice>
+   * >Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which has the same parameters as described in this document.
    * 
    * @param request - ListPipelineRunsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19313,10 +21117,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of deployment pipelines. You can also filter the results.
+   * Queries a paginated list of deployment pipelines and allows you to filter the pipelines by using filter conditions.
    * 
    * @remarks
-   * >Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which uses the same parameters as described in this document.</notice>
+   * >Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which has the same parameters as described in this document.
    * 
    * @param request - ListPipelineRunsRequest
    * @returns ListPipelineRunsResponse
@@ -19385,10 +21189,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on the details of workspace members.
+   * Lists workspace members with pagination.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param tmpReq - ListProjectMembersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19445,10 +21249,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on the details of workspace members.
+   * Lists workspace members with pagination.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - ListProjectMembersRequest
    * @returns ListProjectMembersResponse
@@ -19537,10 +21341,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of DataWorks workspaces of the tenant to which your account belongs.
+   * Queries the DataWorks workspaces in the tenant of the current user.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param tmpReq - ListProjectsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19621,10 +21425,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of DataWorks workspaces of the tenant to which your account belongs.
+   * Queries the DataWorks workspaces in the tenant of the current user.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - ListProjectsRequest
    * @returns ListProjectsResponse
@@ -19632,6 +21436,66 @@ export default class Client extends OpenApi {
   async listProjects(request: $_model.ListProjectsRequest): Promise<$_model.ListProjectsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listProjectsWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves a paginated list of reference files for an object.
+   * 
+   * @remarks
+   * Performs a paged query on the metadata of reference files by node or workflow. The paging process does not load the content or generate a download URL.
+   * 
+   * @param request - ListReferenceFilesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListReferenceFilesResponse
+   */
+  async listReferenceFilesWithOptions(request: $_model.ListReferenceFilesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListReferenceFilesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.objectId)) {
+      query["ObjectId"] = request.objectId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListReferenceFiles",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListReferenceFilesResponse>(await this.callApi(params, req, runtime), new $_model.ListReferenceFilesResponse({}));
+  }
+
+  /**
+   * Retrieves a paginated list of reference files for an object.
+   * 
+   * @remarks
+   * Performs a paged query on the metadata of reference files by node or workflow. The paging process does not load the content or generate a download URL.
+   * 
+   * @param request - ListReferenceFilesRequest
+   * @returns ListReferenceFilesResponse
+   */
+  async listReferenceFiles(request: $_model.ListReferenceFilesRequest): Promise<$_model.ListReferenceFilesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listReferenceFilesWithOptions(request, runtime);
   }
 
   /**
@@ -20162,7 +22026,7 @@ export default class Client extends OpenApi {
    * Queries the list of available ECS instance types for personal development environments.
    * 
    * @remarks
-   * Queries the ECS instance types available when creating a personal development environment (ServerIDE). You can filter by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
+   * Queries the available ECS instance types when creating a personal development environment (ServerIDE). You can filter the results by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
    * 
    * @param request - ListServerIdeEcsSpecsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20208,7 +22072,7 @@ export default class Client extends OpenApi {
    * Queries the list of available ECS instance types for personal development environments.
    * 
    * @remarks
-   * Queries the ECS instance types available when creating a personal development environment (ServerIDE). You can filter by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
+   * Queries the available ECS instance types when creating a personal development environment (ServerIDE). You can filter the results by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
    * 
    * @param request - ListServerIdeEcsSpecsRequest
    * @returns ListServerIdeEcsSpecsResponse
@@ -20222,7 +22086,7 @@ export default class Client extends OpenApi {
    * Queries the list of available images for personal development environments by using paging.
    * 
    * @remarks
-   * Queries the available images for creating a personal development environment (ServerIDE) by using paging. Supports filtering by image name and labels.
+   * Queries the available images for creating a personal development environment (ServerIDE) by using paging, and supports filtering by image name and labels.
    * 
    * @param request - ListServerIdeImagesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20276,7 +22140,7 @@ export default class Client extends OpenApi {
    * Queries the list of available images for personal development environments by using paging.
    * 
    * @remarks
-   * Queries the available images for creating a personal development environment (ServerIDE) by using paging. Supports filtering by image name and labels.
+   * Queries the available images for creating a personal development environment (ServerIDE) by using paging, and supports filtering by image name and labels.
    * 
    * @param request - ListServerIdeImagesRequest
    * @returns ListServerIdeImagesResponse
@@ -20287,10 +22151,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists personal development environment instances with pagination. Use the DataWorks endpoint for the region of the target workspace.
+   * Queries personal development environment instances by paging. When you call this operation, use the DataWorks endpoint that corresponds to the region of the target workspace.
    * 
    * @remarks
-   * Lists personal development environment (ServerIDE) instances with pagination. You can filter by workspace, resource group, keyword, owner, and instance subtype.
+   * Queries personal development environment (ServerIDE) instances by paging. You can filter the instances by workspace, resource group, keyword, owner, and instance subtype.
+   * ## Instance visibility
+   * When querying by ProjectId, workspace administrators can perform a conditional query of instances in the workspace. Other invokers can only query their own instances. Before querying instances of other members in the workspace, confirm that the invoking account has administrator permissions for the workspace.
    * 
    * @param request - ListServerIdeInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20353,10 +22219,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists personal development environment instances with pagination. Use the DataWorks endpoint for the region of the target workspace.
+   * Queries personal development environment instances by paging. When you call this operation, use the DataWorks endpoint that corresponds to the region of the target workspace.
    * 
    * @remarks
-   * Lists personal development environment (ServerIDE) instances with pagination. You can filter by workspace, resource group, keyword, owner, and instance subtype.
+   * Queries personal development environment (ServerIDE) instances by paging. You can filter the instances by workspace, resource group, keyword, owner, and instance subtype.
+   * ## Instance visibility
+   * When querying by ProjectId, workspace administrators can perform a conditional query of instances in the workspace. Other invokers can only query their own instances. Before querying instances of other members in the workspace, confirm that the invoking account has administrator permissions for the workspace.
    * 
    * @param request - ListServerIdeInstancesRequest
    * @returns ListServerIdeInstancesResponse
@@ -20367,15 +22235,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Returns a paginated list of skills for the current account.
+   * Retrieves a paginated list of skills in the current account.
    * 
    * @remarks
-   * ## Request description
-   * This operation returns a paginated list of skills for the current account. You can filter the results by search keywords and visibility levels.
-   * - **Q**: Optional. The search keyword used for fuzzy match by skill name.
-   * - **Visibility**: Optional. The visibility levels used to filter the results. You can specify multiple values.
-   * - **MaxResults**: Optional. The maximum number of entries to return in the current request.
-   * - **NextToken**: Optional. The paging token used to retrieve the next page of results. Do not specify this parameter in the first request. In subsequent requests, specify the NextToken value returned in the previous response to retrieve the next page.
+   * ## Operation description
+   * This API operation queries the list of skills under the current account by paging and supports filtering by conditions such as search keywords and visibility levels.
+   * - **Q**: optional. Used for fuzzy matching by skill name.
+   * - **Visibility**: optional. Used to filter by visibility level. Multiple values can be specified.
+   * - **MaxResults**: optional. Specifies the maximum number of entries to return in this request.
+   * - **NextToken**: optional. Used to retrieve the next page of data during paging. Do not specify this parameter in the first query. Specify the NextToken returned in the previous query to retrieve the next page.
    * 
    * @param tmpReq - ListSkillsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20426,15 +22294,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Returns a paginated list of skills for the current account.
+   * Retrieves a paginated list of skills in the current account.
    * 
    * @remarks
-   * ## Request description
-   * This operation returns a paginated list of skills for the current account. You can filter the results by search keywords and visibility levels.
-   * - **Q**: Optional. The search keyword used for fuzzy match by skill name.
-   * - **Visibility**: Optional. The visibility levels used to filter the results. You can specify multiple values.
-   * - **MaxResults**: Optional. The maximum number of entries to return in the current request.
-   * - **NextToken**: Optional. The paging token used to retrieve the next page of results. Do not specify this parameter in the first request. In subsequent requests, specify the NextToken value returned in the previous response to retrieve the next page.
+   * ## Operation description
+   * This API operation queries the list of skills under the current account by paging and supports filtering by conditions such as search keywords and visibility levels.
+   * - **Q**: optional. Used for fuzzy matching by skill name.
+   * - **Visibility**: optional. Used to filter by visibility level. Multiple values can be specified.
+   * - **MaxResults**: optional. Specifies the maximum number of entries to return in this request.
+   * - **NextToken**: optional. Used to retrieve the next page of data during paging. Do not specify this parameter in the first query. Specify the NextToken returned in the previous query to retrieve the next page.
    * 
    * @param request - ListSkillsRequest
    * @returns ListSkillsResponse
@@ -20556,8 +22424,8 @@ export default class Client extends OpenApi {
    * Retrieves a paginated list of operation logs for a specified task instance.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this API.
-   * You can only query operation logs generated within the past 31 days.
+   * This operation is available in DataWorks Basic Edition and higher editions.
+   * You can query operation logs from the past 31 days.
    * 
    * @param request - ListTaskInstanceOperationLogsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20587,8 +22455,8 @@ export default class Client extends OpenApi {
    * Retrieves a paginated list of operation logs for a specified task instance.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a higher edition to use this API.
-   * You can only query operation logs generated within the past 31 days.
+   * This operation is available in DataWorks Basic Edition and higher editions.
+   * You can query operation logs from the past 31 days.
    * 
    * @param request - ListTaskInstanceOperationLogsRequest
    * @returns ListTaskInstanceOperationLogsResponse
@@ -20599,10 +22467,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of task instances. You can also perform a filtered query based on specified conditions.
+   * Retrieves a paginated list of task instances. You can also perform a filtered query based on conditions.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param tmpReq - ListTaskInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20727,10 +22595,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of task instances. You can also perform a filtered query based on specified conditions.
+   * Retrieves a paginated list of task instances. You can also perform a filtered query based on conditions.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - ListTaskInstancesRequest
    * @returns ListTaskInstancesResponse
@@ -20741,11 +22609,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of operation logs for a specified task.
+   * Retrieves a paginated list of operation logs for a specified task.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required to use this feature.
-   * Only operation logs from the past 31 days can be queried.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
+   * You can query only operation logs from the past 31 days.
    * 
    * @param request - ListTaskOperationLogsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20772,11 +22640,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of operation logs for a specified task.
+   * Retrieves a paginated list of operation logs for a specified task.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required to use this feature.
-   * Only operation logs from the past 31 days can be queried.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
+   * You can query only operation logs from the past 31 days.
    * 
    * @param request - ListTaskOperationLogsRequest
    * @returns ListTaskOperationLogsResponse
@@ -20787,10 +22655,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of tasks. You can also filter the results by specifying conditions.
+   * Lists tasks with pagination and optional filters.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a later edition to use this feature.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param tmpReq - ListTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20875,10 +22743,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of tasks. You can also filter the results by specifying conditions.
+   * Lists tasks with pagination and optional filters.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a later edition to use this feature.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - ListTasksRequest
    * @returns ListTasksResponse
@@ -20889,10 +22757,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the upstream instances of a specified instance by page.
+   * Retrieves a paginated list of upstream task instances for a specified task instance.
    * 
    * @remarks
-   * DataWorks Basic Edition or a more advanced edition is required.
+   * You must purchase DataWorks Basic Edition or later to use this feature.
    * 
    * @param request - ListUpstreamTaskInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20919,10 +22787,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the upstream instances of a specified instance by page.
+   * Retrieves a paginated list of upstream task instances for a specified task instance.
    * 
    * @remarks
-   * DataWorks Basic Edition or a more advanced edition is required.
+   * You must purchase DataWorks Basic Edition or later to use this feature.
    * 
    * @param request - ListUpstreamTaskInstancesRequest
    * @returns ListUpstreamTaskInstancesResponse
@@ -20933,10 +22801,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of ancestor tasks of a task by page.
+   * Retrieves a paginated list of upstream nodes for a specified node.
    * 
    * @remarks
    * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * ## Before you begin
+   * - A DataWorks workspace is activated in the target region, and you have access permissions for the workspace.
+   * - The calling identity is assigned the AliyunDataWorksFullAccess policy or an equivalent DataWorks access policy.
+   * - The node ID (Id) can be obtained by calling ListTasks.
+   * If the preceding prerequisites are not met, the operation returns a 403 Forbidden.Access error.
    * 
    * @param request - ListUpstreamTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20963,10 +22836,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of ancestor tasks of a task by page.
+   * Retrieves a paginated list of upstream nodes for a specified node.
    * 
    * @remarks
    * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+   * ## Before you begin
+   * - A DataWorks workspace is activated in the target region, and you have access permissions for the workspace.
+   * - The calling identity is assigned the AliyunDataWorksFullAccess policy or an equivalent DataWorks access policy.
+   * - The node ID (Id) can be obtained by calling ListTasks.
+   * If the preceding prerequisites are not met, the operation returns a 403 Forbidden.Access error.
    * 
    * @param request - ListUpstreamTasksRequest
    * @returns ListUpstreamTasksResponse
@@ -20977,7 +22855,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of data development workflows. You can also filter workflows based on specified conditions.
+   * Retrieves a paginated list of Data Studio workflows and supports filtering workflows based on specified conditions.
    * 
    * @param request - ListWorkflowDefinitionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21004,7 +22882,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of data development workflows. You can also filter workflows based on specified conditions.
+   * Retrieves a paginated list of Data Studio workflows and supports filtering workflows based on specified conditions.
    * 
    * @param request - ListWorkflowDefinitionsRequest
    * @returns ListWorkflowDefinitionsResponse
@@ -21015,10 +22893,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of workflow instances by using paging. You can also perform a filtered query based on conditions.
+   * Queries a paginated list of workflow instances and supports filtering by conditions.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this feature.
+   * You must purchase DataWorks Basic Edition or higher to use this API.
+   * The calling identity must have access to the workspace specified by `ProjectId`. You can call the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) operation in the requested region and check the workspace ID from `PagingInfo.Projects[].Id`. If you still receive a `Forbidden.Access` error, go to the member management page of the workspace in the DataWorks console and check whether the current calling identity has access to the workspace.
    * 
    * @param tmpReq - ListWorkflowInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21111,10 +22990,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of workflow instances by using paging. You can also perform a filtered query based on conditions.
+   * Queries a paginated list of workflow instances and supports filtering by conditions.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this feature.
+   * You must purchase DataWorks Basic Edition or higher to use this API.
+   * The calling identity must have access to the workspace specified by `ProjectId`. You can call the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) operation in the requested region and check the workspace ID from `PagingInfo.Projects[].Id`. If you still receive a `Forbidden.Access` error, go to the member management page of the workspace in the DataWorks console and check whether the current calling identity has access to the workspace.
    * 
    * @param request - ListWorkflowInstancesRequest
    * @returns ListWorkflowInstancesResponse
@@ -21125,10 +23005,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of workflows with optional filters.
+   * Lists workflows with pagination and optional filters.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a later edition to use this feature.
+   * You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
    * 
    * @param tmpReq - ListWorkflowsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21205,10 +23085,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated list of workflows with optional filters.
+   * Lists workflows with pagination and optional filters.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or a later edition to use this feature.
+   * You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
    * 
    * @param request - ListWorkflowsRequest
    * @returns ListWorkflowsResponse
@@ -21219,15 +23099,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Loads the historical messages of an existing agent session and returns them by using Server-Sent Events (SSE) for page refreshes and history recovery after exceptions.
+   * Retrieves the historical messages of an existing agent session and returns them over Server-Sent Events (SSE) for page refresh and history recovery after exceptions.
    * 
    * @remarks
    * ## Request description
-   * - This operation recovers the details of a specified session and returns the agent response in a streaming manner by using Server-Sent Events (SSE).
+   * - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
    * - If the target session does not exist, an error frame with the error code 400 is returned.
-   * - The response includes processing information about how the agent handles the request, such as message chunks, thinking process, and tool invocation status updates.
-   * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum number of turns and being canceled.
-   * - The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+   * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
+   * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
+   * - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
+   * ## Request signature
+   * When you call this operation directly over HTTP, use [V3 signatures](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
    * 
    * @param tmpReq - LoadAgentSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21286,15 +23168,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Loads the historical messages of an existing agent session and returns them by using Server-Sent Events (SSE) for page refreshes and history recovery after exceptions.
+   * Retrieves the historical messages of an existing agent session and returns them over Server-Sent Events (SSE) for page refresh and history recovery after exceptions.
    * 
    * @remarks
    * ## Request description
-   * - This operation recovers the details of a specified session and returns the agent response in a streaming manner by using Server-Sent Events (SSE).
+   * - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
    * - If the target session does not exist, an error frame with the error code 400 is returned.
-   * - The response includes processing information about how the agent handles the request, such as message chunks, thinking process, and tool invocation status updates.
-   * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum number of turns and being canceled.
-   * - The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+   * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
+   * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
+   * - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
+   * ## Request signature
+   * When you call this operation directly over HTTP, use [V3 signatures](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
    * 
    * @param tmpReq - LoadAgentSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21339,15 +23223,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Loads the historical messages of an existing agent session and returns them by using Server-Sent Events (SSE) for page refreshes and history recovery after exceptions.
+   * Retrieves the historical messages of an existing agent session and returns them over Server-Sent Events (SSE) for page refresh and history recovery after exceptions.
    * 
    * @remarks
    * ## Request description
-   * - This operation recovers the details of a specified session and returns the agent response in a streaming manner by using Server-Sent Events (SSE).
+   * - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
    * - If the target session does not exist, an error frame with the error code 400 is returned.
-   * - The response includes processing information about how the agent handles the request, such as message chunks, thinking process, and tool invocation status updates.
-   * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum number of turns and being canceled.
-   * - The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+   * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
+   * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
+   * - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
+   * ## Request signature
+   * When you call this operation directly over HTTP, use [V3 signatures](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
    * 
    * @param request - LoadAgentSessionRequest
    * @returns LoadAgentSessionResponse
@@ -21606,14 +23492,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Previews scheduling parameters without creating actual nodes or running instances.
+   * Previews scheduling parameters without creating real nodes or running instances.
    * 
    * @remarks
-   * Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. A task ID is not required.
-   * - This operation only performs a simulated preview and does not create or run actual tasks. The simulated cycles returned for weekly and monthly schedules cannot be used as the basis for determining actual trigger dates.
+   * Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. No node ID is required.
+   * - This operation only performs a simulated preview and does not create or run real nodes. The simulated cycles returned for weekly and monthly scheduling cannot be used as the basis for determining actual trigger dates.
    * - `Bizdate` is the starting business date, normalized to 00:00:00 on that date in the time zone of the service region. `TriggerTime` is the scheduled trigger time for the corresponding simulated cycle.
-   * - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent an actual task.
-   * - The parsing result for each cycle is indicated by `Success`. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
+   * - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent a real node.
+   * - Each cycle uses `Success` to indicate the parsing result. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
    * 
    * @param request - PreviewTaskParametersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21668,14 +23554,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Previews scheduling parameters without creating actual nodes or running instances.
+   * Previews scheduling parameters without creating real nodes or running instances.
    * 
    * @remarks
-   * Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. A task ID is not required.
-   * - This operation only performs a simulated preview and does not create or run actual tasks. The simulated cycles returned for weekly and monthly schedules cannot be used as the basis for determining actual trigger dates.
+   * Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. No node ID is required.
+   * - This operation only performs a simulated preview and does not create or run real nodes. The simulated cycles returned for weekly and monthly scheduling cannot be used as the basis for determining actual trigger dates.
    * - `Bizdate` is the starting business date, normalized to 00:00:00 on that date in the time zone of the service region. `TriggerTime` is the scheduled trigger time for the corresponding simulated cycle.
-   * - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent an actual task.
-   * - The parsing result for each cycle is indicated by `Success`. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
+   * - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent a real node.
+   * - Each cycle uses `Success` to indicate the parsing result. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
    * 
    * @param request - PreviewTaskParametersRequest
    * @returns PreviewTaskParametersResponse
@@ -21690,17 +23576,18 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This API operation sends a user prompt to a specified session ID and accepts the agent response as Server-Sent Events (SSE) streams.
-   * - The response may include message chunks, thinking procedures, and tool invocation status updates.
-   * - If the specified session does not exist, a 400 error is returned in an SSE error frame.
+   * - This API operation sends a user prompt to a specified session ID and accepts the response from the agent in a Server-Sent Events (SSE) stream.
+   * - When you initiate an HTTP request directly, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
+   * - The response may include information such as message chunks, reasoning, and tool call status updates.
+   * - If the specified session does not exist, an SSE error frame returns a 400 error.
    * - The `stopReason` field indicates the reason why the agent stopped the current conversation turn.
-   * - This operation supports multiple types of content blocks as prompt input, such as text and OSS file download links.
-   * - You can optionally provide additional metadata in `Meta` to pass more context to the server.
-   * - The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
-   * - **Before you use this API operation, make sure that you fully understand the billing methods and pricing of Data Agent**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
+   * - Multiple types of content blocks are supported as prompt input, such as text and OSS file download links.
+   * - You can optionally provide additional metadata `Meta` to pass more context to the server.
+   * - The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com.
+   * - **Make sure that you fully understand the billing methods and pricing of the Data Agent product before you invoke this API operation**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
    * ## Long-running tasks and timeout recovery
-   * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and target region, first establish an Events subscription and then call PromptAgentSession to read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
-   * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Do not automatically resend the prompt.
+   * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and destination region, establish an Events subscription before sending PromptAgentSession, and read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
+   * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Avoid automatically resending the Prompt.
    * 
    * @param tmpReq - PromptAgentSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21763,17 +23650,18 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This API operation sends a user prompt to a specified session ID and accepts the agent response as Server-Sent Events (SSE) streams.
-   * - The response may include message chunks, thinking procedures, and tool invocation status updates.
-   * - If the specified session does not exist, a 400 error is returned in an SSE error frame.
+   * - This API operation sends a user prompt to a specified session ID and accepts the response from the agent in a Server-Sent Events (SSE) stream.
+   * - When you initiate an HTTP request directly, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
+   * - The response may include information such as message chunks, reasoning, and tool call status updates.
+   * - If the specified session does not exist, an SSE error frame returns a 400 error.
    * - The `stopReason` field indicates the reason why the agent stopped the current conversation turn.
-   * - This operation supports multiple types of content blocks as prompt input, such as text and OSS file download links.
-   * - You can optionally provide additional metadata in `Meta` to pass more context to the server.
-   * - The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
-   * - **Before you use this API operation, make sure that you fully understand the billing methods and pricing of Data Agent**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
+   * - Multiple types of content blocks are supported as prompt input, such as text and OSS file download links.
+   * - You can optionally provide additional metadata `Meta` to pass more context to the server.
+   * - The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com.
+   * - **Make sure that you fully understand the billing methods and pricing of the Data Agent product before you invoke this API operation**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
    * ## Long-running tasks and timeout recovery
-   * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and target region, first establish an Events subscription and then call PromptAgentSession to read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
-   * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Do not automatically resend the prompt.
+   * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and destination region, establish an Events subscription before sending PromptAgentSession, and read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
+   * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Avoid automatically resending the Prompt.
    * 
    * @param tmpReq - PromptAgentSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21822,17 +23710,18 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This API operation sends a user prompt to a specified session ID and accepts the agent response as Server-Sent Events (SSE) streams.
-   * - The response may include message chunks, thinking procedures, and tool invocation status updates.
-   * - If the specified session does not exist, a 400 error is returned in an SSE error frame.
+   * - This API operation sends a user prompt to a specified session ID and accepts the response from the agent in a Server-Sent Events (SSE) stream.
+   * - When you initiate an HTTP request directly, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
+   * - The response may include information such as message chunks, reasoning, and tool call status updates.
+   * - If the specified session does not exist, an SSE error frame returns a 400 error.
    * - The `stopReason` field indicates the reason why the agent stopped the current conversation turn.
-   * - This operation supports multiple types of content blocks as prompt input, such as text and OSS file download links.
-   * - You can optionally provide additional metadata in `Meta` to pass more context to the server.
-   * - The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
-   * - **Before you use this API operation, make sure that you fully understand the billing methods and pricing of Data Agent**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
+   * - Multiple types of content blocks are supported as prompt input, such as text and OSS file download links.
+   * - You can optionally provide additional metadata `Meta` to pass more context to the server.
+   * - The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com.
+   * - **Make sure that you fully understand the billing methods and pricing of the Data Agent product before you invoke this API operation**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
    * ## Long-running tasks and timeout recovery
-   * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and target region, first establish an Events subscription and then call PromptAgentSession to read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
-   * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Do not automatically resend the prompt.
+   * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and destination region, establish an Events subscription before sending PromptAgentSession, and read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
+   * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Avoid automatically resending the Prompt.
    * 
    * @param request - PromptAgentSessionRequest
    * @returns PromptAgentSessionResponse
@@ -21846,8 +23735,11 @@ export default class Client extends OpenApi {
    * Publishes an image.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or later to use this operation.
-   * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+   * 1. You must purchase DataWorks Basic Edition or higher to use this operation.
+   * 2. Before calling this operation, create the service-linked role `AliyunServiceRoleForDataWorks`.
+   * ## Pre-publish checks
+   * 1. Call [RunImageTest](https://api.aliyun.com/document/dataworks-public/2024-05-18/RunImageTest) to test the target image. The test requires a general-purpose resource group ID (`ResourceGroupId`), which you can obtain by calling [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups).
+   * 2. Call [ListImageTestResults](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageTestResults) by using the same image ID. After you confirm that the `PublishStage` of the test is `UNPUBLISHED` (the test has passed and the image is pending publication), call this operation.
    * 
    * @param request - PublishImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21885,8 +23777,11 @@ export default class Client extends OpenApi {
    * Publishes an image.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or later to use this operation.
-   * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+   * 1. You must purchase DataWorks Basic Edition or higher to use this operation.
+   * 2. Before calling this operation, create the service-linked role `AliyunServiceRoleForDataWorks`.
+   * ## Pre-publish checks
+   * 1. Call [RunImageTest](https://api.aliyun.com/document/dataworks-public/2024-05-18/RunImageTest) to test the target image. The test requires a general-purpose resource group ID (`ResourceGroupId`), which you can obtain by calling [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups).
+   * 2. Call [ListImageTestResults](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageTestResults) by using the same image ID. After you confirm that the `PublishStage` of the test is `UNPUBLISHED` (the test has passed and the image is pending publication), call this operation.
    * 
    * @param request - PublishImageRequest
    * @returns PublishImageResponse
@@ -22003,10 +23898,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes multiple upstream dependencies of a node instance.
+   * Removes multiple upstream dependencies of a task instance in batches.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this operation.
+   * DataWorks Basic Edition or higher is required.
+   * The caller must have the **remove upstream dependencies of instances** permission in the workspace to which the target instance belongs. First, call [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) to obtain the ID of the target instance from `PagingInfo.TaskInstances[].Id`. Then, pass this ID to [ListUpstreamTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListUpstreamTaskInstances) to obtain the IDs of the direct upstream instances to remove from `PagingInfo.UpstreamTaskInstances[].TaskInstance.Id`, and specify them in `UpstreamTaskInstanceIds`.
    * 
    * @param tmpReq - RemoveTaskInstanceDependenciesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22053,10 +23949,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes multiple upstream dependencies of a node instance.
+   * Removes multiple upstream dependencies of a task instance in batches.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this operation.
+   * DataWorks Basic Edition or higher is required.
+   * The caller must have the **remove upstream dependencies of instances** permission in the workspace to which the target instance belongs. First, call [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) to obtain the ID of the target instance from `PagingInfo.TaskInstances[].Id`. Then, pass this ID to [ListUpstreamTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListUpstreamTaskInstances) to obtain the IDs of the direct upstream instances to remove from `PagingInfo.UpstreamTaskInstances[].TaskInstance.Id`, and specify them in `UpstreamTaskInstanceIds`.
    * 
    * @param request - RemoveTaskInstanceDependenciesRequest
    * @returns RemoveTaskInstanceDependenciesResponse
@@ -22117,7 +24014,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Renames a node in Data Studio.
+   * Renames a data development node.
+   * 
+   * @remarks
+   * Before calling this operation, ensure that DataWorks is activated in the target region and the caller has permissions to edit data development nodes in the workspace specified by ProjectId. You can obtain the workspace ID from PagingInfo.Projects[].Id returned by [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects). Then, call [ListNodes](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListNodes) in the workspace to get the target node ID from PagingInfo.Nodes[].Id, and submit it with the new Name.
+   * If a Forbidden.Access error is returned indicating that Enterprise Edition or Ultimate Edition is required, activate the corresponding edition in the target region before calling this operation. For more information, see [Data development FAQ](https://www.alibabacloud.com/help/en/dataworks/datastudio).
    * 
    * @param request - RenameNodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22156,7 +24057,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Renames a node in Data Studio.
+   * Renames a data development node.
+   * 
+   * @remarks
+   * Before calling this operation, ensure that DataWorks is activated in the target region and the caller has permissions to edit data development nodes in the workspace specified by ProjectId. You can obtain the workspace ID from PagingInfo.Projects[].Id returned by [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects). Then, call [ListNodes](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListNodes) in the workspace to get the target node ID from PagingInfo.Nodes[].Id, and submit it with the new Name.
+   * If a Forbidden.Access error is returned indicating that Enterprise Edition or Ultimate Edition is required, activate the corresponding edition in the target region before calling this operation. For more information, see [Data development FAQ](https://www.alibabacloud.com/help/en/dataworks/datastudio).
    * 
    * @param request - RenameNodeRequest
    * @returns RenameNodeResponse
@@ -22217,7 +24122,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Renames a workflow in Data Studio.
+   * Renames a data development workflow.
+   * 
+   * @remarks
+   * ## Before you begin
+   * 1. Activate DataWorks and create a workspace. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query existing workspaces and use the ID of the target workspace in the response as the value of ProjectId.
+   * 2. Ensure that the calling account has data development edit permissions for the target workspace.
+   * 3. Call [ListWorkflowDefinitions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowDefinitions) in the target workspace to query the workflow that you want to rename, and pass its ID to the Id parameter.
    * 
    * @param request - RenameWorkflowDefinitionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22256,7 +24167,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Renames a workflow in Data Studio.
+   * Renames a data development workflow.
+   * 
+   * @remarks
+   * ## Before you begin
+   * 1. Activate DataWorks and create a workspace. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query existing workspaces and use the ID of the target workspace in the response as the value of ProjectId.
+   * 2. Ensure that the calling account has data development edit permissions for the target workspace.
+   * 3. Call [ListWorkflowDefinitions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowDefinitions) in the target workspace to query the workflow that you want to rename, and pass its ID to the Id parameter.
    * 
    * @param request - RenameWorkflowDefinitionRequest
    * @returns RenameWorkflowDefinitionResponse
@@ -22270,7 +24187,14 @@ export default class Client extends OpenApi {
    * Replies to a pending user interaction in a DataAgent session.
    * 
    * @remarks
-   * Replies to a permission_request issued by the DataAgent daemon. Supports submitting answers to ask_user_question or canceling the current interaction. The PermissionRequestId must be obtained from params.data.requestId in the _qwen/notify event (params.kind=permission_request) of the original PromptAgentSession SSE. The reply only returns whether it is accepted. Subsequent execution events are still returned through the original PromptAgentSession SSE. Do not repeatedly submit the same round of prompt.
+   * ## Prerequisites
+   * - Call CreateAgentSession to create a session, and then call PromptAgentSession to establish a Server-Sent Events (SSE) connection to activate the DataAgent daemon. The daemon shares the same lifecycle as the SSE connection and is immediately released when the connection is disconnected.
+   * - If no active SSE connection exists, this operation cannot complete the reply and returns the error code 5225072769238040781.
+   * - Complete workflow: CreateAgentSession → PromptAgentSession (SSE) → Wait for the `permission_request` event → ReplyAgentSession.
+   * ## Request description
+   * - This operation is used to reply to a `permission_request` issued by the DataAgent daemon. You can submit answers to `ask_user_question` or cancel the current interaction.
+   * - The `PermissionRequestId` must be obtained from the SSE event of the original PromptAgentSession (the `params.data.requestId` where `params.kind=permission_request` in the `_qwen/notify` event). Do not construct it manually.
+   * - The reply result only indicates whether the reply is accepted. Subsequent execution events are still returned through the SSE of the original PromptAgentSession. Do not submit duplicate replies for the same prompt round.
    * 
    * @param tmpReq - ReplyAgentSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22318,7 +24242,14 @@ export default class Client extends OpenApi {
    * Replies to a pending user interaction in a DataAgent session.
    * 
    * @remarks
-   * Replies to a permission_request issued by the DataAgent daemon. Supports submitting answers to ask_user_question or canceling the current interaction. The PermissionRequestId must be obtained from params.data.requestId in the _qwen/notify event (params.kind=permission_request) of the original PromptAgentSession SSE. The reply only returns whether it is accepted. Subsequent execution events are still returned through the original PromptAgentSession SSE. Do not repeatedly submit the same round of prompt.
+   * ## Prerequisites
+   * - Call CreateAgentSession to create a session, and then call PromptAgentSession to establish a Server-Sent Events (SSE) connection to activate the DataAgent daemon. The daemon shares the same lifecycle as the SSE connection and is immediately released when the connection is disconnected.
+   * - If no active SSE connection exists, this operation cannot complete the reply and returns the error code 5225072769238040781.
+   * - Complete workflow: CreateAgentSession → PromptAgentSession (SSE) → Wait for the `permission_request` event → ReplyAgentSession.
+   * ## Request description
+   * - This operation is used to reply to a `permission_request` issued by the DataAgent daemon. You can submit answers to `ask_user_question` or cancel the current interaction.
+   * - The `PermissionRequestId` must be obtained from the SSE event of the original PromptAgentSession (the `params.data.requestId` where `params.kind=permission_request` in the `_qwen/notify` event). Do not construct it manually.
+   * - The reply result only indicates whether the reply is accepted. Subsequent execution events are still returned through the SSE of the original PromptAgentSession. Do not submit duplicate replies for the same prompt round.
    * 
    * @param request - ReplyAgentSessionRequest
    * @returns ReplyAgentSessionResponse
@@ -22329,10 +24260,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reruns multiple task instances in a batch.
+   * Reruns multiple task instances.
    * 
    * @remarks
-   * Requires DataWorks Basic Edition or higher.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param tmpReq - RerunTaskInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22377,10 +24308,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reruns multiple task instances in a batch.
+   * Reruns multiple task instances.
    * 
    * @remarks
-   * Requires DataWorks Basic Edition or higher.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - RerunTaskInstancesRequest
    * @returns RerunTaskInstancesResponse
@@ -22391,7 +24322,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reruns a workflow instance.
+   * Reruns workflow instances.
    * 
    * @param tmpReq - RerunWorkflowInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22472,7 +24403,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reruns a workflow instance.
+   * Reruns workflow instances.
    * 
    * @param request - RerunWorkflowInstancesRequest
    * @returns RerunWorkflowInstancesResponse
@@ -22483,10 +24414,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Resumes multiple paused node instances.
+   * Resumes multiple paused task instances.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param tmpReq - ResumeTaskInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22527,10 +24458,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Resumes multiple paused node instances.
+   * Resumes multiple paused task instances.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - ResumeTaskInstancesRequest
    * @returns ResumeTaskInstancesResponse
@@ -22541,10 +24472,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Searches one or more authorized knowledge bases for knowledge points and returns summaries, relationship paths, and candidates for ambiguous references.
+   * Searches one or more authorized knowledge bases and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
    * 
    * @remarks
-   * Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous references.
+   * Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
    * 
    * @param tmpReq - RetrieveKnowledgePointsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22562,6 +24493,10 @@ export default class Client extends OpenApi {
       request.knowledgeBaseIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.knowledgeBaseIds, "KnowledgeBaseIds", "json");
     }
 
+    if (!$dara.isNull(tmpReq.knowledgePointTypes)) {
+      request.knowledgePointTypesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.knowledgePointTypes, "KnowledgePointTypes", "json");
+    }
+
     let body : {[key: string ]: any} = { };
     if (!$dara.isNull(request.focusObjectsShrink)) {
       body["FocusObjects"] = request.focusObjectsShrink;
@@ -22569,6 +24504,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.knowledgeBaseIdsShrink)) {
       body["KnowledgeBaseIds"] = request.knowledgeBaseIdsShrink;
+    }
+
+    if (!$dara.isNull(request.knowledgePointTypesShrink)) {
+      body["KnowledgePointTypes"] = request.knowledgePointTypesShrink;
     }
 
     if (!$dara.isNull(request.maxResults)) {
@@ -22597,10 +24536,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Searches one or more authorized knowledge bases for knowledge points and returns summaries, relationship paths, and candidates for ambiguous references.
+   * Searches one or more authorized knowledge bases and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
    * 
    * @remarks
-   * Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous references.
+   * Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
    * 
    * @param request - RetrieveKnowledgePointsRequest
    * @returns RetrieveKnowledgePointsResponse
@@ -22611,10 +24550,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retries a specified build instance using the original frozen input and configuration.
+   * Retries a specified build instance by using the original frozen input and configuration.
    * 
    * @remarks
-   * Retries a knowledge base build task instance. The tenant and caller identity are determined by the POP authentication context.
+   * Retries a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
    * 
    * @param request - RetryKnowledgeBaseBuildTaskInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22653,10 +24592,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retries a specified build instance using the original frozen input and configuration.
+   * Retries a specified build instance by using the original frozen input and configuration.
    * 
    * @remarks
-   * Retries a knowledge base build task instance. The tenant and caller identity are determined by the POP authentication context.
+   * Retries a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
    * 
    * @param request - RetryKnowledgeBaseBuildTaskInstanceRequest
    * @returns RetryKnowledgeBaseBuildTaskInstanceResponse
@@ -22667,10 +24606,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes a specified user’s retrieval access to a knowledge base.
+   * Revokes the knowledge base retrieval permissions of a specified user.
    * 
    * @remarks
-   * Revokes user retrieval permissions. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
+   * Revokes the retrieval permissions of a user. Only the owner or administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
    * 
    * @param request - RevokeKnowledgeBaseRetrievalRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22709,10 +24648,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes a specified user’s retrieval access to a knowledge base.
+   * Revokes the knowledge base retrieval permissions of a specified user.
    * 
    * @remarks
-   * Revokes user retrieval permissions. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
+   * Revokes the retrieval permissions of a user. Only the owner or administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
    * 
    * @param request - RevokeKnowledgeBaseRetrievalRequest
    * @returns RevokeKnowledgeBaseRetrievalResponse
@@ -22726,7 +24665,7 @@ export default class Client extends OpenApi {
    * Revokes roles from a workspace member.
    * 
    * @remarks
-   * DataWorks Basic Edition or a more advanced edition is required to use this operation.
+   * This operation is available only in DataWorks Basic Edition or higher.
    * 
    * @param tmpReq - RevokeMemberProjectRolesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22774,7 +24713,7 @@ export default class Client extends OpenApi {
    * Revokes roles from a workspace member.
    * 
    * @remarks
-   * DataWorks Basic Edition or a more advanced edition is required to use this operation.
+   * This operation is available only in DataWorks Basic Edition or higher.
    * 
    * @param request - RevokeMemberProjectRolesRequest
    * @returns RevokeMemberProjectRolesResponse
@@ -22842,7 +24781,7 @@ export default class Client extends OpenApi {
    * Rolls back a specified parameter.
    * 
    * @remarks
-   * This operation is available only in DataWorks Professional Edition or a later version.
+   * You must purchase DataWorks Professional Edition or higher to use this operation.
    * 
    * @param request - RollbackParameterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22880,7 +24819,7 @@ export default class Client extends OpenApi {
    * Rolls back a specified parameter.
    * 
    * @remarks
-   * This operation is available only in DataWorks Professional Edition or a later version.
+   * You must purchase DataWorks Professional Edition or higher to use this operation.
    * 
    * @param request - RollbackParameterRequest
    * @returns RollbackParameterResponse
@@ -23087,7 +25026,69 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Marks multiple node instances as successful.
+   * Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.
+   * 
+   * @remarks
+   * Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.
+   * 
+   * @param tmpReq - SetAgentSessionConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SetAgentSessionConfigResponse
+   */
+  async setAgentSessionConfigWithOptions(tmpReq: $_model.SetAgentSessionConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetAgentSessionConfigResponse> {
+    tmpReq.validate();
+    let request = new $_model.SetAgentSessionConfigShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.params)) {
+      request.paramsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.params, "Params", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.id)) {
+      body["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.jsonrpc)) {
+      body["Jsonrpc"] = request.jsonrpc;
+    }
+
+    if (!$dara.isNull(request.paramsShrink)) {
+      body["Params"] = request.paramsShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SetAgentSessionConfig",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SetAgentSessionConfigResponse>(await this.callApi(params, req, runtime), new $_model.SetAgentSessionConfigResponse({}));
+  }
+
+  /**
+   * Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.
+   * 
+   * @remarks
+   * Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.
+   * 
+   * @param request - SetAgentSessionConfigRequest
+   * @returns SetAgentSessionConfigResponse
+   */
+  async setAgentSessionConfig(request: $_model.SetAgentSessionConfigRequest): Promise<$_model.SetAgentSessionConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.setAgentSessionConfigWithOptions(request, runtime);
+  }
+
+  /**
+   * Marks multiple task instances as successful.
    * 
    * @remarks
    * You must purchase DataWorks Basic Edition or later to use this operation.
@@ -23131,7 +25132,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Marks multiple node instances as successful.
+   * Marks multiple task instances as successful.
    * 
    * @remarks
    * You must purchase DataWorks Basic Edition or later to use this operation.
@@ -23246,7 +25247,7 @@ export default class Client extends OpenApi {
    * Starts multiple workflow instances.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param tmpReq - StartWorkflowInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23290,7 +25291,7 @@ export default class Client extends OpenApi {
    * Starts multiple workflow instances.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this operation.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - StartWorkflowInstancesRequest
    * @returns StartWorkflowInstancesResponse
@@ -23411,7 +25412,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Requests that a specified build task instance stop and returns its current status.
+   * Requests that the specified build task instance stop and returns its current status.
    * 
    * @remarks
    * Stops a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
@@ -23449,7 +25450,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Requests that a specified build task instance stop and returns its current status.
+   * Requests that the specified build task instance stop and returns its current status.
    * 
    * @remarks
    * Stops a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
@@ -23569,14 +25570,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Terminates multiple task instances.
+   * Stops multiple task instances in a batch.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or higher to use this operation.
-   * Instance termination mechanism and precautions:
-   * 1. Instance termination is an asynchronous operation. Sending a termination request does not mean that the instance stops immediately. Continue to query the instance status after the request to confirm the termination result. If external compute resources are involved, you must also verify the actual status of the remote job.
-   * 2. The DataWorks instance status may not be consistent with the remote job status. For tasks that rely on external compute resources (such as MaxCompute, EMR, and SSH), DataWorks sends a termination request to the remote end through a client. Due to network exceptions, client compatibility, and other factors, the DataWorks instance may be marked as failed while the remote job is still running. Therefore, you cannot determine that the remote job has terminated based only on the DataWorks instance status. Go to the corresponding computing platform to check the status and manually terminate the job if necessary to prevent the job from continuing to run or consuming additional resources.
-   * 3. Pay special attention to MaxCompute tasks that run in public scheduling resource groups. DataWorks public scheduling resource groups will be taken offline soon. Due to component version and compatibility limitations, the termination commands for some MaxCompute tasks may not take effect on the remote end. In this case, go to MaxCompute to query the actual status of the corresponding instance. If it is still running, execute the kill operation in MaxCompute and confirm again that it has terminated.
+   * To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
+   * ## How DataWorks stops instances
+   * 1. Stopping an instance is asynchronous. An instance may continue to run after you send a stop request. Keep checking the instance status until you can confirm the outcome. If the task uses external compute resources, also check the status of the remote job.
+   * 2. The status of a DataWorks instance can differ from that of the remote job. For tasks that use external compute resources, such as MaxCompute, EMR, and SSH tasks, DataWorks sends a stop request through a client. Network or client compatibility issues can cause DataWorks to mark the instance as failed while the remote job continues to run. Always check the job status on the corresponding compute platform. If necessary, stop the job manually to prevent it from continuing to consume resources.
+   * 3. Pay special attention to MaxCompute tasks that use shared resource groups for scheduling. DataWorks will retire these resource groups soon. Component version and compatibility limitations may prevent stop requests from taking effect in MaxCompute. Check the status of the corresponding MaxCompute instance. If it is still running, use the Kill operation in MaxCompute and verify that the instance has stopped.
    * 
    * @param tmpReq - StopTaskInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23617,14 +25618,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Terminates multiple task instances.
+   * Stops multiple task instances in a batch.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or higher to use this operation.
-   * Instance termination mechanism and precautions:
-   * 1. Instance termination is an asynchronous operation. Sending a termination request does not mean that the instance stops immediately. Continue to query the instance status after the request to confirm the termination result. If external compute resources are involved, you must also verify the actual status of the remote job.
-   * 2. The DataWorks instance status may not be consistent with the remote job status. For tasks that rely on external compute resources (such as MaxCompute, EMR, and SSH), DataWorks sends a termination request to the remote end through a client. Due to network exceptions, client compatibility, and other factors, the DataWorks instance may be marked as failed while the remote job is still running. Therefore, you cannot determine that the remote job has terminated based only on the DataWorks instance status. Go to the corresponding computing platform to check the status and manually terminate the job if necessary to prevent the job from continuing to run or consuming additional resources.
-   * 3. Pay special attention to MaxCompute tasks that run in public scheduling resource groups. DataWorks public scheduling resource groups will be taken offline soon. Due to component version and compatibility limitations, the termination commands for some MaxCompute tasks may not take effect on the remote end. In this case, go to MaxCompute to query the actual status of the corresponding instance. If it is still running, execute the kill operation in MaxCompute and confirm again that it has terminated.
+   * To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
+   * ## How DataWorks stops instances
+   * 1. Stopping an instance is asynchronous. An instance may continue to run after you send a stop request. Keep checking the instance status until you can confirm the outcome. If the task uses external compute resources, also check the status of the remote job.
+   * 2. The status of a DataWorks instance can differ from that of the remote job. For tasks that use external compute resources, such as MaxCompute, EMR, and SSH tasks, DataWorks sends a stop request through a client. Network or client compatibility issues can cause DataWorks to mark the instance as failed while the remote job continues to run. Always check the job status on the corresponding compute platform. If necessary, stop the job manually to prevent it from continuing to consume resources.
+   * 3. Pay special attention to MaxCompute tasks that use shared resource groups for scheduling. DataWorks will retire these resource groups soon. Component version and compatibility limitations may prevent stop requests from taking effect in MaxCompute. Check the status of the corresponding MaxCompute instance. If it is still running, use the Kill operation in MaxCompute and verify that the instance has stopped.
    * 
    * @param request - StopTaskInstancesRequest
    * @returns StopTaskInstancesResponse
@@ -23635,10 +25636,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Terminates multiple workflow instances.
+   * Stops multiple workflow instances in a single request.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or higher to use this feature.
+   * This operation is available in DataWorks Basic Edition and higher editions.
    * 
    * @param tmpReq - StopWorkflowInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23679,10 +25680,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Terminates multiple workflow instances.
+   * Stops multiple workflow instances in a single request.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or higher to use this feature.
+   * This operation is available in DataWorks Basic Edition and higher editions.
    * 
    * @param request - StopWorkflowInstancesRequest
    * @returns StopWorkflowInstancesResponse
@@ -23693,7 +25694,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits a batch request to transfer table ownership.
+   * Submits a batch task to transfer table ownership.
    * 
    * @param tmpReq - SubmitBatchChangeTableOwnerRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23738,7 +25739,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits a batch request to transfer table ownership.
+   * Submits a batch task to transfer table ownership.
    * 
    * @param request - SubmitBatchChangeTableOwnerRequest
    * @returns SubmitBatchChangeTableOwnerResponse
@@ -23749,7 +25750,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Commits a file to the development environment of the scheduling system to generate a task.
+   * Submits a file to the development environment of the scheduling system to generate the corresponding node.
    * 
    * @param request - SubmitFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23796,7 +25797,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Commits a file to the development environment of the scheduling system to generate a task.
+   * Submits a file to the development environment of the scheduling system to generate the corresponding node.
    * 
    * @param request - SubmitFileRequest
    * @returns SubmitFileResponse
@@ -23810,7 +25811,7 @@ export default class Client extends OpenApi {
    * Pauses multiple task instances.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or higher to use this operation.
+   * To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
    * 
    * @param tmpReq - SuspendTaskInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23854,7 +25855,7 @@ export default class Client extends OpenApi {
    * Pauses multiple task instances.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or higher to use this operation.
+   * To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
    * 
    * @param request - SuspendTaskInstancesRequest
    * @returns SuspendTaskInstancesResponse
@@ -23868,7 +25869,7 @@ export default class Client extends OpenApi {
    * Attaches tags to data assets.
    * 
    * @remarks
-   * You must purchase DataWorks Enterprise Edition or higher to use this operation.
+   * DataWorks Enterprise Edition or later is required.
    * 
    * @param tmpReq - TagDataAssetsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23932,7 +25933,7 @@ export default class Client extends OpenApi {
    * Attaches tags to data assets.
    * 
    * @remarks
-   * You must purchase DataWorks Enterprise Edition or higher to use this operation.
+   * DataWorks Enterprise Edition or later is required.
    * 
    * @param request - TagDataAssetsRequest
    * @returns TagDataAssetsResponse
@@ -23943,12 +25944,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Test the connectivity of a data source on a resource group.
+   * Tests the connectivity of a data source on a resource group.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
-   * 2. You must have at least one of the following roles in the DataWorks project space:&lt;br&gt;
-   *     Tenant Owner, Workspace Administrator, Deployer, Developer, Project Owner, or Operator.
+   * 1. You must purchase DataWorks Basic Edition or higher to use this operation.
+   * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, deployer, developer, project owner, or operator.
    * 
    * @param request - TestDataSourceConnectivityRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23987,12 +25987,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Test the connectivity of a data source on a resource group.
+   * Tests the connectivity of a data source on a resource group.
    * 
    * @remarks
-   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
-   * 2. You must have at least one of the following roles in the DataWorks project space:&lt;br&gt;
-   *     Tenant Owner, Workspace Administrator, Deployer, Developer, Project Owner, or Operator.
+   * 1. You must purchase DataWorks Basic Edition or higher to use this operation.
+   * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, deployer, developer, project owner, or operator.
    * 
    * @param request - TestDataSourceConnectivityRequest
    * @returns TestDataSourceConnectivityResponse
@@ -24135,14 +26134,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
    * 
    * @remarks
-   * This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
    * Updates a custom agent that the current identity has administrative permissions for. The Name parameter is used to locate the target agent and is not used for renaming. Call GetAgent first to read the current AgentVersion, and explicitly pass ExpectedVersion during the update. If a conflict occurs, re-read the version and verify the differences instead of blindly overwriting.
-   * Omit reference lists that do not need to be modified. The current new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already includes Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name is not a valid tool configuration.
-   * For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector for custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
-   * If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before requesting publication. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
+   * Omit reference lists that do not need to be modified. The new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already include Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name does not constitute a valid tool configuration.
+   * For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector of custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
+   * If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
    * 
    * @param tmpReq - UpdateAgentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24158,6 +26157,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(tmpReq.expertSuites)) {
       request.expertSuitesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.expertSuites, "ExpertSuites", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.initialConfigOptions)) {
+      request.initialConfigOptionsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.initialConfigOptions, "InitialConfigOptions", "json");
     }
 
     if (!$dara.isNull(tmpReq.metadata)) {
@@ -24199,6 +26202,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.expertSuitesShrink)) {
       body["ExpertSuites"] = request.expertSuitesShrink;
+    }
+
+    if (!$dara.isNull(request.initialConfigOptionsShrink)) {
+      body["InitialConfigOptions"] = request.initialConfigOptionsShrink;
     }
 
     if (!$dara.isNull(request.metadataShrink)) {
@@ -24255,14 +26262,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
    * 
    * @remarks
-   * This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+   * This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
    * Updates a custom agent that the current identity has administrative permissions for. The Name parameter is used to locate the target agent and is not used for renaming. Call GetAgent first to read the current AgentVersion, and explicitly pass ExpectedVersion during the update. If a conflict occurs, re-read the version and verify the differences instead of blindly overwriting.
-   * Omit reference lists that do not need to be modified. The current new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already includes Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name is not a valid tool configuration.
-   * For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector for custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
-   * If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before requesting publication. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
+   * Omit reference lists that do not need to be modified. The new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already include Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name does not constitute a valid tool configuration.
+   * For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector of custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
+   * If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
    * 
    * @param request - UpdateAgentRequest
    * @returns UpdateAgentResponse
@@ -24273,10 +26280,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+   * Modifies the title of an agent session accessible to the current identity without changing the task execution status.
    * 
    * @remarks
-   * Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+   * Modifies the title of an agent session accessible to the current identity without changing the task execution status.
    * 
    * @param tmpReq - UpdateAgentSessionTitleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24321,10 +26328,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+   * Modifies the title of an agent session accessible to the current identity without changing the task execution status.
    * 
    * @remarks
-   * Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+   * Modifies the title of an agent session accessible to the current identity without changing the task execution status.
    * 
    * @param request - UpdateAgentSessionTitleRequest
    * @returns UpdateAgentSessionTitleResponse
@@ -24335,7 +26342,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the information about a custom alert monitoring rule.
+   * Updates a custom monitoring alert rule.
    * 
    * @param tmpReq - UpdateAlertRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24396,7 +26403,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the information about a custom alert monitoring rule.
+   * Updates a custom monitoring alert rule.
    * 
    * @param request - UpdateAlertRuleRequest
    * @returns UpdateAlertRuleResponse
@@ -24407,7 +26414,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a workflow.
+   * Updates a business flow.
    * 
    * @param request - UpdateBusinessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24458,7 +26465,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a workflow.
+   * Updates a business flow.
    * 
    * @param request - UpdateBusinessRequest
    * @returns UpdateBusinessResponse
@@ -24469,7 +26476,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a scheduling calendar. This is a full update that requires you to submit the complete editable configuration.
+   * Updates a scheduling calendar. This operation performs a full update and requires the complete editable configuration.
    * 
    * @remarks
    * You must purchase DataWorks Enterprise Edition to use this feature.
@@ -24558,7 +26565,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a scheduling calendar. This is a full update that requires you to submit the complete editable configuration.
+   * Updates a scheduling calendar. This operation performs a full update and requires the complete editable configuration.
    * 
    * @remarks
    * You must purchase DataWorks Enterprise Edition to use this feature.
@@ -24748,7 +26755,7 @@ export default class Client extends OpenApi {
    * Modifies a specified compute resource based on the compute resource ID.
    * 
    * @remarks
-   * 1. DataWorks Basic Edition or later is required.
+   * 1. DataWorks Basic Edition or a higher edition is required.
    * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
    * 
    * @param request - UpdateComputeResourceRequest
@@ -24799,7 +26806,7 @@ export default class Client extends OpenApi {
    * Modifies a specified compute resource based on the compute resource ID.
    * 
    * @remarks
-   * 1. DataWorks Basic Edition or later is required.
+   * 1. DataWorks Basic Edition or a higher edition is required.
    * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
    * 
    * @param request - UpdateComputeResourceRequest
@@ -24811,12 +26818,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the account mapping of a compute resource. Currently supports EMR and Serverless Spark resource types.
+   * Updates the account mapping for compute resources. EMR and Serverless Spark resources are currently supported.
    * 
    * @remarks
-   * 1. DataWorks Basic Edition or a higher edition is required.
+   * 1. You must purchase DataWorks Basic Edition or higher to use this feature.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
-   * 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&amp;M engineer.
+   * 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
    * 
    * @param tmpReq - UpdateComputeResourceAuthUserMappingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24869,12 +26876,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the account mapping of a compute resource. Currently supports EMR and Serverless Spark resource types.
+   * Updates the account mapping for compute resources. EMR and Serverless Spark resources are currently supported.
    * 
    * @remarks
-   * 1. DataWorks Basic Edition or a higher edition is required.
+   * 1. You must purchase DataWorks Basic Edition or higher to use this feature.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
-   * 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&amp;M engineer.
+   * 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
    * 
    * @param request - UpdateComputeResourceAuthUserMappingsRequest
    * @returns UpdateComputeResourceAuthUserMappingsResponse
@@ -25222,7 +27229,7 @@ export default class Client extends OpenApi {
    * Updates a tag.
    * 
    * @remarks
-   * You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+   * You must purchase DataWorks Enterprise Edition or higher to use this feature.
    * 
    * @param tmpReq - UpdateDataAssetTagRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25278,7 +27285,7 @@ export default class Client extends OpenApi {
    * Updates a tag.
    * 
    * @remarks
-   * You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+   * You must purchase DataWorks Enterprise Edition or higher to use this feature.
    * 
    * @param request - UpdateDataAssetTagRequest
    * @returns UpdateDataAssetTagResponse
@@ -25289,10 +27296,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a specified data quality monitoring alert rule.
+   * Updates the specified data quality monitoring alert rule.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param tmpReq - UpdateDataQualityAlertRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25349,10 +27356,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a specified data quality monitoring alert rule.
+   * Updates the specified data quality monitoring alert rule.
    * 
    * @remarks
-   * DataWorks Basic Edition or later is required.
+   * DataWorks Basic Edition or higher is required.
    * 
    * @param request - UpdateDataQualityAlertRuleRequest
    * @returns UpdateDataQualityAlertRuleResponse
@@ -25668,10 +27675,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a data quality monitor.
+   * Updates a data quality scan.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param tmpReq - UpdateDataQualityScanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25764,10 +27771,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a data quality monitor.
+   * Updates a data quality scan.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this feature.
    * 
    * @param request - UpdateDataQualityScanRequest
    * @returns UpdateDataQualityScanResponse
@@ -25778,10 +27785,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a data quality rule template in a project
+   * Updates the configuration of a data quality rule template in a specified workspace.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - UpdateDataQualityTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25826,10 +27833,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a data quality rule template in a project
+   * Updates the configuration of a data quality rule template in a specified workspace.
    * 
    * @remarks
-   * DataWorks Basic Edition or a higher edition is required.
+   * You must purchase DataWorks Basic Edition or higher to use this operation.
    * 
    * @param request - UpdateDataQualityTemplateRequest
    * @returns UpdateDataQualityTemplateResponse
@@ -25840,12 +27847,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a specified data source based on the data source ID.
+   * Updates the data source with the specified ID.
    * 
    * @remarks
-   * 1. DataWorks Basic Edition or later is required.
+   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
-   * - Tenant Owner, Tenant Administrator, Workspace Administrator, Project Owner, or O&M Engineer.
+   * - tenant owner, tenant administrator, workspace administrator, project owner, or operator.
    * 
    * @param request - UpdateDataSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25892,12 +27899,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a specified data source based on the data source ID.
+   * Updates the data source with the specified ID.
    * 
    * @remarks
-   * 1. DataWorks Basic Edition or later is required.
+   * 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 2. You must have at least one of the following roles in the DataWorks workspace:
-   * - Tenant Owner, Tenant Administrator, Workspace Administrator, Project Owner, or O&M Engineer.
+   * - tenant owner, tenant administrator, workspace administrator, project owner, or operator.
    * 
    * @param request - UpdateDataSourceRequest
    * @returns UpdateDataSourceResponse
@@ -26178,7 +28185,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invoke UpdateFolder to update the folder information.
+   * Updates the information about a folder.
    * 
    * @param request - UpdateFolderRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26221,7 +28228,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invoke UpdateFolder to update the folder information.
+   * Updates the information about a folder.
    * 
    * @param request - UpdateFolderRequest
    * @returns UpdateFolderResponse
@@ -26232,7 +28239,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the basic information about a user-defined function (UDF) in Data Studio. This API operation performs an incremental update. The update information is described by using FlowSpec.
+   * Updates the information of a user-defined function (UDF). Updates are applied incrementally and described in the FlowSpec format.
    * 
    * @param request - UpdateFunctionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26271,7 +28278,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the basic information about a user-defined function (UDF) in Data Studio. This API operation performs an incremental update. The update information is described by using FlowSpec.
+   * Updates the information of a user-defined function (UDF). Updates are applied incrementally and described in the FlowSpec format.
    * 
    * @param request - UpdateFunctionRequest
    * @returns UpdateFunctionResponse
@@ -26282,7 +28289,61 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reports the check result of an extension point event message through a callback.
+   * Updates the code repository configuration.
+   * 
+   * @param request - UpdateGitRepositoryRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateGitRepositoryResponse
+   */
+  async updateGitRepositoryWithOptions(request: $_model.UpdateGitRepositoryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateGitRepositoryResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.connectionProperties)) {
+      body["ConnectionProperties"] = request.connectionProperties;
+    }
+
+    if (!$dara.isNull(request.connectionPropertiesMode)) {
+      body["ConnectionPropertiesMode"] = request.connectionPropertiesMode;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      body["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      body["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateGitRepository",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateGitRepositoryResponse>(await this.callApi(params, req, runtime), new $_model.UpdateGitRepositoryResponse({}));
+  }
+
+  /**
+   * Updates the code repository configuration.
+   * 
+   * @param request - UpdateGitRepositoryRequest
+   * @returns UpdateGitRepositoryResponse
+   */
+  async updateGitRepository(request: $_model.UpdateGitRepositoryRequest): Promise<$_model.UpdateGitRepositoryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateGitRepositoryWithOptions(request, runtime);
+  }
+
+  /**
+   * Reports the check result for an extension point message to DataWorks.
    * 
    * @param request - UpdateIDEEventResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26325,7 +28386,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reports the check result of an extension point event message through a callback.
+   * Reports the check result for an extension point message to DataWorks.
    * 
    * @param request - UpdateIDEEventResultRequest
    * @returns UpdateIDEEventResultResponse
@@ -26445,7 +28506,7 @@ export default class Client extends OpenApi {
    * Updates the editable information of a knowledge base.
    * 
    * @remarks
-   * Updates a knowledge base. The tenant and caller identities are determined by the POP authentication context.
+   * Updates a knowledge base. The tenant and caller identity are determined by the POP authentication context.
    * 
    * @param request - UpdateKnowledgeBaseRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26487,7 +28548,7 @@ export default class Client extends OpenApi {
    * Updates the editable information of a knowledge base.
    * 
    * @remarks
-   * Updates a knowledge base. The tenant and caller identities are determined by the POP authentication context.
+   * Updates a knowledge base. The tenant and caller identity are determined by the POP authentication context.
    * 
    * @param request - UpdateKnowledgeBaseRequest
    * @returns UpdateKnowledgeBaseResponse
@@ -26599,7 +28660,7 @@ export default class Client extends OpenApi {
    * Updates the name, description, or content of a document or semantic model.
    * 
    * @remarks
-   * Updates a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+   * Updates a knowledge object. The tenant and caller identity are determined by the POP authentication context.
    * 
    * @param tmpReq - UpdateKnowledgeObjectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26671,7 +28732,7 @@ export default class Client extends OpenApi {
    * Updates the name, description, or content of a document or semantic model.
    * 
    * @remarks
-   * Updates a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+   * Updates a knowledge object. The tenant and caller identity are determined by the POP authentication context.
    * 
    * @param request - UpdateKnowledgeObjectRequest
    * @returns UpdateKnowledgeObjectResponse
@@ -26685,7 +28746,7 @@ export default class Client extends OpenApi {
    * Updates the name, description, or supported connector configuration of a knowledge source.
    * 
    * @remarks
-   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context. Credentials are omitted from query responses.
    * 
    * @param tmpReq - UpdateKnowledgeSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26757,7 +28818,7 @@ export default class Client extends OpenApi {
    * Updates the name, description, or supported connector configuration of a knowledge source.
    * 
    * @remarks
-   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+   * Manages knowledge sources in a knowledge base. The identity is determined by the POP context. Credentials are omitted from query responses.
    * 
    * @param request - UpdateKnowledgeSourceRequest
    * @returns UpdateKnowledgeSourceResponse
@@ -27112,10 +29173,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a parameter. This operation performs an incremental update and modifies only the specified fields.
+   * Updates a parameter. This is an incremental update that modifies only the specified fields.
    * 
    * @remarks
-   * This operation is available only in DataWorks Professional Edition and later.
+   * DataWorks Professional Edition or higher is required.
    * 
    * @param tmpReq - UpdateParameterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27164,10 +29225,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a parameter. This operation performs an incremental update and modifies only the specified fields.
+   * Updates a parameter. This is an incremental update that modifies only the specified fields.
    * 
    * @remarks
-   * This operation is available only in DataWorks Professional Edition and later.
+   * DataWorks Professional Edition or higher is required.
    * 
    * @param request - UpdateParameterRequest
    * @returns UpdateParameterResponse
@@ -27272,10 +29333,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This operation updates a DataWorks workspace.
+   * Updates a DataWorks workspace.
    * 
    * @remarks
-   * This feature requires DataWorks Basic Edition or a later version.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 
    * @param request - UpdateProjectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27330,10 +29391,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This operation updates a DataWorks workspace.
+   * Updates a DataWorks workspace.
    * 
    * @remarks
-   * This feature requires DataWorks Basic Edition or a later version.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 
    * @param request - UpdateProjectRequest
    * @returns UpdateProjectResponse
@@ -27345,6 +29406,9 @@ export default class Client extends OpenApi {
 
   /**
    * Updates the permissions of a custom role in a workspace.
+   * 
+   * @remarks
+   * The caller must have role management permissions for the target workspace. If you call this operation as a RAM user or RAM role, you must also be granted the `dataworks:UpdateProjectRole` permission.
    * 
    * @param tmpReq - UpdateProjectRoleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27397,12 +29461,163 @@ export default class Client extends OpenApi {
   /**
    * Updates the permissions of a custom role in a workspace.
    * 
+   * @remarks
+   * The caller must have role management permissions for the target workspace. If you call this operation as a RAM user or RAM role, you must also be granted the `dataworks:UpdateProjectRole` permission.
+   * 
    * @param request - UpdateProjectRoleRequest
    * @returns UpdateProjectRoleResponse
    */
   async updateProjectRole(request: $_model.UpdateProjectRoleRequest): Promise<$_model.UpdateProjectRoleResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateProjectRoleWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates a local document knowledge resource file.
+   * 
+   * @remarks
+   * Replaces the content of an existing resource file. The maximum file size is 10 MiB. A success response indicates that the upload task is accepted. You can call the GetReferenceFile operation to query the final status. If the task fails, the original content is retained. Upload tasks for the same file in the same object are mutually exclusive.
+   * 
+   * @param request - UpdateReferenceFileRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateReferenceFileResponse
+   */
+  async updateReferenceFileWithOptions(request: $_model.UpdateReferenceFileRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateReferenceFileResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.fileName)) {
+      body["FileName"] = request.fileName;
+    }
+
+    if (!$dara.isNull(request.objectId)) {
+      body["ObjectId"] = request.objectId;
+    }
+
+    if (!$dara.isNull(request.resourceFile)) {
+      body["ResourceFile"] = request.resourceFile;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateReferenceFile",
+      version: "2024-05-18",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateReferenceFileResponse>(await this.callApi(params, req, runtime), new $_model.UpdateReferenceFileResponse({}));
+  }
+
+  /**
+   * Updates a local document knowledge resource file.
+   * 
+   * @remarks
+   * Replaces the content of an existing resource file. The maximum file size is 10 MiB. A success response indicates that the upload task is accepted. You can call the GetReferenceFile operation to query the final status. If the task fails, the original content is retained. Upload tasks for the same file in the same object are mutually exclusive.
+   * 
+   * @param request - UpdateReferenceFileRequest
+   * @returns UpdateReferenceFileResponse
+   */
+  async updateReferenceFile(request: $_model.UpdateReferenceFileRequest): Promise<$_model.UpdateReferenceFileResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateReferenceFileWithOptions(request, runtime);
+  }
+
+  async updateReferenceFileAdvance(request: $_model.UpdateReferenceFileAdvanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateReferenceFileResponse> {
+    // Step 0: init client
+    if ($dara.isNull(this._credential)) {
+      throw new $OpenApi.ClientError({
+        code: "InvalidCredentials",
+        message: "Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.",
+      });
+    }
+
+    let credentialModel = await this._credential.getCredential();
+    let accessKeyId = credentialModel.accessKeyId;
+    let accessKeySecret = credentialModel.accessKeySecret;
+    let securityToken = credentialModel.securityToken;
+    let credentialType = credentialModel.type;
+    let openPlatformEndpoint = this._openPlatformEndpoint;
+    if ($dara.isNull(openPlatformEndpoint) || openPlatformEndpoint == "") {
+      openPlatformEndpoint = "openplatform.aliyuncs.com";
+    }
+
+    if ($dara.isNull(credentialType)) {
+      credentialType = "access_key";
+    }
+
+    let authConfig = new $OpenApiUtil.Config({
+      accessKeyId: accessKeyId,
+      accessKeySecret: accessKeySecret,
+      securityToken: securityToken,
+      type: credentialType,
+      endpoint: openPlatformEndpoint,
+      protocol: this._protocol,
+      regionId: this._regionId,
+    });
+    let authClient = new OpenApi(authConfig);
+    let authRequest = {
+      Product: "dataworks-public",
+      RegionId: this._regionId,
+    };
+    let authReq = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(authRequest),
+    });
+    let authParams = new $OpenApiUtil.Params({
+      action: "AuthorizeFileUpload",
+      version: "2019-12-19",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "GET",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    let authResponse : {[key: string]: any} = { };
+    let fileObj = new $dara.FileField({ });
+    let ossHeader : {[key: string]: any} = { };
+    let tmpBody : {[key: string]: any} = { };
+    let useAccelerate : boolean = false;
+    let authResponseBody : {[key: string ]: string} = { };
+    let updateReferenceFileReq = new $_model.UpdateReferenceFileRequest({ });
+    OpenApiUtil.convert(request, updateReferenceFileReq);
+    if (!$dara.isNull(request.resourceFileObject)) {
+      authResponse = await authClient.callApi(authParams, authReq, runtime);
+      tmpBody = authResponse["body"];
+      useAccelerate = Boolean(tmpBody["UseAccelerate"]);
+      authResponseBody = OpenApiUtil.stringifyMapValue(tmpBody);
+      fileObj = new $dara.FileField({
+        filename: authResponseBody["ObjectKey"],
+        content: request.resourceFileObject,
+        contentType: "",
+      });
+      ossHeader = {
+        host: authResponseBody["Endpoint"],
+        OSSAccessKeyId: authResponseBody["AccessKeyId"],
+        policy: authResponseBody["EncodedPolicy"],
+        Signature: authResponseBody["Signature"],
+        key: authResponseBody["ObjectKey"],
+        file: fileObj,
+        success_action_status: "201",
+      };
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
+      updateReferenceFileReq.resourceFile = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
+    }
+
+    let updateReferenceFileResp = await this.updateReferenceFileWithOptions(updateReferenceFileReq, runtime);
+    return updateReferenceFileResp;
   }
 
   /**
@@ -27529,7 +29744,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -27537,7 +29752,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       updateResourceReq.resourceFile = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -27658,15 +29873,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * To modify the configuration of an existing security policy, you must be both a DataWorks tenant administrator and a security administrator.
+   * Updates the configuration of an existing security policy. Requires DataWorks tenant administrator and security administrator permissions.
    * 
    * @remarks
-   * ## Usage
-   * - Use this API to update a specified security policy, including its name, description, associated workspace IDs, and policy content.
-   * - You cannot modify some properties of default system policies, such as the schema name and control module.
-   * - When `ControlDwScope` is set to `Workspace`, use the `Workspaces` parameter to associate the policy with specific workspaces.
-   * - When updating the policy content (`Content`), ensure that the provided controllers (`Controllers`) conform to the requirements of the selected schema.
-   * - The optional `ClientToken` parameter ensures request idempotence.
+   * ## Before you begin
+   * Activate DataWorks in the target region and use an identity with tenant-level security policy management permissions to call this operation. Obtain the policy ID of the current tenant from `PagingInfo.SecurityStrategies[].Id` in the response of [ListSecurityStrategies](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListSecurityStrategies), and then verify the scope and configuration of the existing policy by calling [GetSecurityStrategy](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetSecurityStrategy).
+   * ## Update rules
+   * - For workspace-level policies, submit the updated complete list of workspace IDs in `Workspaces`. To retain the existing scope, pass back the original list. For tenant-level policies, `Workspaces` must not contain any workspaces.
+   * - For system default policies, only `Content.Controllers` can be adjusted in the control configuration. When updating control items, `Controllers` must comply with the schema used by the policy.
+   * - You can use `ClientToken` to ensure request idempotence.
    * 
    * @param tmpReq - UpdateSecurityStrategyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27727,15 +29942,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * To modify the configuration of an existing security policy, you must be both a DataWorks tenant administrator and a security administrator.
+   * Updates the configuration of an existing security policy. Requires DataWorks tenant administrator and security administrator permissions.
    * 
    * @remarks
-   * ## Usage
-   * - Use this API to update a specified security policy, including its name, description, associated workspace IDs, and policy content.
-   * - You cannot modify some properties of default system policies, such as the schema name and control module.
-   * - When `ControlDwScope` is set to `Workspace`, use the `Workspaces` parameter to associate the policy with specific workspaces.
-   * - When updating the policy content (`Content`), ensure that the provided controllers (`Controllers`) conform to the requirements of the selected schema.
-   * - The optional `ClientToken` parameter ensures request idempotence.
+   * ## Before you begin
+   * Activate DataWorks in the target region and use an identity with tenant-level security policy management permissions to call this operation. Obtain the policy ID of the current tenant from `PagingInfo.SecurityStrategies[].Id` in the response of [ListSecurityStrategies](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListSecurityStrategies), and then verify the scope and configuration of the existing policy by calling [GetSecurityStrategy](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetSecurityStrategy).
+   * ## Update rules
+   * - For workspace-level policies, submit the updated complete list of workspace IDs in `Workspaces`. To retain the existing scope, pass back the original list. For tenant-level policies, `Workspaces` must not contain any workspaces.
+   * - For system default policies, only `Content.Controllers` can be adjusted in the control configuration. When updating control items, `Controllers` must comply with the schema used by the policy.
+   * - You can use `ClientToken` to ensure request idempotence.
    * 
    * @param request - UpdateSecurityStrategyRequest
    * @returns UpdateSecurityStrategyResponse
@@ -27749,7 +29964,7 @@ export default class Client extends OpenApi {
    * Updates the configuration of a specified personal development environment instance.
    * 
    * @remarks
-   * Updates the configuration of a specified personal development environment (ServerIDE) instance. You can modify the CU, image, instance name, VPC, dataset, and credential configurations. If the CU and image parameters are not specified, the existing instance configurations are retained.
+   * Updates the configuration of the specified personal development environment (ServerIDE) instance. You can change the number of compute units (CUs), image, instance name, virtual private cloud (VPC), datasets, and credential configuration. If the CU and image parameters are omitted, the instance retains its current settings for both.
    * 
    * @param tmpReq - UpdateServerIdeInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27831,7 +30046,7 @@ export default class Client extends OpenApi {
    * Updates the configuration of a specified personal development environment instance.
    * 
    * @remarks
-   * Updates the configuration of a specified personal development environment (ServerIDE) instance. You can modify the CU, image, instance name, VPC, dataset, and credential configurations. If the CU and image parameters are not specified, the existing instance configurations are retained.
+   * Updates the configuration of the specified personal development environment (ServerIDE) instance. You can change the number of compute units (CUs), image, instance name, virtual private cloud (VPC), datasets, and credential configuration. If the CU and image parameters are omitted, the instance retains its current settings for both.
    * 
    * @param request - UpdateServerIdeInstanceRequest
    * @returns UpdateServerIdeInstanceResponse
@@ -27842,11 +30057,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a specified Skill and generates a new version.
+   * Updates a specified skill and generates a new version.
    * 
    * @remarks
    * ## Request description
-   * This API allows you to update an existing Skill and create a new version based on the current highest version or a specified version. Fields not provided in the request retain their original values. You can update the Skill content by providing either `SkillMdOverride` or `BundleUrl`. You can also set additional information such as the visibility scope.
+   * This API allows you to update an existing skill and create a new version based on the current highest version or a specified version. Fields that are not provided in the request remain unchanged. You can update the skill content by providing either `SkillMdOverride` or `BundleUrl`. Additionally, you can configure extra information such as the visibility scope.
    * 
    * @param tmpReq - UpdateSkillRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27885,6 +30100,10 @@ export default class Client extends OpenApi {
       body["Name"] = request.name;
     }
 
+    if (!$dara.isNull(request.publishImmediately)) {
+      body["PublishImmediately"] = request.publishImmediately;
+    }
+
     if (!$dara.isNull(request.skillMdOverride)) {
       body["SkillMdOverride"] = request.skillMdOverride;
     }
@@ -27915,11 +30134,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a specified Skill and generates a new version.
+   * Updates a specified skill and generates a new version.
    * 
    * @remarks
    * ## Request description
-   * This API allows you to update an existing Skill and create a new version based on the current highest version or a specified version. Fields not provided in the request retain their original values. You can update the Skill content by providing either `SkillMdOverride` or `BundleUrl`. You can also set additional information such as the visibility scope.
+   * This API allows you to update an existing skill and create a new version based on the current highest version or a specified version. Fields that are not provided in the request remain unchanged. You can update the skill content by providing either `SkillMdOverride` or `BundleUrl`. Additionally, you can configure extra information such as the visibility scope.
    * 
    * @param request - UpdateSkillRequest
    * @returns UpdateSkillResponse
@@ -27930,10 +30149,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the business metadata of a table in Data Map. Currently, only the table usage description and custom attributes can be updated.
+   * Updates the business metadata of a table in DataWorks Data Map. Currently, only the readme and custom attributes of the table can be updated.
    * 
    * @remarks
-   * 1. You must have DataWorks Basic Edition or a higher edition to use this feature.
+   * 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this operation.
+   * Before you call this operation, call [GetTable](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetTable) in the target region to verify the target table and the returned Table.Id, and then set Id to this value. The caller must have the permissions to edit the business metadata of the table. To update only custom attributes, pass CustomAttributes and omit Readme to retain the existing readme.
    * 
    * @param tmpReq - UpdateTableBusinessMetadataRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27978,10 +30198,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the business metadata of a table in Data Map. Currently, only the table usage description and custom attributes can be updated.
+   * Updates the business metadata of a table in DataWorks Data Map. Currently, only the readme and custom attributes of the table can be updated.
    * 
    * @remarks
-   * 1. You must have DataWorks Basic Edition or a higher edition to use this feature.
+   * 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this operation.
+   * Before you call this operation, call [GetTable](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetTable) in the target region to verify the target table and the returned Table.Id, and then set Id to this value. The caller must have the permissions to edit the business metadata of the table. To update only custom attributes, pass CustomAttributes and omit Readme to retain the existing readme.
    * 
    * @param request - UpdateTableBusinessMetadataRequest
    * @returns UpdateTableBusinessMetadataResponse
@@ -27992,7 +30213,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a specified node. The modifications are synchronized to Data Studio, where a new saved version is created.
+   * Updates a specified task. The modifications are synchronized to Data Studio, and a new saved version is created.
    * 
    * @param tmpReq - UpdateTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28129,7 +30350,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a specified node. The modifications are synchronized to Data Studio, where a new saved version is created.
+   * Updates a specified task. The modifications are synchronized to Data Studio, and a new saved version is created.
    * 
    * @param request - UpdateTaskRequest
    * @returns UpdateTaskResponse
@@ -28140,14 +30361,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Asynchronously updates a specified node and syncs the updates to Data Studio to generate a new saved version.
+   * Asynchronously updates a specified node and synchronizes the changes to DataStudio to create a new saved version.
    * 
    * @remarks
    * ## Request description
-   * - This API operation is asynchronous. You must call the `GetUpdateTaskResult` operation to poll the update result.
-   * - This API operation is used to update the information of a specified node, including but not limited to the node name, description, and owner.
-   * - The modifications are synced to Data Studio, and a new saved version is generated in Data Studio.
-   * - You can set detailed parameters such as the trigger mode, runtime environment configuration, and dependencies of the node.
+   * - This API operation is asynchronous. You must call the GetUpdateTaskResult operation to poll the update result.
+   * - This API operation updates the information of a specified node, including but not limited to the node name, description, and owner.
+   * - The modifications are synchronized to Data Studio, and a new saved version is created in Data Studio.
+   * - You can configure detailed parameters such as the trigger mode, runtime environment configurations, and dependencies of the node.
    * 
    * @param tmpReq - UpdateTaskAsyncRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28284,14 +30505,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Asynchronously updates a specified node and syncs the updates to Data Studio to generate a new saved version.
+   * Asynchronously updates a specified node and synchronizes the changes to DataStudio to create a new saved version.
    * 
    * @remarks
    * ## Request description
-   * - This API operation is asynchronous. You must call the `GetUpdateTaskResult` operation to poll the update result.
-   * - This API operation is used to update the information of a specified node, including but not limited to the node name, description, and owner.
-   * - The modifications are synced to Data Studio, and a new saved version is generated in Data Studio.
-   * - You can set detailed parameters such as the trigger mode, runtime environment configuration, and dependencies of the node.
+   * - This API operation is asynchronous. You must call the GetUpdateTaskResult operation to poll the update result.
+   * - This API operation updates the information of a specified node, including but not limited to the node name, description, and owner.
+   * - The modifications are synchronized to Data Studio, and a new saved version is created in Data Studio.
+   * - You can configure detailed parameters such as the trigger mode, runtime environment configurations, and dependencies of the node.
    * 
    * @param request - UpdateTaskAsyncRequest
    * @returns UpdateTaskAsyncResponse
@@ -28302,10 +30523,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the properties of multiple task instances in batches, including the priority, scheduling resource group, and data source.
+   * Updates the attributes of multiple task instances, including the priority, scheduling resource group, and data source.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this operation.
+   * To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
    * 
    * @param tmpReq - UpdateTaskInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28346,10 +30567,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the properties of multiple task instances in batches, including the priority, scheduling resource group, and data source.
+   * Updates the attributes of multiple task instances, including the priority, scheduling resource group, and data source.
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this operation.
+   * To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
    * 
    * @param request - UpdateTaskInstancesRequest
    * @returns UpdateTaskInstancesResponse
@@ -28446,10 +30667,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a full update of the specified workflow. The owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused) can be synchronized to Data Studio.
+   * Updates a specified workflow by using a full update. The following fields can be synchronously updated in DataStudio: owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused).
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this operation.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 
    * @param tmpReq - UpdateWorkflowRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28550,10 +30771,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a full update of the specified workflow. The owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused) can be synchronized to Data Studio.
+   * Updates a specified workflow by using a full update. The following fields can be synchronously updated in DataStudio: owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused).
    * 
    * @remarks
-   * You must purchase DataWorks Basic Edition or later to use this operation.
+   * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
    * 
    * @param request - UpdateWorkflowRequest
    * @returns UpdateWorkflowResponse
@@ -28622,20 +30843,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Issues a file upload URL for an agent session and confirms that the file has been written to the session instance for use in later messages. This operation is available during a canary release. Before calling it, make sure the canary release is enabled for your account and the target region.
+   * Issues a file upload URL for an agent session and confirms writing the file to the session instance for reference in subsequent conversations. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
    * 
    * @remarks
-   * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
-   * Uploads a local file to an agent session that the current caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
+   * This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
+   * Uploads a local file to an agent session that the caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
    * Call sequence.
-   * 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte count Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare step returns UploadId and Signature, issuing only the upload URL without starting a cold session instance.
-   * 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url with the original file bytes as the request body, using all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as provided. The ContentMd5 parameter is in hexadecimal format, while the Content-MD5 signature header is Base64-encoded. The two are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
-   * 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session, and the runtime within the instance downloads the staged object, verifies the size and MD5, writes it to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
-   * 4. Call PromptAgentSession, add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it along with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
-   * For the sample file sample.csv, the original bytes are hello followed by a line feed, Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. Actual calls must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. The actual PUT request must use the complete signed URL returned by the current prepare call.
+   * 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte size Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare mode returns UploadId and Signature. It only issues an upload URL and does not start a cold session instance.
+   * 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url. Set the request body to the original bytes of the file and use all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as returned. The ContentMd5 parameter is in hexadecimal format, whereas the Content-MD5 signature header is Base64-encoded. The two formats are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
+   * 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session. The runtime in the instance downloads the staged object, verifies the size and MD5 hash, writes the file to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
+   * 4. Call PromptAgentSession. Add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it together with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
+   * For the sample file sample.csv, the original bytes are hello followed by a line feed. Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. For actual calls, you must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. For the actual PUT request, you must use the complete signed URL returned by the current prepare call.
    * Error handling.
-   * You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields simultaneously. Missing upload stages or size limit exceedances may result in an HTTP 400 response from the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as object not found or metadata mismatch return an HTTP 400 response with a general Code 400 in the public POP, and the Message retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads, and automatic write retries must not be performed. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
-   * This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object has been deleted. This description does not guarantee an automatic cleanup cycle for the object.
+   * You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields at the same time. Missing upload stages or oversized files may result in an HTTP 400 error returned by the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as non-existent objects or metadata mismatches return an HTTP 400 error and a general Code 400 in the public POP. The Message field retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads. Do not automatically retry the write operation. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
+   * This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object is deleted. This documentation does not guarantee an automatic cleanup cycle for objects.
    * 
    * @param tmpReq - UploadAgentSessionFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28680,20 +30901,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Issues a file upload URL for an agent session and confirms that the file has been written to the session instance for use in later messages. This operation is available during a canary release. Before calling it, make sure the canary release is enabled for your account and the target region.
+   * Issues a file upload URL for an agent session and confirms writing the file to the session instance for reference in subsequent conversations. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
    * 
    * @remarks
-   * This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
-   * Uploads a local file to an agent session that the current caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
+   * This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
+   * Uploads a local file to an agent session that the caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
    * Call sequence.
-   * 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte count Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare step returns UploadId and Signature, issuing only the upload URL without starting a cold session instance.
-   * 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url with the original file bytes as the request body, using all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as provided. The ContentMd5 parameter is in hexadecimal format, while the Content-MD5 signature header is Base64-encoded. The two are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
-   * 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session, and the runtime within the instance downloads the staged object, verifies the size and MD5, writes it to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
-   * 4. Call PromptAgentSession, add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it along with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
-   * For the sample file sample.csv, the original bytes are hello followed by a line feed, Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. Actual calls must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. The actual PUT request must use the complete signed URL returned by the current prepare call.
+   * 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte size Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare mode returns UploadId and Signature. It only issues an upload URL and does not start a cold session instance.
+   * 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url. Set the request body to the original bytes of the file and use all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as returned. The ContentMd5 parameter is in hexadecimal format, whereas the Content-MD5 signature header is Base64-encoded. The two formats are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
+   * 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session. The runtime in the instance downloads the staged object, verifies the size and MD5 hash, writes the file to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
+   * 4. Call PromptAgentSession. Add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it together with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
+   * For the sample file sample.csv, the original bytes are hello followed by a line feed. Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. For actual calls, you must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. For the actual PUT request, you must use the complete signed URL returned by the current prepare call.
    * Error handling.
-   * You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields simultaneously. Missing upload stages or size limit exceedances may result in an HTTP 400 response from the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as object not found or metadata mismatch return an HTTP 400 response with a general Code 400 in the public POP, and the Message retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads, and automatic write retries must not be performed. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
-   * This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object has been deleted. This description does not guarantee an automatic cleanup cycle for the object.
+   * You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields at the same time. Missing upload stages or oversized files may result in an HTTP 400 error returned by the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as non-existent objects or metadata mismatches return an HTTP 400 error and a general Code 400 in the public POP. The Message field retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads. Do not automatically retry the write operation. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
+   * This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object is deleted. This documentation does not guarantee an automatic cleanup cycle for objects.
    * 
    * @param request - UploadAgentSessionFileRequest
    * @returns UploadAgentSessionFileResponse
@@ -28771,6 +30992,16 @@ export default class Client extends OpenApi {
   async uploadSemanticFile(request: $_model.UploadSemanticFileRequest): Promise<$_model.UploadSemanticFileResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.uploadSemanticFileWithOptions(request, runtime);
+  }
+
+  async _uploadOSSObject(bucketName: string, form: {[key: string]: any}, useAccelerate: boolean, runtime: $dara.RuntimeOptions): Promise<{[key: string]: any}> {
+    let ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+    if (!$dara.isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+      return await this.postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+    }
+
+    form["host"] = OpenApiUtil.getEndpoint(String(form["host"]), useAccelerate, this._endpointType);
+    return await this._postOSSObject(bucketName, form, runtime);
   }
 
 }

@@ -14,7 +14,7 @@ export class GetDataQualityScanRunLogResponseBodyLogSegment extends $dara.Model 
   log?: string;
   /**
    * @remarks
-   * The start offset of the next log segment. A value of -1 indicates that all logs have been read.
+   * The starting offset of the next log segment. A value of -1 indicates that all logs have been read.
    * 
    * @example
    * 512000

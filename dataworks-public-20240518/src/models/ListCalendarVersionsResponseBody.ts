@@ -45,7 +45,7 @@ export class ListCalendarVersionsResponseBodyPagingInfoCalendarVersionsScheduleP
 export class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the calendar applies to all workspaces.
+   * Specifies whether the scheduling calendar applies to all workspaces.
    * 
    * @example
    * true
@@ -61,7 +61,7 @@ export class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions extends 
   description?: string;
   /**
    * @remarks
-   * The end date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+   * The end date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
    * 
    * @example
    * 2026-10-09
@@ -70,7 +70,6 @@ export class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions extends 
   /**
    * @remarks
    * The expiration reminder. This parameter is returned only for strongly constrained calendars. Valid values:
-   * 
    * - OneMonthBefore: One month in advance.
    * - OneWeekBefore: One week in advance.
    * - ThreeDaysBefore: Three days in advance.
@@ -82,7 +81,6 @@ export class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions extends 
   /**
    * @remarks
    * The default scheduling policy for dates that are not specified. This parameter is returned only for weakly constrained calendars. Valid values:
-   * 
    * - Normal: Normal scheduling.
    * - Pause: Pause scheduling.
    * - Skip: Dry run.
@@ -118,7 +116,6 @@ export class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions extends 
   /**
    * @remarks
    * The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars. Valid values:
-   * 
    * - Normal: Normal scheduling.
    * - Pause: Pause scheduling.
    * - Skip: Dry run.
@@ -137,7 +134,7 @@ export class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions extends 
   owner?: string;
   /**
    * @remarks
-   * The list of applicable workspace IDs. An empty array is returned if AllProjects is set to true.
+   * The IDs of the applicable workspaces. An empty array is returned if AllProjects is set to true.
    */
   projectIds?: number[];
   /**
@@ -147,7 +144,7 @@ export class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions extends 
   schedulePolicy?: ListCalendarVersionsResponseBodyPagingInfoCalendarVersionsSchedulePolicy;
   /**
    * @remarks
-   * The start date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+   * The start date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
    * 
    * @example
    * 2026-10-08
@@ -156,7 +153,6 @@ export class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions extends 
   /**
    * @remarks
    * The calendar type. Valid values:
-   * 
    * - StrongConstraint: Strongly constrained calendar.
    * - WeakConstraint: Weakly constrained calendar.
    * 
@@ -230,7 +226,7 @@ export class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions extends 
 export class ListCalendarVersionsResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The complete list of historical versions of the scheduling calendar, sorted in descending order by version number.
+   * The scheduling calendar configurations returned by page in descending order of version numbers. The version list includes the current version.
    */
   calendarVersions?: ListCalendarVersionsResponseBodyPagingInfoCalendarVersions[];
   /**
@@ -251,7 +247,7 @@ export class ListCalendarVersionsResponseBodyPagingInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of versions for the scheduling calendar.
    * 
    * @example
    * 10

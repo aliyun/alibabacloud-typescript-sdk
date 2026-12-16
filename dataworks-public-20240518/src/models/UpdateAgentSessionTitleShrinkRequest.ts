@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAgentSessionTitleShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC correlation ID for the current request. It is specified by the caller and used to correlate the request and response.
+   * The JSON-RPC correlation ID for the current request. This ID is specified by the caller and used to associate the request with the response.
    * 
    * @example
    * updateagentsessiontitle-rpc-001
@@ -13,7 +13,7 @@ export class UpdateAgentSessionTitleShrinkRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The JSON-RPC protocol version. Set the value to 2.0.
+   * The JSON-RPC protocol version. Valid value: 2.0.
    * 
    * @example
    * 2.0

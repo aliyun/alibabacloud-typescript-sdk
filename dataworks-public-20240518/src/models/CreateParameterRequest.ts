@@ -6,8 +6,8 @@ export class CreateParameterRequestProperties extends $dara.Model {
   /**
    * @remarks
    * The project environment. Valid values:
-   * - Prod: production.
-   * - Dev: development.
+   * - Prod: Production.
+   * - Dev: Development.
    * 
    * @example
    * Prod
@@ -15,7 +15,7 @@ export class CreateParameterRequestProperties extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The parameter value. Only Chinese characters, letters, digits, and specific special characters are allowed, such as /, :, ., [, ], ,, \\, \\", ", _, =, ?, space, carriage return, line feed, +, -, *, %, &, @, !, $, #, {, and }.
+   * The value of the parameter. Only Chinese characters, letters, digits, and specific special characters are allowed, such as /, :, ., [, ], ,, \, \", ", _, =, ?, space, carriage return, line feed, +, -, *, %, &, @, !, $, #, {, and }.
    * 
    * @example
    * value123
@@ -55,7 +55,7 @@ export class CreateParameterRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the parameter. It must be unique within the workspace. It must start with "workspace.". The subsequent content must start with a letter and can contain only letters, underscores, and digits. The total length of the name cannot exceed 255 characters.
+   * The name of the parameter. The name must be unique within the workspace. It must start with "workspace.". The subsequent content must start with a letter and can contain only letters, underscores, and digits. The total length of the name cannot exceed 255 characters.
    * 
    * This parameter is required.
    * 
@@ -65,7 +65,7 @@ export class CreateParameterRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The account ID of the owner.
+   * The ID of the account of the owner.
    * 
    * This parameter is required.
    * 
@@ -75,7 +75,7 @@ export class CreateParameterRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The workspace ID. This parameter is required when Scope is set to Project.
+   * The ID of the workspace. This parameter is required when Scope is set to Project.
    * 
    * This parameter is required.
    * 
@@ -85,14 +85,14 @@ export class CreateParameterRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The parameter value configurations. This parameter is required for the production environment. If duplicate environment configurations exist in the array, the subsequent configurations do not take effect.
+   * Sets the values of the parameter in different environments. When you create a parameter, you must specify a production environment configuration by setting EnvType to Prod and providing a non-empty Value. To configure the development environment, add another configuration with EnvType set to Dev. If multiple configurations are specified for the same environment, the last one takes precedence.
    * 
    * This parameter is required.
    */
   properties?: CreateParameterRequestProperties[];
   /**
    * @remarks
-   * The scope of the parameter. Default value: Project. Other types are currently not supported.
+   * The scope of the parameter. Default value: Project. Other types are not supported.
    * 
    * @example
    * Project
@@ -101,9 +101,9 @@ export class CreateParameterRequest extends $dara.Model {
   /**
    * @remarks
    * The type. Valid values:
-   * - PlainConstant: plaintext constant.
-   * - SecretConstant: ciphertext constant.
-   * - Variable: variable.
+   * - PlainConstant: Constant (plaintext).
+   * - SecretConstant: Constant (ciphertext).
+   * - Variable: Variable.
    * 
    * This parameter is required.
    * 

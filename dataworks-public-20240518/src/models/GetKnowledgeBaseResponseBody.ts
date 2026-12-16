@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetKnowledgeBaseResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The read-only access role of the current caller for the knowledge base. Valid values: OWNER (owner), ADMIN (administrator), and VIEWER (viewer).
+   * The read-only access role of the current caller for the knowledge base. Valid values: OWNER for owner, ADMIN for administrator, and VIEWER for viewer.
    * 
    * @example
    * OWNER
@@ -21,7 +21,7 @@ export class GetKnowledgeBaseResponseBodyData extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The description of the knowledge base. This field can be empty if it is not set.
+   * The description of the knowledge base. This field can be empty if no description is set.
    * 
    * @example
    * Knowledge about sales metrics, orders, and business policies
@@ -61,7 +61,7 @@ export class GetKnowledgeBaseResponseBodyData extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The public status of the knowledge base. This list returns only normal and visible knowledge bases. The value is ACTIVE.
+   * The public status of the knowledge base. Only normally visible knowledge bases are returned, and the value is ACTIVE.
    * 
    * @example
    * ACTIVE
@@ -69,7 +69,7 @@ export class GetKnowledgeBaseResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The type of the knowledge base. Valid values: PERSONAL (personal knowledge base) and ENTERPRISE (enterprise knowledge base).
+   * The type of the knowledge base. Valid values: PERSONAL for a personal knowledge base and ENTERPRISE for an enterprise knowledge base.
    * 
    * @example
    * PERSONAL
@@ -115,7 +115,7 @@ export class GetKnowledgeBaseResponseBodyData extends $dara.Model {
 export class GetKnowledgeBaseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+   * The business error code. This field may be omitted when the request is successful. If the request fails, the common error response protocol is followed.
    * 
    * @example
    * InvalidParameter
@@ -128,7 +128,7 @@ export class GetKnowledgeBaseResponseBody extends $dara.Model {
   data?: GetKnowledgeBaseResponseBodyData;
   /**
    * @remarks
-   * A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+   * The readable description of the business error. This field may be omitted when the request is successful. When troubleshooting a failure, provide the RequestId as well.
    * 
    * @example
    * The request parameters are invalid.

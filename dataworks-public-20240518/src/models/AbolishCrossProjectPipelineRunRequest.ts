@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AbolishCrossProjectPipelineRunRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cross-workspace deployment pipeline.
+   * The ID of the cross-workspace deployment pipeline run.
    * 
    * This parameter is required.
    * 
@@ -25,10 +25,10 @@ export class AbolishCrossProjectPipelineRunRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The reason for stopping the pipeline.
+   * The reason for termination.
    * 
    * @example
-   * The target deployment plan has changed. Stop the pipeline that has not run yet.
+   * The destination deployment plan changed. Terminate the run that has not started.
    */
   reason?: string;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDataQualityScanRunResponseBodyDataQualityScanRunParameters extends $dara.Model {
   /**
    * @remarks
-   * The parameter name.
+   * The name of the parameter.
    * 
    * @example
    * dt
@@ -13,7 +13,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunParameters exten
   name?: string;
   /**
    * @remarks
-   * The parameter value.
+   * The value of the parameter.
    * 
    * @example
    * $[yyyy-mm-dd-1]
@@ -53,7 +53,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunResultsDetails e
   checkValue?: string;
   /**
    * @remarks
-   * The baseline value from the referenced sample used to calculate CheckedValue.
+   * The baseline value that is used to calculate the CheckedValue based on the referenced sample.
    * 
    * @example
    * 0.0
@@ -99,9 +99,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunResultsDetails e
 export class GetDataQualityScanRunResponseBodyDataQualityScanRunResults extends $dara.Model {
   /**
    * @remarks
-   * The time when the check result was generated.
-   * 
-   * The value is a 13-digit number, such as `1725506795000`.
+   * The time when the check result was generated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1725506795000
@@ -114,7 +112,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunResults extends 
   details?: GetDataQualityScanRunResponseBodyDataQualityScanRunResultsDetails[];
   /**
    * @remarks
-   * The snapshot of the rule spec at the start of the check.
+   * The snapshot of the rule specification at the start of the check.
    * 
    * @example
    * {
@@ -184,7 +182,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunResults extends 
 export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResourceRuntime extends $dara.Model {
   /**
    * @remarks
-   * The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
+   * The type of the engine used. This parameter can be configured only when the EMR compute engine is used. Valid values:
    * - Hive
    * - Spark
    * - Kyuubi
@@ -195,7 +193,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResou
   engine?: string;
   /**
    * @remarks
-   * The additional parameter settings when the Hive engine is used. Currently, only the queue can be configured by using mapreduce.job.queuename.
+   * The additional parameter settings when the Hive engine is used. Currently, you can only set the queue by using mapreduce.job.queuename.
    * 
    * @example
    * {"mapreduce.job.queuename": "dq_queue"}
@@ -203,7 +201,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResou
   hiveConf?: { [key: string]: any };
   /**
    * @remarks
-   * The additional parameter settings when the Spark engine is used. Currently, only the queue can be configured by using spark.yarn.queue.
+   * The additional parameter settings when the Spark engine is used. Currently, you can only set the queue by using spark.yarn.queue.
    * 
    * @example
    * {"spark.yarn.queue": "dq_queue"}
@@ -261,7 +259,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResou
   name?: string;
   /**
    * @remarks
-   * The additional runtime settings for the data quality monitoring task.
+   * The additional runtime settings of the data quality scan.
    */
   runtime?: GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResourceRuntime;
   static names(): { [key: string]: string } {
@@ -295,17 +293,17 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResou
 export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanHooks extends $dara.Model {
   /**
    * @remarks
-   * The condition that triggers the hook. Currently, only one expression syntax is supported:
+   * The trigger condition of the hook. When this condition is met, the hook is triggered. Currently, only one expression format is supported:
    * 
-   * * Specify multiple groups of rule severity types and rule check statuses. For example, `results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }` indicates that the condition is met if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn among the executed rules. The enum values of severity in the conditional expression are the same as those in the spec, and the enum values of status are the same as those in DataQualityResult.
+   * * Specify multiple groups of rule severity types and rule check statuses. For example, `results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }` indicates that when you execute the rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enum values of severity in the conditional expression are the same as those in the specification, and the enum values of status are the same as those in DataQualityResult.
    * 
    * @example
-   * results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+   * results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
    */
   condition?: string;
   /**
    * @remarks
-   * The hook type. Valid values:
+   * The type of the hook. Valid values:
    * - BlockTaskInstance
    * 
    * @example
@@ -338,7 +336,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanHooks extend
 export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanParameters extends $dara.Model {
   /**
    * @remarks
-   * The parameter name.
+   * The name of the parameter.
    * 
    * @example
    * dt
@@ -346,7 +344,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanParameters e
   name?: string;
   /**
    * @remarks
-   * The parameter value.
+   * The value of the parameter.
    * 
    * @example
    * $[yyyy-mm-dd-1]
@@ -394,7 +392,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanRuntimeResou
   id?: string;
   /**
    * @remarks
-   * The ID of the image used for the run configuration.
+   * The ID of the image used for the runtime configuration.
    * 
    * @example
    * i-xxxx
@@ -428,12 +426,12 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanRuntimeResou
 export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanTrigger extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the scheduling tasks that trigger the data quality monitoring task when the trigger method is set to BySchedule.
+   * The IDs of the scheduled tasks that trigger the data quality scan. This parameter is required when the trigger method is BySchedule.
    */
   taskIds?: number[];
   /**
    * @remarks
-   * The trigger method of the data quality monitoring task. Valid values:
+   * The trigger method of the data quality scan. Valid values:
    * - ByManual
    * - BySchedule
    * 
@@ -470,14 +468,12 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScanTrigger exte
 export class GetDataQualityScanRunResponseBodyDataQualityScanRunScan extends $dara.Model {
   /**
    * @remarks
-   * The compute resource settings of the data quality monitoring task.
+   * The compute resource settings of the data quality scan.
    */
   computeResource?: GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResource;
   /**
    * @remarks
-   * The time when the data quality monitoring task was created.
-   * 
-   * The value is a 13-digit number, such as `1706247622000`.
+   * The time when the data quality scan was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1706247622000
@@ -485,7 +481,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScan extends $da
   createTime?: number;
   /**
    * @remarks
-   * The user who created the data quality monitoring task.
+   * The user who created the data quality scan.
    * 
    * @example
    * 7892346529452
@@ -501,12 +497,12 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScan extends $da
   description?: string;
   /**
    * @remarks
-   * The configuration for hooks that run after the data quality monitor finishes.
+   * The hook configuration after the data quality scan finishes.
    */
   hooks?: GetDataQualityScanRunResponseBodyDataQualityScanRunScanHooks[];
   /**
    * @remarks
-   * The ID of the data quality monitor.
+   * The ID of the data quality scan.
    * 
    * @example
    * 21077
@@ -514,9 +510,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScan extends $da
   id?: number;
   /**
    * @remarks
-   * The time when the data quality monitoring task was updated.
-   * 
-   * The value is a 13-digit number, such as `1706247622000`.
+   * The time when the data quality scan was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1706247622000
@@ -524,7 +518,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScan extends $da
   modifyTime?: number;
   /**
    * @remarks
-   * The user who last updated the data quality monitoring task.
+   * The user who last updated the data quality scan.
    * 
    * @example
    * 7892346529452
@@ -540,7 +534,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScan extends $da
   name?: string;
   /**
    * @remarks
-   * The owner of the data quality monitoring task.
+   * The owner of the data quality scan.
    * 
    * @example
    * 7892346529452
@@ -548,12 +542,12 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScan extends $da
   owner?: string;
   /**
    * @remarks
-   * The parameter settings of the data quality monitoring task.
+   * The parameter settings of the data quality scan.
    */
   parameters?: GetDataQualityScanRunResponseBodyDataQualityScanRunScanParameters[];
   /**
    * @remarks
-   * The project ID.
+   * The ID of the project.
    * 
    * @example
    * 164024
@@ -561,12 +555,12 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScan extends $da
   projectId?: number;
   /**
    * @remarks
-   * The resource group used when the data quality monitoring task runs.
+   * The resource group used when the data quality scan runs.
    */
   runtimeResource?: GetDataQualityScanRunResponseBodyDataQualityScanRunScanRuntimeResource;
   /**
    * @remarks
-   * The spec of the data quality monitoring task. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
+   * The specification of the data quality scan. For more information, see [Data quality specification configuration](https://help.aliyun.com/document_detail/2963394.html).
    * 
    * @example
    * {
@@ -599,7 +593,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScan extends $da
   spec?: string;
   /**
    * @remarks
-   * The trigger configuration of the data quality monitoring task.
+   * The trigger configuration of the data quality scan.
    */
   trigger?: GetDataQualityScanRunResponseBodyDataQualityScanRunScanTrigger;
   static names(): { [key: string]: string } {
@@ -669,9 +663,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRunScan extends $da
 export class GetDataQualityScanRunResponseBodyDataQualityScanRun extends $dara.Model {
   /**
    * @remarks
-   * The time when the data quality monitoring run started.
-   * 
-   * The value is a 13-digit number, such as `1706247622000`.
+   * The time when the scan run was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1706247622000
@@ -679,9 +671,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRun extends $dara.M
   createTime?: number;
   /**
    * @remarks
-   * The time when the data quality monitoring run ended.
-   * 
-   * The value is a 13-digit number, such as `1706247622000`.
+   * The time when the scan run was last updated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1706247622000
@@ -689,7 +679,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRun extends $dara.M
   finishTime?: number;
   /**
    * @remarks
-   * The ID of the run record.
+   * The ID of the scan run.
    * 
    * @example
    * 1016440997
@@ -702,17 +692,17 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRun extends $dara.M
   parameters?: GetDataQualityScanRunResponseBodyDataQualityScanRunParameters[];
   /**
    * @remarks
-   * The check results for individual rules.
+   * The check results of each rule.
    */
   results?: GetDataQualityScanRunResponseBodyDataQualityScanRunResults[];
   /**
    * @remarks
-   * The snapshot of the data quality monitoring configuration at the start of the check.
+   * The snapshot of the data quality scan configuration at the start of the check.
    */
   scan?: GetDataQualityScanRunResponseBodyDataQualityScanRunScan;
   /**
    * @remarks
-   * The current run status. Valid values:
+   * The current status of the scan run. Valid values:
    * - Pass
    * - Running
    * - Error
@@ -768,7 +758,7 @@ export class GetDataQualityScanRunResponseBodyDataQualityScanRun extends $dara.M
 export class GetDataQualityScanRunResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The run record of the data quality monitor.
+   * The data quality scan run.
    */
   dataQualityScanRun?: GetDataQualityScanRunResponseBodyDataQualityScanRun;
   /**

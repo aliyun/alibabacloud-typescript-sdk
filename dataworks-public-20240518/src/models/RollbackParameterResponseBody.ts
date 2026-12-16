@@ -13,7 +13,7 @@ export class RollbackParameterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the rollback was successful. After a successful rollback, the restored configuration is saved as a new version.
    * 
    * @example
    * true

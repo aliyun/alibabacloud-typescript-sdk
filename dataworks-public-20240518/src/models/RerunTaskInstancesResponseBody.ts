@@ -6,7 +6,7 @@ import { SuccessInfoValue } from "./SuccessInfoValue";
 export class RerunTaskInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID, which is used to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A1****
@@ -14,7 +14,7 @@ export class RerunTaskInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The results of the batch operation. The structure is a map where the key is the task instance ID and the value is the result information.
+   * The results of the batch operation, with the task instance ID as the key. The Success field in each item indicates whether the rerun operation for the instance succeeded. If the operation fails, you can view the Message field for details.
    * 
    * @example
    * {"10001": {"Success": false, "Message": "The instance does not exist."}}

@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataSourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The environment in which the data sources are used. Valid values:
-   * 
-   * - Dev: development environment
-   * 
-   * - Prod: production environment
+   * The environment type of the data source. Valid values:
+   * - Dev: development environment.
+   * - Prod: production environment.
    * 
    * @example
    * Prod
@@ -17,7 +15,7 @@ export class ListDataSourcesRequest extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The name of the data source. Fuzzy match by data source name is supported.
+   * The name of the data source. Fuzzy match is supported.
    * 
    * @example
    * test
@@ -25,13 +23,11 @@ export class ListDataSourcesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The order in which you want to sort the data sources. Valid values:
+   * The sort order of the data sources. Valid values:
+   * - Desc: descending order.
+   * - Asc: ascending order.
    * 
-   * - Desc: descending order
-   * 
-   * - Asc: ascending order
-   * 
-   * Default value: Desc
+   * Default value: Desc.
    * 
    * @example
    * Desc
@@ -55,9 +51,9 @@ export class ListDataSourcesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The DataWorks workspace ID. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace page to query the ID.
+   * The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Management page to obtain the workspace ID.
    * 
-   * You must configure this parameter to specify the DataWorks workspace to which the API operation is applied.
+   * This parameter specifies the DataWorks workspace for the current API call.
    * 
    * This parameter is required.
    * 
@@ -67,19 +63,12 @@ export class ListDataSourcesRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The field that you want to use to sort the data sources. Valid values:
+   * The field by which to sort the data sources. Valid values:
+   * - CreateTime: sort by creation time.
+   * - Id: sort by data source ID.
+   * - Name: sort by data source name.
    * 
-   * 
-   * 
-   * 
-   * - CreateTime: creation time
-   * - Id: data source ID
-   * - Name: data source name
-   * 
-   * 
-   * 
-   * 
-   * Default value: CreateTime
+   * Default value: CreateTime.
    * 
    * @example
    * CreateTime
@@ -87,13 +76,9 @@ export class ListDataSourcesRequest extends $dara.Model {
   sortBy?: string;
   /**
    * @remarks
-   * The tag of the data source. This parameter specifies a filter condition.
-   * 
-   * 
-   * 
-   * 
-   * - You can specify multiple tags, which are in the logical AND relation. For example, you can query the data sources that contain the following tags: `["tag1", "tag2", "tag3"]`.
-   * - If you do not configure this parameter or leave it empty, tag-based filtering is not performed. You can specify up to 10 tags.
+   * The tags of the data sources. You can filter data sources by tag.
+   * - Multiple values are connected by the AND operator. For example, if you specify `["tag1", "tag2", "tag3"]`, the system queries data sources that have all three tags.
+   * - If you do not specify this parameter or leave it empty, no tag filtering is applied. You can specify up to 10 tags.
    * 
    * @example
    * ["tag1", "tag2", "tag3"]
@@ -101,7 +86,7 @@ export class ListDataSourcesRequest extends $dara.Model {
   tags?: string;
   /**
    * @remarks
-   * The data source types. This parameter specifies a filter condition. You can specify multiple data source types.
+   * The types of the data sources used to filter the query results. You can specify multiple types.
    */
   types?: string[];
   static names(): { [key: string]: string } {

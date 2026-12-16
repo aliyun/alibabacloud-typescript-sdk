@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RerunWorkflowInstancesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The data timestamp specified for the manual workflow instance run, used for matching.
-   * 
-   * The value is a 13-digit number, such as `1710239005403`.
+   * The business date of the manual workflow instances to be filtered. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -15,9 +13,7 @@ export class RerunWorkflowInstancesShrinkRequest extends $dara.Model {
   bizdate?: number;
   /**
    * @remarks
-   * The end trigger time (creation time) of the manual workflow instance used for matching. This parameter must be used together with StartTriggerTime.
-   * 
-   * The value is a 13-digit number, such as `1710239005403`.
+   * The end time of the creation time range used to filter manual workflow instances. This parameter must be used together with StartTriggerTime. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -26,9 +22,8 @@ export class RerunWorkflowInstancesShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The project environment. Valid values:
-   * 
-   * - Prod: Production.
-   * - Dev: Development.
+   * - Prod: production.
+   * - Dev: development.
    * 
    * @example
    * Prod
@@ -36,17 +31,17 @@ export class RerunWorkflowInstancesShrinkRequest extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The matching conditions for the internal instances of the manual workflow instance.
+   * The filter conditions for the internal instances of the manual workflow instance.
    */
   filterShrink?: string;
   /**
    * @remarks
-   * The list of manual workflow instance IDs used for matching.
+   * The list of manual workflow instance IDs to match.
    */
   idsShrink?: string;
   /**
    * @remarks
-   * The name of the manual workflow used for fuzzy matching.
+   * The name of the manual workflow for fuzzy matching.
    * 
    * @example
    * test
@@ -54,7 +49,7 @@ export class RerunWorkflowInstancesShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * This parameter is required.
    * 
@@ -64,9 +59,7 @@ export class RerunWorkflowInstancesShrinkRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The start trigger time (creation time) of the manual workflow instance used for matching. This parameter must be used together with EndTriggerTime.
-   * 
-   * The value is a 13-digit number, such as `1710239005403`.
+   * The start time of the creation time range used to filter manual workflow instances. This parameter must be used together with EndTriggerTime. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -74,7 +67,7 @@ export class RerunWorkflowInstancesShrinkRequest extends $dara.Model {
   startTriggerTime?: number;
   /**
    * @remarks
-   * The running status of the manual workflow instance used for matching.
+   * The running status of the manual workflow instances to match.
    * 
    * @example
    * Failure
@@ -83,8 +76,7 @@ export class RerunWorkflowInstancesShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the workflow instance. Valid values:
-   * 
-   * - ManualWorkflow: Manual workflow.
+   * - ManualWorkflow: manual workflow.
    * 
    * This parameter is required.
    * 

@@ -70,7 +70,7 @@ export class ArchiveAgentSessionResponseBodyJsonRpcResponseResult extends $dara.
   archived?: boolean;
   /**
    * @remarks
-   * The ID of the session for which the archive status is set.
+   * The ID of the session whose archive status is set.
    * 
    * @example
    * session_example
@@ -102,7 +102,7 @@ export class ArchiveAgentSessionResponseBodyJsonRpcResponseResult extends $dara.
 export class ArchiveAgentSessionResponseBodyJsonRpcResponse extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC fault message. This field is not returned if the call is successful.
+   * The error message of the JSON-RPC fault. This field is not returned upon success.
    */
   error?: ArchiveAgentSessionResponseBodyJsonRpcResponseError;
   /**
@@ -123,7 +123,7 @@ export class ArchiveAgentSessionResponseBodyJsonRpcResponse extends $dara.Model 
   jsonrpc?: string;
   /**
    * @remarks
-   * The session archive status.
+   * The archive status of the session.
    */
   result?: ArchiveAgentSessionResponseBodyJsonRpcResponseResult;
   /**
@@ -172,7 +172,7 @@ export class ArchiveAgentSessionResponseBodyJsonRpcResponse extends $dara.Model 
 export class ArchiveAgentSessionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC response. Result is returned if the call is successful, and Error is returned if a protocol error occurs.
+   * The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
    */
   jsonRpcResponse?: ArchiveAgentSessionResponseBodyJsonRpcResponse;
   /**

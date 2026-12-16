@@ -13,7 +13,7 @@ export class GetCodeReviewResponseBodyCodeReview extends $dara.Model {
   command?: string;
   /**
    * @remarks
-   * The creation time. The value is a UNIX timestamp in milliseconds.
+   * The creation time. The value is a millisecond timestamp.
    * 
    * @example
    * 1793145600000
@@ -37,7 +37,7 @@ export class GetCodeReviewResponseBodyCodeReview extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The account ID of the final approver. This field is empty if no approval decision has been made.
+   * The account ID of the final reviewer. This field is empty if the review has not been approved.
    * 
    * @example
    * 209000000000000001
@@ -53,7 +53,7 @@ export class GetCodeReviewResponseBodyCodeReview extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The update time. The value is a UNIX timestamp in milliseconds.
+   * The modification time. The value is a millisecond timestamp.
    * 
    * @example
    * 1793145600000
@@ -77,7 +77,7 @@ export class GetCodeReviewResponseBodyCodeReview extends $dara.Model {
   objectName?: string;
   /**
    * @remarks
-   * The object type of the root object.
+   * The root object type.
    * 
    * @example
    * WorkflowDefinition
@@ -101,7 +101,7 @@ export class GetCodeReviewResponseBodyCodeReview extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The approval time. This field is empty if no approval decision has been made.
+   * The review time. This field is empty if the review has not been approved. The value is a 13-digit UNIX timestamp in milliseconds.
    * 
    * @example
    * 1793145660000
@@ -109,7 +109,7 @@ export class GetCodeReviewResponseBodyCodeReview extends $dara.Model {
   reviewTime?: number;
   /**
    * @remarks
-   * The account IDs of the designated reviewers.
+   * The list of account IDs of the specified reviewers.
    */
   reviewers?: string[];
   /**

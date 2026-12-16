@@ -25,7 +25,7 @@ export class UpdateCodeReviewRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The final decision. Valid values: Accepted, Rejected.
+   * The final decision. Valid values: Accepted and Rejected.
    * 
    * This parameter is required.
    * 

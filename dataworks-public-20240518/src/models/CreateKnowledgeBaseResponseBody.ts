@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKnowledgeBaseResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The access role of the current caller for the knowledge base. Upon successful creation, the value is OWNER, which indicates the owner.
+   * The access role of the current caller for the knowledge base. If the knowledge base is created, the value is OWNER, which indicates the owner.
    * 
    * @example
    * OWNER
@@ -13,7 +13,7 @@ export class CreateKnowledgeBaseResponseBodyData extends $dara.Model {
   accessRole?: string;
   /**
    * @remarks
-   * The creation time of the knowledge base. The value is a UNIX timestamp in milliseconds.
+   * The time when the knowledge base was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200000000
@@ -24,7 +24,7 @@ export class CreateKnowledgeBaseResponseBodyData extends $dara.Model {
    * The description of the knowledge base. This field may not be returned if it is not set.
    * 
    * @example
-   * Sales metrics and business policies
+   * Sales metrics and business policy knowledge
    */
   description?: string;
   /**
@@ -37,7 +37,7 @@ export class CreateKnowledgeBaseResponseBodyData extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The last modification time of the knowledge base. The value is a UNIX timestamp in milliseconds.
+   * The time when the knowledge base was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200000000
@@ -53,7 +53,7 @@ export class CreateKnowledgeBaseResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The DataWorks user ID of the knowledge base owner, which is determined by the server based on the caller identity.
+   * The DataWorks user ID of the knowledge base owner. The server determines this value based on the caller identity.
    * 
    * @example
    * 1000000000000000
@@ -61,7 +61,7 @@ export class CreateKnowledgeBaseResponseBodyData extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The status of the knowledge base. Upon successful creation, the value is ACTIVE, which indicates that the knowledge base is available for normal use.
+   * The status of the knowledge base. If the knowledge base is created, the value is ACTIVE, which indicates that the knowledge base is available for normal use.
    * 
    * @example
    * ACTIVE
@@ -115,7 +115,7 @@ export class CreateKnowledgeBaseResponseBodyData extends $dara.Model {
 export class CreateKnowledgeBaseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code returned when the request fails. This field is not returned when the request is successful.
+   * The business error code returned when the request fails. This field is not returned if the request is successful.
    * 
    * @example
    * InvalidParameter
@@ -123,12 +123,12 @@ export class CreateKnowledgeBaseResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The knowledge base information returned upon successful creation.
+   * The knowledge base information returned after the knowledge base is created.
    */
   data?: CreateKnowledgeBaseResponseBodyData;
   /**
    * @remarks
-   * The error message returned when the request fails. This field is not returned when the request is successful.
+   * The error message returned when the request fails. This field is not returned if the request is successful.
    * 
    * @example
    * The request parameters are invalid
@@ -136,7 +136,7 @@ export class CreateKnowledgeBaseResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique ID of the request. You can use this ID to troubleshoot issues.
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

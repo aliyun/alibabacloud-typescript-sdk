@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetUpdateTaskResultResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The failure message. This field is returned if the update fails.
+   * The reason for the task update failure.
    * 
    * @example
    * Invalid Param xxx
@@ -14,10 +14,9 @@ export class GetUpdateTaskResultResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * The update status. Valid values:
-   * 
-   * - Updating: The node is being updated.
-   * - Updated: The node is updated.
-   * - UpdateFailed: The node failed to be updated.
+   * - Updating: The update is in progress.
+   * - Updated: The update succeeded.
+   * - UpdateFailed: The update failed.
    * 
    * @example
    * Updated
@@ -49,7 +48,7 @@ export class GetUpdateTaskResultResponseBodyResult extends $dara.Model {
 export class GetUpdateTaskResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Id of the request
+   * The request ID. You can use this ID to locate the logs for this query.
    * 
    * @example
    * 7C352CB7-CD88-50CF-9D0D-E81BDF020E7F
@@ -57,7 +56,7 @@ export class GetUpdateTaskResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The node update result.
+   * The task update result.
    */
   result?: GetUpdateTaskResultResponseBodyResult;
   static names(): { [key: string]: string } {

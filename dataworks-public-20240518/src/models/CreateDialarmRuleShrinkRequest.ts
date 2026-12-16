@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDIAlarmRuleShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The idempotency parameter.
+   * The idempotency token.
    * 
    * @example
    * ABFUOEUOTRTRJKE
@@ -13,7 +13,7 @@ export class CreateDIAlarmRuleShrinkRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The task ID associated with the alert rule.
+   * The ID of the task with which the alert rule is associated.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class CreateDIAlarmRuleShrinkRequest extends $dara.Model {
   DIJobId?: number;
   /**
    * @remarks
-   * The description of the alert rule.
+   * The description.
    * 
    * @example
    * Alert description
@@ -31,7 +31,7 @@ export class CreateDIAlarmRuleShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to enable the alert rule. By default, the alert rule is disabled.
+   * Specifies whether the alert rule is enabled. By default, the alert rule is disabled.
    * 
    * @example
    * true
@@ -40,11 +40,11 @@ export class CreateDIAlarmRuleShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The alert metric type. Valid values:
-   * - Heartbeat: task status alert.
-   * - FailoverCount: failover count alert.
-   * - Delay: task latency alert.
-   * - DdlReport: DDL notification.
-   * - ResourceUtilization: resource group utilization.
+   * - Heartbeat: task status alert
+   * - FailoverCount: failover count alert
+   * - Delay: task latency alert
+   * - DdlReport: DDL notification
+   * - ResourceUtilization: resource group utilization
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateWorkflowInstancesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to run the workflow instance immediately after it is created. Default value: true.
+   * Specifies whether to run the instance immediately after it is created. Default value: true.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class CreateWorkflowInstancesShrinkRequest extends $dara.Model {
   autoStartEnabled?: boolean;
   /**
    * @remarks
-   * The reason for the creation.
+   * The reason for creation.
    * 
    * @example
    * create for test
@@ -27,8 +27,8 @@ export class CreateWorkflowInstancesShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The project environment. Valid values:
-   * - Prod: production
-   * - Dev: development
+   * - Prod: Production.
+   * - Dev: Development.
    * 
    * @example
    * Prod
@@ -51,7 +51,7 @@ export class CreateWorkflowInstancesShrinkRequest extends $dara.Model {
   periodsShrink?: string;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * This parameter is required.
    * 
@@ -62,8 +62,8 @@ export class CreateWorkflowInstancesShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The tag creation policy.
-   * - Append: Append mode. Inherits existing tags from the manual workflow and appends new tags.
-   * - Overwrite: Overwrite mode. Does not inherit existing tags from the manual workflow and directly creates tags.
+   * - Append: Append mode. Inherits the existing tags of the manual workflow and appends new tags.
+   * - Overwrite: Overwrite mode. Does not inherit the existing tags of the manual workflow and directly creates tags.
    * 
    * @example
    * Append
@@ -71,12 +71,12 @@ export class CreateWorkflowInstancesShrinkRequest extends $dara.Model {
   tagCreationPolicy?: string;
   /**
    * @remarks
-   * The list of tags for the task.
+   * The list of node tags.
    */
   tagsShrink?: string;
   /**
    * @remarks
-   * The parameters for specific tasks, in JSON format. Each key is a task ID, and each value follows the format of the task script parameters (Task.Script.Parameter in the response of the GetTask operation).
+   * The task parameters used to set parameters for specific tasks. The value is in JSON format. The key is the task ID, and the value format refers to the task script parameters (Task.Script.Parameter in the response of the GetTask operation).
    * 
    * @example
    * {
@@ -88,11 +88,11 @@ export class CreateWorkflowInstancesShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the workflow instance. Valid values:
-   * - SupplementData: Indicates data backfill. The methods for specifying RootTaskIds and IncludeTaskIds vary based on the data backfill mode. For more information, see the parameter description of DefaultRunProperties.Mode.
-   * - ManualWorkflow: Indicates a manual business flow. Set WorkflowId to the ID of the manual business flow. RootTaskIds is optional. If you do not specify RootTaskIds, the default root node list of the manual business flow is used.
-   * - Manual: Indicates a manual task. You only need to specify RootTaskIds, which is the list of manual tasks to be run.
-   * - SmokeTest: Indicates a smoke test. You only need to specify RootTaskIds, which is the list of test tasks to be run.
-   * - TriggerWorkflow: Indicates an event-triggered workflow. Set WorkflowId to the ID of the event-triggered workflow. IncludeTaskIds is optional. If you do not specify IncludeTaskIds, the entire workflow is run.
+   * - SupplementData: Data backfill. How you specify `RootTaskIds` and `IncludeTaskIds` depends on the data backfill mode. See the description of `DefaultRunProperties.Mode`.
+   * - ManualWorkflow: Manual workflow. You must set WorkflowId to the ID of the manual workflow. RootTaskIds is optional. If you do not specify RootTaskIds, the default root node list of the manual workflow is used.
+   * - Manual: Manual task. You only need to specify RootTaskIds, which is the list of manual tasks to be run.
+   * - SmokeTest: Smoke test. You only need to specify RootTaskIds, which is the list of test tasks to be run.
+   * - TriggerWorkflow: Triggered workflow. You must set WorkflowId to the ID of the triggered workflow. IncludeTaskIds is optional. If you do not specify IncludeTaskIds, the entire workflow is run.
    * 
    * This parameter is required.
    * 
@@ -102,7 +102,7 @@ export class CreateWorkflowInstancesShrinkRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The ID of the workflow to which the task belongs. The WorkflowId of all scheduled tasks is 1.
+   * The ID of the workflow to which the instance belongs. The WorkflowId for periodic tasks is always 1.
    * 
    * This parameter is required.
    * 
@@ -112,7 +112,7 @@ export class CreateWorkflowInstancesShrinkRequest extends $dara.Model {
   workflowId?: number;
   /**
    * @remarks
-   * The workflow parameters. This parameter takes effect only when a specific workflow is specified (WorkflowId != 1). For a periodic workflow or an event-triggered workflow, the format is `key=value`, and the priority is lower than that of task parameters. For a manual business flow, the format is JSON, and the priority is higher than that of task parameters.
+   * The workflow parameters. This parameter takes effect only when a specific workflow is specified (`WorkflowId != 1`). For periodic workflows and triggered workflows, the format is key=value, and the priority is lower than that of task parameters. For manual workflows, the format is JSON, and the priority is higher than that of task parameters.
    * 
    * @example
    * "key=value" format:

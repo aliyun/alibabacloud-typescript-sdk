@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDataQualityAlertRuleRequestNotificationReceivers extends $dara.Model {
   /**
    * @remarks
-   * The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set `{"atAll":true}` to mention all members.
+   * The additional configuration for the alert recipient. When `ReceiverType` is `DingdingUrl`, you can set this parameter to `{"atAll":true}` to mention all members.
    * 
    * @example
    * {"atAll":true}
@@ -31,7 +31,7 @@ export class CreateDataQualityAlertRuleRequestNotificationReceivers extends $dar
   receiverType?: string;
   /**
    * @remarks
-   * The values of the alert recipients.
+   * The value of the alert recipient.
    */
   receiverValues?: string[];
   static names(): { [key: string]: string } {
@@ -65,14 +65,14 @@ export class CreateDataQualityAlertRuleRequestNotificationReceivers extends $dar
 export class CreateDataQualityAlertRuleRequestNotification extends $dara.Model {
   /**
    * @remarks
-   * The list of channels. You can specify both `Email` and `Sms` at the same time. For other types, you can specify only one channel.
+   * The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
    * 
    * This parameter is required.
    */
   channels?: string[];
   /**
    * @remarks
-   * The alert recipients.
+   * The list of alert recipients. Specify exactly one recipient.
    * 
    * This parameter is required.
    */
@@ -109,7 +109,7 @@ export class CreateDataQualityAlertRuleRequestNotification extends $dara.Model {
 export class CreateDataQualityAlertRuleRequestTarget extends $dara.Model {
   /**
    * @remarks
-   * The list of monitored target IDs. Currently, only one ID is supported.
+   * The ID of the data quality scan to be monitored. Specify exactly one ID. You can use the `PageInfo.DataQualityScans[].Id` value returned by [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans).
    * 
    * This parameter is required.
    */
@@ -158,7 +158,7 @@ export class CreateDataQualityAlertRuleRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+   * results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
    */
   condition?: string;
   /**
@@ -180,7 +180,7 @@ export class CreateDataQualityAlertRuleRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The target of the data quality monitoring alert rule.
+   * The monitoring target for the data quality alert rule.
    * 
    * This parameter is required.
    */

@@ -38,7 +38,7 @@ export class UpdateComponentRequest extends $dara.Model {
    *             {
    *                 "id": "568780096083*******",
    *                 "script": {
-   *                     "content": "select \\"@@{para1}\\", \\"@@{para2}\\""
+   *                     "content": "select \"@@{para1}\", \"@@{para2}\""
    *                 }
    *             }
    *         ]

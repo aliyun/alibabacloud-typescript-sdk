@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDataQualityScanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * 2197B9C4-39CE-55EA-8EEA-FDBAE52DXXXX
@@ -13,7 +13,7 @@ export class DeleteDataQualityScanResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the call was successful.
    * 
    * @example
    * true

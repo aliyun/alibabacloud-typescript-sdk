@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetProcessInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the process instance.
+   * The process instance ID.
    * 
    * This parameter is required.
    * 

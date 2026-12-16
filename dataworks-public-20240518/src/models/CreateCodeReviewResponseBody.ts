@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCodeReviewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the created code review.
+   * The unique identifier of the created review.
    * 
    * @example
    * review-id

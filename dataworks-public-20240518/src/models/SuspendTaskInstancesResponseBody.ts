@@ -14,7 +14,7 @@ export class SuspendTaskInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The result information of the batch operation. The structure is a map where the key is the task instance ID and the value is the result information.
+   * The results of the batch operation, keyed by task instance ID. For each instance, `Success` indicates whether it was paused successfully. If the operation failed for that instance, see `Message` for details.
    * 
    * @example
    * {"10001": {"Success": false, "Message": "The instance does not exist."}}

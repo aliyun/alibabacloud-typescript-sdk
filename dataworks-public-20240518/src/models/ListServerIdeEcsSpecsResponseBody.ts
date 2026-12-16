@@ -6,8 +6,8 @@ export class ListServerIdeEcsSpecsResponseBodyEcsSpecs extends $dara.Model {
   /**
    * @remarks
    * The accelerator type. Valid values:
-   * - CPU: uses only CPU.
-   * - GPU: uses GPU acceleration.
+   * - CPU: Uses only CPUs.
+   * - GPU: Uses GPU acceleration.
    * 
    * @example
    * CPU
@@ -23,7 +23,7 @@ export class ListServerIdeEcsSpecsResponseBodyEcsSpecs extends $dara.Model {
   cpu?: number;
   /**
    * @remarks
-   * The number of compute units (CUs) consumed by this instance type.
+   * The number of compute units (CUs) occupied by the instance type.
    * 
    * @example
    * 10
@@ -31,7 +31,7 @@ export class ListServerIdeEcsSpecsResponseBodyEcsSpecs extends $dara.Model {
   cu?: number;
   /**
    * @remarks
-   * The number of GPU cards.
+   * The number of GPUs.
    * 
    * @example
    * 1
@@ -63,7 +63,7 @@ export class ListServerIdeEcsSpecsResponseBodyEcsSpecs extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * Indicates whether the instance type is available.
+   * Indicates whether the current instance type is available.
    */
   isAvailable?: boolean;
   /**
@@ -119,7 +119,7 @@ export class ListServerIdeEcsSpecsResponseBody extends $dara.Model {
   ecsSpecs?: ListServerIdeEcsSpecsResponseBodyEcsSpecs[];
   /**
    * @remarks
-   * The maximum number of records returned in this response.
+   * The maximum number of records returned in the response.
    * 
    * @example
    * 20

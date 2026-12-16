@@ -5,14 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class CreateProcessDefinitionRequestApprovalNodes extends $dara.Model {
   /**
    * @remarks
-   * The approver type for the node. Valid values:
+   * The node approver type. Valid values:
    * - DataWorksProjectRole: workspace role
    * - DataWorksProjectMember: workspace member
    * - TableAdministrator: table owner
    * - TableOrProjectAdministrator: table or workspace administrator
    * - AliyunResourceOwner: Alibaba Cloud account
    * - MaxComputeRole: MaxCompute administrator
-   * - DLFAdmin: DLF legacy administrator
+   * - DLFAdmin: DlfLegacy administrator
    * - DLFNextAdmin: DLFNext administrator
    * - TenantRole: tenant role
    * - EmrAdministrator: EMR administrator
@@ -27,7 +27,7 @@ export class CreateProcessDefinitionRequestApprovalNodes extends $dara.Model {
    * @remarks
    * The assignees. The semantics vary based on the value of AccountType:
    * - DataWorksProjectMember: specifies the user ID of the workspace member.
-   * - DataWorksProjectRole: specifies the code of the workspace role. If a custom workspace role is required, set this parameter to "custom-role" and further configure it in ExtensionProperties.
+   * - DataWorksProjectRole: specifies the code of the workspace role. If a custom workspace role is required, set this parameter to "custom-role" and configure it further in ExtensionProperties.
    * - MaxComputeRole: specifies the MaxCompute role.
    * - TenantRole: specifies the code of the tenant role.
    * - AliyunRamUser: specifies the RAM user ID.
@@ -35,13 +35,16 @@ export class CreateProcessDefinitionRequestApprovalNodes extends $dara.Model {
   assignees?: string[];
   /**
    * @remarks
-   * The extended properties. Different additional declarations are required based on the value of AccountType:
+   * The extension properties. Different additional declarations are required based on the value of AccountType:
    * 
-   * - DataWorksProjectMember: You must set the user IDs of different workspace members. The key is the workspace ID, and the value is the user ID of the workspace member. Separate multiple values with commas (,).
+   * - DataWorksProjectMember: You must set the user IDs of different workspace members.
+   *   - The key is the workspace ID, and the value is the user ID of the workspace member. Separate multiple values with commas (,).
    * 
-   * - DataWorksProjectRole: You must set the codes of different custom workspace roles. The key is the workspace ID, and the value is the code of the custom workspace role. Separate multiple values with commas (,).
+   * - DataWorksProjectRole: You must set the codes of different custom workspace roles.
+   *   - The key is the workspace ID, and the value is the code of the custom workspace role. Separate multiple values with commas (,).
    * 
-   * - MaxComputeRole: You must set the roles under the MaxCompute project. The key is the MaxCompute project, and the value is the role name in MaxCompute. Separate multiple values with commas (,).
+   * - MaxComputeRole: You must set the roles under the MaxCompute project.
+   *   - The key is the MaxCompute project, and the value is the role name in MaxCompute. Separate multiple values with commas (,).
    * 
    * @example
    * {"449656": "role_project_admin,role_project_pe"}
@@ -104,7 +107,7 @@ export class CreateProcessDefinitionRequestNotificationServices extends $dara.Mo
   channel?: string;
   /**
    * @remarks
-   * The extended information in JSON format. For example, `{"atAll":"true"}` specifies whether to mention all users.
+   * The extended information in JSON format. For example, `{"atAll":"true"}` specifies whether to mention all members.
    * 
    * @example
    * {"atAll":"true"}
@@ -146,17 +149,17 @@ export class CreateProcessDefinitionRequestNotificationServices extends $dara.Mo
 export class CreateProcessDefinitionRequestRuleConditions extends $dara.Model {
   /**
    * @remarks
-   * The conditional expression, in the format of ((#type==\\"typeValue\\")). Example: ((#odpsProject==\\"PX_BEIJING_TEST\\")).
+   * The conditional expression, in the format of `((#type==\"typeValue\"))`. Example: `((#odpsProject==\"PX_BEIJING_TEST\"))`.
    * 
    * @example
-   * ((#odpsProject==\\"PX_BEIJING_TEST\\"))
+   * ((#odpsProject==\"PX_BEIJING_TEST\"))
    */
   expression?: string;
   /**
    * @remarks
-   * The stage where the rule takes effect. Valid values:
-   * - `Deployment`: Used to determine whether the approval policy is matched when the application is submitted.
-   * - `Running`: Used to determine whether the approval process is exempt from approval during execution. This value is supported only for the MaxCompute type.
+   * The stage in which the rule takes effect. Valid values:
+   * - `Deployment`: Used to determine whether the approval policy is matched when an application is submitted.
+   * - `Running`: Used to determine whether the approval process is exempted from approval during execution. This value is supported only for the MaxCompute type.
    * 
    * @example
    * Deployment
@@ -211,7 +214,7 @@ export class CreateProcessDefinitionRequest extends $dara.Model {
   approvalNodes?: CreateProcessDefinitionRequestApprovalNodes[];
   /**
    * @remarks
-   * The client token that is used to ensure idempotence. We recommend using a UUID.
+   * The client token that is used to ensure idempotence. Use a UUID.
    * 
    * @example
    * 0000-ABCD-EFG****
@@ -219,7 +222,7 @@ export class CreateProcessDefinitionRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The description of the flow definition.
+   * The description of the process definition.
    * 
    * This parameter is required.
    * 
@@ -229,12 +232,12 @@ export class CreateProcessDefinitionRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to enable the flow definition.
+   * Specifies whether to enable the process definition.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The name of the flow definition.
+   * The name of the process definition.
    * 
    * This parameter is required.
    * 
@@ -249,7 +252,7 @@ export class CreateProcessDefinitionRequest extends $dara.Model {
   notificationServices?: CreateProcessDefinitionRequestNotificationServices[];
   /**
    * @remarks
-   * The list of condition rules.
+   * The list of rule conditions.
    * 
    * This parameter is required.
    */
@@ -270,7 +273,7 @@ export class CreateProcessDefinitionRequest extends $dara.Model {
   subType?: string;
   /**
    * @remarks
-   * The type of the flow definition. Valid values:
+   * The type of the process definition. Valid values:
    * 
    * 1. MaxCompute
    * 2. DataService

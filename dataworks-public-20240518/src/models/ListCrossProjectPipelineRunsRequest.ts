@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCrossProjectPipelineRunsRequest extends $dara.Model {
   /**
    * @remarks
-   * The start of the creation time range. This value is a UNIX timestamp in milliseconds.
+   * The start time of creation. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1788739200000
@@ -13,7 +13,7 @@ export class ListCrossProjectPipelineRunsRequest extends $dara.Model {
   createTimeFrom?: number;
   /**
    * @remarks
-   * The end of the creation time range. This value is a UNIX timestamp in milliseconds.
+   * The end time of creation. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1788825599999
@@ -29,7 +29,7 @@ export class ListCrossProjectPipelineRunsRequest extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The cross-workspace publish environment ID.
+   * The cross-workspace publishing environment ID.
    * 
    * @example
    * 101
@@ -45,7 +45,7 @@ export class ListCrossProjectPipelineRunsRequest extends $dara.Model {
   executor?: string;
   /**
    * @remarks
-   * The publish object ID.
+   * The publishing object ID.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class ListCrossProjectPipelineRunsRequest extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The publish object type.
+   * The publishing object type.
    * 
    * @example
    * ODPS_SQL
@@ -69,7 +69,7 @@ export class ListCrossProjectPipelineRunsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of items per page.
    * 
    * @example
    * 10
@@ -77,7 +77,7 @@ export class ListCrossProjectPipelineRunsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The workspace ID.
+   * The project workspace ID.
    * 
    * This parameter is required.
    * 
@@ -87,13 +87,7 @@ export class ListCrossProjectPipelineRunsRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The publish flow status. Valid values:
-   * - Building: Building.
-   * - Ready: Ready and waiting for execution.
-   * - Running: Running.
-   * - Termination: Terminated.
-   * - Success: Succeeded.
-   * - Fail: Failed.
+   * The publishing flow status.
    * 
    * @example
    * Ready

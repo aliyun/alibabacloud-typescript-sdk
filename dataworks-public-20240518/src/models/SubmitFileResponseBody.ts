@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitFileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The deployment package ID. You must specify this ID as a parameter when you call the [GetDeployment](https://help.aliyun.com/document_detail/173950.html) operation to query the details of the deployment.
+   * The deployment package ID. Pass this ID to `GetDeployment` to retrieve the deployment details.
    * 
    * @example
    * 3000001
@@ -45,11 +45,9 @@ export class SubmitFileResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
-   * 
-   * - true: success.
-   * 
-   * - false: failure.
+   * Indicates whether the call was successful. Valid values:
+   * - true: The call was successful.
+   * - false: The call failed.
    * 
    * @example
    * true

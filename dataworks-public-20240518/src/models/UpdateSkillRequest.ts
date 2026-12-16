@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSkillRequestVisibilityScope extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the projects in which the Skill is visible.
+   * The list of visible project IDs.
    */
   projectIds?: string[];
   /**
    * @remarks
-   * The IDs of the users to whom the Skill is visible.
+   * The list of visible user IDs.
    */
   userIds?: string[];
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class UpdateSkillRequestVisibilityScope extends $dara.Model {
 export class UpdateSkillRequest extends $dara.Model {
   /**
    * @remarks
-   * The downloadable URL (HTTP/HTTPS) of the bundle.zip file. Mutually exclusive with SkillMdOverride. If provided, the bundle is replaced.
+   * The downloadable URL (HTTP or HTTPS) of bundle.zip. Mutually exclusive with SkillMdOverride. If specified, the bundle is replaced.
    * 
    * @example
    * https://example.com/skill.zip
@@ -53,7 +53,7 @@ export class UpdateSkillRequest extends $dara.Model {
   bundleUrl?: string;
   /**
    * @remarks
-   * The Skill description.
+   * The description of the skill.
    * 
    * @example
    * Data analytics skill
@@ -69,15 +69,15 @@ export class UpdateSkillRequest extends $dara.Model {
   expectedVersion?: number;
   /**
    * @remarks
-   * The extended metadata (key-value pairs).
+   * The extended metadata as key-value pairs.
    * 
    * @example
-   * {\\"appId\\":\\"APP_Q2SDWKIGFWNZTR68K1GQ\\"}
+   * {"appId": "APP_Q2SDWKIGFWNZTR68K1GQ"}
    */
   extra?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the Skill to update.
+   * The name of the skill to update.
    * 
    * This parameter is required.
    * 
@@ -87,10 +87,18 @@ export class UpdateSkillRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The SKILL.md body content. Mutually exclusive with BundleUrl.
+   * Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If publishing fails, the saved draft is retained and the original error is returned. Call GetSkill to read back the data before you retry.
    * 
    * @example
-   * Putting an elephant in a refrigerator takes three steps: open the refrigerator door, put the elephant in, and close the refrigerator door
+   * false
+   */
+  publishImmediately?: boolean;
+  /**
+   * @remarks
+   * The body of SKILL.md. Mutually exclusive with BundleUrl.
+   * 
+   * @example
+   * Putting an elephant into a refrigerator involves three steps: open the refrigerator door, put the elephant in, and close the refrigerator door
    */
   skillMdOverride?: string;
   /**
@@ -103,7 +111,7 @@ export class UpdateSkillRequest extends $dara.Model {
   versionNote?: string;
   /**
    * @remarks
-   * The visibility scope. The corresponding field is used based on the visibility level.
+   * The visibility scope. The corresponding fields are used based on the visibility level.
    */
   visibilityScope?: UpdateSkillRequestVisibilityScope;
   static names(): { [key: string]: string } {
@@ -113,6 +121,7 @@ export class UpdateSkillRequest extends $dara.Model {
       expectedVersion: 'ExpectedVersion',
       extra: 'Extra',
       name: 'Name',
+      publishImmediately: 'PublishImmediately',
       skillMdOverride: 'SkillMdOverride',
       versionNote: 'VersionNote',
       visibilityScope: 'VisibilityScope',
@@ -126,6 +135,7 @@ export class UpdateSkillRequest extends $dara.Model {
       expectedVersion: 'number',
       extra: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       name: 'string',
+      publishImmediately: 'boolean',
       skillMdOverride: 'string',
       versionNote: 'string',
       visibilityScope: UpdateSkillRequestVisibilityScope,

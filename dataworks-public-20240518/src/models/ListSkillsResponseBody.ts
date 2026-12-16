@@ -49,6 +49,14 @@ export class ListSkillsResponseBodyPagingInfoSkills extends $dara.Model {
   name?: string;
   /**
    * @remarks
+   * The stable resource identifier of the skill.
+   * 
+   * @example
+   * skill_mj7a4p2x9k3q
+   */
+  skillId?: string;
+  /**
+   * @remarks
    * **The visibility level.**
    * 
    * @example
@@ -62,6 +70,7 @@ export class ListSkillsResponseBodyPagingInfoSkills extends $dara.Model {
       gmtCreateTime: 'GmtCreateTime',
       modifierId: 'ModifierId',
       name: 'Name',
+      skillId: 'SkillId',
       visibility: 'Visibility',
     };
   }
@@ -73,6 +82,7 @@ export class ListSkillsResponseBodyPagingInfoSkills extends $dara.Model {
       gmtCreateTime: 'string',
       modifierId: 'string',
       name: 'string',
+      skillId: 'string',
       visibility: 'string',
     };
   }
@@ -89,7 +99,7 @@ export class ListSkillsResponseBodyPagingInfoSkills extends $dara.Model {
 export class ListSkillsResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned in the current response.
+   * The maximum number of entries returned in this request.
    * 
    * @example
    * 100
@@ -110,7 +120,7 @@ export class ListSkillsResponseBodyPagingInfo extends $dara.Model {
   skills?: ListSkillsResponseBodyPagingInfoSkills[];
   /**
    * @remarks
-   * The total number of entries that meet the specified conditions.
+   * The total number of entries that meet the conditions.
    * 
    * @example
    * 100
@@ -149,7 +159,7 @@ export class ListSkillsResponseBodyPagingInfo extends $dara.Model {
 export class ListSkillsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination information.
+   * The pagination result.
    */
   pagingInfo?: ListSkillsResponseBodyPagingInfo;
   /**

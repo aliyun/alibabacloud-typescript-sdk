@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateKnowledgeSourceResponseBodyDataDataSource extends $dara.Model {
   /**
    * @remarks
-   * The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.
+   * The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.
    * 
    * @example
    * 12345
@@ -35,7 +35,7 @@ export class UpdateKnowledgeSourceResponseBodyDataDataSource extends $dara.Model
 export class UpdateKnowledgeSourceResponseBodyDataDocumentDingTalk extends $dara.Model {
   /**
    * @remarks
-   * The application ID of Feishu or Lark. This is not the AppSecret.
+   * The ID of the Feishu or Lark application. This is not the AppSecret.
    * 
    * @example
    * app-001
@@ -75,7 +75,7 @@ export class UpdateKnowledgeSourceResponseBodyDataDocumentDingTalk extends $dara
 export class UpdateKnowledgeSourceResponseBodyDataDocumentFeishu extends $dara.Model {
   /**
    * @remarks
-   * The application ID of Feishu or Lark. This is not the AppSecret.
+   * The ID of the Feishu or Lark application. This is not the AppSecret.
    * 
    * @example
    * app-001
@@ -115,7 +115,7 @@ export class UpdateKnowledgeSourceResponseBodyDataDocumentFeishu extends $dara.M
 export class UpdateKnowledgeSourceResponseBodyDataDocumentLark extends $dara.Model {
   /**
    * @remarks
-   * The application ID of Feishu or Lark. This is not the AppSecret.
+   * The ID of the Feishu or Lark application. This is not the AppSecret.
    * 
    * @example
    * app-001
@@ -155,7 +155,7 @@ export class UpdateKnowledgeSourceResponseBodyDataDocumentLark extends $dara.Mod
 export class UpdateKnowledgeSourceResponseBodyDataDocumentWeComSpaces extends $dara.Model {
   /**
    * @remarks
-   * The identity of the shared space.
+   * The ID of the shared space.
    * 
    * @example
    * space-001
@@ -166,7 +166,7 @@ export class UpdateKnowledgeSourceResponseBodyDataDocumentWeComSpaces extends $d
    * The display name verified by the server. This field is not used for identity verification.
    * 
    * @example
-   * R&D knowledge
+   * R&D Knowledge
    */
   spaceName?: string;
   static names(): { [key: string]: string } {
@@ -195,7 +195,7 @@ export class UpdateKnowledgeSourceResponseBodyDataDocumentWeComSpaces extends $d
 export class UpdateKnowledgeSourceResponseBodyDataDocumentWeCom extends $dara.Model {
   /**
    * @remarks
-   * The WeCom bot ID.
+   * The ID of the WeCom bot.
    * 
    * @example
    * bot-001
@@ -267,7 +267,7 @@ export class UpdateKnowledgeSourceResponseBodyDataDocumentYuqueTeams extends $da
    * The name of the team. This is read-only display information.
    * 
    * @example
-   * Sample team
+   * Sample Team
    */
   teamName?: string;
   static names(): { [key: string]: string } {
@@ -335,7 +335,7 @@ export class UpdateKnowledgeSourceResponseBodyDataDocumentYuque extends $dara.Mo
 export class UpdateKnowledgeSourceResponseBodyDataDocument extends $dara.Model {
   /**
    * @remarks
-   * The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. This value cannot be changed after creation.
+   * The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The value cannot be changed after creation.
    * 
    * @example
    * WECOM
@@ -348,27 +348,27 @@ export class UpdateKnowledgeSourceResponseBodyDataDocument extends $dara.Model {
   credentialConfigured?: boolean;
   /**
    * @remarks
-   * The DingTalk configuration. This parameter is present only when the connector type is DINGTALK.
+   * Present only when the connector type is DingTalk.
    */
   dingTalk?: UpdateKnowledgeSourceResponseBodyDataDocumentDingTalk;
   /**
    * @remarks
-   * The Feishu configuration. This parameter is present only when the connector type is FEISHU.
+   * Present only when the connector type is Feishu.
    */
   feishu?: UpdateKnowledgeSourceResponseBodyDataDocumentFeishu;
   /**
    * @remarks
-   * The Lark configuration. This parameter is present only when the connector type is LARK.
+   * Present only when the connector type is Lark.
    */
   lark?: UpdateKnowledgeSourceResponseBodyDataDocumentLark;
   /**
    * @remarks
-   * The WeCom configuration. This parameter is present only when the connector type is WECOM.
+   * Present only when the connector type is WeCom.
    */
   weCom?: UpdateKnowledgeSourceResponseBodyDataDocumentWeCom;
   /**
    * @remarks
-   * The Yuque configuration. This parameter is present only when the connector type is YUQUE.
+   * Present only when the connector type is Yuque.
    */
   yuque?: UpdateKnowledgeSourceResponseBodyDataDocumentYuque;
   static names(): { [key: string]: string } {
@@ -422,7 +422,7 @@ export class UpdateKnowledgeSourceResponseBodyDataDocument extends $dara.Model {
 export class UpdateKnowledgeSourceResponseBodyDataProject extends $dara.Model {
   /**
    * @remarks
-   * Optional. Limits the read environment to Dev or Prod. If this parameter is not specified, cross-environment read access is not granted.
+   * Optional. Restricts reads to `Dev` or `Prod`. If this field is omitted, the caller still needs authorization to read either environment.
    * 
    * @example
    * Prod
@@ -430,7 +430,7 @@ export class UpdateKnowledgeSourceResponseBodyDataProject extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The DataWorks workspace ID, which is used to locate the source.
+   * The ID of the DataWorks workspace. This field is used to locate the source.
    * 
    * @example
    * 12345
@@ -478,12 +478,12 @@ export class UpdateKnowledgeSourceResponseBodyData extends $dara.Model {
   createUser?: string;
   /**
    * @remarks
-   * The data source information. This field is available only when Type is set to DATA_SOURCE.
+   * This field is available only when Type is set to DATA_SOURCE.
    */
   dataSource?: UpdateKnowledgeSourceResponseBodyDataDataSource;
   /**
    * @remarks
-   * The optional description of the purpose.
+   * The description of the purpose. This field is optional.
    * 
    * @example
    * Sales metrics and policy documents
@@ -491,7 +491,7 @@ export class UpdateKnowledgeSourceResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The document information. This field is available only when Type is set to DOCUMENT.
+   * This field is available only when Type is set to DOCUMENT.
    */
   document?: UpdateKnowledgeSourceResponseBodyDataDocument;
   /**
@@ -512,7 +512,7 @@ export class UpdateKnowledgeSourceResponseBodyData extends $dara.Model {
   modifyTime?: number;
   /**
    * @remarks
-   * The name users use to identify the source.
+   * The name used to identify the source.
    * 
    * @example
    * Sales Project
@@ -520,7 +520,7 @@ export class UpdateKnowledgeSourceResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The project information. This field is available only when Type is set to PROJECT.
+   * This field is available only when Type is set to PROJECT.
    */
   project?: UpdateKnowledgeSourceResponseBodyDataProject;
   /**
@@ -533,7 +533,7 @@ export class UpdateKnowledgeSourceResponseBodyData extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The source type. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
+   * The type of the source. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
    * 
    * @example
    * PROJECT
@@ -592,7 +592,7 @@ export class UpdateKnowledgeSourceResponseBodyData extends $dara.Model {
 export class UpdateKnowledgeSourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. You can use this code to determine the error type when the request fails.
+   * The business error code. You can use this code to determine the error type when a request fails.
    * 
    * @example
    * InvalidParameter
@@ -600,12 +600,12 @@ export class UpdateKnowledgeSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data returned when the request is successful.
+   * The business data returned upon success.
    */
   data?: UpdateKnowledgeSourceResponseBodyData;
   /**
    * @remarks
-   * The error message returned when the request fails.
+   * The secure error message returned when the request fails.
    * 
    * @example
    * The request parameters are invalid
@@ -613,7 +613,7 @@ export class UpdateKnowledgeSourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request. Use it to troubleshoot issues.
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

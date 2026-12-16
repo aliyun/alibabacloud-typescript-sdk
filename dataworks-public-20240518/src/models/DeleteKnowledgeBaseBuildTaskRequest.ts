@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteKnowledgeBaseBuildTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the knowledge base.
+   * The ID of the knowledge base to which the task belongs.
    * 
    * This parameter is required.
    * 

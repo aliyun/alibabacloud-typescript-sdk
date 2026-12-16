@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchDeleteMetaEntitiesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of entity IDs to delete. A maximum of 10 IDs are supported. All entities in the same batch must be of the same entityType.
+   * The list of entity IDs to be deleted. You can specify up to 10 IDs. All entities in the same batch must be of the same entity type.
    * 
    * This parameter is required.
    */

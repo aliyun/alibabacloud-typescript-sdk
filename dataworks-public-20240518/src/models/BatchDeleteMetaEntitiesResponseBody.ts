@@ -6,7 +6,7 @@ import { MetaEntityWriteResult } from "./MetaEntityWriteResult";
 export class BatchDeleteMetaEntitiesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * 1FC02D76-4A94-5D97-B52C-00A031B95359
@@ -14,15 +14,15 @@ export class BatchDeleteMetaEntitiesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of entity deletion results, which returns the success status and failure reason for each entity.
+   * The list of entity deletion results. This parameter returns the success status and failure reason for each entity.
    */
   results?: MetaEntityWriteResult[];
   /**
    * @remarks
-   * Indicates whether the request is successful. When some entities fail, this field still returns true. Check Results[].Success and Results[].ErrorMessage for individual results.
+   * Indicates whether the request was successful. If some entities fail to be deleted, this parameter still returns true. For the result of each entity, see the Success and ErrorMessage parameters in the Results array.
    * 
    * @example
-   * []
+   * true
    */
   success?: boolean;
   static names(): { [key: string]: string } {

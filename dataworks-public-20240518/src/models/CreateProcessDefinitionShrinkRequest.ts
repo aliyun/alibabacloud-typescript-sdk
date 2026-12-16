@@ -12,7 +12,7 @@ export class CreateProcessDefinitionShrinkRequest extends $dara.Model {
   approvalNodesShrink?: string;
   /**
    * @remarks
-   * The client token that is used to ensure idempotence. We recommend using a UUID.
+   * The client token that is used to ensure idempotence. Use a UUID.
    * 
    * @example
    * 0000-ABCD-EFG****
@@ -20,7 +20,7 @@ export class CreateProcessDefinitionShrinkRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The description of the flow definition.
+   * The description of the process definition.
    * 
    * This parameter is required.
    * 
@@ -30,12 +30,12 @@ export class CreateProcessDefinitionShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to enable the flow definition.
+   * Specifies whether to enable the process definition.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The name of the flow definition.
+   * The name of the process definition.
    * 
    * This parameter is required.
    * 
@@ -50,7 +50,7 @@ export class CreateProcessDefinitionShrinkRequest extends $dara.Model {
   notificationServicesShrink?: string;
   /**
    * @remarks
-   * The list of condition rules.
+   * The list of rule conditions.
    * 
    * This parameter is required.
    */
@@ -71,7 +71,7 @@ export class CreateProcessDefinitionShrinkRequest extends $dara.Model {
   subType?: string;
   /**
    * @remarks
-   * The type of the flow definition. Valid values:
+   * The type of the process definition. Valid values:
    * 
    * 1. MaxCompute
    * 2. DataService

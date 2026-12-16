@@ -37,7 +37,7 @@ export class ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitionsScr
    * @remarks
    * The ID of the script.
    * 
-   * >Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
+   * >Notice: The data type of this field is Long in SDK versions earlier than 8.0.0, and String in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the data type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the data type change may cause project compilation failures. In this case, you must manually correct the data type.
    * 
    * @example
    * 698002781368644XXXX
@@ -95,7 +95,7 @@ export class ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions ex
   createTime?: number;
   /**
    * @remarks
-   * The description of the workflow.
+   * The description.
    * 
    * @example
    * Workflow description
@@ -105,7 +105,7 @@ export class ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions ex
    * @remarks
    * The unique identifier of the workflow.
    * 
-   * >Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
+   * >Notice: The data type of this field is Long in SDK versions earlier than 8.0.0, and String in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the data type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the data type change may cause project compilation failures. In this case, you must manually correct the data type.
    * 
    * @example
    * 463497880880954XXXX
@@ -129,7 +129,7 @@ export class ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions ex
   name?: string;
   /**
    * @remarks
-   * The owner of the workflow.
+   * The owner.
    * 
    * @example
    * 110755000425XXXX
@@ -204,7 +204,7 @@ export class ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions ex
 export class ListWorkflowDefinitionsResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return.
+   * The page number of the page to return.
    * 
    * @example
    * 1
@@ -228,7 +228,7 @@ export class ListWorkflowDefinitionsResponseBodyPagingInfo extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The list of queried workflows.
+   * The list of workflows returned.
    */
   workflowDefinitions?: ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions[];
   static names(): { [key: string]: string } {
@@ -269,7 +269,7 @@ export class ListWorkflowDefinitionsResponseBody extends $dara.Model {
   pagingInfo?: ListWorkflowDefinitionsResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID. You can use the ID to locate logs and troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 8C3ED0C5-ABAB-55E1-854B-DAC02B11XXXX

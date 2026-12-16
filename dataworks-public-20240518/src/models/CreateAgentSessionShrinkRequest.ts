@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAgentSessionShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID passed by the requester. The value is returned as is.
+   * The ID passed by the requester, which is returned as-is.
    * 
    * @example
    * 4758330557805415712

@@ -14,8 +14,8 @@ export class GetDataQualityRuleResponseBodyDataQualityRuleCheckingConfigThreshol
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -70,8 +70,8 @@ export class GetDataQualityRuleResponseBodyDataQualityRuleCheckingConfigThreshol
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -126,8 +126,8 @@ export class GetDataQualityRuleResponseBodyDataQualityRuleCheckingConfigThreshol
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=

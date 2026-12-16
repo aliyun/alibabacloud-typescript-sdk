@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TestDataSourceConnectivityRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the data source for which you want to test the network connectivity.
+   * The ID of the data source to be tested. Call [ListDataSources](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataSources) and select the data source ID for the corresponding environment from PagingInfo.DataSources[].DataSource[].Id.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class TestDataSourceConnectivityRequest extends $dara.Model {
   dataSourceId?: number;
   /**
    * @remarks
-   * The DataWorks workspace ID.
+   * The ID of the DataWorks workspace where the connectivity test is performed.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class TestDataSourceConnectivityRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group on which the connectivity test is performed. Select a resource group available to the workspace specified by ProjectId.
    * 
    * This parameter is required.
    * 

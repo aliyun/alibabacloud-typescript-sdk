@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDIJobMetricsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the synchronization task. You can obtain the ID from the DIJobs[].Id parameter returned by calling the ListDIJobs operation with the ProjectId parameter specified. This parameter is actually required. If you do not specify this parameter, the error code 406100 (Missing required parameter \"dIJobId\") is returned.
    * 
    * @example
    * 11265
@@ -13,7 +13,7 @@ export class ListDIJobMetricsShrinkRequest extends $dara.Model {
   DIJobId?: number;
   /**
    * @remarks
-   * The end of the time range to query.
+   * The end time of the metric query. The value is a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 
@@ -23,14 +23,14 @@ export class ListDIJobMetricsShrinkRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The metrics that you want to query.
+   * The list of metrics to query.
    * 
    * This parameter is required.
    */
   metricNameShrink?: string;
   /**
    * @remarks
-   * The beginning of the time range to query.
+   * The start time of the metric query. The value is a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 

@@ -13,7 +13,7 @@ export class ListDIJobEventsResponseBodyPagingInfoDIJobEvent extends $dara.Model
   action?: string;
   /**
    * @remarks
-   * The alert notification method. Valid values: Phone, Mail, Sms, Ding, and Webhook.
+   * The notification method of the alert. Valid values: Phone, Mail, Sms, Ding, and Webhook.
    * 
    * @example
    * Phone
@@ -21,7 +21,7 @@ export class ListDIJobEventsResponseBodyPagingInfoDIJobEvent extends $dara.Model
   channels?: string;
   /**
    * @remarks
-   * The time when the event was created.
+   * The creation time. The value is a 10-digit UNIX timestamp, such as `1663573162`.
    * 
    * @example
    * 1663573162
@@ -29,10 +29,10 @@ export class ListDIJobEventsResponseBodyPagingInfoDIJobEvent extends $dara.Model
   createTime?: string;
   /**
    * @remarks
-   * The alert details.
+   * The details of the alert.
    * 
    * @example
-   * Data Integration synchronization task exception: Level: WARNING, DataWorks project name:** [Region: cn-shanghai], Task name:, Alert rule: business latency, aggregator:avg [] for 5 minutes, service maybe abnormal
+   * Data integration synchronization task exception: Level: WARNING, DataWorks workspace name:** [Region: cn-shanghai], Task name:**, Alert rule: Business latency, aggregator:avg [**] for 5 minutes, service maybe abnormal
    */
   detail?: string;
   /**
@@ -53,7 +53,7 @@ export class ListDIJobEventsResponseBodyPagingInfoDIJobEvent extends $dara.Model
   dstTable?: string;
   /**
    * @remarks
-   * The error logs for failovers.
+   * The error log of the failover.
    * 
    * @example
    * 2024-05-29 15:11:31,377 [main] INFO com.*.**.di.core.metrics.:21 []  {****} 
@@ -63,7 +63,7 @@ export class ListDIJobEventsResponseBodyPagingInfoDIJobEvent extends $dara.Model
   failoverMessage?: string;
   /**
    * @remarks
-   * The event ID.
+   * The unique ID of the event.
    * 
    * @example
    * 1
@@ -71,7 +71,7 @@ export class ListDIJobEventsResponseBodyPagingInfoDIJobEvent extends $dara.Model
   id?: string;
   /**
    * @remarks
-   * The severity level of the alert. Valid values: Warning and Critical.
+   * The severity of the alert. Valid values: Warning and Critical.
    * 
    * @example
    * Warning
@@ -95,7 +95,7 @@ export class ListDIJobEventsResponseBodyPagingInfoDIJobEvent extends $dara.Model
   srcTable?: string;
   /**
    * @remarks
-   * The sending status of an alert notification. Valid values: Success, Fail, and Silence.
+   * The sending status of the alert. Valid values: Success, Fail, and Silence.
    * 
    * @example
    * Success
@@ -103,16 +103,12 @@ export class ListDIJobEventsResponseBodyPagingInfoDIJobEvent extends $dara.Model
   status?: string;
   /**
    * @remarks
-   * The type of the alert event.
-   * 
-   * 
-   * 
-   * 
-   * - Heartbeat: task heartbeat alert.
-   * - Delay: task latency alert.
-   * - FailoverCount: failover count alert.
+   * The alert event type. Valid values:
+   * - Heartbeat: Task heartbeat alert.
+   * - Delay: Task latency alert.
+   * - FailoverCount: Failover count alert.
    * - DdlReport: DDL notification.
-   * - ResourceUtilization: resource group utilization.
+   * - ResourceUtilization: Resource group utilization.
    * 
    * @example
    * Delay
@@ -166,12 +162,12 @@ export class ListDIJobEventsResponseBodyPagingInfoDIJobEvent extends $dara.Model
 export class ListDIJobEventsResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The events returned. The value of this parameter is an array.
+   * The array of events.
    */
   DIJobEvent?: ListDIJobEventsResponseBodyPagingInfoDIJobEvent[];
   /**
    * @remarks
-   * The page number.
+   * The page number of the returned data.
    * 
    * @example
    * 1
@@ -231,10 +227,10 @@ export class ListDIJobEventsResponseBody extends $dara.Model {
   pagingInfo?: ListDIJobEventsResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID. You can locate logs and troubleshoot issues based on the ID.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
-   * 645F6D68-9C29-5961-80B1-BDD4B794C22D
+   * 645F6D68-9C29-5961-80B1-BDD4****
    */
   requestId?: string;
   static names(): { [key: string]: string } {

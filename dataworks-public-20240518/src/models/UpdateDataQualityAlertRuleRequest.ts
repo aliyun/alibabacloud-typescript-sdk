@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDataQualityAlertRuleRequestNotificationReceivers extends $dara.Model {
   /**
    * @remarks
-   * The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set `{"atAll":true}` to mention all members.
+   * The additional configuration for the alert recipient. When `ReceiverType` is `DingdingUrl`, you can set `{"atAll":true}` to mention everyone.
    * 
    * @example
    * {"atAll":true}
@@ -13,7 +13,7 @@ export class UpdateDataQualityAlertRuleRequestNotificationReceivers extends $dar
   extension?: string;
   /**
    * @remarks
-   * The type of the alert recipient.
+   * The type of the alert recipient. Valid values:
    * - AliUid
    * - WebhookUrl
    * - DingdingUrl
@@ -65,14 +65,14 @@ export class UpdateDataQualityAlertRuleRequestNotificationReceivers extends $dar
 export class UpdateDataQualityAlertRuleRequestNotification extends $dara.Model {
   /**
    * @remarks
-   * The list of notification channels. You can configure both Email and Sms simultaneously. For other cases, only one channel can be configured.
+   * The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
    * 
    * This parameter is required.
    */
   channels?: string[];
   /**
    * @remarks
-   * The alert recipients.
+   * The list of alert recipients. Specify only one recipient.
    */
   receivers?: UpdateDataQualityAlertRuleRequestNotificationReceivers[];
   static names(): { [key: string]: string } {
@@ -107,7 +107,7 @@ export class UpdateDataQualityAlertRuleRequestNotification extends $dara.Model {
 export class UpdateDataQualityAlertRuleRequestTarget extends $dara.Model {
   /**
    * @remarks
-   * The list of monitored target IDs. Currently, only one ID is supported.
+   * The ID of the data quality scan currently associated with the rule. Specify only one ID. The ID must be the same as the `DataQualityAlertRule.Target.Ids` parameter returned by the [GetDataQualityAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityAlertRule) operation.
    */
   ids?: number[];
   /**
@@ -150,12 +150,12 @@ export class UpdateDataQualityAlertRuleRequest extends $dara.Model {
    * The alert condition of the data quality monitoring alert rule.
    * 
    * @example
-   * results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+   * results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
    */
   condition?: string;
   /**
    * @remarks
-   * The ID of the alert rule.
+   * The ID of the data quality monitoring alert rule. You can obtain the ID from the `PageInfo.DataQualityAlertRules[].Id` parameter returned by the [ListDataQualityAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules) operation.
    * 
    * @example
    * 105412
@@ -168,7 +168,7 @@ export class UpdateDataQualityAlertRuleRequest extends $dara.Model {
   notification?: UpdateDataQualityAlertRuleRequestNotification;
   /**
    * @remarks
-   * The ID of the project.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 1000

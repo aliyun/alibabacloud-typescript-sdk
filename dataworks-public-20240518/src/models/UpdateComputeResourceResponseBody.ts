@@ -13,7 +13,7 @@ export class UpdateComputeResourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether the compute resource is updated:
+   * Indicates whether the compute resource was updated:
    * - true: Yes.
    * - false: No.
    * 

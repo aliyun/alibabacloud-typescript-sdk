@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDataQualityScanRunResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The run ID of the successfully triggered task.
+   * The ID of the run record for this data quality monitoring task. You can use this ID to query the [run details](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityScanRun) and [run logs](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityScanRunLog).
    * 
    * @example
    * 248840

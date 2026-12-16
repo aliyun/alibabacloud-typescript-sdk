@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDIJobEventsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the synchronization task.
+   * The ID of the synchronization task. You can obtain the ID from the DIJobs[].Id parameter returned by the ListDIJobs operation (with ProjectId specified) and pass it together with EventType, StartTime, and EndTime. This parameter is actually required. If it is not provided, the error code 406100 (Missing required parameter) is returned.
    * 
    * @example
    * 11588
@@ -13,7 +13,7 @@ export class ListDIJobEventsRequest extends $dara.Model {
   DIJobId?: number;
   /**
    * @remarks
-   * The end of the time range to query.
+   * The end time of the event query. The value is a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ListDIJobEventsRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The type of event that you want to query. Valid values: Failover, Alarm, and DDL.
+   * The type of event to query. Valid values: Failover, Alarm, and DDL.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class ListDIJobEventsRequest extends $dara.Model {
   eventType?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -49,7 +49,7 @@ export class ListDIJobEventsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The beginning of the time range to query.
+   * The start time of the event query. The value is a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 

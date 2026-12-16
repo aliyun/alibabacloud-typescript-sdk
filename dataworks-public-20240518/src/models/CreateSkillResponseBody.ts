@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSkillResponseBodySkillVisibilityScope extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the projects in which the skill is visible.
+   * The list of visible project IDs.
    */
   projectIds?: string[];
   /**
    * @remarks
-   * The IDs of the users who can see the skill. This field takes effect when Visibility is set to USER.
+   * The list of visible user IDs. This field applies when `Visibility` is set to `USER`.
    */
   userIds?: string[];
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class CreateSkillResponseBodySkillVisibilityScope extends $dara.Model {
 export class CreateSkillResponseBodySkill extends $dara.Model {
   /**
    * @remarks
-   * The body of the SKILL.md file.
+   * The body of SKILL.md.
    * 
    * @example
    * ---
@@ -60,7 +60,7 @@ export class CreateSkillResponseBodySkill extends $dara.Model {
   body?: string;
   /**
    * @remarks
-   * The ID of the creator.
+   * The creator ID.
    * 
    * @example
    * 123456
@@ -68,7 +68,7 @@ export class CreateSkillResponseBodySkill extends $dara.Model {
   creatorId?: string;
   /**
    * @remarks
-   * The description of the skill.
+   * The skill description.
    * 
    * @example
    * Data analytics skill
@@ -76,7 +76,7 @@ export class CreateSkillResponseBodySkill extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The creation time. The value is a UNIX timestamp in milliseconds.
+   * The creation time (UNIX timestamp in milliseconds).
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -86,7 +86,7 @@ export class CreateSkillResponseBodySkill extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The update time. The value is a UNIX timestamp in milliseconds.
+   * The update time in milliseconds.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -104,12 +104,44 @@ export class CreateSkillResponseBodySkill extends $dara.Model {
   modifierId?: string;
   /**
    * @remarks
-   * The name of the skill.
+   * The skill name.
    * 
    * @example
    * my-skill
    */
   name?: string;
+  /**
+   * @remarks
+   * The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+   * 
+   * @example
+   * 1
+   */
+  publishedVersion?: number;
+  /**
+   * @remarks
+   * The stable resource identifier of the skill.
+   * 
+   * @example
+   * skill_mj7a4p2x9k3q
+   */
+  skillId?: string;
+  /**
+   * @remarks
+   * The integer definition version saved in this request. This value can be used as ExpectedVersion for concurrency control in subsequent updates.
+   * 
+   * @example
+   * 1
+   */
+  skillVersion?: number;
+  /**
+   * @remarks
+   * The current status of the skill. Saving a new draft does not automatically clear the existing publish pointer. Check this status together with SkillVersion and PublishedVersion.
+   * 
+   * @example
+   * PUBLISHED
+   */
+  status?: string;
   /**
    * @remarks
    * The visibility level.
@@ -132,6 +164,10 @@ export class CreateSkillResponseBodySkill extends $dara.Model {
       gmtModifiedTime: 'GmtModifiedTime',
       modifierId: 'ModifierId',
       name: 'Name',
+      publishedVersion: 'PublishedVersion',
+      skillId: 'SkillId',
+      skillVersion: 'SkillVersion',
+      status: 'Status',
       visibility: 'Visibility',
       visibilityScope: 'VisibilityScope',
     };
@@ -146,6 +182,10 @@ export class CreateSkillResponseBodySkill extends $dara.Model {
       gmtModifiedTime: 'string',
       modifierId: 'string',
       name: 'string',
+      publishedVersion: 'number',
+      skillId: 'string',
+      skillVersion: 'number',
+      status: 'string',
       visibility: 'string',
       visibilityScope: CreateSkillResponseBodySkillVisibilityScope,
     };

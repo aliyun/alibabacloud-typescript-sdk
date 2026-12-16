@@ -15,7 +15,7 @@ export class UpdateAgentSessionTitleRequestParams extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The new title. The length must be 1 to 512 characters after leading and trailing whitespaces are removed.
+   * The new title. The length must be 1 to 512 characters after leading and trailing whitespace is removed.
    * 
    * This parameter is required.
    * 
@@ -49,7 +49,7 @@ export class UpdateAgentSessionTitleRequestParams extends $dara.Model {
 export class UpdateAgentSessionTitleRequest extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC correlation ID for the current request. It is specified by the caller and used to correlate the request and response.
+   * The JSON-RPC correlation ID for the current request. This ID is specified by the caller and used to associate the request with the response.
    * 
    * @example
    * updateagentsessiontitle-rpc-001
@@ -57,7 +57,7 @@ export class UpdateAgentSessionTitleRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The JSON-RPC protocol version. Set the value to 2.0.
+   * The JSON-RPC protocol version. Valid value: 2.0.
    * 
    * @example
    * 2.0

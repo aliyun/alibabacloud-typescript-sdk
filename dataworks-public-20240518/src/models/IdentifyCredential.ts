@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class IdentifyCredentialDataSource extends $dara.Model {
   /**
    * @remarks
-   * The data source instance ID.
+   * The ID of the data source instance.
    * 
    * @example
    * 710007423244
@@ -13,7 +13,7 @@ export class IdentifyCredentialDataSource extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The data source instance name.
+   * The name of the data source instance.
    * 
    * @example
    * rm-2zez82ho69yex7s7g
@@ -21,7 +21,7 @@ export class IdentifyCredentialDataSource extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The data source password.
+   * The password of the data source.
    * 
    * @example
    * ExamplePass***2026
@@ -30,11 +30,11 @@ export class IdentifyCredentialDataSource extends $dara.Model {
   /**
    * @remarks
    * The data source user type. Valid values:
-   * - Admin: administrator.
-   * - RegularUser: regular user.
+   * - Admin
+   * - RegularUser
    * 
    * @example
-   * admin
+   * RegularUser
    */
   role?: string;
   /**
@@ -45,12 +45,12 @@ export class IdentifyCredentialDataSource extends $dara.Model {
    * - starrocks
    * 
    * @example
-   * hologres
+   * starrocks
    */
   type?: string;
   /**
    * @remarks
-   * The data source username.
+   * The username of the data source.
    * 
    * @example
    * tom
@@ -95,7 +95,7 @@ export class IdentifyCredential extends $dara.Model {
   dataSource?: IdentifyCredentialDataSource;
   /**
    * @remarks
-   * The workspace ID. This parameter is optional.
+   * The ID of the workspace. This parameter is optional.
    * 
    * @example
    * 10000
@@ -103,10 +103,10 @@ export class IdentifyCredential extends $dara.Model {
   projectId?: string;
   /**
    * @remarks
-   * The user ID. For a role, add the ROLE_ prefix.
+   * The DataWorks user ID (baseId) of the target user. This parameter is required when you create an identity credential. To configure a credential for a workspace member, call the [ListProjectMembers](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers) operation and obtain the ID of the target member from PagingInfo.ProjectMembers[].UserId. If UserType is set to Role, prefix the role ID with ROLE_.
    * 
    * @example
-   * ROLE_300888674340307309
+   * 1234567890123456
    */
   userId?: string;
   /**
@@ -114,10 +114,10 @@ export class IdentifyCredential extends $dara.Model {
    * The user type. Valid values:
    * - PrimaryAccount: Alibaba Cloud account.
    * - SubAccount: RAM user.
-   * - Role: role.
+   * - Role: Role.
    * 
    * @example
-   * primaryAccount
+   * SubAccount
    */
   userType?: string;
   static names(): { [key: string]: string } {

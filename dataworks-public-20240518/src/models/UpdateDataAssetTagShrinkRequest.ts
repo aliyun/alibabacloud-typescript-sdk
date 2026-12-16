@@ -28,7 +28,7 @@ export class UpdateDataAssetTagShrinkRequest extends $dara.Model {
   managersShrink?: string;
   /**
    * @remarks
-   * The list of tag values.
+   * The list of tag values. Tag values cannot change after the tag is created. Omit this parameter from update requests.
    */
   valuesShrink?: string;
   static names(): { [key: string]: string } {

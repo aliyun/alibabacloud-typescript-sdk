@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetKnowledgeSourceResponseBodyDataDataSource extends $dara.Model {
   /**
    * @remarks
-   * The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.
+   * The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.
    * 
    * @example
    * 12345
@@ -166,7 +166,7 @@ export class GetKnowledgeSourceResponseBodyDataDocumentWeComSpaces extends $dara
    * The display name verified by the server. This field is not used for identity verification.
    * 
    * @example
-   * R&D knowledge
+   * R&D Knowledge
    */
   spaceName?: string;
   static names(): { [key: string]: string } {
@@ -195,7 +195,7 @@ export class GetKnowledgeSourceResponseBodyDataDocumentWeComSpaces extends $dara
 export class GetKnowledgeSourceResponseBodyDataDocumentWeCom extends $dara.Model {
   /**
    * @remarks
-   * The WeCom bot ID.
+   * The ID of the WeCom bot.
    * 
    * @example
    * bot-001
@@ -235,7 +235,7 @@ export class GetKnowledgeSourceResponseBodyDataDocumentWeCom extends $dara.Model
 export class GetKnowledgeSourceResponseBodyDataDocumentYuqueTeams extends $dara.Model {
   /**
    * @remarks
-   * The team site address.
+   * The URL of the team site.
    * 
    * @example
    * https://www.yuque.com
@@ -267,7 +267,7 @@ export class GetKnowledgeSourceResponseBodyDataDocumentYuqueTeams extends $dara.
    * The team name. This is read-only display information.
    * 
    * @example
-   * Sample team
+   * Sample Team
    */
   teamName?: string;
   static names(): { [key: string]: string } {
@@ -305,7 +305,7 @@ export class GetKnowledgeSourceResponseBodyDataDocumentYuqueTeams extends $dara.
 export class GetKnowledgeSourceResponseBodyDataDocumentYuque extends $dara.Model {
   /**
    * @remarks
-   * The Yuque team configuration. Each team independently selects the synchronization scope.
+   * The Yuque team configurations. Each team independently selects the synchronization scope.
    */
   teams?: GetKnowledgeSourceResponseBodyDataDocumentYuqueTeams[];
   static names(): { [key: string]: string } {
@@ -422,7 +422,7 @@ export class GetKnowledgeSourceResponseBodyDataDocument extends $dara.Model {
 export class GetKnowledgeSourceResponseBodyDataProject extends $dara.Model {
   /**
    * @remarks
-   * The optional environment type that restricts read access to Dev or Prod. If this field is not specified, it does not mean that cross-environment read access is granted.
+   * The environment type. This optional field restricts the read environment to Dev or Prod. If this field is not specified, it does not mean that you have the permissions to read both environments.
    * 
    * @example
    * Prod
@@ -430,7 +430,7 @@ export class GetKnowledgeSourceResponseBodyDataProject extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The DataWorks workspace ID. This is a source location field.
+   * The ID of the DataWorks workspace. This field is used to locate the source.
    * 
    * @example
    * 12345
@@ -462,7 +462,7 @@ export class GetKnowledgeSourceResponseBodyDataProject extends $dara.Model {
 export class GetKnowledgeSourceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The creation time. The value is a timestamp in milliseconds.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200000000
@@ -486,7 +486,7 @@ export class GetKnowledgeSourceResponseBodyData extends $dara.Model {
    * The optional description of the purpose.
    * 
    * @example
-   * Sales metrics and policy documents
+   * Sales Metrics and Policy Documents
    */
   description?: string;
   /**
@@ -504,7 +504,7 @@ export class GetKnowledgeSourceResponseBodyData extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The last modification time. The value is a timestamp in milliseconds.
+   * The last modification time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200300000
@@ -515,7 +515,7 @@ export class GetKnowledgeSourceResponseBodyData extends $dara.Model {
    * The name used by users to identify the source.
    * 
    * @example
-   * Sales topic project
+   * Sales Topic Project
    */
   name?: string;
   /**
@@ -533,7 +533,7 @@ export class GetKnowledgeSourceResponseBodyData extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The source type. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
+   * The type of the source. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
    * 
    * @example
    * PROJECT

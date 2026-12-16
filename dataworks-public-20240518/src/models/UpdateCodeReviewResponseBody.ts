@@ -13,7 +13,7 @@ export class UpdateCodeReviewResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the approval is successful. This does not indicate that the publish process is complete.
+   * Indicates whether the approval is successful. This does not mean that the release process is complete.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

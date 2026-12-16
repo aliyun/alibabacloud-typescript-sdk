@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetRerunWorkflowInstancesResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The operation ID used to asynchronously query the result of the workflow instance rerun. This value is obtained from the RerunWorkflowInstances operation.
+   * The ID of the asynchronous rerun operation. You can obtain the value from the `OperationId` parameter returned by the [RerunWorkflowInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/RerunWorkflowInstances) operation.
    * 
    * This parameter is required.
    * 

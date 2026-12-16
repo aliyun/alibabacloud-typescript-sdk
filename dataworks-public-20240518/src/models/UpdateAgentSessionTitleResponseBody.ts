@@ -32,7 +32,7 @@ export class UpdateAgentSessionTitleResponseBodyJsonRpcResponseError extends $da
    * The error message.
    * 
    * @example
-   * The session does not exist or the current account is not authorized to access it. Return to the session list and select another session
+   * The session does not exist or the current account does not have access permissions. Return to the session list and select another session
    */
   message?: string;
   static names(): { [key: string]: string } {
@@ -65,7 +65,7 @@ export class UpdateAgentSessionTitleResponseBodyJsonRpcResponseError extends $da
 export class UpdateAgentSessionTitleResponseBodyJsonRpcResponseResult extends $dara.Model {
   /**
    * @remarks
-   * The ID of the agent session whose title is modified. It corresponds to the SessionId in the request.
+   * The ID of the agent session whose title is modified. This corresponds to the SessionId in the request.
    * 
    * @example
    * 123e4567-e89b-42d3-a456-426614174000
@@ -105,12 +105,12 @@ export class UpdateAgentSessionTitleResponseBodyJsonRpcResponseResult extends $d
 export class UpdateAgentSessionTitleResponseBodyJsonRpcResponse extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC error message. This field is not returned upon success.
+   * The JSON-RPC fault message. This field is not returned on success.
    */
   error?: UpdateAgentSessionTitleResponseBodyJsonRpcResponseError;
   /**
    * @remarks
-   * The JSON-RPC correlation ID for the current request. It is passed by the caller and returned as is.
+   * The JSON-RPC correlation ID for the current request. This ID is passed by the caller and returned as is.
    * 
    * @example
    * updateagentsessiontitle-rpc-001
@@ -175,12 +175,12 @@ export class UpdateAgentSessionTitleResponseBodyJsonRpcResponse extends $dara.Mo
 export class UpdateAgentSessionTitleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
+   * The JSON-RPC response. It returns Result on success and Error on protocol errors.
    */
   jsonRpcResponse?: UpdateAgentSessionTitleResponseBodyJsonRpcResponse;
   /**
    * @remarks
-   * The unique ID of the current OpenAPI request. You can use it to troubleshoot request issues.
+   * The unique ID of the current OpenAPI request. You can use this ID to troubleshoot request issues.
    * 
    * @example
    * 01A0B6E0-E005-1465-B5DE-5CD17677426F

@@ -8,12 +8,12 @@ export class UpdateDataQualityAlertRuleShrinkRequest extends $dara.Model {
    * The alert condition of the data quality monitoring alert rule.
    * 
    * @example
-   * results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+   * results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
    */
   condition?: string;
   /**
    * @remarks
-   * The ID of the alert rule.
+   * The ID of the data quality monitoring alert rule. You can obtain the ID from the `PageInfo.DataQualityAlertRules[].Id` parameter returned by the [ListDataQualityAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules) operation.
    * 
    * @example
    * 105412
@@ -26,7 +26,7 @@ export class UpdateDataQualityAlertRuleShrinkRequest extends $dara.Model {
   notificationShrink?: string;
   /**
    * @remarks
-   * The ID of the project.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 1000

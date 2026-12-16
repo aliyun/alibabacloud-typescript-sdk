@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateTaskRequestDataSource extends $dara.Model {
   /**
    * @remarks
-   * The data source name.
+   * The name of the data source.
    * 
    * @example
    * odps_test
@@ -36,10 +36,10 @@ export class UpdateTaskRequestDependencies extends $dara.Model {
   /**
    * @remarks
    * The dependency type. Valid values:
-   * - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes.
-   * - CrossCycleDependsOnSelf: cross-cycle dependency on self.
-   * - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes.
-   * - Normal: same-cycle dependency.
+   * - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes
+   * - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
+   * - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+   * - Normal: same-cycle dependency
    * 
    * This parameter is required.
    * 
@@ -49,7 +49,7 @@ export class UpdateTaskRequestDependencies extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The output identifier of the upstream node. This field is returned when the dependency type is same-cycle dependency and input content is configured.
+   * The output identifier of the upstream task. This field is returned when the dependency type is same-cycle dependency and the input content is configured.
    * 
    * @example
    * pre.odps_sql_demo_0
@@ -57,7 +57,7 @@ export class UpdateTaskRequestDependencies extends $dara.Model {
   upstreamOutput?: string;
   /**
    * @remarks
-   * The ID of the upstream node. This field is returned when the dependency type is cross-cycle dependency on other nodes, or same-cycle dependency without input content configured. It is not returned in other cases.
+   * The ID of the upstream task. This field is returned when the dependency type is cross-cycle dependency on other nodes or same-cycle dependency without input content configured. This field is not returned in other cases.
    * 
    * @example
    * 1234
@@ -100,10 +100,10 @@ export class UpdateTaskRequestInputsVariables extends $dara.Model {
   /**
    * @remarks
    * The type. Valid values:
-   * - Constant: constant.
-   * - PassThrough: parameter node output.
-   * - System: variable.
-   * - NodeOutput: script output.
+   * - Constant: constant
+   * - PassThrough: output of a parameter node
+   * - System: variable
+   * - NodeOutput: script output
    * 
    * This parameter is required.
    * 
@@ -216,10 +216,10 @@ export class UpdateTaskRequestOutputsVariables extends $dara.Model {
   /**
    * @remarks
    * The type. Valid values:
-   * - Constant: constant.
-   * - PassThrough: parameter node output.
-   * - System: variable.
-   * - NodeOutput: script output.
+   * - Constant: constant
+   * - PassThrough: output of a parameter node
+   * - System: variable
+   * - NodeOutput: script output
    * 
    * This parameter is required.
    * 
@@ -263,7 +263,7 @@ export class UpdateTaskRequestOutputsVariables extends $dara.Model {
 export class UpdateTaskRequestOutputs extends $dara.Model {
   /**
    * @remarks
-   * The list of node output definitions.
+   * The list of task output definitions.
    */
   taskOutputs?: UpdateTaskRequestOutputsTaskOutputs[];
   /**
@@ -303,7 +303,7 @@ export class UpdateTaskRequestOutputs extends $dara.Model {
 export class UpdateTaskRequestRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The CU consumption configured for the node.
+   * The number of compute units (CUs) consumed by the task execution configuration.
    * 
    * @example
    * 0.25
@@ -311,7 +311,7 @@ export class UpdateTaskRequestRuntimeResource extends $dara.Model {
   cu?: string;
   /**
    * @remarks
-   * The image ID configured for the node.
+   * The ID of the image configured for task execution.
    * 
    * @example
    * i-xxxxxx
@@ -319,7 +319,7 @@ export class UpdateTaskRequestRuntimeResource extends $dara.Model {
   image?: string;
   /**
    * @remarks
-   * The identifier of the schedule resource group configured for the node.
+   * The identifier of the scheduling resource group configured for task execution.
    * 
    * @example
    * S_res_group_524258031846018_1684XXXXXXXXX
@@ -437,7 +437,7 @@ export class UpdateTaskRequestTags extends $dara.Model {
 export class UpdateTaskRequestTrigger extends $dara.Model {
   /**
    * @remarks
-   * The cron expression. This parameter takes effect when Type is set to Scheduler.
+   * The cron expression. This parameter takes effect only when Type is set to Scheduler.
    * 
    * @example
    * 00 00 00 * * ?
@@ -445,13 +445,10 @@ export class UpdateTaskRequestTrigger extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * The cycle type. This parameter takes effect when Type is set to Scheduler and the cron expression specifies timed scheduling at a specific hour. Default value: Daily. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Daily: daily scheduling.
-   * - NotDaily: hourly scheduling.
+   * The cycle type. This parameter takes effect when Type is set to Scheduler and the cron expression specifies scheduling at a specific hour. Valid values:
+   * - Daily: daily scheduling
+   * - NotDaily: hourly scheduling
+   * Default value: Daily.
    * 
    * @example
    * Daily
@@ -459,7 +456,7 @@ export class UpdateTaskRequestTrigger extends $dara.Model {
   cycleType?: string;
   /**
    * @remarks
-   * The expiration time of the periodic trigger. This parameter takes effect when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+   * The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is yyyy-mm-dd hh:mm:ss.
    * 
    * @example
    * 9999-01-01 00:00:00
@@ -467,10 +464,10 @@ export class UpdateTaskRequestTrigger extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The run mode when triggered. This parameter takes effect when Type is set to Scheduler. Valid values:
-   * - Pause: paused.
-   * - Skip: dry run.
-   * - Normal: normal run.
+   * The running mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+   * - Pause: paused
+   * - Skip: dry run
+   * - Normal: normal running
    * 
    * @example
    * Normal
@@ -478,7 +475,7 @@ export class UpdateTaskRequestTrigger extends $dara.Model {
   recurrence?: string;
   /**
    * @remarks
-   * The time when the periodic trigger takes effect. This parameter takes effect when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+   * The start time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
    * 
    * @example
    * 1970-01-01 00:00:00
@@ -487,8 +484,8 @@ export class UpdateTaskRequestTrigger extends $dara.Model {
   /**
    * @remarks
    * The trigger type. Valid values:
-   * - Scheduler: periodic scheduling trigger.
-   * - Manual: manual trigger.
+   * - Scheduler: triggered by a scheduling cycle
+   * - Manual: triggered manually
    * 
    * @example
    * Scheduler
@@ -528,7 +525,7 @@ export class UpdateTaskRequestTrigger extends $dara.Model {
 export class UpdateTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The client unique code of the node, used to uniquely identify a node. This code is used to implement asynchronous operations and idempotence. If not specified during creation, the system automatically generates one, and the code is uniquely bound to the resource ID. When updating or deleting a resource, if this parameter is specified, it must be consistent with the client unique code used during creation.
+   * The client unique code of the task, which is used to uniquely identify the task. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create the task, the system automatically generates a client unique code and uniquely binds it to the resource ID. If you specify this parameter when you update or delete the resource, the value must be the same as the client unique code used when the resource was created.
    * 
    * @example
    * Task_0bc5213917368545132902xxxxxxxx
@@ -555,8 +552,8 @@ export class UpdateTaskRequest extends $dara.Model {
   /**
    * @remarks
    * The project environment. Valid values:
-   * - Prod: production.
-   * - Dev: development.
+   * - Prod: production
+   * - Dev: development
    * 
    * @example
    * Prod
@@ -564,7 +561,7 @@ export class UpdateTaskRequest extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The node ID.
+   * The ID of the task to update. You can obtain the ID from the PagingInfo.Tasks[].Id parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
    * 
    * This parameter is required.
    * 
@@ -580,12 +577,8 @@ export class UpdateTaskRequest extends $dara.Model {
   /**
    * @remarks
    * The instance generation mode. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - T+1: The instance is generated the next day.
-   * - Immediately: The instance is generated immediately. Note: Only periodic instances whose scheduled time is at least ten minutes after the node deployment time are generated normally. During the full instance generation period (22:00 to 24:00), real-time instance generation is not available. You can submit and deploy nodes, but new nodes do not automatically generate instances.
+   * - T+1: generated on the next day
+   * - Immediately: generated immediately. Note: Periodic instances are generated normally only when the scheduled time of the node is at least 10 minutes after the node is published. During the full instance generation period (22:00 to 24:00), real-time instance generation is not supported. You can submit and publish nodes, but new nodes are not automatically converted into instances.
    * 
    * @example
    * T+1
@@ -606,7 +599,7 @@ export class UpdateTaskRequest extends $dara.Model {
   outputs?: UpdateTaskRequestOutputs;
   /**
    * @remarks
-   * The account ID of the node owner.
+   * The account ID of the task owner.
    * 
    * @example
    * 1000
@@ -622,10 +615,10 @@ export class UpdateTaskRequest extends $dara.Model {
   rerunInterval?: number;
   /**
    * @remarks
-   * Specifies whether the node can be rerun. Valid values:
-   * - AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.
-   * - FailureAllowed: The node can be rerun only when it fails.
-   * - AllAllowed: The node can be rerun regardless of whether it succeeds or fails.
+   * Specifies whether the task can be rerun. Valid values:
+   * - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
+   * - FailureAllowed: The task can be rerun only when it fails.
+   * - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
    * 
    * @example
    * AllAllowed
@@ -633,7 +626,7 @@ export class UpdateTaskRequest extends $dara.Model {
   rerunMode?: string;
   /**
    * @remarks
-   * The number of retries. This parameter takes effect when the node is configured to allow reruns.
+   * The number of retries. This parameter takes effect only when the task is configured to be rerunnable.
    * 
    * @example
    * 3
@@ -641,7 +634,7 @@ export class UpdateTaskRequest extends $dara.Model {
   rerunTimes?: number;
   /**
    * @remarks
-   * The environment configuration, such as resource group information.
+   * The runtime environment configuration, such as the resource group information.
    */
   runtimeResource?: UpdateTaskRequestRuntimeResource;
   /**
@@ -651,12 +644,12 @@ export class UpdateTaskRequest extends $dara.Model {
   script?: UpdateTaskRequestScript;
   /**
    * @remarks
-   * The list of node tags.
+   * The list of task tags.
    */
   tags?: UpdateTaskRequestTags[];
   /**
    * @remarks
-   * The node execution timeout period, in seconds. The value must be greater than 3600.
+   * The timeout period for task execution, in seconds. The scheduling system uses this configuration in whole hours. The number of seconds you specify is rounded down to the nearest hour.
    * 
    * @example
    * 3600
@@ -664,7 +657,7 @@ export class UpdateTaskRequest extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The node trigger method.
+   * The task trigger method.
    */
   trigger?: UpdateTaskRequestTrigger;
   static names(): { [key: string]: string } {

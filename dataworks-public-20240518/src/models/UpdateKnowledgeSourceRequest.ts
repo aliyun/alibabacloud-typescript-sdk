@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateKnowledgeSourceRequestDataSource extends $dara.Model {
   /**
    * @remarks
-   * The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.
+   * The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.
    * 
    * @example
    * 12345
@@ -35,7 +35,7 @@ export class UpdateKnowledgeSourceRequestDataSource extends $dara.Model {
 export class UpdateKnowledgeSourceRequestDocumentDingTalk extends $dara.Model {
   /**
    * @remarks
-   * The MCP authorization credential for the DingTalk document connector. This credential is used only for creation or updates and is not returned in the response.
+   * The MCP authorization credential for the DingTalk document connector. It is used only for creation or updates and is not returned in the response.
    * 
    * @example
    * 123456****
@@ -75,7 +75,7 @@ export class UpdateKnowledgeSourceRequestDocumentDingTalk extends $dara.Model {
 export class UpdateKnowledgeSourceRequestDocumentFeishu extends $dara.Model {
   /**
    * @remarks
-   * The application ID of Feishu or Lark. This is not the AppSecret.
+   * The ID of the Feishu or Lark application. This is not the AppSecret.
    * 
    * @example
    * app-001
@@ -83,7 +83,7 @@ export class UpdateKnowledgeSourceRequestDocumentFeishu extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
+   * The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.
    * 
    * @example
    * 123456****
@@ -125,7 +125,7 @@ export class UpdateKnowledgeSourceRequestDocumentFeishu extends $dara.Model {
 export class UpdateKnowledgeSourceRequestDocumentLark extends $dara.Model {
   /**
    * @remarks
-   * The application ID of Feishu or Lark. This is not the AppSecret.
+   * The ID of the Feishu or Lark application. This is not the AppSecret.
    * 
    * @example
    * app-001
@@ -133,7 +133,7 @@ export class UpdateKnowledgeSourceRequestDocumentLark extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
+   * The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.
    * 
    * @example
    * 123456****
@@ -175,7 +175,7 @@ export class UpdateKnowledgeSourceRequestDocumentLark extends $dara.Model {
 export class UpdateKnowledgeSourceRequestDocumentWeCom extends $dara.Model {
   /**
    * @remarks
-   * The WeCom bot ID.
+   * The ID of the WeCom bot.
    * 
    * @example
    * bot-001
@@ -183,7 +183,7 @@ export class UpdateKnowledgeSourceRequestDocumentWeCom extends $dara.Model {
   botId?: string;
   /**
    * @remarks
-   * The secret of the WeCom bot. This secret is used only for creation or updates and is not returned in the response.
+   * The secret of the WeCom bot. It is used only for creation or updates and is not returned in the response.
    * 
    * @example
    * 123456****
@@ -238,7 +238,7 @@ export class UpdateKnowledgeSourceRequestDocumentYuqueTeams extends $dara.Model 
   sourceUrls?: string[];
   /**
    * @remarks
-   * The Yuque team access credential. This credential is used only for creation or updates and is not returned in the response.
+   * The access credential for the Yuque team. It is used only for creation or updates and is not returned in the response.
    * 
    * @example
    * 123456****
@@ -305,7 +305,7 @@ export class UpdateKnowledgeSourceRequestDocumentYuque extends $dara.Model {
 export class UpdateKnowledgeSourceRequestDocument extends $dara.Model {
   /**
    * @remarks
-   * The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. This value cannot be changed after creation.
+   * The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The value cannot be changed after creation.
    * 
    * @example
    * WECOM
@@ -313,27 +313,27 @@ export class UpdateKnowledgeSourceRequestDocument extends $dara.Model {
   connectorType?: string;
   /**
    * @remarks
-   * The DingTalk configuration. This parameter is present only when the connector type is DINGTALK.
+   * Present only when the connector type is DingTalk.
    */
   dingTalk?: UpdateKnowledgeSourceRequestDocumentDingTalk;
   /**
    * @remarks
-   * The Feishu configuration. This parameter is present only when the connector type is FEISHU.
+   * Present only when the connector type is Feishu.
    */
   feishu?: UpdateKnowledgeSourceRequestDocumentFeishu;
   /**
    * @remarks
-   * The Lark configuration. This parameter is present only when the connector type is LARK.
+   * Present only when the connector type is Lark.
    */
   lark?: UpdateKnowledgeSourceRequestDocumentLark;
   /**
    * @remarks
-   * The WeCom configuration. This parameter is present only when the connector type is WECOM.
+   * Present only when the connector type is WeCom.
    */
   weCom?: UpdateKnowledgeSourceRequestDocumentWeCom;
   /**
    * @remarks
-   * The Yuque configuration. This parameter is present only when the connector type is YUQUE.
+   * Present only when the connector type is Yuque.
    */
   yuque?: UpdateKnowledgeSourceRequestDocumentYuque;
   static names(): { [key: string]: string } {
@@ -385,7 +385,7 @@ export class UpdateKnowledgeSourceRequestDocument extends $dara.Model {
 export class UpdateKnowledgeSourceRequestProject extends $dara.Model {
   /**
    * @remarks
-   * Optional. Limits the read environment to Dev or Prod. If this parameter is not specified, cross-environment read access is not granted.
+   * Optional. Restricts reads to `Dev` or `Prod`. If this field is omitted, the caller still needs authorization to read either environment.
    * 
    * @example
    * Prod
@@ -393,7 +393,7 @@ export class UpdateKnowledgeSourceRequestProject extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The DataWorks workspace ID, which is used to locate the source.
+   * The ID of the DataWorks workspace. This field is used to locate the source.
    * 
    * @example
    * 12345
@@ -425,7 +425,7 @@ export class UpdateKnowledgeSourceRequestProject extends $dara.Model {
 export class UpdateKnowledgeSourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The complete configuration for Type=DATA_SOURCE.
+   * The full configuration for Type=DATA_SOURCE.
    */
   dataSource?: UpdateKnowledgeSourceRequestDataSource;
   /**
@@ -438,7 +438,7 @@ export class UpdateKnowledgeSourceRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.
+   * The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.
    */
   document?: UpdateKnowledgeSourceRequestDocument;
   /**
@@ -461,12 +461,12 @@ export class UpdateKnowledgeSourceRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The complete configuration for Type=PROJECT.
+   * The full configuration for Type=PROJECT.
    */
   project?: UpdateKnowledgeSourceRequestProject;
   /**
    * @remarks
-   * The source ID.
+   * The ID of the source.
    * 
    * This parameter is required.
    * 

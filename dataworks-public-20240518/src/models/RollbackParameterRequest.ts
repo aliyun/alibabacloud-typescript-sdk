@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RollbackParameterRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameter ID.
+   * The ID of the parameter to roll back. You can obtain the ID from the `PagingInfo.Parameters[].Id` field in the response of the [ListParameters](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters) operation.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class RollbackParameterRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The rollback version.
+   * The historical version number to restore, which must be less than the current version number. You can obtain the version number from the `PagingInfo.ParameterVersion[].Version` field in the response of the [ListParameterVersions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameterVersions) operation.
    * 
    * This parameter is required.
    * 

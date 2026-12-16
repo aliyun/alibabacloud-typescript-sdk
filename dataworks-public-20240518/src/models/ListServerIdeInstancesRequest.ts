@@ -45,7 +45,7 @@ export class ListServerIdeInstancesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the DataWorks workspace.
+   * The DataWorks workspace ID.
    * 
    * @example
    * 10000
@@ -53,7 +53,7 @@ export class ListServerIdeInstancesRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The account ID of the user who owns the instance. This parameter is used to filter instances.
+   * The account ID of the user who owns the instance, used for filtering.
    * 
    * @example
    * 20933221576142****
@@ -69,7 +69,7 @@ export class ListServerIdeInstancesRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The subtype of the instance. Valid values:
+   * The instance subtype. Valid values:
    * - PERSONAL_DEV: personal development environment
    * - DATA_AGENT: Data Agent
    * 

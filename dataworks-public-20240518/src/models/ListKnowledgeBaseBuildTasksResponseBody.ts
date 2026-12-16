@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListKnowledgeBaseBuildTasksResponseBodyDataTasksInputEntities extends $dara.Model {
   /**
    * @remarks
-   * The metadata entity ID returned by Data Map. The client passes this ID as is and does not concatenate database, schema, or table identifiers.
+   * The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.
    * 
    * @example
    * maxcompute-table:::project_name:schema_name:table_name
@@ -13,7 +13,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasksInputEntities exten
   entityId?: string;
   /**
    * @remarks
-   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this against Data Map identities. The presence of an enum value does not guarantee that all engines support it.
+   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
    * 
    * @example
    * TABLE
@@ -50,7 +50,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasksInput extends $dara
   entities?: ListKnowledgeBaseBuildTasksResponseBodyDataTasksInputEntities[];
   /**
    * @remarks
-   * The IDs of the knowledge objects. This field is required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this field with SourceIds for external connector synchronization scopes.
+   * The knowledge object IDs. This parameter is required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this parameter with SourceIds for external connector synchronization scopes.
    */
   knowledgeObjectIds?: string[];
   /**
@@ -60,7 +60,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasksInput extends $dara
   projectIds?: number[];
   /**
    * @remarks
-   * The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. For more information, see the following table.
+   * The IDs of the registered sources in the knowledge base. The values must be deduplicated. Whether this parameter is required and the allowed source types depend on the task input scenario. See the following table for details.
    */
   sourceIds?: string[];
   /**
@@ -115,7 +115,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasksInput extends $dara
 export class ListKnowledgeBaseBuildTasksResponseBodyDataTasksRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value 4 is used. The actual value is returned when reading.
+   * The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
    * 
    * @example
    * 4
@@ -123,7 +123,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasksRuntimeResource ext
   cu?: number;
   /**
    * @remarks
-   * The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
+   * The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that it is available in the workspace corresponding to the top-level ProjectId of the task.
    * 
    * @example
    * rg-001
@@ -155,7 +155,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasksRuntimeResource ext
 export class ListKnowledgeBaseBuildTasksResponseBodyDataTasksTrigger extends $dara.Model {
   /**
    * @remarks
-   * The DataWorks scheduling cron expression. This field is provided only when the trigger mode is PERIODIC.
+   * The cron expression for DataWorks scheduling. This parameter is provided only when the trigger mode is PERIODIC.
    * 
    * @example
    * 0 0 2 * * ?
@@ -163,12 +163,12 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasksTrigger extends $da
   cron?: string;
   /**
    * @remarks
-   * Specifies whether periodic automatic triggering is enabled. This field is provided only when the trigger mode is PERIODIC and does not indicate the instance status.
+   * Specifies whether to enable automatic periodic triggering. This parameter is provided only when the trigger mode is PERIODIC. It does not indicate the instance status.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.
+   * The trigger mode. Valid values: `MANUAL` and `PERIODIC`. Manual tasks do not create instances automatically.
    * 
    * @example
    * MANUAL
@@ -202,7 +202,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasksTrigger extends $da
 export class ListKnowledgeBaseBuildTasksResponseBodyDataTasks extends $dara.Model {
   /**
    * @remarks
-   * The content language of the task. This field is optional and is explicitly selected when the task is created.
+   * The content language selected when the task was created. This field is optional.
    * 
    * @example
    * zh-CN
@@ -210,7 +210,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasks extends $dara.Mode
   contentLocale?: string;
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200400000
@@ -218,7 +218,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasks extends $dara.Mode
   createTime?: number;
   /**
    * @remarks
-   * The description of the task. This field is optional.
+   * The task description. This parameter is optional.
    * 
    * @example
    * Sales metrics and policy documents
@@ -231,7 +231,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasks extends $dara.Mode
   input?: ListKnowledgeBaseBuildTasksResponseBodyDataTasksInput;
   /**
    * @remarks
-   * The knowledge base to which the task belongs.
+   * The ID of the knowledge base that the task belongs to.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -239,7 +239,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasks extends $dara.Mode
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The model configured for tasks that require a model. You can specify a model ID or set this parameter to AUTO. If this parameter is omitted during creation, the default value AUTO is used. Do not configure this parameter for tasks that do not call a model.
+   * The LLM model. For tasks that require a model, you can specify a model ID or set this parameter to AUTO. If this parameter is omitted during creation, the default value is AUTO. Do not configure this parameter for tasks that do not call a model.
    * 
    * @example
    * AUTO
@@ -247,7 +247,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasks extends $dara.Mode
   llmModel?: string;
   /**
    * @remarks
-   * The time when the definition was last modified.
+   * The time when the definition was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200300000
@@ -255,7 +255,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasks extends $dara.Mode
   modifyTime?: number;
   /**
    * @remarks
-   * The name of the task.
+   * The task name.
    * 
    * @example
    * Project workspace knowledge build
@@ -271,7 +271,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasks extends $dara.Mode
   projectId?: number;
   /**
    * @remarks
-   * The resource group and Builder compute specifications for running the task.
+   * The resource group and Builder compute specifications for task execution.
    */
   runtimeResource?: ListKnowledgeBaseBuildTasksResponseBodyDataTasksRuntimeResource;
   /**
@@ -289,7 +289,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasks extends $dara.Mode
   trigger?: ListKnowledgeBaseBuildTasksResponseBodyDataTasksTrigger;
   /**
    * @remarks
-   * The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. The SEMANTIC_MODEL value is used only for YAML import.
+   * The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. SEMANTIC_MODEL is used only for YAML import.
    * 
    * @example
    * PROJECT_SPACE_BUILD
@@ -352,7 +352,7 @@ export class ListKnowledgeBaseBuildTasksResponseBodyDataTasks extends $dara.Mode
 export class ListKnowledgeBaseBuildTasksResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The cursor for the next page. If there is no next page, the value is null.
+   * The pagination token for the next page. The value is null if no next page exists.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ

@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetProjectMemberResponseBodyProjectMemberRoles extends $dara.Model {
   /**
    * @remarks
-   * The code of the workspace role. Built-in workspace roles in DataWorks:
+   * The code of the workspace role. The following built-in workspace roles are provided in DataWorks:
+   * 
    * - role_project_admin: workspace administrator
    * - role_project_dev: developer
    * - role_project_dg_admin: data governance administrator
@@ -32,7 +33,8 @@ export class GetProjectMemberResponseBodyProjectMemberRoles extends $dara.Model 
   /**
    * @remarks
    * The type of the workspace role. Valid values:
-   * - UserCustom: custom role
+   * 
+   * - UserCustom: user-defined role
    * - System: system role
    * 
    * @example
@@ -75,13 +77,15 @@ export class GetProjectMemberResponseBodyProjectMember extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The list of workspace roles assigned to the workspace member.
+   * The list of workspace roles granted to the workspace member.
    */
   roles?: GetProjectMemberResponseBodyProjectMemberRoles[];
   /**
    * @remarks
    * The status of the workspace member. Valid values:
+   * 
    * - Normal: The member is normal.
+   * 
    * - Forbidden: The member is disabled.
    * 
    * @example
@@ -90,7 +94,7 @@ export class GetProjectMemberResponseBodyProjectMember extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the DataWorks account.
+   * The DataWorks account ID.
    * 
    * @example
    * 123422344899

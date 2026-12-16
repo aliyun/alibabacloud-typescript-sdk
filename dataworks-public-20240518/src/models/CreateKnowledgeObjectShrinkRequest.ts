@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKnowledgeObjectShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The idempotency token for the creation request. Keep the original request unchanged when retrying.
+   * The client token for idempotent creation. Send the same request when retrying.
    * 
    * @example
    * create-document-001
@@ -18,7 +18,7 @@ export class CreateKnowledgeObjectShrinkRequest extends $dara.Model {
   contentShrink?: string;
   /**
    * @remarks
-   * The document description.
+   * The description of the document.
    * 
    * @example
    * Sales metrics and policy document
@@ -36,7 +36,7 @@ export class CreateKnowledgeObjectShrinkRequest extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The document name. Existing objects are not overwritten based on the name.
+   * The name of the document. Existing objects are not overwritten based on the name.
    * 
    * This parameter is required.
    * 
@@ -56,7 +56,7 @@ export class CreateKnowledgeObjectShrinkRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The ID of the completed PUT upload session for this knowledge base. This parameter is mutually exclusive with Content.
+   * The ID of the completed PUT upload session for the current knowledge base. This parameter is mutually exclusive with Content.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abd

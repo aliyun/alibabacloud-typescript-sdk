@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteKnowledgeObjectRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the knowledge base to which the object belongs.
+   * The knowledge base to which the object belongs.
    * 
    * This parameter is required.
    * 

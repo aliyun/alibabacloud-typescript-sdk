@@ -13,7 +13,7 @@ export class ListSnapshotsResponseBodyPagingInfoSnapshots extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The snapshot creation time, in millisecond UNIX timestamp.
+   * The time when the snapshot was generated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1782370983000
@@ -165,7 +165,7 @@ export class ListSnapshotsResponseBodyPagingInfo extends $dara.Model {
 export class ListSnapshotsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination information.
+   * The paging information.
    */
   pagingInfo?: ListSnapshotsResponseBodyPagingInfo;
   /**

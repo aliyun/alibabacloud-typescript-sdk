@@ -50,7 +50,7 @@ export class FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategyConten
   displayNameEn?: string;
   /**
    * @remarks
-   * Indicates whether the control item is **enabled**.
+   * **Indicates whether** the control item is enabled.
    * 
    * @example
    * true
@@ -97,7 +97,7 @@ export class FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategyConten
   standardEditionIntervalValue?: number[];
   /**
    * @remarks
-   * The **user-configured value. The data type depends on the ControllerValueType**.
+   * The **user-configured value**. The data type depends on ControllerValueType.
    * 
    * @example
    * 20
@@ -199,7 +199,7 @@ export class FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategyConten
    * The **display name**.
    * 
    * @example
-   * Data Analysis
+   * DataAnalysis
    */
   displayName?: string;
   /**
@@ -228,7 +228,7 @@ export class FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategyConten
   systemPolicyDisplayName?: string;
   /**
    * @remarks
-   * The system policy name. If this parameter is not empty, automatic creation of a default policy is triggered.
+   * The system policy name. If this parameter is not empty, automatic creation of a default policy is performed.
    * 
    * @example
    * SYSTEM_GENERATE_DEFAULT_DATA_QUERY
@@ -325,12 +325,12 @@ export class FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategy exten
    * The **policy description**.
    * 
    * @example
-   * Controls the security behavior of query results in the Data Analysis module
+   * Controls the security behavior of query results in the DataAnalysis module
    */
   description?: string;
   /**
    * @remarks
-   * Indicates whether the policy is **enabled**.
+   * **Indicates whether** the policy is enabled.
    * 
    * @example
    * true
@@ -349,7 +349,7 @@ export class FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategy exten
    * The **policy name**.
    * 
    * @example
-   * Default Data Analysis policy
+   * Default DataAnalysis policy
    */
   name?: string;
   /**

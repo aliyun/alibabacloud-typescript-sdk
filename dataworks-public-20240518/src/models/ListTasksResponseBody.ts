@@ -35,7 +35,7 @@ export class ListTasksResponseBodyPagingInfoTasksDataSource extends $dara.Model 
 export class ListTasksResponseBodyPagingInfoTasksRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The number of compute units (CUs) consumed by the task run configuration.
+   * The compute unit (CU) consumption configured for task execution.
    * 
    * @example
    * 0.25
@@ -43,7 +43,7 @@ export class ListTasksResponseBodyPagingInfoTasksRuntimeResource extends $dara.M
   cu?: string;
   /**
    * @remarks
-   * The ID of the image configured for the task runtime.
+   * The ID of the image configured for task execution.
    * 
    * @example
    * i-xxxxxx
@@ -51,7 +51,7 @@ export class ListTasksResponseBodyPagingInfoTasksRuntimeResource extends $dara.M
   image?: string;
   /**
    * @remarks
-   * The identifier of the scheduling resource group configured for the task runtime.
+   * The identifier of the scheduling resource group configured for task execution.
    * 
    * @example
    * S_res_group_524258031846018_1684XXXXXXXXX
@@ -93,7 +93,7 @@ export class ListTasksResponseBodyPagingInfoTasksTrigger extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * The expiration time for periodic triggers. This parameter takes effect only when type is set to Scheduler.
+   * The expiration time for periodic triggering. This parameter takes effect only when type is set to Scheduler.
    * 
    * The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
    * 
@@ -103,7 +103,7 @@ export class ListTasksResponseBodyPagingInfoTasksTrigger extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The running mode upon trigger. This parameter takes effect only when type is set to Scheduler.
+   * The running mode upon triggering. This parameter takes effect only when type is set to Scheduler.
    * 
    * @example
    * Normal
@@ -111,9 +111,9 @@ export class ListTasksResponseBodyPagingInfoTasksTrigger extends $dara.Model {
   recurrence?: string;
   /**
    * @remarks
-   * The effective time for periodic triggers. This parameter takes effect only when type is set to Scheduler.
+   * The time when periodic triggering starts. This parameter applies only when `Type` is set to `Scheduler`.
    * 
-   * The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+   * The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
    * 
    * @example
    * 1970-01-01 00:00:00
@@ -167,9 +167,7 @@ export class ListTasksResponseBodyPagingInfoTasks extends $dara.Model {
   baselineId?: number;
   /**
    * @remarks
-   * The creation time.
-   * 
-   * The value is a 13-digit number, such as `1710239005403`.
+   * The creation time of the scheduling task. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -207,6 +205,7 @@ export class ListTasksResponseBodyPagingInfoTasks extends $dara.Model {
   /**
    * @remarks
    * The instance generation mode. Valid values:
+   * 
    * - T+1: Generated on the next day.
    * - Immediately: Generated immediately.
    * 
@@ -216,9 +215,7 @@ export class ListTasksResponseBodyPagingInfoTasks extends $dara.Model {
   instanceMode?: string;
   /**
    * @remarks
-   * The modification time.
-   * 
-   * The value is a 13-digit number, such as `1710239005403`.
+   * The last modification time of the scheduling task. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -226,7 +223,7 @@ export class ListTasksResponseBodyPagingInfoTasks extends $dara.Model {
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the user who modified the task.
+   * The account ID of the user who last modified the task.
    * 
    * @example
    * 1000
@@ -266,7 +263,7 @@ export class ListTasksResponseBodyPagingInfoTasks extends $dara.Model {
   projectEnv?: string;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 100
@@ -282,7 +279,7 @@ export class ListTasksResponseBodyPagingInfoTasks extends $dara.Model {
   rerunInterval?: number;
   /**
    * @remarks
-   * The rerun configuration of the task.
+   * The configuration that specifies whether the task can be rerun.
    * 
    * @example
    * AllAllowed
@@ -319,7 +316,7 @@ export class ListTasksResponseBodyPagingInfoTasks extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The trigger type of the task.
+   * The task trigger method.
    */
   trigger?: ListTasksResponseBodyPagingInfoTasksTrigger;
   /**
@@ -436,7 +433,7 @@ export class ListTasksResponseBodyPagingInfo extends $dara.Model {
   tasks?: ListTasksResponseBodyPagingInfoTasks[];
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of scheduling tasks that match the query conditions.
    * 
    * @example
    * 100
@@ -480,7 +477,7 @@ export class ListTasksResponseBody extends $dara.Model {
   pagingInfo?: ListTasksResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID. You can use this ID to locate logs and troubleshoot issues.
+   * The request ID, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A17XXXX

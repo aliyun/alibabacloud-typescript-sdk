@@ -15,7 +15,7 @@ export class RemoveKnowledgeBaseAdministratorRequest extends $dara.Model {
   administratorUserId?: string;
   /**
    * @remarks
-   * The ID of the knowledge base.
+   * The knowledge base ID.
    * 
    * This parameter is required.
    * 

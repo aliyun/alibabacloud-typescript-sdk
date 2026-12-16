@@ -22,10 +22,10 @@ export class CreateDataQualityRuleRequestCheckingConfigThresholdsCritical extend
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
-   * - \\<
-   * - \\<=
+   * - \>
+   * - \>=
+   * - \<
+   * - \<=
    * - !=
    * - =
    * 
@@ -86,10 +86,10 @@ export class CreateDataQualityRuleRequestCheckingConfigThresholdsExpected extend
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
-   * - \\<
-   * - \\<=
+   * - \>
+   * - \>=
+   * - \<
+   * - \<=
    * - !=
    * - =
    * 
@@ -150,10 +150,10 @@ export class CreateDataQualityRuleRequestCheckingConfigThresholdsWarned extends 
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
-   * - \\<
-   * - \\<=
+   * - \>
+   * - \>=
+   * - \<
+   * - \<=
    * - !=
    * - =
    * 

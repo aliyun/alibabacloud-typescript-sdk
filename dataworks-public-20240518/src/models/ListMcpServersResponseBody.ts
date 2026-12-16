@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMcpServersResponseBodyPagingInfoMcpServersConfig extends $dara.Model {
   /**
    * @remarks
-   * The custom headers.
+   * The custom request headers.
    * 
    * @example
    * {}
@@ -21,7 +21,7 @@ export class ListMcpServersResponseBodyPagingInfoMcpServersConfig extends $dara.
   transport?: string;
   /**
    * @remarks
-   * The service address of the MCP Server.
+   * The service URL of the MCP server.
    * 
    * @example
    * https://example.com/mcp/sse
@@ -58,12 +58,12 @@ export class ListMcpServersResponseBodyPagingInfoMcpServersConfig extends $dara.
 export class ListMcpServersResponseBodyPagingInfoMcpServers extends $dara.Model {
   /**
    * @remarks
-   * The connection configuration of the MCP Server.
+   * The connection configuration of the MCP server.
    */
   config?: ListMcpServersResponseBodyPagingInfoMcpServersConfig;
   /**
    * @remarks
-   * The creator ID.
+   * The ID of the creator.
    * 
    * @example
    * 805298765622151
@@ -71,7 +71,7 @@ export class ListMcpServersResponseBodyPagingInfoMcpServers extends $dara.Model 
   creatorId?: string;
   /**
    * @remarks
-   * The creation time, as a millisecond timestamp.****
+   * **The creation time (UNIX timestamp in milliseconds).**
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -81,7 +81,7 @@ export class ListMcpServersResponseBodyPagingInfoMcpServers extends $dara.Model 
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The last modified time, as a millisecond timestamp.****
+   * **The last modification time (UNIX timestamp in milliseconds).**
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -91,7 +91,7 @@ export class ListMcpServersResponseBodyPagingInfoMcpServers extends $dara.Model 
   gmtModifiedTime?: string;
   /**
    * @remarks
-   * The ID of the user who last modified the server.
+   * The ID of the last modifier.
    * 
    * @example
    * 123456
@@ -99,7 +99,7 @@ export class ListMcpServersResponseBodyPagingInfoMcpServers extends $dara.Model 
   modifierId?: string;
   /**
    * @remarks
-   * The name of the MCP Server.
+   * The name of the MCP server.
    * 
    * @example
    * my-mcp-server
@@ -107,7 +107,7 @@ export class ListMcpServersResponseBodyPagingInfoMcpServers extends $dara.Model 
   name?: string;
   /**
    * @remarks
-   * The visibility level.****
+   * **The visibility level.**
    * 
    * @example
    * TENANT
@@ -152,7 +152,7 @@ export class ListMcpServersResponseBodyPagingInfoMcpServers extends $dara.Model 
 export class ListMcpServersResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results returned on the current page.****
+   * **The maximum number of entries returned in this response.**
    * 
    * @example
    * 100
@@ -160,12 +160,12 @@ export class ListMcpServersResponseBodyPagingInfo extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A list of MCP Server objects.
+   * The list of MCP servers.
    */
   mcpServers?: ListMcpServersResponseBodyPagingInfoMcpServers[];
   /**
    * @remarks
-   * The token for the next page of results. A null value indicates that all results have been returned.****
+   * **The token for the next page. An empty value indicates that the last page has been reached.**
    * 
    * @example
    * 2
@@ -173,7 +173,7 @@ export class ListMcpServersResponseBodyPagingInfo extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The total count of entries that match the filter criteria.
+   * The total number of entries that meet the filter conditions.
    * 
    * @example
    * 100
@@ -212,7 +212,7 @@ export class ListMcpServersResponseBodyPagingInfo extends $dara.Model {
 export class ListMcpServersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paging information.
+   * The pagination information.
    */
   pagingInfo?: ListMcpServersResponseBodyPagingInfo;
   /**

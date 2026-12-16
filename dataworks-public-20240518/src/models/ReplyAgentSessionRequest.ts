@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReplyAgentSessionRequestParamsOutcome extends $dara.Model {
   /**
    * @remarks
-   * Required and cannot be empty when Outcome is selected. It takes the optionId of the actual option in the options of the current event (when submitting an answer, the option with kind=allow_once is usually selected). Omit this parameter when Outcome is cancelled.
+   * Required and cannot be empty when Outcome is selected. Set this parameter to the optionId of the actual option in the options of the current event. When submitting an answer, the option with kind=allow_once is usually selected. Omit this parameter when Outcome is cancelled.
    * 
    * @example
    * option-from-event
@@ -13,7 +13,9 @@ export class ReplyAgentSessionRequestParamsOutcome extends $dara.Model {
   optionId?: string;
   /**
    * @remarks
-   * The processing type. selected indicates that an option is selected, and cancelled indicates that the user explicitly cancels the interaction.
+   * The processing type. Valid values:
+   * - selected: An option is selected.
+   * - cancelled: The user explicitly cancels the interaction.
    * 
    * This parameter is required.
    * 
@@ -47,7 +49,7 @@ export class ReplyAgentSessionRequestParamsOutcome extends $dara.Model {
 export class ReplyAgentSessionRequestParams extends $dara.Model {
   /**
    * @remarks
-   * The answers to ask_user_question. The key is a 0-based string index of the question, and the value is the answer text. Fill in each question one by one for multiple questions. Omit this parameter for general tool authorization or cancellation.
+   * The answers to `ask_user_question`. The key is a 0-based string index of the question, and the value is the answer text. Fill in each question one by one for multiple questions. Omit this parameter for common tool authorization or cancellation.
    * 
    * @example
    * {"0":"lakehouse_uat"}
@@ -55,14 +57,14 @@ export class ReplyAgentSessionRequestParams extends $dara.Model {
   answers?: { [key: string]: string };
   /**
    * @remarks
-   * The processing result of the user for the current interaction.
+   * The user processing result for the current interaction.
    * 
    * This parameter is required.
    */
   outcome?: ReplyAgentSessionRequestParamsOutcome;
   /**
    * @remarks
-   * The identifier of the current permission_request. It is obtained from _qwen/notify.params.data.requestId of the original SSE, and is not ToolCallId, HTTP RequestId, or the current JSON-RPC Id. It cannot be . or ..
+   * The ID of the current permission_request. Obtain this value from `_qwen/notify.params.data.requestId` of the original SSE. It is not ToolCallId, HTTP RequestId, or the current JSON-RPC Id. It cannot be `.` or `..`.
    * 
    * This parameter is required.
    * 
@@ -72,7 +74,7 @@ export class ReplyAgentSessionRequestParams extends $dara.Model {
   permissionRequestId?: string;
   /**
    * @remarks
-   * The LSP session ID. Use the SessionId returned when creating the session, not the internal session ID of the daemon.
+   * The LSP session ID. Use the SessionId returned when the session is created. It is not the internal session ID of the daemon.
    * 
    * This parameter is required.
    * 
@@ -116,7 +118,7 @@ export class ReplyAgentSessionRequestParams extends $dara.Model {
 export class ReplyAgentSessionRequest extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC correlation ID for the current reply request. It is returned as-is in the response and is different from PermissionRequestId.
+   * The JSON-RPC correlation ID for this reply request. It is returned as-is in the response and is different from PermissionRequestId.
    * 
    * This parameter is required.
    * 

@@ -6,10 +6,8 @@ export class GetParameterResponseBodyParameterProperties extends $dara.Model {
   /**
    * @remarks
    * The project environment. Valid values:
-   * 
-   * - `Prod`: production.
-   * 
-   * - `Dev`: development.
+   * - Prod: production
+   * - Dev: development
    * 
    * @example
    * Prod
@@ -49,7 +47,7 @@ export class GetParameterResponseBodyParameterProperties extends $dara.Model {
 export class GetParameterResponseBodyParameter extends $dara.Model {
   /**
    * @remarks
-   * The time when the parameter was created.
+   * The time when the parameter was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1640000000000
@@ -57,7 +55,7 @@ export class GetParameterResponseBodyParameter extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The creator of the parameter.
+   * The user who created the parameter.
    * 
    * @example
    * 123456789
@@ -68,7 +66,7 @@ export class GetParameterResponseBodyParameter extends $dara.Model {
    * The description of the parameter.
    * 
    * @example
-   * This is a test parameter.
+   * This is a test parameter
    */
   description?: string;
   /**
@@ -81,7 +79,7 @@ export class GetParameterResponseBodyParameter extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The time when the parameter was last modified.
+   * The time when the parameter settings of this version were updated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1640000000000
@@ -89,7 +87,7 @@ export class GetParameterResponseBodyParameter extends $dara.Model {
   modifyTime?: number;
   /**
    * @remarks
-   * The modifier of the parameter.
+   * The user who last updated the parameter.
    * 
    * @example
    * 123456789
@@ -121,7 +119,7 @@ export class GetParameterResponseBodyParameter extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The value configurations of the parameter.
+   * The parameter value configuration.
    */
   properties?: GetParameterResponseBodyParameterProperties[];
   /**
@@ -135,12 +133,9 @@ export class GetParameterResponseBodyParameter extends $dara.Model {
   /**
    * @remarks
    * The type of the parameter. Valid values:
-   * 
-   * - `PlainConstant`: a constant in plaintext.
-   * 
-   * - `SecretConstant`: a constant in ciphertext.
-   * 
-   * - `Variable`: a variable.
+   * - PlainConstant: plaintext constant
+   * - SecretConstant: ciphertext constant
+   * - Variable: variable
    * 
    * @example
    * PlainConstant
@@ -148,7 +143,7 @@ export class GetParameterResponseBodyParameter extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The version of the parameter.
+   * The current version number of the parameter.
    * 
    * @example
    * 1
@@ -210,7 +205,7 @@ export class GetParameterResponseBody extends $dara.Model {
   parameter?: GetParameterResponseBodyParameter;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 6A6CBE87-9F91-1323-B680-E7A7065XXXXX

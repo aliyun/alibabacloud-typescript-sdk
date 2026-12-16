@@ -13,7 +13,7 @@ export class CreateKnowledgeSourceShrinkRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The data source configuration. This parameter is required when Type is set to DATA_SOURCE.
+   * The data source configuration. Required when Type is set to DATA_SOURCE.
    */
   dataSourceShrink?: string;
   /**
@@ -26,7 +26,7 @@ export class CreateKnowledgeSourceShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The document configuration. This parameter is required when Type is set to DOCUMENT.
+   * The document configuration. Required when Type is set to DOCUMENT.
    */
   documentShrink?: string;
   /**
@@ -51,12 +51,12 @@ export class CreateKnowledgeSourceShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The project configuration. This parameter is required when Type is set to PROJECT.
+   * The project configuration. Required when Type is set to PROJECT.
    */
   projectShrink?: string;
   /**
    * @remarks
-   * The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
+   * The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
    * 
    * This parameter is required.
    * 

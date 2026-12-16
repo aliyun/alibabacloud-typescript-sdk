@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListKnowledgePointsResponseBodyDataKnowledgePoints extends $dara.Model {
   /**
    * @remarks
-   * The read identifier of the current knowledge point. For GRAPH, it is the ID of the local graph entry node. For WIKI, it is the page ID. For KNOWLEDGE_CONTENT, it is the content ID. Use this value as is in the GetKnowledgePoint operation without parsing or concatenation.
+   * The read identifier of the current knowledge point. For GRAPH, it is the ID of the local graph entry node. For WIKI, it is the page ID. For KNOWLEDGE_CONTENT, it is the content ID. Use this value as is in GetKnowledgePoint without parsing or concatenation.
    * 
    * @example
    * node-sales
@@ -21,26 +21,23 @@ export class ListKnowledgePointsResponseBodyDataKnowledgePoints extends $dara.Mo
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The readable summary of the knowledge point. The summary is not guaranteed to contain the complete content. To obtain the details, call the GetKnowledgePoint operation.
+   * The readable summary of the knowledge point. The summary is not guaranteed to contain the complete content. To obtain the details, call GetKnowledgePoint.
    * 
    * @example
-   * Sales metrics and their associated order tables
+   * The sales amount metric and its associated order table.
    */
   summary?: string;
   /**
    * @remarks
-   * The readable title of the knowledge point. For GRAPH, the name of the entry node is used.
+   * The readable title of the knowledge point. For GRAPH, the entry node name is used.
    * 
    * @example
-   * Sales
+   * Sales amount
    */
   title?: string;
   /**
    * @remarks
-   * The read category of the knowledge point. Valid values:
-   * - GRAPH: local graph.
-   * - WIKI: topic page.
-   * - KNOWLEDGE_CONTENT: knowledge content.
+   * The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
    * 
    * @example
    * GRAPH
@@ -78,12 +75,12 @@ export class ListKnowledgePointsResponseBodyDataKnowledgePoints extends $dara.Mo
 export class ListKnowledgePointsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The summaries of the knowledge points that the current caller has permission to read on the current page. The KnowledgeBaseId, Type, and Id of each item can be directly used in the GetKnowledgePoint operation.
+   * The summaries of the knowledge points that the caller has permission to read on the current page. You can use the KnowledgeBaseId, Type, and Id of each item directly in GetKnowledgePoint.
    */
   knowledgePoints?: ListKnowledgePointsResponseBodyDataKnowledgePoints[];
   /**
    * @remarks
-   * The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value returned in the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates that no more data is available. If the current page is empty but the cursor is not empty, continue querying.
+   * The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value from the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates the end of the list. If the current page is empty but the cursor is not empty, continue querying.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ
@@ -118,7 +115,7 @@ export class ListKnowledgePointsResponseBodyData extends $dara.Model {
 export class ListKnowledgePointsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+   * The business error code. This field may be omitted on success. Failures follow the standard error response format.
    * 
    * @example
    * InvalidParameter
@@ -139,7 +136,7 @@ export class ListKnowledgePointsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+   * The human-readable description of the business error. This field may be omitted on success. Include `RequestId` when troubleshooting a failure.
    * 
    * @example
    * The request parameters are invalid.
@@ -147,7 +144,7 @@ export class ListKnowledgePointsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request. You can use the ID to troubleshoot issues.
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

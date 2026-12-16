@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSnapshotsRequest extends $dara.Model {
   /**
    * @remarks
-   * The namespace (project space projectId or personal space baseId).
+   * The namespace (project workspace ID).
    * 
    * This parameter is required.
    * 

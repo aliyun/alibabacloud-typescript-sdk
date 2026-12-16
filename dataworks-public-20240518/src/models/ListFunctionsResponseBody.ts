@@ -105,9 +105,9 @@ export class ListFunctionsResponseBodyPagingInfoFunctionsScriptRuntime extends $
 export class ListFunctionsResponseBodyPagingInfoFunctionsScript extends $dara.Model {
   /**
    * @remarks
-   * The script ID.
+   * The ID of the script.
    * 
-   * >Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK**. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.
+   * >Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
    * 
    * @example
    * 652567824470354XXXX
@@ -115,7 +115,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctionsScript extends $dara.Mo
   id?: string;
   /**
    * @remarks
-   * The script path.
+   * The path of the script.
    * 
    * @example
    * XXX/OpenAPI/function/function_name
@@ -157,7 +157,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctionsScript extends $dara.Mo
 export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   /**
    * @remarks
-   * The list of resource files for the ARM cluster.
+   * The list of ARM cluster resource files.
    * 
    * @example
    * xxx.jar,yyy.jar
@@ -165,7 +165,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   armResource?: string;
   /**
    * @remarks
-   * The fully qualified class name of the UDF function.
+   * The fully qualified class name of the UDF.
    * 
    * @example
    * com.demo.Main
@@ -173,7 +173,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   className?: string;
   /**
    * @remarks
-   * The command description.
+   * The description of the command.
    * 
    * @example
    * testUdf(xx,yy)
@@ -181,7 +181,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   commandDescription?: string;
   /**
    * @remarks
-   * The timestamp when the UDF function was created.
+   * The timestamp when the UDF was created.
    * 
    * @example
    * 1655953028000
@@ -189,12 +189,12 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The data source information of the UDF function.
+   * The data source information of the UDF.
    */
   dataSource?: ListFunctionsResponseBodyPagingInfoFunctionsDataSource;
   /**
    * @remarks
-   * The database name. This field is used only when the function type is EMR Function.
+   * The name of the database. This parameter is used only when the function type is EMR Function.
    * 
    * @example
    * EMR_lake
@@ -210,15 +210,15 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The embedded function code content.
+   * The content of the embedded function code.
    * 
    * @example
-   * print(\\"hello,world!\\")
+   * print(\"hello,world!\")
    */
   embeddedCode?: string;
   /**
    * @remarks
-   * The embedded code type.
+   * The type of the embedded code.
    * 
    * Valid values:
    * 
@@ -234,11 +234,11 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   embeddedCodeType?: string;
   /**
    * @remarks
-   * The embedded resource type.
+   * The type of the embedded resource.
    * 
    * Valid values:
    * 
-   * - File: common resource file
+   * - File: regular resource file
    * - Embedded: embedded resource
    * 
    * @example
@@ -247,7 +247,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   embeddedResourceType?: string;
   /**
    * @remarks
-   * The example description.
+   * The description of the example.
    * 
    * @example
    * Example description >>> select tsetUdf(xx,yy);
@@ -256,7 +256,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   exampleDescription?: string;
   /**
    * @remarks
-   * The implementation code of the function. The list of resource files.
+   * The implementation code of the function and the list of resource files.
    * 
    * @example
    * xxx.jar,yyy.jar
@@ -264,9 +264,9 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   fileResource?: string;
   /**
    * @remarks
-   * The unique identifier of the UDF function.
+   * The unique identifier of the UDF.
    * 
-   * >Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK**. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.
+   * >Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
    * 
    * @example
    * 580667964888595XXXX
@@ -274,9 +274,9 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The modification time.
+   * The time when the UDF was updated.
    * 
-   * The value is a 13-digit number, such as `1655953028000`.
+   * The value is a 13-digit timestamp, such as `1655953028000`.
    * 
    * @example
    * 1655953028000
@@ -284,7 +284,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   modifyTime?: number;
   /**
    * @remarks
-   * The name of the UDF function.
+   * The name of the UDF.
    * 
    * @example
    * Function name
@@ -292,7 +292,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The owner of the UDF function.
+   * The owner of the UDF.
    * 
    * @example
    * 110755000425XXXX
@@ -300,7 +300,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The parameter description.
+   * The description of the parameters.
    * 
    * @example
    * xx: parameter information XXX
@@ -309,7 +309,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   parameterDescription?: string;
   /**
    * @remarks
-   * The ID of the project to which the UDF function belongs.
+   * The ID of the project to which the UDF belongs.
    * 
    * @example
    * 307XXX
@@ -317,7 +317,7 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The return value description.
+   * The description of the return value.
    * 
    * @example
    * The return value is a string.
@@ -325,26 +325,26 @@ export class ListFunctionsResponseBodyPagingInfoFunctions extends $dara.Model {
   returnValueDescription?: string;
   /**
    * @remarks
-   * The runtime resource group information.
+   * The information about the runtime resource group.
    */
   runtimeResource?: ListFunctionsResponseBodyPagingInfoFunctionsRuntimeResource;
   /**
    * @remarks
-   * The script information of the UDF function.
+   * The script information of the UDF.
    */
   script?: ListFunctionsResponseBodyPagingInfoFunctionsScript;
   /**
    * @remarks
-   * The type of the UDF function.
+   * The type of the UDF.
    * 
    * Valid values:
    * 
-   * - Math: mathematical operation function
+   * - Math: mathematical operation functions
    * - Aggregate: aggregate functions
-   * - String: character string processing function
-   * - Date: date function
-   * - Analytic: window function
-   * - Other: other function
+   * - String: string processing functions
+   * - Date: date functions
+   * - Analytic: window functions
+   * - Other: other functions
    * 
    * @example
    * Math
@@ -430,7 +430,7 @@ export class ListFunctionsResponseBodyPagingInfo extends $dara.Model {
   functions?: ListFunctionsResponseBodyPagingInfoFunctions[];
   /**
    * @remarks
-   * The page number of the returned data. Used for pagination.
+   * The page number of the returned data.
    * 
    * @example
    * 1
@@ -438,7 +438,7 @@ export class ListFunctionsResponseBodyPagingInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries returned per page.
    * 
    * @example
    * 10
@@ -490,7 +490,7 @@ export class ListFunctionsResponseBody extends $dara.Model {
   pagingInfo?: ListFunctionsResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID. Used for troubleshooting when an error occurs.
+   * The request ID. You can use this ID to troubleshoot errors.
    * 
    * @example
    * 89FB2BF0-EB00-5D03-9C34-05931001XXXX

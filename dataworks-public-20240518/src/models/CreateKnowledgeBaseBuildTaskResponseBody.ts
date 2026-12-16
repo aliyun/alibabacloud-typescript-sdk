@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKnowledgeBaseBuildTaskResponseBodyDataInputEntities extends $dara.Model {
   /**
    * @remarks
-   * The metadata entity ID returned by Data Map. The client must pass this value as is and must not concatenate database, schema, or table identifiers.
+   * The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.
    * 
    * @example
    * maxcompute-table:::project_name:schema_name:table_name
@@ -13,7 +13,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyDataInputEntities extends $
   entityId?: string;
   /**
    * @remarks
-   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
+   * The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this value by using the Data Map identity. The presence of an enumerated value does not guarantee that all engines support it.
    * 
    * @example
    * TABLE
@@ -45,17 +45,17 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyDataInputEntities extends $
 export class CreateKnowledgeBaseBuildTaskResponseBodyDataInput extends $dara.Model {
   /**
    * @remarks
-   * The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The list cannot be empty and must contain unique values.
+   * The Data Map entities, such as databases, schemas, and tables, selected for data asset-scoped building. The list cannot be empty and must contain unique values.
    */
   entities?: CreateKnowledgeBaseBuildTaskResponseBodyDataInputEntities[];
   /**
    * @remarks
-   * Required when building from document objects in the current knowledge base. The list cannot be empty and must contain unique values. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.
+   * The IDs of the knowledge objects. This parameter is required, cannot be empty, and must contain unique values when building from document objects in the current knowledge base. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.
    */
   knowledgeObjectIds?: string[];
   /**
    * @remarks
-   * The IDs of the DataWorks workspaces selected for workspace-scoped builds. The list cannot be empty and must contain unique values.
+   * The IDs of the DataWorks workspaces selected for workspace-scoped building. The list cannot be empty and must contain unique values.
    */
   projectIds?: number[];
   /**
@@ -115,7 +115,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyDataInput extends $dara.Mod
 export class CreateKnowledgeBaseBuildTaskResponseBodyDataRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The actual valid value is returned in read operations.
+   * The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
    * 
    * @example
    * 4
@@ -123,7 +123,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyDataRuntimeResource extends
   cu?: number;
   /**
    * @remarks
-   * The ID of the DataWorks resource group used by the actual Builder nodes. The server validates that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
+   * The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
    * 
    * @example
    * rg-001
@@ -155,7 +155,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyDataRuntimeResource extends
 export class CreateKnowledgeBaseBuildTaskResponseBodyDataTrigger extends $dara.Model {
   /**
    * @remarks
-   * The DataWorks scheduling cron expression. This parameter is provided only when the mode is set to PERIODIC.
+   * The cron expression for DataWorks scheduling. This parameter is only provided when the trigger mode is PERIODIC.
    * 
    * @example
    * 0 0 2 * * ?
@@ -163,12 +163,12 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyDataTrigger extends $dara.M
   cron?: string;
   /**
    * @remarks
-   * Specifies whether to enable or disable automatic periodic triggering. This parameter is provided only when the mode is set to PERIODIC and does not indicate the instance status.
+   * Specifies whether to enable or disable automatic periodic triggering. This parameter is only provided when the trigger mode is PERIODIC and does not indicate the instance status.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.
+   * The trigger mode. Valid values: `MANUAL` and `PERIODIC`. Manual tasks do not create instances automatically.
    * 
    * @example
    * MANUAL
@@ -202,7 +202,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyDataTrigger extends $dara.M
 export class CreateKnowledgeBaseBuildTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The language of the content for this task. This parameter is optional and is explicitly selected when the task is created.
+   * The content language selected when the task was created. This field is optional.
    * 
    * @example
    * zh-CN
@@ -210,7 +210,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyData extends $dara.Model {
   contentLocale?: string;
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200000000
@@ -231,7 +231,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyData extends $dara.Model {
   input?: CreateKnowledgeBaseBuildTaskResponseBodyDataInput;
   /**
    * @remarks
-   * The ID of the knowledge base to which the task belongs.
+   * The ID of the knowledge base that the task belongs to.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -247,7 +247,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyData extends $dara.Model {
   llmModel?: string;
   /**
    * @remarks
-   * The time when the definition was last modified.
+   * The time when the definition was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200300000
@@ -263,7 +263,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the DataWorks workspace where the task runs. This is different from the build asset scope specified by Input.ProjectIds.
+   * The ID of the DataWorks workspace where the task runs. This is different from the building asset scope specified by Input.ProjectIds.
    * 
    * @example
    * 67890
@@ -289,7 +289,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyData extends $dara.Model {
   trigger?: CreateKnowledgeBaseBuildTaskResponseBodyDataTrigger;
   /**
    * @remarks
-   * The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. SEMANTIC_MODEL is used only for YAML imports.
+   * The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. SEMANTIC_MODEL is only used for YAML import.
    * 
    * @example
    * PROJECT_SPACE_BUILD
@@ -352,7 +352,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBodyData extends $dara.Model {
 export class CreateKnowledgeBaseBuildTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code, which is used to determine the error type when the request fails.
+   * The business error code. You can use this code to determine the error type when the request fails.
    * 
    * @example
    * InvalidParameter
@@ -373,7 +373,7 @@ export class CreateKnowledgeBaseBuildTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used to troubleshoot issues.
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

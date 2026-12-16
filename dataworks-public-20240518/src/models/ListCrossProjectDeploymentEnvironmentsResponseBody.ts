@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCrossProjectDeploymentEnvironmentsResponseBodyDataDeploymentEnvironments extends $dara.Model {
   /**
    * @remarks
-   * The cross-workspace deployment environment ID.
+   * The ID of the cross-workspace deployment environment.
    * 
    * @example
    * 101
@@ -13,7 +13,7 @@ export class ListCrossProjectDeploymentEnvironmentsResponseBodyDataDeploymentEnv
   deploymentEnvironmentId?: number;
   /**
    * @remarks
-   * The environment name.
+   * The name of the environment.
    * 
    * @example
    * environment-101
@@ -21,7 +21,7 @@ export class ListCrossProjectDeploymentEnvironmentsResponseBodyDataDeploymentEnv
   name?: string;
   /**
    * @remarks
-   * The source project workspace ID.
+   * The ID of the source workspace.
    * 
    * @example
    * 10
@@ -29,7 +29,7 @@ export class ListCrossProjectDeploymentEnvironmentsResponseBodyDataDeploymentEnv
   sourceProjectId?: number;
   /**
    * @remarks
-   * The environment status.
+   * The status of the environment.
    * 
    * @example
    * Enabled
@@ -37,7 +37,7 @@ export class ListCrossProjectDeploymentEnvironmentsResponseBodyDataDeploymentEnv
   status?: string;
   /**
    * @remarks
-   * The target project workspace ID.
+   * The ID of the target workspace.
    * 
    * @example
    * 20
@@ -45,7 +45,7 @@ export class ListCrossProjectDeploymentEnvironmentsResponseBodyDataDeploymentEnv
   targetProjectId?: number;
   /**
    * @remarks
-   * The target project workspace name.
+   * The name of the target workspace.
    * 
    * @example
    * target
@@ -85,7 +85,7 @@ export class ListCrossProjectDeploymentEnvironmentsResponseBodyDataDeploymentEnv
 export class ListCrossProjectDeploymentEnvironmentsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of enabled cross-workspace deployment environments in the source project.
+   * The list of enabled cross-workspace deployment environments in the source workspace.
    * 
    * @example
    * [{"DeploymentEnvironmentId":101,"Name":"environment-101","SourceProjectId":10,"TargetProjectId":20,"TargetProjectName":"target","Status":"Enabled"}]
@@ -101,7 +101,7 @@ export class ListCrossProjectDeploymentEnvironmentsResponseBodyData extends $dar
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of items per page.
    * 
    * @example
    * 10
@@ -158,7 +158,7 @@ export class ListCrossProjectDeploymentEnvironmentsResponseBodyData extends $dar
 export class ListCrossProjectDeploymentEnvironmentsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business response.
+   * The response data.
    * 
    * @example
    * {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PageNumber":1,"PageSize":10,"TotalCount":1,"DeploymentEnvironments":[{"DeploymentEnvironmentId":101,"Name":"environment-101","SourceProjectId":10,"TargetProjectId":20,"TargetProjectName":"target","Status":"Enabled"}]}
@@ -166,7 +166,7 @@ export class ListCrossProjectDeploymentEnvironmentsResponseBody extends $dara.Mo
   data?: ListCrossProjectDeploymentEnvironmentsResponseBodyData;
   /**
    * @remarks
-   * The request ID, which is used to locate and troubleshoot this API call.
+   * The request ID used to locate and troubleshoot this API call.
    * 
    * @example
    * 735894D1-D5E5-50B8-8A6D-041C90A98B23
@@ -174,7 +174,7 @@ export class ListCrossProjectDeploymentEnvironmentsResponseBody extends $dara.Mo
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

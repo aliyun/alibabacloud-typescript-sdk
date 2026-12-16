@@ -66,7 +66,7 @@ export class ListResourceGroupsShrinkRequest extends $dara.Model {
   resourceGroupTypesShrink?: string;
   /**
    * @remarks
-   * The fields by which to sort the results. You can sort the results by fields such as scheduled time and start time. The format is \\"Sort field+Sort order (Desc/Asc)\\". Asc can be omitted. Valid values for the sort field:
+   * The fields by which to sort the results. You can sort the results by fields such as scheduled time and start time. The format is \"Sort field+Sort order (Desc/Asc)\". Asc can be omitted. Valid values for the sort field:
    * 
    * - Id (Desc/Asc): The ID of the resource group.
    * - Name (Desc/Asc): The name of the resource group.

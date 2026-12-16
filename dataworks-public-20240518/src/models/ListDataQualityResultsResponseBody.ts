@@ -76,10 +76,10 @@ export class ListDataQualityResultsResponseBodyPagingInfoDataQualityResultsRuleC
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
-   * - \\<
-   * - \\<=
+   * - \>
+   * - \>=
+   * - \<
+   * - \<=
    * - !=
    * - =
    * 
@@ -140,10 +140,10 @@ export class ListDataQualityResultsResponseBodyPagingInfoDataQualityResultsRuleC
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
-   * - \\<
-   * - \\<=
+   * - \>
+   * - \>=
+   * - \<
+   * - \<=
    * - !=
    * - =
    * 
@@ -204,10 +204,10 @@ export class ListDataQualityResultsResponseBodyPagingInfoDataQualityResultsRuleC
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
-   * - \\<
-   * - \\<=
+   * - \>
+   * - \>=
+   * - \<
+   * - \<=
    * - !=
    * - =
    * 

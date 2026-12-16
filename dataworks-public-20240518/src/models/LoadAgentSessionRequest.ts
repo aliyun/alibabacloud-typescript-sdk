@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class LoadAgentSessionRequestParamsMeta extends $dara.Model {
   /**
    * @remarks
-   * Pulls the subsequent SSE output from the specified position in a resumable transfer scenario.
+   * The offset from which to retrieve subsequent SSE output when resuming an interrupted stream.
    * 
    * @example
    * 10000
@@ -13,7 +13,7 @@ export class LoadAgentSessionRequestParamsMeta extends $dara.Model {
   beginLogOffset?: number;
   /**
    * @remarks
-   * Specifies whether this is a resumable transfer scenario. In scenarios where the SSE stream is unstable, such as network instability that causes the SSE connection to drop midway, you can use this flag to pull the SSE response data again from the breakpoint.
+   * Specifies whether to resume an interrupted SSE stream. For example, if an unstable network connection interrupts the stream, use this flag to retrieve the remaining data from the saved offset.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class LoadAgentSessionRequestParamsMeta extends $dara.Model {
 export class LoadAgentSessionRequestParams extends $dara.Model {
   /**
    * @remarks
-   * The ACP extension parameters of DataWorks.
+   * The ACP extension parameters for DataWorks.
    */
   meta?: LoadAgentSessionRequestParamsMeta;
   /**
@@ -85,7 +85,7 @@ export class LoadAgentSessionRequestParams extends $dara.Model {
 export class LoadAgentSessionRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID passed by the requester. The value is returned as is.
+   * The ID provided by the requester, which is echoed back as is.
    * 
    * @example
    * 4as3dasf654a
@@ -93,7 +93,7 @@ export class LoadAgentSessionRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The JSON-RPC version. The value is fixed to 2.0.
+   * The JSON-RPC version. The value is always `2.0`.
    * 
    * @example
    * 2.0

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKnowledgeObjectUploadResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The expiration time of the UploadUrl, represented as a UNIX timestamp in milliseconds. The maximum validity period is 30 minutes, subject to the upper limit of the OSS signature configuration and the remaining time of the session. This field prevails.
+   * The expiration time of the upload URL, represented as a UNIX timestamp in milliseconds. The maximum validity period is 30 minutes, subject to the upper limit of the OSS signature configuration and the remaining session time. Use the value of this field as the actual expiration time.
    * 
    * @example
    * 1792456200000
@@ -68,7 +68,7 @@ export class CreateKnowledgeObjectUploadResponseBodyData extends $dara.Model {
 export class CreateKnowledgeObjectUploadResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code, which is used to determine the error type when the request fails.
+   * The business error code. You can use this code to determine the error type when the request fails.
    * 
    * @example
    * InvalidParameter
@@ -89,7 +89,7 @@ export class CreateKnowledgeObjectUploadResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used to troubleshoot issues.
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

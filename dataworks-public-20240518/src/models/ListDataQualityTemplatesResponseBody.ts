@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates extends $dara.Model {
   /**
    * @remarks
-   * The time when the data quality rule template was created.
+   * The time when the rule template was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1729816478147
@@ -13,7 +13,7 @@ export class ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates ex
   createTime?: number;
   /**
    * @remarks
-   * The user who created the data quality rule template.
+   * The creator of the data quality rule template.
    * 
    * @example
    * 7892346529452
@@ -29,7 +29,7 @@ export class ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates ex
   id?: string;
   /**
    * @remarks
-   * The time when the data quality rule template was last updated.
+   * The time when the rule template was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1729816478147
@@ -61,16 +61,12 @@ export class ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates ex
   projectId?: number;
   /**
    * @remarks
-   * The specific configuration of the data quality rule template. For more information, see [Data quality Spec configuration](https://help.aliyun.com/document_detail/2963394.html).
+   * The specific configurations of the data quality rule template. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
    * 
    * @example
-   * {
-   *     "assertion": "anomaly detection fro id_not_null_cnt",
-   *     "id_not_null_cnt": {
-   *         "query": "SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \\"$[yyyymmdd-1]\\";"
-   *     },
-   *     "identity": "819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a"
-   * }
+   * name: Order table row count check
+   * catalog: Data quality/Completeness
+   * assertion: "row_count > 0"
    */
   spec?: string;
   static names(): { [key: string]: string } {
@@ -111,7 +107,7 @@ export class ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates ex
 export class ListDataQualityTemplatesResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The list of rule templates.
+   * The rule templates.
    */
   dataQualityTemplates?: ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates[];
   /**
@@ -124,7 +120,7 @@ export class ListDataQualityTemplatesResponseBodyPageInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The maximum number of entries returned per page.
    * 
    * @example
    * 20
@@ -132,7 +128,7 @@ export class ListDataQualityTemplatesResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of data quality rule templates that meet the query conditions.
    * 
    * @example
    * 10
@@ -171,7 +167,7 @@ export class ListDataQualityTemplatesResponseBodyPageInfo extends $dara.Model {
 export class ListDataQualityTemplatesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paging query result of data quality rule templates.
+   * The paginated results for data quality rule templates.
    */
   pageInfo?: ListDataQualityTemplatesResponseBodyPageInfo;
   /**

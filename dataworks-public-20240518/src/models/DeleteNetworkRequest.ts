@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteNetworkRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the network resource to delete.
+   * The ID of the network resource to be deleted.
    * 
    * This parameter is required.
    * 

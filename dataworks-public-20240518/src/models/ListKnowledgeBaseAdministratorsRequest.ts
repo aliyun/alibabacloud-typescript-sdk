@@ -23,7 +23,7 @@ export class ListKnowledgeBaseAdministratorsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The cursor returned from the previous page. Do not specify this parameter for the first request.
+   * The pagination token returned from the previous page. Do not specify this parameter for the first request.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ

@@ -64,8 +64,8 @@ export class GetDataQualityEvaluationTaskInstanceResponseBodyDataQualityEvaluati
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -120,8 +120,8 @@ export class GetDataQualityEvaluationTaskInstanceResponseBodyDataQualityEvaluati
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -176,8 +176,8 @@ export class GetDataQualityEvaluationTaskInstanceResponseBodyDataQualityEvaluati
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=

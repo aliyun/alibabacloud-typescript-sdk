@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateResourceFileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the file after successful creation.
+   * The ID of the file after it is created.
    * 
    * @example
    * 1000001
@@ -13,7 +13,7 @@ export class CreateResourceFileResponseBody extends $dara.Model {
   data?: number;
   /**
    * @remarks
-   * The unique ID of this request. If an error occurs, you can use this ID to troubleshoot the issue.
+   * The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.
    * 
    * @example
    * 0000-ABCD-EFG

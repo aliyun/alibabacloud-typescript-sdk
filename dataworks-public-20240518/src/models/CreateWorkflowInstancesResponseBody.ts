@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateWorkflowInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The operation ID. You can use this field to query the result of the creation operation by calling the GetCreateWorkflowInstancesResult operation.
+   * The ID of the asynchronous creation operation. Pass this ID as the `OperationId` parameter to [GetCreateWorkflowInstancesResult](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetCreateWorkflowInstancesResult) to query the creation result.
    * 
    * @example
    * e15ad21c-b0e9-4792-8f55-b037xxxxxxxx
@@ -13,7 +13,7 @@ export class CreateWorkflowInstancesResponseBody extends $dara.Model {
   operationId?: string;
   /**
    * @remarks
-   * The request ID. You can use this ID to locate logs and troubleshoot issues.
+   * The request ID, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A17XXXX

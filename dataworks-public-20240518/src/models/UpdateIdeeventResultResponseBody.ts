@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateIDEEventResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the request, which is used for subsequent error troubleshooting.
+   * The unique identifier of the request. This identifier is used for troubleshooting.
    * 
    * @example
    * 8abcb91f-d266-4073-b907-2ed670378ed1

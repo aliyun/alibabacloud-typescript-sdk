@@ -8,7 +8,7 @@ export class ListComputeResourcesResponseBodyPagingInfoComputeResourcesComputeRe
    * The category of the added compute resource. Different types have different subtypes with corresponding parameter constraints. Examples: InstanceMode: The instance mode. UrlMode: The connection string mode.
    * 
    * @example
-   * {\\n    \\"clusterIdentifier\\": \\"c-da123456\\",\\n    \\"database\\": \\"testdb\\",\\n    \\"loginMode\\":\\"Anonymous\\",\\n    \\"defaultFS\\":\\"127.0.0.1\\",\\n    \\"envType\\": \\"Prod\\"\\n}
+   * {\n    \"clusterIdentifier\": \"c-da123456\",\n    \"database\": \"testdb\",\n    \"loginMode\":\"Anonymous\",\n    \"defaultFS\":\"127.0.0.1\",\n    \"envType\": \"Prod\"\n}
    */
   connectionProperties?: any;
   /**

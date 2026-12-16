@@ -15,7 +15,7 @@ export class GetDIJobRequest extends $dara.Model {
   DIJobId?: number;
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the data integration synchronization task. You can obtain the ID from the `PagingInfo.DIJobs[].Id` parameter returned by the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation.
    * 
    * @example
    * 11588
@@ -23,7 +23,7 @@ export class GetDIJobRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The DataWorks workspace ID. You can call the ListProjects operation to obtain the workspace ID.
+   * The ID of the DataWorks workspace. You can call the ListProjects operation to obtain the workspace ID.
    * 
    * @example
    * 10000
@@ -31,7 +31,7 @@ export class GetDIJobRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * Specifies whether to return detailed configuration information, which includes TransformationRules, TableMappings, and JobSettings. Default value: true.
+   * Specifies whether to return detailed configuration information. The detailed configuration information includes TransformationRules, TableMappings, and JobSettings. Default value: true.
    * 
    * @example
    * true

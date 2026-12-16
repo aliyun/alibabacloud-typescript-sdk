@@ -43,7 +43,7 @@ export class CreateKnowledgeSourceRequestDocumentDingTalk extends $dara.Model {
   mcpKey?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   static names(): { [key: string]: string } {
@@ -91,7 +91,7 @@ export class CreateKnowledgeSourceRequestDocumentFeishu extends $dara.Model {
   appSecret?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   static names(): { [key: string]: string } {
@@ -141,7 +141,7 @@ export class CreateKnowledgeSourceRequestDocumentLark extends $dara.Model {
   appSecret?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   static names(): { [key: string]: string } {
@@ -233,7 +233,7 @@ export class CreateKnowledgeSourceRequestDocumentYuqueTeams extends $dara.Model 
   host?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   /**
@@ -305,7 +305,7 @@ export class CreateKnowledgeSourceRequestDocumentYuque extends $dara.Model {
 export class CreateKnowledgeSourceRequestDocument extends $dara.Model {
   /**
    * @remarks
-   * The type of the connector. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
+   * The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
    * 
    * @example
    * WECOM
@@ -433,7 +433,7 @@ export class CreateKnowledgeSourceRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The data source configuration. This parameter is required when Type is set to DATA_SOURCE.
+   * The data source configuration. Required when Type is set to DATA_SOURCE.
    */
   dataSource?: CreateKnowledgeSourceRequestDataSource;
   /**
@@ -446,7 +446,7 @@ export class CreateKnowledgeSourceRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The document configuration. This parameter is required when Type is set to DOCUMENT.
+   * The document configuration. Required when Type is set to DOCUMENT.
    */
   document?: CreateKnowledgeSourceRequestDocument;
   /**
@@ -471,12 +471,12 @@ export class CreateKnowledgeSourceRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The project configuration. This parameter is required when Type is set to PROJECT.
+   * The project configuration. Required when Type is set to PROJECT.
    */
   project?: CreateKnowledgeSourceRequestProject;
   /**
    * @remarks
-   * The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
+   * The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
    * 
    * This parameter is required.
    * 

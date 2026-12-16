@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateProcessDefinitionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the flow definition.
+   * The ID of the process definition.
    * 
    * @example
    * 1010543619

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SuccessInfoValue extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the operation is successful.
+   * Indicates whether the operation was successful.
    * 
    * @example
    * true

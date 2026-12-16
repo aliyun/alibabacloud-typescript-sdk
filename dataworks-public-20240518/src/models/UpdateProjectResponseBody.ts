@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateProjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The Request ID. Use this ID to troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * AFBB799F-8578-51C5-A766-E922EDB8XXXX

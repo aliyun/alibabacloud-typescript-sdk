@@ -10,7 +10,7 @@ export class CreateDataQualityAlertRuleShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+   * results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
    */
   condition?: string;
   /**
@@ -32,7 +32,7 @@ export class CreateDataQualityAlertRuleShrinkRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The target of the data quality monitoring alert rule.
+   * The monitoring target for the data quality alert rule.
    * 
    * This parameter is required.
    */

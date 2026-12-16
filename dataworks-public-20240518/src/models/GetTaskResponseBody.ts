@@ -36,14 +36,10 @@ export class GetTaskResponseBodyTaskDependencies extends $dara.Model {
   /**
    * @remarks
    * The dependency type. Valid values:
-   * 
-   * - CrossCycleDependsOnChildren: cross-cycle dependency on level-1 descendant nodes
-   * 
-   * - CrossCycleDependsOnSelf: cross-cycle dependency on the current node
-   * 
-   * - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
-   * 
-   * - Normal: same-cycle scheduling dependency
+   * - CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.
+   * - CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.
+   * - CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.
+   * - Normal: Same-cycle dependency.
    * 
    * @example
    * Normal
@@ -51,7 +47,7 @@ export class GetTaskResponseBodyTaskDependencies extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The identifier of the output of the ancestor task. This parameter is returned only if `same-cycle scheduling dependencies` and the node input are configured.
+   * The output identifier of the upstream task. This field is returned when the dependency type is `Normal` and the input content is specified.
    * 
    * @example
    * pre.odps_sql_demo_0
@@ -59,7 +55,7 @@ export class GetTaskResponseBodyTaskDependencies extends $dara.Model {
   upstreamOutput?: string;
   /**
    * @remarks
-   * The ID of the upstream task. This field is returned for cross-cycle dependencies on other nodes, or for same-cycle dependencies when input content is not configured. It is not returned in other cases.
+   * The ID of the upstream task. This field is returned when the dependency type is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not specified. This field is not returned in other cases.
    * 
    * @example
    * 1234
@@ -102,14 +98,10 @@ export class GetTaskResponseBodyTaskInputsVariables extends $dara.Model {
   /**
    * @remarks
    * The type. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Constant: constant
-   * - PassThrough: parameter node output
-   * - System: variable
-   * - NodeOutput: script output
+   * - Constant: Constant.
+   * - PassThrough: Parameter node output.
+   * - System: Variable.
+   * - NodeOutput: Script output.
    * 
    * @example
    * Constant
@@ -151,7 +143,7 @@ export class GetTaskResponseBodyTaskInputsVariables extends $dara.Model {
 export class GetTaskResponseBodyTaskInputs extends $dara.Model {
   /**
    * @remarks
-   * The variables.
+   * The list of variable definitions.
    */
   variables?: GetTaskResponseBodyTaskInputsVariables[];
   static names(): { [key: string]: string } {
@@ -181,7 +173,7 @@ export class GetTaskResponseBodyTaskInputs extends $dara.Model {
 export class GetTaskResponseBodyTaskOutputsTaskOutputs extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the output.
+   * The output identifier.
    * 
    * @example
    * pre.odps_sql_demo_0
@@ -220,14 +212,10 @@ export class GetTaskResponseBodyTaskOutputsVariables extends $dara.Model {
   /**
    * @remarks
    * The type. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Constant: constant
-   * - PassThrough: parameter node output
-   * - System: variable
-   * - NodeOutput: script output
+   * - Constant: Constant.
+   * - PassThrough: Parameter node output.
+   * - System: Variable.
+   * - NodeOutput: Script output.
    * 
    * @example
    * Constant
@@ -269,12 +257,12 @@ export class GetTaskResponseBodyTaskOutputsVariables extends $dara.Model {
 export class GetTaskResponseBodyTaskOutputs extends $dara.Model {
   /**
    * @remarks
-   * The task outputs.
+   * The list of task output definitions.
    */
   taskOutputs?: GetTaskResponseBodyTaskOutputsTaskOutputs[];
   /**
    * @remarks
-   * The variables.
+   * The list of variable definitions.
    */
   variables?: GetTaskResponseBodyTaskOutputsVariables[];
   static names(): { [key: string]: string } {
@@ -309,7 +297,7 @@ export class GetTaskResponseBodyTaskOutputs extends $dara.Model {
 export class GetTaskResponseBodyTaskRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The number of compute units (CUs) configured for task running.
+   * The compute unit (CU) consumption configured for task execution.
    * 
    * @example
    * 0.25
@@ -317,7 +305,7 @@ export class GetTaskResponseBodyTaskRuntimeResource extends $dara.Model {
   cu?: string;
   /**
    * @remarks
-   * The ID of the image configured for task running.
+   * The ID of the image configured for task execution.
    * 
    * @example
    * i-xxxxxx
@@ -325,7 +313,7 @@ export class GetTaskResponseBodyTaskRuntimeResource extends $dara.Model {
   image?: string;
   /**
    * @remarks
-   * The ID of the resource group for scheduling configured for task running.
+   * The identifier of the scheduling resource group configured for task execution.
    * 
    * @example
    * S_res_group_524258031846018_1684XXXXXXXXX
@@ -367,7 +355,7 @@ export class GetTaskResponseBodyTaskScript extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The script parameters.
+   * The list of script parameters.
    * 
    * @example
    * para1=$bizdate
@@ -429,7 +417,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasksDataSource extends $dara.Mod
 export class GetTaskResponseBodyTaskSubTasksSubTasksRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The number of CUs configured for task running.
+   * The compute unit (CU) consumption configured for task execution.
    * 
    * @example
    * 0.25
@@ -437,7 +425,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasksRuntimeResource extends $dar
   cu?: string;
   /**
    * @remarks
-   * The ID of the image configured for task running.
+   * The ID of the image configured for task execution.
    * 
    * @example
    * i-xxxxxx
@@ -445,7 +433,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasksRuntimeResource extends $dar
   image?: string;
   /**
    * @remarks
-   * The ID of the resource group for scheduling configured for task running.
+   * The identifier of the scheduling resource group configured for task execution.
    * 
    * @example
    * S_res_group_524258031846018_1684XXXXXXXXX
@@ -479,7 +467,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasksRuntimeResource extends $dar
 export class GetTaskResponseBodyTaskSubTasksSubTasksTrigger extends $dara.Model {
   /**
    * @remarks
-   * The CRON expression of the task. This parameter takes effect only if the Type parameter is set to Scheduler.
+   * The cron expression. This parameter takes effect only when Type is set to Scheduler.
    * 
    * @example
    * 00 00 00 * * ?
@@ -487,7 +475,9 @@ export class GetTaskResponseBodyTaskSubTasksSubTasksTrigger extends $dara.Model 
   cron?: string;
   /**
    * @remarks
-   * The end time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+   * The expiration time of the cycle trigger. This parameter takes effect only when Type is set to Scheduler.
+   * 
+   * The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
    * 
    * @example
    * 9999-01-01 00:00:00
@@ -495,14 +485,10 @@ export class GetTaskResponseBodyTaskSubTasksSubTasksTrigger extends $dara.Model 
   endTime?: string;
   /**
    * @remarks
-   * The running mode of the task after it is triggered. This parameter takes effect only if the Type parameter is set to Scheduler. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Pause: paused
-   * - Skip: dry run
-   * - Normal: normal operation
+   * The running mode when triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+   * - Pause: Paused.
+   * - Skip: Dry run.
+   * - Normal: Normal execution.
    * 
    * @example
    * Normal
@@ -510,7 +496,9 @@ export class GetTaskResponseBodyTaskSubTasksSubTasksTrigger extends $dara.Model 
   recurrence?: string;
   /**
    * @remarks
-   * The start time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+   * The time when periodic triggering starts. This parameter applies only when `Type` is set to `Scheduler`.
+   * 
+   * The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
    * 
    * @example
    * 1970-01-01 00:00:00
@@ -519,10 +507,8 @@ export class GetTaskResponseBodyTaskSubTasksSubTasksTrigger extends $dara.Model 
   /**
    * @remarks
    * The trigger type. Valid values:
-   * 
-   * - Scheduler: periodic scheduling
-   * 
-   * - Manual: manual scheduling
+   * - Scheduler: Triggered by a scheduling cycle.
+   * - Manual: Triggered manually.
    * 
    * @example
    * Scheduler
@@ -563,12 +549,12 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
    * The baseline ID.
    * 
    * @example
-   * The baseline ID.
+   * 12345
    */
   baselineId?: number;
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -576,7 +562,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The account ID of the creator.
+   * The account ID of the user who created the task.
    * 
    * @example
    * 1000
@@ -584,12 +570,12 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   createUser?: string;
   /**
    * @remarks
-   * The information about the associated data source.
+   * The associated data source information.
    */
   dataSource?: GetTaskResponseBodyTaskSubTasksSubTasksDataSource;
   /**
    * @remarks
-   * The description of the task.
+   * The description.
    * 
    * @example
    * test
@@ -597,11 +583,9 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The environment of the workspace. Valid values:
-   * 
-   * - Prod: production environment
-   * 
-   * - Dev: development environment
+   * The project environment. Valid values:
+   * - Prod: production
+   * - Dev: development
    * 
    * @example
    * Prod
@@ -609,7 +593,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The task ID.
+   * The unique identifier of the task.
    * 
    * @example
    * 1234
@@ -617,7 +601,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The modification time.
+   * The update time. The value is a 13-digit number, such as `1710239005403`.
    * 
    * @example
    * 1710239005403
@@ -625,7 +609,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the modifier.
+   * The account ID of the user who updated the task.
    * 
    * @example
    * 1000
@@ -649,7 +633,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+   * The task priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
    * 
    * @example
    * 1
@@ -657,11 +641,9 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The environment of the workspace. This parameter is deprecated and replaced by the EnvType parameter. Valid values:
-   * 
-   * - Prod: production environment
-   * 
-   * - Dev: development environment
+   * The project environment. **[Deprecated]** Use EnvType instead. Valid values:
+   * - Prod: production
+   * - Dev: development
    * 
    * @example
    * Prod
@@ -671,7 +653,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   projectEnv?: string;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 100
@@ -679,7 +661,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The rerun interval. Unit: seconds.
+   * The retry time interval in seconds.
    * 
    * @example
    * 180
@@ -687,13 +669,10 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   rerunInterval?: number;
   /**
    * @remarks
-   * The rerun mode. Valid values:
-   * 
-   * - AllDenied: The task cannot be rerun regardless of whether the task is successfully run or fails to be run.
-   * 
-   * - FailureAllowed: The task can be rerun only after it fails to be run.
-   * 
-   * - AllAllowed: The task can be rerun regardless of whether the task is successfully run or fails to be run.
+   * The configuration that specifies whether the task can be rerun. Valid values:
+   * - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
+   * - FailureAllowed: The task can be rerun only when it fails.
+   * - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
    * 
    * @example
    * AllAllowed
@@ -701,7 +680,7 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   rerunMode?: string;
   /**
    * @remarks
-   * The number of times that the task is rerun. This parameter takes effect only if the RerunMode parameter is set to AllAllowed or FailureAllowed.
+   * The number of retries. This parameter takes effect only when the task is configured to allow reruns.
    * 
    * @example
    * 3
@@ -709,12 +688,12 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   rerunTimes?: number;
   /**
    * @remarks
-   * The runtime environment configuration of the task, such as the resource group.
+   * The runtime environment configuration, such as resource group information.
    */
   runtimeResource?: GetTaskResponseBodyTaskSubTasksSubTasksRuntimeResource;
   /**
    * @remarks
-   * The timeout period of task running. Unit: seconds.
+   * The task execution timeout period, in seconds.
    * 
    * @example
    * 3600
@@ -722,12 +701,12 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The method to trigger task scheduling.
+   * The task trigger method.
    */
   trigger?: GetTaskResponseBodyTaskSubTasksSubTasksTrigger;
   /**
    * @remarks
-   * The type of the task.
+   * The task type.
    * 
    * @example
    * ODPS_SQL
@@ -816,17 +795,14 @@ export class GetTaskResponseBodyTaskSubTasksSubTasks extends $dara.Model {
 export class GetTaskResponseBodyTaskSubTasks extends $dara.Model {
   /**
    * @remarks
-   * The subtasks.
+   * The list of subtasks.
    */
   subTasks?: GetTaskResponseBodyTaskSubTasksSubTasks[];
   /**
    * @remarks
-   * The type of the subtask. Valid values:
-   * 
+   * The subtask type. Valid values:
    * - DoWhile: do-while node
-   * 
-   * - Combined: node group
-   * 
+   * - Combined: combined node
    * - ForEach: for-each node
    * 
    * @example
@@ -902,7 +878,7 @@ export class GetTaskResponseBodyTaskTags extends $dara.Model {
 export class GetTaskResponseBodyTaskTrigger extends $dara.Model {
   /**
    * @remarks
-   * The CRON expression of the task. This parameter takes effect only if the Type parameter is set to Scheduler.
+   * The cron expression. This parameter takes effect only when Type is set to Scheduler.
    * 
    * @example
    * 00 00 00 * * ?
@@ -910,7 +886,9 @@ export class GetTaskResponseBodyTaskTrigger extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * The end time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+   * The expiration time of the cycle trigger. This parameter takes effect only when Type is set to Scheduler.
+   * 
+   * The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
    * 
    * @example
    * 9999-01-01 00:00:00
@@ -918,14 +896,10 @@ export class GetTaskResponseBodyTaskTrigger extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The running mode of the task after it is triggered. This parameter takes effect only if the Type parameter is set to Scheduler. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Pause: paused
-   * - Skip: dry run
-   * - Normal: normal operation
+   * The running mode when triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+   * - Pause: Paused.
+   * - Skip: Dry run.
+   * - Normal: Normal execution.
    * 
    * @example
    * Normal
@@ -933,7 +907,9 @@ export class GetTaskResponseBodyTaskTrigger extends $dara.Model {
   recurrence?: string;
   /**
    * @remarks
-   * The start time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+   * The time when periodic triggering starts. This parameter applies only when `Type` is set to `Scheduler`.
+   * 
+   * The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
    * 
    * @example
    * 1970-01-01 00:00:00
@@ -942,10 +918,8 @@ export class GetTaskResponseBodyTaskTrigger extends $dara.Model {
   /**
    * @remarks
    * The trigger type. Valid values:
-   * 
-   * - Scheduler: periodic scheduling
-   * 
-   * - Manual: manual scheduling
+   * - Scheduler: Triggered by a scheduling cycle.
+   * - Manual: Triggered manually.
    * 
    * @example
    * Scheduler
@@ -991,7 +965,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   baselineId?: number;
   /**
    * @remarks
-   * The creation time.
+   * The creation time of the scheduled task. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -999,7 +973,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The account ID of the creator.
+   * The account ID of the user who created the task.
    * 
    * @example
    * 1000
@@ -1007,7 +981,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   createUser?: string;
   /**
    * @remarks
-   * The information about the associated data source.
+   * The associated data source information.
    */
   dataSource?: GetTaskResponseBodyTaskDataSource;
   /**
@@ -1017,7 +991,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   dependencies?: GetTaskResponseBodyTaskDependencies[];
   /**
    * @remarks
-   * The description of the task.
+   * The description.
    * 
    * @example
    * test
@@ -1025,11 +999,9 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The environment of the workspace. Valid values:
-   * 
-   * - Prod: production environment
-   * 
-   * - Dev: development environment
+   * The project environment. Valid values:
+   * - Prod: production
+   * - Dev: development
    * 
    * @example
    * Prod
@@ -1054,12 +1026,8 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   /**
    * @remarks
    * The instance generation mode. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - T+1: generated the next day
-   * - Immediately: generated immediately
+   * - T+1: Generated on the next day.
+   * - Immediately: Generated immediately.
    * 
    * @example
    * T+1
@@ -1067,7 +1035,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   instanceMode?: string;
   /**
    * @remarks
-   * The modification time.
+   * The last update time of the scheduled task. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -1075,7 +1043,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   modifyTime?: number;
   /**
    * @remarks
-   * The account ID of the modifier.
+   * The account ID of the user who updated the task.
    * 
    * @example
    * 1000
@@ -1083,7 +1051,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   modifyUser?: string;
   /**
    * @remarks
-   * The name of the task.
+   * The name.
    * 
    * @example
    * SQL node
@@ -1104,7 +1072,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+   * The task priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
    * 
    * @example
    * 1
@@ -1112,11 +1080,9 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The environment of the workspace. This parameter is deprecated and replaced by the EnvType parameter. Valid values:
-   * 
-   * - Prod: production environment
-   * 
-   * - Dev: development environment
+   * The project environment. **[Deprecated]** Use EnvType instead. Valid values:
+   * - Prod: production
+   * - Dev: development
    * 
    * @example
    * Prod
@@ -1126,7 +1092,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   projectEnv?: string;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the DataWorks workspace.
    * 
    * @example
    * 100
@@ -1134,7 +1100,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The rerun interval. Unit: seconds.
+   * The retry time interval, in seconds.
    * 
    * @example
    * 60
@@ -1142,13 +1108,10 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   rerunInterval?: number;
   /**
    * @remarks
-   * The rerun mode. Valid values:
-   * 
-   * - AllDenied: The task cannot be rerun regardless of whether the task is successfully run or fails to be run.
-   * 
-   * - FailureAllowed: The task can be rerun only after it fails to be run.
-   * 
-   * - AllAllowed: The task can be rerun regardless of whether the task is successfully run or fails to be run.
+   * The configuration that specifies whether the task can be rerun. Valid values:
+   * - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
+   * - FailureAllowed: The task can be rerun only when it fails.
+   * - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
    * 
    * @example
    * AllAllowed
@@ -1156,7 +1119,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   rerunMode?: string;
   /**
    * @remarks
-   * The number of times that the task is rerun. This parameter takes effect only if the RerunMode parameter is set to AllAllowed or FailureAllowed.
+   * The number of retries. This parameter takes effect only when the task is configured to allow reruns.
    * 
    * @example
    * 3
@@ -1164,7 +1127,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   rerunTimes?: number;
   /**
    * @remarks
-   * The configurations of the runtime environment, such as the resource group information.
+   * The runtime environment configuration, such as resource group information.
    */
   runtimeResource?: GetTaskResponseBodyTaskRuntimeResource;
   /**
@@ -1174,17 +1137,17 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   script?: GetTaskResponseBodyTaskScript;
   /**
    * @remarks
-   * The configurations of the subtasks, such as a do-while node.
+   * The nested configuration for complex tasks, such as loop nodes.
    */
   subTasks?: GetTaskResponseBodyTaskSubTasks;
   /**
    * @remarks
-   * The tags.
+   * The list of node tags.
    */
   tags?: GetTaskResponseBodyTaskTags[];
   /**
    * @remarks
-   * The timeout period of task running. Unit: seconds.
+   * The task execution timeout period, in seconds.
    * 
    * @example
    * 3600
@@ -1192,12 +1155,12 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The method to trigger task scheduling.
+   * The task trigger method.
    */
   trigger?: GetTaskResponseBodyTaskTrigger;
   /**
    * @remarks
-   * The type of the task.
+   * The task type.
    * 
    * @example
    * ODPS_SQL
@@ -1318,7 +1281,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
 export class GetTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The request ID, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A17XXXX
@@ -1326,7 +1289,7 @@ export class GetTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The details of the task.
+   * The detailed information about the task.
    */
   task?: GetTaskResponseBodyTask;
   static names(): { [key: string]: string } {

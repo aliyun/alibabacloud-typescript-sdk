@@ -22,8 +22,8 @@ export class UpdateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfi
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -86,8 +86,8 @@ export class UpdateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfi
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -150,10 +150,10 @@ export class UpdateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfi
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
-   * - \\<
-   * - \\<=
+   * - \>
+   * - \>=
+   * - \<
+   * - \<=
    * - !=
    * - =
    * 
@@ -305,7 +305,7 @@ export class UpdateDataQualityEvaluationTaskRequestDataQualityRulesErrorHandlers
    * The SQL statement used to filter error data. This parameter is required if the rule is a custom SQL rule.
    * 
    * @example
-   * SELECT * FROM ods_d_openapi_log WHERE status = \\"Error\\"
+   * SELECT * FROM ods_d_openapi_log WHERE status = \"Error\"
    */
   errorDataFilter?: string;
   /**
@@ -377,7 +377,7 @@ export class UpdateDataQualityEvaluationTaskRequestDataQualityRulesSamplingConfi
    * The conditions used to filter out unneeded data during sampling. The maximum length is 16,777,215 characters.
    * 
    * @example
-   * status != \\"Succeeded\\"
+   * status != \"Succeeded\"
    */
   samplingFilter?: string;
   /**

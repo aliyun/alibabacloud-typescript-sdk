@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDataQualityTemplateResponseBodyDataQualityTemplate extends $dara.Model {
   /**
    * @remarks
-   * The time when the data quality rule template was created.
+   * The creation time of the rule template. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1606724043000
@@ -24,12 +24,12 @@ export class GetDataQualityTemplateResponseBodyDataQualityTemplate extends $dara
    * The ID of the data quality rule template.
    * 
    * @example
-   * 10001
+   * USER_DEFINED:2001
    */
   id?: string;
   /**
    * @remarks
-   * The time when the data quality rule template was updated.
+   * The last modification time of the rule template. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1606724043000
@@ -37,7 +37,7 @@ export class GetDataQualityTemplateResponseBodyDataQualityTemplate extends $dara
   modifyTime?: number;
   /**
    * @remarks
-   * The last updater of the data quality rule template.
+   * The user who last updated the data quality rule template.
    * 
    * @example
    * 238428342865
@@ -61,16 +61,12 @@ export class GetDataQualityTemplateResponseBodyDataQualityTemplate extends $dara
   projectId?: number;
   /**
    * @remarks
-   * Specific configurations of the data quality rule template. For more information, see [Data quality Spec configuration description](~2963394~).
+   * The specific configurations of the data quality rule template. For more information, see [Data quality spec configuration instructions](https://help.aliyun.com/document_detail/2963394.html).
    * 
    * @example
-   * {
-   *     "assertion": "anomaly detection fro id_not_null_cnt",
-   *     "id_not_null_cnt": {
-   *         "query": "SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \\"$[yyyymmdd-1]\\";"
-   *     },
-   *     "identity": "819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a"
-   * }
+   * name: Order table row count check
+   * catalog: Data quality/Completeness
+   * assertion: "row_count > 0"
    */
   spec?: string;
   static names(): { [key: string]: string } {
@@ -116,7 +112,7 @@ export class GetDataQualityTemplateResponseBody extends $dara.Model {
   dataQualityTemplate?: GetDataQualityTemplateResponseBodyDataQualityTemplate;
   /**
    * @remarks
-   * The API request ID, which is generated as a UUID.
+   * The request ID.
    * 
    * @example
    * 0bc14115***159376359

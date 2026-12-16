@@ -22,8 +22,8 @@ export class CreateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfi
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -86,8 +86,8 @@ export class CreateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfi
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -150,8 +150,8 @@ export class CreateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfi
   /**
    * @remarks
    * The comparison operator. Valid values:
-   * - \\>
-   * - \\>=
+   * - \>
+   * - \>=
    * - <
    * - <=
    * - !=
@@ -305,7 +305,7 @@ export class CreateDataQualityEvaluationTaskRequestDataQualityRulesErrorHandlers
    * The SQL statement specified by the user to filter problematic data if the rule is a custom SQL rule.
    * 
    * @example
-   * SELECT * FROM ods_api_log WHERE status = \\"Error\\";
+   * SELECT * FROM ods_api_log WHERE status = \"Error\";
    */
   errorDataFilter?: string;
   /**
@@ -377,7 +377,7 @@ export class CreateDataQualityEvaluationTaskRequestDataQualityRulesSamplingConfi
    * The conditions for secondary filtering of irrelevant data during sampling. The maximum length is 16,777,215 characters.
    * 
    * @example
-   * status != \\"Succeeded\\"
+   * status != \"Succeeded\"
    */
   samplingFilter?: string;
   /**

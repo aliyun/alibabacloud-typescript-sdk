@@ -21,7 +21,7 @@ export class GetCrossProjectPipelineRunResponseBodyData extends $dara.Model {
   abolisher?: string;
   /**
    * @remarks
-   * The change type.
+   * The type of the change.
    * 
    * @example
    * ADD
@@ -45,7 +45,7 @@ export class GetCrossProjectPipelineRunResponseBodyData extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The cross-workspace deployment environment ID.
+   * The ID of the cross-workspace deployment environment.
    * 
    * @example
    * 101
@@ -56,7 +56,7 @@ export class GetCrossProjectPipelineRunResponseBodyData extends $dara.Model {
    * The deployment description.
    * 
    * @example
-   * Deploy objects already deployed in the source project to the target project
+   * Deploy published objects from the source workspace to the destination workspace
    */
   description?: string;
   /**
@@ -101,7 +101,7 @@ export class GetCrossProjectPipelineRunResponseBodyData extends $dara.Model {
   finishTime?: number;
   /**
    * @remarks
-   * The ID of the deployment object.
+   * The ID of the deployed object.
    * 
    * @example
    * 1
@@ -109,7 +109,7 @@ export class GetCrossProjectPipelineRunResponseBodyData extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The name of the deployment object.
+   * The name of the deployed object.
    * 
    * @example
    * object-1
@@ -125,7 +125,7 @@ export class GetCrossProjectPipelineRunResponseBodyData extends $dara.Model {
   objectType?: string;
   /**
    * @remarks
-   * The version of the deployment object.
+   * The version of the deployed object.
    * 
    * @example
    * 7
@@ -218,12 +218,12 @@ export class GetCrossProjectPipelineRunResponseBody extends $dara.Model {
    * The business response.
    * 
    * @example
-   * {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Deploy objects already deployed in the source project to the target project","Creator":"creator","CreateTime":1788739200000}
+   * {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Deploy published objects from the source workspace to the destination workspace","Creator":"creator","CreateTime":1788739200000}
    */
   data?: GetCrossProjectPipelineRunResponseBodyData;
   /**
    * @remarks
-   * The request ID, which is used to locate and troubleshoot the current API call.
+   * The request ID, which is used to locate and troubleshoot the API call.
    * 
    * @example
    * 735894D1-D5E5-50B8-8A6D-041C90A98B23

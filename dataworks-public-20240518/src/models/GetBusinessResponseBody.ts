@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetBusinessResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the business flow.
+   * The ID of the workflow.
    * 
    * @example
    * 1000001
@@ -13,7 +13,7 @@ export class GetBusinessResponseBodyData extends $dara.Model {
   businessId?: number;
   /**
    * @remarks
-   * The name of the business flow. The name must be unique within the same workspace.
+   * The name of the workflow. The workflow name must be unique within the same workspace.
    * 
    * @example
    * The first business process
@@ -21,7 +21,7 @@ export class GetBusinessResponseBodyData extends $dara.Model {
   businessName?: string;
   /**
    * @remarks
-   * The description of the business flow.
+   * The description of the workflow.
    * 
    * @example
    * This is my first business process.
@@ -29,7 +29,7 @@ export class GetBusinessResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The Alibaba Cloud user ID of the business flow owner.
+   * The Alibaba Cloud user ID of the workflow owner.
    * 
    * @example
    * 20000****
@@ -37,7 +37,7 @@ export class GetBusinessResponseBodyData extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The ID of the DataWorks workspace to which the business flow belongs.
+   * The ID of the DataWorks workspace to which the workflow belongs.
    * 
    * @example
    * 10000
@@ -45,7 +45,7 @@ export class GetBusinessResponseBodyData extends $dara.Model {
   projectId?: string;
   /**
    * @remarks
-   * The functional module to which the business flow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (Manual business flow).
+   * The functional module to which the workflow belongs. Valid values: `NORMAL` (Data Studio) and `MANUAL_BIZ` (manual workflow).
    * 
    * @example
    * NORMAL
@@ -85,7 +85,7 @@ export class GetBusinessResponseBodyData extends $dara.Model {
 export class GetBusinessResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the business flow.
+   * The details of the workflow.
    */
   data?: GetBusinessResponseBodyData;
   /**
@@ -114,7 +114,7 @@ export class GetBusinessResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request ID. You can use the ID to troubleshoot issues when an error occurs.
+   * The request ID. It is used to troubleshoot issues.
    * 
    * @example
    * 0000-ABCD-EFG****

@@ -13,7 +13,7 @@ export class DeleteAlertRuleResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful.
+   * Indicates whether the alert rule was successfully deleted.
    * 
    * @example
    * true

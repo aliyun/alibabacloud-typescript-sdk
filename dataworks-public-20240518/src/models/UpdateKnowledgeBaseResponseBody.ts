@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateKnowledgeBaseResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The access role of the current caller. Valid values: OWNER, ADMIN, and VIEWER. This field is read-only and cannot be set in a request.
+   * The read-only access role of the current caller. Valid values: OWNER, ADMIN, and VIEWER. This is not a write parameter.
    * 
    * @example
    * OWNER
@@ -13,7 +13,7 @@ export class UpdateKnowledgeBaseResponseBodyData extends $dara.Model {
   accessRole?: string;
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200400000
@@ -21,7 +21,7 @@ export class UpdateKnowledgeBaseResponseBodyData extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The user-maintained description. This parameter is optional.
+   * The user-maintained description. This field is optional.
    * 
    * @example
    * Sales metrics and policy documents
@@ -37,7 +37,7 @@ export class UpdateKnowledgeBaseResponseBodyData extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The time of the last configuration modification.
+   * The time when the configuration was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790200300000
@@ -61,7 +61,7 @@ export class UpdateKnowledgeBaseResponseBodyData extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The public status. Valid values: ACTIVE (normal) and DELETED (deleted). The Get and List operations return only normal and visible knowledge bases. A successful deletion returns DELETED.
+   * The public status. Valid values: ACTIVE (normal) and DELETED (deleted). Get and List operations return only normal and visible knowledge bases. A successful deletion returns DELETED.
    * 
    * @example
    * ACTIVE
@@ -69,7 +69,7 @@ export class UpdateKnowledgeBaseResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The personal or enterprise type of the knowledge base. The valid values are aligned with the existing permission rules.
+   * The personal or enterprise type of the knowledge base. The valid values align with the existing permission rules.
    * 
    * @example
    * PROJECT_SPACE_BUILD

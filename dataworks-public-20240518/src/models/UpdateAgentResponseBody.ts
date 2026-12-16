@@ -8,7 +8,7 @@ export class UpdateAgentResponseBodyAgentExpertSuites extends $dara.Model {
    * The suite description of the bound version.
    * 
    * @example
-   * Data analytics expert capability collection
+   * Data analytics expert capability set
    */
   description?: string;
   /**
@@ -37,7 +37,7 @@ export class UpdateAgentResponseBodyAgentExpertSuites extends $dara.Model {
   semanticVersion?: string;
   /**
    * @remarks
-   * The source of the expert suite.
+   * The expert suite source.
    * 
    * @example
    * OFFICIAL
@@ -45,7 +45,7 @@ export class UpdateAgentResponseBodyAgentExpertSuites extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The ID of the expert suite.
+   * The expert suite ID.
    * 
    * @example
    * suite_example
@@ -102,6 +102,56 @@ export class UpdateAgentResponseBodyAgentExpertSuites extends $dara.Model {
   }
 }
 
+export class UpdateAgentResponseBodyAgentInitialConfigOptions extends $dara.Model {
+  /**
+   * @remarks
+   * The default execution mode.
+   * 
+   * @example
+   * plan
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * The default model identifier.
+   * 
+   * @example
+   * qwen4-max
+   */
+  model?: string;
+  /**
+   * @remarks
+   * The default reasoning effort.
+   * 
+   * @example
+   * high
+   */
+  reasoningEffort?: string;
+  static names(): { [key: string]: string } {
+    return {
+      mode: 'Mode',
+      model: 'Model',
+      reasoningEffort: 'ReasoningEffort',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      mode: 'string',
+      model: 'string',
+      reasoningEffort: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class UpdateAgentResponseBodyAgentSkills extends $dara.Model {
   /**
    * @remarks
@@ -121,7 +171,7 @@ export class UpdateAgentResponseBodyAgentSkills extends $dara.Model {
   skillId?: string;
   /**
    * @remarks
-   * The source of the skill.
+   * The skill source.
    * 
    * @example
    * OFFICIAL
@@ -188,7 +238,7 @@ export class UpdateAgentResponseBodyAgent extends $dara.Model {
   expertSuites?: UpdateAgentResponseBodyAgentExpertSuites[];
   /**
    * @remarks
-   * The time when the agent was created. The value is a UNIX timestamp in milliseconds.
+   * The agent creation time. It is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1780555634000
@@ -196,7 +246,7 @@ export class UpdateAgentResponseBodyAgent extends $dara.Model {
   gmtCreateTime?: number;
   /**
    * @remarks
-   * The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.
+   * The last time the agent was modified. It is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1780555634000
@@ -204,7 +254,12 @@ export class UpdateAgentResponseBodyAgent extends $dara.Model {
   gmtModifiedTime?: number;
   /**
    * @remarks
-   * The name of the agent.
+   * The default configurations of the agent after the current save operation. Sessions and single-turn prompts can overwrite these settings by field.
+   */
+  initialConfigOptions?: UpdateAgentResponseBodyAgentInitialConfigOptions;
+  /**
+   * @remarks
+   * The agent name.
    * 
    * @example
    * my-agent
@@ -221,6 +276,7 @@ export class UpdateAgentResponseBodyAgent extends $dara.Model {
       expertSuites: 'ExpertSuites',
       gmtCreateTime: 'GmtCreateTime',
       gmtModifiedTime: 'GmtModifiedTime',
+      initialConfigOptions: 'InitialConfigOptions',
       name: 'Name',
       skills: 'Skills',
     };
@@ -232,6 +288,7 @@ export class UpdateAgentResponseBodyAgent extends $dara.Model {
       expertSuites: { 'type': 'array', 'itemType': UpdateAgentResponseBodyAgentExpertSuites },
       gmtCreateTime: 'number',
       gmtModifiedTime: 'number',
+      initialConfigOptions: UpdateAgentResponseBodyAgentInitialConfigOptions,
       name: 'string',
       skills: { 'type': 'array', 'itemType': UpdateAgentResponseBodyAgentSkills },
     };
@@ -240,6 +297,9 @@ export class UpdateAgentResponseBodyAgent extends $dara.Model {
   validate() {
     if(Array.isArray(this.expertSuites)) {
       $dara.Model.validateArray(this.expertSuites);
+    }
+    if(this.initialConfigOptions && typeof (this.initialConfigOptions as any).validate === 'function') {
+      (this.initialConfigOptions as any).validate();
     }
     if(Array.isArray(this.skills)) {
       $dara.Model.validateArray(this.skills);

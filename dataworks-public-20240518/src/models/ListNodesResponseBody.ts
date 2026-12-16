@@ -45,7 +45,7 @@ export class ListNodesResponseBodyPagingInfoNodesDataSource extends $dara.Model 
 export class ListNodesResponseBodyPagingInfoNodesInputsNodeOutputs extends $dara.Model {
   /**
    * @remarks
-   * The node output.
+   * The output of the node.
    * 
    * @example
    * 623731286945488XXXX
@@ -115,7 +115,7 @@ export class ListNodesResponseBodyPagingInfoNodesInputsTables extends $dara.Mode
 export class ListNodesResponseBodyPagingInfoNodesInputsVariablesNode extends $dara.Model {
   /**
    * @remarks
-   * The node output.
+   * The output of the node.
    * 
    * @example
    * 623731286945488XXXX
@@ -155,7 +155,7 @@ export class ListNodesResponseBodyPagingInfoNodesInputsVariables extends $dara.M
    * @remarks
    * The ID of the variable.
    * 
-   * >Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+   * >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
    * 
    * @example
    * 543211286945488XXXX
@@ -296,7 +296,7 @@ export class ListNodesResponseBodyPagingInfoNodesInputs extends $dara.Model {
 export class ListNodesResponseBodyPagingInfoNodesOutputsNodeOutputs extends $dara.Model {
   /**
    * @remarks
-   * The node output.
+   * The output of the node.
    * 
    * @example
    * 860438872620113XXXX
@@ -366,7 +366,7 @@ export class ListNodesResponseBodyPagingInfoNodesOutputsTables extends $dara.Mod
 export class ListNodesResponseBodyPagingInfoNodesOutputsVariablesNode extends $dara.Model {
   /**
    * @remarks
-   * The node output.
+   * The output of the node.
    * 
    * @example
    * 860438872620113XXXX
@@ -406,7 +406,7 @@ export class ListNodesResponseBodyPagingInfoNodesOutputsVariables extends $dara.
    * @remarks
    * The ID of the variable.
    * 
-   * >Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+   * >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
    * 
    * @example
    * 623731286945488XXXX
@@ -427,7 +427,7 @@ export class ListNodesResponseBodyPagingInfoNodesOutputsVariables extends $dara.
   node?: ListNodesResponseBodyPagingInfoNodesOutputsVariablesNode;
   /**
    * @remarks
-   * The scope of the variable. Valid values:
+   * The scope of the variable.
    * - NodeParameter
    * - NodeContext
    * - Workflow
@@ -439,7 +439,7 @@ export class ListNodesResponseBodyPagingInfoNodesOutputsVariables extends $dara.
   scope?: string;
   /**
    * @remarks
-   * The type of the variable. Valid values:
+   * The type of the variable.
    * - NoKvVariableExpression
    * - Constant
    * - PassThrough
@@ -587,7 +587,7 @@ export class ListNodesResponseBodyPagingInfoNodesRuntimeResource extends $dara.M
 export class ListNodesResponseBodyPagingInfoNodesScriptRuntime extends $dara.Model {
   /**
    * @remarks
-   * The command used to distinguish node types.
+   * The command, which is used to distinguish node types.
    * 
    * @example
    * ODPS_SQL
@@ -618,7 +618,8 @@ export class ListNodesResponseBodyPagingInfoNodesScript extends $dara.Model {
   /**
    * @remarks
    * The script ID.
-   * >Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+   * 
+   * >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.** The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
    * 
    * @example
    * 853573334108680XXXX
@@ -668,7 +669,7 @@ export class ListNodesResponseBodyPagingInfoNodesScript extends $dara.Model {
 export class ListNodesResponseBodyPagingInfoNodesStrategy extends $dara.Model {
   /**
    * @remarks
-   * The mode for generating instances. Valid values:
+   * The mode in which instances are generated.
    * - T+1
    * - Immediately
    * 
@@ -678,7 +679,7 @@ export class ListNodesResponseBodyPagingInfoNodesStrategy extends $dara.Model {
   instanceMode?: string;
   /**
    * @remarks
-   * The retry time interval, in milliseconds.
+   * The retry time interval. Unit: milliseconds.
    * 
    * @example
    * 180000
@@ -686,7 +687,7 @@ export class ListNodesResponseBodyPagingInfoNodesStrategy extends $dara.Model {
   rerunInterval?: number;
   /**
    * @remarks
-   * The rerun mode. Valid values:
+   * The rerun mode.
    * - Allowed
    * - Denied
    * - FailureAllowed
@@ -705,7 +706,7 @@ export class ListNodesResponseBodyPagingInfoNodesStrategy extends $dara.Model {
   rerunTimes?: number;
   /**
    * @remarks
-   * The timeout period.
+   * The timeout period. Unit: seconds.
    * 
    * @example
    * 0
@@ -800,7 +801,8 @@ export class ListNodesResponseBodyPagingInfoNodesTrigger extends $dara.Model {
   /**
    * @remarks
    * The trigger ID.
-   * >Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+   * 
+   * >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.** The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
    * 
    * @example
    * 543680677872062XXXX
@@ -825,9 +827,9 @@ export class ListNodesResponseBodyPagingInfoNodesTrigger extends $dara.Model {
   /**
    * @remarks
    * The trigger type. Valid values:
-   * - Scheduler: periodic scheduling.
-   * - Manual: manual trigger.
-   * - Steaming: streaming task.
+   * - Scheduler: Periodic scheduling.
+   * - Manual: Manual trigger.
+   * - Steaming: Streaming task.
    * 
    * @example
    * Scheduler
@@ -889,7 +891,8 @@ export class ListNodesResponseBodyPagingInfoNodes extends $dara.Model {
   /**
    * @remarks
    * The unique identifier of the data development node.
-   * >Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+   * 
+   * >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.** The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
    * 
    * @example
    * 860438872620113XXXX
@@ -897,7 +900,7 @@ export class ListNodesResponseBodyPagingInfoNodes extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The node input.
+   * The node inputs.
    */
   inputs?: ListNodesResponseBodyPagingInfoNodesInputs;
   /**
@@ -918,7 +921,7 @@ export class ListNodesResponseBodyPagingInfoNodes extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The node output.
+   * The output of the node.
    */
   outputs?: ListNodesResponseBodyPagingInfoNodesOutputs;
   /**
@@ -931,7 +934,7 @@ export class ListNodesResponseBodyPagingInfoNodes extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace storage management page to view the ID.
+   * The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the storage management page to view the ID.
    * 
    * @example
    * 33233
@@ -965,7 +968,7 @@ export class ListNodesResponseBodyPagingInfoNodes extends $dara.Model {
   strategy?: ListNodesResponseBodyPagingInfoNodesStrategy;
   /**
    * @remarks
-   * The tag information. This field is currently not used.
+   * The tag information. This field is not used.
    */
   tags?: ListNodesResponseBodyPagingInfoNodesTags[];
   /**
@@ -1074,7 +1077,7 @@ export class ListNodesResponseBodyPagingInfo extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of entries displayed per page.
+   * The number of entries returned per page.
    * 
    * @example
    * 10
@@ -1082,7 +1085,7 @@ export class ListNodesResponseBodyPagingInfo extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The total number of entries that meet the conditions.
+   * The total number of entries that meet the specified conditions.
    * 
    * @example
    * 42

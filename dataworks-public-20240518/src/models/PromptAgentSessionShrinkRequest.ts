@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PromptAgentSessionShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID passed by the requester, which is echoed back as is.
+   * The ID passed by the requester. This value is echoed back as is.
    * 
    * @example
    * 1021418411

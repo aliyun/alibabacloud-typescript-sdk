@@ -70,7 +70,7 @@ export class DeleteAgentSessionResponseBodyJsonRpcResponse extends $dara.Model {
   error?: DeleteAgentSessionResponseBodyJsonRpcResponseError;
   /**
    * @remarks
-   * The JSON-RPC correlation identifier for the current request. It is passed by the caller and returned as-is.
+   * The JSON-RPC correlation identifier for the current request, which is passed by the caller and returned as-is.
    * 
    * @example
    * delete-rpc-001
@@ -94,7 +94,7 @@ export class DeleteAgentSessionResponseBodyJsonRpcResponse extends $dara.Model {
   result?: any;
   /**
    * @remarks
-   * The response time. It is a UNIX timestamp in milliseconds.
+   * The response time, which is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1789549200000
@@ -135,7 +135,7 @@ export class DeleteAgentSessionResponseBodyJsonRpcResponse extends $dara.Model {
 export class DeleteAgentSessionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The JSON-RPC response. It returns Result upon success and Error upon protocol errors.
+   * The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
    */
   jsonRpcResponse?: DeleteAgentSessionResponseBodyJsonRpcResponse;
   /**

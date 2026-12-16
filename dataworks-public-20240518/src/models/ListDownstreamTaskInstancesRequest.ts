@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDownstreamTaskInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the task instance. You can obtain the ID from the `PagingInfo.TaskInstances[].Id` field returned by the [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) operation.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListDownstreamTaskInstancesRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The page number. Pages start from 1. Default value: 1.
+   * The page number, starting from 1. Default value: 1.
    * 
    * @example
    * 1

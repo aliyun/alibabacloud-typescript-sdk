@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDataQualityAlertRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the custom monitoring rule that is created.
+   * The ID of the created data quality monitoring alert rule.
    * 
    * @example
    * 1010543619

@@ -13,7 +13,7 @@ export class ExecuteAdhocWorkflowInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The workflow instance ID.
+   * The ID of the temporary workflow instance created by this execution. You can pass this ID to [GetWorkflowInstance](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetWorkflowInstance) to query the instance details.
    * 
    * @example
    * 1234

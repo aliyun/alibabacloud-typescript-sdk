@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListKnowledgeBaseBuildTasksRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the target knowledge base.
+   * The target knowledge base.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ListKnowledgeBaseBuildTasksRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination cursor.
+   * The pagination token.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ

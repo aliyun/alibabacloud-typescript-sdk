@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSnapshotRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the snapshot.
+   * The unique ID of the snapshot. You can obtain this ID from the Snapshots[].Id field returned by the ListSnapshots operation when you specify the Namespace, ObjectId, and Type parameters.
    * 
    * This parameter is required.
    * 

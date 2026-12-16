@@ -40,12 +40,12 @@ export class ListDIJobsResponseBodyPagingInfoDIJobs extends $dara.Model {
   /**
    * @remarks
    * The synchronization status. Valid values:
-   * - Finished: finished successfully
-   * - Initialized: initialized
-   * - Stopped: stopped
-   * - Failed: failed
-   * - Running: running
-   * - Stopping: stopping
+   * - Finished: The task completed successfully.
+   * - Initialized: The task initialization is complete.
+   * - Stopped: The task is stopped.
+   * - Failed: The task failed.
+   * - Running: The task is running.
+   * - Stopping: The task is being stopped.
    * 
    * @example
    * Running
@@ -54,11 +54,11 @@ export class ListDIJobsResponseBodyPagingInfoDIJobs extends $dara.Model {
   /**
    * @remarks
    * The synchronization type. Valid values:
-   * - FullAndRealtimeIncremental: full and real-time incremental synchronization
-   * - RealtimeIncremental: real-time incremental synchronization
-   * - Full: full synchronization
-   * - OfflineIncremental: batch incremental synchronization
-   * - FullAndOfflineIncremental: full and batch incremental synchronization
+   * - FullAndRealtimeIncremental: full and real-time incremental synchronization.
+   * - RealtimeIncremental: real-time incremental synchronization.
+   * - Full: full synchronization.
+   * - OfflineIncremental: batch incremental synchronization.
+   * - FullAndOfflineIncremental: full and batch incremental synchronization.
    * 
    * @example
    * FullAndRealtimeIncremental
@@ -141,7 +141,7 @@ export class ListDIJobsResponseBodyPagingInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page.
+   * The number of entries per page.
    * 
    * @example
    * 10

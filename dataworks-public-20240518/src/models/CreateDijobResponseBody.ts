@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDIJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]** Use the Id response parameter instead.
+   * **[Deprecated]** Use the Id parameter instead.
    * 
    * @example
    * 11792
@@ -15,7 +15,7 @@ export class CreateDIJobResponseBody extends $dara.Model {
   DIJobId?: number;
   /**
    * @remarks
-   * The ID of the data integration task.
+   * The ID of the Data Integration task.
    * 
    * @example
    * 11792
@@ -23,7 +23,7 @@ export class CreateDIJobResponseBody extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The request ID. You can use this ID to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 4F6AB6B3-41FB-5EBB-AFB2-0C98D49DA2BB

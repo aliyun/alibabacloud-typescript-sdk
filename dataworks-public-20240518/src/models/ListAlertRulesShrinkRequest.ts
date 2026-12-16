@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAlertRulesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the rule.
+   * Filters by alert rule name. Partial name matching is supported.
    * 
    * @example
    * error_rule
@@ -13,7 +13,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account used by the owner of the rule.
+   * The Alibaba Cloud UID of the owner of the custom rule.
    * 
    * @example
    * 1933790683****
@@ -21,7 +21,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1.
+   * The page number. Minimum value: 1.
    * 
    * This parameter is required.
    * 
@@ -41,7 +41,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account used by the alert recipient.
+   * The Alibaba Cloud UID of the alert recipient.
    * 
    * @example
    * 1933790683****
@@ -54,7 +54,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   taskIdsShrink?: string;
   /**
    * @remarks
-   * The list of alert types.
+   * The list of alert trigger types.
    */
   typesShrink?: string;
   static names(): { [key: string]: string } {

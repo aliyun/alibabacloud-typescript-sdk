@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ExecuteAdhocWorkflowInstanceShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The business date. The value is a timestamp.
+   * The business date of the temporary workflow instance. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -14,8 +14,8 @@ export class ExecuteAdhocWorkflowInstanceShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The project environment. Valid values:
-   * - Prod: production.
-   * - Dev: development.
+   * - Prod: Production.
+   * - Dev: Development.
    * 
    * @example
    * Prod
@@ -43,7 +43,7 @@ export class ExecuteAdhocWorkflowInstanceShrinkRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The project ID.
+   * The ID of the DataWorks workspace.
    * 
    * This parameter is required.
    * 

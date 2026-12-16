@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RenameWorkflowDefinitionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID. You can troubleshoot issues based on the ID.
+   * The request ID. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 975BD43D-C421-595C-A29C-565A8AD5XXXX
@@ -13,11 +13,9 @@ export class RenameWorkflowDefinitionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - true
-   * 
-   * - false
+   * Indicates whether the call was successful. Valid values:
+   * - true: The call was successful.
+   * - false: The call failed.
    * 
    * @example
    * true

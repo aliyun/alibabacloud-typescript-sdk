@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDIJobRunDetailsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the synchronization task.
+   * The ID of the data integration task. To obtain the ID, call the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation by using a workspace ID (`ProjectId`) and obtain the ID from the `PagingInfo.DIJobs[].Id` parameter in the response. If you want to find the workspace from a general resource group, call the [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups) operation to obtain the resource group ID, and then call the [ListResourceGroupAssociateProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroupAssociateProjects) operation by using the resource group ID to obtain the associated workspace ID from the `ProjectIdList` parameter.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListDIJobRunDetailsRequest extends $dara.Model {
   DIJobId?: number;
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the instance.
    * 
    * @example
    * 1234
@@ -23,7 +23,7 @@ export class ListDIJobRunDetailsRequest extends $dara.Model {
   instanceId?: number;
   /**
    * @remarks
-   * The page number.
+   * The page number of the requested data.
    * 
    * @example
    * 1
@@ -39,7 +39,7 @@ export class ListDIJobRunDetailsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The name of the source.
+   * The name of the source data source used for filtering.
    * 
    * @example
    * ds_name
@@ -47,7 +47,7 @@ export class ListDIJobRunDetailsRequest extends $dara.Model {
   sourceDataSourceName?: string;
   /**
    * @remarks
-   * The name of the database in the source.
+   * The name of the source database used for filtering.
    * 
    * @example
    * db_name
@@ -55,7 +55,7 @@ export class ListDIJobRunDetailsRequest extends $dara.Model {
   sourceDatabaseName?: string;
   /**
    * @remarks
-   * The name of the schema of the source.
+   * The name of the source schema used for filtering.
    * 
    * @example
    * schema_name
@@ -63,7 +63,7 @@ export class ListDIJobRunDetailsRequest extends $dara.Model {
   sourceSchemaName?: string;
   /**
    * @remarks
-   * The name of the table in the source.
+   * The name of the source table used for filtering.
    * 
    * @example
    * table_name

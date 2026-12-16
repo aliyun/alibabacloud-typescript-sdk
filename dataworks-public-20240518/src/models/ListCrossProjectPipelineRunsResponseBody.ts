@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns extends $dara.Model {
   /**
    * @remarks
-   * The termination time. This value is a UNIX timestamp in milliseconds. This parameter is returned only after the pipeline is terminated.
+   * The termination time. The value is a UNIX timestamp in milliseconds. This parameter is returned only after the pipeline is terminated.
    * 
    * @example
    * 1788739260000
@@ -29,7 +29,7 @@ export class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns extends $d
   changeType?: string;
   /**
    * @remarks
-   * The creation time. This value is a UNIX timestamp in milliseconds.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1788739200000
@@ -45,7 +45,7 @@ export class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns extends $d
   creator?: string;
   /**
    * @remarks
-   * The cross-workspace publish environment ID.
+   * The cross-workspace publishing environment ID.
    * 
    * @example
    * 101
@@ -53,10 +53,10 @@ export class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns extends $d
   deploymentEnvironmentId?: number;
   /**
    * @remarks
-   * The description of the publish operation.
+   * The publishing description.
    * 
    * @example
-   * Publish objects that have been published in the source project to the target project
+   * Publish published objects from the source project to the destination project
    */
   description?: string;
   /**
@@ -77,7 +77,7 @@ export class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns extends $d
   errorMessage?: string;
   /**
    * @remarks
-   * The execution time. This value is a UNIX timestamp in milliseconds.
+   * The execution time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1788739260000
@@ -93,7 +93,7 @@ export class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns extends $d
   executor?: string;
   /**
    * @remarks
-   * The completion time. This value is a UNIX timestamp in milliseconds.
+   * The completion time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1788739320000
@@ -101,7 +101,7 @@ export class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns extends $d
   finishTime?: number;
   /**
    * @remarks
-   * The publish object ID.
+   * The publishing object ID.
    * 
    * @example
    * 1
@@ -117,7 +117,7 @@ export class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns extends $d
   objectName?: string;
   /**
    * @remarks
-   * The publish object type.
+   * The publishing object type.
    * 
    * @example
    * ODPS_SQL
@@ -133,7 +133,7 @@ export class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns extends $d
   objectVersion?: string;
   /**
    * @remarks
-   * The ID of the cross-workspace publish pipeline.
+   * The ID of the cross-workspace publishing pipeline.
    * 
    * @example
    * fcfd4160-e2ff-4603-9719-09128fe733df
@@ -149,13 +149,7 @@ export class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns extends $d
   requestId?: string;
   /**
    * @remarks
-   * The publish flow status. Valid values:
-   * - Building: Building.
-   * - Ready: Ready and waiting for execution.
-   * - Running: Running.
-   * - Termination: Terminated.
-   * - Success: Succeeded.
-   * - Fail: Failed.
+   * The publishing flow status.
    * 
    * @example
    * Ready
@@ -229,7 +223,7 @@ export class ListCrossProjectPipelineRunsResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of items per page.
    * 
    * @example
    * 10
@@ -237,10 +231,10 @@ export class ListCrossProjectPipelineRunsResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The list of cross-workspace publish pipelines that match the query conditions.
+   * The list of cross-workspace publishing pipelines that meet the query conditions.
    * 
    * @example
-   * [{"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Publish objects that have been published in the source project to the target project","Creator":"creator","CreateTime":1788739200000}]
+   * [{"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Publish published objects from the source project to the destination project","Creator":"creator","CreateTime":1788739200000}]
    */
   pipelineRuns?: ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns[];
   /**
@@ -294,10 +288,10 @@ export class ListCrossProjectPipelineRunsResponseBodyData extends $dara.Model {
 export class ListCrossProjectPipelineRunsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business response data.
+   * The business response.
    * 
    * @example
-   * {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PageNumber":1,"PageSize":10,"TotalCount":1,"PipelineRuns":[{"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Publish objects that have been published in the source project to the target project","Creator":"creator","CreateTime":1788739200000}]}
+   * {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PageNumber":1,"PageSize":10,"TotalCount":1,"PipelineRuns":[{"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Publish published objects from the source project to the destination project","Creator":"creator","CreateTime":1788739200000}]}
    */
   data?: ListCrossProjectPipelineRunsResponseBodyData;
   /**
@@ -310,7 +304,7 @@ export class ListCrossProjectPipelineRunsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

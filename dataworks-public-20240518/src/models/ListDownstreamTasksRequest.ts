@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDownstreamTasksRequest extends $dara.Model {
   /**
    * @remarks
-   * The task ID.
+   * The ID of the node whose downstream nodes you want to query. You can obtain the ID from the `PagingInfo.Tasks[].Id` field in the response of the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListDownstreamTasksRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The page number, starting from 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -31,7 +31,7 @@ export class ListDownstreamTasksRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The project environment.
+   * The workspace environment where the node resides. A value of `Prod` indicates the production environment, and a value of `Dev` indicates the development environment. Default value: `Prod`.
    * 
    * @example
    * Prod

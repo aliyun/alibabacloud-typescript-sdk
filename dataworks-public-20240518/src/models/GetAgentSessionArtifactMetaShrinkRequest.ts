@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentSessionArtifactMetaShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * A client-provided ID that is echoed in the response.
+   * The ID provided by the requester. This value is returned as-is.
    * 
    * @example
    * 900335678024
@@ -13,7 +13,7 @@ export class GetAgentSessionArtifactMetaShrinkRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The JSON-RPC version. The value is `2.0`.
+   * The JSON-RPC version. Fixed at 2.0.
    * 
    * @example
    * 2.0
@@ -21,7 +21,7 @@ export class GetAgentSessionArtifactMetaShrinkRequest extends $dara.Model {
   jsonrpc?: string;
   /**
    * @remarks
-   * The container for business parameters.
+   * The business parameters.
    */
   paramsShrink?: string;
   static names(): { [key: string]: string } {

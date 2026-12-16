@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchUpdateTasksShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The remarks.
+   * The comment.
    * 
    * @example
    * this is a comment
@@ -13,7 +13,7 @@ export class BatchUpdateTasksShrinkRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The list of tasks.
+   * The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.
    */
   tasksShrink?: string;
   static names(): { [key: string]: string } {

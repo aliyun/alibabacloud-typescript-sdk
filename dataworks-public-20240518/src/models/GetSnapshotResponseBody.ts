@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSnapshotResponseBodySnapshotContent extends $dara.Model {
   /**
    * @remarks
-   * The node script content.
+   * The script content of the node.
    * 
    * @example
    * SELECT 1
@@ -63,12 +63,12 @@ export class GetSnapshotResponseBodySnapshot extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The structured snapshot content. This parameter is mutually exclusive with ContentUrl.
+   * The structured content of the snapshot. This parameter is mutually exclusive with ContentUrl.
    */
   content?: GetSnapshotResponseBodySnapshotContent;
   /**
    * @remarks
-   * The pre-signed OSS download URL. This parameter is mutually exclusive with Content.
+   * The pre-signed OSS URL for downloading the snapshot. This parameter is mutually exclusive with Content.
    * 
    * @example
    * https://oss.example.com/presigned
@@ -76,7 +76,7 @@ export class GetSnapshotResponseBodySnapshot extends $dara.Model {
   contentUrl?: string;
   /**
    * @remarks
-   * The timestamp when the snapshot was generated, in milliseconds.
+   * The time when the snapshot was generated, represented as a millisecond timestamp.
    * 
    * @example
    * 1782370983000
@@ -108,7 +108,7 @@ export class GetSnapshotResponseBodySnapshot extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The unique ID of the parent object.
+   * The unique ID of the object to which the snapshot belongs.
    * 
    * @example
    * 8467231038932407294

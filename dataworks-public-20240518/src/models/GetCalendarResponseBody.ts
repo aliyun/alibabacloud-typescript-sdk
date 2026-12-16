@@ -10,7 +10,7 @@ export class GetCalendarResponseBodyCalendarSchedulePolicy extends $dara.Model {
   normalDates?: string[];
   /**
    * @remarks
-   * The list of non-scheduling dates. Tasks perform dry runs on these dates.
+   * The list of non-scheduling dates. Nodes perform dry runs on these dates.
    */
   skipDates?: string[];
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class GetCalendarResponseBodyCalendarSchedulePolicy extends $dara.Model {
 export class GetCalendarResponseBodyCalendar extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the calendar applies to all workspaces.
+   * Indicates whether the calendar applies to all workspaces.
    * 
    * @example
    * true
@@ -61,7 +61,7 @@ export class GetCalendarResponseBodyCalendar extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The end date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+   * The end date of the validity period of the calendar, in the `yyyy-MM-dd` format. This parameter is returned only for strongly constrained calendars.
    * 
    * @example
    * 2026-10-09
@@ -70,6 +70,7 @@ export class GetCalendarResponseBodyCalendar extends $dara.Model {
   /**
    * @remarks
    * The expiration reminder. This parameter is returned only for strongly constrained calendars. Valid values:
+   * 
    * - OneMonthBefore: One month in advance.
    * - OneWeekBefore: One week in advance.
    * - ThreeDaysBefore: Three days in advance.
@@ -81,6 +82,7 @@ export class GetCalendarResponseBodyCalendar extends $dara.Model {
   /**
    * @remarks
    * The default scheduling policy for dates that are not configured. This parameter is returned only for weakly constrained calendars. Valid values:
+   * 
    * - Normal: Normal scheduling.
    * - Pause: Pause scheduling.
    * - Skip: Dry run.
@@ -116,6 +118,7 @@ export class GetCalendarResponseBodyCalendar extends $dara.Model {
   /**
    * @remarks
    * The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars. Valid values:
+   * 
    * - Normal: Normal scheduling.
    * - Pause: Pause scheduling.
    * - Skip: Dry run.
@@ -144,7 +147,7 @@ export class GetCalendarResponseBodyCalendar extends $dara.Model {
   schedulePolicy?: GetCalendarResponseBodyCalendarSchedulePolicy;
   /**
    * @remarks
-   * The start date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+   * The start date of the validity period of the calendar, in the `yyyy-MM-dd` format. This parameter is returned only for strongly constrained calendars.
    * 
    * @example
    * 2026-10-08
@@ -153,6 +156,7 @@ export class GetCalendarResponseBodyCalendar extends $dara.Model {
   /**
    * @remarks
    * The calendar type. Valid values:
+   * 
    * - StrongConstraint: Strongly constrained calendar.
    * - WeakConstraint: Weakly constrained calendar.
    * 

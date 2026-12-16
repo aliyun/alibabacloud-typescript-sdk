@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAlertRuleResponseBodyAlertRuleNotificationReceivers extends $dara.Model {
   /**
    * @remarks
-   * The additional configuration required by the alert recipient. If ReceiverType is DingdingUrl, you can set {"atAll":true} to @ all members.
+   * The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {"atAll":true} to mention all members.
    * 
    * @example
    * {"atAll":true}
@@ -13,19 +13,15 @@ export class GetAlertRuleResponseBodyAlertRuleNotificationReceivers extends $dar
   extension?: string;
   /**
    * @remarks
-   * The type of the alert recipient. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - AliUid: Alibaba Cloud UID.
-   * - ShiftSchedule: shift schedule.
-   * - TaskOwner: node owner. Applicable to custom alerting and event alerting.
-   * - Owner: owner. Applicable to baseline alerting.
-   * - WebhookUrl: custom webhook URL.
-   * - DingdingUrl: DingTalk webhook URL.
-   * - FeishuUrl: Lark webhook URL.
-   * - WeixinUrl: WeCom webhook URL.
+   * The alert recipient type. Valid values:
+   * - AliUid: Alibaba Cloud UID
+   * - ShiftSchedule: shift schedule
+   * - TaskOwner: node owner, applicable to custom alerting and event alerting
+   * - Owner: owner, applicable to baseline alerting
+   * - WebhookUrl: custom webhook URL
+   * - DingdingUrl: DingTalk webhook URL
+   * - FeishuUrl: Lark webhook URL
+   * - WeixinUrl: WeCom webhook URL
    * 
    * @example
    * WebhookUrl
@@ -33,7 +29,7 @@ export class GetAlertRuleResponseBodyAlertRuleNotificationReceivers extends $dar
   receiverType?: string;
   /**
    * @remarks
-   * The values of the alert recipient.
+   * The values of the alert recipients.
    */
   receiverValues?: string[];
   static names(): { [key: string]: string } {
@@ -80,7 +76,7 @@ export class GetAlertRuleResponseBodyAlertRuleNotification extends $dara.Model {
   intervalInMinutes?: number;
   /**
    * @remarks
-   * The maximum number of alerts within a calendar day. Valid values: 1 to 10000.
+   * The maximum number of alerts per calendar day. Valid values: 1 to 10000.
    * 
    * @example
    * 3
@@ -93,18 +89,18 @@ export class GetAlertRuleResponseBodyAlertRuleNotification extends $dara.Model {
   receivers?: GetAlertRuleResponseBodyAlertRuleNotificationReceivers[];
   /**
    * @remarks
-   * The end time of the mute period. Format: HH:mm:ss.
+   * The end time of the alert silence period, in the 24-hour format `HH:mm`.
    * 
    * @example
-   * 00:00:00
+   * 23:00
    */
   silenceEndTime?: string;
   /**
    * @remarks
-   * The start time of the mute period. Format: HH:mm:ss.
+   * The start time of the alert silence period, in the 24-hour format `HH:mm`.
    * 
    * @example
-   * 00:00:00
+   * 22:00
    */
   silenceStartTime?: string;
   static names(): { [key: string]: string } {
@@ -155,7 +151,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionCycleUnfi
   cycleId?: number;
   /**
    * @remarks
-   * The timeout time. Format: hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.
+   * The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
    * 
    * @example
    * 12:00
@@ -217,7 +213,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionCycleUnfi
 export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionError extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to generate an alert when a batch task is automatically rerun due to a failure.
+   * Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.
    * 
    * @example
    * false
@@ -225,7 +221,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionError ext
   autoRerunAlertEnabled?: boolean;
   /**
    * @remarks
-   * The IDs of real-time computing nodes to monitor.
+   * The IDs of the real-time computing tasks to monitor.
    */
   streamTaskIds?: number[];
   static names(): { [key: string]: string } {
@@ -257,7 +253,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionError ext
 export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorCount extends $dara.Model {
   /**
    * @remarks
-   * The number of failed instances. Valid values: 1 to 10000.
+   * The number of error instances. Valid values: 1 to 10000.
    * 
    * @example
    * 10
@@ -287,7 +283,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceE
 export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorPercentage extends $dara.Model {
   /**
    * @remarks
-   * The percentage of failed instances. Valid values: 1 to 100.
+   * The percentage of error instances. Valid values: 1 to 100.
    * 
    * @example
    * 10
@@ -317,7 +313,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceE
 export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceTransferFluctuate extends $dara.Model {
   /**
    * @remarks
-   * The fluctuation percentage. Valid values: 1 to 100.
+   * The fluctuation percentage of the task-to-instance transfer. Valid values: 1 to 100.
    * 
    * @example
    * 10
@@ -325,11 +321,10 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceT
   percentage?: number;
   /**
    * @remarks
-   * The fluctuation type. Valid values:
-   * 
-   * - abs: absolute value.
-   * - increase: increase.
-   * - decrease: decrease.
+   * The fluctuation type of the task-to-instance transfer. Valid values:
+   * - abs: absolute value
+   * - increase: increase
+   * - decrease: decrease
    * 
    * @example
    * 10
@@ -361,7 +356,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceT
 export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionTimeout extends $dara.Model {
   /**
    * @remarks
-   * The timeout duration, in minutes.
+   * The timeout period, in minutes.
    * 
    * @example
    * 10
@@ -391,7 +386,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionTimeout e
 export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionUnFinished extends $dara.Model {
   /**
    * @remarks
-   * The not-completed time. Format: hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.
+   * The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
    * 
    * @example
    * 12:00
@@ -421,7 +416,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionUnFinishe
 export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension extends $dara.Model {
   /**
    * @remarks
-   * The cycle-not-completed alert configuration.
+   * The settings for alerts when a cycle has not finished.
    */
   cycleUnfinished?: GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionCycleUnfinished;
   /**
@@ -441,7 +436,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension extends 
   instanceErrorPercentage?: GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorPercentage;
   /**
    * @remarks
-   * The instance count fluctuation alert configuration.
+   * The task-to-instance transfer fluctuation alert configuration.
    */
   instanceTransferFluctuate?: GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceTransferFluctuate;
   /**
@@ -451,7 +446,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension extends 
   timeout?: GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionTimeout;
   /**
    * @remarks
-   * The not-completed alert configuration.
+   * The settings for alerts when an instance has not finished.
    */
   unFinished?: GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionUnFinished;
   static names(): { [key: string]: string } {
@@ -511,7 +506,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension extends 
 export class GetAlertRuleResponseBodyAlertRuleTriggerConditionTarget extends $dara.Model {
   /**
    * @remarks
-   * The whitelist of monitored nodes.
+   * The whitelist of monitored tasks.
    */
   allowTasks?: number[];
   /**
@@ -522,11 +517,10 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionTarget extends $da
   /**
    * @remarks
    * The monitored object type. Valid values:
-   * 
-   * - Task: node.
-   * - Baseline: baseline.
-   * - Project: workspace.
-   * - BizProcess: business process flow.
+   * - Task: node
+   * - Baseline: baseline
+   * - Project: workspace
+   * - BizProcess: business flow
    * 
    * @example
    * Task
@@ -566,7 +560,7 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerConditionTarget extends $da
 export class GetAlertRuleResponseBodyAlertRuleTriggerCondition extends $dara.Model {
   /**
    * @remarks
-   * The extension information. Required for certain trigger conditions.
+   * The extension information. This parameter is required for some trigger conditions.
    */
   extension?: GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension;
   /**
@@ -576,24 +570,20 @@ export class GetAlertRuleResponseBodyAlertRuleTriggerCondition extends $dara.Mod
   target?: GetAlertRuleResponseBodyAlertRuleTriggerConditionTarget;
   /**
    * @remarks
-   * The type of the alert trigger. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - Finished: instance completed.
-   * - UnFinished: instance not completed.
-   * - Error: instance failed.
-   * - CycleUnfinished: instance cycle not completed.
-   * - Timeout: instance timed out.
-   * - InstanceTransferComplete: node-to-instance conversion completed.
-   * - InstanceTransferFluctuate: instance count fluctuation.
-   * - ExhaustedError: instance still failed after automatic reruns.
-   * - InstanceKeyword: failed instance contains keyword.
-   * - InstanceErrorCount: number of failed instances.
-   * - InstanceErrorPercentage: percentage of failed instances.
-   * - ResourceGroupPercentage: resource group utilization.
-   * - ResourceGroupWaitCount: number of instances waiting for resource group resources.
+   * The type of the trigger condition. Valid values:
+   * - Finished: the instance is completed
+   * - UnFinished: the instance is not completed
+   * - Error: an error occurs on the instance
+   * - CycleUnfinished: the instance cycle is not completed
+   * - Timeout: the instance times out
+   * - InstanceTransferComplete: the task-to-instance transfer is completed
+   * - InstanceTransferFluctuate: the number of instances fluctuates
+   * - ExhaustedError: an error still occurs after automatic reruns
+   * - InstanceKeyword: the error instance contains a keyword
+   * - InstanceErrorCount: the number of error instances
+   * - InstanceErrorPercentage: the proportion of error instances 
+   * - ResourceGroupPercentage: the resource group utilization rate
+   * - ResourceGroupWaitCount: the number of instances waiting for resources in the resource group
    * 
    * @example
    * Error
@@ -641,7 +631,7 @@ export class GetAlertRuleResponseBodyAlertRule extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The ID of the custom alert rule.
+   * The ID of the custom rule.
    * 
    * @example
    * 16035
@@ -649,7 +639,7 @@ export class GetAlertRuleResponseBodyAlertRule extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The name of the custom alert rule.
+   * The name of the custom rule.
    * 
    * @example
    * error_rule
@@ -662,7 +652,7 @@ export class GetAlertRuleResponseBodyAlertRule extends $dara.Model {
   notification?: GetAlertRuleResponseBodyAlertRuleNotification;
   /**
    * @remarks
-   * The Alibaba Cloud UID of the owner of the custom alert rule.
+   * The Alibaba Cloud UID of the owner of the custom rule.
    * 
    * @example
    * 279961421580845157
@@ -670,7 +660,7 @@ export class GetAlertRuleResponseBodyAlertRule extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The condition that triggers the alert.
+   * The conditions that trigger the alert.
    */
   triggerCondition?: GetAlertRuleResponseBodyAlertRuleTriggerCondition;
   static names(): { [key: string]: string } {
@@ -713,12 +703,12 @@ export class GetAlertRuleResponseBodyAlertRule extends $dara.Model {
 export class GetAlertRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the custom alert rule.
+   * The details of the custom rule.
    */
   alertRule?: GetAlertRuleResponseBodyAlertRule;
   /**
    * @remarks
-   * The request ID, which is used to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 8abcb91f-d266-4073-b907-2ed****

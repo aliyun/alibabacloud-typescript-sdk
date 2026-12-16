@@ -5,38 +5,37 @@ import * as $dara from '@darabonba/typescript';
 export class GetDataSourceResponseBodyDataSource extends $dara.Model {
   /**
    * @remarks
-   * The connection configuration of the data source, including the endpoint, access identity, and environment context. The data source environment type (envType) is a member property of this object. Valid values:
-   * - Dev: development environment.
-   * - Prod: production environment.
+   * The specific connection configuration information of the data source, including the endpoint, access identity, and environment context. The environment type (envType) of the data source is a member property of this object. Valid values:
+   * - Dev: development environment
+   * - Prod: production environment
    * 
-   * Different types of data sources have different property specifications under different configuration modes (ConnectionPropertiesMode). For more information, see [Data source connection properties (ConnectionProperties)](https://help.aliyun.com/document_detail/2852465.html).
+   * Data sources of different types have different property specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see [Connection properties of data sources](https://help.aliyun.com/document_detail/2852465.html)
    * 
    * @example
    * {
-   * 	"envType": "Prod",
-   * 	"regionId": "cn-beijing",
-   *     "instanceId": "hgprecn-cn-x0r3oun4k001",
-   *     "database": "testdb",
-   *     "securityProtocol": "authTypeNone",
-   *     "authType": "Executor",
-   *     "authIdentity": "1107550004253538"
+   *   "envType": "Dev",
+   *   "regionId": "cn-beijing",
+   *   "instanceId": "hgprecn-cn-x0r3oun4k001",
+   *   "database": "testdb",
+   *   "securityProtocol": "authTypeNone",
+   *   "authType": "Executor"
    * }
    */
   connectionProperties?: any;
   /**
    * @remarks
    * The category in which the data source is added. Different types have different subtypes with different parameter constraints. Examples:
-   * - InstanceMode: instance mode.
-   * - UrlMode: connection string mode.
-   * - CdhMode: CDH mode.
+   * - InstanceMode: instance mode
+   * - UrlMode: connection string mode
+   * - CdhMode: CDH mode
    * 
    * @example
-   * UrlMode
+   * InstanceMode
    */
   connectionPropertiesMode?: string;
   /**
    * @remarks
-   * The time when the data source was created (timestamp).
+   * The time when the data source was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1698286929333
@@ -68,7 +67,7 @@ export class GetDataSourceResponseBodyDataSource extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The time when the data source was last modified (timestamp).
+   * The time when the data source was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1698286929333
@@ -100,7 +99,7 @@ export class GetDataSourceResponseBodyDataSource extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The business unique key of the data source. For example, the format for a Hologres data source is `${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}`.
+   * The unique business key of the data source. For example, the format for Hologres is `${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}`.
    * 
    * @example
    * 1107550004253538:cn-beijing:holo:hgprecn-cn-x0r3oun4k001:testdb
@@ -165,7 +164,7 @@ export class GetDataSourceResponseBody extends $dara.Model {
   dataSource?: GetDataSourceResponseBodyDataSource;
   /**
    * @remarks
-   * The request ID. Used for locating logs and troubleshooting issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 9252F32F-D855-549E-8898-61CF5A733050

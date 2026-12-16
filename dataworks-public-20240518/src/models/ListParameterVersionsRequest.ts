@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListParameterVersionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameter ID.
+   * The ID of the parameter whose version records you want to query. You can obtain the ID from the `PagingInfo.Parameters[].Id` field in the response of the [ListParameters](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters) operation.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListParameterVersionsRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * Specifies the page number of the results to return. Default value: 1.
+   * The page number. Default value: 1.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class ListParameterVersionsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * Specifies the number of entries to return per page. Default value: 20.
+   * The number of entries to return on each page. Default value: 20.
    * 
    * @example
    * 20
@@ -31,9 +31,10 @@ export class ListParameterVersionsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Specifies the sort criterion in the format \\<sort field> \\<sort order>. You can omit Asc for ascending order. The only valid value for the sort field is:
-   * 
-   * - Version (Desc/Asc)
+   * The sort order by version number. Valid values:
+   * - `Version Desc`: descending order.
+   * - `Version Asc`: ascending order.
+   * If you omit this parameter or specify only `Version`, the versions are sorted in descending order.
    * 
    * @example
    * Version Desc

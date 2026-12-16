@@ -29,7 +29,7 @@ export class PreviewTaskParametersResponseBodyItems extends $dara.Model {
   parameters?: string;
   /**
    * @remarks
-   * Specifies whether the scheduling parameters for the cycle are parsed successfully. Valid values:
+   * Indicates whether the scheduling parameters for the cycle are parsed successfully. Valid values:
    * - true: The parsing is successful.
    * - false: The parsing fails.
    * 

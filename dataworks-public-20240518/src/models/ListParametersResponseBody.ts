@@ -6,8 +6,8 @@ export class ListParametersResponseBodyPagingInfoParametersProperties extends $d
   /**
    * @remarks
    * The project environment. Valid values:
-   * - Prod: production environment.
-   * - Dev: development environment.
+   * - Prod: production
+   * - Dev: development
    * 
    * @example
    * Prod
@@ -47,9 +47,7 @@ export class ListParametersResponseBodyPagingInfoParametersProperties extends $d
 export class ListParametersResponseBodyPagingInfoParameters extends $dara.Model {
   /**
    * @remarks
-   * The creation time.
-   * 
-   * The value is a 13-digit number, such as `1640000000000`.
+   * The creation time of the parameter. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1640000000000
@@ -81,9 +79,7 @@ export class ListParametersResponseBodyPagingInfoParameters extends $dara.Model 
   id?: number;
   /**
    * @remarks
-   * The modification time.
-   * 
-   * The value is a 13-digit number, such as `1640000000000`.
+   * The modification time of the parameter settings for this version. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1640000000000
@@ -136,10 +132,10 @@ export class ListParametersResponseBodyPagingInfoParameters extends $dara.Model 
   scope?: string;
   /**
    * @remarks
-   * The parameter type. Valid values:
-   * - PlainConstant: plaintext constant.
-   * - SecretConstant: ciphertext constant.
-   * - Variable: variable.
+   * The type of the parameter. Valid values:
+   * - PlainConstant: plaintext constant
+   * - SecretConstant: ciphertext constant
+   * - Variable: variable
    * 
    * @example
    * PlainConstant
@@ -220,12 +216,12 @@ export class ListParametersResponseBodyPagingInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The list of parameters.
+   * The parameter list.
    */
   parameters?: ListParametersResponseBodyPagingInfoParameters[];
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of parameters that meet the query conditions.
    * 
    * @example
    * 100

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKnowledgeObjectRequestContentDocument extends $dara.Model {
   /**
    * @remarks
-   * The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.
+   * Required when Text is present. Valid values: MARKDOWN or TEXT.
    * 
    * @example
    * MARKDOWN
@@ -13,10 +13,10 @@ export class CreateKnowledgeObjectRequestContentDocument extends $dara.Model {
   contentFormat?: string;
   /**
    * @remarks
-   * The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.
+   * The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.
    * 
    * @example
-   * Updated full text
+   * Updated full body
    */
   text?: string;
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class CreateKnowledgeObjectRequestContentDocument extends $dara.Model {
 export class CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields extends $dara.Model {
   /**
    * @remarks
-   * The data type of the field. This must be provided for publicly available model fields and is not guessed by the server.
+   * The data type of the field. This must be provided for publicly available model fields and is not inferred by the server.
    * 
    * @example
    * BIGINT
@@ -53,7 +53,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields exte
   dataType?: string;
   /**
    * @remarks
-   * The document description.
+   * The description of the document.
    * 
    * @example
    * Sales metrics and policy document
@@ -61,7 +61,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields exte
   description?: string;
   /**
    * @remarks
-   * The document name. Existing objects are not overwritten based on the name.
+   * The name of the document. Existing objects are not overwritten based on the name.
    * 
    * @example
    * Business description
@@ -95,7 +95,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields exte
 export class CreateKnowledgeObjectRequestContentSemanticModelDatasets extends $dara.Model {
   /**
    * @remarks
-   * The document description.
+   * The description of the document.
    * 
    * @example
    * Sales metrics and policy document
@@ -103,7 +103,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelDatasets extends $d
   description?: string;
   /**
    * @remarks
-   * The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating it.
+   * The metadata entity ID returned by Data Map. The client must pass this value as-is without concatenating it.
    * 
    * @example
    * maxcompute-table:::project_name:schema_name:table_name
@@ -116,7 +116,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelDatasets extends $d
   fields?: CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields[];
   /**
    * @remarks
-   * The document name. Existing objects are not overwritten based on the name.
+   * The name of the document. Existing objects are not overwritten based on the name.
    * 
    * @example
    * Business description
@@ -124,7 +124,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelDatasets extends $d
   name?: string;
   /**
    * @remarks
-   * The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of this dataset.
+   * The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of the current dataset.
    */
   primaryKey?: string[];
   static names(): { [key: string]: string } {
@@ -205,7 +205,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelMetricsExpressionDi
 export class CreateKnowledgeObjectRequestContentSemanticModelMetricsExpression extends $dara.Model {
   /**
    * @remarks
-   * The expressions of the same metric in different SQL dialects. At least one item is required. The same dialect is not repeated.
+   * The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.
    */
   dialects?: CreateKnowledgeObjectRequestContentSemanticModelMetricsExpressionDialects[];
   static names(): { [key: string]: string } {
@@ -235,7 +235,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelMetricsExpression e
 export class CreateKnowledgeObjectRequestContentSemanticModelMetrics extends $dara.Model {
   /**
    * @remarks
-   * The SemanticDataset.Name to which the metric belongs. It must be locatable in the Datasets of this model.
+   * The name of the SemanticDataset to which the metric belongs. It must be locatable in the Datasets of the current model.
    * 
    * @example
    * orders
@@ -243,7 +243,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelMetrics extends $da
   datasetName?: string;
   /**
    * @remarks
-   * The document description.
+   * The description of the document.
    * 
    * @example
    * Sales metrics and policy document
@@ -251,12 +251,12 @@ export class CreateKnowledgeObjectRequestContentSemanticModelMetrics extends $da
   description?: string;
   /**
    * @remarks
-   * The executable expression. It must include at least one dialect version and is not auto-completed by the model.
+   * The executable expression. It must include at least one dialect version and is not auto-generated by the model.
    */
   expression?: CreateKnowledgeObjectRequestContentSemanticModelMetricsExpression;
   /**
    * @remarks
-   * The document name. Existing objects are not overwritten based on the name.
+   * The name of the document. Existing objects are not overwritten based on the name.
    * 
    * @example
    * Business description
@@ -313,7 +313,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelRelationshipsJoinKe
   fromField?: string;
   /**
    * @remarks
-   * The name of the field in the ending dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.
+   * The name of the field in the destination dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.
    * 
    * @example
    * id
@@ -345,7 +345,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelRelationshipsJoinKe
 export class CreateKnowledgeObjectRequestContentSemanticModelRelationships extends $dara.Model {
   /**
    * @remarks
-   * The SemanticDataset.Name of the starting point.
+   * The name of the starting SemanticDataset.
    * 
    * @example
    * orders
@@ -358,7 +358,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelRelationships exten
   joinKeys?: CreateKnowledgeObjectRequestContentSemanticModelRelationshipsJoinKeys[];
   /**
    * @remarks
-   * The document name. Existing objects are not overwritten based on the name.
+   * The name of the document. Existing objects are not overwritten based on the name.
    * 
    * @example
    * Business description
@@ -366,7 +366,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModelRelationships exten
   name?: string;
   /**
    * @remarks
-   * The SemanticDataset.Name of the ending point.
+   * The name of the destination SemanticDataset.
    * 
    * @example
    * customers
@@ -415,7 +415,7 @@ export class CreateKnowledgeObjectRequestContentSemanticModel extends $dara.Mode
   metrics?: CreateKnowledgeObjectRequestContentSemanticModelMetrics[];
   /**
    * @remarks
-   * The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not guessed from graph paths.
+   * The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not inferred from graph paths.
    */
   relationships?: CreateKnowledgeObjectRequestContentSemanticModelRelationships[];
   static names(): { [key: string]: string } {
@@ -460,7 +460,7 @@ export class CreateKnowledgeObjectRequestContent extends $dara.Model {
   document?: CreateKnowledgeObjectRequestContentDocument;
   /**
    * @remarks
-   * This operation does not accept this branch. Use a build task to import YAML for new semantic models.
+   * This operation does not accept this branch. To import a new semantic model, use a build task to import the YAML file.
    */
   semanticModel?: CreateKnowledgeObjectRequestContentSemanticModel;
   static names(): { [key: string]: string } {
@@ -495,7 +495,7 @@ export class CreateKnowledgeObjectRequestContent extends $dara.Model {
 export class CreateKnowledgeObjectRequest extends $dara.Model {
   /**
    * @remarks
-   * The idempotency token for the creation request. Keep the original request unchanged when retrying.
+   * The client token for idempotent creation. Send the same request when retrying.
    * 
    * @example
    * create-document-001
@@ -508,7 +508,7 @@ export class CreateKnowledgeObjectRequest extends $dara.Model {
   content?: CreateKnowledgeObjectRequestContent;
   /**
    * @remarks
-   * The document description.
+   * The description of the document.
    * 
    * @example
    * Sales metrics and policy document
@@ -526,7 +526,7 @@ export class CreateKnowledgeObjectRequest extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The document name. Existing objects are not overwritten based on the name.
+   * The name of the document. Existing objects are not overwritten based on the name.
    * 
    * This parameter is required.
    * 
@@ -546,7 +546,7 @@ export class CreateKnowledgeObjectRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The ID of the completed PUT upload session for this knowledge base. This parameter is mutually exclusive with Content.
+   * The ID of the completed PUT upload session for the current knowledge base. This parameter is mutually exclusive with Content.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abd

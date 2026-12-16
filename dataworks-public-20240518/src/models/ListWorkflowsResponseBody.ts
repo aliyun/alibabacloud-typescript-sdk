@@ -55,7 +55,7 @@ export class ListWorkflowsResponseBodyPagingInfoWorkflowsTrigger extends $dara.M
    * @remarks
    * The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
    * 
-   * The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
+   * The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. This example does not include a time zone identifier.
    * 
    * @example
    * 9999-01-01 00:00:00
@@ -63,7 +63,7 @@ export class ListWorkflowsResponseBodyPagingInfoWorkflowsTrigger extends $dara.M
   endTime?: string;
   /**
    * @remarks
-   * The running mode when the workflow is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+   * The running mode of the workflow when it is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
    * - Pause: Paused.
    * - Skip: Dry run.
    * - Normal: Normal execution.
@@ -74,9 +74,9 @@ export class ListWorkflowsResponseBodyPagingInfoWorkflowsTrigger extends $dara.M
   recurrence?: string;
   /**
    * @remarks
-   * The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
+   * The time when the periodic trigger becomes active. This field applies only when `Type` is set to `Scheduler`.
    * 
-   * The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+   * Use the format `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example contains no time zone identifier.
    * 
    * @example
    * 1970-01-01 00:00:00
@@ -124,7 +124,7 @@ export class ListWorkflowsResponseBodyPagingInfoWorkflowsTrigger extends $dara.M
 export class ListWorkflowsResponseBodyPagingInfoWorkflows extends $dara.Model {
   /**
    * @remarks
-   * The client unique code of the workflow, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+   * The client unique code of the workflow. This code is used to implement asynchronous processing and idempotence. If you do not specify this code when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this code when updating or deleting a resource, it must match the client unique code used during creation.
    * 
    * @example
    * Workflow_0bc5213917368545132902xxxxxxxx
@@ -226,7 +226,7 @@ export class ListWorkflowsResponseBodyPagingInfoWorkflows extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The task tags.
+   * The node tags.
    */
   tags?: ListWorkflowsResponseBodyPagingInfoWorkflowsTags[];
   /**
@@ -355,7 +355,7 @@ export class ListWorkflowsResponseBody extends $dara.Model {
   pagingInfo?: ListWorkflowsResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID. You can use the ID to locate logs and troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 22C97E95-F023-56B5-8852-B1A77A17XXXX

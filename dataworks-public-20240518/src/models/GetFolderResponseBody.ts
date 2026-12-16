@@ -45,7 +45,7 @@ export class GetFolderResponseBodyData extends $dara.Model {
 export class GetFolderResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Details about the folder.
+   * The details of the folder.
    */
   data?: GetFolderResponseBodyData;
   /**
@@ -74,7 +74,7 @@ export class GetFolderResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request ID. Used for troubleshooting when errors occur.
+   * The request ID. You can use this ID to troubleshoot issues when an error occurs.
    * 
    * @example
    * 0000-ABCD-EFG****
@@ -84,9 +84,8 @@ export class GetFolderResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the call was successful.
    * 
-   * - **true**
-   * 
-   * - **false**
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

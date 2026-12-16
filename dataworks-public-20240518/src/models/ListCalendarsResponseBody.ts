@@ -10,7 +10,7 @@ export class ListCalendarsResponseBodyPagingInfoCalendarsSchedulePolicy extends 
   normalDates?: string[];
   /**
    * @remarks
-   * The list of non-scheduling dates. Tasks perform dry runs on these dates.
+   * The list of non-scheduling dates. Nodes perform dry runs on these dates.
    */
   skipDates?: string[];
   static names(): { [key: string]: string } {
@@ -61,7 +61,7 @@ export class ListCalendarsResponseBodyPagingInfoCalendars extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The end date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is returned only for strongly constrained calendars.
+   * The end date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
    * 
    * @example
    * 2026-10-09
@@ -69,8 +69,9 @@ export class ListCalendarsResponseBodyPagingInfoCalendars extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The expiration reminder. This parameter is returned only for strongly constrained calendars. Valid values:
+   * The expiration reminder. This parameter is returned only for strongly constrained calendars.
    * 
+   * Valid values:
    * - OneMonthBefore: One month in advance.
    * - OneWeekBefore: One week in advance.
    * - ThreeDaysBefore: Three days in advance.
@@ -81,8 +82,9 @@ export class ListCalendarsResponseBodyPagingInfoCalendars extends $dara.Model {
   expirationReminder?: string;
   /**
    * @remarks
-   * The default scheduling policy for dates that are not configured. This parameter is returned only for weakly constrained calendars. Valid values:
+   * The default scheduling policy for dates that are not specified. This parameter is returned only for weakly constrained calendars.
    * 
+   * Valid values:
    * - Normal: Normal scheduling.
    * - Pause: Pause scheduling.
    * - Skip: Dry run.
@@ -117,8 +119,9 @@ export class ListCalendarsResponseBodyPagingInfoCalendars extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars. Valid values:
+   * The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars.
    * 
+   * Valid values:
    * - Normal: Normal scheduling.
    * - Pause: Pause scheduling.
    * - Skip: Dry run.
@@ -147,7 +150,7 @@ export class ListCalendarsResponseBodyPagingInfoCalendars extends $dara.Model {
   schedulePolicy?: ListCalendarsResponseBodyPagingInfoCalendarsSchedulePolicy;
   /**
    * @remarks
-   * The start date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is returned only for strongly constrained calendars.
+   * The start date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
    * 
    * @example
    * 2026-10-08
@@ -155,8 +158,9 @@ export class ListCalendarsResponseBodyPagingInfoCalendars extends $dara.Model {
   startDate?: string;
   /**
    * @remarks
-   * The calendar type. Valid values:
+   * The calendar type.
    * 
+   * Valid values:
    * - StrongConstraint: Strongly constrained calendar.
    * - WeakConstraint: Weakly constrained calendar.
    * 
@@ -243,7 +247,7 @@ export class ListCalendarsResponseBodyPagingInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of items per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -251,7 +255,7 @@ export class ListCalendarsResponseBodyPagingInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of items.
+   * The total number of scheduling calendars that meet the query conditions.
    * 
    * @example
    * 10

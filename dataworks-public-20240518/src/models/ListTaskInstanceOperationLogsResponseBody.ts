@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTaskInstanceOperationLogsResponseBodyPagingInfoOperationLogs extends $dara.Model {
   /**
    * @remarks
-   * The time when the operation log was generated.
-   * 
-   * The value is a 13-digit number, such as `1710239005403`.
+   * The time when the operation was performed. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710239005403
@@ -39,7 +37,7 @@ export class ListTaskInstanceOperationLogsResponseBodyPagingInfoOperationLogs ex
   taskInstanceId?: number;
   /**
    * @remarks
-   * The account ID of the user who performed the operation.
+   * The ID of the account that performed the operation.
    * 
    * @example
    * 1000
@@ -98,7 +96,7 @@ export class ListTaskInstanceOperationLogsResponseBodyPagingInfo extends $dara.M
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of operation logs for the task instance on the specified date.
    * 
    * @example
    * 100

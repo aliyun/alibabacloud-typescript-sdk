@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCalendarResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the scheduling calendar.
+   * The ID of the created scheduling calendar. You can pass this ID to [GetCalendar](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetCalendar) to query the calendar configuration.
    * 
    * @example
    * 12345

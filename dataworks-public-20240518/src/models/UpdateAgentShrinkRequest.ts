@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAgentShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of callable sub-agent references. For non-empty references, the referenced sub-agents must be visible. The agent cannot reference itself or form a call loop. Omit this parameter if no modification is required. Do not use an empty array to express general retention or clearing semantics.
+   * The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.
    * 
    * @example
    * [{"Name":"data-analysis"}]
@@ -29,7 +29,7 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The agent definition version used for concurrency control. We recommend explicitly specifying the AgentVersion you just obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
+   * The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
    * 
    * @example
    * 2
@@ -37,7 +37,7 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
   expectedVersion?: number;
   /**
    * @remarks
-   * The list of expert suite references. If omitted, the existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
+   * The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
    * 
    * @example
    * [{"SuiteId":"suite_example","Version":3}]
@@ -45,7 +45,12 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
   expertSuitesShrink?: string;
   /**
    * @remarks
-   * The extended metadata. If omitted, the existing metadata is retained. If provided, the business metadata is updated, and the server retains the protected system metadata.
+   * Updates the default configurations of the agent by field. Omitted fields retain their original values. If this object is passed together with the legacy Model parameter, the specified fields in this object override the corresponding legacy values.
+   */
+  initialConfigOptionsShrink?: string;
+  /**
+   * @remarks
+   * The extended metadata. If omitted, the existing metadata is retained. If passed, the business metadata is updated, and the server retains the protected system metadata.
    * 
    * @example
    * {}
@@ -73,7 +78,10 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether to publish the agent immediately after the update. If this parameter is set to true, the operation saves a new draft version before requesting publication. If this parameter is set to false or omitted, it saves only the definition. Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying to avoid blindly repeating the update.
+   * Specifies whether to publish the agent immediately after the update. Valid values:
+   * - true: Saves a new draft version and then requests publication.
+   * - false or omitted: Saves only the definition.
+   * Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying, instead of blindly repeating the update.
    * 
    * @example
    * false
@@ -81,7 +89,7 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
   publishImmediately?: boolean;
   /**
    * @remarks
-   * The list of skill references. Omit this parameter if no modification is required. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
+   * The list of skill references. Omit this parameter if no modification is needed. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
    * 
    * @example
    * [{"Source":"OFFICIAL","SkillId":"dataworks-semantic"}]
@@ -97,7 +105,7 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
   systemPrompt?: string;
   /**
    * @remarks
-   * The list of tool references. Omit this parameter if no modification is required. The current new backend retains existing tools even for an empty array. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot include only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
+   * The list of tool references. Omit this parameter if no modification is needed. The new backend retains existing tools even if an empty array is passed. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot contain only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
    * 
    * @example
    * [{"Kind":"MCP_TOOLSET","McpServerName":"mcp-a","McpItems":["only-this-tool"]}]
@@ -105,7 +113,7 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
   toolsShrink?: string;
   /**
    * @remarks
-   * The visibility level.<br>TENANT: visible within the account.<br>PROJECT: visible to specified projects.<br>USER: visible to specified users.
+   * The visibility level.<br>Valid values:<br>- `TENANT`: Visible within the account.<br>- `PROJECT`: Visible to specified projects.<br>- `USER`: Visible to specified users.
    * 
    * @example
    * TENANT
@@ -113,7 +121,7 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The visibility scope. The corresponding field is used based on the Visibility value.
+   * The visibility scope. The applicable fields depend on the Visibility value.
    */
   visibilityScopeShrink?: string;
   static names(): { [key: string]: string } {
@@ -123,6 +131,7 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
       displayName: 'DisplayName',
       expectedVersion: 'ExpectedVersion',
       expertSuitesShrink: 'ExpertSuites',
+      initialConfigOptionsShrink: 'InitialConfigOptions',
       metadataShrink: 'Metadata',
       modelShrink: 'Model',
       name: 'Name',
@@ -142,6 +151,7 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
       displayName: 'string',
       expectedVersion: 'number',
       expertSuitesShrink: 'string',
+      initialConfigOptionsShrink: 'string',
       metadataShrink: 'string',
       modelShrink: 'string',
       name: 'string',

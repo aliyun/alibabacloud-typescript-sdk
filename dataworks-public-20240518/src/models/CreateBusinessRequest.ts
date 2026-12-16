@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateBusinessRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the business process. The name must be unique within the same workspace.
+   * The name of the workflow. The name must be unique within the same workspace.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CreateBusinessRequest extends $dara.Model {
   businessName?: string;
   /**
    * @remarks
-   * The description of the business process.
+   * The description of the workflow.
    * 
    * @example
    * test
@@ -23,7 +23,7 @@ export class CreateBusinessRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the owner of the business process. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and hover over the profile picture in the upper-right corner of the top navigation bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the caller is used by default.
+   * The Alibaba Cloud account ID of the workflow owner. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and move the pointer over the profile picture in the upper-right corner of the top menu bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the caller is used by default.
    * 
    * @example
    * 1000000000001
@@ -31,7 +31,7 @@ export class CreateBusinessRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace management page to view the ID.
+   * The DataWorks workspace ID. You can find it on the workspace management page in the DataWorks console.
    * 
    * @example
    * 10000
@@ -39,7 +39,7 @@ export class CreateBusinessRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The unique identifier of the DataWorks workspace, which is the English identifier displayed in the workspace switcher at the top of the Data Studio page. You must specify either this parameter or ProjectId to determine the DataWorks workspace on which the API operation is performed.
+   * The unique identifier of the DataWorks workspace, which is the English identifier displayed when you switch workspaces at the top of the DataStudio page. You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for the API call.
    * 
    * @example
    * dw_project
@@ -47,13 +47,7 @@ export class CreateBusinessRequest extends $dara.Model {
   projectIdentifier?: string;
   /**
    * @remarks
-   * The functional module to which the business process belongs. Valid values:
-   * 
-   * 
-   * 
-   * 
-   * - NORMAL: Data Studio.
-   * - MANUAL_BIZ: Manual business process.
+   * The functional module to which the workflow belongs. Valid values: `NORMAL` (Data Studio) and `MANUAL_BIZ` (manual workflow).
    * 
    * @example
    * NORMAL

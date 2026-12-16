@@ -43,9 +43,9 @@ export class PreviewTaskParametersRequest extends $dara.Model {
   previewCount?: number;
   /**
    * @remarks
-   * The project environment. Valid values:
-   * - Prod: production
-   * - Dev: development
+   * The workspace environment. Valid values:
+   * - Prod: production environment.
+   * - Dev: development environment.
    * Default value: Prod.
    * 
    * @example
@@ -54,7 +54,7 @@ export class PreviewTaskParametersRequest extends $dara.Model {
   projectEnv?: string;
   /**
    * @remarks
-   * The workspace ID. The workspace must belong to the current tenant.
+   * The workspace ID. It must belong to the current calling tenant. You can call the ListProjects operation to query the ID.
    * 
    * This parameter is required.
    * 
@@ -64,7 +64,7 @@ export class PreviewTaskParametersRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The preview start time for the first scheduling day. The format is HH:mm:ss. Default value: 00:00:00. This parameter takes effect only for non-daily schedules and is used to filter out cycles that occur before this time on the first scheduling day.
+   * The preview start time for the first scheduling day. The format is HH:mm:ss. Default value: 00:00:00. This parameter takes effect only for non-daily scheduling and is used to filter out cycles earlier than this time on the first scheduling day.
    * 
    * @example
    * 00:00:00

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RetrieveKnowledgePointsRequestFocusObjects extends $dara.Model {
   /**
    * @remarks
-   * The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+   * The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class RetrieveKnowledgePointsRequestFocusObjects extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+   * The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class RetrieveKnowledgePointsRequestFocusObjects extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
+   * The category used to read the knowledge point. Use `GRAPH` for current focus objects and graph nodes.
    * 
    * This parameter is required.
    * 
@@ -66,12 +66,17 @@ export class RetrieveKnowledgePointsRequest extends $dara.Model {
   focusObjects?: RetrieveKnowledgePointsRequestFocusObjects[];
   /**
    * @remarks
-   * A list of 1 to 50 unique knowledge base IDs that restricts the search. If you omit this parameter, the operation discovers knowledge bases within the caller’s authorized scope. If you provide IDs, the operation checks access to each knowledge base and the entire request fails if the caller lacks access to any of them.
+   * The list of knowledge base IDs to search. Specify 1 to 50 unique IDs. If omitted, the service discovers knowledge bases that the caller is authorized to access. If specified, the service checks access to each knowledge base. The entire request fails if the caller lacks access to any of them.
    */
   knowledgeBaseIds?: string[];
   /**
    * @remarks
-   * The maximum number of hits across all knowledge bases. Default value: 10. Valid values: 1 to 50. This parameter does not specify the quota for each knowledge base or the page size.
+   * The types of knowledge points to include in the search. Specify 1 to 3 distinct types: `GRAPH` (knowledge graph), `WIKI` (wiki page), or `KNOWLEDGE_CONTENT` (knowledge content). If omitted, no type filter is applied. If you specify `FocusObjects`, the list must include `GRAPH`. The service returns results for a selected type only if it finds relevant matches of that type.
+   */
+  knowledgePointTypes?: string[];
+  /**
+   * @remarks
+   * The maximum number of hits across all knowledge bases combined. Default value: 10. Valid values: 1 to 50. This is not a quota per knowledge base, nor is it a page size.
    * 
    * @example
    * 10
@@ -79,7 +84,7 @@ export class RetrieveKnowledgePointsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The natural language question. The length cannot exceed 256 Unicode code points after leading and trailing whitespaces are removed.
+   * The natural language question. After trimming leading and trailing whitespace, the question must be non-empty and contain no more than 256 Unicode code points.
    * 
    * This parameter is required.
    * 
@@ -91,6 +96,7 @@ export class RetrieveKnowledgePointsRequest extends $dara.Model {
     return {
       focusObjects: 'FocusObjects',
       knowledgeBaseIds: 'KnowledgeBaseIds',
+      knowledgePointTypes: 'KnowledgePointTypes',
       maxResults: 'MaxResults',
       query: 'Query',
     };
@@ -100,6 +106,7 @@ export class RetrieveKnowledgePointsRequest extends $dara.Model {
     return {
       focusObjects: { 'type': 'array', 'itemType': RetrieveKnowledgePointsRequestFocusObjects },
       knowledgeBaseIds: { 'type': 'array', 'itemType': 'string' },
+      knowledgePointTypes: { 'type': 'array', 'itemType': 'string' },
       maxResults: 'number',
       query: 'string',
     };
@@ -111,6 +118,9 @@ export class RetrieveKnowledgePointsRequest extends $dara.Model {
     }
     if(Array.isArray(this.knowledgeBaseIds)) {
       $dara.Model.validateArray(this.knowledgeBaseIds);
+    }
+    if(Array.isArray(this.knowledgePointTypes)) {
+      $dara.Model.validateArray(this.knowledgePointTypes);
     }
     super.validate();
   }

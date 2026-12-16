@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListKnowledgeSourcesResponseBodyDataSourcesDataSource extends $dara.Model {
   /**
    * @remarks
-   * The ID of the DataWorks data source. The server uses this ID to resolve the workspace, environment, and data source type.
+   * The ID of the DataWorks data source. The server uses this ID to parse the associated workspace, environment, and data source type.
    * 
    * @example
    * 12345
@@ -35,7 +35,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDataSource extends $dara
 export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentDingTalk extends $dara.Model {
   /**
    * @remarks
-   * The Feishu or Lark application ID. This is not the AppSecret.
+   * The Feishu/Lark application ID. This is not the AppSecret.
    * 
    * @example
    * app-001
@@ -43,7 +43,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentDingTalk extends
   appId?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   static names(): { [key: string]: string } {
@@ -75,7 +75,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentDingTalk extends
 export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentFeishu extends $dara.Model {
   /**
    * @remarks
-   * The Feishu or Lark application ID. This is not the AppSecret.
+   * The Feishu/Lark application ID. This is not the AppSecret.
    * 
    * @example
    * app-001
@@ -83,7 +83,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentFeishu extends $
   appId?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   static names(): { [key: string]: string } {
@@ -115,7 +115,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentFeishu extends $
 export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentLark extends $dara.Model {
   /**
    * @remarks
-   * The Feishu or Lark application ID. This is not the AppSecret.
+   * The Feishu/Lark application ID. This is not the AppSecret.
    * 
    * @example
    * app-001
@@ -123,7 +123,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentLark extends $da
   appId?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   static names(): { [key: string]: string } {
@@ -163,10 +163,10 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeComSpaces exte
   spaceId?: string;
   /**
    * @remarks
-   * The display name verified by the server. This field is not used for identity verification.
+   * The display name verified by the server. This field is not used to determine identity.
    * 
    * @example
-   * R&D Knowledge
+   * R&D knowledge
    */
   spaceName?: string;
   static names(): { [key: string]: string } {
@@ -195,7 +195,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeComSpaces exte
 export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeCom extends $dara.Model {
   /**
    * @remarks
-   * The ID of the WeCom bot.
+   * The WeCom bot ID.
    * 
    * @example
    * bot-001
@@ -203,7 +203,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeCom extends $d
   botId?: string;
   /**
    * @remarks
-   * The selected shared spaces, including their identities and display names.
+   * The selected shared spaces, along with their identities and display names.
    */
   spaces?: ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeComSpaces[];
   static names(): { [key: string]: string } {
@@ -235,7 +235,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeCom extends $d
 export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuqueTeams extends $dara.Model {
   /**
    * @remarks
-   * The URL of the team site.
+   * The team site address.
    * 
    * @example
    * https://www.yuque.com
@@ -243,7 +243,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuqueTeams exten
   host?: string;
   /**
    * @remarks
-   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
+   * The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.
    */
   sourceUrls?: string[];
   /**
@@ -267,7 +267,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuqueTeams exten
    * The team name. This is read-only display information.
    * 
    * @example
-   * Sample Team
+   * Sample team
    */
   teamName?: string;
   static names(): { [key: string]: string } {
@@ -305,7 +305,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuqueTeams exten
 export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuque extends $dara.Model {
   /**
    * @remarks
-   * The Yuque team configurations. Each team independently selects the synchronization scope.
+   * The Yuque team configurations. Each team independently selects its synchronization scope.
    */
   teams?: ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuqueTeams[];
   static names(): { [key: string]: string } {
@@ -335,7 +335,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuque extends $d
 export class ListKnowledgeSourcesResponseBodyDataSourcesDocument extends $dara.Model {
   /**
    * @remarks
-   * The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, or YUQUE. The connector type cannot be changed after the source is created.
+   * The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, or YUQUE. The connector type cannot be changed after creation.
    * 
    * @example
    * WECOM
@@ -343,32 +343,32 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocument extends $dara.M
   connectorType?: string;
   /**
    * @remarks
-   * Indicates whether the credentials required by the connector are configured. This field is read-only, and the credential content or ciphertext is not returned.
+   * Indicates whether the credentials required by the connector are configured. This field is read-only and does not return the credential content or ciphertext.
    */
   credentialConfigured?: boolean;
   /**
    * @remarks
-   * The DingTalk configuration. This field is available only when the connector type is DingTalk.
+   * This field is present only when the connector is DingTalk.
    */
   dingTalk?: ListKnowledgeSourcesResponseBodyDataSourcesDocumentDingTalk;
   /**
    * @remarks
-   * The Feishu configuration. This field is available only when the connector type is Feishu.
+   * This field is present only when the connector is Feishu.
    */
   feishu?: ListKnowledgeSourcesResponseBodyDataSourcesDocumentFeishu;
   /**
    * @remarks
-   * The Lark configuration. This field is available only when the connector type is Lark.
+   * This field is present only when the connector is Lark.
    */
   lark?: ListKnowledgeSourcesResponseBodyDataSourcesDocumentLark;
   /**
    * @remarks
-   * The WeCom configuration. This field is available only when the connector type is WeCom.
+   * This field is present only when the connector is WeCom.
    */
   weCom?: ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeCom;
   /**
    * @remarks
-   * The Yuque configuration. This field is available only when the connector type is Yuque.
+   * This field is present only when the connector is Yuque.
    */
   yuque?: ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuque;
   static names(): { [key: string]: string } {
@@ -422,7 +422,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesDocument extends $dara.M
 export class ListKnowledgeSourcesResponseBodyDataSourcesProject extends $dara.Model {
   /**
    * @remarks
-   * The environment type. This optional field restricts the read environment to Dev or Prod. If this field is not specified, it does not mean that you have the permissions to read both environments.
+   * Optional. Limits the read environment to Dev or Prod. If this field is not specified, it does not grant permissions to read both environments.
    * 
    * @example
    * Prod
@@ -462,7 +462,7 @@ export class ListKnowledgeSourcesResponseBodyDataSourcesProject extends $dara.Mo
 export class ListKnowledgeSourcesResponseBodyDataSources extends $dara.Model {
   /**
    * @remarks
-   * The creation time. The value is a UNIX timestamp in milliseconds.
+   * The creation time. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1790200400000
@@ -478,12 +478,12 @@ export class ListKnowledgeSourcesResponseBodyDataSources extends $dara.Model {
   createUser?: string;
   /**
    * @remarks
-   * The data source information. This field is available only when Type is set to DATA_SOURCE.
+   * This field is present only when Type is set to DATA_SOURCE.
    */
   dataSource?: ListKnowledgeSourcesResponseBodyDataSourcesDataSource;
   /**
    * @remarks
-   * The optional description of the purpose.
+   * The description of the purpose. This field is optional.
    * 
    * @example
    * Sales metrics and policy documents
@@ -491,12 +491,12 @@ export class ListKnowledgeSourcesResponseBodyDataSources extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The document information. This field is available only when Type is set to DOCUMENT.
+   * This field is present only when Type is set to DOCUMENT.
    */
   document?: ListKnowledgeSourcesResponseBodyDataSourcesDocument;
   /**
    * @remarks
-   * The ID of the knowledge base to which the source belongs. The source cannot be migrated to another knowledge base after it is created.
+   * The ID of the knowledge base to which the source belongs. The source cannot be migrated to another knowledge base after creation.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -504,7 +504,7 @@ export class ListKnowledgeSourcesResponseBodyDataSources extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The last modification time. The value is a UNIX timestamp in milliseconds.
+   * The last modification time. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1790200300000
@@ -515,12 +515,12 @@ export class ListKnowledgeSourcesResponseBodyDataSources extends $dara.Model {
    * The name used to identify the source.
    * 
    * @example
-   * Sales Topic Project
+   * Sales topic project
    */
   name?: string;
   /**
    * @remarks
-   * The project information. This field is available only when Type is set to PROJECT.
+   * This field is present only when Type is set to PROJECT.
    */
   project?: ListKnowledgeSourcesResponseBodyDataSourcesProject;
   /**
@@ -592,7 +592,7 @@ export class ListKnowledgeSourcesResponseBodyDataSources extends $dara.Model {
 export class ListKnowledgeSourcesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The pagination token for the next page. If no next page exists, the value is null.
+   * The pagination token for the next page. If there is no next page, the value is null.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ
@@ -640,7 +640,7 @@ export class ListKnowledgeSourcesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data returned when the request is successful.
+   * The business data returned if the request is successful.
    */
   data?: ListKnowledgeSourcesResponseBodyData;
   /**
@@ -653,7 +653,7 @@ export class ListKnowledgeSourcesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The error message returned when the request fails.
+   * The secure error message returned when the request fails.
    * 
    * @example
    * The request parameters are invalid
@@ -661,7 +661,7 @@ export class ListKnowledgeSourcesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used to troubleshoot issues.
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

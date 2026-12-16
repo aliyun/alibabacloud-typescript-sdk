@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFilesResponseBodyDataFiles extends $dara.Model {
   /**
    * @remarks
-   * The path of the folder where the file is stored.
+   * The path of the folder where the file is located.
    * 
    * @example
    * Business_process/my_first_business_process/MaxCompute/ods_layer
@@ -13,18 +13,12 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   absoluteFolderPath?: string;
   /**
    * @remarks
-   * Indicates whether the automatic parsing feature is enabled for the file. Valid values:
-   * 
-   * 
-   * 
+   * Specifies whether the automatic parsing feature is enabled for the file. Valid values:
    * 
    * - true: The file automatically parses code.
    * - false: The file does not automatically parse code.
    * 
-   * 
-   * 
-   * 
-   * This parameter corresponds to the "Code Parsing" option when you select "Same Cycle" in "Scheduling Configuration &gt; Scheduling Dependencies" for a Data Studio task in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the Code Parsing setting when you select Same Cycle for Schedule Dependencies in the Schedule section of the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * true
@@ -32,10 +26,12 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   autoParsing?: boolean;
   /**
    * @remarks
-   * **[Deprecated]** The ID of the workflow to which the file belongs. This field is deprecated. Use the BusinessId field instead.
+   * **[Deprecated]** The ID of the workflow to which the file belongs. Use the BusinessId field instead.
    * 
    * @example
    * 300000
+   * 
+   * @deprecated
    */
   bizId?: number;
   /**
@@ -48,7 +44,10 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   businessId?: number;
   /**
    * @remarks
-   * The current commit status of the file. Valid values: 0 (the latest code has not been committed) and 1 (the latest code has been committed).
+   * The current commit status of the file. Valid values:
+   * 
+   * - 0: The latest code is not committed.
+   * - 1: The latest code is committed.
    * 
    * @example
    * 1
@@ -56,7 +55,7 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   commitStatus?: number;
   /**
    * @remarks
-   * The name of the data source used when the task corresponding to the file is executed.
+   * The name of the data source used to run the task corresponding to the file.
    * 
    * @example
    * odps_source
@@ -64,15 +63,17 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   connectionName?: string;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated. You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query file content.
+   * Deprecated. Call `GetFile` to retrieve the file content.
    * 
    * @example
    * SHOW TABLES;
+   * 
+   * @deprecated
    */
   content?: string;
   /**
    * @remarks
-   * The timestamp when the file was created, in milliseconds.
+   * The timestamp in milliseconds when the file was created.
    * 
    * @example
    * 1593950832000
@@ -104,7 +105,7 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   fileDescription?: string;
   /**
    * @remarks
-   * The ID of the folder where the file is stored.
+   * The ID of the folder where the file is located.
    * 
    * @example
    * 2735c2****
@@ -128,7 +129,7 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The file type. Different file types have different codes. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+   * The type of the file. Different file types use different code types. For more information, see [DataWorks node types](https://help.aliyun.com/document_detail/600169.html).
    * 
    * @example
    * 10
@@ -136,9 +137,9 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   fileType?: number;
   /**
    * @remarks
-   * If the current file is a MaxCompute resource file, this field indicates whether the resource file needs to be uploaded to MaxCompute.
+   * Indicates whether the resource file needs to be uploaded to MaxCompute if the current file is a MaxCompute resource file.
    * 
-   * This parameter needs to be configured only when the file is a MaxCompute resource file.
+   * You need to configure this parameter only when the file is a MaxCompute resource file.
    * 
    * @example
    * false
@@ -146,7 +147,7 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   isMaxCompute?: boolean;
   /**
    * @remarks
-   * The timestamp of the last file edit, in milliseconds.
+   * The timestamp in milliseconds when the file was last edited.
    * 
    * @example
    * 1593950832000
@@ -178,7 +179,7 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * If the current file is an internal file of a combined node, this field indicates the ID of the corresponding combined node file.
+   * The ID of the corresponding combination node file if the current file is an internal file of a combination node file.
    * 
    * @example
    * -1
@@ -188,15 +189,12 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
    * @remarks
    * The functional module to which the file belongs. Valid values:
    * 
-   * 
-   * 
-   * 
    * - NORMAL: Data Studio.
-   * - MANUAL: manual node.
-   * - MANUAL_BIZ: manual workflow.
-   * - SKIP: dry-run scheduling in Data Studio.
-   * - ADHOCQUERY: ad hoc query.
-   * - COMPONENT: component management.
+   * - MANUAL: Manual task.
+   * - MANUAL_BIZ: Manual workflow.
+   * - SKIP: Dry run in Data Studio.
+   * - ADHOCQUERY: Ad hoc query.
+   * - COMPONENT: Component management.
    * 
    * @example
    * NORMAL
@@ -268,12 +266,12 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
 export class ListFilesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The file details.
+   * The details of the files.
    */
   files?: ListFilesResponseBodyDataFiles[];
   /**
    * @remarks
-   * The page number of the returned data.
+   * The page number of the requested data.
    * 
    * @example
    * 1
@@ -281,7 +279,7 @@ export class ListFilesResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of data entries returned on each page.
    * 
    * @example
    * 10
@@ -289,7 +287,7 @@ export class ListFilesResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries that meet the conditions.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 13
@@ -328,7 +326,7 @@ export class ListFilesResponseBodyData extends $dara.Model {
 export class ListFilesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data details.
+   * The details of the response data.
    */
   data?: ListFilesResponseBodyData;
   /**
@@ -357,7 +355,7 @@ export class ListFilesResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request ID. You can use this ID to troubleshoot issues.
+   * The request ID. You can use this ID to troubleshoot errors.
    * 
    * @example
    * 0000-ABCD-****

@@ -13,7 +13,7 @@ export class ListCodeReviewsResponseBodyPagingInfoCodeReviews extends $dara.Mode
   command?: string;
   /**
    * @remarks
-   * The creation time. The value is a UNIX timestamp in milliseconds.
+   * The creation time as a timestamp in milliseconds.
    * 
    * @example
    * 1793145600000
@@ -29,7 +29,7 @@ export class ListCodeReviewsResponseBodyPagingInfoCodeReviews extends $dara.Mode
   creator?: string;
   /**
    * @remarks
-   * The review description provided upon creation.
+   * The review description provided at creation.
    * 
    * @example
    * Code review
@@ -37,7 +37,7 @@ export class ListCodeReviewsResponseBodyPagingInfoCodeReviews extends $dara.Mode
   description?: string;
   /**
    * @remarks
-   * The account ID of the final approver. This field is empty if no approval decision has been made.
+   * The account ID of the final reviewer. This value is empty if the review has not been approved.
    * 
    * @example
    * 209000000000000001
@@ -45,7 +45,7 @@ export class ListCodeReviewsResponseBodyPagingInfoCodeReviews extends $dara.Mode
   finalReviewer?: string;
   /**
    * @remarks
-   * The unique ID of the review.
+   * The unique identifier of the review.
    * 
    * @example
    * review-id
@@ -53,7 +53,7 @@ export class ListCodeReviewsResponseBodyPagingInfoCodeReviews extends $dara.Mode
   id?: string;
   /**
    * @remarks
-   * The update time. The value is a UNIX timestamp in milliseconds.
+   * The modification time as a timestamp in milliseconds.
    * 
    * @example
    * 1793145600000
@@ -101,7 +101,7 @@ export class ListCodeReviewsResponseBodyPagingInfoCodeReviews extends $dara.Mode
   regionId?: string;
   /**
    * @remarks
-   * The approval time. This field is empty if no approval decision has been made.
+   * The review time. This value is empty if the review has not been approved. The value is a 13-digit UNIX timestamp in milliseconds.
    * 
    * @example
    * 1793145660000

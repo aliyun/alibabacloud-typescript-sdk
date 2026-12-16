@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListServerIdeImagesResponseBodyPagingInfoImages extends $dara.Model {
   /**
    * @remarks
-   * The image ID used by the instance.
+   * The ID of the image used by the instance.
    * 
    * @example
    * System_serveride_notebook_20240822
@@ -13,7 +13,7 @@ export class ListServerIdeImagesResponseBodyPagingInfoImages extends $dara.Model
   imageId?: string;
   /**
    * @remarks
-   * The image name.
+   * The name of the image.
    * 
    * @example
    * serveride_notebook
@@ -21,7 +21,7 @@ export class ListServerIdeImagesResponseBodyPagingInfoImages extends $dara.Model
   imageName?: string;
   /**
    * @remarks
-   * The image URL.
+   * The URL of the image.
    * 
    * @example
    * registry.cn-hangzhou.aliyuncs.com/example/serveride:latest
@@ -29,7 +29,7 @@ export class ListServerIdeImagesResponseBodyPagingInfoImages extends $dara.Model
   imageUrl?: string;
   /**
    * @remarks
-   * The image status.
+   * The status of the image.
    * 
    * @example
    * AVAILABLE
@@ -65,7 +65,7 @@ export class ListServerIdeImagesResponseBodyPagingInfoImages extends $dara.Model
 export class ListServerIdeImagesResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * The list of images available for personal development environments.
+   * The list of available images for personal development environments.
    */
   images?: ListServerIdeImagesResponseBodyPagingInfoImages[];
   /**
@@ -78,7 +78,7 @@ export class ListServerIdeImagesResponseBodyPagingInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -86,7 +86,7 @@ export class ListServerIdeImagesResponseBodyPagingInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records that match the filter conditions.
+   * The total number of entries that meet the conditions.
    * 
    * @example
    * 3
@@ -125,7 +125,7 @@ export class ListServerIdeImagesResponseBodyPagingInfo extends $dara.Model {
 export class ListServerIdeImagesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records returned in this response.
+   * The maximum number of entries returned in the current response.
    * 
    * @example
    * 20
@@ -146,7 +146,7 @@ export class ListServerIdeImagesResponseBody extends $dara.Model {
   pagingInfo?: ListServerIdeImagesResponseBodyPagingInfo;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * E7D55162-4489-1619-AAF5-3F97D5FCA948

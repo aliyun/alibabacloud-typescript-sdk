@@ -29,7 +29,7 @@ export class UpdateBusinessResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request ID.
+   * The request ID. You can use the ID to troubleshoot issues.
    * 
    * @example
    * 0000-ABCD-EFG****
@@ -37,11 +37,10 @@ export class UpdateBusinessResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true
-   * 
-   * - false
+   * - true: The request is successful.
+   * - false: The request failed.
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCalendarsRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the scheduling calendar. Partial match is supported.
+   * The name of the scheduling calendar. Substring match is supported.
    * 
    * @example
    * calendar
@@ -29,7 +29,7 @@ export class ListCalendarsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of items per page. Default value: 10. Valid values: 1 to 100.
+   * The number of entries per page. Default value: 10. Valid values: 1 to 100.
    * 
    * @example
    * 10
@@ -37,7 +37,7 @@ export class ListCalendarsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The workspace ID. Queries the calendars applicable to this workspace, including those applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.
+   * The workspace ID. Queries the calendars applicable to the workspace, including calendars applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.
    * 
    * @example
    * 1000
@@ -48,7 +48,7 @@ export class ListCalendarsRequest extends $dara.Model {
    * The sorting rule. The format is "Field Direction", separated by a space.
    * 
    * - Field: ModifyTime, Name, or Id.
-   * - Direction: Asc for ascending order, or Desc for descending order. If this parameter is not specified, Asc is used.
+   * - Direction: Asc (ascending order) or Desc (descending order). If not specified, the default value is Asc.
    * 
    * Default value: ModifyTime Desc.
    * 
