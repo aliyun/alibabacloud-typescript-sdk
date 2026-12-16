@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PluginClassInfo extends $dara.Model {
   /**
    * @remarks
-   * The alias of the plugin class.
+   * The plugin class alias.
    * 
    * @example
    * AI Safety Guardrail
@@ -21,7 +21,7 @@ export class PluginClassInfo extends $dara.Model {
   configExample?: string;
   /**
    * @remarks
-   * The description of the plugin class.
+   * The plugin class description.
    * 
    * @example
    * AI request content security detection plugin
@@ -69,7 +69,7 @@ export class PluginClassInfo extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The name of the plugin class.
+   * The plugin class name.
    * 
    * @example
    * ai-security-guard
@@ -133,7 +133,7 @@ export class PluginClassInfo extends $dara.Model {
   wasmLanguage?: string;
   /**
    * @remarks
-   * The download URL of the Wasm file.
+   * The Wasm file download URL.
    * 
    * @example
    * https://...

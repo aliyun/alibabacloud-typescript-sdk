@@ -29,7 +29,7 @@ export class ListSourcesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the resource group used to filter resources. This parameter is also used for Resource Access Management (RAM) authentication.
+   * The ID of the resource group used for filtering and RAM authentication.
    * 
    * @example
    * rg-xxxx

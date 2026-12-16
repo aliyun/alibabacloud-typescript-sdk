@@ -76,7 +76,7 @@ export class ModelApiApiInfoIngressInfo extends $dara.Model {
   environmentInfo?: ModelApiApiInfoIngressInfoEnvironmentInfo;
   /**
    * @remarks
-   * The ingress class.
+   * The listened ingress class.
    * 
    * @example
    * apig
@@ -151,7 +151,7 @@ export class ModelApiApiInfoIngressInfo extends $dara.Model {
 export class ModelApiApiInfoModelApiInfoResolvedModelSelection extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the expanded collection of the current configuration is fully read. A fully empty group returns true and an empty array. Missing, invalid groups, or read failures return false. This does not reflect the online publishing or consumer permission status.
+   * Specifies whether the expanded collection of the currently configured group is completely read. A complete empty group is true with an empty array. Missing, illegal groups, or read failures result in false. This does not represent the online publication or consumer permission status.
    * 
    * @example
    * true
@@ -159,7 +159,7 @@ export class ModelApiApiInfoModelApiInfoResolvedModelSelection extends $dara.Mod
   complete?: boolean;
   /**
    * @remarks
-   * The identities of the models selected for public exposure in the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. If complete is false, this is an empty array and must not be interpreted as zero models.
+   * The publicly selected model identities for the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. It is an empty array when complete=false, which cannot be interpreted as zero models.
    */
   modelCardIds?: string[];
   static names(): { [key: string]: string } {
@@ -191,7 +191,7 @@ export class ModelApiApiInfoModelApiInfoResolvedModelSelection extends $dara.Mod
 export class ModelApiApiInfoModelApiInfo extends $dara.Model {
   /**
    * @remarks
-   * The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publishing or activation.
+   * The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.
    * 
    * @example
    * false
@@ -199,7 +199,7 @@ export class ModelApiApiInfoModelApiInfo extends $dara.Model {
   directSupplyFallbackEnabled?: boolean;
   /**
    * @remarks
-   * The model exposure mode. Only SELECTED is supported in Phase 1.
+   * The model exposure mode. Only SELECTED is supported in the first phase.
    * 
    * @example
    * SELECTED
@@ -212,12 +212,12 @@ export class ModelApiApiInfoModelApiInfo extends $dara.Model {
   modelSelection?: ModelSelection;
   /**
    * @remarks
-   * The read-only collection of publicly exposed models for the current configuration. It retains the modelSelection edit source, but the successful online collection is still subject to publishedEndpoints.
+   * The read-only collection of public models for the current configuration. It retains the modelSelection edit source, and the online successful collection is still subject to publishedEndpoints.
    */
   resolvedModelSelection?: ModelApiApiInfoModelApiInfoResolvedModelSelection;
   /**
    * @remarks
-   * The routing mode. Only Direct is supported in Phase 1.
+   * The routing mode. Only Direct is supported in the first phase.
    * 
    * @example
    * Direct
@@ -277,7 +277,7 @@ export class ModelApiApiInfoModelCardRuntimeDiagnostics extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * Indicates whether the marker of the deployment configuration is invalid.
+   * Specifies whether the marker of the deployment configuration is an invalid configuration.
    * 
    * @example
    * true
@@ -285,7 +285,7 @@ export class ModelApiApiInfoModelCardRuntimeDiagnostics extends $dara.Model {
   invalidConfiguration?: boolean;
   /**
    * @remarks
-   * The list of reasons for invalidity.
+   * The list of invalidity reasons.
    */
   reasons?: string[];
   static names(): { [key: string]: string } {
@@ -329,7 +329,7 @@ export class ModelApiApiInfoPublishedEndpoints extends $dara.Model {
   endpoint?: string;
   /**
    * @remarks
-   * The collection of executable ModelCard IDs successfully published for this path.
+   * The collection of successfully published executable ModelCard IDs for the path.
    */
   modelCardIds?: string[];
   static names(): { [key: string]: string } {
@@ -358,6 +358,326 @@ export class ModelApiApiInfoPublishedEndpoints extends $dara.Model {
   }
 }
 
+export class ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks extends $dara.Model {
+  /**
+   * @remarks
+   * The display name of the target.
+   * 
+   * @example
+   * qwen-plus
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The source. Valid values: Explicit, Logical, and Platform.
+   * 
+   * @example
+   * Explicit
+   */
+  source?: string;
+  static names(): { [key: string]: string } {
+    return {
+      name: 'name',
+      source: 'source',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      name: 'string',
+      source: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets extends $dara.Model {
+  /**
+   * @remarks
+   * The display name of the target.
+   * 
+   * @example
+   * qwen-plus
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The Auto slot.
+   * 
+   * @example
+   * standard
+   */
+  slot?: string;
+  /**
+   * @remarks
+   * The weight of the positive-weight target.
+   * 
+   * @example
+   * 80
+   */
+  weight?: number;
+  static names(): { [key: string]: string } {
+    return {
+      name: 'name',
+      slot: 'slot',
+      weight: 'weight',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      name: 'string',
+      slot: 'string',
+      weight: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons extends $dara.Model {
+  /**
+   * @remarks
+   * The reason. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, and PolicyUnsupported.
+   * 
+   * @example
+   * BackupFiltered
+   */
+  code?: string;
+  /**
+   * @remarks
+   * The display name of the filtered fallback.
+   * 
+   * @example
+   * qwen-plus
+   */
+  name?: string;
+  static names(): { [key: string]: string } {
+    return {
+      code: 'code',
+      name: 'name',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      code: 'string',
+      name: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ModelApiApiInfoPublishedExecutionEndpointsEntries extends $dara.Model {
+  /**
+   * @remarks
+   * The platform tail status. Valid values: Disabled, Unsupported, Appended, and Deduplicated.
+   * 
+   * @example
+   * Appended
+   */
+  directSupply?: string;
+  /**
+   * @remarks
+   * The public platform tier selected during the last successful publication.
+   * 
+   * @example
+   * aigw/pro
+   */
+  directSupplyModel?: string;
+  /**
+   * @remarks
+   * The fallback targets arranged in the order of attempts, where the platform tail is deduplicated based on existing execution rules.
+   */
+  fallbacks?: ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks[];
+  /**
+   * @remarks
+   * The selected entry model ID. You cannot infer consumer permissions based on this ID.
+   * 
+   * @example
+   * msc-d00000000000000000000
+   */
+  modelCardId?: string;
+  /**
+   * @remarks
+   * The display name of the entry model.
+   * 
+   * @example
+   * my-model
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The entry policy. Valid values: Direct, Mapping, Weighted, and Auto.
+   * 
+   * @example
+   * Direct
+   */
+  policy?: string;
+  /**
+   * @remarks
+   * The primary targets or policy candidates, which do not represent the actual hit result of a specific request.
+   */
+  primaryTargets?: ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets[];
+  /**
+   * @remarks
+   * The reasons for being inactive or unconfigured.
+   */
+  reasons?: ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons[];
+  static names(): { [key: string]: string } {
+    return {
+      directSupply: 'directSupply',
+      directSupplyModel: 'directSupplyModel',
+      fallbacks: 'fallbacks',
+      modelCardId: 'modelCardId',
+      name: 'name',
+      policy: 'policy',
+      primaryTargets: 'primaryTargets',
+      reasons: 'reasons',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      directSupply: 'string',
+      directSupplyModel: 'string',
+      fallbacks: { 'type': 'array', 'itemType': ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks },
+      modelCardId: 'string',
+      name: 'string',
+      policy: 'string',
+      primaryTargets: { 'type': 'array', 'itemType': ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets },
+      reasons: { 'type': 'array', 'itemType': ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.fallbacks)) {
+      $dara.Model.validateArray(this.fallbacks);
+    }
+    if(Array.isArray(this.primaryTargets)) {
+      $dara.Model.validateArray(this.primaryTargets);
+    }
+    if(Array.isArray(this.reasons)) {
+      $dara.Model.validateArray(this.reasons);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ModelApiApiInfoPublishedExecutionEndpoints extends $dara.Model {
+  /**
+   * @remarks
+   * The endpoint type. Valid values: standard and passthrough.
+   * 
+   * @example
+   * standard
+   */
+  deliveryMode?: string;
+  /**
+   * @remarks
+   * The built-in endpoint name.
+   * 
+   * @example
+   * create-chat-completion
+   */
+  endpoint?: string;
+  /**
+   * @remarks
+   * The entry models and exclusions under the endpoint.
+   */
+  entries?: ModelApiApiInfoPublishedExecutionEndpointsEntries[];
+  static names(): { [key: string]: string } {
+    return {
+      deliveryMode: 'deliveryMode',
+      endpoint: 'endpoint',
+      entries: 'entries',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      deliveryMode: 'string',
+      endpoint: 'string',
+      entries: { 'type': 'array', 'itemType': ModelApiApiInfoPublishedExecutionEndpointsEntries },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.entries)) {
+      $dara.Model.validateArray(this.entries);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ModelApiApiInfoPublishedExecution extends $dara.Model {
+  /**
+   * @remarks
+   * The published endpoints.
+   */
+  endpoints?: ModelApiApiInfoPublishedExecutionEndpoints[];
+  /**
+   * @remarks
+   * The availability status of the most recent successful publish result. Valid values: Available, NeverPublished, Offline, and Unknown.
+   * 
+   * @example
+   * Available
+   */
+  state?: string;
+  static names(): { [key: string]: string } {
+    return {
+      endpoints: 'endpoints',
+      state: 'state',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      endpoints: { 'type': 'array', 'itemType': ModelApiApiInfoPublishedExecutionEndpoints },
+      state: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.endpoints)) {
+      $dara.Model.validateArray(this.endpoints);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ModelApiApiInfo extends $dara.Model {
   /**
    * @remarks
@@ -374,7 +694,7 @@ export class ModelApiApiInfo extends $dara.Model {
   basePath?: string;
   /**
    * @remarks
-   * The read-only correlation identifier for creation requests. It is returned only when the association with the same instance is unique within approximately 24 hours after the first persistence following normal authentication. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.
+   * The read-only association identifier for creation requests. It is returned only within approximately 24 hours after the first persistence upon successful authentication and when the association with the same instance is unique. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.
    * 
    * @example
    * b1907ca4-952c-4c5f-8d1f-0aa6ae339c96
@@ -382,7 +702,7 @@ export class ModelApiApiInfo extends $dara.Model {
   creationClientToken?: string;
   /**
    * @remarks
-   * The deletion status of the new version model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical undeployment. The absence of this field does not indicate that the deletion is complete.
+   * The deletion status of the new model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.
    * 
    * @example
    * Deleting
@@ -390,7 +710,7 @@ export class ModelApiApiInfo extends $dara.Model {
   deleteStatus?: string;
   /**
    * @remarks
-   * The publish status of the API operation.
+   * The publication status of the API operation.
    * 
    * @example
    * {"example-scope":{"deployedCnt":1,"cnt":1}}
@@ -398,7 +718,7 @@ export class ModelApiApiInfo extends $dara.Model {
   deployCntMap?: { [key: string]: ModelApiApiInfoDeployCntMapValue };
   /**
    * @remarks
-   * The reason for the deployment or deletion failure. This field is read-only.
+   * The reason for the publishing or deletion failure. This field is read-only.
    * 
    * @example
    * The model configuration is unavailable
@@ -419,7 +739,7 @@ export class ModelApiApiInfo extends $dara.Model {
   domainIds?: string[];
   /**
    * @remarks
-   * The read-only domain name details and the default domain name flag.
+   * The read-only details and default domain flag of the domain.
    */
   domainInfos?: ModelApiDomainInfo[];
   /**
@@ -466,12 +786,12 @@ export class ModelApiApiInfo extends $dara.Model {
   ingressInfo?: ModelApiApiInfoIngressInfo;
   /**
    * @remarks
-   * The model API public selection information.
+   * The public selection information of the model API.
    */
   modelApiInfo?: ModelApiApiInfoModelApiInfo;
   /**
    * @remarks
-   * The read-only runtime diagnostic information for model cards, derived from the original markers of the deployment configuration. It is used only for the readability and diagnostics of abnormal drafts.
+   * The read-only runtime diagnostics of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.
    */
   modelCardRuntimeDiagnostics?: ModelApiApiInfoModelCardRuntimeDiagnostics[];
   /**
@@ -492,7 +812,7 @@ export class ModelApiApiInfo extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The inline configurations for AI request logs and AI security protection.
+   * The inline configuration for AI request logs and AI security protection.
    */
   policyConfigs?: ModelApiPolicyConfig[];
   /**
@@ -502,9 +822,14 @@ export class ModelApiApiInfo extends $dara.Model {
   protocols?: string[];
   /**
    * @remarks
-   * The collection of successfully published per-path executable models. This field is read-only. It is empty when a snapshot is missing, which does not represent consumer permission.
+   * The read-only collection of successfully published per-path executable models. This collection is empty when a snapshot is missing and does not represent consumer permissions.
    */
   publishedEndpoints?: ModelApiApiInfoPublishedEndpoints[];
+  /**
+   * @remarks
+   * The execution rules of the most recent successful publish. This field is read-only. No fallback order is inferred when historical evidence is missing.
+   */
+  publishedExecution?: ModelApiApiInfoPublishedExecution;
   /**
    * @remarks
    * The resource group ID.
@@ -515,7 +840,7 @@ export class ModelApiApiInfo extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The publishing status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when a deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.
+   * The publish status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when the deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.
    * 
    * @example
    * Deployed
@@ -558,6 +883,7 @@ export class ModelApiApiInfo extends $dara.Model {
       policyConfigs: 'policyConfigs',
       protocols: 'protocols',
       publishedEndpoints: 'publishedEndpoints',
+      publishedExecution: 'publishedExecution',
       resourceGroupId: 'resourceGroupId',
       status: 'status',
       type: 'type',
@@ -589,6 +915,7 @@ export class ModelApiApiInfo extends $dara.Model {
       policyConfigs: { 'type': 'array', 'itemType': ModelApiPolicyConfig },
       protocols: { 'type': 'array', 'itemType': 'string' },
       publishedEndpoints: { 'type': 'array', 'itemType': ModelApiApiInfoPublishedEndpoints },
+      publishedExecution: ModelApiApiInfoPublishedExecution,
       resourceGroupId: 'string',
       status: 'string',
       type: 'string',
@@ -629,6 +956,9 @@ export class ModelApiApiInfo extends $dara.Model {
     }
     if(Array.isArray(this.publishedEndpoints)) {
       $dara.Model.validateArray(this.publishedEndpoints);
+    }
+    if(this.publishedExecution && typeof (this.publishedExecution as any).validate === 'function') {
+      (this.publishedExecution as any).validate();
     }
     if(this.versionInfo && typeof (this.versionInfo as any).validate === 'function') {
       (this.versionInfo as any).validate();

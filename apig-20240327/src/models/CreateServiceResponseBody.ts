@@ -56,7 +56,7 @@ export class CreateServiceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * C67DED2B-F19B-5BEC-88C1-D6EB854CD0D4

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListGatewayFeaturesResponseBodyDataItemsConstraints extends $dara.Model {
   /**
    * @remarks
-   * The maximum body collection size per request, in bytes. This value is returned based on the managed form of the gateway deployment cluster. Only the log-request-response feature returns this field.
+   * The maximum collection size limit for a single body in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.
    * 
    * @example
    * 5120
@@ -35,7 +35,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsConstraints extends $dara.M
 export class ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions extends $dara.Model {
   /**
    * @remarks
-   * The pass parameter key.
+   * The key used to pass the parameter.
    * 
    * @example
    * KEEP_UNCHANGED
@@ -86,7 +86,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
    * The parameter description.
    * 
    * @example
-   * Applies to the request and response phases. Enabling gzip compresses request responses, which reduces gateway traffic but increases gateway CPU consumption
+   * Applies to the request and response phases. Enabling gzip compresses requests and responses, which reduces gateway traffic but increases gateway CPU consumption
    */
   description?: string;
   /**
@@ -100,8 +100,8 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   /**
    * @remarks
    * The parameter group. Valid values:
-   * - Telemetry: An observability parameter.
-   * - Engine: An engine parameter.
+   * - Telemetry: Observability parameters.
+   * - Engine: Engine parameters.
    * 
    * @example
    * Engine
@@ -110,10 +110,10 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   /**
    * @remarks
    * The input type of the parameter. Valid values:
-   * - Trigger: Toggle.
-   * - Input: Text input.
-   * - SingleSelect: Single-select.
-   * - MultiSelect: Multi-select.
+   * - Trigger: Switch.
+   * - Input: Input field.
+   * - SingleSelect: Single selection.
+   * - MultiSelect: Multiple selection.
    * 
    * @example
    * Trigger
@@ -121,7 +121,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   inputType?: string;
   /**
    * @remarks
-   * The maximum length supported by the parameter value. This is valid only when the value type is string.
+   * The maximum length supported for the parameter value. This parameter is valid only when the value type is string.
    * 
    * @example
    * 64
@@ -129,7 +129,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   maxLength?: number;
   /**
    * @remarks
-   * The maximum value supported by the parameter. This is valid only when the value type is int32, int64, or float.
+   * The maximum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
    * 
    * @example
    * 65535
@@ -137,7 +137,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   maxValue?: string;
   /**
    * @remarks
-   * The minimum length supported by the parameter value. This is valid only when the value type is string.
+   * The minimum length supported for the parameter value. This parameter is valid only when the value type is string.
    * 
    * @example
    * 8
@@ -145,7 +145,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   minLength?: number;
   /**
    * @remarks
-   * The minimum value supported by the parameter. This is valid only when the value type is int32, int64, or float.
+   * The minimum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
    * 
    * @example
    * 100
@@ -169,7 +169,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   readOnly?: boolean;
   /**
    * @remarks
-   * The regular expression that the parameter value must match. This is valid only when the parameter value type is string.
+   * The regular expression that the parameter value must match. This parameter is valid only when the value type is string.
    * 
    * @example
    * [a-z].*
@@ -177,19 +177,19 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   regex?: string;
   /**
    * @remarks
-   * The list of options supported by the parameter value.
+   * The list of supported options for the parameter value.
    */
   valueOptions?: ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions[];
   /**
    * @remarks
-   * The type supported by the parameter value. Valid values:
+   * The supported types of the parameter value. Valid values:
    * - bool: Boolean.
    * - string: String.
    * - int32: 32-bit integer.
    * - int64: 64-bit integer.
    * - json: JSON format.
    * - array: JSON array format.
-   * - float: Floating-point.
+   * - float: Floating-point number.
    * 
    * @example
    * bool
@@ -258,7 +258,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
 export class ListGatewayFeaturesResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The runtime constraints calculated based on the current gateway form. Only returned for specific features.
+   * The runtime constraints calculated based on the current gateway form. This field is returned only for specific features.
    */
   constraints?: ListGatewayFeaturesResponseBodyDataItemsConstraints;
   /**
@@ -274,11 +274,20 @@ export class ListGatewayFeaturesResponseBodyDataItems extends $dara.Model {
    * "true"
    */
   value?: string;
+  /**
+   * @remarks
+   * The current value state. This field is returned only for the client address preservation parameter of managed Internet-facing NLB instances. Determined indicates that the value is true or false. Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.
+   * 
+   * @example
+   * Determined
+   */
+  valueState?: string;
   static names(): { [key: string]: string } {
     return {
       constraints: 'constraints',
       definition: 'definition',
       value: 'value',
+      valueState: 'valueState',
     };
   }
 
@@ -287,6 +296,7 @@ export class ListGatewayFeaturesResponseBodyDataItems extends $dara.Model {
       constraints: ListGatewayFeaturesResponseBodyDataItemsConstraints,
       definition: ListGatewayFeaturesResponseBodyDataItemsDefinition,
       value: 'string',
+      valueState: 'string',
     };
   }
 

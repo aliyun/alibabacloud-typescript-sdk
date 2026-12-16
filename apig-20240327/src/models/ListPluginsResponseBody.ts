@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPluginsResponseBodyDataItemsAttachmentInfo extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the plug-in is enabled.
+   * Indicates whether the plugin is enabled.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class ListPluginsResponseBodyDataItemsAttachmentInfo extends $dara.Model 
   enable?: string;
   /**
    * @remarks
-   * The plug-in mounting ID.
+   * The plugin attachment ID.
    * 
    * @example
    * pa-ct2irn6m1hkreaen0t40
@@ -109,7 +109,7 @@ export class ListPluginsResponseBodyDataItemsPluginClassInfo extends $dara.Model
   executeStage?: string;
   /**
    * @remarks
-   * The plug-in name.
+   * The plugin name.
    * 
    * @example
    * key-rate-limit
@@ -117,7 +117,7 @@ export class ListPluginsResponseBodyDataItemsPluginClassInfo extends $dara.Model
   name?: string;
   /**
    * @remarks
-   * The plug-in type ID.
+   * The plugin type ID.
    * 
    * @example
    * pls-cqebrgh46ppatmpri
@@ -125,7 +125,7 @@ export class ListPluginsResponseBodyDataItemsPluginClassInfo extends $dara.Model
   pluginClassId?: string;
   /**
    * @remarks
-   * The plug-in source.
+   * The plugin source.
    * 
    * @example
    * HigressOfficial
@@ -185,7 +185,7 @@ export class ListPluginsResponseBodyDataItemsPluginClassInfo extends $dara.Model
 export class ListPluginsResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The plug-in mounting information.
+   * The plugin attachment information.
    */
   attachmentInfo?: ListPluginsResponseBodyDataItemsAttachmentInfo;
   /**
@@ -195,12 +195,12 @@ export class ListPluginsResponseBodyDataItems extends $dara.Model {
   gatewayInfo?: ListPluginsResponseBodyDataItemsGatewayInfo;
   /**
    * @remarks
-   * The plug-in type information.
+   * The plugin type information.
    */
   pluginClassInfo?: ListPluginsResponseBodyDataItemsPluginClassInfo;
   /**
    * @remarks
-   * The plug-in ID.
+   * The plugin ID.
    * 
    * @example
    * pl-cvu6r4um1hko3b3ti0a0
@@ -245,7 +245,7 @@ export class ListPluginsResponseBodyDataItems extends $dara.Model {
 export class ListPluginsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of plug-ins.
+   * The plugin list.
    */
   items?: ListPluginsResponseBodyDataItems[];
   /**
@@ -258,7 +258,7 @@ export class ListPluginsResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 10

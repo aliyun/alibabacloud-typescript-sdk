@@ -9,7 +9,7 @@ import { HttpDubboTranscoder } from "./HttpDubboTranscoder";
 export class CreateHttpApiRouteRequestBackendConfigServices extends $dara.Model {
   /**
    * @remarks
-   * The group of the service. This parameter is used in HTTP-to-Dubbo conversion scenarios.
+   * The service group. This parameter is used in HTTP-to-Dubbo conversion scenarios.
    * 
    * @example
    * DEFAULT_GROUP
@@ -33,7 +33,7 @@ export class CreateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   modelName?: string;
   /**
    * @remarks
-   * The namespace of the service. This parameter is used in HTTP-to-Dubbo conversion scenarios.
+   * The service namespace. This parameter is used in HTTP-to-Dubbo conversion scenarios.
    * 
    * @example
    * public
@@ -41,7 +41,7 @@ export class CreateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   namespace?: string;
   /**
    * @remarks
-   * The service port. Do not pass this parameter for dynamic ports.
+   * The service port. Do not specify this parameter for dynamic ports.
    * 
    * @example
    * 8080
@@ -59,7 +59,7 @@ export class CreateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   protocol?: string;
   /**
    * @remarks
-   * The ID of the service.
+   * The service ID.
    * 
    * @example
    * svc-crbgq0dlhtgr***
@@ -135,10 +135,10 @@ export class CreateHttpApiRouteRequestBackendConfig extends $dara.Model {
   /**
    * @remarks
    * The backend service scenario. Valid values:
-   * - SingleService: single service.
-   * - MultiServiceByRatio: canary release for multiple services by ratio.
-   * - Mock: mock service.
-   * - Redirect: redirect service.
+   * - SingleService: Single service.
+   * - MultiServiceByRatio: Canary release of multiple services by ratio.
+   * - Mock: Mock service.
+   * - Redirect: Redirect service.
    * 
    * @example
    * SingleService
@@ -291,7 +291,7 @@ export class CreateHttpApiRouteRequest extends $dara.Model {
   domainIds?: string[];
   /**
    * @remarks
-   * The ID of the environment.
+   * The environment ID.
    * 
    * @example
    * env-cpqnr6tlhtgubcv***
@@ -309,7 +309,7 @@ export class CreateHttpApiRouteRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The match rules of the route.
+   * The match rule of the route.
    */
   match?: HttpRouteMatch;
   /**
@@ -327,7 +327,7 @@ export class CreateHttpApiRouteRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The policy types.
+   * The policy type.
    */
   policyConfigs?: HttpApiPolicyConfigs[];
   static names(): { [key: string]: string } {

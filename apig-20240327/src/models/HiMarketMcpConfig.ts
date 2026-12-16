@@ -76,12 +76,12 @@ export class HiMarketMcpConfigMeta extends $dara.Model {
 export class HiMarketMcpConfig extends $dara.Model {
   /**
    * @remarks
-   * The MCP server configuration.
+   * The MCP Server configuration.
    */
   mcpServerConfig?: HiMarketMcpConfigMcpServerConfig;
   /**
    * @remarks
-   * The MCP server name.
+   * The MCP Server name.
    * 
    * @example
    * my-mcp-server

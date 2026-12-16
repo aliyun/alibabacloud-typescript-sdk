@@ -20,11 +20,21 @@ export class CreateHttpApiRequestIngressConfig extends $dara.Model {
    * 
    * @example
    * env-cq146allhtgk***
+   * 
+   * @deprecated
    */
   environmentId?: string;
   /**
    * @remarks
-   * The Ingress class to listen to.
+   * The gateway instance ID. You must specify at least one of gatewayId and environmentId. If only this parameter is specified, the server parses the unique default environment of the gateway.
+   * 
+   * @example
+   * gw-xx
+   */
+  gatewayId?: string;
+  /**
+   * @remarks
+   * The Ingress class to listen on.
    * 
    * @example
    * mse
@@ -50,7 +60,7 @@ export class CreateHttpApiRequestIngressConfig extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The namespace to watch.
+   * The namespace to listen on.
    * 
    * @example
    * default
@@ -60,6 +70,7 @@ export class CreateHttpApiRequestIngressConfig extends $dara.Model {
     return {
       clusterId: 'clusterId',
       environmentId: 'environmentId',
+      gatewayId: 'gatewayId',
       ingressClass: 'ingressClass',
       overrideIngressIp: 'overrideIngressIp',
       sourceId: 'sourceId',
@@ -71,6 +82,7 @@ export class CreateHttpApiRequestIngressConfig extends $dara.Model {
     return {
       clusterId: 'string',
       environmentId: 'string',
+      gatewayId: 'string',
       ingressClass: 'string',
       overrideIngressIp: 'boolean',
       sourceId: 'string',
@@ -90,12 +102,12 @@ export class CreateHttpApiRequestIngressConfig extends $dara.Model {
 export class CreateHttpApiRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of protocols supported by the agent. This parameter is required when type is set to Agent. This parameter is not required for other types.
+   * The list of protocols supported by the agent. This parameter is required when type is set to Agent. For other types, this parameter is not required.
    */
   agentProtocols?: string[];
   /**
    * @remarks
-   * The list of AI API protocols. This parameter is required and only one protocol can be passed when type is set to LLM. This parameter is required and multiple protocols can be passed when type is set to Ai. This parameter is not required for other types. Example: OpenAI/v1.
+   * The list of AI API protocols. This parameter is required and only one protocol can be specified when type is set to LLM. This parameter is required and multiple protocols can be specified when type is set to Ai. For other types, this parameter is not required. Example: OpenAI/v1.
    */
   aiProtocols?: string[];
   /**
@@ -105,7 +117,7 @@ export class CreateHttpApiRequest extends $dara.Model {
   authConfig?: AuthConfig;
   /**
    * @remarks
-   * The base path of the API. It must start with a forward slash (/), be up to 256 bytes in length, and contain no spaces. This parameter is required when type is set to Rest. When type is set to LLM, Ai, or Agent, this parameter is optional and the default value is /.
+   * The base path of the API. It must start with a forward slash (/), be up to 256 bytes in length, and contain no spaces. This parameter is required when type is set to Rest. When type is set to LLM, Ai, or Agent, this parameter is optional and defaults to /.
    * 
    * @example
    * /v1
@@ -121,7 +133,7 @@ export class CreateHttpApiRequest extends $dara.Model {
   belongGatewayId?: string;
   /**
    * @remarks
-   * The list of deployment configurations for the HTTP API. This parameter is required and only one deployment configuration can be passed when type is set to LLM or Ai. Request-layer validation is not required for other types.
+   * The list of deployment configurations for the HTTP API. This parameter is required and only one deployment configuration can be specified when type is set to LLM or Ai. For other types, validation is not performed at the request layer.
    */
   deployConfigs?: HttpApiDeployConfig[];
   /**
@@ -144,7 +156,7 @@ export class CreateHttpApiRequest extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable permission authentication. This parameter is validated when type is set to LLM, Ai, or Agent. This parameter is not validated at the request layer when type is set to Rest.
+   * Specifies whether to enable permission authentication. This parameter is validated when type is set to LLM, Ai, or Agent. When type is set to Rest, this parameter is not validated at the request layer.
    * 
    * @example
    * true
@@ -160,12 +172,12 @@ export class CreateHttpApiRequest extends $dara.Model {
   firstByteTimeout?: number;
   /**
    * @remarks
-   * The configuration information of the HTTP Ingress API. This parameter is required and cannot be nil when type is set to HttpIngress. This parameter is not required for other types.
+   * The configuration information of the HTTP Ingress API. This parameter is required and cannot be nil when type is set to HttpIngress. For other types, this parameter is not required.
    */
   ingressConfig?: CreateHttpApiRequestIngressConfig;
   /**
    * @remarks
-   * The AI model category. This parameter is optional when type is set to LLM or Ai, and is not required for other types. Valid values: Text (text generation), Image (image generation), Audio (audio processing), Video (video generation), MultiModal (multimodal), Embedding (vector embedding), Rerank (reranking), and Others (others).
+   * The AI model category. This parameter is optional when type is set to LLM or Ai. For other types, this parameter is not required. Valid values: Text (text generation), Image (image generation), Audio (audio processing), Video (video generation), MultiModal (multimodal), Embedding (embedding), Rerank (reranking), and Others (others).
    * 
    * @example
    * Text
@@ -212,7 +224,7 @@ export class CreateHttpApiRequest extends $dara.Model {
   strategy?: string;
   /**
    * @remarks
-   * The type of the HTTP API. Valid values: Http (common HTTP API), Rest (RESTful API), WebSocket (WebSocket API), HttpIngress (HTTP API accessed through Ingress), LLM (large language model API), and Agent (agent proxy API).
+   * The type of the HTTP API. Valid values: Http (common HTTP API), Rest (RESTful API), WebSocket (WebSocket API), HttpIngress (HTTP API accessed through Ingress), LLM (large language model API), and Agent (agent API).
    * 
    * This parameter is required.
    * 
@@ -227,7 +239,7 @@ export class CreateHttpApiRequest extends $dara.Model {
   versionConfig?: HttpApiVersionConfig;
   /**
    * @remarks
-   * The idempotency token. It is a globally unique value generated by the caller (UUID is recommended) and can be up to 64 characters in length. Within about 24 hours after the first request succeeds, a repeated request with the same ClientToken and identical request parameters directly returns the httpApiId created by the first request without creating the HTTP API again. If the same ClientToken is used but the request parameters are different, IdempotentParameterMismatch is returned. If the first request is still being processed, IdempotentProcessing is returned. If this parameter is not specified, idempotency control is not enabled, and the behavior is consistent with the existing version.
+   * The client token that is used to ensure idempotence. The token must be a globally unique value generated by the caller, such as a UUID, and can be up to 64 characters in length. Within 24 hours after the first request succeeds, a repeated request with the same client token and identical request parameters directly returns the httpApiId created by the first request without creating a new HTTP API. If the client token is the same but the request parameters are different, the IdempotentParameterMismatch error is returned. If the first request is still being processed, the IdempotentProcessing error is returned. If this parameter is not specified, idempotence control is disabled, and the behavior is consistent with the existing version.
    * 
    * @example
    * 5f7a2c1e-9b3d-4e8f-a1c6-0d2b8e4f7a13

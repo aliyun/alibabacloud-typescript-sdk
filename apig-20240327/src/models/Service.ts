@@ -25,7 +25,7 @@ export class ServiceOutlierDetection extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The minimum number of hosts. Valid values: 0 or greater.
+   * The minimum number of hosts. The value must be greater than or equal to 0.
    * 
    * @example
    * 1
@@ -79,7 +79,7 @@ export class ServiceOutlierDetection extends $dara.Model {
 export class ServicePorts extends $dara.Model {
   /**
    * @remarks
-   * The name of the port.
+   * The port name.
    * 
    * @example
    * user-service
@@ -95,7 +95,7 @@ export class ServicePorts extends $dara.Model {
   port?: number;
   /**
    * @remarks
-   * The protocol.
+   * The protocol. Valid values: TCP and UDP.
    * 
    * @example
    * TCP
@@ -129,12 +129,12 @@ export class ServicePorts extends $dara.Model {
 export class ServiceServiceMetaData extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the current service is referenced by an explicit DFP ExtProc binding of the gateway.
+   * Specifies whether the current service is referenced by the explicit DFP ExtProc binding of the gateway.
    */
   dfpReferenced?: boolean;
   /**
    * @remarks
-   * Specifies whether the current service is referenced by an ExtProc configuration of the same user and gateway.
+   * Specifies whether the current service is referenced by the ExtProc configuration of the same user and gateway.
    */
   extProc?: boolean;
   static names(): { [key: string]: string } {
@@ -243,7 +243,7 @@ export class ServiceVersions extends $dara.Model {
 export class Service extends $dara.Model {
   /**
    * @remarks
-   * The address information, such as IP addresses or domain names.
+   * The address information, such as an IP address or domain name list.
    */
   addresses?: string[];
   /**
@@ -271,7 +271,7 @@ export class Service extends $dara.Model {
   dnsServers?: string[];
   /**
    * @remarks
-   * The execution method of CloudFlow.
+   * The CloudFlow execution method.
    * 
    * @example
    * StartExecution
@@ -287,7 +287,7 @@ export class Service extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The name of the service group.
+   * The service group name.
    * 
    * @example
    * publich
@@ -300,7 +300,7 @@ export class Service extends $dara.Model {
   healthCheck?: ServiceHealthCheck;
   /**
    * @remarks
-   * The monitoring check status.
+   * The health check status. Valid values: Healthy and Unhealthy.
    * 
    * @example
    * Healthy
@@ -321,7 +321,7 @@ export class Service extends $dara.Model {
   labelDetails?: LabelDetail[];
   /**
    * @remarks
-   * The resource ID of the model provider.
+   * The model provider resource ID.
    * 
    * @example
    * mp-xxxx
@@ -329,7 +329,7 @@ export class Service extends $dara.Model {
   modelProviderId?: string;
   /**
    * @remarks
-   * The name of the service.
+   * The service name.
    * 
    * @example
    * user-service
@@ -345,7 +345,7 @@ export class Service extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The outlier detection configuration.
+   * The outlier instance ejection configuration.
    */
   outlierDetection?: ServiceOutlierDetection;
   /**
@@ -360,7 +360,7 @@ export class Service extends $dara.Model {
   ports?: ServicePorts[];
   /**
    * @remarks
-   * The service protocol.
+   * The Terms of Service.
    * 
    * @example
    * HTTP
@@ -368,7 +368,7 @@ export class Service extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The qualifier of the function.
+   * The function qualifier.
    * 
    * @example
    * LATEST
@@ -376,7 +376,7 @@ export class Service extends $dara.Model {
   qualifier?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-xxx
@@ -400,7 +400,15 @@ export class Service extends $dara.Model {
   runtimeDetailStatus?: string;
   /**
    * @remarks
-   * The unique ID of the service.
+   * The fully qualified domain name (FQDN) of the service.
+   * 
+   * @example
+   * order-service.default.svc.cluster.local
+   */
+  serviceFQDN?: string;
+  /**
+   * @remarks
+   * The unique service ID.
    * 
    * @example
    * svc-cr6pk4tlhtgm***
@@ -408,12 +416,12 @@ export class Service extends $dara.Model {
   serviceId?: string;
   /**
    * @remarks
-   * The ExtProc reference status in the service list. This field is not returned if the relationship read fails.
+   * The ExtProc reference status in the service list. This parameter is not returned if the relationship read fails.
    */
   serviceMetaData?: ServiceServiceMetaData;
   /**
    * @remarks
-   * The source type of the service.
+   * The service source type.
    * 
    * @example
    * MSE_NACOS
@@ -432,6 +440,11 @@ export class Service extends $dara.Model {
    * 1725868548440
    */
   updateTimestamp?: number;
+  /**
+   * @remarks
+   * Specifies whether to access backend services through a VPC. If this parameter is not returned, the historical egress rules are used.
+   */
+  useSocks5Proxy?: boolean;
   /**
    * @remarks
    * The list of service versions.
@@ -462,11 +475,13 @@ export class Service extends $dara.Model {
       resourceGroupId: 'resourceGroupId',
       runtimeDetailErrorCode: 'runtimeDetailErrorCode',
       runtimeDetailStatus: 'runtimeDetailStatus',
+      serviceFQDN: 'serviceFQDN',
       serviceId: 'serviceId',
       serviceMetaData: 'serviceMetaData',
       sourceType: 'sourceType',
       unhealthyEndpoints: 'unhealthyEndpoints',
       updateTimestamp: 'updateTimestamp',
+      useSocks5Proxy: 'useSocks5Proxy',
       versions: 'versions',
     };
   }
@@ -496,11 +511,13 @@ export class Service extends $dara.Model {
       resourceGroupId: 'string',
       runtimeDetailErrorCode: 'string',
       runtimeDetailStatus: 'string',
+      serviceFQDN: 'string',
       serviceId: 'string',
       serviceMetaData: ServiceServiceMetaData,
       sourceType: 'string',
       unhealthyEndpoints: { 'type': 'array', 'itemType': 'string' },
       updateTimestamp: 'number',
+      useSocks5Proxy: 'boolean',
       versions: { 'type': 'array', 'itemType': ServiceVersions },
     };
   }

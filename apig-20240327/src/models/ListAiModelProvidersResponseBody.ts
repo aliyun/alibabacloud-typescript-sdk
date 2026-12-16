@@ -6,7 +6,7 @@ import { ServiceInfo } from "./ServiceInfo";
 export class ListAiModelProvidersResponseBodyDataItemsModelCardsAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * The model call path. The path is up to 2,048 characters in length.
+   * The model call path. The value can be up to 2,048 characters in length.
    * 
    * @example
    * /v1/chat/completions
@@ -14,7 +14,7 @@ export class ListAiModelProvidersResponseBodyDataItemsModelCardsAvailablePaths e
   path?: string;
   /**
    * @remarks
-   * The protocol type corresponding to the path. The type is up to 64 characters in length.
+   * The protocol type corresponding to the path. The value can be up to 64 characters in length.
    * 
    * @example
    * OpenAICompatible
@@ -70,7 +70,7 @@ export class ListAiModelProvidersResponseBodyDataItemsModelCardsCredit extends $
   outputCost?: number;
   /**
    * @remarks
-   * The billing type. Currently, only fixed is supported.
+   * The billing type. Valid value: fixed.
    * 
    * @example
    * fixed
@@ -176,17 +176,17 @@ export class ListAiModelProvidersResponseBodyDataItemsModelCardsMeta extends $da
 export class ListAiModelProvidersResponseBodyDataItemsModelCards extends $dara.Model {
   /**
    * @remarks
-   * The list of call paths supported by the model. Each item includes a path and a type.
+   * The list of call paths supported by the model. Each item includes both path and type.
    */
   availablePaths?: ListAiModelProvidersResponseBodyDataItemsModelCardsAvailablePaths[];
   /**
    * @remarks
-   * The credit billing information of the model. The unit is credits per million tokens.
+   * The credit billing information of the model. The billing unit is credits per million tokens.
    */
   credit?: ListAiModelProvidersResponseBodyDataItemsModelCardsCredit;
   /**
    * @remarks
-   * The model capability switches. The key is the name of a model capability supported by the API gateway, and the value is a Boolean value.
+   * The model capability switches. The key is the name of a model capability supported by the API gateway, and the value is a Boolean.
    * 
    * @example
    * {"functionCalling":true,"toolChoice":true}
@@ -231,7 +231,7 @@ export class ListAiModelProvidersResponseBodyDataItemsModelCards extends $dara.M
   modelProvider?: string;
   /**
    * @remarks
-   * The source of the model card. For instance-level model cards, the value is user.
+   * The source of the model card. The value is user for instance-level model cards.
    * 
    * @example
    * user
@@ -247,7 +247,7 @@ export class ListAiModelProvidersResponseBodyDataItemsModelCards extends $dara.M
   sourceURL?: string;
   /**
    * @remarks
-   * The time when the model card was last updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+   * The last update time of the model card. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-07-14 18:30:00
@@ -309,12 +309,12 @@ export class ListAiModelProvidersResponseBodyDataItemsModelCards extends $dara.M
 export class ListAiModelProvidersResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The list of summaries of AI services that are bound to the model provider.
+   * The list of summaries of AI services currently bound to the model provider.
    */
   boundServices?: ServiceInfo[];
   /**
    * @remarks
-   * The default AI service ID. This field is empty if it is not set.
+   * The ID of the default AI service. This field is empty if no default AI service is configured.
    * 
    * @example
    * svc-d00000000000000000000
@@ -322,7 +322,7 @@ export class ListAiModelProvidersResponseBodyDataItems extends $dara.Model {
   defaultServiceId?: string;
   /**
    * @remarks
-   * The display name of the model provider. The name is up to 128 characters in length.
+   * The display name of the model provider. The value can be up to 128 characters in length.
    * 
    * @example
    * Qwen Cloud / Alibaba Cloud Model Studio
@@ -338,12 +338,12 @@ export class ListAiModelProvidersResponseBodyDataItems extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The list of model cards that are associated with the model provider.
+   * The list of model cards currently associated with the model provider.
    */
   modelCards?: ListAiModelProvidersResponseBodyDataItemsModelCards[];
   /**
    * @remarks
-   * The number of model cards that are associated with the model provider.
+   * The number of model cards currently associated with the model provider.
    * 
    * @example
    * 2
@@ -359,7 +359,7 @@ export class ListAiModelProvidersResponseBodyDataItems extends $dara.Model {
   modelProviderId?: string;
   /**
    * @remarks
-   * The stable identifier of the model provider. The identifier is up to 128 characters in length.
+   * The stable identifier of the model provider. The value can be up to 128 characters in length.
    * 
    * @example
    * qwen
@@ -375,7 +375,7 @@ export class ListAiModelProvidersResponseBodyDataItems extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The time when the model provider was last updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+   * The last update time of the model provider. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-07-14 18:30:00
@@ -426,6 +426,106 @@ export class ListAiModelProvidersResponseBodyDataItems extends $dara.Model {
   }
 }
 
+export class ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths extends $dara.Model {
+  /**
+   * @remarks
+   * The request path of the model invocation API.
+   * 
+   * @example
+   * /v1/chat/completions
+   */
+  path?: string;
+  /**
+   * @remarks
+   * The protocol type corresponding to the model call path.
+   * 
+   * @example
+   * OpenAI/v1
+   */
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      path: 'path',
+      type: 'type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      path: 'string',
+      type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListAiModelProvidersResponseBodyDataTaskScenarioModels extends $dara.Model {
+  /**
+   * @remarks
+   * The list of model call paths and protocols supported by the system model.
+   */
+  availablePaths?: ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths[];
+  /**
+   * @remarks
+   * The actual model name of the current execution target for the system model. When configuring scenarios and fallback targets, use the alias in systemModelName.
+   * 
+   * @example
+   * qwen3.8-flash
+   */
+  modelName?: string;
+  /**
+   * @remarks
+   * The provider identifier of the current execution target for the system model.
+   * 
+   * @example
+   * qwen
+   */
+  provider?: string;
+  /**
+   * @remarks
+   * The alias of the system model. When creating scenarios and fallback targets, set modelName to this value and set provider to aigw-system-default.
+   * 
+   * @example
+   * system/qwen-economy
+   */
+  systemModelName?: string;
+  static names(): { [key: string]: string } {
+    return {
+      availablePaths: 'availablePaths',
+      modelName: 'modelName',
+      provider: 'provider',
+      systemModelName: 'systemModelName',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      availablePaths: { 'type': 'array', 'itemType': ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths },
+      modelName: 'string',
+      provider: 'string',
+      systemModelName: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.availablePaths)) {
+      $dara.Model.validateArray(this.availablePaths);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListAiModelProvidersResponseBodyData extends $dara.Model {
   /**
    * @remarks
@@ -450,6 +550,11 @@ export class ListAiModelProvidersResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
+   * The list of scenario routing system models available for the current gateway. This field is returned only when includeTaskScenarioModels is set to true in the request.
+   */
+  taskScenarioModels?: ListAiModelProvidersResponseBodyDataTaskScenarioModels[];
+  /**
+   * @remarks
    * The total number of model providers that meet the query conditions.
    * 
    * @example
@@ -461,6 +566,7 @@ export class ListAiModelProvidersResponseBodyData extends $dara.Model {
       items: 'items',
       pageNumber: 'pageNumber',
       pageSize: 'pageSize',
+      taskScenarioModels: 'taskScenarioModels',
       totalSize: 'totalSize',
     };
   }
@@ -470,6 +576,7 @@ export class ListAiModelProvidersResponseBodyData extends $dara.Model {
       items: { 'type': 'array', 'itemType': ListAiModelProvidersResponseBodyDataItems },
       pageNumber: 'number',
       pageSize: 'number',
+      taskScenarioModels: { 'type': 'array', 'itemType': ListAiModelProvidersResponseBodyDataTaskScenarioModels },
       totalSize: 'number',
     };
   }
@@ -477,6 +584,9 @@ export class ListAiModelProvidersResponseBodyData extends $dara.Model {
   validate() {
     if(Array.isArray(this.items)) {
       $dara.Model.validateArray(this.items);
+    }
+    if(Array.isArray(this.taskScenarioModels)) {
+      $dara.Model.validateArray(this.taskScenarioModels);
     }
     super.validate();
   }
@@ -489,7 +599,7 @@ export class ListAiModelProvidersResponseBodyData extends $dara.Model {
 export class ListAiModelProvidersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. If the request is successful, Ok is returned.
+   * The response status code. Ok is returned if the request is successful.
    * 
    * @example
    * Ok
@@ -502,7 +612,7 @@ export class ListAiModelProvidersResponseBody extends $dara.Model {
   data?: ListAiModelProvidersResponseBodyData;
   /**
    * @remarks
-   * The response message. If the request is successful, success is returned.
+   * The response message. The value is success if the request is successful.
    * 
    * @example
    * success

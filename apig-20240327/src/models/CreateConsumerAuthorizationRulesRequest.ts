@@ -9,8 +9,18 @@ export class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceId
    * 
    * @example
    * env-******
+   * 
+   * @deprecated
    */
   environmentId?: string;
+  /**
+   * @remarks
+   * The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+   * 
+   * @example
+   * gw-xxxxxxxx
+   */
+  gatewayId?: string;
   /**
    * @remarks
    * The ID of the parent resource.
@@ -35,6 +45,7 @@ export class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceId
   static names(): { [key: string]: string } {
     return {
       environmentId: 'environmentId',
+      gatewayId: 'gatewayId',
       parentResourceId: 'parentResourceId',
       resourceId: 'resourceId',
       resources: 'resources',
@@ -44,6 +55,7 @@ export class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceId
   static types(): { [key: string]: any } {
     return {
       environmentId: 'string',
+      gatewayId: 'string',
       parentResourceId: 'string',
       resourceId: 'string',
       resources: { 'type': 'array', 'itemType': 'string' },
@@ -81,7 +93,7 @@ export class CreateConsumerAuthorizationRulesRequestAuthorizationRules extends $
   consumerId?: string;
   /**
    * @remarks
-   * The expiration mode. Only LongTerm is supported.
+   * The expiration mode. Currently, only LongTerm is supported.
    * 
    * @example
    * LongTerm
@@ -105,7 +117,7 @@ export class CreateConsumerAuthorizationRulesRequestAuthorizationRules extends $
   principalType?: string;
   /**
    * @remarks
-   * The resource identifier, which is provided to non-standard code sources as a unique identifier for namespace reuse.
+   * The resource identifier, which is provided to non-standard code sources as a unique identifier for space reuse.
    */
   resourceIdentifier?: CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier;
   /**

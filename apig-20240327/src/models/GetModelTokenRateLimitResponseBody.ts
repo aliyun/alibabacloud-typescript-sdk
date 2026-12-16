@@ -2,10 +2,50 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetModelTokenRateLimitResponseBodyDataConsumerGroups extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the API consumer group.
+   * 
+   * @example
+   * csg-example01
+   */
+  consumerGroupId?: string;
+  /**
+   * @remarks
+   * The maximum number of tokens per minute (TPM) allowed for each member of this group when using this model.
+   * 
+   * @example
+   * 300
+   */
+  tpm?: number;
+  static names(): { [key: string]: string } {
+    return {
+      consumerGroupId: 'consumerGroupId',
+      tpm: 'tpm',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      consumerGroupId: 'string',
+      tpm: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetModelTokenRateLimitResponseBodyDataConsumers extends $dara.Model {
   /**
    * @remarks
-   * The ID of the consumer.
+   * The ID of the API consumer.
    * 
    * @example
    * cs-example01
@@ -13,7 +53,7 @@ export class GetModelTokenRateLimitResponseBodyDataConsumers extends $dara.Model
   consumerId?: string;
   /**
    * @remarks
-   * The maximum number of tokens per minute (TPM) allowed for this consumer to use this model.
+   * The maximum number of tokens per minute (TPM) allowed for this API consumer when using this model.
    * 
    * @example
    * 300
@@ -45,7 +85,7 @@ export class GetModelTokenRateLimitResponseBodyDataConsumers extends $dara.Model
 export class GetModelTokenRateLimitResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The version of the configuration that was last successfully delivered to the control plane.
+   * The configuration version that was most recently delivered to the control plane.
    * 
    * @example
    * 1
@@ -53,7 +93,23 @@ export class GetModelTokenRateLimitResponseBodyData extends $dara.Model {
   appliedRevision?: number;
   /**
    * @remarks
-   * The mapping from consumer IDs to model throttling rule IDs.
+   * The mapping between API consumer group IDs and model throttling rule IDs.
+   * 
+   * @example
+   * {"csg-example01":"model-tpm/gw-example01/msc-example01/consumer-group/csg-example01"}
+   */
+  consumerGroupRuleIds?: { [key: string]: string };
+  /**
+   * @remarks
+   * The list of per-member quotas for API consumer groups. Members of the same group are counted independently.
+   * 
+   * @example
+   * [{"consumerGroupId":"csg-example01","tpm":300}]
+   */
+  consumerGroups?: GetModelTokenRateLimitResponseBodyDataConsumerGroups[];
+  /**
+   * @remarks
+   * The mapping between API consumer IDs and model throttling rule IDs.
    * 
    * @example
    * {"cs-example01":"model-tpm/gw-example01/msc-example01/consumer/cs-example01"}
@@ -61,7 +117,7 @@ export class GetModelTokenRateLimitResponseBodyData extends $dara.Model {
   consumerRuleIds?: { [key: string]: string };
   /**
    * @remarks
-   * The list of configured consumer quotas for this model.
+   * The list of configured API consumer quotas for this model.
    * 
    * @example
    * [{"consumerId":"cs-example01","tpm":300}]
@@ -69,7 +125,7 @@ export class GetModelTokenRateLimitResponseBodyData extends $dara.Model {
   consumers?: GetModelTokenRateLimitResponseBodyDataConsumers[];
   /**
    * @remarks
-   * The instance ID of the dedicated AI gateway.
+   * The ID of the dedicated AI gateway instance.
    * 
    * @example
    * gw-example01
@@ -77,7 +133,7 @@ export class GetModelTokenRateLimitResponseBodyData extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The rule ID for the global model quota, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when a global quota is configured.
+   * The rule ID for the global model quota. This ID corresponds to the rule hits in the gateway throttling logs. This field is returned only when a global quota is configured.
    * 
    * @example
    * model-tpm/gw-example01/msc-example01/global
@@ -85,7 +141,7 @@ export class GetModelTokenRateLimitResponseBodyData extends $dara.Model {
   globalRuleId?: string;
   /**
    * @remarks
-   * The maximum number of tokens per minute (TPM) shared by all consumers for this model within the instance.
+   * The maximum number of tokens per minute (TPM) shared by all API consumers for this model within the instance.
    * 
    * @example
    * 1800
@@ -93,7 +149,7 @@ export class GetModelTokenRateLimitResponseBodyData extends $dara.Model {
   globalTpm?: number;
   /**
    * @remarks
-   * The physical model card ID that starts with msc- or the logical model ID that starts with vm-.
+   * The actual model card ID (starting with msc-) or the logical model ID (starting with vm-).
    * 
    * @example
    * msc-example01
@@ -110,6 +166,8 @@ export class GetModelTokenRateLimitResponseBodyData extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       appliedRevision: 'appliedRevision',
+      consumerGroupRuleIds: 'consumerGroupRuleIds',
+      consumerGroups: 'consumerGroups',
       consumerRuleIds: 'consumerRuleIds',
       consumers: 'consumers',
       gatewayId: 'gatewayId',
@@ -123,6 +181,8 @@ export class GetModelTokenRateLimitResponseBodyData extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       appliedRevision: 'number',
+      consumerGroupRuleIds: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      consumerGroups: { 'type': 'array', 'itemType': GetModelTokenRateLimitResponseBodyDataConsumerGroups },
       consumerRuleIds: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       consumers: { 'type': 'array', 'itemType': GetModelTokenRateLimitResponseBodyDataConsumers },
       gatewayId: 'string',
@@ -134,6 +194,12 @@ export class GetModelTokenRateLimitResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(this.consumerGroupRuleIds) {
+      $dara.Model.validateMap(this.consumerGroupRuleIds);
+    }
+    if(Array.isArray(this.consumerGroups)) {
+      $dara.Model.validateArray(this.consumerGroups);
+    }
     if(this.consumerRuleIds) {
       $dara.Model.validateMap(this.consumerRuleIds);
     }
@@ -159,7 +225,7 @@ export class GetModelTokenRateLimitResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The saved quotas, versions, and rule IDs for the current model.
+   * The saved quotas, versions, and rule IDs of the current model.
    * 
    * @example
    * {"gatewayId":"gw-example01","modelId":"msc-example01","revision":1,"appliedRevision":1,"globalTpm":1800,"consumers":[{"consumerId":"cs-example01","tpm":300}],"globalRuleId":"model-tpm/gw-example01/msc-example01/global","consumerRuleIds":{"cs-example01":"model-tpm/gw-example01/msc-example01/consumer/cs-example01"}}

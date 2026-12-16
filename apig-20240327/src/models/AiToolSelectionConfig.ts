@@ -44,7 +44,7 @@ export class AiToolSelectionConfigQueryRewritingContextSelection extends $dara.M
   type?: string;
   /**
    * @remarks
-   * The number of retained messages or characters.
+   * The number of messages or characters to retain.
    * 
    * @example
    * 5
@@ -166,7 +166,7 @@ export class AiToolSelectionConfigQueryRewritingPromptConfig extends $dara.Model
 export class AiToolSelectionConfigQueryRewritingTriggerConditions extends $dara.Model {
   /**
    * @remarks
-   * The conversation turn threshold. Rewriting is triggered when the number of conversation turns exceeds this value.
+   * The number of conversation turns after which query rewriting is triggered.
    * 
    * @example
    * 1
@@ -217,7 +217,7 @@ export class AiToolSelectionConfigQueryRewriting extends $dara.Model {
   fallbackStrategy?: string;
   /**
    * @remarks
-   * The maximum number of output tokens for the rewriting result.
+   * The maximum number of output tokens for rewriting.
    * 
    * @example
    * 50
@@ -416,7 +416,7 @@ export class AiToolSelectionConfigToolReranking extends $dara.Model {
 export class AiToolSelectionConfig extends $dara.Model {
   /**
    * @remarks
-   * The enable condition configuration that controls when the overall feature is triggered.
+   * The enable conditions configuration that controls when the overall feature is triggered.
    */
   enableConditions?: AiToolSelectionConfigEnableConditions;
   /**
@@ -434,7 +434,7 @@ export class AiToolSelectionConfig extends $dara.Model {
   queryRewriting?: AiToolSelectionConfigQueryRewriting;
   /**
    * @remarks
-   * The tool reranking configuration that uses a model to sort and filter candidate tools.
+   * The tool reranking configuration that uses a model to rank and filter candidate tools.
    */
   toolReranking?: AiToolSelectionConfigToolReranking;
   static names(): { [key: string]: string } {

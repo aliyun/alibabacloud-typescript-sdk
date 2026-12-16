@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class HiMarketProductPublicationDetail extends $dara.Model {
   /**
    * @remarks
-   * Portal ID
+   * The portal ID.
    * 
    * @example
    * portal-xxx
@@ -45,7 +45,7 @@ export class HiMarketProductPublicationDetail extends $dara.Model {
   productType?: string;
   /**
    * @remarks
-   * The product publication ID.
+   * The product publish ID.
    * 
    * @example
    * pub-xxx

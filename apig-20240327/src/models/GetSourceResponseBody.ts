@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSourceResponseBodyDataK8SSourceInfo extends $dara.Model {
   /**
    * @remarks
-   * The Container Service cluster ID.
+   * The container service cluster ID.
    * 
    * @example
    * c2d290b2d8b5d4935864cace5f0173f31
@@ -109,6 +109,11 @@ export class GetSourceResponseBodyData extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
+   * Specifies whether a force delete preview is supported for the ACK source.
+   */
+  forceDeleteSupported?: boolean;
+  /**
+   * @remarks
    * The gateway ID.
    * 
    * @example
@@ -170,6 +175,7 @@ export class GetSourceResponseBodyData extends $dara.Model {
       associationReason: 'associationReason',
       associationStatus: 'associationStatus',
       createTimestamp: 'createTimestamp',
+      forceDeleteSupported: 'forceDeleteSupported',
       gatewayId: 'gatewayId',
       k8SSourceInfo: 'k8SSourceInfo',
       nacosSourceInfo: 'nacosSourceInfo',
@@ -186,6 +192,7 @@ export class GetSourceResponseBodyData extends $dara.Model {
       associationReason: 'string',
       associationStatus: 'string',
       createTimestamp: 'number',
+      forceDeleteSupported: 'boolean',
       gatewayId: 'string',
       k8SSourceInfo: GetSourceResponseBodyDataK8SSourceInfo,
       nacosSourceInfo: GetSourceResponseBodyDataNacosSourceInfo,

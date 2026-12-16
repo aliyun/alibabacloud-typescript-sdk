@@ -16,7 +16,7 @@ export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   groupName?: string;
   /**
    * @remarks
-   * The HTTP-to-Dubbo protocol conversion configuration. Only SingleService MSE_NACOS DUBBO backends of HTTP APIs are supported.
+   * The HTTP-to-Dubbo protocol conversion configuration. Only supports SingleService MSE_NACOS DUBBO backends for HTTP APIs.
    * 
    * @example
    * {"dubboServiceName":"com.alibaba.nacos.example.dubbo.service.DemoService","dubboServiceVersion":"1.0.0","dubboServiceGroup":"DEV","methodMapList":[{"dubboMethodName":"sayName","httpMethod":"ALL_GET","methodPath":"/dubbo/sayName","passThroughAllHeaders":"PASS_ALL"}]}
@@ -24,7 +24,7 @@ export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   httpDubboTranscoder?: HttpDubboTranscoder;
   /**
    * @remarks
-   * The target model name. This field is shared by multiple existing model backend scenarios. The specific routing or model rewriting semantics are determined by backendConfig.scene. This field is required for the SemanticRouter scenario. If this field is not configured for the AiAutoRouter scenario, the default model of the AI service is used.
+   * The target model name. This field is shared by multiple existing model backend scenarios, and the specific routing or model rewriting semantics are determined by backendConfig.scene. It must be configured for the SemanticRouter scenario. If it is not configured for the AiAutoRouter scenario, the default model of the AI service is used.
    * 
    * @example
    * qwen-plus
@@ -49,8 +49,8 @@ export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   /**
    * @remarks
    * The service protocol. Valid values:
-   * - HTTP
-   * - HTTPS
+   * - HTTP.
+   * - HTTPS.
    * 
    * @example
    * HTTP
@@ -173,7 +173,7 @@ export class UpdateHttpApiRouteRequestBackendConfig extends $dara.Model {
 export class UpdateHttpApiRouteRequestDfpConfig extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ExtProc service mounted to the current route. When updating a fixed DFP route, this ID must match the existing service. Service switching is not supported.
+   * The ExtProc service ID currently mounted to the route. It must match the existing service when updating a fixed DFP route. Service switching is not supported.
    * 
    * @example
    * svc-cr8k0udlhtgt80sh7png
@@ -266,7 +266,7 @@ export class UpdateHttpApiRouteRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ExtProc service selection for fixed DFP routes. You can only edit mounted routes. This parameter cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.
+   * The current ExtProc service selection for fixed DFP routes. Only edit mounted routes. It cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.
    */
   dfpConfig?: UpdateHttpApiRouteRequestDfpConfig;
   /**
@@ -286,7 +286,7 @@ export class UpdateHttpApiRouteRequest extends $dara.Model {
   environmentId?: string;
   /**
    * @remarks
-   * The gateway ID. This parameter is used to replace the deprecated environment ID for verifying the gateway to which the route belongs. If the gateway ID does not match the gateway to which the route record belongs, the request is rejected. If the environment ID is omitted, the route ownership remains unchanged.
+   * The gateway ID. Used to replace the deprecated environment ID to verify the gateway to which the route belongs. The request is rejected if it does not match the gateway of the route record. If the environment ID is omitted, the route ownership remains unchanged.
    * 
    * @example
    * gw-xxx

@@ -15,7 +15,7 @@ export class UpdateServiceRequestHealthCheckConfig extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The list of normal HTTP status codes returned in responses. This parameter is required when the protocol is HTTP.
+   * The list of normal HTTP status codes returned by requests. This parameter is required when the protocol is HTTP.
    */
   expectedStatuses?: string[];
   /**
@@ -52,7 +52,7 @@ export class UpdateServiceRequestHealthCheckConfig extends $dara.Model {
   interval?: number;
   /**
    * @remarks
-   * The protocol used for health checks.
+   * The protocol for health checks.
    * 
    * @example
    * HTTP
@@ -117,7 +117,7 @@ export class UpdateServiceRequestHealthCheckConfig extends $dara.Model {
 export class UpdateServiceRequestOutlierDetectionConfig extends $dara.Model {
   /**
    * @remarks
-   * The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where the initial value of k is 1. The isolation time increases with each ejection by incrementing k by 1, and gradually decreases when consecutive health checks succeed by decrementing k by 1.
+   * The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where k starts at 1. The isolation time increases with each ejection (k increases by 1) and gradually decreases if consecutive health checks are normal (k decreases by 1).
    * 
    * @example
    * 30
@@ -144,7 +144,7 @@ export class UpdateServiceRequestOutlierDetectionConfig extends $dara.Model {
   failurePercentageMinimumHosts?: number;
   /**
    * @remarks
-   * The failure percentage threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
+   * The failure rate threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
    * 
    * @example
    * 80
@@ -255,7 +255,7 @@ export class UpdateServiceRequest extends $dara.Model {
   aiServiceConfig?: AiServiceConfig;
   /**
    * @remarks
-   * Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision, maintain the order of the remaining keys, and retain at least one key.
+   * Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision. The order of the remaining keys is preserved, and at least one key must be retained.
    * 
    * @example
    * 2
@@ -284,7 +284,7 @@ export class UpdateServiceRequest extends $dara.Model {
   dnsServers?: string[];
   /**
    * @remarks
-   * The expected configuration revision for conditional updates of the AI service. If this parameter is not specified, the call is compatible with legacy versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.
+   * The conditional update version for the AI service. If not specified, the call is compatible with earlier versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.
    * 
    * @example
    * 7e4f52a9b0c34d16a268e913f5c2087b
@@ -329,6 +329,11 @@ export class UpdateServiceRequest extends $dara.Model {
    * HTTP
    */
   protocol?: string;
+  /**
+   * @remarks
+   * Specifies whether to access backend services through a VPC. If omitted, the original setting is retained.
+   */
+  useSocks5Proxy?: boolean;
   static names(): { [key: string]: string } {
     return {
       addresses: 'addresses',
@@ -345,6 +350,7 @@ export class UpdateServiceRequest extends $dara.Model {
       outlierDetectionConfig: 'outlierDetectionConfig',
       ports: 'ports',
       protocol: 'protocol',
+      useSocks5Proxy: 'useSocks5Proxy',
     };
   }
 
@@ -364,6 +370,7 @@ export class UpdateServiceRequest extends $dara.Model {
       outlierDetectionConfig: UpdateServiceRequestOutlierDetectionConfig,
       ports: { 'type': 'array', 'itemType': UpdateServiceRequestPorts },
       protocol: 'string',
+      useSocks5Proxy: 'boolean',
     };
   }
 

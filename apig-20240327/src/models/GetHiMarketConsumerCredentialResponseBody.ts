@@ -7,12 +7,12 @@ import { HiMarketHmacConfig } from "./HiMarketHmacConfig";
 export class GetHiMarketConsumerCredentialResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The API key consumer credential configuration. This corresponds to the common data structure HiMarketApiKeyConfig. The members include key, source, and the credential list credentials, where each list item contains an apiKey.
+   * The API key consumer credential configuration, which corresponds to the common data structure HiMarketApiKeyConfig. The members include key, source, and the credentials list, where each item contains an apiKey.
    */
   apiKeyConfig?: HiMarketApiKeyConfig;
   /**
    * @remarks
-   * The HMAC consumer credential configuration. This corresponds to the common data structure HiMarketHmacConfig. The members include the credential list credentials, where each list item contains an ak and an sk.
+   * The HMAC consumer credential configuration, which corresponds to the common data structure HiMarketHmacConfig. The members include the credentials list, where each item contains an ak and an sk.
    */
   hmacConfig?: HiMarketHmacConfig;
   static names(): { [key: string]: string } {

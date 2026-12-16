@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListGatewayLoadBalancersResponseBodyDataItemsLoadBalancerZoneMappingsLoadBalancerAddresses extends $dara.Model {
   /**
    * @remarks
-   * The EIP allocation ID corresponding to the public IP address.
+   * The allocation ID of the elastic IP address (EIP), which corresponds to the public IP address.
    * 
    * @example
    * eip-bp1xxxx
@@ -223,7 +223,7 @@ export class ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupList
   port?: number;
   /**
    * @remarks
-   * The listener protocol. No backend enum verification is performed. The actual value is retrieved from the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.
+   * The listener protocol. No backend enum validation is performed. The actual value is returned by the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.
    * 
    * @example
    * https
@@ -260,7 +260,7 @@ export class ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupList
   listeners?: ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupListListeners[];
   /**
    * @remarks
-   * The ID of the virtual server group. For CLB, this is the VServerGroupId. For NLB, this is the ServerGroupId.
+   * The ID of the virtual server group. For Classic Load Balancer (CLB), this is the VServerGroupId. For Network Load Balancer (NLB), this is the ServerGroupId.
    * 
    * @example
    * rsp-xxxx
@@ -305,7 +305,7 @@ export class ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupList
 export class ListGatewayLoadBalancersResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the load balancer is the default ingress of the gateway.
+   * Indicates whether the load balancer is the default ingress for the gateway.
    * 
    * @example
    * true
@@ -313,12 +313,17 @@ export class ListGatewayLoadBalancersResponseBodyDataItems extends $dara.Model {
   defaultGatewayIngress?: boolean;
   /**
    * @remarks
-   * Indicates whether the load balancer can be edited. This parameter serves as an edit switch for load balancers during migration.
+   * Indicates whether the load balancer can be edited. This serves as the edit switch for load balancers during migration.
    * 
    * @example
    * false
    */
   editEnable?: boolean;
+  /**
+   * @remarks
+   * Indicates whether PrivateLink (PVL) connection information pass-through is enabled. This is returned only for configured custom NLB ingresses.
+   */
+  enablePvlConnectionInfo?: boolean;
   /**
    * @remarks
    * The gateway ID.
@@ -385,7 +390,7 @@ export class ListGatewayLoadBalancersResponseBodyDataItems extends $dara.Model {
   loadBalancerName?: string;
   /**
    * @remarks
-   * The load balancer specification.
+   * The load balancer specifications.
    * 
    * @example
    * slb.s2.small
@@ -393,7 +398,7 @@ export class ListGatewayLoadBalancersResponseBodyDataItems extends $dara.Model {
   loadBalancerSpec?: string;
   /**
    * @remarks
-   * The association status.
+   * The relationship status.
    * 
    * @example
    * Ready
@@ -419,7 +424,7 @@ export class ListGatewayLoadBalancersResponseBodyDataItems extends $dara.Model {
   ports?: ListGatewayLoadBalancersResponseBodyDataItemsPorts[];
   /**
    * @remarks
-   * The gateway service weight, which ranges from 0 to 100 and is used in migration and traffic switching scenarios.
+   * The gateway service weight. The value ranges from 0 to 100 and is used in migration and traffic switching scenarios.
    * 
    * @example
    * 100
@@ -442,6 +447,7 @@ export class ListGatewayLoadBalancersResponseBodyDataItems extends $dara.Model {
     return {
       defaultGatewayIngress: 'defaultGatewayIngress',
       editEnable: 'editEnable',
+      enablePvlConnectionInfo: 'enablePvlConnectionInfo',
       gatewayId: 'gatewayId',
       loadBalancerAddress: 'loadBalancerAddress',
       loadBalancerAddressIpVersion: 'loadBalancerAddressIpVersion',
@@ -465,6 +471,7 @@ export class ListGatewayLoadBalancersResponseBodyDataItems extends $dara.Model {
     return {
       defaultGatewayIngress: 'boolean',
       editEnable: 'boolean',
+      enablePvlConnectionInfo: 'boolean',
       gatewayId: 'string',
       loadBalancerAddress: 'string',
       loadBalancerAddressIpVersion: 'string',
@@ -508,15 +515,22 @@ export class ListGatewayLoadBalancersResponseBodyData extends $dara.Model {
    * The instances.
    */
   items?: ListGatewayLoadBalancersResponseBodyDataItems[];
+  /**
+   * @remarks
+   * Indicates whether PrivateLink (PVL) connection information pass-through is supported for configured custom NLB ingresses.
+   */
+  pvlConnectionInfoSupported?: boolean;
   static names(): { [key: string]: string } {
     return {
       items: 'items',
+      pvlConnectionInfoSupported: 'pvlConnectionInfoSupported',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       items: { 'type': 'array', 'itemType': ListGatewayLoadBalancersResponseBodyDataItems },
+      pvlConnectionInfoSupported: 'boolean',
     };
   }
 

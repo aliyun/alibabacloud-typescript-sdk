@@ -6,7 +6,7 @@ import { DataResultsValue } from "./DataResultsValue";
 export class BatchDeployHttpApiRoutesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of routes that fail to be published in the batch. This parameter is returned only for a synchronous publish and can be 0.
+   * The number of routes that failed to be published in this batch. This parameter is returned only for synchronous publishing and can be 0.
    * 
    * @example
    * 0
@@ -14,7 +14,7 @@ export class BatchDeployHttpApiRoutesResponseBodyData extends $dara.Model {
   failedCount?: number;
   /**
    * @remarks
-   * A map of results with route IDs as keys. If other routes in the same batch fail, the successfully published routes remain valid.
+   * The result map with route IDs as keys. If other routes in the same batch fail, the routes that have been successfully published remain valid.
    * 
    * @example
    * {"hr-example001":{"routeId":"hr-example001","status":"Succeeded"},"hr-example002":{"routeId":"hr-example002","status":"Succeeded"}}
@@ -22,7 +22,7 @@ export class BatchDeployHttpApiRoutesResponseBodyData extends $dara.Model {
   results?: { [key: string]: DataResultsValue };
   /**
    * @remarks
-   * The number of routes that are successfully published in the batch. This parameter is returned only for a synchronous publish and can be 0.
+   * The number of routes successfully published in this batch. This parameter is returned only for synchronous publishing and can be 0.
    * 
    * @example
    * 2
@@ -59,7 +59,7 @@ export class BatchDeployHttpApiRoutesResponseBodyData extends $dara.Model {
 export class BatchDeployHttpApiRoutesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code of the API call. For the acceptance or publish result of each route, see data.results.
+   * The response code of this API call. For the acceptance or publishing results of each route, see data.results.
    * 
    * @example
    * Ok
@@ -67,12 +67,12 @@ export class BatchDeployHttpApiRoutesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The route-level results of the batch publish. A synchronous publish also returns the number of successful and failed routes. An asynchronous publish returns only the route-level acceptance results.
+   * The per-route results of batch publishing. Synchronous publishing also returns the number of successes and failures, while asynchronous publishing only returns the per-route acceptance results.
    */
   data?: BatchDeployHttpApiRoutesResponseBodyData;
   /**
    * @remarks
-   * The response message of the API call. If a route fails or is rejected, see the errorMessage of the corresponding route for the cause.
+   * The response message of this API call. If a route fails or is rejected, see the errorMessage of the corresponding route for the cause.
    * 
    * @example
    * success
@@ -80,7 +80,7 @@ export class BatchDeployHttpApiRoutesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID of the API call. You can invoke this ID to locate the active request.
+   * The request ID of this API call, which can be used to locate this request.
    * 
    * @example
    * F7B8A1C2-1234-5678-90AB-CDEF12345678

@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateModelGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The nullable description. The maximum length is 1024 UTF-16 code units.
+   * The description. This parameter can be empty and supports up to 1,024 UTF-16 code units.
    * 
    * @example
-   * Model group for service integration
+   * Model group for business integration
    */
   description?: string;
   /**
@@ -23,14 +23,14 @@ export class UpdateModelGroupRequest extends $dara.Model {
   expectedVersion?: number;
   /**
    * @remarks
-   * The actual or logical model identities within the same instance. The list can be null and must not contain duplicates. Model groups are not accepted as members.
+   * The actual or logical model identities within the same instance. This parameter can be empty and must not contain duplicate values. Model groups are not accepted as members.
    * 
    * This parameter is required.
    */
   modelCardIds?: string[];
   /**
    * @remarks
-   * The unique name within the instance. The length is 1 to 128 UTF-8 bytes after trimming.
+   * The unique name within the instance. The name must be 1 to 128 UTF-8 bytes in length after trimming.
    * 
    * This parameter is required.
    * 

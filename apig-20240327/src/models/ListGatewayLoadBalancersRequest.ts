@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListGatewayLoadBalancersRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to return all instances in the optional list mode. This parameter affects the pagination and filtering policies.
+   * Specifies whether to return all instances in the optional list mode. This parameter affects the pagination and filtering strategies.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class ListGatewayLoadBalancersRequest extends $dara.Model {
   all?: boolean;
   /**
    * @remarks
-   * The exact load balancer instance ID used to query details by ID in the optional list mode.
+   * The exact ID of the load balancer instance. In the optional list mode, this parameter is used to query details by ID.
    * 
    * @example
    * lb-xxxx
@@ -21,7 +21,7 @@ export class ListGatewayLoadBalancersRequest extends $dara.Model {
   loadBalancerId?: string;
   /**
    * @remarks
-   * The network type filter.
+   * The filter for the network type.
    * 
    * @example
    * Internet
@@ -29,7 +29,7 @@ export class ListGatewayLoadBalancersRequest extends $dara.Model {
   network?: string;
   /**
    * @remarks
-   * Specifies the mode switch. If set to true, the API returns the list of load balancers associated with the gateway by reading database relationships. If set to false or left empty, the API uses the optional list mode and calls the SLB or NLB POP API to filter bindable instances. We recommend that you set this parameter to true to retrieve the associated load balancers. In the default mode where related is set to false, the API calls the SLB or NLB POP API to filter bindable instances, which may return a 500 error in common scenarios due to backend data issues.
+   * The mode switch. If set to true, the API returns the list of load balancers associated with the gateway by reading database relationships. If set to false or left empty, the API uses the optional list mode and calls the SLB or NLB POP API to filter bindable instances. Set this parameter to true to retrieve the associated load balancers. In the default mode where related is false, calling the SLB or NLB POP API to filter bindable instances may return a 500 error due to backend data issues in common scenarios.
    * 
    * @example
    * false
@@ -37,7 +37,7 @@ export class ListGatewayLoadBalancersRequest extends $dara.Model {
   related?: boolean;
   /**
    * @remarks
-   * The load balancer type filter.
+   * The filter for the load balancer type.
    * 
    * @example
    * NLB
@@ -45,7 +45,7 @@ export class ListGatewayLoadBalancersRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The VPC filter used to filter instances within the specified VPC in the optional list mode. This parameter is required when type is set to NLB and related is not set to true. Otherwise, the API returns a 500 error.
+   * The filter for the VPC. In the optional list mode, this parameter filters instances within the specified VPC. If type is set to NLB and related is not set to true, this parameter is required. Otherwise, the API returns a 500 error.
    * 
    * @example
    * vpc-xxxx

@@ -45,7 +45,7 @@ export class HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs
   port?: number;
   /**
    * @remarks
-   * The terms of service.
+   * The protocol.
    * 
    * @example
    * HTTP
@@ -248,7 +248,7 @@ export class HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs extends
 export class HttpApiPublishRevisionInfoCloudProductConfig extends $dara.Model {
   /**
    * @remarks
-   * The cloud product type.
+   * The cloud service type.
    * 
    * @example
    * FC
@@ -256,17 +256,17 @@ export class HttpApiPublishRevisionInfoCloudProductConfig extends $dara.Model {
   cloudProductType?: string;
   /**
    * @remarks
-   * The container service configuration.
+   * The container service configurations.
    */
   containerServiceConfigs?: HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs[];
   /**
    * @remarks
-   * The FC configuration.
+   * The Function Compute configurations.
    */
   functionConfigs?: HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs[];
   /**
    * @remarks
-   * The MSE Nacos configuration.
+   * The MSE Nacos configurations.
    */
   mseNacosConfigs?: HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs[];
   static names(): { [key: string]: string } {
@@ -313,12 +313,12 @@ export class HttpApiPublishRevisionInfoDnsConfigs extends $dara.Model {
   dnsList?: string[];
   /**
    * @remarks
-   * The match condition. This parameter takes effect only in the by content scenario.
+   * The match condition. This parameter takes effect only in the content-based scenario.
    */
   match?: HttpApiBackendMatchConditions;
   /**
    * @remarks
-   * The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.
+   * The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
    * 
    * @example
    * 100
@@ -543,12 +543,12 @@ export class HttpApiPublishRevisionInfoVipConfigs extends $dara.Model {
   endpoints?: string[];
   /**
    * @remarks
-   * The match condition. This parameter takes effect only in the by content scenario.
+   * The match condition. This parameter takes effect only in the content-based scenario.
    */
   match?: HttpApiBackendMatchConditions;
   /**
    * @remarks
-   * The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.
+   * The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
    * 
    * @example
    * 100
@@ -604,12 +604,12 @@ export class HttpApiPublishRevisionInfo extends $dara.Model {
   backendType?: string;
   /**
    * @remarks
-   * The cloud product configuration.
+   * The cloud service configuration.
    */
   cloudProductConfig?: HttpApiPublishRevisionInfoCloudProductConfig;
   /**
    * @remarks
-   * The publish timestamp.
+   * The release timestamp.
    * 
    * @example
    * 1718807057927
@@ -622,7 +622,7 @@ export class HttpApiPublishRevisionInfo extends $dara.Model {
   customDomains?: HttpApiDomainInfo[];
   /**
    * @remarks
-   * The DNS domain name configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.
+   * The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
    */
   dnsConfigs?: HttpApiPublishRevisionInfoDnsConfigs[];
   /**
@@ -630,7 +630,7 @@ export class HttpApiPublishRevisionInfo extends $dara.Model {
    * The environment context.
    * 
    * @example
-   * env-xxx
+   * {"environmentId":"env-xxx","name":"test","alias":"Test","gatewayInfo":{"gatewayId":"gw-xxx","name":"Instance 1"}}
    */
   environmentInfo?: HttpApiPublishRevisionInfoEnvironmentInfo;
   /**
@@ -643,7 +643,7 @@ export class HttpApiPublishRevisionInfo extends $dara.Model {
   isCurrentVersion?: boolean;
   /**
    * @remarks
-   * The API operation list.
+   * The API operations.
    */
   operations?: HttpApiOperationInfo[];
   /**
@@ -656,7 +656,7 @@ export class HttpApiPublishRevisionInfo extends $dara.Model {
   revisionId?: string;
   /**
    * @remarks
-   * The existing service configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio, by content, and by tag scenarios.
+   * The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.
    */
   serviceConfigs?: HttpApiPublishRevisionInfoServiceConfigs[];
   /**
@@ -664,12 +664,12 @@ export class HttpApiPublishRevisionInfo extends $dara.Model {
    * The list of default domain names for the environment.
    * 
    * @example
-   * env-xxx.com
+   * [{"domainId":"d-xxx","name":"www.example.com","protocol":"HTTP"}]
    */
   subDomains?: HttpApiDomainInfo[];
   /**
    * @remarks
-   * The fixed address configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.
+   * The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
    */
   vipConfigs?: HttpApiPublishRevisionInfoVipConfigs[];
   static names(): { [key: string]: string } {

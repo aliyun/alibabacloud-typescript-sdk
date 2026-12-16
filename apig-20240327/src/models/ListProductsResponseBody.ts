@@ -11,12 +11,12 @@ import { HiMarketModelConfig } from "./HiMarketModelConfig";
 export class ListProductsResponseBodyDataContent extends $dara.Model {
   /**
    * @remarks
-   * The agent-related configurations of the API product. The agentAPIConfig member includes the list of protocols supported by the agent (agentProtocols) and the list of routes (routes).
+   * The agent configurations of the API product. The agentAPIConfig member includes the list of protocols supported by the agent (agentProtocols) and the list of routes (routes).
    */
   agentConfig?: HiMarketAgentConfig;
   /**
    * @remarks
-   * Indicates whether subscription requests for the API product are automatically approved. This corresponds to the AutoApprove property of the Product resource.
+   * Specifies whether subscription requests for the API product are automatically approved. This corresponds to the AutoApprove property of the API product resource.
    */
   autoApprove?: boolean;
   /**
@@ -26,7 +26,7 @@ export class ListProductsResponseBodyDataContent extends $dara.Model {
   categories?: HiMarketProductCategory[];
   /**
    * @remarks
-   * The description of the API product. This corresponds to the Description property of the Product resource.
+   * The description of the API product. This corresponds to the Description property of the API product resource.
    * 
    * @example
    * An API product that provides weather query capabilities
@@ -34,7 +34,7 @@ export class ListProductsResponseBodyDataContent extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The documentation of the API product. This corresponds to the Document property of the Product resource.
+   * The documentation of the API product. This corresponds to the Document property of the API product resource.
    * 
    * @example
    * The invocation methods, parameters, and billing instructions for this product
@@ -47,22 +47,22 @@ export class ListProductsResponseBodyDataContent extends $dara.Model {
   feature?: HiMarketProductFeature;
   /**
    * @remarks
-   * The icon of the API product. This corresponds to the Icon property of the Product resource and consists of two fields: icon type (type) and icon information (value).
+   * The icon of the API product. This corresponds to the Icon property of the API product resource and consists of two fields: the icon type (type) and the icon information (value).
    */
   icon?: HiMarketIcon;
   /**
    * @remarks
-   * The MCP-related configurations of the API product. The members include the MCP server name (mcpServerName), tools, MCP server configurations (mcpServerConfig, which includes path and domains), and metadata (meta, which includes protocol).
+   * The Model Context Protocol (MCP) configurations of the API product. The members include the MCP server name (mcpServerName), tools, MCP server configurations including path and domains (mcpServerConfig), and metadata including protocol (meta).
    */
   mcpConfig?: HiMarketMcpConfig;
   /**
    * @remarks
-   * The model API-related configurations of the API product. The modelAPIConfig member includes the AI model category (modelCategory), the list of AI API protocols (aiProtocols), and the list of routes (routes).
+   * The model API configurations of the API product. The modelAPIConfig member includes the AI model category (modelCategory), the list of AI API protocols (aiProtocols), and the list of routes (routes).
    */
   modelConfig?: HiMarketModelConfig;
   /**
    * @remarks
-   * The name of the API product. This corresponds to the Name property of the Product resource.
+   * The name of the API product. This corresponds to the Name property of the API product resource.
    * 
    * @example
    * weather-query-api
@@ -70,7 +70,7 @@ export class ListProductsResponseBodyDataContent extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the API product. This is the primary ID of the Product resource. You can use this ID to locate the product in operations such as GetProduct, UpdateProduct, DeleteProduct, PublishProduct, SetProductCategories, and ListProductPublications.
+   * The ID of the API product, which is the primary ID of the API product resource. You can use this ID to locate the product in operations such as GetProduct, UpdateProduct, DeleteProduct, PublishProduct, SetProductCategories, and ListProductPublications.
    * 
    * @example
    * product-xxxxxxxx
@@ -78,7 +78,7 @@ export class ListProductsResponseBodyDataContent extends $dara.Model {
   productId?: string;
   /**
    * @remarks
-   * The status of the API product. This corresponds to the Status property of the Product resource. Valid values: Pending, Ready, Published.
+   * The status of the API product. This corresponds to the Status property of the API product resource. Valid values: Pending, Ready, and Published.
    * 
    * @example
    * Published
@@ -86,7 +86,7 @@ export class ListProductsResponseBodyDataContent extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The type of the API product. This corresponds to the Type property of the Product resource. The valid values are not declared in the API definition. Refer to the types displayed in the console.
+   * The type of the API product. This corresponds to the Type property of the API product resource. The valid values are not declared in the API definition. Refer to the types displayed in the console.
    * 
    * @example
    * API
@@ -231,7 +231,7 @@ export class ListProductsResponseBody extends $dara.Model {
   data?: ListProductsResponseBodyData;
   /**
    * @remarks
-   * The maximum number of entries returned in the current request.
+   * The maximum number of entries returned in this request.
    * 
    * @example
    * 10

@@ -6,7 +6,7 @@ import { Attachment } from "./Attachment";
 export class CreateAndAttachPolicyResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The mount relationship information.
+   * The attachment information.
    */
   attachment?: Attachment;
   /**
@@ -67,7 +67,7 @@ export class CreateAndAttachPolicyResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID
+   * The request ID.
    * 
    * @example
    * 585657D2-1C20-5B8A-AF17-D727C6490BE4

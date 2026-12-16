@@ -21,7 +21,7 @@ export class ListPortalsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The pagination token for the next page.
+   * The cursor token for the next page.
    * 
    * @example
    * next-token-xxxxxxxx
@@ -37,7 +37,7 @@ export class ListPortalsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10

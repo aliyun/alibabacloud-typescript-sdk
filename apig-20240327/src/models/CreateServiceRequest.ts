@@ -39,12 +39,12 @@ export class CreateServiceRequestServiceConfigs extends $dara.Model {
   addresses?: string[];
   /**
    * @remarks
-   * The agent service configuration. This parameter is required when the source type is AGENT.
+   * The Agent service configuration. This parameter is required when sourceType is set to AGENT.
    */
   agentServiceConfig?: AgentServiceConfig;
   /**
    * @remarks
-   * The AI service configuration. This parameter is required when the source type is AI.
+   * The AI service configuration. This parameter is required when sourceType is set to AI.
    */
   aiServiceConfig?: AiServiceConfig;
   /**
@@ -62,7 +62,7 @@ export class CreateServiceRequestServiceConfigs extends $dara.Model {
   expressType?: string;
   /**
    * @remarks
-   * The name of the service group. This parameter is required when the source type is MSE_NACOS.
+   * The service group name. This parameter is required when sourceType is set to MSE_NACOS.
    * 
    * @example
    * DEFAULT_GROUP
@@ -70,7 +70,7 @@ export class CreateServiceRequestServiceConfigs extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The ID of the model provider. This parameter is applicable only to AI services.
+   * The model provider ID. This parameter is applicable only to AI services.
    * 
    * @example
    * mp-xxx****
@@ -78,7 +78,7 @@ export class CreateServiceRequestServiceConfigs extends $dara.Model {
   modelProviderId?: string;
   /**
    * @remarks
-   * The name of the service. This parameter is required when the source type is FC3.
+   * The service name. This parameter is required for FC3.
    * 
    * @example
    * user-service
@@ -86,12 +86,10 @@ export class CreateServiceRequestServiceConfigs extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The namespace of the service:
-   * 
-   * - If the source type is K8S, this parameter specifies the namespace where the Kubernetes service resides.
-   * - If the source type is MSE_NACOS, this parameter specifies the namespace in Nacos.
-   * 
-   * This parameter is required when the source type is K8S or MSE_NACOS.
+   * The namespace of the service.
+   * - If sourceType is set to K8S, this parameter specifies the namespace where the Kubernetes service resides.
+   * - If sourceType is set to MSE_NACOS, this parameter specifies the namespace in Nacos.
+   * This parameter is required when sourceType is set to K8S or MSE_NACOS.
    * 
    * @example
    * PUBLIC
@@ -107,12 +105,17 @@ export class CreateServiceRequestServiceConfigs extends $dara.Model {
   qualifier?: string;
   /**
    * @remarks
-   * The ID of the service source. This parameter is required in scenarios with multiple Nacos instances.
+   * The service source ID. This parameter is required in scenarios with multiple Nacos instances.
    * 
    * @example
    * nacos-instance-001
    */
   sourceId?: string;
+  /**
+   * @remarks
+   * Specifies whether to access backend services through a VPC. If not specified, the default value is determined by the service type.
+   */
+  useSocks5Proxy?: boolean;
   /**
    * @remarks
    * The validation options, which include configuration options related to service validation.
@@ -131,6 +134,7 @@ export class CreateServiceRequestServiceConfigs extends $dara.Model {
       namespace: 'namespace',
       qualifier: 'qualifier',
       sourceId: 'sourceId',
+      useSocks5Proxy: 'useSocks5Proxy',
       validationOptions: 'validationOptions',
     };
   }
@@ -148,6 +152,7 @@ export class CreateServiceRequestServiceConfigs extends $dara.Model {
       namespace: 'string',
       qualifier: 'string',
       sourceId: 'string',
+      useSocks5Proxy: 'boolean',
       validationOptions: CreateServiceRequestServiceConfigsValidationOptions,
     };
   }
@@ -179,7 +184,7 @@ export class CreateServiceRequestServiceConfigs extends $dara.Model {
 export class CreateServiceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the gateway.
+   * The gateway ID.
    * 
    * @example
    * gw-cq7l5s5lhtg***
@@ -187,7 +192,7 @@ export class CreateServiceRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-xxx
@@ -200,15 +205,15 @@ export class CreateServiceRequest extends $dara.Model {
   serviceConfigs?: CreateServiceRequestServiceConfigs[];
   /**
    * @remarks
-   * The source of the service. Valid values:
-   * - MSE_NACOS: Services in MSE Nacos.
-   * - K8S: Services in Kubernetes clusters of Container Service.
-   * - VIP: Fixed-address services.
-   * - DNS: DNS domain name services.
-   * - FC3: Services in Function Compute.
-   * - SAE_K8S_SERVICE: SAE Kubernetes services.
-   * - AI: AI services.
-   * - AGENT: Agent services.
+   * The service source. Valid values:
+   * - MSE_NACOS: Services in MSE Nacos
+   * - K8S: Services in a Container Service for Kubernetes cluster
+   * - VIP: Fixed address services
+   * - DNS: DNS domain name services
+   * - FC3: Services in Function Compute
+   * - SAE_K8S_SERVICE: SAE Kubernetes services
+   * - AI: AI services
+   * - AGENT: Agent services
    * 
    * @example
    * MSE_NACOS
@@ -216,7 +221,7 @@ export class CreateServiceRequest extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The client token.
+   * The client token. You can generate a globally unique value (a UUID is recommended) with a maximum length of 64 characters to ensure idempotency. If the first request succeeds, repeated requests with the same ClientToken and identical parameters within approximately 24 hours directly return the serviceIds created in the first request without creating services again. If a repeated request has the same ClientToken but different parameters, the IdempotentParameterMismatch error is returned. If the first request is still being processed, the IdempotentProcessing error is returned. If this parameter is not specified, idempotency control is disabled, and the behavior is consistent with the existing version.
    * 
    * @example
    * create-service-client-token-001

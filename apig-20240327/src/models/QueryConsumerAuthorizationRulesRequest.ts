@@ -13,7 +13,7 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
   apiNameLike?: string;
   /**
    * @remarks
-   * The consumer group ID. If specified, the authorization rules of this consumer group are queried. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
+   * The consumer group ID. If you specify this parameter, the authorization rules of the consumer group are queried. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
    * 
    * @example
    * csg-8c13d2b4f8a1
@@ -49,11 +49,21 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
    * 
    * @example
    * env-cpqnr6tlhtgubc***
+   * 
+   * @deprecated
    */
   environmentId?: string;
   /**
    * @remarks
-   * Specifies whether to group by API.
+   * The gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+   * 
+   * @example
+   * gw-xxxxxxxx
+   */
+  gatewayId?: string;
+  /**
+   * @remarks
+   * Specifies whether to group the results by API.
    * 
    * @example
    * true
@@ -123,6 +133,7 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
       consumerId: 'consumerId',
       consumerNameLike: 'consumerNameLike',
       environmentId: 'environmentId',
+      gatewayId: 'gatewayId',
       groupByApi: 'groupByApi',
       pageNumber: 'pageNumber',
       pageSize: 'pageSize',
@@ -142,6 +153,7 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
       consumerId: 'string',
       consumerNameLike: 'string',
       environmentId: 'string',
+      gatewayId: 'string',
       groupByApi: 'boolean',
       pageNumber: 'number',
       pageSize: 'number',

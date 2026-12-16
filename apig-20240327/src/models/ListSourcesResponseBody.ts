@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSourcesResponseBodyDataItemsK8sSourceInfo extends $dara.Model {
   /**
    * @remarks
-   * The ID of the container service cluster.
+   * The ID of the Container Service cluster.
    * 
    * @example
    * c09212180612a42adbed6a940d01d***
@@ -109,7 +109,12 @@ export class ListSourcesResponseBodyDataItems extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * The container service source information.
+   * Specifies whether a force delete preview is supported for the ACK source.
+   */
+  forceDeleteSupported?: boolean;
+  /**
+   * @remarks
+   * The Container Service source information.
    */
   k8sSourceInfo?: ListSourcesResponseBodyDataItemsK8sSourceInfo;
   /**
@@ -119,7 +124,7 @@ export class ListSourcesResponseBodyDataItems extends $dara.Model {
   nacosSourceInfo?: ListSourcesResponseBodyDataItemsNacosSourceInfo;
   /**
    * @remarks
-   * The source name. If the source type is container service, the name is the name of the container service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.
+   * The name of the source. If the source type is Container Service, the name is the name of the Container Service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.
    * 
    * @example
    * itemcenter-dev-cluster
@@ -154,6 +159,7 @@ export class ListSourcesResponseBodyDataItems extends $dara.Model {
       associationReason: 'associationReason',
       associationStatus: 'associationStatus',
       createTimestamp: 'createTimestamp',
+      forceDeleteSupported: 'forceDeleteSupported',
       k8sSourceInfo: 'k8sSourceInfo',
       nacosSourceInfo: 'nacosSourceInfo',
       name: 'name',
@@ -168,6 +174,7 @@ export class ListSourcesResponseBodyDataItems extends $dara.Model {
       associationReason: 'string',
       associationStatus: 'string',
       createTimestamp: 'number',
+      forceDeleteSupported: 'boolean',
       k8sSourceInfo: ListSourcesResponseBodyDataItemsK8sSourceInfo,
       nacosSourceInfo: ListSourcesResponseBodyDataItemsNacosSourceInfo,
       name: 'string',

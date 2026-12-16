@@ -31,7 +31,7 @@ export class GetPortalResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The list of portal domain name configurations. The list element is named domainConfig.
+   * The portal domain name configuration list. The list element is named domainConfig.
    */
   portalDomainConfig?: HiMarketPortalDomainConfig[];
   /**
@@ -44,7 +44,7 @@ export class GetPortalResponseBodyData extends $dara.Model {
   portalId?: string;
   /**
    * @remarks
-   * The portal configuration information, which includes whether account and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.
+   * The portal configuration, which specifies whether username and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.
    */
   portalSettingConfig?: HiMarketPortalSettingConfig;
   /**

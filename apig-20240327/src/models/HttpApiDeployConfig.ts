@@ -4,13 +4,14 @@ import { GatewayInfo } from "./GatewayInfo";
 import { HttpApiMockContract } from "./HttpApiMockContract";
 import { HttpApiPolicyConfigs } from "./HttpApiPolicyConfigs";
 import { Backend } from "./Backend";
+import { TaskScenarioRouting } from "./TaskScenarioRouting";
 import { HttpApiBackendMatchConditions } from "./HttpApiBackendMatchConditions";
 
 
 export class HttpApiDeployConfigCustomDomainInfos extends $dara.Model {
   /**
    * @remarks
-   * The domain name ID.
+   * The domain ID.
    * 
    * @example
    * d-cshee6dlhtgk******
@@ -90,7 +91,7 @@ export class HttpApiDeployConfigDfpConfig extends $dara.Model {
 export class HttpApiDeployConfigEnvDomainInfos extends $dara.Model {
   /**
    * @remarks
-   * The domain name ID.
+   * The domain ID.
    * 
    * @example
    * d-env-xxx
@@ -190,7 +191,7 @@ export class HttpApiDeployConfigServiceConfigsObservabilityRouteConfig extends $
 export class HttpApiDeployConfigServiceConfigs extends $dara.Model {
   /**
    * @remarks
-   * The capability tier for intelligent routing candidates. Fill in only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium.
+   * The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.
    * 
    * @example
    * standard
@@ -353,7 +354,7 @@ export class HttpApiDeployConfigServiceConfigs extends $dara.Model {
 export class HttpApiDeployConfigSubDomains extends $dara.Model {
   /**
    * @remarks
-   * The domain name ID.
+   * The domain ID.
    * 
    * @example
    * d-csmn42um******
@@ -413,7 +414,15 @@ export class HttpApiDeployConfigSubDomains extends $dara.Model {
 export class HttpApiDeployConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable automatic deployment.
+   * The intelligent routing subtype. TaskDifficulty routes by task difficulty, and TaskScenario routes by task scenario. If this field is omitted during creation, task difficulty is used. If omitted during an update to an existing API, the saved value is retained.
+   * 
+   * @example
+   * TaskScenario
+   */
+  aiAutoRouterSubtype?: string;
+  /**
+   * @remarks
+   * Specifies whether to automatically deploy.
    * 
    * @example
    * true
@@ -421,7 +430,7 @@ export class HttpApiDeployConfig extends $dara.Model {
   autoDeploy?: boolean;
   /**
    * @remarks
-   * The publishing scenario.
+   * The publish scenario.
    * 
    * @example
    * SingleService
@@ -434,12 +443,12 @@ export class HttpApiDeployConfig extends $dara.Model {
   builtinRouteNames?: string[];
   /**
    * @remarks
-   * The list of custom domain name IDs.
+   * The list of custom domain IDs.
    */
   customDomainIds?: string[];
   /**
    * @remarks
-   * The list of custom domain name details.
+   * The list of custom domain information.
    */
   customDomainInfos?: HttpApiDeployConfigCustomDomainInfos[];
   /**
@@ -449,7 +458,7 @@ export class HttpApiDeployConfig extends $dara.Model {
   dfpConfig?: HttpApiDeployConfigDfpConfig;
   /**
    * @remarks
-   * Specifies whether to enable gateway system models. This takes effect only when the publishing scenario is AiAutoRouter. The default value is false. This field is used for compatibility with legacy clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.
+   * Specifies whether to enable gateway system models. This takes effect only when the publish scenario is AiAutoRouter. Default value: false. This field is used for backward compatibility with older clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.
    * 
    * @example
    * true
@@ -457,7 +466,7 @@ export class HttpApiDeployConfig extends $dara.Model {
   enableSystemModels?: boolean;
   /**
    * @remarks
-   * The list of environment domain name IDs. If not specified, all environment domain names are bound. An empty array indicates that no environment domain names are bound.
+   * The list of environment domain IDs. If not provided, all environment domains are bound. An empty array indicates that no environment domains are bound.
    */
   envDomainIds?: string[];
   /**
@@ -471,6 +480,8 @@ export class HttpApiDeployConfig extends $dara.Model {
    * 
    * @example
    * env-xxx
+   * 
+   * @deprecated
    */
   environmentId?: string;
   /**
@@ -512,7 +523,7 @@ export class HttpApiDeployConfig extends $dara.Model {
   policyConfigs?: HttpApiPolicyConfigs[];
   /**
    * @remarks
-   * The current online routing mode for REST APIs. ordinary indicates per-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.
+   * The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.
    * 
    * @example
    * ordinary
@@ -538,14 +549,20 @@ export class HttpApiDeployConfig extends $dara.Model {
   subDomains?: HttpApiDeployConfigSubDomains[];
   /**
    * @remarks
-   * The set of explicitly enabled gateway system model capability tiers. This takes effect only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicit empty array indicates that no system models are enabled.
+   * The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.
    * 
    * @example
    * ["economy","standard","premium"]
    */
   systemModelTiers?: string[];
+  /**
+   * @remarks
+   * The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.
+   */
+  taskScenarioRouting?: TaskScenarioRouting;
   static names(): { [key: string]: string } {
     return {
+      aiAutoRouterSubtype: 'aiAutoRouterSubtype',
       autoDeploy: 'autoDeploy',
       backendScene: 'backendScene',
       builtinRouteNames: 'builtinRouteNames',
@@ -566,11 +583,13 @@ export class HttpApiDeployConfig extends $dara.Model {
       serviceConfigs: 'serviceConfigs',
       subDomains: 'subDomains',
       systemModelTiers: 'systemModelTiers',
+      taskScenarioRouting: 'taskScenarioRouting',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      aiAutoRouterSubtype: 'string',
       autoDeploy: 'boolean',
       backendScene: 'string',
       builtinRouteNames: { 'type': 'array', 'itemType': 'string' },
@@ -591,6 +610,7 @@ export class HttpApiDeployConfig extends $dara.Model {
       serviceConfigs: { 'type': 'array', 'itemType': HttpApiDeployConfigServiceConfigs },
       subDomains: { 'type': 'array', 'itemType': HttpApiDeployConfigSubDomains },
       systemModelTiers: { 'type': 'array', 'itemType': 'string' },
+      taskScenarioRouting: TaskScenarioRouting,
     };
   }
 
@@ -633,6 +653,9 @@ export class HttpApiDeployConfig extends $dara.Model {
     }
     if(Array.isArray(this.systemModelTiers)) {
       $dara.Model.validateArray(this.systemModelTiers);
+    }
+    if(this.taskScenarioRouting && typeof (this.taskScenarioRouting as any).validate === 'function') {
+      (this.taskScenarioRouting as any).validate();
     }
     super.validate();
   }

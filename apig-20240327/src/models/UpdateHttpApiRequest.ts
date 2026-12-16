@@ -12,11 +12,21 @@ export class UpdateHttpApiRequestIngressConfig extends $dara.Model {
    * 
    * @example
    * env-cr6ql0tlhtgmc****
+   * 
+   * @deprecated
    */
   environmentId?: string;
   /**
    * @remarks
-   * The Ingress class to listen to.
+   * The gateway instance ID. You must provide at least one of this parameter and environmentId. If you provide only this parameter, the server parses the unique default environment of the gateway.
+   * 
+   * @example
+   * gw-xx
+   */
+  gatewayId?: string;
+  /**
+   * @remarks
+   * The Ingress class to listen on.
    * 
    * @example
    * mse
@@ -24,7 +34,7 @@ export class UpdateHttpApiRequestIngressConfig extends $dara.Model {
   ingressClass?: string;
   /**
    * @remarks
-   * Specifies whether to update the address in the Ingress status.
+   * Specifies whether to update the IP address in the Ingress status.
    * 
    * @example
    * false
@@ -49,6 +59,7 @@ export class UpdateHttpApiRequestIngressConfig extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       environmentId: 'environmentId',
+      gatewayId: 'gatewayId',
       ingressClass: 'ingressClass',
       overrideIngressIp: 'overrideIngressIp',
       sourceId: 'sourceId',
@@ -59,6 +70,7 @@ export class UpdateHttpApiRequestIngressConfig extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       environmentId: 'string',
+      gatewayId: 'string',
       ingressClass: 'string',
       overrideIngressIp: 'boolean',
       sourceId: 'string',
@@ -88,7 +100,7 @@ export class UpdateHttpApiRequest extends $dara.Model {
   aiProtocols?: string[];
   /**
    * @remarks
-   * The authentication configuration.
+   * The permission authentication configuration.
    */
   authConfig?: AuthConfig;
   /**
@@ -109,12 +121,12 @@ export class UpdateHttpApiRequest extends $dara.Model {
    * The description of the API.
    * 
    * @example
-   * Updated API description
+   * Update API description
    */
   description?: string;
   /**
    * @remarks
-   * Specifies whether to enable authentication.
+   * Specifies whether to enable permission authentication.
    * 
    * @example
    * true
@@ -122,7 +134,7 @@ export class UpdateHttpApiRequest extends $dara.Model {
   enableAuth?: boolean;
   /**
    * @remarks
-   * The first byte timeout period, in seconds.
+   * The time-to-first-byte timeout, in seconds.
    * 
    * @example
    * 30
@@ -135,7 +147,7 @@ export class UpdateHttpApiRequest extends $dara.Model {
   ingressConfig?: UpdateHttpApiRequestIngressConfig;
   /**
    * @remarks
-   * Specifies whether to modify only the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.
+   * Specifies whether to only modify the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.
    * 
    * @example
    * true
@@ -156,12 +168,12 @@ export class UpdateHttpApiRequest extends $dara.Model {
   removeBasePathOnForward?: boolean;
   /**
    * @remarks
-   * The versioning configuration of the API.
+   * The API versioning configuration.
    */
   versionConfig?: HttpApiVersionConfig;
   /**
    * @remarks
-   * The idempotency token. If the same HTTP API is repeatedly called with the same client token and request parameters, the first successful result is returned.
+   * The idempotent request token. If you call the same HTTP API with the same clientToken and request parameters, the system returns the result of the first successful call.
    * 
    * @example
    * update-http-api-client-token-001
@@ -169,7 +181,7 @@ export class UpdateHttpApiRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run. A value of true indicates that all synchronization checks identical to a real update are executed without updating any configurations or causing side effects. If omitted or set to false, the behavior remains consistent with the current version.
+   * Specifies whether to perform a dry run. If you set this parameter to true, the system performs all synchronous checks consistent with a real update but does not update any configurations or produce side effects. If this parameter is left empty or set to false, the behavior is consistent with the existing version.
    */
   dryRun?: boolean;
   static names(): { [key: string]: string } {

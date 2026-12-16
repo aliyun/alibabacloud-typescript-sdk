@@ -45,7 +45,7 @@ export class CreateModelApiResponseBodyData extends $dara.Model {
 export class CreateModelApiResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. The system returns Ok for a successful request and a specific business error code for a failed request.
+   * The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.
    * 
    * @example
    * Ok

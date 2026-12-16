@@ -13,7 +13,7 @@ export class UpdateGatewayLoadBalancerResponseBodyDataVirtualServiceList extends
   port?: string;
   /**
    * @remarks
-   * The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For CLB, the value is deserialized from the persisted vServerGroupMetaInfo.
+   * The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For a CLB, the value is deserialized from the stored vServerGroupMetaInfo.
    * 
    * @example
    * http
@@ -29,7 +29,7 @@ export class UpdateGatewayLoadBalancerResponseBodyDataVirtualServiceList extends
   virtualServiceGroupId?: string;
   /**
    * @remarks
-   * The group name. When an NLB is bound, an empty string is returned as a placeholder.
+   * The name of the group. When an NLB is bound, an empty string is returned as a placeholder.
    * 
    * @example
    * 80-tcp
@@ -65,7 +65,7 @@ export class UpdateGatewayLoadBalancerResponseBodyDataVirtualServiceList extends
 export class UpdateGatewayLoadBalancerResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the load balancer being migrated can be edited.
+   * Indicates whether the load balancer can be edited. This parameter serves as the edit switch for a load balancer that is being migrated.
    * 
    * @example
    * true
@@ -73,7 +73,12 @@ export class UpdateGatewayLoadBalancerResponseBodyData extends $dara.Model {
   editEnable?: boolean;
   /**
    * @remarks
-   * The load balancer address.
+   * The PVL connection information pass-through settings configured in this request.
+   */
+  enablePvlConnectionInfo?: boolean;
+  /**
+   * @remarks
+   * The address of the load balancer.
    * 
    * @example
    * 47.x.x.x
@@ -81,7 +86,7 @@ export class UpdateGatewayLoadBalancerResponseBodyData extends $dara.Model {
   loadBalancerAddress?: string;
   /**
    * @remarks
-   * The load balancer instance ID.
+   * The ID of the load balancer instance.
    * 
    * @example
    * lb-bp1xxxx
@@ -89,7 +94,7 @@ export class UpdateGatewayLoadBalancerResponseBodyData extends $dara.Model {
   loadBalancerId?: string;
   /**
    * @remarks
-   * The load balancer name.
+   * The name of the load balancer.
    * 
    * @example
    * my-clb
@@ -97,7 +102,7 @@ export class UpdateGatewayLoadBalancerResponseBodyData extends $dara.Model {
   loadBalancerName?: string;
   /**
    * @remarks
-   * The load balancer type.
+   * The type of the load balancer.
    * 
    * @example
    * CLB
@@ -118,7 +123,7 @@ export class UpdateGatewayLoadBalancerResponseBodyData extends $dara.Model {
   ports?: number[];
   /**
    * @remarks
-   * The gateway service weight in traffic switching scenarios during migration. Valid values: 0 to 100.
+   * The gateway service weight. Valid values: 0 to 100. This parameter is used in migration and traffic switching scenarios.
    * 
    * @example
    * 0
@@ -140,6 +145,7 @@ export class UpdateGatewayLoadBalancerResponseBodyData extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       editEnable: 'editEnable',
+      enablePvlConnectionInfo: 'enablePvlConnectionInfo',
       loadBalancerAddress: 'loadBalancerAddress',
       loadBalancerId: 'loadBalancerId',
       loadBalancerName: 'loadBalancerName',
@@ -155,6 +161,7 @@ export class UpdateGatewayLoadBalancerResponseBodyData extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       editEnable: 'boolean',
+      enablePvlConnectionInfo: 'boolean',
       loadBalancerAddress: 'string',
       loadBalancerId: 'string',
       loadBalancerName: 'string',

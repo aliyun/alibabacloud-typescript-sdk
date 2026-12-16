@@ -31,7 +31,7 @@ export class ListPortalsResponseBodyDataContent extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The portal domain name configuration list. The list element is named domainConfig.
+   * The list of portal domain name configurations. The list element is named domainConfig.
    */
   portalDomainConfig?: HiMarketPortalDomainConfig[];
   /**
@@ -44,7 +44,7 @@ export class ListPortalsResponseBodyDataContent extends $dara.Model {
   portalId?: string;
   /**
    * @remarks
-   * The portal settings, including whether to enable username and password authentication, whether to automatically approve developer registrations, and whether to automatically approve subscription requests.
+   * The portal configuration, which includes whether username and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.
    */
   portalSettingConfig?: HiMarketPortalSettingConfig;
   /**
@@ -97,7 +97,7 @@ export class ListPortalsResponseBodyDataContent extends $dara.Model {
 export class ListPortalsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The portal list. The list element is named portalConfig, and each element contains the information of a HiMarket developer portal.
+   * The portal list. The list element is named portalConfig, and each element represents a HiMarket developer portal.
    */
   content?: ListPortalsResponseBodyDataContent[];
   /**
@@ -110,7 +110,7 @@ export class ListPortalsResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -186,7 +186,7 @@ export class ListPortalsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The pagination token for the next page.
+   * The cursor token for the next page.
    * 
    * @example
    * next-token-xxxxxxxx

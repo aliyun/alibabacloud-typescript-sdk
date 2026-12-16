@@ -115,7 +115,7 @@ export class GetMcpServerResponseBodyDataGrayMcpServerConfigsBackendConfigServic
   port?: number;
   /**
    * @remarks
-   * The protocol.
+   * The service protocol.
    * 
    * @example
    * HTTP
@@ -217,12 +217,12 @@ export class GetMcpServerResponseBodyDataGrayMcpServerConfigsBackendConfig exten
 export class GetMcpServerResponseBodyDataGrayMcpServerConfigs extends $dara.Model {
   /**
    * @remarks
-   * The backend configuration of the canary route.
+   * The backend configuration of the canary release route.
    */
   backendConfig?: GetMcpServerResponseBodyDataGrayMcpServerConfigsBackendConfig;
   /**
    * @remarks
-   * The match rule of the canary route.
+   * The match rules of the canary release route.
    * 
    * @example
    * {\"change_order_revision\":\"3.686.0_fc-sz-futian.1662568293908382_faas-eerouter\"}
@@ -230,7 +230,7 @@ export class GetMcpServerResponseBodyDataGrayMcpServerConfigs extends $dara.Mode
   match?: HttpRouteMatch;
   /**
    * @remarks
-   * The ID of the canary route.
+   * The ID of the canary release route.
    * 
    * @example
    * gray-route-xxx
@@ -278,7 +278,7 @@ export class GetMcpServerResponseBodyDataNacosMcpSyncInfo extends $dara.Model {
   importInstanceId?: string;
   /**
    * @remarks
-   * The ID of the synced MCP server.
+   * The ID of the synchronized MCP server.
    * 
    * @example
    * test-mcp
@@ -338,13 +338,12 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
   backend?: Backend;
   /**
    * @remarks
-   * The creation source type.
-   * 
-   * ApiGatewayHttpToMCP: HTTP-to-MCP conversion hosted by the gateway.
-   * ApiGatewayMcpHosting: Direct MCP proxy hosted by the gateway.
-   * ApiGatewayAssembly: MCP assembly by the gateway.
-   * NacosHttpToMCP: HTTP-to-MCP conversion synced from Nacos and hosted by the gateway.
-   * NacosMcpHosting: Direct MCP proxy synced from Nacos and hosted by the gateway.
+   * The creation source type. Valid values:
+   * - ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.
+   * - ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.
+   * - ApiGatewayAssembly: Gateway MCP assembly.
+   * - NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.
+   * - NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.
    * 
    * @example
    * ApiGatewayHttpToMCP
@@ -363,7 +362,7 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
    * The description.
    * 
    * @example
-   * Dedicated MCP server for testing
+   * MCP server dedicated for testing
    */
   description?: string;
   /**
@@ -394,7 +393,7 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
   exposedUriPath?: string;
   /**
    * @remarks
-   * The gateway instance ID.
+   * The instance ID of the gateway.
    * 
    * @example
    * gw-cq2vundlhtg***
@@ -402,7 +401,7 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The canary route configuration.
+   * The canary release route configurations.
    */
   grayMcpServerConfigs?: GetMcpServerResponseBodyDataGrayMcpServerConfigs[];
   /**
@@ -415,7 +414,7 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
   instructions?: string;
   /**
    * @remarks
-   * The match rule of the route.
+   * The match rules for the route.
    * 
    * @example
    * {\"product_code\":\"apigw\"}
@@ -431,7 +430,7 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
   mcpServerConfig?: string;
   /**
    * @remarks
-   * The mount ID of the MCP server plugin configuration.
+   * The attachment ID of the MCP server plug-in configuration.
    * 
    * @example
    * pa-adfaefwaef
@@ -463,7 +462,7 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
   mcpStatisticsEnable?: boolean;
   /**
    * @remarks
-   * The information about the MCP server synced and hosted by Nacos.
+   * The information about the Nacos-synchronized managed MCP.
    */
   nacosMcpSyncInfo?: GetMcpServerResponseBodyDataNacosMcpSyncInfo;
   /**
@@ -476,7 +475,7 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The protocol.
+   * The service protocol.
    * 
    * @example
    * HTTP

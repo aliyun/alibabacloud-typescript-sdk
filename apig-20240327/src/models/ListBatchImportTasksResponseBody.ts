@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListBatchImportTasksResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The time when the task was created.
+   * The time when the task was created. The time is in UTC and follows the RFC 3339 standard.
    * 
    * @example
    * 2026-05-26T10:00:00Z
@@ -21,7 +21,7 @@ export class ListBatchImportTasksResponseBodyDataItems extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the gateway instance associated with the task.
+   * The gateway instance ID associated with the task.
    * 
    * @example
    * gw-xxx
@@ -118,7 +118,7 @@ export class ListBatchImportTasksResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -178,7 +178,7 @@ export class ListBatchImportTasksResponseBody extends $dara.Model {
   data?: ListBatchImportTasksResponseBodyData;
   /**
    * @remarks
-   * The maximum number of records returned in the current response.
+   * The maximum number of records returned in this request.
    * 
    * @example
    * 100
@@ -194,7 +194,7 @@ export class ListBatchImportTasksResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The starting token for the next query. This parameter is empty when no more results are available.
+   * The starting token for the next query. This parameter is empty if no more results are available.
    * 
    * @example
    * token-xxx
@@ -202,7 +202,7 @@ export class ListBatchImportTasksResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * CE534E1D-FCE4-5930-B784-E055EC1AEE6F

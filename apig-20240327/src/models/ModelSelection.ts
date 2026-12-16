@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModelSelectionFallbackChains extends $dara.Model {
   /**
    * @remarks
-   * The endpoint name to which the chain belongs. It must be one of the currently selected endpoints.
+   * The endpoint name to which the chain belongs. It must be one of the endpoints selected in this request.
    * 
    * @example
    * create-chat-completion
@@ -103,7 +103,7 @@ export class ModelSelection extends $dara.Model {
   convenienceAliasEnabled?: boolean;
   /**
    * @remarks
-   * The collection of explicitly selected built-in endpoint (route) names. This parameter is required and cannot be empty.
+   * The explicitly selected collection of built-in endpoint (route) names. This field is required and cannot be empty.
    */
   endpoints?: string[];
   /**
@@ -113,7 +113,7 @@ export class ModelSelection extends $dara.Model {
   fallbackChains?: ModelSelectionFallbackChains[];
   /**
    * @remarks
-   * The selected model group IDs within the instance. Group identity is retained, the union of current members and single-selected models is calculated, and empty groups can be saved as drafts.
+   * The selected model group IDs within the instance. Group identity is retained, the union of current members and single-select models is applied, and drafts can be saved for empty groups.
    */
   modelGroupIds?: string[];
   /**

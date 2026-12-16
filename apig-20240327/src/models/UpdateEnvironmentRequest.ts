@@ -15,7 +15,7 @@ export class UpdateEnvironmentRequest extends $dara.Model {
   alias?: string;
   /**
    * @remarks
-   * The description of the environment. You can specify information such as the purpose of the environment and the owner.
+   * The description of the environment. You can specify information such as the purpose and owner of the environment.
    * 
    * @example
    * This is the test environment for the xx project of xx

@@ -21,7 +21,7 @@ export class DeleteConsumerAuthorizationRuleResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Id of the request
+   * The ID of the request.
    * 
    * @example
    * 3C3B9A12-3868-5EB9-8BEA-F99E03DD125C

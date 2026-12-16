@@ -7,7 +7,7 @@ import { AiNetworkConfigSearchEngine } from "./AiNetworkConfigSearchEngine";
 export class AiNetworkSearchConfigSearchRewrite extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable search term rewriting.
+   * Specifies whether to enable search query rewriting.
    * 
    * @example
    * true
@@ -15,7 +15,7 @@ export class AiNetworkSearchConfigSearchRewrite extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The maximum number of search terms after rewriting.
+   * The maximum number of search queries after rewriting.
    * 
    * @example
    * 3
@@ -31,7 +31,7 @@ export class AiNetworkSearchConfigSearchRewrite extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The rewriting service ID.
+   * The ID of the rewriting service.
    * 
    * @example
    * svc-xxx
@@ -109,7 +109,7 @@ export class AiNetworkSearchConfig extends $dara.Model {
   pluginStatus?: AiPluginStatus;
   /**
    * @remarks
-   * The format template for reference content. Must contain at least one %s placeholder.
+   * The format template for reference content. The template must contain at least one %s placeholder.
    * 
    * @example
    * Reference source:\n%s

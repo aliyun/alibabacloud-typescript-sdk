@@ -40,12 +40,12 @@ export default class Client extends OpenApi {
    * This operation adds a quota rule based on consumers or consumer groups for an AI gateway. Note that this operation takes effect only for AI gateways of a version later than 2.1.21.
    * > 
    * >  Recommended call logic:
-   * > - 1. First, perform a dry run to check for rule conflicts.
+   * > - 1. Perform a dry run to check for rule conflicts.
    * > - - Set dryRun=true.
    * > - - The response returns a conflict preview containing a conflictHash.
-   * > - 2. After confirmation, formally submit the request.
-   * > - - No conflicts: Set dryRun=false and overwrite=false.
-   * > - - Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
+   * > - 2. Formally submit the request after confirmation.
+   * > - - If no conflicts exist: Set dryRun=false and overwrite=false.
+   * > - - If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
    * 
    * @param request - AddGatewayQuotaRuleRequest
    * @param headers - map
@@ -132,12 +132,12 @@ export default class Client extends OpenApi {
    * This operation adds a quota rule based on consumers or consumer groups for an AI gateway. Note that this operation takes effect only for AI gateways of a version later than 2.1.21.
    * > 
    * >  Recommended call logic:
-   * > - 1. First, perform a dry run to check for rule conflicts.
+   * > - 1. Perform a dry run to check for rule conflicts.
    * > - - Set dryRun=true.
    * > - - The response returns a conflict preview containing a conflictHash.
-   * > - 2. After confirmation, formally submit the request.
-   * > - - No conflicts: Set dryRun=false and overwrite=false.
-   * > - - Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
+   * > - 2. Formally submit the request after confirmation.
+   * > - - If no conflicts exist: Set dryRun=false and overwrite=false.
+   * > - - If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
    * 
    * @param request - AddGatewayQuotaRuleRequest
    * @returns AddGatewayQuotaRuleResponse
@@ -349,7 +349,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量删除HttpApi的路由
+   * Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.
+   * 
+   * @remarks
+   * Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (`NotDeployed`), failed to publish (`DeployFailed`), or failed to go offline (`UndeployFailed`). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.
    * 
    * @param request - BatchDeleteHttpApiRoutesRequest
    * @param headers - map
@@ -386,7 +389,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量删除HttpApi的路由
+   * Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.
+   * 
+   * @remarks
+   * Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (`NotDeployed`), failed to publish (`DeployFailed`), or failed to go offline (`UndeployFailed`). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.
    * 
    * @param request - BatchDeleteHttpApiRoutesRequest
    * @returns BatchDeleteHttpApiRoutesResponse
@@ -398,10 +404,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Publishes specified routes or all visible routes under the same HTTP API in a batch.
+   * Publishes the specified routes or all visible routes under the same HTTP API in a batch.
    * 
    * @remarks
-   * Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.
+   * Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.
    * 
    * @param request - BatchDeployHttpApiRoutesRequest
    * @param headers - map
@@ -442,10 +448,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Publishes specified routes or all visible routes under the same HTTP API in a batch.
+   * Publishes the specified routes or all visible routes under the same HTTP API in a batch.
    * 
    * @remarks
-   * Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.
+   * Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.
    * 
    * @param request - BatchDeployHttpApiRoutesRequest
    * @returns BatchDeployHttpApiRoutesResponse
@@ -644,7 +650,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量下线HttpApi的路由
+   * Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.
+   * 
+   * @remarks
+   * Routes that are already in the unpublished state (`NotDeployed`) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return `Pending`, you can call `GetHttpApiRoute` to check the subsequent deployment status. To obtain the final results in the current response, set `async=false`.
    * 
    * @param request - BatchUndeployHttpApiRoutesRequest
    * @param headers - map
@@ -685,7 +694,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量下线HttpApi的路由
+   * Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.
+   * 
+   * @remarks
+   * Routes that are already in the unpublished state (`NotDeployed`) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return `Pending`, you can call `GetHttpApiRoute` to check the subsequent deployment status. To obtain the final results in the current response, set `async=false`.
    * 
    * @param request - BatchUndeployHttpApiRoutesRequest
    * @returns BatchUndeployHttpApiRoutesResponse
@@ -747,6 +759,57 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.batchUpdateHttpApiOperationWithOptions(httpApiId, request, headers, runtime);
+  }
+
+  /**
+   * Modifies the specifications of a gateway.
+   * 
+   * @remarks
+   * Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\\n\\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.
+   * 
+   * @param request - ChangeGatewaySpecRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ChangeGatewaySpecResponse
+   */
+  async changeGatewaySpecWithOptions(gatewayId: string, request: $_model.ChangeGatewaySpecRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ChangeGatewaySpecResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.spec)) {
+      body["spec"] = request.spec;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ChangeGatewaySpec",
+      version: "2024-03-27",
+      protocol: "HTTPS",
+      pathname: `/v1/gateways/${$dara.URL.percentEncode(gatewayId)}/spec-orders`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ChangeGatewaySpecResponse>(await this.callApi(params, req, runtime), new $_model.ChangeGatewaySpecResponse({}));
+  }
+
+  /**
+   * Modifies the specifications of a gateway.
+   * 
+   * @remarks
+   * Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\\n\\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.
+   * 
+   * @param request - ChangeGatewaySpecRequest
+   * @returns ChangeGatewaySpecResponse
+   */
+  async changeGatewaySpec(gatewayId: string, request: $_model.ChangeGatewaySpecRequest): Promise<$_model.ChangeGatewaySpecResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.changeGatewaySpecWithOptions(gatewayId, request, headers, runtime);
   }
 
   /**
@@ -1408,12 +1471,12 @@ export default class Client extends OpenApi {
    * Creates a consumer authorization rule.
    * 
    * @remarks
-   * Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+   * Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
    * Gateway instance (CreateGateway → gatewayId, gw- prefix)
-   * Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+   * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
    * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-   * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-   * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)
+   * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+   * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)
    * 
    * @param request - CreateConsumerAuthorizationRulesRequest
    * @param headers - map
@@ -1449,12 +1512,12 @@ export default class Client extends OpenApi {
    * Creates a consumer authorization rule.
    * 
    * @remarks
-   * Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+   * Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
    * Gateway instance (CreateGateway → gatewayId, gw- prefix)
-   * Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+   * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
    * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-   * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-   * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)
+   * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+   * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)
    * 
    * @param request - CreateConsumerAuthorizationRulesRequest
    * @returns CreateConsumerAuthorizationRulesResponse
@@ -2486,7 +2549,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an API for model creation.
+   * Creates a model creation API.
    * 
    * @param request - CreateModelApiRequest
    * @param headers - map
@@ -2569,7 +2632,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an API for model creation.
+   * Creates a model creation API.
    * 
    * @param request - CreateModelApiRequest
    * @returns CreateModelApiResponse
@@ -2581,7 +2644,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a model group.
+   * Creates a model group for model creation.
    * 
    * @param request - CreateModelGroupRequest
    * @param headers - map
@@ -2626,7 +2689,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a model group.
+   * Creates a model group for model creation.
    * 
    * @param request - CreateModelGroupRequest
    * @returns CreateModelGroupResponse
@@ -3323,7 +3386,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a service.
+   * Creates one or more services.
    * 
    * @remarks
    * This operation supports creating multiple services.
@@ -3377,7 +3440,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a service.
+   * Creates one or more services.
    * 
    * @remarks
    * This operation supports creating multiple services.
@@ -3713,6 +3776,9 @@ export default class Client extends OpenApi {
   /**
    * Deletes a consumer authorization rule.
    * 
+   * @remarks
+   * *[Deprecated]** This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.
+   * 
    * @deprecated OpenAPI DeleteConsumerAuthorizationRule is deprecated
    * 
    * @param headers - map
@@ -3739,6 +3805,9 @@ export default class Client extends OpenApi {
 
   /**
    * Deletes a consumer authorization rule.
+   * 
+   * @remarks
+   * *[Deprecated]** This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.
    * 
    * @deprecated OpenAPI DeleteConsumerAuthorizationRule is deprecated
    * @returns DeleteConsumerAuthorizationRuleResponse
@@ -4109,7 +4178,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the specified logical model.
+   * Deletes a specified logical model.
    * 
    * @param request - DeleteLogicalModelRequest
    * @param headers - map
@@ -4142,7 +4211,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the specified logical model.
+   * Deletes a specified logical model.
    * 
    * @param request - DeleteLogicalModelRequest
    * @returns DeleteLogicalModelResponse
@@ -4780,10 +4849,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Publishes an HTTP API, including routes in REST APIs and HTTP APIs.
+   * Publishes an HTTP API, including routes for REST APIs and HTTP APIs.
    * 
    * @remarks
-   * Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
+   * Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
    * 
    * @param request - DeployHttpApiRequest
    * @param headers - map
@@ -4824,10 +4893,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Publishes an HTTP API, including routes in REST APIs and HTTP APIs.
+   * Publishes an HTTP API, including routes for REST APIs and HTTP APIs.
    * 
    * @remarks
-   * Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
+   * Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
    * 
    * @param request - DeployHttpApiRequest
    * @returns DeployHttpApiResponse
@@ -4970,7 +5039,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 检测HttpApi间的路由冲突
+   * Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.
+   * 
+   * @remarks
+   * The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.
    * 
    * @param request - DetectHttpApiConflictsRequest
    * @param headers - map
@@ -5007,7 +5079,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 检测HttpApi间的路由冲突
+   * Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.
+   * 
+   * @remarks
+   * The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.
    * 
    * @param request - DetectHttpApiConflictsRequest
    * @returns DetectHttpApiConflictsResponse
@@ -5069,6 +5144,61 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.exportHttpApiWithOptions(httpApiId, request, headers, runtime);
+  }
+
+  /**
+   * Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.
+   * 
+   * @remarks
+   * First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
+   * 
+   * @param request - ForceDeleteSourceRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ForceDeleteSourceResponse
+   */
+  async forceDeleteSourceWithOptions(sourceId: string, request: $_model.ForceDeleteSourceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ForceDeleteSourceResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.confirmationToken)) {
+      body["confirmationToken"] = request.confirmationToken;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      body["dryRun"] = request.dryRun;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ForceDeleteSource",
+      version: "2024-03-27",
+      protocol: "HTTPS",
+      pathname: `/v1/sources/${$dara.URL.percentEncode(sourceId)}/force-delete`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ForceDeleteSourceResponse>(await this.callApi(params, req, runtime), new $_model.ForceDeleteSourceResponse({}));
+  }
+
+  /**
+   * Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.
+   * 
+   * @remarks
+   * First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
+   * 
+   * @param request - ForceDeleteSourceRequest
+   * @returns ForceDeleteSourceResponse
+   */
+  async forceDeleteSource(sourceId: string, request: $_model.ForceDeleteSourceRequest): Promise<$_model.ForceDeleteSourceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.forceDeleteSourceWithOptions(sourceId, request, headers, runtime);
   }
 
   /**
@@ -5486,6 +5616,10 @@ export default class Client extends OpenApi {
     let query : {[key: string ]: any} = { };
     if (!$dara.isNull(request.gatewayId)) {
       query["gatewayId"] = request.gatewayId;
+    }
+
+    if (!$dara.isNull(request.includeModelRpm)) {
+      query["includeModelRpm"] = request.includeModelRpm;
     }
 
     if (!$dara.isNull(request.includeModelTpm)) {
@@ -5921,10 +6055,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the dynamic forwarding ExtProc service bound to a gateway.
+   * Retrieves the dynamic forwarding ExtProc service bound to the gateway.
    * 
    * @remarks
-   * Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.
+   * Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.
    * 
    * @param request - GetGatewayDfpExtProcServiceRequest
    * @param headers - map
@@ -5951,10 +6085,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the dynamic forwarding ExtProc service bound to a gateway.
+   * Retrieves the dynamic forwarding ExtProc service bound to the gateway.
    * 
    * @remarks
-   * Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.
+   * Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.
    * 
    * @param request - GetGatewayDfpExtProcServiceRequest
    * @returns GetGatewayDfpExtProcServiceResponse
@@ -6247,10 +6381,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
+   * Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
    * 
    * @remarks
-   * Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
+   * Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
    * 
    * @param request - GetGatewayWebsocketUsageRequest
    * @param headers - map
@@ -6277,10 +6411,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
+   * Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
    * 
    * @remarks
-   * Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
+   * Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
    * 
    * @param request - GetGatewayWebsocketUsageRequest
    * @returns GetGatewayWebsocketUsageResponse
@@ -6331,7 +6465,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
+   * Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
    * 
    * @param request - GetHiMarketConsumerCredentialRequest
    * @param headers - map
@@ -6358,7 +6492,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
+   * Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
    * 
    * @param request - GetHiMarketConsumerCredentialRequest
    * @returns GetHiMarketConsumerCredentialResponse
@@ -6682,10 +6816,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a model API.
+   * Query Model API Details
    * 
    * @remarks
-   * During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.
+   * During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.
    * 
    * @param request - GetModelApiRequest
    * @param headers - map
@@ -6712,10 +6846,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a model API.
+   * Query Model API Details
    * 
    * @remarks
-   * During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.
+   * During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.
    * 
    * @param request - GetModelApiRequest
    * @returns GetModelApiResponse
@@ -6763,6 +6897,45 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getModelGroupWithOptions(modelGroupId, request, headers, runtime);
+  }
+
+  /**
+   * Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.
+   * 
+   * @param request - GetModelRequestRateLimitRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetModelRequestRateLimitResponse
+   */
+  async getModelRequestRateLimitWithOptions(gatewayId: string, modelId: string, request: $_model.GetModelRequestRateLimitRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetModelRequestRateLimitResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetModelRequestRateLimit",
+      version: "2024-03-27",
+      protocol: "HTTPS",
+      pathname: `/v1/gateways/${$dara.URL.percentEncode(gatewayId)}/model-rpm/${$dara.URL.percentEncode(modelId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetModelRequestRateLimitResponse>(await this.callApi(params, req, runtime), new $_model.GetModelRequestRateLimitResponse({}));
+  }
+
+  /**
+   * Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.
+   * 
+   * @param request - GetModelRequestRateLimitRequest
+   * @returns GetModelRequestRateLimitResponse
+   */
+  async getModelRequestRateLimit(gatewayId: string, modelId: string, request: $_model.GetModelRequestRateLimitRequest): Promise<$_model.GetModelRequestRateLimitResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getModelRequestRateLimitWithOptions(gatewayId, modelId, request, headers, runtime);
   }
 
   /**
@@ -6988,7 +7161,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.
+   * Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.
    * 
    * @param request - GetPortalRequest
    * @param headers - map
@@ -7015,7 +7188,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.
+   * Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.
    * 
    * @param request - GetPortalRequest
    * @returns GetPortalResponse
@@ -7144,7 +7317,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the resource overview information.
+   * Retrieves resource overview information.
    * 
    * @param request - GetResourceOverviewRequest
    * @param headers - map
@@ -7177,7 +7350,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the resource overview information.
+   * Retrieves resource overview information.
    * 
    * @param request - GetResourceOverviewRequest
    * @returns GetResourceOverviewResponse
@@ -7852,7 +8025,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of AI model providers.
+   * Queries AI model providers.
    * 
    * @param request - ListAiModelProvidersRequest
    * @param headers - map
@@ -7864,6 +8037,10 @@ export default class Client extends OpenApi {
     let query : {[key: string ]: any} = { };
     if (!$dara.isNull(request.gatewayId)) {
       query["gatewayId"] = request.gatewayId;
+    }
+
+    if (!$dara.isNull(request.includeTaskScenarioModels)) {
+      query["includeTaskScenarioModels"] = request.includeTaskScenarioModels;
     }
 
     if (!$dara.isNull(request.pageNumber)) {
@@ -7897,7 +8074,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of AI model providers.
+   * Queries AI model providers.
    * 
    * @param request - ListAiModelProvidersRequest
    * @returns ListAiModelProvidersResponse
@@ -8153,7 +8330,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of batch import tasks.
+   * Queries a list of batch import tasks.
    * 
    * @param request - ListBatchImportTasksRequest
    * @param headers - map
@@ -8214,7 +8391,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of batch import tasks.
+   * Queries a list of batch import tasks.
    * 
    * @param request - ListBatchImportTasksRequest
    * @returns ListBatchImportTasksResponse
@@ -9241,7 +9418,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of gateway load balancers.
+   * Retrieves the list of gateway load balancers.
    * 
    * @param request - ListGatewayLoadBalancersRequest
    * @param headers - map
@@ -9294,7 +9471,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of gateway load balancers.
+   * Retrieves the list of gateway load balancers.
    * 
    * @param request - ListGatewayLoadBalancersRequest
    * @returns ListGatewayLoadBalancersResponse
@@ -9381,10 +9558,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
+   * Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\\"s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
    * 
    * @remarks
-   * Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
+   * Retrieves historical events delivered by the current user\\"s dedicated Professional AI gateway to the user\\"s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
    * 
    * @param request - ListGatewayWebsocketEventsRequest
    * @param headers - map
@@ -9449,10 +9626,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
+   * Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\\"s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
    * 
    * @remarks
-   * Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
+   * Retrieves historical events delivered by the current user\\"s dedicated Professional AI gateway to the user\\"s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
    * 
    * @param request - ListGatewayWebsocketEventsRequest
    * @returns ListGatewayWebsocketEventsResponse
@@ -9770,7 +9947,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of API operations.
+   * Retrieves a list of APIs.
    * 
    * @param request - ListHttpApiOperationsRequest
    * @param headers - map
@@ -9851,7 +10028,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of API operations.
+   * Retrieves a list of APIs.
    * 
    * @param request - ListHttpApiOperationsRequest
    * @returns ListHttpApiOperationsResponse
@@ -9964,7 +10141,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of HTTP APIs.
+   * Retrieves the list of HTTP APIs.
    * 
    * @param request - ListHttpApisRequest
    * @param headers - map
@@ -10061,7 +10238,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of HTTP APIs.
+   * Retrieves the list of HTTP APIs.
    * 
    * @param request - ListHttpApisRequest
    * @returns ListHttpApisResponse
@@ -10391,7 +10568,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries model APIs.
+   * Queries the list of model APIs.
    * 
    * @param request - ListModelApisRequest
    * @param headers - map
@@ -10448,7 +10625,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries model APIs.
+   * Queries the list of model APIs.
    * 
    * @param request - ListModelApisRequest
    * @returns ListModelApisResponse
@@ -10601,7 +10778,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the plugin mount list.
+   * Retrieves the list of plugin mounts.
    * 
    * @param request - ListPluginAttachmentsRequest
    * @param headers - map
@@ -10666,7 +10843,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the plugin mount list.
+   * Retrieves the list of plugin mounts.
    * 
    * @param request - ListPluginAttachmentsRequest
    * @returns ListPluginAttachmentsResponse
@@ -10853,7 +11030,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of plug-ins.
+   * Retrieves a list of plugins.
    * 
    * @param request - ListPluginsRequest
    * @param headers - map
@@ -10922,7 +11099,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of plug-ins.
+   * Retrieves a list of plugins.
    * 
    * @param request - ListPluginsRequest
    * @returns ListPluginsResponse
@@ -11129,7 +11306,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.
+   * Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.
    * 
    * @param request - ListPortalsRequest
    * @param headers - map
@@ -11178,7 +11355,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.
+   * Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.
    * 
    * @param request - ListPortalsRequest
    * @returns ListPortalsResponse
@@ -11412,7 +11589,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.
+   * Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.
    * 
    * @param request - ListProductsRequest
    * @param headers - map
@@ -11477,7 +11654,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.
+   * Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.
    * 
    * @param request - ListProductsRequest
    * @returns ListProductsResponse
@@ -12157,7 +12334,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Simulates the impact of logical model modifications.
+   * Previews the impact of modifying a logical model.
    * 
    * @param request - PreviewLogicalModelUpdateRequest
    * @param headers - map
@@ -12214,7 +12391,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Simulates the impact of logical model modifications.
+   * Previews the impact of modifying a logical model.
    * 
    * @param request - PreviewLogicalModelUpdateRequest
    * @returns PreviewLogicalModelUpdateResponse
@@ -12303,6 +12480,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.environmentId)) {
       query["environmentId"] = request.environmentId;
+    }
+
+    if (!$dara.isNull(request.gatewayId)) {
+      query["gatewayId"] = request.gatewayId;
     }
 
     if (!$dara.isNull(request.groupByApi)) {
@@ -12672,7 +12853,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the model card entitlements for a consumer.
+   * Revokes model card permissions for a consumer.
    * 
    * @param request - RevokeConsumerModelCardGrantsRequest
    * @param headers - map
@@ -12717,7 +12898,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the model card entitlements for a consumer.
+   * Revokes model card permissions for a consumer.
    * 
    * @param request - RevokeConsumerModelCardGrantsRequest
    * @returns RevokeConsumerModelCardGrantsResponse
@@ -14969,6 +15150,63 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.
+   * 
+   * @param request - UpdateModelRequestRateLimitRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateModelRequestRateLimitResponse
+   */
+  async updateModelRequestRateLimitWithOptions(gatewayId: string, modelId: string, request: $_model.UpdateModelRequestRateLimitRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateModelRequestRateLimitResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.consumerGroups)) {
+      body["consumerGroups"] = request.consumerGroups;
+    }
+
+    if (!$dara.isNull(request.consumers)) {
+      body["consumers"] = request.consumers;
+    }
+
+    if (!$dara.isNull(request.expectedRevision)) {
+      body["expectedRevision"] = request.expectedRevision;
+    }
+
+    if (!$dara.isNull(request.globalRpm)) {
+      body["globalRpm"] = request.globalRpm;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateModelRequestRateLimit",
+      version: "2024-03-27",
+      protocol: "HTTPS",
+      pathname: `/v1/gateways/${$dara.URL.percentEncode(gatewayId)}/model-rpm/${$dara.URL.percentEncode(modelId)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateModelRequestRateLimitResponse>(await this.callApi(params, req, runtime), new $_model.UpdateModelRequestRateLimitResponse({}));
+  }
+
+  /**
+   * Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.
+   * 
+   * @param request - UpdateModelRequestRateLimitRequest
+   * @returns UpdateModelRequestRateLimitResponse
+   */
+  async updateModelRequestRateLimit(gatewayId: string, modelId: string, request: $_model.UpdateModelRequestRateLimitRequest): Promise<$_model.UpdateModelRequestRateLimitResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateModelRequestRateLimitWithOptions(gatewayId, modelId, request, headers, runtime);
+  }
+
+  /**
    * Modifies the token throttling rules for a model.
    * 
    * @param request - UpdateModelTokenRateLimitRequest
@@ -14979,6 +15217,10 @@ export default class Client extends OpenApi {
   async updateModelTokenRateLimitWithOptions(gatewayId: string, modelId: string, request: $_model.UpdateModelTokenRateLimitRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateModelTokenRateLimitResponse> {
     request.validate();
     let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.consumerGroups)) {
+      body["consumerGroups"] = request.consumerGroups;
+    }
+
     if (!$dara.isNull(request.consumers)) {
       body["consumers"] = request.consumers;
     }
@@ -15528,6 +15770,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.protocol)) {
       body["protocol"] = request.protocol;
+    }
+
+    if (!$dara.isNull(request.useSocks5Proxy)) {
+      body["useSocks5Proxy"] = request.useSocks5Proxy;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({

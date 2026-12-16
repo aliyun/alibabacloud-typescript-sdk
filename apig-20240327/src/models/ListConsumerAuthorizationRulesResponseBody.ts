@@ -50,7 +50,7 @@ export class ListConsumerAuthorizationRulesResponseBodyDataItems extends $dara.M
   environmentInfo?: EnvironmentInfo;
   /**
    * @remarks
-   * The expiration mode. Valid values: LongTerm and ShortTerm.
+   * The expiration mode. Valid values: LongTerm, ShortTerm.
    * 
    * @example
    * ShortTerm
@@ -171,7 +171,7 @@ export class ListConsumerAuthorizationRulesResponseBodyData extends $dara.Model 
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10

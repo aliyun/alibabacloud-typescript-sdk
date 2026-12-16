@@ -13,7 +13,7 @@ export class ListGatewayWebsocketEventsResponseBodyData extends $dara.Model {
   basis?: string;
   /**
    * @remarks
-   * Indicates whether more pages are available.
+   * Indicates whether there are more pages.
    * 
    * @example
    * false
@@ -37,7 +37,7 @@ export class ListGatewayWebsocketEventsResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The next pagination token.
+   * The token used to retrieve the next page.
    * 
    * @example
    * opaque-token-from-previous-page

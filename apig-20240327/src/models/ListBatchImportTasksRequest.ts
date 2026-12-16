@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListBatchImportTasksRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the creation time range in RFC 3339 format.
+   * The end time for creation. The time is in RFC 3339 format.
    * 
    * @example
    * 2026-05-26T11:00:00Z
@@ -13,7 +13,7 @@ export class ListBatchImportTasksRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The gateway instance ID. If specified, only tasks under this gateway are returned.
+   * The gateway instance ID. If you specify this parameter, only tasks under this gateway are returned.
    * 
    * @example
    * gw-xxx
@@ -21,7 +21,7 @@ export class ListBatchImportTasksRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The maximum number of tasks to return in a single request.
+   * The maximum number of tasks to return in a single query.
    * 
    * @example
    * 100
@@ -45,7 +45,7 @@ export class ListBatchImportTasksRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -53,7 +53,7 @@ export class ListBatchImportTasksRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start time of the creation time range in RFC 3339 format.
+   * The start time for creation. The time is in RFC 3339 format.
    * 
    * @example
    * 2026-05-26T10:00:00Z
@@ -61,7 +61,7 @@ export class ListBatchImportTasksRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The list of task statuses. Separate multiple statuses with commas (,).
+   * The list of task statuses. Separate multiple statuses with commas.
    * 
    * @example
    * Pending,Running

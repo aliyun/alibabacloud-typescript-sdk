@@ -71,7 +71,7 @@ export class GetGatewayDfpExtProcServiceResponseBody extends $dara.Model {
   data?: GetGatewayDfpExtProcServiceResponseBodyData;
   /**
    * @remarks
-   * The request result message. If the request fails, this parameter contains the error message.
+   * The request result description, which contains the fault message if the request fails.
    * 
    * @example
    * success
@@ -79,7 +79,7 @@ export class GetGatewayDfpExtProcServiceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID, which is used for troubleshooting.
+   * The request ID used for troubleshooting.
    * 
    * @example
    * F7B8A1C2-1234-5678-90AB-CDEF12345678

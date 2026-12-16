@@ -13,7 +13,7 @@ export class UpdateGatewayLoadBalancerRequestLoadBalancerDTOVirtualServiceList e
   port?: number;
   /**
    * @remarks
-   * The protocol. This parameter is required for CLB. If this parameter is missing for CLB, a "protocol is missing for CLB" error is reported. No backend enum validation is performed. Valid values: tcp, udp, http, https, and tls.
+   * The protocol. This parameter is required for CLB. If this parameter is missing for CLB, the \"protocol is missing for CLB\" error is reported. No backend enum validation is performed. Valid values: tcp, udp, http, https, and tls.
    * 
    * @example
    * http
@@ -29,7 +29,7 @@ export class UpdateGatewayLoadBalancerRequestLoadBalancerDTOVirtualServiceList e
   virtualServiceGroupId?: string;
   /**
    * @remarks
-   * The group name. This parameter is required. If this parameter is missing, a "virtual service parameter is missing" error is reported.
+   * The name of the group. This parameter is required. If this parameter is missing, the \"virtual service parameter is missing\" error is reported.
    * 
    * @example
    * 80-tcp
@@ -65,7 +65,12 @@ export class UpdateGatewayLoadBalancerRequestLoadBalancerDTOVirtualServiceList e
 export class UpdateGatewayLoadBalancerRequestLoadBalancerDTO extends $dara.Model {
   /**
    * @remarks
-   * The load balancer instance ID.
+   * Specifies whether to enable PVL connection information pass-through. This feature is disabled by default when you bind an idle custom NLB. For the Edit operation, you must explicitly specify this parameter.
+   */
+  enablePvlConnectionInfo?: boolean;
+  /**
+   * @remarks
+   * The ID of the load balancer instance.
    * 
    * @example
    * lb-bp1xxxx
@@ -73,7 +78,7 @@ export class UpdateGatewayLoadBalancerRequestLoadBalancerDTO extends $dara.Model
   loadBalancerId?: string;
   /**
    * @remarks
-   * The load balancer type.
+   * The type of the load balancer.
    * 
    * @example
    * CLB
@@ -102,6 +107,7 @@ export class UpdateGatewayLoadBalancerRequestLoadBalancerDTO extends $dara.Model
   virtualServiceList?: UpdateGatewayLoadBalancerRequestLoadBalancerDTOVirtualServiceList[];
   static names(): { [key: string]: string } {
     return {
+      enablePvlConnectionInfo: 'enablePvlConnectionInfo',
       loadBalancerId: 'loadBalancerId',
       loadBalancerType: 'loadBalancerType',
       networkType: 'networkType',
@@ -112,6 +118,7 @@ export class UpdateGatewayLoadBalancerRequestLoadBalancerDTO extends $dara.Model
 
   static types(): { [key: string]: any } {
     return {
+      enablePvlConnectionInfo: 'boolean',
       loadBalancerId: 'string',
       loadBalancerType: 'string',
       networkType: 'string',
@@ -135,7 +142,7 @@ export class UpdateGatewayLoadBalancerRequestLoadBalancerDTO extends $dara.Model
 export class UpdateGatewayLoadBalancerRequestPortsGatewayLoadBalancerPorts extends $dara.Model {
   /**
    * @remarks
-   * The listener port. Valid values: 0 to 65535. A maximum of 50 custom ports can be configured on the frontend.
+   * The listener port. Valid values: 0 to 65535. You can configure up to 50 custom ports on the frontend.
    * 
    * @example
    * 8080
@@ -180,7 +187,7 @@ export class UpdateGatewayLoadBalancerRequestPorts extends $dara.Model {
   gatewayLoadBalancerPorts?: UpdateGatewayLoadBalancerRequestPortsGatewayLoadBalancerPorts[];
   /**
    * @remarks
-   * The load balancer type.
+   * The type of the load balancer.
    * 
    * @example
    * NLB
@@ -215,12 +222,12 @@ export class UpdateGatewayLoadBalancerRequestPorts extends $dara.Model {
 export class UpdateGatewayLoadBalancerRequest extends $dara.Model {
   /**
    * @remarks
-   * The load balancer operation DTO.
+   * The load balancer operation data transfer object (DTO).
    */
   loadBalancerDTO?: UpdateGatewayLoadBalancerRequestLoadBalancerDTO;
   /**
    * @remarks
-   * The operation type. If this parameter is empty or not specified, only the ports are updated based on the ports parameter.
+   * The operation type. If this parameter is empty or not specified, only the ports are updated.
    * 
    * @example
    * Add
