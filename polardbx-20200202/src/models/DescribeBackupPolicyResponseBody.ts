@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBackupPolicyResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The backup cycle. You must specify at least 2 days. The value is a 7-digit string. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:
+   * The backup cycle. You must specify at least 2 days. The value is a 7-digit number. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:
    * 
    * - First digit: Monday
    * - Second digit: Tuesday
@@ -112,7 +112,12 @@ export class DescribeBackupPolicyResponseBodyData extends $dara.Model {
   destCrossRegion?: string;
   /**
    * @remarks
-   * Indicates whether binary logs are forcibly cleared when the space usage of the instance is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.
+   * Indicates whether immutable backup is enabled. A value of true indicates that immutable backup is enabled, and a value of false indicates that immutable backup is disabled. After immutable backup is enabled, it cannot be disabled.
+   */
+  enableImmutableBackup?: boolean;
+  /**
+   * @remarks
+   * Indicates whether binary logs are forcibly cleared when the instance space usage is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.
    * 
    * @example
    * 1
@@ -130,7 +135,7 @@ export class DescribeBackupPolicyResponseBodyData extends $dara.Model {
   isCrossRegionLogBackupEnabled?: boolean;
   /**
    * @remarks
-   * Indicates whether backup is enabled. The value is fixed as 1, which indicates that backup is enabled.
+   * Indicates whether backup is enabled. The value is fixed to 1, which indicates that backup is enabled.
    * 
    * @example
    * 1
@@ -138,7 +143,7 @@ export class DescribeBackupPolicyResponseBodyData extends $dara.Model {
   isEnabled?: number;
   /**
    * @remarks
-   * The retention period of local log backups, in hours. Valid values: 0 to 7 × 24. A value of 0 indicates that local log backups are not retained. Default value: 7.
+   * The retention period of local log backups, in hours. Valid values: 0 to 168 (7 × 24). A value of 0 indicates that log backups are not retained. Default value: 7.
    * 
    * @example
    * 7
@@ -154,7 +159,7 @@ export class DescribeBackupPolicyResponseBodyData extends $dara.Model {
   localLogRetentionNumber?: number;
   /**
    * @remarks
-   * The maximum space usage of binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.
+   * The maximum space usage for binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.
    * 
    * @example
    * 30
@@ -182,6 +187,7 @@ export class DescribeBackupPolicyResponseBodyData extends $dara.Model {
       crossRegionLogBackupRetention: 'CrossRegionLogBackupRetention',
       DBInstanceName: 'DBInstanceName',
       destCrossRegion: 'DestCrossRegion',
+      enableImmutableBackup: 'EnableImmutableBackup',
       forceCleanOnHighSpaceUsage: 'ForceCleanOnHighSpaceUsage',
       isCrossRegionDataBackupEnabled: 'IsCrossRegionDataBackupEnabled',
       isCrossRegionLogBackupEnabled: 'IsCrossRegionLogBackupEnabled',
@@ -207,6 +213,7 @@ export class DescribeBackupPolicyResponseBodyData extends $dara.Model {
       crossRegionLogBackupRetention: 'number',
       DBInstanceName: 'string',
       destCrossRegion: 'string',
+      enableImmutableBackup: 'boolean',
       forceCleanOnHighSpaceUsage: 'number',
       isCrossRegionDataBackupEnabled: 'boolean',
       isCrossRegionLogBackupEnabled: 'boolean',
@@ -235,7 +242,7 @@ export class DescribeBackupPolicyResponseBody extends $dara.Model {
   data?: DescribeBackupPolicyResponseBodyData;
   /**
    * @remarks
-   * The message returned. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.
+   * The returned message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
    * 
    * @example
    * success
