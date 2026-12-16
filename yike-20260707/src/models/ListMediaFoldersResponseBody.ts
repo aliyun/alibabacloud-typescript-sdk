@@ -8,7 +8,7 @@ export class ListMediaFoldersResponseBodyFolderList extends $dara.Model {
    * The creation time.
    * 
    * @example
-   * -
+   * 2026-01-01T12:00:00
    */
   createTime?: string;
   /**
@@ -40,7 +40,7 @@ export class ListMediaFoldersResponseBodyFolderList extends $dara.Model {
    * The modification time.
    * 
    * @example
-   * -
+   * 2026-01-01T12:00:00
    */
   modifiedTime?: string;
   /**

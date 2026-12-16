@@ -5,13 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class GetMediaRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the validity period, in seconds, of the file URL that requires authentication for access.
+   * Specifies the validity period, in seconds, for accessing file URLs that require authentication.
    * 
    * @example
    * 3600
    */
   authTimeout?: number;
   /**
+   * @remarks
+   * The business configuration. The value is a JSON string.
+   * 
    * @example
    * {"UrlType":"raw"}
    */
@@ -26,7 +29,7 @@ export class GetMediaRequest extends $dara.Model {
   inputURL?: string;
   /**
    * @remarks
-   * The ID of the media asset. If this parameter is specified, the query is performed based on this ID and the system verifies whether it is a valid media asset ID.
+   * The ID of the media asset. If this parameter is not empty, the system queries based on the ID and verifies whether it is a valid MediaId.
    * 
    * @example
    * ****20b48fb04483915d4f2cd8ac****

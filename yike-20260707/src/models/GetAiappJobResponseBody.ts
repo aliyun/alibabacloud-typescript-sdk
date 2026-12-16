@@ -66,7 +66,7 @@ export class GetAIAppJobResponseBodyAIAppJob extends $dara.Model {
   usage?: string;
   /**
    * @remarks
-   * The custom data.
+   * The custom information.
    * 
    * @example
    * {\"Key\":\"Value\"}
@@ -77,7 +77,7 @@ export class GetAIAppJobResponseBodyAIAppJob extends $dara.Model {
    * The application version.
    * 
    * @example
-   * xxxxxx
+   * 6414082205852633601002
    */
   version?: string;
   static names(): { [key: string]: string } {
@@ -120,7 +120,7 @@ export class GetAIAppJobResponseBodyAIAppJob extends $dara.Model {
 export class GetAIAppJobResponseBodyArtifacts extends $dara.Model {
   /**
    * @remarks
-   * The artifact ID, which is the media asset ID obtained after registration.
+   * The asset ID, which is the media asset ID obtained after registration.
    * 
    * @example
    * xxxx77i16crgqtn96ip914bmixxxx
@@ -128,7 +128,7 @@ export class GetAIAppJobResponseBodyArtifacts extends $dara.Model {
   assetId?: string;
   /**
    * @remarks
-   * The name of the artifact.
+   * The asset name.
    * 
    * @example
    * test_00x
@@ -136,7 +136,7 @@ export class GetAIAppJobResponseBodyArtifacts extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The status of the artifact.
+   * The asset status.
    * 
    * @example
    * completed
@@ -152,7 +152,7 @@ export class GetAIAppJobResponseBodyArtifacts extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The URL of the artifact.
+   * The asset URL.
    * 
    * @example
    * https://img.alicdn.com/imgextra/i1/O1CN0157aHKQ1LlJ45vCQ8w_!!6000000001339-0-tps-1080-773.jpg
@@ -195,7 +195,7 @@ export class GetAIAppJobResponseBody extends $dara.Model {
   AIAppJob?: GetAIAppJobResponseBodyAIAppJob;
   /**
    * @remarks
-   * The output artifacts.
+   * The output assets.
    * 
    * @example
    * [

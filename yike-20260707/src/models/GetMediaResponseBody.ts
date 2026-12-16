@@ -29,7 +29,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListAudioStreamInfoList extend
   channels?: string;
   /**
    * @remarks
-   * The long name of the codec format.
+   * The long name of the codec.
    * 
    * @example
    * AAC (Advanced Audio Coding)
@@ -285,7 +285,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo extends $dar
   height?: string;
   /**
    * @remarks
-   * The time when the file was last modified.
+   * The time when the file was modified.
    * 
    * @example
    * 2020-12-26T04:11:10Z
@@ -355,7 +355,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo extends $dar
 export class GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList extends $dara.Model {
   /**
    * @remarks
-   * The long name of the codec format.
+   * The long name of the codec.
    * 
    * @example
    * SubRip Text
@@ -491,7 +491,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList extend
   bitrate?: string;
   /**
    * @remarks
-   * The long name of the codec format.
+   * The long name of the codec.
    * 
    * @example
    * H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
@@ -571,7 +571,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList extend
   height?: string;
   /**
    * @remarks
-   * The index of the video stream.
+   * The video stream index.
    * 
    * @example
    * 0
@@ -745,7 +745,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoList extends $dara.Model {
   fileBasicInfo?: GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo;
   /**
    * @remarks
-   * The subtitle stream information. A media asset may contain multiple subtitle streams.
+   * The subtitle stream information. A media asset may have multiple subtitle streams.
    */
   subtitleStreamInfoList?: GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList[];
   /**
@@ -819,7 +819,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
   categoryName?: string;
   /**
    * @remarks
-   * The cover URL, which includes an authenticated access address.
+   * The cover URL. This is a URL with an authenticated access address.
    * 
    * @example
    * https://dtlive-vip.oss-cn-shanghai.aliyuncs.com/cover/4e88a055-75fc-4ff5-8b8a-f32224917514_open_live_cover.jpg
@@ -851,7 +851,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
   entityId?: string;
   /**
    * @remarks
-   * The publicly accessible HTTP URL. This corresponds to the request parameter value of the media asset registration API.
+   * The publicly accessible HTTP URL, which is the request parameter value for the media asset registration API.
    * 
    * @example
    * https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
@@ -883,7 +883,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
   mediaType?: string;
   /**
    * @remarks
-   * The time when the media asset was last modified.
+   * The time when the media asset was modified.
    * 
    * @example
    * 2020-12-26T04:11:08Z
@@ -1021,7 +1021,7 @@ export class GetMediaResponseBodyMediaInfoMediaDynamicInfoDynamicMetaData extend
   entityId?: string;
   /**
    * @remarks
-   * The type. This field is currently unused.
+   * The type. This parameter is currently unavailable.
    * 
    * @example
    * 1

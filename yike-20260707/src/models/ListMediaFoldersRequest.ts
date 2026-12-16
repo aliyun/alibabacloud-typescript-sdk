@@ -13,7 +13,7 @@ export class ListMediaFoldersRequest extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: 20. Maximum value: 50. If the value exceeds 50, it is truncated to 50.
+   * The number of entries per page. Default value: 20. Maximum value: 50. If the specified value exceeds 50, it is truncated to 50.
    * 
    * @example
    * 20

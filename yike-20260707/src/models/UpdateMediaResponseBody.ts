@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMediaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ICE media asset.
+   * The ICE media asset ID.
    * 
    * @example
    * ****20b48fb04483915d4f2cd8ac****
@@ -13,7 +13,7 @@ export class UpdateMediaResponseBody extends $dara.Model {
   mediaId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * ******3B-0E1A-586A-AC29-742247******

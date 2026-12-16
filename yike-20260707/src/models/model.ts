@@ -42,6 +42,9 @@ export { GetVideoCharacterReplaceJobResponseBodyResultVideoResult } from './GetV
 export { GetVideoCharacterReplaceJobResponseBodyResult } from './GetVideoCharacterReplaceJobResponseBody';
 export { GetVideoCreativeGenerationJobResponseBodyJobResult } from './GetVideoCreativeGenerationJobResponseBody';
 export { GetVideoDetextJobResponseBodyJob } from './GetVideoDetextJobResponseBody';
+export { GetVideoEnhanceJobResponseBodyArtifacts } from './GetVideoEnhanceJobResponseBody';
+export { GetVideoEnhanceJobResponseBodyJobEnhanceResult } from './GetVideoEnhanceJobResponseBody';
+export { GetVideoEnhanceJobResponseBodyJob } from './GetVideoEnhanceJobResponseBody';
 export { GetVideoGenerationJobResponseBodyVideoGenerationJob } from './GetVideoGenerationJobResponseBody';
 export { GetVideoRemakeRenderJobResponseBodyJobJobResultOutput } from './GetVideoRemakeRenderJobResponseBody';
 export { GetVideoRemakeRenderJobResponseBodyJobJobResult } from './GetVideoRemakeRenderJobResponseBody';
@@ -61,6 +64,8 @@ export { SearchMediaResponseBodyMediaInfoListMediaBasicInfo } from './SearchMedi
 export { SearchMediaResponseBodyMediaInfoListMediaDynamicInfoDynamicMetaData } from './SearchMediaResponseBody';
 export { SearchMediaResponseBodyMediaInfoListMediaDynamicInfo } from './SearchMediaResponseBody';
 export { SearchMediaResponseBodyMediaInfoList } from './SearchMediaResponseBody';
+export { SubmitVideoEnhanceJobResponseBodyArtifacts } from './SubmitVideoEnhanceJobResponseBody';
+export { SubmitVideoEnhanceJobResponseBodyJob } from './SubmitVideoEnhanceJobResponseBody';
 export { AddProjectMembersRequest } from './AddProjectMembersRequest';
 export { AddProjectMembersResponseBody } from './AddProjectMembersResponseBody';
 export { AddProjectMembersResponse } from './AddProjectMembersResponse';
@@ -145,6 +150,9 @@ export { GetVideoCreativeGenerationJobResponse } from './GetVideoCreativeGenerat
 export { GetVideoDetextJobRequest } from './GetVideoDetextJobRequest';
 export { GetVideoDetextJobResponseBody } from './GetVideoDetextJobResponseBody';
 export { GetVideoDetextJobResponse } from './GetVideoDetextJobResponse';
+export { GetVideoEnhanceJobRequest } from './GetVideoEnhanceJobRequest';
+export { GetVideoEnhanceJobResponseBody } from './GetVideoEnhanceJobResponseBody';
+export { GetVideoEnhanceJobResponse } from './GetVideoEnhanceJobResponse';
 export { GetVideoGenerationJobRequest } from './GetVideoGenerationJobRequest';
 export { GetVideoGenerationJobResponseBody } from './GetVideoGenerationJobResponseBody';
 export { GetVideoGenerationJobResponse } from './GetVideoGenerationJobResponse';
@@ -208,6 +216,9 @@ export { SubmitVideoCreativeGenerationJobResponse } from './SubmitVideoCreativeG
 export { SubmitVideoDetextJobRequest } from './SubmitVideoDetextJobRequest';
 export { SubmitVideoDetextJobResponseBody } from './SubmitVideoDetextJobResponseBody';
 export { SubmitVideoDetextJobResponse } from './SubmitVideoDetextJobResponse';
+export { SubmitVideoEnhanceJobRequest } from './SubmitVideoEnhanceJobRequest';
+export { SubmitVideoEnhanceJobResponseBody } from './SubmitVideoEnhanceJobResponseBody';
+export { SubmitVideoEnhanceJobResponse } from './SubmitVideoEnhanceJobResponse';
 export { SubmitVideoGenerationJobRequest } from './SubmitVideoGenerationJobRequest';
 export { SubmitVideoGenerationJobResponseBody } from './SubmitVideoGenerationJobResponseBody';
 export { SubmitVideoGenerationJobResponse } from './SubmitVideoGenerationJobResponse';

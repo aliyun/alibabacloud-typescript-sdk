@@ -9,6 +9,9 @@ export class UpdateMediaRequest extends $dara.Model {
    */
   appendTags?: boolean;
   /**
+   * @remarks
+   * The business configuration, as a JSON string.
+   * 
    * @example
    * {"UrlType":"raw"}
    */
@@ -23,7 +26,7 @@ export class UpdateMediaRequest extends $dara.Model {
   categoryId?: number;
   /**
    * @remarks
-   * The URL of the cover image. This parameter is valid only for video media assets.
+   * The cover image. Valid only for video media assets.
    * 
    * @example
    * https://bullet-time-20240910.oss-cn-shanghai.aliyuncs.com/ice-generated/a97255309a7c71f093d3e7f6d75a6302/snapshots/normal/2a4030b1950443048f3e3f81489d57eb-00001.jpg
@@ -55,7 +58,7 @@ export class UpdateMediaRequest extends $dara.Model {
   inputURL?: string;
   /**
    * @remarks
-   * The ID of the media asset.
+   * The media asset ID.
    * 
    * @example
    * ****20b48fb04483915d4f2cd8ac****
@@ -66,7 +69,7 @@ export class UpdateMediaRequest extends $dara.Model {
    * The tags. Separate multiple tags with commas.
    * 
    * @example
-   * CapCut Animation
+   * CapCut animation
    */
   mediaTags?: string;
   /**
@@ -79,7 +82,7 @@ export class UpdateMediaRequest extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The user data. Maximum size: 1,024 bytes.
+   * The user data. Maximum size: 1024 bytes.
    * 
    * @example
    * {}

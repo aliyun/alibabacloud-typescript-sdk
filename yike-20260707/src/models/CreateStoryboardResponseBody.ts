@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateStoryboardResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * ******11-DB8D-4A9A-875B-275798******

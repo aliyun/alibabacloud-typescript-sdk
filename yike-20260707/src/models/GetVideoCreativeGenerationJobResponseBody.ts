@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetVideoCreativeGenerationJobResponseBodyJobResult extends $dara.Model {
   /**
    * @remarks
-   * The ID of the online editing project.
+   * The online editing project ID.
    * 
    * @example
    * 01a6adbbd181437eb5030d3d93e0182d
@@ -29,7 +29,7 @@ export class GetVideoCreativeGenerationJobResponseBodyJobResult extends $dara.Mo
   outputLanguage?: string;
   /**
    * @remarks
-   * The download URL of the produced video. The URL is signed and time-sensitive.
+   * The download URL of the produced video. The URL is signed and time-limited.
    * 
    * @example
    * https://test.oss-cn-shanghai.aliyuncs.com/test.mp4
@@ -65,7 +65,7 @@ export class GetVideoCreativeGenerationJobResponseBodyJobResult extends $dara.Mo
 export class GetVideoCreativeGenerationJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\"T\"HH:mm:ss\"Z\" format.
+   * The job creation time in UTC (yyyy-MM-dd\"T\"HH:mm:ss\"Z\").
    * 
    * @example
    * 2026-02-06T18:53:34.001+08:00
@@ -73,7 +73,7 @@ export class GetVideoCreativeGenerationJobResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The error code. This field is returned only when the job status is Failed.
+   * The error code, which is returned when the job status is Failed.
    * 
    * @example
    * WorkflowTaskFailed
@@ -81,7 +81,7 @@ export class GetVideoCreativeGenerationJobResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The time when the job was completed. The time is displayed in UTC.
+   * The job completion time in UTC.
    * 
    * @example
    * 2026-02-06T18:53:34.001+08:00
@@ -97,12 +97,16 @@ export class GetVideoCreativeGenerationJobResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The task result. This field is valid only when the node status is Succeeded. Each element represents a single-language video output.
+   * The task result, which is valid only when the node is in the Succeeded state. Each element represents a single-language produced video.
    */
   jobResult?: GetVideoCreativeGenerationJobResponseBodyJobResult[];
   /**
    * @remarks
-   * The job status. Valid values: Running, Succeeded, and Failed.
+   * The job status. Valid values:
+   * - Created: The job is created.
+   * - Executing: The job is running.
+   * - Finished: The job succeeded.
+   * - Failed: The job failed.
    * 
    * @example
    * Succeeded
@@ -118,7 +122,7 @@ export class GetVideoCreativeGenerationJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The user-defined parameter. This value is returned as is.
+   * The user-defined parameters, which are returned as-is.
    * 
    * @example
    * 12374214127312673137132

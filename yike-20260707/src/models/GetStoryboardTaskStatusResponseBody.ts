@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetStoryboardTaskStatusResponseBodyArtifacts extends $dara.Model {
   /**
    * @remarks
-   * The artifact ID, which is the media asset ID obtained after registration.
+   * The asset ID, which is the media asset ID obtained after registration.
    * 
    * @example
    * xxxx77i16crgqtn96ip914bmixxxx
@@ -13,7 +13,7 @@ export class GetStoryboardTaskStatusResponseBodyArtifacts extends $dara.Model {
   assetId?: string;
   /**
    * @remarks
-   * The artifact name.
+   * The asset name.
    * 
    * @example
    * test_pre
@@ -21,7 +21,7 @@ export class GetStoryboardTaskStatusResponseBodyArtifacts extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The artifact status.
+   * The asset status.
    * 
    * @example
    * generating
@@ -113,7 +113,7 @@ export class GetStoryboardTaskStatusResponseBodyTasks extends $dara.Model {
   result?: string;
   /**
    * @remarks
-   * The pre-check status. A value of Success indicates that the check passed. A value of Failed indicates that the check failed.
+   * The pre-check status. Valid values: Success: The check passed. Failed: The check failed.
    * 
    * @example
    * Success
@@ -195,10 +195,16 @@ export class GetStoryboardTaskStatusResponseBodyTasks extends $dara.Model {
 export class GetStoryboardTaskStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The output artifacts.
+   * The output assets.
    * 
    * @example
-   * [{\"Status\": \"failed\", \"Type\": \"video\", \"Name\": \"shot_001\"}]
+   * [
+   *   {
+   *     "Status": "failed",
+   *     "Type\"": "video",
+   *     "Name": "shot_001"
+   *   }
+   * ]
    */
   artifacts?: GetStoryboardTaskStatusResponseBodyArtifacts[];
   /**
@@ -219,10 +225,12 @@ export class GetStoryboardTaskStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of tasks.
+   * The task list.
    * 
    * @example
-   * {\"SimpleTask\": []}
+   * [{
+   *   "SimpleTask": []
+   * }]
    */
   tasks?: GetStoryboardTaskStatusResponseBodyTasks[];
   static names(): { [key: string]: string } {

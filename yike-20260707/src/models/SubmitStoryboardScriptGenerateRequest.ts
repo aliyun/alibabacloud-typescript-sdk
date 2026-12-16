@@ -13,7 +13,7 @@ export class SubmitStoryboardScriptGenerateRequest extends $dara.Model {
   avatarPortrait?: string;
   /**
    * @remarks
-   * The duration.
+   * The target duration in seconds.
    * 
    * @example
    * 30
@@ -29,7 +29,7 @@ export class SubmitStoryboardScriptGenerateRequest extends $dara.Model {
   enableAvatar?: string;
   /**
    * @remarks
-   * Specifies whether to completely replace the existing shots. This is a Boolean value. Default value: false. If this parameter is set to false and the existing shots are not empty, the request is rejected. If this parameter is set to true, the generated script completely replaces the shots[] array.
+   * Specifies whether to overwrite the existing shots. Default value: false. If this parameter is set to false and the existing shots are not empty, the request is rejected. If this parameter is set to true, the generated script overwrites the existing shots.
    * 
    * @example
    * true
@@ -37,10 +37,10 @@ export class SubmitStoryboardScriptGenerateRequest extends $dara.Model {
   overwriteShots?: boolean;
   /**
    * @remarks
-   * The script generation parameters in JSON string format. Fields for the default policy include theme, sellingPoints (an array of selling points), shotCount (the expected number of shots), and styleOverride. If not specified, the system uses the storyboard metadata by default. Fields for the broadcast policy include TextType (the system rejects a value of 1. Version 1 only supports the voiceover script semantics, which is 2), TextContent (voiceover script text or an HTTP/HTTPS URL, up to 10,000 characters), SubjectAnchor, VisualComposition, and ShotlistSpec (whitelist: financial and creator-talk).
+   * The script generation parameters in JSON string format. For the default policy, the fields include theme, sellingPoints (array of selling points), shotCount (expected number of shots), and styleOverride. If not specified, the storyboard metadata is used by default. For the broadcast policy, the fields include TextType (a value of 1 is rejected; v1 only supports the voiceover script semantics, which is 2), TextContent (voiceover script text or HTTP/HTTPS URL, up to 10,000 characters), SubjectAnchor, VisualComposition, and ShotlistSpec (whitelist: financial and creator-talk).
    * 
    * @example
-   * {"TextContent":"Welcome to today\"s financial news briefing. xxx, that concludes today\"s financial news briefing. Thank you for watching."}
+   * {"TextContent":"Welcome to today\"s financial news briefing. xxx, that is all for today\"s financial news briefing. Thank you for watching."}
    */
   scriptParams?: string;
   /**

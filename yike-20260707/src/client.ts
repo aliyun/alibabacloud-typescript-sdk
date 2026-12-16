@@ -356,13 +356,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.
+   * Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.
    * 
    * @remarks
    * ## Request description
-   * - This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.
-   * - The `FileExt` parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.
-   * - The `FileType` parameter is optional. The default value is `Media`. This parameter affects the path segment in the returned `ObjectKey`.
+   * - This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.
+   * - The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.
+   * - The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.
    * 
    * @param request - CreateOssUploadRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -409,13 +409,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.
+   * Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.
    * 
    * @remarks
    * ## Request description
-   * - This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.
-   * - The `FileExt` parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.
-   * - The `FileType` parameter is optional. The default value is `Media`. This parameter affects the path segment in the returned `ObjectKey`.
+   * - This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.
+   * - The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.
+   * - The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.
    * 
    * @param request - CreateOssUploadRequest
    * @returns CreateOssUploadResponse
@@ -478,7 +478,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+   * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.
    * 
    * @param request - CreateStoryboardRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -549,7 +549,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+   * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.
    * 
    * @param request - CreateStoryboardRequest
    * @returns CreateStoryboardResponse
@@ -978,7 +978,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves an AI workflow task.
+   * Retrieves an intelligent workflow task.
    * 
    * @param request - GetAIAppJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1013,7 +1013,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves an AI workflow task.
+   * Retrieves an intelligent workflow task.
    * 
    * @param request - GetAIAppJobRequest
    * @returns GetAIAppJobResponse
@@ -1452,7 +1452,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries video creative generation jobs.
+   * Queries a video creative generation job.
    * 
    * @param request - GetVideoCreativeGenerationJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1483,7 +1483,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries video creative generation jobs.
+   * Queries a video creative generation job.
    * 
    * @param request - GetVideoCreativeGenerationJobRequest
    * @returns GetVideoCreativeGenerationJobResponse
@@ -1539,6 +1539,48 @@ export default class Client extends OpenApi {
   async getVideoDetextJob(request: $_model.GetVideoDetextJobRequest): Promise<$_model.GetVideoDetextJobResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getVideoDetextJobWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries a video enhancement task.
+   * 
+   * @param request - GetVideoEnhanceJobRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetVideoEnhanceJobResponse
+   */
+  async getVideoEnhanceJobWithOptions(request: $_model.GetVideoEnhanceJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetVideoEnhanceJobResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.jobId)) {
+      query["JobId"] = request.jobId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetVideoEnhanceJob",
+      version: "2026-07-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetVideoEnhanceJobResponse>(await this.callApi(params, req, runtime), new $_model.GetVideoEnhanceJobResponse({}));
+  }
+
+  /**
+   * Queries a video enhancement task.
+   * 
+   * @param request - GetVideoEnhanceJobRequest
+   * @returns GetVideoEnhanceJobResponse
+   */
+  async getVideoEnhanceJob(request: $_model.GetVideoEnhanceJobRequest): Promise<$_model.GetVideoEnhanceJobResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getVideoEnhanceJobWithOptions(request, runtime);
   }
 
   /**
@@ -1765,7 +1807,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API operation queries media content understanding jobs.
+   * This API queries media content understanding jobs.
    * 
    * @param request - ImportMediaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1860,7 +1902,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API operation queries media content understanding jobs.
+   * This API queries media content understanding jobs.
    * 
    * @param request - ImportMediaRequest
    * @returns ImportMediaResponse
@@ -1991,7 +2033,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of media folders in a specified project.
+   * Queries the media folders in a specified project. Pagination is supported.
    * 
    * @remarks
    * ## Request description
@@ -2035,7 +2077,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of media folders in a specified project.
+   * Queries the media folders in a specified project. Pagination is supported.
    * 
    * @remarks
    * ## Request description
@@ -2823,6 +2865,80 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Submits a video enhancement task.
+   * 
+   * @param request - SubmitVideoEnhanceJobRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitVideoEnhanceJobResponse
+   */
+  async submitVideoEnhanceJobWithOptions(request: $_model.SubmitVideoEnhanceJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitVideoEnhanceJobResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.height)) {
+      query["Height"] = request.height;
+    }
+
+    if (!$dara.isNull(request.input)) {
+      query["Input"] = request.input;
+    }
+
+    if (!$dara.isNull(request.jobParams)) {
+      query["JobParams"] = request.jobParams;
+    }
+
+    if (!$dara.isNull(request.model)) {
+      query["Model"] = request.model;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.output)) {
+      query["Output"] = request.output;
+    }
+
+    if (!$dara.isNull(request.targetShortEdge)) {
+      query["TargetShortEdge"] = request.targetShortEdge;
+    }
+
+    if (!$dara.isNull(request.userData)) {
+      query["UserData"] = request.userData;
+    }
+
+    if (!$dara.isNull(request.width)) {
+      query["Width"] = request.width;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitVideoEnhanceJob",
+      version: "2026-07-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitVideoEnhanceJobResponse>(await this.callApi(params, req, runtime), new $_model.SubmitVideoEnhanceJobResponse({}));
+  }
+
+  /**
+   * Submits a video enhancement task.
+   * 
+   * @param request - SubmitVideoEnhanceJobRequest
+   * @returns SubmitVideoEnhanceJobResponse
+   */
+  async submitVideoEnhanceJob(request: $_model.SubmitVideoEnhanceJobRequest): Promise<$_model.SubmitVideoEnhanceJobResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitVideoEnhanceJobWithOptions(request, runtime);
+  }
+
+  /**
    * Submits a video generation task.
    * 
    * @param request - SubmitVideoGenerationJobRequest
@@ -2854,6 +2970,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.jobType)) {
       query["JobType"] = request.jobType;
+    }
+
+    if (!$dara.isNull(request.mediaProcessing)) {
+      query["MediaProcessing"] = request.mediaProcessing;
     }
 
     if (!$dara.isNull(request.model)) {

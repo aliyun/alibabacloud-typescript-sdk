@@ -5,25 +5,32 @@ import * as $dara from '@darabonba/typescript';
 export class BatchGetMediasRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the validity period, in seconds, for accessing file URLs that require authentication.
+   * The validity period of the authenticated file access URL, in seconds.
    * 
    * @example
    * 3600
    */
   authTimeout?: number;
   /**
+   * @remarks
+   * The business configuration as a JSON string.
+   * 
    * @example
    * {"test":"codex"}
    */
   bizConfig?: string;
   /**
    * @remarks
-   * The IDs of the media assets to be queried, separated by commas.
+   * The IDs of all media assets to query, separated by commas.
    * 
    * @example
    * ******b48fb04483915d4f2cd8******,******c48fb37407365d4f2cd8******
    */
   mediaIds?: string;
+  /**
+   * @remarks
+   * Specifies whether to return dynamic metadata.
+   */
   returnDynamicMeta?: boolean;
   static names(): { [key: string]: string } {
     return {

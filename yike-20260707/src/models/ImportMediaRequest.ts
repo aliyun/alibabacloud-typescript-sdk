@@ -4,8 +4,11 @@ import * as $dara from '@darabonba/typescript';
 
 export class ImportMediaRequest extends $dara.Model {
   /**
+   * @remarks
+   * The archive location of the media asset, in JSON format. You can specify ProductionId (project ID) and FolderId (folder ID). If you do not specify this parameter, the media asset is archived in the default project and default folder.
+   * 
    * @example
-   * {"UrlType":"raw"}
+   * {"ProductionId":"pd_158518******8001"}
    */
   bizConfig?: string;
   /**
@@ -50,7 +53,7 @@ export class ImportMediaRequest extends $dara.Model {
   entityId?: string;
   /**
    * @remarks
-   * The media asset source. Set this parameter to url.
+   * The source of the media asset. Set this parameter to url.
    * 
    * @example
    * url
@@ -114,12 +117,19 @@ export class ImportMediaRequest extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The user data. Maximum size: 1024 bytes.
+   * The user data. The maximum size is 1,024 bytes.
    * 
    * @example
    * {}
    */
   userData?: string;
+  /**
+   * @remarks
+   * The properties of the media asset, in JSON format. Required properties that are not specified are populated with default values.
+   * 
+   * @example
+   * {"MainUserId":"158518******8001","MediaAssetType":"HistoricalUpload"}
+   */
   yikeAssetConfig?: string;
   static names(): { [key: string]: string } {
     return {
