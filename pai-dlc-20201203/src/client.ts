@@ -724,10 +724,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the dashboard URL of a DLC job if it exists.
+   * Retrieves the dashboard URL of a DLC job, if it exists.
    * 
    * @remarks
-   * Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+   * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
    * 
    * @param request - GetDashboardRequest
    * @param headers - map
@@ -764,10 +764,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the dashboard URL of a DLC job if it exists.
+   * Retrieves the dashboard URL of a DLC job, if it exists.
    * 
    * @remarks
-   * Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+   * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
    * 
    * @param request - GetDashboardRequest
    * @returns GetDashboardResponse
@@ -1017,7 +1017,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-   * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
    * 
    * @param request - GetJobPagedLogsRequest
    * @param headers - map
@@ -1094,7 +1094,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-   * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
    * 
    * @param request - GetJobPagedLogsRequest
    * @returns GetJobPagedLogsResponse
@@ -1616,7 +1616,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated segment of logs for a specified pod.
+   * Retrieves paginated logs for a specified pod.
    * 
    * @param request - GetPodPagedLogsRequest
    * @param headers - map
@@ -1689,7 +1689,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a paginated segment of logs for a specified pod.
+   * Retrieves paginated logs for a specified pod.
    * 
    * @param request - GetPodPagedLogsRequest
    * @returns GetPodPagedLogsResponse

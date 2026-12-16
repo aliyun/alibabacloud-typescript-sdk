@@ -14,7 +14,7 @@ export class PodItem extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The time when the pod was completed (UTC).
+   * The time when the pod finished (UTC).
    * 
    * @example
    * 2021-01-12T15:36:05Z
@@ -67,7 +67,7 @@ export class PodItem extends $dara.Model {
   podIp?: string;
   /**
    * @remarks
-   * The IP addresses of the pod. For Lingjun AI Computing Service: user VPC net0, management VPC net, and pod-to-pod communication ethx. For general-purpose computing: user VPC eth1 with dedicated gateway default route, management VPC eth0 with public gateway default route, and pod-to-pod communication net eRDMA.
+   * The IP addresses for Lingjun AI Computing: user VPC net0, management and control VPC net, and inter-pod communication ethx. And for general-purpose computing: user VPC eth1 with dedicated gateway default route, management and control VPC eth0 with public gateway default route, and inter-pod communication net eRDMA.
    */
   podIps?: PodNetworkInterface[];
   /**
@@ -80,7 +80,7 @@ export class PodItem extends $dara.Model {
   podUid?: string;
   /**
    * @remarks
-   * The status of the pod.
+   * The pod status.
    * 
    * @example
    * Stopped
@@ -96,7 +96,7 @@ export class PodItem extends $dara.Model {
   subStatus?: string;
   /**
    * @remarks
-   * The type of the pod.
+   * The pod type.
    * 
    * @example
    * Worker
@@ -104,10 +104,12 @@ export class PodItem extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
+   * The supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
    * 
    * @example
    * sysom
+   * 
+   * @deprecated
    */
   supportedProfilingTypes?: string;
   static names(): { [key: string]: string } {

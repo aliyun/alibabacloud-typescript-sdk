@@ -15,7 +15,7 @@ export class GetPodPagedLogsResponseBody extends $dara.Model {
   container?: string;
   /**
    * @remarks
-   * The container information that may be associated with the node.
+   * The information about the containers that may be involved in the node.
    */
   containerInfo?: ContainerInfo;
   /**
@@ -44,7 +44,7 @@ export class GetPodPagedLogsResponseBody extends $dara.Model {
   latestLogOffset?: number;
   /**
    * @remarks
-   * The list of DLC job logs returned in this query.
+   * The list of DLC job logs returned in the current query.
    */
   logs?: LogInfo[];
   /**
@@ -57,7 +57,7 @@ export class GetPodPagedLogsResponseBody extends $dara.Model {
   maxLines?: number;
   /**
    * @remarks
-   * The ID of the pod that generates the logs to be queried.
+   * The ID of the task node to which the queried logs belong.
    * 
    * @example
    * dlcxxxxxx-master-0
@@ -79,7 +79,6 @@ export class GetPodPagedLogsResponseBody extends $dara.Model {
   /**
    * @remarks
    * Specifies whether the logs are sorted in descending order. Valid values:
-   * 
    * - **true**: The logs are sorted in descending order.
    * - **false**: The logs are sorted in ascending order.
    */

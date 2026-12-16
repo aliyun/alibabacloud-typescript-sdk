@@ -115,8 +115,8 @@ export class JobItemUserVpc extends $dara.Model {
   /**
    * @remarks
    * The default routing. Valid values:
-   * - eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
-   * - eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
+   * - eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
+   * - eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
    * 
    * @example
    * eth0
@@ -217,7 +217,7 @@ export class JobItem extends $dara.Model {
   dataSources?: JobItemDataSources[];
   /**
    * @remarks
-   * The display name of the job.
+   * The job name.
    * 
    * @example
    * tf-mnist-test
@@ -262,7 +262,7 @@ export class JobItem extends $dara.Model {
   envs?: { [key: string]: string };
   /**
    * @remarks
-   * The time when the job was created, in UTC format.
+   * The time when the job was created, in UTC.
    * 
    * @example
    * 2025-04-16T07:25:34Z
@@ -294,7 +294,7 @@ export class JobItem extends $dara.Model {
   gmtModifiedTime?: string;
   /**
    * @remarks
-   * The time when the job started to run, in UTC format.
+   * The time when the job started to run, in UTC.
    * 
    * @example
    * 2025-04-16T07:26:41Z
@@ -310,7 +310,7 @@ export class JobItem extends $dara.Model {
   gmtStoppedTime?: string;
   /**
    * @remarks
-   * The time when the job was submitted, in UTC format.
+   * The time when the job was submitted, in UTC.
    * 
    * @example
    * 2025-04-16T07:26:14Z
@@ -318,7 +318,7 @@ export class JobItem extends $dara.Model {
   gmtSubmittedTime?: string;
   /**
    * @remarks
-   * The time when the job was successfully completed, in UTC format.
+   * The time when the job was successfully completed, in UTC.
    * 
    * @example
    * 2025-04-16T07:28:20Z
@@ -469,7 +469,7 @@ export class JobItem extends $dara.Model {
   resourceName?: string;
   /**
    * @remarks
-   * The resource quota name.
+   * The name of the resource quota.
    * 
    * @example
    * test
@@ -501,7 +501,7 @@ export class JobItem extends $dara.Model {
   retryCount?: number;
   /**
    * @remarks
-   * The job scheduling strategy.
+   * The scheduling strategy for the job.
    * 
    * @example
    * Auto
@@ -524,12 +524,12 @@ export class JobItem extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The job status transition information.
+   * The status history of the job.
    */
   statusHistory?: StatusTransitionItem[];
   /**
    * @remarks
-   * The job substatus, such as the preemption retry status.
+   * The sub-status of the job, such as the preemption retry status.
    * 
    * @example
    * Restarting
@@ -577,7 +577,7 @@ export class JobItem extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The directory where the requirements.txt file for third-party libraries is located.
+   * The directory where the requirements.txt file is located.
    * 
    * @example
    * /root/code/
@@ -590,7 +590,7 @@ export class JobItem extends $dara.Model {
   thirdpartyLibs?: string[];
   /**
    * @remarks
-   * Specifies whether the job uses idle resources.
+   * Specifies whether the job uses oversold resources.
    * 
    * @example
    * false
@@ -598,7 +598,7 @@ export class JobItem extends $dara.Model {
   useOversoldResource?: boolean;
   /**
    * @remarks
-   * The startup command run by each node of the job.
+   * The startup command run on each node of the job.
    * 
    * @example
    * python /root/code/mnist.py
@@ -630,7 +630,7 @@ export class JobItem extends $dara.Model {
   userVpc?: JobItemUserVpc;
   /**
    * @remarks
-   * The username of the user who submitted the job.
+   * The username of the job submitter.
    * 
    * @example
    * pai-dlc-role
@@ -666,6 +666,8 @@ export class JobItem extends $dara.Model {
    * 
    * @example
    * sysom
+   * 
+   * @deprecated
    */
   supportedProfilingTypes?: string;
   static names(): { [key: string]: string } {

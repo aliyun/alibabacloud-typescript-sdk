@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateJobTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * The field constraint rules. The key is a JSONPath expression, and the value is the constraint type: locked (locked and cannot be overridden), overridable (can be overridden), or required (required). This parameter must be provided together with Content and cannot be updated separately.
+   * The field constraint rules. The key is a JSONPath expression, and the value is the constraint type: locked (locked and cannot be overridden), overridable (can be overridden), or required (required). This parameter must be provided together with Content and cannot be updated independently.
    * 
    * @example
    * {"JobSpecs[0].Image":"locked","UserCommand":"locked","JobType":"locked"}
@@ -29,7 +29,7 @@ export class UpdateJobTemplateRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The user-defined key-value metadata.
+   * The user-defined key-value pair metadata.
    * 
    * @example
    * {}

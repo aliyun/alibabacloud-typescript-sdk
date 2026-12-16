@@ -19,7 +19,7 @@ export class GetPodContextLogsResponseBody extends $dara.Model {
   logs?: LogInfo[];
   /**
    * @remarks
-   * The ID of the node to which the log to be queried belongs.
+   * The ID of the task node to which the log to be queried belongs.
    * 
    * @example
    * dlcxxxxxx-master-0
@@ -27,7 +27,7 @@ export class GetPodContextLogsResponseBody extends $dara.Model {
   podId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The ID of the request, which is used for diagnostics and troubleshooting.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

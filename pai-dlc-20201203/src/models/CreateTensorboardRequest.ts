@@ -65,7 +65,7 @@ export class CreateTensorboardRequest extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The maximum running duration in minutes.
+   * The maximum running duration. Unit: minutes.
    * 
    * @example
    * 240
@@ -73,7 +73,7 @@ export class CreateTensorboardRequest extends $dara.Model {
   maxRunningTimeMinutes?: number;
   /**
    * @remarks
-   * The memory size in GB.
+   * The memory size. Unit: GB.
    * 
    * @example
    * 1000
@@ -81,7 +81,7 @@ export class CreateTensorboardRequest extends $dara.Model {
   memory?: number;
   /**
    * @remarks
-   * The extended fields of custom dataset in JSON format. Currently, the MountPath field is supported to specify the custom mount path for custom dataset.
+   * The extended fields of custom dataset in JSON format. MountPath is supported to specify a custom mount path for custom dataset.
    * 
    * @example
    * {"mountpath":"/root/data/"}
@@ -89,7 +89,7 @@ export class CreateTensorboardRequest extends $dara.Model {
   options?: string;
   /**
    * @remarks
-   * The priority of the job. Valid values: 1 to 9. Default value: 1.
+   * The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.
    * - 1: the lowest priority.
    * - 9: the highest priority.
    * 
@@ -125,7 +125,7 @@ export class CreateTensorboardRequest extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The Summary directory.
+   * The summary directory.
    * 
    * @example
    * /root/data/
@@ -133,7 +133,7 @@ export class CreateTensorboardRequest extends $dara.Model {
   summaryPath?: string;
   /**
    * @remarks
-   * The relative path of the Summary directory.
+   * The relative path of the summary directory.
    * 
    * @example
    * /summary/

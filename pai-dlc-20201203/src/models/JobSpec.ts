@@ -17,12 +17,12 @@ import { SystemDisk } from "./SystemDisk";
 export class JobSpec extends $dara.Model {
   /**
    * @remarks
-   * The specified node scheduling configuration.
+   * The designated node scheduling configuration.
    */
   assignNodeSpec?: AssignNodeSpec;
   /**
    * @remarks
-   * The auto scaling configuration.
+   * The automatic scaling configuration.
    */
   autoScalingSpec?: AutoScalingSpec;
   /**
@@ -40,7 +40,7 @@ export class JobSpec extends $dara.Model {
   driver?: string;
   /**
    * @remarks
-   * The hardware specifications of the worker. For a detailed list of specifications, see [PAI-DLC billing overview](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
+   * The hardware specifications of the worker. For a detailed list of specifications, refer to [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
    * 
    * @example
    * ecs.c6.large
@@ -48,7 +48,7 @@ export class JobSpec extends $dara.Model {
   ecsSpec?: string;
   /**
    * @remarks
-   * The list of candidate instance types for this role to participate in elastic spot bidding.
+   * The list of candidate instance specifications for elastic spot bidding for this role.
    */
   elasticSpotSpecs?: ElasticSpotSpec[];
   /**
@@ -63,7 +63,7 @@ export class JobSpec extends $dara.Model {
   hyperNodeSchedulingConfig?: HyperNodeSchedulingConfig;
   /**
    * @remarks
-   * The runtime image URL for this type of worker. You can call [ListImages](https://help.aliyun.com/document_detail/449118.html) to obtain images provided by the PAI platform. You can also specify a public third-party image.
+   * The runtime image URL for this type of worker. You can call [ListImages](https://help.aliyun.com/document_detail/449118.html) to obtain images provided by the PAI platform. You can also specify a third-party public image.
    * 
    * @example
    * registry-vpc.cn-hangzhou.aliyuncs.com/cloud-dsw/tensorflow:1.12PAI-gpu-py36-cu101-ubuntu18.04
@@ -76,14 +76,14 @@ export class JobSpec extends $dara.Model {
   imageConfig?: ImageConfig;
   /**
    * @remarks
-   * **[Deprecated]** This field is misspelled and deprecated.
+   * **[Deprecated]** This field is deprecated due to a spelling error.
    * 
    * @deprecated
    */
   isCheif?: boolean;
   /**
    * @remarks
-   * Specifies whether this role is the chief role. Only one chief role is allowed.
+   * Specifies whether this role is the Chief role. Only one Chief role is allowed.
    */
   isChief?: boolean;
   /**
@@ -130,6 +130,18 @@ export class JobSpec extends $dara.Model {
   restartPolicy?: string;
   /**
    * @remarks
+   * Applies only to asynchronous CustomJobs. Valid values:
+   * - Pod: Rebuilds only the failed pod.
+   * - Role: Rebuilds all pods of the failed role.
+   * - Job: Rebuilds the entire job.
+   * If you do not specify this parameter, the job-level recovery behavior is used.
+   * 
+   * @example
+   * Role
+   */
+  restartScope?: string;
+  /**
+   * @remarks
    * The service configuration.
    */
   serviceSpec?: ServiceSpec;
@@ -150,7 +162,7 @@ export class JobSpec extends $dara.Model {
   systemDisk?: SystemDisk;
   /**
    * @remarks
-   * The type is closely related to the job type. Different job types support different worker types.
+   * The type. The type is closely related to the job type. Different job types support different worker types.
    * 
    * - **TFJob**: Supports Chief, PS, Worker, Evaluator, and GraphLearn.
    * 
@@ -161,7 +173,7 @@ export class JobSpec extends $dara.Model {
    * - **ElasticBatch**: Supports Worker and Master.
    * - **RayJob**: Supports Head, Worker, and Worker[-xxx].
    * 
-   * The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If not specified, the system automatically assigns the first worker node as the master.
+   * The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If it is not specified, the system automatically assigns the first Worker node as the Master.
    * 
    * @example
    * Worker
@@ -205,6 +217,7 @@ export class JobSpec extends $dara.Model {
       quotaId: 'QuotaId',
       resourceConfig: 'ResourceConfig',
       restartPolicy: 'RestartPolicy',
+      restartScope: 'RestartScope',
       serviceSpec: 'ServiceSpec',
       spotSpec: 'SpotSpec',
       startupDependencies: 'StartupDependencies',
@@ -235,6 +248,7 @@ export class JobSpec extends $dara.Model {
       quotaId: 'string',
       resourceConfig: ResourceConfig,
       restartPolicy: 'string',
+      restartScope: 'string',
       serviceSpec: ServiceSpec,
       spotSpec: SpotSpec,
       startupDependencies: { 'type': 'array', 'itemType': StartupDependency },

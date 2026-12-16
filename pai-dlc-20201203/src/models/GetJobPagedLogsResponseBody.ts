@@ -7,7 +7,7 @@ import { LogInfo } from "./LogInfo";
 export class GetJobPagedLogsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The container information associated with the node.
+   * The information about the containers that may be associated with the node.
    */
   containerInfo?: ContainerInfo;
   /**
@@ -20,7 +20,7 @@ export class GetJobPagedLogsResponseBody extends $dara.Model {
   containers?: string;
   /**
    * @remarks
-   * The end time of the current log query. The time is in UTC.
+   * The end time of the log query. The time is in UTC.
    * 
    * @example
    * 2023-08-29T6:20:27Z
@@ -36,7 +36,7 @@ export class GetJobPagedLogsResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The offset of the last log entry in the current query.
+   * The offset of the last log entry in this query.
    * 
    * @example
    * 109
@@ -49,7 +49,7 @@ export class GetJobPagedLogsResponseBody extends $dara.Model {
   logs?: LogInfo[];
   /**
    * @remarks
-   * The number of logs returned in the current query.
+   * The number of logs returned in this query.
    * 
    * @example
    * 100
@@ -62,7 +62,7 @@ export class GetJobPagedLogsResponseBody extends $dara.Model {
   pods?: string[];
   /**
    * @remarks
-   * The request ID, which is used for diagnostics and troubleshooting.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -70,7 +70,7 @@ export class GetJobPagedLogsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the logs are sorted in descending order. Valid values:
+   * Specifies whether the logs are sorted in descending order. Valid values:
    * - **true**: The logs are sorted in descending order.
    * - **false**: The logs are sorted in ascending order.
    * 
@@ -88,7 +88,7 @@ export class GetJobPagedLogsResponseBody extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The total number of aggregated log entries that match the current query.
+   * The total number of aggregated logs that match this query.
    * 
    * @example
    * 1000
