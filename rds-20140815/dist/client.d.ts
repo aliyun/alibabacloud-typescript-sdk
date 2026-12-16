@@ -3204,12 +3204,12 @@ export default class Client extends OpenApi {
      */
     describeAuditLogSchema(request: $_model.DescribeAuditLogSchemaRequest): Promise<$_model.DescribeAuditLogSchemaResponse>;
     /**
-     * Queries the list price of log storage, the recent storage usage, and the estimated cost assuming constant capacity for an ApsaraDB RDS for MySQL instance.
+     * Queries the list price of log storage, the latest storage usage, and the estimated cost assuming constant capacity for an ApsaraDB RDS for MySQL instance.
      *
      * @remarks
-     * Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the billing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes between different sites.
-     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the most recently sampled billable storage capacity. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB is 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
-     * If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the billing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if the capacity is not specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
+     * Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
+     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage capacity from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+     * If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the pricing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if no capacity is specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
      * The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.
      *
      * @param request - DescribeAuditStoragePriceRequest
@@ -3218,12 +3218,12 @@ export default class Client extends OpenApi {
      */
     describeAuditStoragePriceWithOptions(request: $_model.DescribeAuditStoragePriceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAuditStoragePriceResponse>;
     /**
-     * Queries the list price of log storage, the recent storage usage, and the estimated cost assuming constant capacity for an ApsaraDB RDS for MySQL instance.
+     * Queries the list price of log storage, the latest storage usage, and the estimated cost assuming constant capacity for an ApsaraDB RDS for MySQL instance.
      *
      * @remarks
-     * Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the billing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes between different sites.
-     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the most recently sampled billable storage capacity. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB is 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
-     * If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the billing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if the capacity is not specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
+     * Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
+     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage capacity from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+     * If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the pricing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if no capacity is specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
      * The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.
      *
      * @param request - DescribeAuditStoragePriceRequest
@@ -8922,14 +8922,14 @@ export default class Client extends OpenApi {
      * Modifies the specifications and storage capacity of an ApsaraDB RDS instance.
      *
      * @remarks
-     * ### Supported database engines
+     * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
      * - ApsaraDB RDS for MariaDB
      * ### Billing
-     * This API operation incurs [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you call this operation.
-     * ### Related documentation
+     * This API operation involves [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you proceed.
+     * ### Related feature documentation
      * - [Change the specifications of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96061.html)
      * - [Change the specifications of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96750.html)
      * - [Change the specifications of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95665.html)
@@ -8944,14 +8944,14 @@ export default class Client extends OpenApi {
      * Modifies the specifications and storage capacity of an ApsaraDB RDS instance.
      *
      * @remarks
-     * ### Supported database engines
+     * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
      * - ApsaraDB RDS for MariaDB
      * ### Billing
-     * This API operation incurs [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you call this operation.
-     * ### Related documentation
+     * This API operation involves [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you proceed.
+     * ### Related feature documentation
      * - [Change the specifications of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96061.html)
      * - [Change the specifications of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96750.html)
      * - [Change the specifications of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95665.html)
@@ -9950,7 +9950,7 @@ export default class Client extends OpenApi {
      */
     modifyRCInstanceNetworkSpec(request: $_model.ModifyRCInstanceNetworkSpecRequest): Promise<$_model.ModifyRCInstanceNetworkSpecResponse>;
     /**
-     * 修改RC实例安全组
+     * 修改实例VPC属性
      *
      * @param request - ModifyRCInstanceVpcAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9958,7 +9958,7 @@ export default class Client extends OpenApi {
      */
     modifyRCInstanceVpcAttributeWithOptions(request: $_model.ModifyRCInstanceVpcAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyRCInstanceVpcAttributeResponse>;
     /**
-     * 修改RC实例安全组
+     * 修改实例VPC属性
      *
      * @param request - ModifyRCInstanceVpcAttributeRequest
      * @returns ModifyRCInstanceVpcAttributeResponse

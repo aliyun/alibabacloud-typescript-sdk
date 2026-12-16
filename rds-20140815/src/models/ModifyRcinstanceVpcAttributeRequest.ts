@@ -8,7 +8,7 @@ export class ModifyRCInstanceVpcAttributeRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * rc-u65p1qjg249t3a30738
+   * vn-u65p1qjg249t3a3****
    */
   instanceId?: string;
   /**

@@ -14,8 +14,8 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
      * - **true**: performs the upgrade.
      * - **false** (default): does not perform the upgrade.
      *
-     * > - When you perform a major engine version upgrade, you must also specify other required parameters, including DBInstanceId, EngineVersion, DBInstanceClass, Category, ZoneId, and VSwitchId.
-     * > - If you want to upgrade the instance to the high availability series or Cluster Edition, you must also pass the ZoneIdSlave1 parameter.
+     * > - When you perform a major engine version upgrade, you must also pass parameter values for other required items, including DBInstanceId, EngineVersion, DBInstanceClass, Category, ZoneId, and VSwitchId.
+     * > - If you want to upgrade the instance to the active high availability series or Cluster Edition, you must also specify the ZoneIdSlave1 parameter.
      *
      * @example
      * false
@@ -34,10 +34,10 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     autoUseCoupon?: boolean;
     /**
      * @remarks
-     * Specifies whether to enable the [I/O performance burst feature for premium cloud disks](https://help.aliyun.com/document_detail/2340501.html). Valid values:
+     * Specifies whether to enable the [I/O performance burst feature for the premium performance cloud disk](https://help.aliyun.com/document_detail/2340501.html). Valid values:
      *
      * - **true**: enables the feature.
-     * - **false**: shutdown.
+     * - **false**: disables the feature.
      *
      * @example
      * false
@@ -48,22 +48,22 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
      * The [instance edition](https://help.aliyun.com/document_detail/53509.html). Valid values:
      * > This parameter is required when **EngineVersion** is set to a SQL Server version number.
      * <details>
-     * <summary>Standard ApsaraDB RDS instances</summary>
+     * <summary>Regular ApsaraDB RDS instances</summary>
      *
      * - **Basic**: Basic Edition
-     * - **HighAvailability**: high availability series
-     * - **AlwaysOn**: Cluster Edition for ApsaraDB RDS for SQL Server
-     * - **Cluster**: Cluster Edition for ApsaraDB RDS for MySQL.
-     * - <props="china">**Finance**: Finance Edition
+     * - **HighAvailability**: high availability series (active and standby)
+     * - **AlwaysOn**: Cluster Edition (for SQL Server)
+     * - **Cluster**: Cluster Edition (for MySQL)
+     * - <props="china">**Finance**: Enterprise Edition
      *
      * </details>
      *
      * <details>
-     * <summary>ApsaraDB RDS Serverless instances (MariaDB is not supported)</summary>
+     * <summary>ApsaraDB RDS Serverless instances (not supported for MariaDB)</summary>
      *
      * - **serverless_basic**: Serverless Basic Edition (only for MySQL and PostgreSQL)
-     * - **serverless_standard**: Serverless high availability series (only for MySQL and PostgreSQL)
-     * - **serverless_ha**: Serverless high availability series (only for SQL Server)
+     * - **serverless_standard**: Serverless high availability series (active and standby, only for MySQL and PostgreSQL)
+     * - **serverless_ha**: Serverless high availability series (active and standby, only for SQL Server)
      *
      * </details>
      *
@@ -73,11 +73,11 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     category?: string;
     /**
      * @remarks
-     * Specifies whether to enable the [data archiving feature for premium cloud disks](https://help.aliyun.com/document_detail/2701832.html). Valid values:
+     * Specifies whether to enable the [data archiving feature for the premium performance cloud disk](https://help.aliyun.com/document_detail/2701832.html). Valid values:
      *
      * - **true**: enables the feature.
      *
-     * - **false**: shutdown.
+     * - **false**: disables the feature.
      *
      * @example
      * true
@@ -96,9 +96,9 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     compressionMode?: string;
     /**
      * @remarks
-     * The [target instance type](https://help.aliyun.com/document_detail/26312.html). You can call the [DescribeAvailableClasses](https://help.aliyun.com/document_detail/610393.html) operation to query the available instance types for specification changes.
+     * The [target instance type](https://help.aliyun.com/document_detail/26312.html). You can call the [DescribeAvailableClasses](https://help.aliyun.com/document_detail/610393.html) operation to query the available instance types for modification.
      *
-     * > * You must specify at least one of this parameter and the **DBInstanceStorage** parameter.
+     * > * You must specify at least one of the **DBInstanceClass** and **DBInstanceStorage** parameters.
      * > * You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/610394.html) operation to view the current instance type.
      *
      * @example
@@ -119,7 +119,7 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
      * @remarks
      * The [target storage capacity](https://help.aliyun.com/document_detail/26312.html). Unit: GB. You can call the [DescribeAvailableClasses](https://help.aliyun.com/document_detail/610393.html) operation to query the available storage capacity range for the target instance type.
      *
-     * > * You must specify at least one of this parameter and the **DBInstanceClass** parameter.
+     * > * You must specify at least one of the **DBInstanceStorage** and **DBInstanceClass** parameters.
      * > * You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/610394.html) operation to view the current storage capacity of the instance.
      *
      * @example
@@ -128,22 +128,22 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     DBInstanceStorage?: number;
     /**
      * @remarks
-     * Instance storage type of the instance. Valid values:
-     * * **local_ssd**: premium local SSD
-     * * **cloud_ssd**: standard SSD cloud disk (not recommended, unavailable in specific regions)
+     * The storage type of the instance. Valid values:
+     * * **local_ssd**: Premium Local SSD
+     * * **cloud_ssd**: standard SSD cloud disk (not recommended. Unavailable in some regions)
      * * **cloud_essd**: PL1 ESSD cloud disk
      * * **cloud_essd2**: PL2 ESSD cloud disk
      * * **cloud_essd3**: PL3 ESSD cloud disk
-     * * **general_essd**: premium performance disk
+     * * **general_essd**: premium performance cloud disk
      *
-     * Take note of the following items when you change instance storage type:
-     * <props="china">* If you change the instance storage type from ESSD to premium performance disk, other parameters such as the instance type and storage capacity must remain the same as the original values and cannot be modified.
+     * To change the instance storage type, note the following items:
+     * <props="china">* If you change the instance storage type from ESSD cloud disk to premium performance cloud disk, other parameters such as the instance type and storage capacity must remain the same as the original values and cannot be modified.
      *
-     * <props="china">* For ApsaraDB RDS for MySQL or ApsaraDB RDS for MariaDB instances whose storage type is standard SSD cloud disk, you can set this parameter to `cloud_essd` to [upgrade the instance storage type to ESSD cloud disk](https://help.aliyun.com/document_detail/314678.html). To perform the upgrade, you must specify both **DBInstanceClass** and **DBInstanceStorage**, and their values must be the same as the current values of the instance.
+     * <props="china">* For an ApsaraDB RDS for MySQL or MariaDB instance whose storage type is standard SSD cloud disk, you can set this parameter to `cloud_essd` to [upgrade the instance storage type to ESSD cloud disk](https://help.aliyun.com/document_detail/314678.html). To perform the upgrade, you must specify both the **DBInstanceClass** and **DBInstanceStorage** parameters, and their values must be the same as the current values of the instance.
      *
-     * <props="china">* For ApsaraDB RDS for PostgreSQL instances, you can upgrade standard SSD cloud disks to [ESSD cloud disks of any PL](https://help.aliyun.com/document_detail/96750.html). However, **you cannot downgrade ESSD cloud disks to standard SSD cloud disks**.
+     * <props="china">* For an ApsaraDB RDS for PostgreSQL instance, you can upgrade the instance storage type from standard SSD cloud disk to [ESSD cloud disk of any PL](https://help.aliyun.com/document_detail/96750.html). However, **you cannot downgrade the instance storage type from ESSD cloud disk to standard SSD cloud disk**.
      *
-     * <props="intl">For ApsaraDB RDS for PostgreSQL instances, you can upgrade standard SSD cloud disks to [ESSD cloud disks of any PL](https://help.aliyun.com/document_detail/96750.html). However, **you cannot downgrade ESSD cloud disks to standard SSD cloud disks**.
+     * <props="intl">For an ApsaraDB RDS for PostgreSQL instance, you can upgrade the instance storage type from standard SSD cloud disk to [ESSD cloud disk of any PL](https://help.aliyun.com/document_detail/96750.html). However, **you cannot downgrade the instance storage type from ESSD cloud disk to standard SSD cloud disk**.
      *
      * @example
      * local_ssd
@@ -159,12 +159,12 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     dedicatedHostGroupId?: string;
     /**
      * @remarks
-     * The specification change type. Valid values:
+     * The type of specification change. Valid values:
      *
-     * - **Up** (default): upgrades subscription instances, and upgrades or downgrades pay-as-you-go instances.
-     * - **Down**: downgrades subscription instances.
-     * - **TempUpgrade**: elastic specification changes for subscription ApsaraDB RDS for SQL Server instances. This value is required for elastic specification changes.
-     * - **Serverless**: adjusts the elastic settings of Serverless instances.
+     * - **Up** (default): upgrade for subscription instances, and upgrade or downgrade for pay-as-you-go instances.
+     * - **Down**: downgrade for subscription instances.
+     * - **TempUpgrade**: elastic specification change for subscription ApsaraDB RDS for SQL Server instances. This value is required for elastic specification changes.
+     * - **Serverless**: adjustment of elastic settings for Serverless instances.
      *
      * > If you only change the **DBInstanceStorageType** parameter, such as changing the storage type from standard SSD to ESSD, leave this parameter empty.
      *
@@ -174,11 +174,11 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     direction?: string;
     /**
      * @remarks
-     * The effective period. Valid values:
-     * > **Changing specific configurations may affect the instance**. Read the [Impact section in the feature documentation](https://help.aliyun.com/document_detail/96061.html) before you configure this parameter. Perform the operation during off-peak hours.
-     * * **Immediate** (default): The configurations take effect immediately.
-     * * **MaintainTime**: The configurations take effect within the [maintenance window](https://help.aliyun.com/document_detail/610402.html).
-     * * **ScheduleTime**: The configurations take effect at a specified time. The specified time must be at least 12 hours later than the current time. The actual switchover time follows the formula: EffectiveTime = ScheduleTime + SwitchTime.
+     * The effective period of the new configurations. Valid values:
+     * > **Changing some configurations may affect the instance**. Read the [impact section in the feature documentation](https://help.aliyun.com/document_detail/96061.html) carefully before you configure this parameter. We recommend that you perform the operation during off-peak hours.
+     * * **Immediate** (default): The new configurations take effect immediately.
+     * * **MaintainTime**: The new configurations take effect within the [maintenance window](https://help.aliyun.com/document_detail/610402.html).
+     * * **ScheduleTime**: The new configurations take effect at a specified time. The specified time must be at least 12 hours later than the current time, and the actual switchover time follows the formula: EffectiveTime = ScheduleTime + SwitchTime.
      *
      * @example
      * MaintainTime
@@ -188,7 +188,7 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
      * @remarks
      * The database engine version. Valid values:
      * <details>
-     * <summary>Standard ApsaraDB RDS instances</summary>
+     * <summary>Regular ApsaraDB RDS instances</summary>
      *
      * - MySQL: 5.5, 5.6, 5.7, and 8.0
      * - SQL Server: 2008r2, 08r2_ent_ha, 2012, 2012_ent_ha, 2012_std_ha, 2012_web, 2014_std_ha, 2016_ent_ha, 2016_std_ha, 2016_web, 2017_std_ha, 2017_ent, 2019_std_ha, 2019_ent, 2022_web, 2022_std_ha, 2022_ent, 2025_std, and 2025_ent
@@ -198,7 +198,7 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
      * </details>
      *
      * <details>
-     * <summary>ApsaraDB RDS Serverless instances (MariaDB is not supported)</summary>
+     * <summary>ApsaraDB RDS Serverless instances (not supported for MariaDB)</summary>
      *
      * - MySQL: 5.7 and 8.0
      * - SQL Server: 2016_std_sl, 2017_std_sl, and 2019_std_sl
@@ -212,7 +212,7 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     engineVersion?: string;
     /**
      * @remarks
-     * Specifies whether to enable the [Buffer Pool Extension (BPE) feature for premium cloud disks](https://help.aliyun.com/document_detail/2527067.html). Valid values:
+     * Specifies whether to enable the [Buffer Pool Extension (BPE) feature for the premium performance cloud disk](https://help.aliyun.com/document_detail/2527067.html). Valid values:
      *
      * -  **1**: enables the feature.
      * -  **0**: disables the feature.
@@ -241,7 +241,7 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
      * - **Prepaid**: subscription.
      * - **Serverless** (not supported for ApsaraDB RDS for MariaDB instances): Serverless.
      *
-     * > To change the billing method to Serverless, you **must configure** the auto-start and auto-stop feature (AutoPause), scaling range (MaxCapacity and MinCapacity), and elastic policy (SwitchForce) in the subsequent parameters. For more information, see [Overview of ApsaraDB RDS for MySQL Serverless instances](https://help.aliyun.com/document_detail/411291.html), [Overview of ApsaraDB RDS for SQL Server Serverless instances](https://help.aliyun.com/document_detail/604344.html), and [Overview of ApsaraDB RDS for PostgreSQL Serverless instances](https://help.aliyun.com/document_detail/607742.html).
+     * > To change the billing method to Serverless, **you must configure** the auto-start and auto-stop (AutoPause), scaling range (MaxCapacity and MinCapacity), and elastic policy (SwitchForce) parameters in the subsequent parameters. For more information, see [Overview of ApsaraDB RDS for MySQL Serverless instances](https://help.aliyun.com/document_detail/411291.html), [Overview of ApsaraDB RDS for SQL Server Serverless instances](https://help.aliyun.com/document_detail/604344.html), and [Overview of ApsaraDB RDS for PostgreSQL Serverless instances](https://help.aliyun.com/document_detail/607742.html).
      *
      * @example
      * Postpaid
@@ -257,7 +257,7 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     promotionCode?: string;
     /**
      * @remarks
-     * The [target instance type for read-only instances](https://help.aliyun.com/document_detail/276980.html) when you change an ApsaraDB RDS for MySQL High-availability Edition instance with premium local SSDs to a cloud disk instance.
+     * The [target instance type of the read-only instance](https://help.aliyun.com/document_detail/276980.html) when you change an active ApsaraDB RDS for MySQL high availability instance with Premium Local SSDs to a cloud disk instance.
      *
      * @example
      * mysqlro.n2.large.1c
@@ -275,7 +275,7 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The configurations of the Serverless instance.
+     * The configurations for modifying the Serverless instance.
      */
     serverlessConfigurationShrink?: string;
     /**
@@ -288,12 +288,12 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     sourceBiz?: string;
     /**
      * @remarks
-     * The time when the specification change is performed. **Perform the specification change during off-peak hours**.
+     * The time when the specification change is performed. **We recommend that you perform the specification change during off-peak hours**.
      *
      * Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
      *
-     * > - The specified time **must be later than the current time** (the time when the API call is initiated). Otherwise, the specification change task fails. After the task fails, wait for the order to be automatically canceled before you initiate the call again.
-     * > - If you only increase the storage capacity or change the ESSD storage type, the operation is performed immediately after submission because it does not affect your business. You do not need to configure this parameter.
+     * > - The specified time **must be later than the current time** (the time when the call is initiated). Otherwise, the specification change task fails. After the task fails, you must wait for the order to be automatically canceled before you can initiate the call again.
+     * > - If you only increase the storage capacity or change the ESSD storage type, the specification change is performed immediately after submission because it does not affect your business. You do not need to configure this parameter.
      *
      * @example
      * 2019-07-10T13:15:12Z
@@ -301,9 +301,9 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     switchTime?: string;
     /**
      * @remarks
-     * The [minor engine version](https://help.aliyun.com/document_detail/126002.html) of the ApsaraDB RDS for PostgreSQL instance. When you change the instance type and an error indicating that the minor engine version is not supported is returned, you must specify the minor engine version. **This parameter is used to upgrade the minor engine version during the instance type change**.
+     * The [minor engine version](https://help.aliyun.com/document_detail/126002.html) of the ApsaraDB RDS for PostgreSQL instance. When you change the instance type and an error indicating that the minor engine version is not supported is returned, you must specify the minor engine version. **This parameter is used to upgrade the minor engine version when you change the instance type**.
      *
-     * Format: `rds_postgres_<Major version number>00_<Minor version number>`. For example, the minor version 20200830 of PostgreSQL 12 is formatted as `rds_postgres_1200_20200830`.
+     * Format: `rds_postgres_<Major version number>00_<Minor version number>`. For example, 20200830 for version 12: `rds_postgres_1200_20200830`.
      *
      * @example
      * rds_postgres_1200_20200830
@@ -311,7 +311,7 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     targetMinorVersion?: string;
     /**
      * @remarks
-     * The [elastic upgrade](https://help.aliyun.com/document_detail/95665.html) duration for the ApsaraDB RDS for SQL Server instance. Unit: days.
+     * The duration of the [elastic upgrade](https://help.aliyun.com/document_detail/95665.html) for the ApsaraDB RDS for SQL Server instance. Unit: days.
      *
      * @example
      * 3
@@ -319,11 +319,11 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     usedTime?: number;
     /**
      * @remarks
-     * The vSwitch ID. Secondary zone where the vSwitch resides must correspond to secondary zone ID specified in **ZoneId**.
+     * The vSwitch ID. The zone where the vSwitch resides must correspond to the zone ID specified in **ZoneId**.
      *
-     * - The network type specified by **InstanceNetworkType** must be **VPC**.
-     * - If you specify ZoneSlaveId1 (secondary zone ID of the secondary node), you must specify two vSwitch IDs and separate them with commas (,).
-     * > This parameter is required only when you upgrade the major engine version of an ApsaraDB RDS for SQL Server instance (AllowMajorVersionUpgrade) or switch the vSwitch.
+     * - The network type **InstanceNetworkType** must be **VPC**.
+     * - If you specify ZoneSlaveId1 (the active secondary zone ID), you must specify two vSwitch IDs and separate them with commas (,).
+     * > Settings: You only need to specify the vSwitch when you upgrade the major engine version of an ApsaraDB RDS for SQL Server instance (AllowMajorVersionUpgrade) or switch the vSwitch. You need to configure the Settings when switching.
      *
      * @example
      * vsw-bp1oxflciovg9l7******
@@ -340,7 +340,7 @@ export declare class ModifyDBInstanceSpecShrinkRequest extends $dara.Model {
     /**
      * @remarks
      * The zone ID of the secondary node. If this value is the same as the value of **ZoneId**, it is a single-zone deployment. If this value is different from the value of **ZoneId**, it is a multi-zone deployment.
-     * > This parameter is required only when you upgrade the major engine version of an ApsaraDB RDS for SQL Server instance (AllowMajorVersionUpgrade) or when settings for switching the secondary zone are required.
+     * > Settings: You only need to specify the active secondary zone when you upgrade the major engine version of an ApsaraDB RDS for SQL Server instance (AllowMajorVersionUpgrade) or switch the secondary zone. You need to configure the Settings when switching.
      *
      * @example
      * cn-hangzhou-c
