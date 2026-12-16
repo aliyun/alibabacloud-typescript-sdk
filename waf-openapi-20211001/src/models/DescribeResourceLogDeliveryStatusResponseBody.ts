@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeResourceLogDeliveryStatusResponseBodyLogConfigs extends $dara.Model {
   /**
    * @remarks
-   * The name of the log forwarding configuration.
+   * The name of the log delivery configuration.
    * 
    * @example
    * export-kafka
@@ -13,10 +13,10 @@ export class DescribeResourceLogDeliveryStatusResponseBodyLogConfigs extends $da
   deliveryName?: string;
   /**
    * @remarks
-   * The log forwarding type for the protected object. Valid values:
+   * The log delivery type of the protected object. Valid values:
    * 
-   * - **syslog**: syslog service.
-   * - **kafka**: Kafka service.
+   * - **syslog**: delivers logs to a syslog service.
+   * - **kafka**: delivers logs to a Kafka service.
    * 
    * @example
    * kafka
@@ -34,9 +34,9 @@ export class DescribeResourceLogDeliveryStatusResponseBodyLogConfigs extends $da
    * @remarks
    * The log delivery status of the protected object. Valid values:
    * 
-   * - **true**: Enabled.
+   * - **true**: enabled.
    * 
-   * - **false**: shutdown.
+   * - **false**: disabled.
    * 
    * @example
    * true
@@ -72,12 +72,12 @@ export class DescribeResourceLogDeliveryStatusResponseBodyLogConfigs extends $da
 export class DescribeResourceLogDeliveryStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The log forwarding configurations for the protected objects.
+   * The list of log delivery configurations for protected objects.
    */
   logConfigs?: DescribeResourceLogDeliveryStatusResponseBodyLogConfigs[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * D7861F61-5B61-46CE-A47C-6B19****5EB0

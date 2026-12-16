@@ -23,11 +23,11 @@ export class DescribeMemberAccountsResponseBodyAccountInfos extends $dara.Model 
    * @remarks
    * The status of the member accounts. Valid values:
    * 
-   * - **enabled**: The member accounts is managed.
+   * - **enabled**: The member accounts are managed.
    * 
-   * - **disabled**: The member accounts is not managed.
+   * - **disabled**: The member accounts are not managed.
    * 
-   * - **disabling**: The member accounts is being deleted.
+   * - **disabling**: The member accounts are being deleted.
    * 
    * @example
    * enabled
@@ -43,7 +43,7 @@ export class DescribeMemberAccountsResponseBodyAccountInfos extends $dara.Model 
   description?: string;
   /**
    * @remarks
-   * The time when the member accounts was added.
+   * The time when the member accounts were added.
    * 
    * @example
    * 1683367751000
@@ -81,12 +81,12 @@ export class DescribeMemberAccountsResponseBodyAccountInfos extends $dara.Model 
 export class DescribeMemberAccountsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the member accounts.
+   * The information about the queried member accounts.
    */
   accountInfos?: DescribeMemberAccountsResponseBodyAccountInfos[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 50C4A80D-D46C-57E0-9A7D-03C078474852

@@ -7,9 +7,9 @@ export class ModifyApisecLogDeliveryStatusRequest extends $dara.Model {
    * @remarks
    * The log subscription type. Valid values:
    * 
-   * - **risk**: risk information
-   * - **event**: attack event information
-   * - **asset**: asset information
+   * - **risk**: risk information.
+   * - **event**: attack event information.
+   * - **asset**: asset information.
    * 
    * This parameter is required.
    * 
@@ -33,9 +33,9 @@ export class ModifyApisecLogDeliveryStatusRequest extends $dara.Model {
    * @remarks
    * The region where the WAF instance resides. Valid values:
    * 
-   * - **cn-hangzhou**: the Chinese mainland
+   * - **cn-hangzhou**: the Chinese mainland.
    * 
-   * - **ap-southeast-1**: outside the Chinese mainland
+   * - **ap-southeast-1**: outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -51,11 +51,11 @@ export class ModifyApisecLogDeliveryStatusRequest extends $dara.Model {
   resourceManagerResourceGroupId?: string;
   /**
    * @remarks
-   * The enabling status to subscribe to API security logs. Valid values:
+   * The enabling status of API security log subscribe. Valid values:
    * 
-   * - **true**: enabled
+   * - **true**: enabled.
    * 
-   * - **false**: shutdown
+   * - **false**: shutdown.
    * 
    * This parameter is required.
    * 

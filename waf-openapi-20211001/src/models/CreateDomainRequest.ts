@@ -64,11 +64,11 @@ export class CreateDomainRequestListen extends $dara.Model {
   exclusiveIp?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable forced HTTPS redirection. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:
+   * Specifies whether to enable force redirect to HTTPS. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:
    * 
-   * - **true**: enables forced HTTPS redirection.
+   * - **true**: enables force redirect to HTTPS.
    * 
-   * - **false**: disables forced HTTPS redirection.
+   * - **false**: disables force redirect to HTTPS.
    * 
    * @example
    * true
@@ -78,9 +78,9 @@ export class CreateDomainRequestListen extends $dara.Model {
    * @remarks
    * Specifies whether HTTP Strict Transport Security (HSTS) includes subdomains. Valid values:
    * 
-   * - **true**: includes subdomains.
+   * - **true**: enabled.
    * 
-   * - **false**: does not include subdomains.
+   * - **false**: disabled.
    * 
    * @example
    * true
@@ -88,7 +88,7 @@ export class CreateDomainRequestListen extends $dara.Model {
   hstsIncludeSubDomain?: boolean;
   /**
    * @remarks
-   * The HSTS expiration time. Unit: seconds.
+   * The expiration time of HSTS, in seconds.
    * 
    * @example
    * 365000
@@ -96,9 +96,9 @@ export class CreateDomainRequestListen extends $dara.Model {
   hstsMaxAge?: number;
   /**
    * @remarks
-   * Specifies whether to enable HSTS preload. Default value: false. Valid values:
-   * - true: enables HSTS preload.
-   * - false: disables HSTS preload.
+   * Specifies whether to enable HSTS preload. Default value: disabled. Valid values:
+   * - true: enabled.
+   * - false: disabled.
    * 
    * @example
    * false
@@ -118,12 +118,12 @@ export class CreateDomainRequestListen extends $dara.Model {
   http2Enabled?: boolean;
   /**
    * @remarks
-   * The listening ports for the HTTP protocol.
+   * The HTTP listening ports.
    */
   httpPorts?: number[];
   /**
    * @remarks
-   * The listening ports for the HTTPS protocol.
+   * The HTTPS listening ports.
    */
   httpsPorts?: number[];
   /**
@@ -140,7 +140,7 @@ export class CreateDomainRequestListen extends $dara.Model {
   IPv6Enabled?: boolean;
   /**
    * @remarks
-   * The type of protection resource to be used. Valid values:
+   * The type of protection resource to use. Valid values:
    * 
    * - **share** (default): uses a shared cluster.
    * 
@@ -201,7 +201,7 @@ export class CreateDomainRequestListen extends $dara.Model {
   TLSVersion?: string;
   /**
    * @remarks
-   * The method used by WAF to obtain the actual IP address of the client. Valid values:
+   * The method that WAF uses to obtain the actual IP address of the client. Valid values:
    * 
    * - **0** (default): The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.
    * 
@@ -352,9 +352,9 @@ export class CreateDomainRequestRedirectBackendPorts extends $dara.Model {
    * @remarks
    * The protocol of the listening port. Valid values:
    * 
-   * - **http**: the HTTP protocol.
+   * - **http**: The protocol of the listening port is HTTP.
    * 
-   * - **https**: the HTTPS protocol.
+   * - **https**: The protocol of the listening port is HTTPS.
    * 
    * @example
    * http
@@ -388,7 +388,7 @@ export class CreateDomainRequestRedirectBackendPorts extends $dara.Model {
 export class CreateDomainRequestRedirectRequestHeaders extends $dara.Model {
   /**
    * @remarks
-   * The custom request header field.
+   * The specified custom request header field.
    * 
    * @example
    * aaa
@@ -470,11 +470,11 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   connectTimeout?: number;
   /**
    * @remarks
-   * Specifies whether to enable forced HTTP back-to-origin. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
+   * Specifies whether to enable force back-to-origin over HTTP. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
    * 
-   * - **true**: enables forced HTTP back-to-origin.
+   * - **true**: enables force back-to-origin over HTTP.
    * 
-   * - **false**: disables forced HTTP back-to-origin.
+   * - **false**: disables force back-to-origin over HTTP.
    * 
    * @example
    * true
@@ -482,11 +482,11 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   focusHttpBackend?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable HTTP/2 back-to-origin. Valid values:
+   * Specifies whether to enable back-to-origin over HTTP/2. Valid values:
    * 
-   * - **true**: enables HTTP/2 back-to-origin.
+   * - **true**: enables back-to-origin over HTTP/2.
    * 
-   * - **false**: disables HTTP/2 back-to-origin.
+   * - **false**: disables back-to-origin over HTTP/2.
    * 
    * @example
    * true
@@ -494,7 +494,7 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   http2Origin?: boolean;
   /**
    * @remarks
-   * The maximum number of concurrent HTTP/2 back-to-origin connections. Valid values: 1 to 512. Default value: 128.
+   * The maximum number of concurrent connections for back-to-origin over HTTP/2. Valid values: 1 to 512. Default value: 128. Unit: connections.
    * 
    * @example
    * 128
@@ -502,11 +502,11 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   http2OriginMaxConcurrency?: number;
   /**
    * @remarks
-   * Specifies whether to maintain persistent connections. Valid values:
+   * Specifies whether to keep persistent connections alive. Valid values:
    * 
-   * - **true** (default): maintains persistent connections.
+   * - **true** (default): keeps persistent connections alive.
    * 
-   * - **false**: does not maintain persistent connections.
+   * - **false**: does not keep persistent connections alive.
    * 
    * @example
    * true
@@ -514,7 +514,7 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   keepalive?: boolean;
   /**
    * @remarks
-   * The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000.
+   * The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000. Unit: requests.
    * 
    * > The number of requests that can reuse a persistent connection after persistent connections are enabled.
    * 
@@ -526,7 +526,7 @@ export class CreateDomainRequestRedirect extends $dara.Model {
    * @remarks
    * The timeout period for idle persistent connections. Valid values: 1 to 60. Default value: 15. Unit: seconds.
    * 
-   * > The duration after which an idle persistent connection is released.
+   * > The duration after which an idle reused persistent connection is released.
    * 
    * @example
    * 15
@@ -559,9 +559,9 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   maxBodySize?: number;
   /**
    * @remarks
-   * Specifies whether to enable the feature of preserving the client source IP address. Valid values:
-   * - **true**: enables the feature. After this feature is enabled, backend services can view the original IP address of the client.
-   * - **false**: disables the feature.
+   * Specifies whether the feature to preserve the originating IP address of the client is enabled.
+   * - **true**: The feature is enabled. After it is enabled, backend services can view the originating IP address of the client.
+   * - **false**: The feature is disabled.
    * 
    * @example
    * false
@@ -601,7 +601,7 @@ export class CreateDomainRequestRedirect extends $dara.Model {
    * The hybrid cloud forwarding rules. The value is a string transformed from a JSON array. Each element in the JSON array is a struct that contains the following fields:
    * - **rs**: Array | The list of back-to-origin IP addresses or back-to-origin CNAMEs.
    * 
-   * - **backupRs**: Array | The list of secondary back-to-origin IP addresses or back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary back-to-origin addresses are configured.
+   * - **backupRs**: Array | The list of secondary back-to-origin IP addresses or secondary back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary addresses are configured.
    * 
    * - **location**: String | The name of the protection node.
    * 
@@ -639,7 +639,7 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   /**
    * @remarks
    * The value of the custom SNI extension field. If you do not specify this parameter, the value of the **Host** field in the request header is used as the value of the SNI extension field by default.
-   * In most cases, you do not need to customize SNI unless your service has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests.
+   * In most cases, you do not need to customize the SNI unless your business has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests, which is the custom SNI specified here.
    * 
    * > This parameter is required only when **SniEnabled** is set to **true**, which indicates that back-to-origin SNI is enabled.
    * 
@@ -649,11 +649,11 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   sniHost?: string;
   /**
    * @remarks
-   * Specifies whether to allow WAF to overwrite WL-Proxy-Client-IP. Valid values:
+   * Specifies whether to allow WAF to overwrite the WL-Proxy-Client-IP header. Valid values:
    * 
-   * - **true** (default): allows WAF to overwrite WL-Proxy-Client-IP.
+   * - **true** (default): allows WAF to overwrite the header.
    * 
-   * - **false**: does not allow WAF to overwrite WL-Proxy-Client-IP.
+   * - **false**: does not allow WAF to overwrite the header.
    * 
    * @example
    * true
@@ -661,11 +661,11 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   WLProxyClientIp?: boolean;
   /**
    * @remarks
-   * Specifies whether to allow WAF to overwrite Web-Server-Type. Valid values:
+   * Specifies whether to allow WAF to overwrite the Web-Server-Type header. Valid values:
    * 
-   * - **true** (default): allows WAF to overwrite Web-Server-Type.
+   * - **true** (default): allows WAF to overwrite the header.
    * 
-   * - **false**: does not allow WAF to overwrite Web-Server-Type.
+   * - **false**: does not allow WAF to overwrite the header.
    * 
    * @example
    * true
@@ -683,11 +683,11 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   writeTimeout?: number;
   /**
    * @remarks
-   * Specifies whether to allow WAF to overwrite X-Client-IP. Valid values:
+   * Specifies whether to allow WAF to overwrite the X-Client-IP header. Valid values:
    * 
-   * - **true** (default): allows WAF to overwrite X-Client-IP.
+   * - **true** (default): allows WAF to overwrite the header.
    * 
-   * - **false**: does not allow WAF to overwrite X-Client-IP.
+   * - **false**: does not allow WAF to overwrite the header.
    * 
    * @example
    * true
@@ -695,11 +695,11 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   XClientIp?: boolean;
   /**
    * @remarks
-   * Specifies whether to allow WAF to overwrite X-True-IP. Valid values:
+   * Specifies whether to allow WAF to overwrite the X-True-IP header. Valid values:
    * 
-   * - **true** (default): allows WAF to overwrite X-True-IP.
+   * - **true** (default): allows WAF to overwrite the header.
    * 
-   * - **false**: does not allow WAF to overwrite X-True-IP.
+   * - **false**: does not allow WAF to overwrite the header.
    * 
    * @example
    * true
@@ -707,7 +707,7 @@ export class CreateDomainRequestRedirect extends $dara.Model {
   XTrueIp?: boolean;
   /**
    * @remarks
-   * Specifies whether to pass the WAF protocol by using X-Forwarded-Proto. Valid values:
+   * Specifies whether to pass the WAF protocol by using the X-Forwarded-Proto header. Valid values:
    * 
    * - **true** (default): passes the WAF protocol.
    * 
@@ -864,7 +864,7 @@ export class CreateDomainRequest extends $dara.Model {
   accessType?: string;
   /**
    * @remarks
-   * The name of the domain name.
+   * The domain name.
    * 
    * This parameter is required.
    * 
@@ -921,7 +921,7 @@ export class CreateDomainRequest extends $dara.Model {
   resourceManagerResourceGroupId?: string;
   /**
    * @remarks
-   * The list of tags. A maximum of 20 tags are supported.
+   * The list of tags. You can specify up to 20 tags.
    */
   tag?: CreateDomainRequestTag[];
   static names(): { [key: string]: string } {

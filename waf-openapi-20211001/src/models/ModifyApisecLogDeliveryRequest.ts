@@ -7,9 +7,9 @@ export class ModifyApisecLogDeliveryRequest extends $dara.Model {
    * @remarks
    * The log subscription type. Valid values:
    * 
-   * - **risk**: risk information.
-   * - **event**: attack event information.
-   * - **asset**: asset information.
+   * - **risk**: risk information
+   * - **event**: attack event information
+   * - **asset**: asset information
    * 
    * This parameter is required.
    * 
@@ -21,7 +21,7 @@ export class ModifyApisecLogDeliveryRequest extends $dara.Model {
    * @remarks
    * Instance ID of the WAF instance.
    * 
-   * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the WAF instance.
+   * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the current WAF instance.
    * 
    * This parameter is required.
    * 
@@ -31,9 +31,9 @@ export class ModifyApisecLogDeliveryRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The region ID for log storage.
+   * The ID of the log storage region.
    * 
-   * > You can call the [DescribeUserSlsLogRegions](https://help.aliyun.com/document_detail/2712598.html) operation to query available log storage regions.
+   * > You can invoke the [DescribeUserSlsLogRegions](https://help.aliyun.com/document_detail/2712598.html) operation to query the active log storage regions for the user.
    * 
    * This parameter is required.
    * 
@@ -45,7 +45,7 @@ export class ModifyApisecLogDeliveryRequest extends $dara.Model {
    * @remarks
    * The name of the SLS Logstore.
    * 
-   * > You can call the [DescribeApisecSlsLogStores](https://help.aliyun.com/document_detail/2932935.html) operation to query available Logstores.
+   * > You can call the [DescribeApisecSlsLogStores](https://help.aliyun.com/document_detail/2932935.html) operation to query the available Logstores.
    * 
    * This parameter is required.
    * 
@@ -57,7 +57,7 @@ export class ModifyApisecLogDeliveryRequest extends $dara.Model {
    * @remarks
    * The name of the SLS project.
    * 
-   * > You can call the [DescribeApisecSlsProjects](https://help.aliyun.com/document_detail/2932936.html) operation to query available projects.
+   * > You can call the [DescribeApisecSlsProjects](https://help.aliyun.com/document_detail/2932936.html) operation to query the available projects.
    * 
    * This parameter is required.
    * 
@@ -67,11 +67,11 @@ export class ModifyApisecLogDeliveryRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The region where the WAF instance is deployed. Valid values:
+   * The region where the WAF instance resides. Valid values:
    * 
-   * - **cn-hangzhou**: the Chinese mainland.
+   * - **cn-hangzhou**: the Chinese mainland
    * 
-   * - **ap-southeast-1**: outside the Chinese mainland.
+   * - **ap-southeast-1**: outside the Chinese mainland
    * 
    * @example
    * cn-hangzhou

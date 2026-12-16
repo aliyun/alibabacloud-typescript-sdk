@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateLogDeliveryConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The content of the log delivery configuration. The content is a JSON string constructed from a series of parameters.
+   * The content of the log delivery configuration, which is a JSON string constructed from a series of parameters.
    * 
-   * > The specific parameters vary based on the specified **log delivery configuration type** (**DeliveryType**). For more information, see **Parameter descriptions for log delivery configuration content**.
+   * > The specific parameters vary based on the specified **log delivery configuration type** (**DeliveryType**). For more information, see **Parameter description of log delivery configuration content**.
    * 
    * This parameter is required.
    * 
@@ -38,8 +38,8 @@ export class CreateLogDeliveryConfigRequest extends $dara.Model {
    * @remarks
    * The type of the log delivery configuration. Valid values:
    * 
-   * - **syslog**: delivers logs to a syslog service.
-   * - **kafka**: delivers logs to a Kafka service.
+   * - **syslog**: Forwards logs to a syslog service.
+   * - **kafka**: Forwards logs to a Kafka service.
    * 
    * This parameter is required.
    * 
@@ -51,7 +51,7 @@ export class CreateLogDeliveryConfigRequest extends $dara.Model {
    * @remarks
    * The ID of the WAF instance.
    * 
-   * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
+   * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
    * 
    * This parameter is required.
    * 

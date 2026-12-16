@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSM2CertRequest extends $dara.Model {
   /**
    * @remarks
-   * The certificate name.
+   * The name of the certificate.
    * 
    * @example
    * test-sm2
@@ -13,7 +13,7 @@ export class CreateSM2CertRequest extends $dara.Model {
   certName?: string;
   /**
    * @remarks
-   * The content of the ShangMi certificate.
+   * The content of the SM encryption certificate.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -23,7 +23,7 @@ export class CreateSM2CertRequest extends $dara.Model {
   encryptCertificate?: string;
   /**
    * @remarks
-   * The content of the private key for the ShangMi certificate.
+   * The private key content of the SM encryption certificate.
    * 
    * @example
    * -----BEGIN PRIVATE KEY-----
@@ -65,7 +65,7 @@ export class CreateSM2CertRequest extends $dara.Model {
   resourceManagerResourceGroupId?: string;
   /**
    * @remarks
-   * The content of the signing certificate for the ShangMi certificate.
+   * The content of the SM signing certificate.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -75,7 +75,7 @@ export class CreateSM2CertRequest extends $dara.Model {
   signCertificate?: string;
   /**
    * @remarks
-   * The content of the private key for the signing certificate of the ShangMi certificate.
+   * The private key content of the SM signing certificate.
    * 
    * @example
    * -----BEGIN PRIVATE KEY-----

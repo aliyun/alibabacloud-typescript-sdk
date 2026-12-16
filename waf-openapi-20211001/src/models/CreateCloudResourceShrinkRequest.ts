@@ -47,7 +47,7 @@ export class CreateCloudResourceShrinkRequest extends $dara.Model {
    * @remarks
    * The ID of the WAF instance.
    * 
-   * > Call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of your WAF instance.
+   * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
    * 
    * This parameter is required.
    * 
@@ -99,7 +99,7 @@ export class CreateCloudResourceShrinkRequest extends $dara.Model {
   resourceManagerResourceGroupId?: string;
   /**
    * @remarks
-   * The list of tags. A maximum of 20 tags can be specified.
+   * The list of tags. You can add up to 20 tags.
    */
   tag?: CreateCloudResourceShrinkRequestTag[];
   static names(): { [key: string]: string } {

@@ -7,7 +7,7 @@ export class CreateMemberAccountsRequest extends $dara.Model {
    * @remarks
    * Instance ID of the WAF instance.
    * 
-   * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of your current WAF instance.
+   * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to view instance ID of your WAF instance.
    * 
    * This parameter is required.
    * 
@@ -17,14 +17,14 @@ export class CreateMemberAccountsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The list of WAF member account IDs to manage. You can add up to 10 member accounts at a time.
+   * The IDs of the WAF member accounts to be managed. You can add up to 10 member accounts at a time.
    * 
    * This parameter is required.
    */
   memberAccountIds?: string[];
   /**
    * @remarks
-   * The region where the WAF instance is deployed. Valid values:
+   * The region where the WAF instance resides. Valid values:
    * 
    * - **cn-hangzhou**: the Chinese mainland.
    * 
@@ -44,7 +44,7 @@ export class CreateMemberAccountsRequest extends $dara.Model {
   resourceManagerResourceGroupId?: string;
   /**
    * @remarks
-   * The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
+   * The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
    * 
    * @example
    * 1.1.X.X

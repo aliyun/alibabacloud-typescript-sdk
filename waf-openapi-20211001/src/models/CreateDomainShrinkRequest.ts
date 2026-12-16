@@ -61,7 +61,7 @@ export class CreateDomainShrinkRequest extends $dara.Model {
   accessType?: string;
   /**
    * @remarks
-   * The name of the domain name.
+   * The domain name.
    * 
    * This parameter is required.
    * 
@@ -118,7 +118,7 @@ export class CreateDomainShrinkRequest extends $dara.Model {
   resourceManagerResourceGroupId?: string;
   /**
    * @remarks
-   * The list of tags. A maximum of 20 tags are supported.
+   * The list of tags. You can specify up to 20 tags.
    */
   tag?: CreateDomainShrinkRequestTag[];
   static names(): { [key: string]: string } {

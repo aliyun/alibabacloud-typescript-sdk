@@ -11,7 +11,7 @@ export class DescribeMemberAccountsRequest extends $dara.Model {
    * 
    * - **disabled**: The member account is not managed.
    * 
-   * - **disabling**: The member account is being removed.
+   * - **disabling**: The member account is being deleted.
    * 
    * @example
    * enabled
@@ -31,7 +31,7 @@ export class DescribeMemberAccountsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The region where the WAF instance is deployed. Valid values:
+   * The region where the WAF instance resides. Valid values:
    * 
    * - **cn-hangzhou**: the Chinese mainland.
    * 
@@ -51,7 +51,7 @@ export class DescribeMemberAccountsRequest extends $dara.Model {
   resourceManagerResourceGroupId?: string;
   /**
    * @remarks
-   * The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
+   * The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the IP address.
    * 
    * @example
    * 0.0.XX.XX

@@ -5,23 +5,30 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyUserWafLogStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The name of the Logstore in Simple Log Service (SLS).
+   * The name of the Logstore in Simple Log Service.
    * 
    * @example
    * wafng-logstore
    */
   logStoreName?: string;
   /**
+   * @example
+   * wafng-project-xxxxxxx-cn-hangzhou
+   */
+  project?: string;
+  /**
    * @remarks
-   * Indicates whether the Simple Log Service project is created.
+   * **[Deprecated]** This field is deprecated.
    * 
    * @example
    * false
+   * 
+   * @deprecated
    */
   projectName?: boolean;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * D7861F61-5B61-****-A47C-6B19160*****
@@ -30,6 +37,7 @@ export class ModifyUserWafLogStatusResponseBody extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       logStoreName: 'LogStoreName',
+      project: 'Project',
       projectName: 'ProjectName',
       requestId: 'RequestId',
     };
@@ -38,6 +46,7 @@ export class ModifyUserWafLogStatusResponseBody extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       logStoreName: 'string',
+      project: 'string',
       projectName: 'boolean',
       requestId: 'string',
     };

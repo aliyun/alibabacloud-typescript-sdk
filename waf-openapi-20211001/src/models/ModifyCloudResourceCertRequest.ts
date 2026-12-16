@@ -50,7 +50,7 @@ export class ModifyCloudResourceCertRequest extends $dara.Model {
   /**
    * @remarks
    * The list of certificates.
-   * > You must enter all certificate IDs, including the default certificate ID and all extension certificate IDs. After you submit the request, WAF compares the submitted certificate IDs with the existing ones. WAF adds the new certificate IDs and deletes the missing ones. Services associated with the deleted certificates may be affected.
+   * > You must enter all certificate IDs, including the default certificate ID and all extension certificate IDs. After you submit the request, WAF compares the submitted certificate IDs with the existing ones. WAF adds the new certificate IDs and deletes the missing ones. If a certificate ID is deleted, the related services may be affected.
    * 
    * This parameter is required.
    */
@@ -68,6 +68,7 @@ export class ModifyCloudResourceCertRequest extends $dara.Model {
   /**
    * @remarks
    * Instance ID of the WAF instance.
+   * 
    * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the WAF instance.
    * 
    * This parameter is required.
