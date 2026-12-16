@@ -169,7 +169,9 @@ class ListServiceEndpointsResponseBodyItemsElasticityPolicy extends $dara.Model 
             dynamicPolicy: 'dynamicPolicy',
             enabled: 'enabled',
             maxSandboxCount: 'maxSandboxCount',
+            minIdleSessions: 'minIdleSessions',
             minSandboxCount: 'minSandboxCount',
+            scalingMode: 'scalingMode',
         };
     }
     static types() {
@@ -177,7 +179,9 @@ class ListServiceEndpointsResponseBodyItemsElasticityPolicy extends $dara.Model 
             dynamicPolicy: ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicy,
             enabled: 'boolean',
             maxSandboxCount: 'number',
+            minIdleSessions: 'number',
             minSandboxCount: 'number',
+            scalingMode: 'string',
         };
     }
     validate() {

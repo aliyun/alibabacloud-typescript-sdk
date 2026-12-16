@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetServiceEndpointResponseBody = exports.GetServiceEndpointResponseBodyData = exports.GetServiceEndpointResponseBodyDataTarget = exports.GetServiceEndpointResponseBodyDataElasticityPolicy = exports.GetServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicy = exports.GetServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyPolicies = exports.GetServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyPoliciesTimePoints = exports.GetServiceEndpointResponseBodyDataEffectiveCapacity = exports.GetServiceEndpointResponseBodyDataAuthentication = exports.GetServiceEndpointResponseBodyDataAccessUrls = void 0;
+exports.GetServiceEndpointResponseBody = exports.GetServiceEndpointResponseBodyData = exports.GetServiceEndpointResponseBodyDataTarget = exports.GetServiceEndpointResponseBodyDataSessionCapacity = exports.GetServiceEndpointResponseBodyDataElasticityPolicy = exports.GetServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicy = exports.GetServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyPolicies = exports.GetServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyPoliciesTimePoints = exports.GetServiceEndpointResponseBodyDataEffectiveCapacity = exports.GetServiceEndpointResponseBodyDataAuthentication = exports.GetServiceEndpointResponseBodyDataAccessUrls = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class GetServiceEndpointResponseBodyDataAccessUrls extends $dara.Model {
@@ -190,7 +190,9 @@ class GetServiceEndpointResponseBodyDataElasticityPolicy extends $dara.Model {
             dynamicPolicy: 'dynamicPolicy',
             enabled: 'enabled',
             maxSandboxCount: 'maxSandboxCount',
+            minIdleSessions: 'minIdleSessions',
             minSandboxCount: 'minSandboxCount',
+            scalingMode: 'scalingMode',
         };
     }
     static types() {
@@ -198,7 +200,9 @@ class GetServiceEndpointResponseBodyDataElasticityPolicy extends $dara.Model {
             dynamicPolicy: GetServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicy,
             enabled: 'boolean',
             maxSandboxCount: 'number',
+            minIdleSessions: 'number',
             minSandboxCount: 'number',
+            scalingMode: 'string',
         };
     }
     validate() {
@@ -212,6 +216,31 @@ class GetServiceEndpointResponseBodyDataElasticityPolicy extends $dara.Model {
     }
 }
 exports.GetServiceEndpointResponseBodyDataElasticityPolicy = GetServiceEndpointResponseBodyDataElasticityPolicy;
+class GetServiceEndpointResponseBodyDataSessionCapacity extends $dara.Model {
+    static names() {
+        return {
+            currentInstances: 'currentInstances',
+            idleSessionSlots: 'idleSessionSlots',
+            provisioningInstances: 'provisioningInstances',
+            readyInstances: 'readyInstances',
+        };
+    }
+    static types() {
+        return {
+            currentInstances: 'number',
+            idleSessionSlots: 'number',
+            provisioningInstances: 'number',
+            readyInstances: 'number',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.GetServiceEndpointResponseBodyDataSessionCapacity = GetServiceEndpointResponseBodyDataSessionCapacity;
 class GetServiceEndpointResponseBodyDataTarget extends $dara.Model {
     static names() {
         return {
@@ -254,6 +283,7 @@ class GetServiceEndpointResponseBodyData extends $dara.Model {
             publicAccessEnabled: 'publicAccessEnabled',
             regionId: 'regionId',
             serviceEndpointId: 'serviceEndpointId',
+            sessionCapacity: 'sessionCapacity',
             status: 'status',
             statusReason: 'statusReason',
             supportedProtocols: 'supportedProtocols',
@@ -276,6 +306,7 @@ class GetServiceEndpointResponseBodyData extends $dara.Model {
             publicAccessEnabled: 'boolean',
             regionId: 'string',
             serviceEndpointId: 'string',
+            sessionCapacity: GetServiceEndpointResponseBodyDataSessionCapacity,
             status: 'string',
             statusReason: 'string',
             supportedProtocols: { 'type': 'array', 'itemType': 'string' },
@@ -296,6 +327,9 @@ class GetServiceEndpointResponseBodyData extends $dara.Model {
         }
         if (this.elasticityPolicy && typeof this.elasticityPolicy.validate === 'function') {
             this.elasticityPolicy.validate();
+        }
+        if (this.sessionCapacity && typeof this.sessionCapacity.validate === 'function') {
+            this.sessionCapacity.validate();
         }
         if (Array.isArray(this.supportedProtocols)) {
             $dara.Model.validateArray(this.supportedProtocols);

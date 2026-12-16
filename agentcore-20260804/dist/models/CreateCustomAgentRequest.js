@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CreateCustomAgentRequest = exports.CreateCustomAgentRequestBody = exports.CreateCustomAgentRequestBodyRuntime = exports.CreateCustomAgentRequestBodyRuntimeSessionPolicy = exports.CreateCustomAgentRequestBodyRuntimeHpa = exports.CreateCustomAgentRequestBodyRuntimeCompute = exports.CreateCustomAgentRequestBodyProtocol = exports.CreateCustomAgentRequestBodyProtocolPaths = exports.CreateCustomAgentRequestBodyOssMounts = exports.CreateCustomAgentRequestBodyObservability = exports.CreateCustomAgentRequestBodyNetwork = exports.CreateCustomAgentRequestBodyNetworkAccessVpc = exports.CreateCustomAgentRequestBodyNetworkAccessInternet = exports.CreateCustomAgentRequestBodyLogging = exports.CreateCustomAgentRequestBodyLoggingSls = exports.CreateCustomAgentRequestBodyHealthCheck = exports.CreateCustomAgentRequestBodyEnvironment = exports.CreateCustomAgentRequestBodyEnvironmentVariables = exports.CreateCustomAgentRequestBodyCustomImage = exports.CreateCustomAgentRequestBodyCustomImagePullNetwork = exports.CreateCustomAgentRequestBodyArtifact = exports.CreateCustomAgentRequestBodyArtifactContainer = exports.CreateCustomAgentRequestBodyArtifactCode = exports.CreateCustomAgentRequestBodyAgenticFsMounts = void 0;
+exports.CreateCustomAgentRequest = exports.CreateCustomAgentRequestBody = exports.CreateCustomAgentRequestBodyRuntime = exports.CreateCustomAgentRequestBodyRuntimeSessionPolicy = exports.CreateCustomAgentRequestBodyRuntimeHpa = exports.CreateCustomAgentRequestBodyRuntimeCompute = exports.CreateCustomAgentRequestBodyProtocol = exports.CreateCustomAgentRequestBodyProtocolPaths = exports.CreateCustomAgentRequestBodyOssMounts = exports.CreateCustomAgentRequestBodyObservability = exports.CreateCustomAgentRequestBodyNetwork = exports.CreateCustomAgentRequestBodyNetworkAccessVpc = exports.CreateCustomAgentRequestBodyNetworkAccessInternet = exports.CreateCustomAgentRequestBodyLogging = exports.CreateCustomAgentRequestBodyLoggingSls = exports.CreateCustomAgentRequestBodyHealthCheck = exports.CreateCustomAgentRequestBodyEnvironment = exports.CreateCustomAgentRequestBodyEnvironmentVariables = exports.CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy = exports.CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy = exports.CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies = exports.CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints = exports.CreateCustomAgentRequestBodyCustomImage = exports.CreateCustomAgentRequestBodyCustomImagePullNetwork = exports.CreateCustomAgentRequestBodyArtifact = exports.CreateCustomAgentRequestBodyArtifactContainer = exports.CreateCustomAgentRequestBodyArtifactCode = exports.CreateCustomAgentRequestBodyAgenticFsMounts = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class CreateCustomAgentRequestBodyAgenticFsMounts extends $dara.Model {
@@ -191,6 +191,131 @@ class CreateCustomAgentRequestBodyCustomImage extends $dara.Model {
     }
 }
 exports.CreateCustomAgentRequestBodyCustomImage = CreateCustomAgentRequestBodyCustomImage;
+class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints extends $dara.Model {
+    static names() {
+        return {
+            maxInstances: 'maxInstances',
+            minInstances: 'minInstances',
+            monthDays: 'monthDays',
+            time: 'time',
+            weekdays: 'weekdays',
+        };
+    }
+    static types() {
+        return {
+            maxInstances: 'number',
+            minInstances: 'number',
+            monthDays: { 'type': 'array', 'itemType': 'number' },
+            time: 'string',
+            weekdays: { 'type': 'array', 'itemType': 'number' },
+        };
+    }
+    validate() {
+        if (Array.isArray(this.monthDays)) {
+            $dara.Model.validateArray(this.monthDays);
+        }
+        if (Array.isArray(this.weekdays)) {
+            $dara.Model.validateArray(this.weekdays);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints = CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints;
+class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies extends $dara.Model {
+    static names() {
+        return {
+            endTime: 'endTime',
+            id: 'id',
+            priority: 'priority',
+            repeat: 'repeat',
+            startTime: 'startTime',
+            timePoints: 'timePoints',
+            timeZone: 'timeZone',
+            validity: 'validity',
+        };
+    }
+    static types() {
+        return {
+            endTime: 'string',
+            id: 'string',
+            priority: 'number',
+            repeat: 'string',
+            startTime: 'string',
+            timePoints: { 'type': 'array', 'itemType': CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints },
+            timeZone: 'string',
+            validity: 'string',
+        };
+    }
+    validate() {
+        if (Array.isArray(this.timePoints)) {
+            $dara.Model.validateArray(this.timePoints);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies = CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies;
+class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy extends $dara.Model {
+    static names() {
+        return {
+            enabled: 'enabled',
+            policies: 'policies',
+        };
+    }
+    static types() {
+        return {
+            enabled: 'boolean',
+            policies: { 'type': 'array', 'itemType': CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies },
+        };
+    }
+    validate() {
+        if (Array.isArray(this.policies)) {
+            $dara.Model.validateArray(this.policies);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy = CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy;
+class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy extends $dara.Model {
+    static names() {
+        return {
+            dynamicPolicy: 'dynamicPolicy',
+            enabled: 'enabled',
+            maxSandboxCount: 'maxSandboxCount',
+            minIdleSessions: 'minIdleSessions',
+            minSandboxCount: 'minSandboxCount',
+            scalingMode: 'scalingMode',
+        };
+    }
+    static types() {
+        return {
+            dynamicPolicy: CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy,
+            enabled: 'boolean',
+            maxSandboxCount: 'number',
+            minIdleSessions: 'number',
+            minSandboxCount: 'number',
+            scalingMode: 'string',
+        };
+    }
+    validate() {
+        if (this.dynamicPolicy && typeof this.dynamicPolicy.validate === 'function') {
+            this.dynamicPolicy.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy = CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy;
 class CreateCustomAgentRequestBodyEnvironmentVariables extends $dara.Model {
     static names() {
         return {
@@ -572,6 +697,7 @@ class CreateCustomAgentRequestBody extends $dara.Model {
             agenticFsMounts: 'agenticFsMounts',
             artifact: 'artifact',
             customImage: 'customImage',
+            defaultEndpointElasticityPolicy: 'defaultEndpointElasticityPolicy',
             description: 'description',
             environment: 'environment',
             healthCheck: 'healthCheck',
@@ -594,6 +720,7 @@ class CreateCustomAgentRequestBody extends $dara.Model {
             agenticFsMounts: { 'type': 'array', 'itemType': CreateCustomAgentRequestBodyAgenticFsMounts },
             artifact: CreateCustomAgentRequestBodyArtifact,
             customImage: CreateCustomAgentRequestBodyCustomImage,
+            defaultEndpointElasticityPolicy: CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy,
             description: 'string',
             environment: CreateCustomAgentRequestBodyEnvironment,
             healthCheck: CreateCustomAgentRequestBodyHealthCheck,
@@ -618,6 +745,9 @@ class CreateCustomAgentRequestBody extends $dara.Model {
         }
         if (this.customImage && typeof this.customImage.validate === 'function') {
             this.customImage.validate();
+        }
+        if (this.defaultEndpointElasticityPolicy && typeof this.defaultEndpointElasticityPolicy.validate === 'function') {
+            this.defaultEndpointElasticityPolicy.validate();
         }
         if (this.environment && typeof this.environment.validate === 'function') {
             this.environment.validate();

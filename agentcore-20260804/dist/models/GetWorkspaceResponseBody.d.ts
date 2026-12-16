@@ -2,12 +2,28 @@ import * as $dara from '@darabonba/typescript';
 export declare class GetWorkspaceResponseBodyDataNetworkConfigurationVpc extends $dara.Model {
     /**
      * @remarks
+     * The ID of the VPC egress security group.
+     *
+     * @example
+     * sg-bp1234567890
+     */
+    egressSecurityGroupId?: string;
+    /**
+     * @remarks
      * Specifies whether the VPC network is enabled.
      *
      * @example
      * true
      */
     enabled?: boolean;
+    /**
+     * @remarks
+     * The ID of the VPC ingress security group.
+     *
+     * @example
+     * sg-bp1234567890
+     */
+    ingressSecurityGroupId?: string;
     /**
      * @remarks
      * The vSwitch IDs.
@@ -35,7 +51,7 @@ export declare class GetWorkspaceResponseBodyDataNetworkConfigurationVpc extends
 export declare class GetWorkspaceResponseBodyDataNetworkConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The private ingress access switch for the workspace. A value of true indicates that it is enabled, and false indicates that it is disabled. This switch is independent of the enabled field in the user VPC network configuration.
+     * The private ingress access switch for the workspace. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This switch is independent of the enabled field in the user VPC network configuration.
      *
      * @example
      * true
@@ -43,7 +59,7 @@ export declare class GetWorkspaceResponseBodyDataNetworkConfiguration extends $d
     privateIngressEnabled?: boolean;
     /**
      * @remarks
-     * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+     * Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the change failed in the current round. This parameter only controls the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
      *
      * @example
      * true
@@ -59,7 +75,7 @@ export declare class GetWorkspaceResponseBodyDataNetworkConfiguration extends $d
     publicEgressIp?: string;
     /**
      * @remarks
-     * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.
+     * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When this feature is disabled, the public endpoints of all agent endpoints in the workspace are disabled. When this feature is re-enabled, the original public endpoints are restored. INNER_DIRECT and user VPC endpoints are not affected. Collaboration and Element Web endpoints are not controlled by this feature.
      *
      * @example
      * true
@@ -121,7 +137,7 @@ export declare class GetWorkspaceResponseBodyData extends $dara.Model {
     networkConfiguration?: GetWorkspaceResponseBodyDataNetworkConfiguration;
     /**
      * @remarks
-     * The region ID of the workspace.
+     * The ID of the region where the workspace is located.
      *
      * @example
      * cn-hangzhou
@@ -161,7 +177,7 @@ export declare class GetWorkspaceResponseBodyData extends $dara.Model {
     storageType?: string;
     /**
      * @remarks
-     * The tenant ID.
+     * The ID of the tenant to which the workspace belongs.
      *
      * @example
      * tenant-123456

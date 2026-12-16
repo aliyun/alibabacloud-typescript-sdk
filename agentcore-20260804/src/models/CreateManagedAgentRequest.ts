@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
   /**
    * @remarks
-   * The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
+   * The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
    * 
    * @example
    * /mnt/agenticfs/data
@@ -13,7 +13,7 @@ export class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.
+   * The existing non-empty relative directory under the access point. This parameter is required for each mount item and validated by the backend. Root directories, absolute paths, and parent directory segments are not allowed.
    * 
    * @example
    * workspace/data
@@ -21,7 +21,7 @@ export class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.
+   * Specifies whether the mount is read-only. If omitted, the default value is false. This does not represent a RAM role read-only policy.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
   readOnly?: boolean;
   /**
    * @remarks
-   * The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
+   * The domain name of the access point. This parameter is required for each mount item and validated by the backend. It must not include the protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.
    * 
    * @example
    * ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com
@@ -65,7 +65,7 @@ export class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
 export class CreateManagedAgentRequestBodyContextConfigurationBindings extends $dara.Model {
   /**
    * @remarks
-   * The ID of the context resource in the current workspace.
+   * The context resource ID in the current workspace.
    * 
    * @example
    * kb-example
@@ -148,10 +148,300 @@ export class CreateManagedAgentRequestBodyContextConfiguration extends $dara.Mod
   }
 }
 
+export class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints extends $dara.Model {
+  /**
+   * @remarks
+   * The target maximum number of instances.
+   * 
+   * @example
+   * 5
+   */
+  maxInstances?: number;
+  /**
+   * @remarks
+   * The target minimum number of instances.
+   * 
+   * @example
+   * 1
+   */
+  minInstances?: number;
+  /**
+   * @remarks
+   * The day of month list.
+   */
+  monthDays?: number[];
+  /**
+   * @remarks
+   * The trigger time.
+   * 
+   * @example
+   * 09:00:00
+   */
+  time?: string;
+  /**
+   * @remarks
+   * The weekday list.
+   */
+  weekdays?: number[];
+  static names(): { [key: string]: string } {
+    return {
+      maxInstances: 'maxInstances',
+      minInstances: 'minInstances',
+      monthDays: 'monthDays',
+      time: 'time',
+      weekdays: 'weekdays',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      maxInstances: 'number',
+      minInstances: 'number',
+      monthDays: { 'type': 'array', 'itemType': 'number' },
+      time: 'string',
+      weekdays: { 'type': 'array', 'itemType': 'number' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.monthDays)) {
+      $dara.Model.validateArray(this.monthDays);
+    }
+    if(Array.isArray(this.weekdays)) {
+      $dara.Model.validateArray(this.weekdays);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies extends $dara.Model {
+  /**
+   * @remarks
+   * The validity end time.
+   * 
+   * @example
+   * 2026-12-01T00:00:00
+   */
+  endTime?: string;
+  /**
+   * @remarks
+   * The policy identifier.
+   * 
+   * @example
+   * policy-weekday
+   */
+  id?: string;
+  /**
+   * @remarks
+   * The policy priority.
+   * 
+   * @example
+   * 5
+   */
+  priority?: number;
+  /**
+   * @remarks
+   * The repeat cycle.
+   * 
+   * @example
+   * weekly
+   */
+  repeat?: string;
+  /**
+   * @remarks
+   * The validity start time.
+   * 
+   * @example
+   * 2026-11-01T00:00:00
+   */
+  startTime?: string;
+  /**
+   * @remarks
+   * The cycle trigger time points.
+   */
+  timePoints?: CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints[];
+  /**
+   * @remarks
+   * The policy time zone.
+   * 
+   * @example
+   * Asia/Shanghai
+   */
+  timeZone?: string;
+  /**
+   * @remarks
+   * The policy validity period type.
+   * 
+   * @example
+   * range
+   */
+  validity?: string;
+  static names(): { [key: string]: string } {
+    return {
+      endTime: 'endTime',
+      id: 'id',
+      priority: 'priority',
+      repeat: 'repeat',
+      startTime: 'startTime',
+      timePoints: 'timePoints',
+      timeZone: 'timeZone',
+      validity: 'validity',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      endTime: 'string',
+      id: 'string',
+      priority: 'number',
+      repeat: 'string',
+      startTime: 'string',
+      timePoints: { 'type': 'array', 'itemType': CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints },
+      timeZone: 'string',
+      validity: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.timePoints)) {
+      $dara.Model.validateArray(this.timePoints);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to enable the dynamic policy.
+   * 
+   * @example
+   * true
+   */
+  enabled?: boolean;
+  /**
+   * @remarks
+   * The complete dynamic policy list.
+   */
+  policies?: CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies[];
+  static names(): { [key: string]: string } {
+    return {
+      enabled: 'enabled',
+      policies: 'policies',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      enabled: 'boolean',
+      policies: { 'type': 'array', 'itemType': CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.policies)) {
+      $dara.Model.validateArray(this.policies);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The dynamic policy configuration.
+   */
+  dynamicPolicy?: CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy;
+  /**
+   * @remarks
+   * Specifies whether to enable the automatic elasticity mode.
+   * 
+   * @example
+   * true
+   */
+  enabled?: boolean;
+  /**
+   * @remarks
+   * The reserved maximum number of base instances.
+   * 
+   * @example
+   * 5
+   */
+  maxSandboxCount?: number;
+  /**
+   * @remarks
+   * The minimum number of idle sessions.
+   * 
+   * @example
+   * 2
+   */
+  minIdleSessions?: number;
+  /**
+   * @remarks
+   * The reserved minimum number of base instances.
+   * 
+   * @example
+   * 1
+   */
+  minSandboxCount?: number;
+  /**
+   * @remarks
+   * The endpoint elasticity type.
+   * 
+   * @example
+   * SESSION_WATERLINE
+   */
+  scalingMode?: string;
+  static names(): { [key: string]: string } {
+    return {
+      dynamicPolicy: 'dynamicPolicy',
+      enabled: 'enabled',
+      maxSandboxCount: 'maxSandboxCount',
+      minIdleSessions: 'minIdleSessions',
+      minSandboxCount: 'minSandboxCount',
+      scalingMode: 'scalingMode',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      dynamicPolicy: CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy,
+      enabled: 'boolean',
+      maxSandboxCount: 'number',
+      minIdleSessions: 'number',
+      minSandboxCount: 'number',
+      scalingMode: 'string',
+    };
+  }
+
+  validate() {
+    if(this.dynamicPolicy && typeof (this.dynamicPolicy as any).validate === 'function') {
+      (this.dynamicPolicy as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateManagedAgentRequestBodyEnvironmentCredentialReferences extends $dara.Model {
   /**
    * @remarks
-   * The ID of the credential.
+   * The credential ID.
    * 
    * This parameter is required.
    * 
@@ -267,7 +557,7 @@ export class CreateManagedAgentRequestBodyEnvironment extends $dara.Model {
 export class CreateManagedAgentRequestBodyHarnessConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The account key record ID in the qodercli connector. You can query the ID by calling the ListConnectors operation. This parameter does not represent the original key. This parameter can be omitted if only one record exists, but must be specified if multiple records exist. Do not specify this parameter for qwenpaw.
+   * The ID of the account key record in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. If there is only one record, this parameter can be omitted. If there are multiple records, this parameter is required. Do not specify this parameter for qwenpaw.
    * 
    * @example
    * key-example
@@ -312,7 +602,7 @@ export class CreateManagedAgentRequestBodyHarness extends $dara.Model {
   configuration?: CreateManagedAgentRequestBodyHarnessConfiguration;
   /**
    * @remarks
-   * The runtime framework type. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.
+   * The type of the runtime framework. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.
    * 
    * @example
    * qodercli
@@ -347,7 +637,7 @@ export class CreateManagedAgentRequestBodyHarness extends $dara.Model {
 export class CreateManagedAgentRequestBodyHitlAskUser extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.
+   * Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.
    * 
    * @example
    * true
@@ -380,7 +670,7 @@ export class CreateManagedAgentRequestBodyHitlAskUser extends $dara.Model {
 export class CreateManagedAgentRequestBodyHitl extends $dara.Model {
   /**
    * @remarks
-   * The optional agent question configuration. An empty object or null is allowed. The default value of enabled is not automatically populated.
+   * The optional agent question configuration. An empty object or null is allowed. The default value of `enabled` is not automatically populated.
    * 
    * **if can be null:**
    * true
@@ -413,7 +703,7 @@ export class CreateManagedAgentRequestBodyHitl extends $dara.Model {
 export class CreateManagedAgentRequestBodyModelQuota extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. A value of false indicates that the quota is disabled and existing quota rules are deleted.
+   * Specifies whether to enable the token quota. If not specified, the default value is true. If set to false, the quota is disabled and existing quota rules are deleted.
    * 
    * @example
    * true
@@ -421,7 +711,7 @@ export class CreateManagedAgentRequestBodyModelQuota extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.
+   * The type of the quota limit. This parameter is required and validated by the backend when the quota is enabled. Valid value: token.
    * 
    * @example
    * token
@@ -473,7 +763,7 @@ export class CreateManagedAgentRequestBodyModelQuota extends $dara.Model {
 export class CreateManagedAgentRequestBodyModel extends $dara.Model {
   /**
    * @remarks
-   * For qwenpaw, set this parameter to the workspace model connection ID. For qodercli, set this parameter to the available model identifier returned by the ListConnectorModels operation.
+   * For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by ListConnectorModels.
    * 
    * This parameter is required.
    * 
@@ -483,7 +773,7 @@ export class CreateManagedAgentRequestBodyModel extends $dara.Model {
   modelConnectionId?: string;
   /**
    * @remarks
-   * For qwenpaw, set this parameter to the name of the upstream model created under the model connection. This parameter is required. For qodercli, this parameter can be omitted.
+   * For qwenpaw, use the name of the upstream model created under the model connection. This parameter is required for qwenpaw. For qodercli, this parameter can be omitted.
    * 
    * @example
    * qwen-max
@@ -491,7 +781,7 @@ export class CreateManagedAgentRequestBodyModel extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The model token quota configuration. If this parameter is not passed, no quota is configured.
+   * The model token quota configuration. If this parameter is not provided, no quota is configured.
    */
   quota?: CreateManagedAgentRequestBodyModelQuota;
   /**
@@ -535,7 +825,7 @@ export class CreateManagedAgentRequestBodyModel extends $dara.Model {
 export class CreateManagedAgentRequestBodyNetworkAccessInternet extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow access to the Internet.
+   * Specifies whether to allow Internet access.
    * 
    * @example
    * false
@@ -565,7 +855,7 @@ export class CreateManagedAgentRequestBodyNetworkAccessInternet extends $dara.Mo
 export class CreateManagedAgentRequestBodyNetworkAccessVpc extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow access to the VPC.
+   * Specifies whether to allow VPC access.
    * 
    * @example
    * true
@@ -643,7 +933,7 @@ export class CreateManagedAgentRequestBodyOssMounts extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
+   * The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
    * 
    * @example
    * /mnt/oss/datasets
@@ -659,7 +949,7 @@ export class CreateManagedAgentRequestBodyOssMounts extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * Specifies whether the mount is read-only. Default value: false.
+   * Specifies whether to mount the directory as read-only. Default value: false.
    */
   readOnly?: boolean;
   static names(): { [key: string]: string } {
@@ -742,7 +1032,7 @@ export class CreateManagedAgentRequestBodyPromptVariables extends $dara.Model {
 export class CreateManagedAgentRequestBodyRuntimeCompute extends $dara.Model {
   /**
    * @remarks
-   * The compute specifications.
+   * The compute specification.
    * 
    * This parameter is required.
    * 
@@ -849,7 +1139,7 @@ export class CreateManagedAgentRequestBodyRuntimeSessionPolicy extends $dara.Mod
   headerName?: string;
   /**
    * @remarks
-   * The type of the session policy.
+   * The session policy type.
    * 
    * This parameter is required.
    * 
@@ -890,7 +1180,7 @@ export class CreateManagedAgentRequestBodyRuntime extends $dara.Model {
   compute?: CreateManagedAgentRequestBodyRuntimeCompute;
   /**
    * @remarks
-   * The elastic scaling and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.
+   * The elasticity and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa or omit the entire runtime.
    */
   hpa?: CreateManagedAgentRequestBodyRuntimeHpa;
   /**
@@ -937,7 +1227,7 @@ export class CreateManagedAgentRequestBodyRuntime extends $dara.Model {
 export class CreateManagedAgentRequestBodySkillsVersionSelector extends $dara.Model {
   /**
    * @remarks
-   * The type of the version selector.
+   * The type of the version selector. Valid values: LABEL (select by tag) and VERSION (select by specific version).
    * 
    * @example
    * LABEL
@@ -945,7 +1235,7 @@ export class CreateManagedAgentRequestBodySkillsVersionSelector extends $dara.Mo
   type?: string;
   /**
    * @remarks
-   * The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+   * The value of the selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
    * 
    * @example
    * latest
@@ -987,7 +1277,7 @@ export class CreateManagedAgentRequestBodySkills extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The source type of the skill.
+   * The source type of the skill. Valid values: REFERENCE (references the AI Registry) and STATIC (statically provided with the package).
    * 
    * @example
    * REFERENCE
@@ -995,7 +1285,7 @@ export class CreateManagedAgentRequestBodySkills extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The skill version field for backward compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.
+   * The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this parameter in combination with sourceType.
    * 
    * @example
    * 1.0.0
@@ -1133,7 +1423,7 @@ export class CreateManagedAgentRequestBodySubAgents extends $dara.Model {
 export class CreateManagedAgentRequestBodyTemplateAiRegistry extends $dara.Model {
   /**
    * @remarks
-   * The name of the template in the AI Registry.
+   * The name of the template in the AI registry.
    * 
    * This parameter is required.
    * 
@@ -1143,7 +1433,7 @@ export class CreateManagedAgentRequestBodyTemplateAiRegistry extends $dara.Model
   name?: string;
   /**
    * @remarks
-   * The version of the template in the AI Registry.
+   * The version of the template in the AI registry.
    * 
    * @example
    * 1.0.0
@@ -1175,7 +1465,7 @@ export class CreateManagedAgentRequestBodyTemplateAiRegistry extends $dara.Model
 export class CreateManagedAgentRequestBodyTemplate extends $dara.Model {
   /**
    * @remarks
-   * The AI Registry template configuration.
+   * The AI registry template configuration.
    */
   aiRegistry?: CreateManagedAgentRequestBodyTemplateAiRegistry;
   static names(): { [key: string]: string } {
@@ -1265,7 +1555,7 @@ export class CreateManagedAgentRequestBody extends $dara.Model {
   accessScope?: string;
   /**
    * @remarks
-   * The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in an access point to the agent runtime instance. This is the list of AgenticFS directory mounts. The total number of AgenticFS mounts and ossMounts cannot exceed 10. If this parameter is omitted or set to [] during creation, no mounts are configured. If this parameter is omitted during an update, the existing mounts are retained. If this parameter is set to [], the mounts are cleared. Null is not accepted.
+   * The NAS storage mount configuration. Currently supports the AgenticFS type, which is used to mount file directories from access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of AgenticFS and OSS mounts cannot exceed 10. If omitted or set to [] during creation, no mounts are configured. If omitted during an update, the existing mounts are retained. If set to [] during an update, the mounts are cleared. Null is not accepted.
    */
   agenticFsMounts?: CreateManagedAgentRequestBodyAgenticFsMounts[];
   /**
@@ -1276,6 +1566,11 @@ export class CreateManagedAgentRequestBody extends $dara.Model {
    * false
    */
   contextConfiguration?: CreateManagedAgentRequestBodyContextConfiguration;
+  /**
+   * @remarks
+   * The initial elastic policy of the default endpoint.
+   */
+  defaultEndpointElasticityPolicy?: CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy;
   /**
    * @remarks
    * The description of the managed Harness agent.
@@ -1291,12 +1586,12 @@ export class CreateManagedAgentRequestBody extends $dara.Model {
   environment?: CreateManagedAgentRequestBodyEnvironment;
   /**
    * @remarks
-   * The runtime framework object. If this parameter is omitted, qwenpaw is used by default. Valid values: qwenpaw and qodercli. The type cannot be changed after creation.
+   * The runtime framework object. If omitted, the default value is qwenpaw. Supported values are qwenpaw and qodercli. The type cannot be changed after creation.
    */
   harness?: CreateManagedAgentRequestBodyHarness;
   /**
    * @remarks
-   * The optional human-in-the-loop (HITL) configuration. You can set hitl.askUser.enabled to specify whether to allow the agent to ask questions. Valid values: true and false. If hitl is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.
+   * The optional human-in-the-loop (HITL) configuration. You can set `hitl.askUser.enabled` to specify whether to allow the agent to ask questions. Valid values: true and false. If `hitl` is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.
    * 
    * **if can be null:**
    * true
@@ -1334,7 +1629,7 @@ export class CreateManagedAgentRequestBody extends $dara.Model {
   network?: CreateManagedAgentRequestBodyNetwork;
   /**
    * @remarks
-   * The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. Updates replace the entire list. Pass an empty array [] to clear the list.
+   * The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass an empty array [] to clear the list.
    */
   ossMounts?: CreateManagedAgentRequestBodyOssMounts[];
   /**
@@ -1375,6 +1670,7 @@ export class CreateManagedAgentRequestBody extends $dara.Model {
       accessScope: 'accessScope',
       agenticFsMounts: 'agenticFsMounts',
       contextConfiguration: 'contextConfiguration',
+      defaultEndpointElasticityPolicy: 'defaultEndpointElasticityPolicy',
       description: 'description',
       environment: 'environment',
       harness: 'harness',
@@ -1399,6 +1695,7 @@ export class CreateManagedAgentRequestBody extends $dara.Model {
       accessScope: 'string',
       agenticFsMounts: { 'type': 'array', 'itemType': CreateManagedAgentRequestBodyAgenticFsMounts },
       contextConfiguration: CreateManagedAgentRequestBodyContextConfiguration,
+      defaultEndpointElasticityPolicy: CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy,
       description: 'string',
       environment: CreateManagedAgentRequestBodyEnvironment,
       harness: CreateManagedAgentRequestBodyHarness,
@@ -1423,6 +1720,9 @@ export class CreateManagedAgentRequestBody extends $dara.Model {
     }
     if(this.contextConfiguration && typeof (this.contextConfiguration as any).validate === 'function') {
       (this.contextConfiguration as any).validate();
+    }
+    if(this.defaultEndpointElasticityPolicy && typeof (this.defaultEndpointElasticityPolicy as any).validate === 'function') {
+      (this.defaultEndpointElasticityPolicy as any).validate();
     }
     if(this.environment && typeof (this.environment as any).validate === 'function') {
       (this.environment as any).validate();
@@ -1476,7 +1776,7 @@ export class CreateManagedAgentRequest extends $dara.Model {
   body?: CreateManagedAgentRequestBody;
   /**
    * @remarks
-   * The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.
+   * The reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or restoring original acceptance results based on this identifier.
    * 
    * @example
    * client-token-1

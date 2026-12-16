@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateServiceEndpointResponseBodyDataAccessUrls extends $dara.Model {
   /**
    * @remarks
-   * The access URL type. Valid values: INTERNET and VPC.
+   * The type of the access URL. Valid values:
+   * - INTERNET
+   * - VPC
    * 
    * @example
    * INTERNET
@@ -13,7 +15,10 @@ export class UpdateServiceEndpointResponseBodyDataAccessUrls extends $dara.Model
   accessType?: string;
   /**
    * @remarks
-   * The access URL status. Valid values: CREATING, READY, and DEGRADED.
+   * The status of the access URL. Valid values:
+   * - CREATING
+   * - READY
+   * - DEGRADED
    * 
    * @example
    * READY
@@ -67,7 +72,7 @@ export class UpdateServiceEndpointResponseBodyDataAuthentication extends $dara.M
    * @remarks
    * The authentication method. Valid values:
    * - NONE: No authentication is required.
-   * - API_KEY: Authentication is performed by passing an API key in the x-api-key request header.
+   * - API_KEY: Authentication is performed by passing the API key in the x-api-key request header.
    * 
    * @example
    * API_KEY
@@ -105,7 +110,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyP
   maxInstances?: number;
   /**
    * @remarks
-   * The target minimum number of instances. This field is required. Valid values: 0 to 100. The value cannot be greater than maxInstances in the same item.
+   * The target minimum number of instances. This field is required. Valid values: 0 to 100. The value must not be greater than maxInstances in the same item.
    * 
    * @example
    * 1
@@ -113,7 +118,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyP
   minInstances?: number;
   /**
    * @remarks
-   * The list of days of the month. This field is required only for each trigger point of monthly. It cannot be empty and must be deduplicated. Valid values: integers from 1 to 31. Each row is selected independently. If a date does not exist in a month, it is not triggered and is not postponed to the end of the month. This field must be omitted for other cycles.
+   * The list of days of the month. This field is required only for each trigger point of monthly. It must not be empty and must be deduplicated. Valid values: integers from 1 to 31. Each row is selected independently. Dates that do not exist in the month do not trigger and are not postponed to the end of the month. This field must be omitted for other cycles.
    */
   monthDays?: number[];
   /**
@@ -126,7 +131,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyP
   time?: string;
   /**
    * @remarks
-   * The list of days of the week. This field is required only for each trigger point of weekly. It cannot be empty and must be deduplicated. Valid values: integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. This field must be omitted for other cycles.
+   * The list of days of the week. This field is required only for each trigger point of weekly. It must not be empty and must be deduplicated. Valid values: integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. This field must be omitted for other cycles.
    */
   weekdays?: number[];
   static names(): { [key: string]: string } {
@@ -167,7 +172,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyP
 export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyPolicies extends $dara.Model {
   /**
    * @remarks
-   * The validity end time. This field is required only when validity is set to range. The format is the same as startTime, the seconds are fixed at 00, and it must be later than startTime. The interval does not include the end time. If validity is set to forever, the start and end times must be omitted. Valid dates and cross-field constraints are validated by the console.
+   * The validity period end time. This field is required only when validity is set to range. The format is the same as startTime, the seconds are fixed at 00, and it must be later than startTime. The interval does not include the end time. Start and end times must be omitted for forever. Valid dates and cross-field constraints are verified by the console.
    * 
    * @example
    * 2026-12-01T00:00:00
@@ -183,10 +188,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyP
   id?: string;
   /**
    * @remarks
-   * The policy priority. This field is required. Valid values:
-   * - 5: Normal.
-   * - 10: High.
-   * The default selection for a new policy is Normal. You must explicitly carry this value during submission, and no API default value is set. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies cannot overlap. End-to-end connection is allowed, and long-term high-priority policies can overlap with other high-priority policies. When disabled, overlapping drafts can be saved, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. priority must be explicitly provided.
+   * The policy priority. This field is required. Valid values: 5 for regular priority and 10 for high priority. The default selection for a new policy is regular. You must explicitly carry it during submission, and no API default value is set. When the final dynamicPolicy.enabled is set to true, the validity periods of high-priority policies must not overlap. End-to-end connection is allowed, and long-term high priority can overlap with other high priorities. When disabled, overlapping drafts can be saved, and the final configuration is verified when re-enabled. The validity of other fields and trigger conflicts within the policy are always verified. priority must be explicitly provided.
    * 
    * @example
    * 5
@@ -194,11 +196,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyP
   priority?: number;
   /**
    * @remarks
-   * The repeat cycle. This field is required. Valid values:
-   * - daily: Every day.
-   * - weekly: Every week.
-   * - monthly: Every month.
-   * Only submit the fields corresponding to the specified cycle.
+   * The repeat cycle. This field is required. Valid values: daily, weekly, and monthly. Submit only the fields corresponding to the specified cycle.
    * 
    * @example
    * weekly
@@ -206,7 +204,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyP
   repeat?: string;
   /**
    * @remarks
-   * The validity start time. This field is required only when validity is set to range. Format: YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset, and the seconds are fixed at 00. The interval includes the start time. Editing retains the existing past start time and does not reject updates or retries because it is earlier than the current time.
+   * The validity period start time. This field is required only when validity is set to range. Format: YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset, and the seconds are fixed at 00. The interval includes the start time. Editing retains the existing past start time and does not reject updates or retries because it is earlier than the current time.
    * 
    * @example
    * 2026-11-01T00:00:00
@@ -214,7 +212,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyP
   startTime?: string;
   /**
    * @remarks
-   * The periodic trigger time points. This field is required and cannot be empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, identical time values for daily conflict. For weekly and monthly, conflicts occur only when the time values are identical and the date sets intersect. This is validated by the console.
+   * The cycle trigger time points. This field is required and must not be empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, daily conflicts occur when the time is the same. weekly and monthly conflicts occur only when the time is the same and the date sets intersect. This is verified by the console.
    */
   timePoints?: UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyPoliciesTimePoints[];
   /**
@@ -227,10 +225,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyP
   timeZone?: string;
   /**
    * @remarks
-   * The policy validity period type. This field is required. Valid values:
-   * - forever: Long-term validity.
-   * - range: Short-term validity.
-   * After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates exist, the basic values are restored. The saved configuration is not automatically deleted.
+   * The policy validity period type. This field is required. Valid values: forever for long-term validity and range for short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates exist, the basic values are restored, and the saved configurations are not automatically deleted.
    * 
    * @example
    * range
@@ -277,7 +272,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyP
 export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicy extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable the dynamic policy. This field is required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, policies cannot be empty.
+   * Specifies whether to enable the dynamic policy. This field is required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When it is finally enabled, policies must not be empty.
    * 
    * @example
    * true
@@ -285,7 +280,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicy 
   enabled?: boolean;
   /**
    * @remarks
-   * The complete list of dynamic policies. This field is required during creation. If omitted during an update, the original list is retained. If passed, it replaces the entire list and is not merged by ID. To clear the list, you must ensure that the final enabled is false. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not serve as priority.
+   * The complete list of dynamic policies. This field is required during creation. If omitted during an update, the original list is retained. If passed, it replaces the entire list and is not merged by ID. To clear the list, you must ensure that the final enabled is set to false. Each item must be complete. Conditional requirements and cross-field constraints are verified by the server. The display order does not serve as priority.
    */
   policies?: UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyPolicies[];
   static names(): { [key: string]: string } {
@@ -317,12 +312,12 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicy 
 export class UpdateServiceEndpointResponseBodyDataElasticityPolicy extends $dara.Model {
   /**
    * @remarks
-   * The saved dynamic configuration. If the base configuration before the feature release lacks dynamicPolicy, it is supplemented with enabled=false and policies=[].
+   * The saved dynamic configuration. If the base configuration before the requirement goes online lacks the dynamicPolicy parameter, it is supplemented with enabled=false and policies=[].
    */
   dynamicPolicy?: UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicy;
   /**
    * @remarks
-   * Specifies whether to enable the entire automatic elasticity mode. This field is independent of dynamicPolicy.enabled. If omitted during an update, the original value is retained.
+   * Specifies whether to enable the overall auto-elasticity mode. This field is independent of dynamicPolicy.enabled. If omitted during an update, the original value is retained.
    * 
    * @example
    * true
@@ -330,7 +325,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicy extends $dara
   enabled?: boolean;
   /**
    * @remarks
-   * The saved or backfilled base maximum number of instances. The value cannot be less than minSandboxCount. Historical values can exceed 100 and are not truncated when read. The base value is used when dynamic scaling is disabled or no candidates are available.
+   * The saved or backfilled base maximum number of instances. The value cannot be less than minSandboxCount. The historical value may exceed 100 and is not truncated when read. The base value is used when dynamic scaling is disabled or no candidate is available.
    * 
    * @example
    * 5
@@ -338,18 +333,39 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicy extends $dara
   maxSandboxCount?: number;
   /**
    * @remarks
-   * The saved or backfilled base minimum number of instances. The value must be a non-negative integer and cannot be greater than maxSandboxCount. Historical values can exceed 100 and are not truncated when read. A newly written complete configuration must still meet the 0 to 100 range.
+   * The saved target value. The historical default value is backfilled as 0, and the original value is retained when switching to scheduled scaling.
+   * 
+   * @example
+   * 2
+   */
+  minIdleSessions?: number;
+  /**
+   * @remarks
+   * The saved or backfilled base minimum number of instances. The value must be a non-negative integer and cannot be greater than maxSandboxCount. The historical value may exceed 100 and is not truncated when read. A newly written complete configuration must still meet the requirement of 0 to 100.
    * 
    * @example
    * 1
    */
   minSandboxCount?: number;
+  /**
+   * @remarks
+   * The scaling mode. Valid values:
+   * - SESSION_WATERLINE: scales based on the number of idle sessions.
+   * - SCHEDULED: schedules based on timed rules.
+   * For legacy requests, the value is derived based on the dynamicPolicy switch and non-empty rules.
+   * 
+   * @example
+   * SESSION_WATERLINE
+   */
+  scalingMode?: string;
   static names(): { [key: string]: string } {
     return {
       dynamicPolicy: 'dynamicPolicy',
       enabled: 'enabled',
       maxSandboxCount: 'maxSandboxCount',
+      minIdleSessions: 'minIdleSessions',
       minSandboxCount: 'minSandboxCount',
+      scalingMode: 'scalingMode',
     };
   }
 
@@ -358,7 +374,9 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicy extends $dara
       dynamicPolicy: UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicy,
       enabled: 'boolean',
       maxSandboxCount: 'number',
+      minIdleSessions: 'number',
       minSandboxCount: 'number',
+      scalingMode: 'string',
     };
   }
 
@@ -377,7 +395,7 @@ export class UpdateServiceEndpointResponseBodyDataElasticityPolicy extends $dara
 export class UpdateServiceEndpointResponseBodyDataTarget extends $dara.Model {
   /**
    * @remarks
-   * The target agent ID. This parameter is returned when the target type is AGENT_VERSION.
+   * The ID of the target agent. This parameter is returned when the target type is AGENT_VERSION.
    * 
    * @example
    * agent-123456
@@ -385,7 +403,7 @@ export class UpdateServiceEndpointResponseBodyDataTarget extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The target agent version. This parameter is returned when the target type is AGENT_VERSION.
+   * The version number of the target agent. This parameter is returned when the target type is AGENT_VERSION.
    * 
    * @example
    * v1
@@ -393,7 +411,7 @@ export class UpdateServiceEndpointResponseBodyDataTarget extends $dara.Model {
   agentVersion?: string;
   /**
    * @remarks
-   * The collaboration component type. This parameter is returned when the target type is TEAM_COLLABORATION.
+   * The type of the collaboration component. This parameter is returned when the target type is TEAM_COLLABORATION.
    * 
    * @example
    * ELEMENT_WEB
@@ -401,7 +419,7 @@ export class UpdateServiceEndpointResponseBodyDataTarget extends $dara.Model {
   collaborationComponent?: string;
   /**
    * @remarks
-   * The workspace resource binding ID associated with the target collaboration component. This parameter is returned when the target type is TEAM_COLLABORATION.
+   * The ID of the workspace resource binding associated with the target collaboration component. This parameter is returned when the target type is TEAM_COLLABORATION.
    * 
    * @example
    * wrb-123456
@@ -409,7 +427,9 @@ export class UpdateServiceEndpointResponseBodyDataTarget extends $dara.Model {
   resourceBindingId?: string;
   /**
    * @remarks
-   * The target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.
+   * The target type. Valid values:
+   * - AGENT_VERSION
+   * - TEAM_COLLABORATION
    * 
    * @example
    * AGENT_VERSION
@@ -465,7 +485,7 @@ export class UpdateServiceEndpointResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The read-only current number of instances. The Get operation queries RM sandboxPhaseCounts.RUNNING based on the endpoint runtimeKey. The Create and Update operations return null. The value is a non-negative integer. If the statistics are unavailable, null is returned. The value is not replaced by the base upper and lower limits, target quantity, or READY status. Unavailable statistics do not block submission.
+   * Read-only. For Get operations, queries the RM sandboxPhaseCounts.RUNNING value by endpoint runtimeKey. For Create and Update operations, returns null. A non-negative integer. Returns null when statistics are unavailable. The value is not replaced by baseline limits, target counts, or the READY status. Unavailable statistics do not block submission.
    * 
    * @example
    * 2
@@ -476,12 +496,12 @@ export class UpdateServiceEndpointResponseBodyData extends $dara.Model {
   currentInstances?: number;
   /**
    * @remarks
-   * The effective public access setting derived from combining publicAccessEnabled with the workspace-level public access limit. Returns true only when both settings allow public access. This field only indicates the policy target and does not indicate that the public endpoint has been fully provisioned. For the actual status, refer to accessUrls and status.
+   * The result of combining publicAccessEnabled with the workspace public inbound access limit. Returns true when both allow public inbound access. This field only indicates the policy target and does not mean that the public endpoint has been published. For the actual status, refer to accessUrls and status.
    */
   effectivePublicAccessEnabled?: boolean;
   /**
    * @remarks
-   * The configuration used for edit backfill, which is not the currently effective upper and lower limits or the actual number of instances. The Get operation preferentially returns the saved configuration. If no configuration is saved, an endpoint that supports elasticity backfills the base values from the expected runtime frozen configuration or the bound version configuration when the runtime is not yet established. Successful publication is not required. The value is null when the source is temporarily unavailable or no applicable configuration exists, but the status and statusReason are still returned. The Create and Update operations return only the saved configuration, and the value is null if no configuration is saved. The historical base capacity can exceed 100 and is not truncated when read.
+   * The configuration is used for edit backfill and does not represent the currently effective upper and lower limits or the actual number of instances. The Get operation preferentially returns the saved configuration. If no configuration is saved, an endpoint that supports elasticity backfills the base values from the frozen configuration of the expected runtime or the binding version configuration when the runtime is not yet established, without requiring a successful publication. If the source is temporarily unavailable or no applicable configuration exists, the value is null, but the status and statusReason are still returned. The Create and Update operations return only the saved configuration, and the value is null if no configuration is saved. The historical base capacity may exceed 100 and is not truncated when read.
    * 
    * **if can be null:**
    * true
@@ -489,9 +509,9 @@ export class UpdateServiceEndpointResponseBodyData extends $dara.Model {
   elasticityPolicy?: UpdateServiceEndpointResponseBodyDataElasticityPolicy;
   /**
    * @remarks
-   * The service endpoint type. Valid values:
-   * - DEFAULT: The default endpoint created and maintained by the platform.
-   * - NAMED: The named endpoint explicitly created by the user.
+   * The type of the service endpoint. Valid values:
+   * - DEFAULT: the default endpoint created and maintained by the platform.
+   * - NAMED: the named endpoint explicitly created by the user.
    * 
    * @example
    * NAMED
@@ -499,7 +519,7 @@ export class UpdateServiceEndpointResponseBodyData extends $dara.Model {
   endpointType?: string;
   /**
    * @remarks
-   * The service endpoint name. The name must be unique within the workspace and 1 to 128 characters in length.
+   * The name of the service endpoint. The name must be unique within the workspace and be 1 to 128 characters in length.
    * 
    * @example
    * my-agent-endpoint
@@ -507,7 +527,7 @@ export class UpdateServiceEndpointResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The expected public access setting configured by the user on the service endpoint. Returns true for legacy service endpoints that have not been configured. This field only indicates the configuration expectation. For the actual availability of the public endpoint, refer to accessUrls and status.
+   * The expected public inbound access setting configured by the user on the service endpoint. Returns true for legacy service endpoints where this setting was not configured. This field only indicates the configuration expectation. For the actual availability of the public endpoint, refer to accessUrls and status.
    */
   publicAccessEnabled?: boolean;
   /**
@@ -520,7 +540,7 @@ export class UpdateServiceEndpointResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The service endpoint ID.
+   * The ID of the service endpoint.
    * 
    * @example
    * se-123456
@@ -528,7 +548,13 @@ export class UpdateServiceEndpointResponseBodyData extends $dara.Model {
   serviceEndpointId?: string;
   /**
    * @remarks
-   * The service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.
+   * The status of the service endpoint. Valid values:
+   * - CREATING
+   * - READY
+   * - UPDATING
+   * - DEGRADED
+   * - DISABLED
+   * - DELETING
    * 
    * @example
    * READY
@@ -557,7 +583,7 @@ export class UpdateServiceEndpointResponseBodyData extends $dara.Model {
   updatedAt?: string;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the workspace.
    * 
    * @example
    * ws-123456

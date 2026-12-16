@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CompleteProtectedOriginalUploadRequestBody extends $dara.Model {
   /**
    * @remarks
-   * 原件名称及受支持的扩展名。
+   * The name and supported extension of the original document.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CompleteProtectedOriginalUploadRequestBody extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * 完整文件原始字节的 SHA-256，64 位小写十六进制。
+   * The SHA-256 hash of the raw bytes of the complete file, represented as a 64-character lowercase hexadecimal string.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class CompleteProtectedOriginalUploadRequestBody extends $dara.Model {
   fileSha256?: string;
   /**
    * @remarks
-   * 解码后的总字节数，范围为 1 至 52428800。
+   * The total number of bytes after decoding. Valid values: 1 to 52428800.
    * 
    * This parameter is required.
    * 
@@ -61,7 +61,7 @@ export class CompleteProtectedOriginalUploadRequestBody extends $dara.Model {
 export class CompleteProtectedOriginalUploadRequest extends $dara.Model {
   /**
    * @remarks
-   * 使用上传分片时相同的资产 ID、文件大小和校验值。
+   * The original document information. You must use the same asset ID, file size, and checksum as those used when uploading the chunks.
    * 
    * This parameter is required.
    */

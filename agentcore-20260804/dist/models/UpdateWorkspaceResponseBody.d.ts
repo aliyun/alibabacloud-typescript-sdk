@@ -2,12 +2,28 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc extends $dara.Model {
     /**
      * @remarks
+     * The ID of the egress security group for the VPC.
+     *
+     * @example
+     * sg-bp1234567890
+     */
+    egressSecurityGroupId?: string;
+    /**
+     * @remarks
      * Specifies whether to enable VPC networking.
      *
      * @example
      * true
      */
     enabled?: boolean;
+    /**
+     * @remarks
+     * The ID of the ingress security group for the VPC.
+     *
+     * @example
+     * sg-bp1234567890
+     */
+    ingressSecurityGroupId?: string;
     /**
      * @remarks
      * The list of vSwitch IDs.
@@ -35,7 +51,7 @@ export declare class UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc exte
 export declare class UpdateWorkspaceResponseBodyDataNetworkConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The configuration value for the private ingress switch.
+     * The configuration value of the private network ingress switch.
      *
      * @example
      * true
@@ -43,7 +59,7 @@ export declare class UpdateWorkspaceResponseBodyDataNetworkConfiguration extends
     privateIngressEnabled?: boolean;
     /**
      * @remarks
-     * Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls the use of the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+     * Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egresses, or the public network egress of the user VPC.
      *
      * @example
      * true
@@ -51,7 +67,7 @@ export declare class UpdateWorkspaceResponseBodyDataNetworkConfiguration extends
     publicEgressEnabled?: boolean;
     /**
      * @remarks
-     * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+     * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public network ingress for all agent endpoints in the workspace is closed, and the original public network ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
      *
      * @example
      * true
@@ -92,7 +108,7 @@ export declare class UpdateWorkspaceResponseBodyData extends $dara.Model {
     bucketName?: string;
     /**
      * @remarks
-     * The workspace name.
+     * The name of the workspace.
      *
      * @example
      * production-agents-v2
@@ -105,7 +121,7 @@ export declare class UpdateWorkspaceResponseBodyData extends $dara.Model {
     networkConfiguration?: UpdateWorkspaceResponseBodyDataNetworkConfiguration;
     /**
      * @remarks
-     * The ID of the region where the workspace resides.
+     * The ID of the region where the workspace is located.
      *
      * @example
      * cn-hangzhou
@@ -113,7 +129,7 @@ export declare class UpdateWorkspaceResponseBodyData extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
+     * The status of the workspace. Valid values: Initializing, Initialized, Deleting, and Deleted.
      *
      * @example
      * Initialized
@@ -129,7 +145,7 @@ export declare class UpdateWorkspaceResponseBodyData extends $dara.Model {
     storageType?: string;
     /**
      * @remarks
-     * The tenant ID.
+     * The ID of the tenant.
      *
      * @example
      * tenant-123456
@@ -137,7 +153,7 @@ export declare class UpdateWorkspaceResponseBodyData extends $dara.Model {
     tenantId?: string;
     /**
      * @remarks
-     * The ID of the workspace.
+     * The workspace ID.
      *
      * @example
      * ws-123456
@@ -165,7 +181,7 @@ export declare class UpdateWorkspaceResponseBody extends $dara.Model {
     code?: string;
     /**
      * @remarks
-     * The updated workspace details.
+     * The details of the updated workspace.
      */
     data?: UpdateWorkspaceResponseBodyData;
     /**

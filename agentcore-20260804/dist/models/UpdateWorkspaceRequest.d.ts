@@ -2,12 +2,28 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateWorkspaceRequestBodyNetworkConfigurationVpc extends $dara.Model {
     /**
      * @remarks
+     * The updated egress security group ID. If not specified, the current egress security group is retained. If a target security group ID is specified, the egress security group is changed to the specified one. The system verifies that the security group exists and matches the tenant, region, and current VPC of the workspace. Otherwise, InvalidParameter is returned. This parameter only processes egress security group changes for the current VPC. There is no restore-to-default operation for the egress direction.
+     *
+     * @example
+     * sg-bp1234567890
+     */
+    egressSecurityGroupId?: string;
+    /**
+     * @remarks
      * Specifies whether to enable VPC networking.
      *
      * @example
      * true
      */
     enabled?: boolean;
+    /**
+     * @remarks
+     * The updated ingress security group ID. If not specified, the current ingress security group is retained. If a target security group ID is specified, the ingress security group is changed to the specified one. The system verifies that the security group exists and matches the tenant, region, and current VPC of the workspace. Otherwise, InvalidParameter is returned. This parameter only processes ingress security group changes for the current VPC.
+     *
+     * @example
+     * sg-bp1234567890
+     */
+    ingressSecurityGroupId?: string;
     /**
      * @remarks
      * The list of vSwitch IDs. When VPC networking is enabled, the list must contain at least one vSwitch, and all vSwitches must belong to the VPC specified by VpcId.
@@ -35,7 +51,7 @@ export declare class UpdateWorkspaceRequestBodyNetworkConfigurationVpc extends $
 export declare class UpdateWorkspaceRequestBodyNetworkConfiguration extends $dara.Model {
     /**
      * @remarks
-     * Specifies whether to enable private ingress access. A VPC must be bound when this feature is enabled. If this parameter is not specified, the original value is retained.
+     * Specifies whether to enable private network ingress. A VPC must be bound when this feature is enabled. If not specified, the original value is retained.
      *
      * @example
      * true
@@ -43,7 +59,7 @@ export declare class UpdateWorkspaceRequestBodyNetworkConfiguration extends $dar
     privateIngressEnabled?: boolean;
     /**
      * @remarks
-     * Specifies whether to allow public egress access from the platform. If this parameter is not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network switch for agents. Re-enabling this feature does not automatically restore the agent switch. This parameter only controls the use of the platform public egress endpoint for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress endpoints, or the public egress endpoint of the user VPC.
+     * If not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network switch for agents. Re-enabling it does not automatically restore the agent switch. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
      *
      * @example
      * true
@@ -51,7 +67,7 @@ export declare class UpdateWorkspaceRequestBodyNetworkConfiguration extends $dar
     publicEgressEnabled?: boolean;
     /**
      * @remarks
-     * Specifies whether to allow public ingress access. If this parameter is not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled in the same request and takes effect asynchronously through a unified task. After this feature is disabled, the public ingress endpoints of all agent endpoints in the workspace are closed. After this feature is re-enabled, the original public ingress endpoints are restored. INNER_DIRECT and user VPC ingress endpoints are not affected. Collaboration and Element Web ingress endpoints are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled. The network configuration is validated based on the merged result of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can submit only publicIngressEnabled=false without resubmitting the VPC configuration.
+     * If not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled in the same request and takes effect asynchronously through a unified task. When disabled, the public network ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public network ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. When set to false, the workspace VPC must be enabled. Validation is performed based on the merged network configuration of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can submit only publicIngressEnabled=false without resubmitting the VPC configuration.
      *
      * @example
      * true
@@ -101,7 +117,7 @@ export declare class UpdateWorkspaceRequestBody extends $dara.Model {
 export declare class UpdateWorkspaceRequest extends $dara.Model {
     /**
      * @remarks
-     * The ID of the region where the workspace resides.
+     * The region ID of the workspace.
      *
      * @example
      * cn-hangzhou
@@ -114,7 +130,7 @@ export declare class UpdateWorkspaceRequest extends $dara.Model {
     body?: UpdateWorkspaceRequestBody;
     /**
      * @remarks
-     * The client token used to ensure idempotence.
+     * The client idempotency token.
      *
      * @example
      * workspace-update-20260805-001

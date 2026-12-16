@@ -29,14 +29,18 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class CreateWorkspaceResponseBodyDataNetworkConfigurationVpc extends $dara.Model {
     static names() {
         return {
+            egressSecurityGroupId: 'egressSecurityGroupId',
             enabled: 'enabled',
+            ingressSecurityGroupId: 'ingressSecurityGroupId',
             vSwitchIds: 'vSwitchIds',
             vpcId: 'vpcId',
         };
     }
     static types() {
         return {
+            egressSecurityGroupId: 'string',
             enabled: 'boolean',
+            ingressSecurityGroupId: 'string',
             vSwitchIds: { 'type': 'array', 'itemType': 'string' },
             vpcId: 'string',
         };

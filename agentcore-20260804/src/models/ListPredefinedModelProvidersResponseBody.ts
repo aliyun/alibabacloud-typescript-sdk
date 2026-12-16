@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPredefinedModelProvidersResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The default model service endpoint of the provider.
+   * The default model service endpoint for the provider.
    * 
    * @example
    * https://dashscope.aliyuncs.com/compatible-mode/v1
@@ -13,7 +13,7 @@ export class ListPredefinedModelProvidersResponseBodyData extends $dara.Model {
   defaultEndpoint?: string;
   /**
    * @remarks
-   * The default model invocation protocol of the provider.
+   * The default model invocation protocol for the provider.
    * 
    * @example
    * OpenAI/v1
@@ -29,7 +29,7 @@ export class ListPredefinedModelProvidersResponseBodyData extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The model provider type.
+   * The type of the model provider.
    * 
    * @example
    * qwen
@@ -65,7 +65,7 @@ export class ListPredefinedModelProvidersResponseBodyData extends $dara.Model {
 export class ListPredefinedModelProvidersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. The value is SUCCESS if the request is successful.
+   * The business status code. The value is SUCCESS for a successful request.
    * 
    * @example
    * SUCCESS
@@ -78,7 +78,7 @@ export class ListPredefinedModelProvidersResponseBody extends $dara.Model {
   data?: ListPredefinedModelProvidersResponseBodyData[];
   /**
    * @remarks
-   * The HTTP status code. The value is 200 if the request is successful.
+   * The HTTP status code. The value is 200 for a successful request.
    * 
    * @example
    * 200
@@ -86,7 +86,7 @@ export class ListPredefinedModelProvidersResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request processing result message.
+   * The request result message.
    * 
    * @example
    * success

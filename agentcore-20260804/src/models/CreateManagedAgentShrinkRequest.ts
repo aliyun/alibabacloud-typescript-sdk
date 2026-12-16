@@ -10,7 +10,7 @@ export class CreateManagedAgentShrinkRequest extends $dara.Model {
   bodyShrink?: string;
   /**
    * @remarks
-   * The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.
+   * The reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or restoring original acceptance results based on this identifier.
    * 
    * @example
    * client-token-1

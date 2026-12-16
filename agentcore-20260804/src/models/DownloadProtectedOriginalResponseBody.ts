@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DownloadProtectedOriginalResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * 本次读取的资产 ID。
+   * The ID of the asset read in the current request.
    * 
    * @example
    * asset-001
@@ -13,7 +13,7 @@ export class DownloadProtectedOriginalResponseBodyData extends $dara.Model {
   assetId?: string;
   /**
    * @remarks
-   * 原件原始字节的标准 Base64 编码。
+   * The standard Base64 encoding of the raw bytes of the original file.
    * 
    * @example
    * dGVzdA==
@@ -21,7 +21,7 @@ export class DownloadProtectedOriginalResponseBodyData extends $dara.Model {
   contentBase64?: string;
   /**
    * @remarks
-   * 供调用方保存时使用。
+   * The file name to be used by the caller when saving the file.
    * 
    * @example
    * guide.txt
@@ -55,7 +55,7 @@ export class DownloadProtectedOriginalResponseBodyData extends $dara.Model {
 export class DownloadProtectedOriginalResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 请求成功时返回 SUCCESS，失败时返回对应的错误码。
+   * The business status code. SUCCESS is returned if the request succeeds, and the corresponding error code is returned if the request fails.
    * 
    * @example
    * SUCCESS
@@ -63,12 +63,12 @@ export class DownloadProtectedOriginalResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 本次鉴权后解封的字节。原件响应不应被缓存。
+   * The bytes unsealed after the current authentication. The original file response must not be cached.
    */
   data?: DownloadProtectedOriginalResponseBodyData;
   /**
    * @remarks
-   * 本次请求返回的 HTTP 状态码。
+   * The HTTP status code returned for the request.
    * 
    * @example
    * 200
@@ -76,7 +76,7 @@ export class DownloadProtectedOriginalResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * 请求的处理结果。请求失败时，可结合 code 查看原因。
+   * The processing result of the request. If the request fails, you can check the cause by using the code.
    * 
    * @example
    * success
@@ -84,7 +84,7 @@ export class DownloadProtectedOriginalResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 本次请求的唯一标识。排查问题时，请提供此 ID。
+   * The unique identifier of the request. Provide this ID when you troubleshoot issues.
    * 
    * @example
    * A4B61D85-7B55-4CE2-A1AC-117D60F34026
@@ -92,7 +92,7 @@ export class DownloadProtectedOriginalResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * 请求成功时返回 true，失败时返回 false。
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

@@ -2,7 +2,15 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateWorkspaceResponseBodyDataNetworkConfigurationVpc extends $dara.Model {
     /**
      * @remarks
-     * Whether to enable the VPC network.
+     * The ID of the egress security group for the VPC.
+     *
+     * @example
+     * sg-bp1234567890
+     */
+    egressSecurityGroupId?: string;
+    /**
+     * @remarks
+     * Specifies whether to enable the VPC network.
      *
      * @example
      * true
@@ -10,12 +18,20 @@ export declare class CreateWorkspaceResponseBodyDataNetworkConfigurationVpc exte
     enabled?: boolean;
     /**
      * @remarks
+     * The ID of the ingress security group for the VPC.
+     *
+     * @example
+     * sg-bp1234567890
+     */
+    ingressSecurityGroupId?: string;
+    /**
+     * @remarks
      * The list of vSwitch IDs.
      */
     vSwitchIds?: string[];
     /**
      * @remarks
-     * The user VPC ID.
+     * The ID of the user VPC.
      *
      * @example
      * vpc-bp1234567890
@@ -35,7 +51,7 @@ export declare class CreateWorkspaceResponseBodyDataNetworkConfigurationVpc exte
 export declare class CreateWorkspaceResponseBodyDataNetworkConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The configuration value of the private network ingress switch.
+     * The configuration value of the private ingress switch.
      *
      * @example
      * true
@@ -43,7 +59,7 @@ export declare class CreateWorkspaceResponseBodyDataNetworkConfiguration extends
     privateIngressEnabled?: boolean;
     /**
      * @remarks
-     * Returns the target configuration value; Updating indicates that the change is still in progress, and UpdateFailed indicates that the current round of change has failed. Controls only the platform public network egress for the latest version of managed and custom agents; does not control pinned historical versions, model/MCP proxy egress, or the public network egress of the user\"s own VPC.
+     * Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
      *
      * @example
      * true
@@ -51,7 +67,7 @@ export declare class CreateWorkspaceResponseBodyDataNetworkConfiguration extends
     publicEgressEnabled?: boolean;
     /**
      * @remarks
-     * Returns the target configuration value; Updating indicates that the change is in progress, and UpdateFailed indicates that the change has failed. When disabled, all Agent Endpoint public network entries in the workspace are closed, and the original public network entries are restored when re-enabled; INNER_DIRECT and user VPC entries are not affected, and collaboration and Element Web entries are not within the scope of control.
+     * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed, and the original public ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
      *
      * @example
      * true
@@ -59,7 +75,7 @@ export declare class CreateWorkspaceResponseBodyDataNetworkConfiguration extends
     publicIngressEnabled?: boolean;
     /**
      * @remarks
-     * The user VPC network configuration.
+     * The VPC network configuration of the user.
      */
     vpc?: CreateWorkspaceResponseBodyDataNetworkConfigurationVpc;
     static names(): {
@@ -108,7 +124,7 @@ export declare class CreateWorkspaceResponseBodyDataTags extends $dara.Model {
 export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The AI Registry namespace ID. Returned after related resources are bound; may be empty during initialization.
+     * The AI Registry namespace ID. This value is returned after the related resources are bound and may be empty during initialization.
      *
      * @example
      * namespace-0123456789abcdef
@@ -127,7 +143,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     authorizationStatus?: string;
     /**
      * @remarks
-     * The private OSS bucket name.
+     * The name of the private OSS bucket.
      *
      * @example
      * bucket-001
@@ -135,7 +151,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     bucketName?: string;
     /**
      * @remarks
-     * The Cloud Monitor workspace ID. Returned after related resources are bound; may be empty during initialization. When binding to an existing user CMS workspace, returns the CMS workspace name specified in the creation request.
+     * The CloudMonitor workspace ID. This value is returned after the related resources are bound and may be empty during initialization.
      *
      * @example
      * cms-ws-0123456789abcdef
@@ -146,7 +162,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     cmsWorkspaceId?: string;
     /**
      * @remarks
-     * The workspace creation time in ISO-8601 format.
+     * The time when the workspace was created. The time is in the ISO 8601 format.
      *
      * This parameter is required.
      *
@@ -156,7 +172,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     createTime?: string;
     /**
      * @remarks
-     * The workspace name.
+     * The name of the workspace.
      *
      * @example
      * production-agents
@@ -169,7 +185,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     networkConfiguration?: CreateWorkspaceResponseBodyDataNetworkConfiguration;
     /**
      * @remarks
-     * The region ID where the workspace is located.
+     * The ID of the region where the workspace is located.
      *
      * @example
      * cn-hangzhou
@@ -177,7 +193,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The resource group ID to which the workspace belongs. May not yet be returned when the creation request is accepted.
+     * The ID of the resource group to which the workspace belongs. This value may be empty if no resource group is specified.
      *
      * @example
      * rg-acfm1234567890
@@ -196,7 +212,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * Supplementary reason for the current workspace status; used to display the specific reason when initialization fails or authorization is pending. May be empty under normal circumstances.
+     * The supplementary reason for the current status of the workspace. This value is used to display the specific reason when initialization fails or authorization is pending, and may be empty under normal circumstances.
      *
      * @example
      * Waiting for OSS RAM authorization
@@ -207,7 +223,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     statusReason?: string;
     /**
      * @remarks
-     * The workspace storage type.
+     * The storage type of the workspace.
      *
      * @example
      * PRIVATE
@@ -215,14 +231,14 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     storageType?: string;
     /**
      * @remarks
-     * The workspace tag list. Returns an empty array when no tags are set.
+     * The list of tags for the workspace. An empty array is returned if no tags are set.
      *
      * This parameter is required.
      */
     tags?: CreateWorkspaceResponseBodyDataTags[];
     /**
      * @remarks
-     * The tenant ID to which the workspace belongs.
+     * The ID of the tenant to which the workspace belongs.
      *
      * @example
      * tenant-123456
@@ -287,7 +303,7 @@ export declare class CreateWorkspaceResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * Whether the request was successful.
+     * Indicates whether the request is successful.
      *
      * @example
      * true

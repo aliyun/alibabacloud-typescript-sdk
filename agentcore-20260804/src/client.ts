@@ -580,10 +580,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 提交受保护的知识库原件分片
+   * Submits the chunks of a protected original document in a knowledge base.
    * 
    * @remarks
-   * 逐片解密后校验原件大小和 SHA-256，验证通过后才登记资产。可用相同参数重试，提交成功后单独发起加工。
+   * Decrypts each chunk, verifies the original document size and SHA-256 hash, and registers the asset only after successful verification. You can retry with the same parameters. After a successful submission, initiate processing separately.
    * 
    * @param tmpReq - CompleteProtectedOriginalUploadRequest
    * @param headers - map
@@ -622,10 +622,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 提交受保护的知识库原件分片
+   * Submits the chunks of a protected original document in a knowledge base.
    * 
    * @remarks
-   * 逐片解密后校验原件大小和 SHA-256，验证通过后才登记资产。可用相同参数重试，提交成功后单独发起加工。
+   * Decrypts each chunk, verifies the original document size and SHA-256 hash, and registers the asset only after successful verification. You can retry with the same parameters. After a successful submission, initiate processing separately.
    * 
    * @param request - CompleteProtectedOriginalUploadRequest
    * @returns CompleteProtectedOriginalUploadResponse
@@ -1218,26 +1218,26 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.
+   * Creates a custom code or image agent in a specified workspace, supporting code package, ACR image, and custom image deployments, and executes the deployment asynchronously.
    * 
    * @remarks
    * Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the "Custom Code / Image" creation method in the console.
    * ### Preparations
-   * Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access user cloud resources.
+   * Prepare a writable workspace and submit `name`, `roleArn`, `artifact`, and `runtime`. In `runtime`, specify both `compute` and `sessionPolicy`. `roleArn` is the RAM role used by the agent to access user cloud resources.
    * ### Select a deployment method
    * | Deployment method | Required configuration |
    * | --- | --- |
-   * | ACR image | artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container. |
-   * | Custom image | artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required. |
-   * | Code package | artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code. |
-   * artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If this parameter is omitted, the default startup method of the image is used.
+   * | ACR image | `artifact.port`, and `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. |
+   * | Custom image | `artifact.port`, `artifact.container.type=custom`, and the complete `customImage`. The `clientToken` query parameter is required. |
+   * | Code package | `artifact.port`, and `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. |
+   * `artifact.code` and `artifact.container` are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using `artifact.container.entrypoint`. If omitted, the default startup method of the image is used.
    * ### Code package
-   * - ZIP and TAR.GZ formats are supported. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.
-   * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the active languageRuntime values.
-   * - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file directly based on the upload method, URL, and request headers in the response, and then commit sourceUri.
-   * - sourceUri supports oss:// or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
+   * - Supports ZIP and TAR.GZ formats. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.
+   * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the active `languageRuntime` values.
+   * - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file directly based on the upload method, URL, and request headers in the response, and then commit `sourceUri`.
+   * - `sourceUri` supports `oss://` or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must grant read permissions to the workspace role. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
    * - Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
-   * - entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
+   * - `entrypoint` is the startup command executed in the `/code` folder, such as `python main.py`. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
    * Sample request body for a code package (the runtime environment is subject to the query result):
    * ```json
    * {
@@ -1262,31 +1262,31 @@ export default class Client extends OpenApi {
    * }
    * ```
    * ### Custom image
-   * Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
+   * Specify the complete image address in `customImage.image`. Tags or digests are supported. Do not include protocols or user information. Configure the image pull network separately in `customImage.pullNetwork`:
    * | Pull method | Configuration |
    * | --- | --- |
-   * | Public network | type=public. Do not specify VPC fields. |
-   * | VPC | type=vpc. Specify vpcId, vSwitchId, and securityGroupId. |
-   * If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
-   * useImageCache=true applies only to ACR images. For custom images and code packages, set this parameter to false or omit it.
+   * | Internet | `type=public`. Do not specify VPC fields. |
+   * | VPC | `type=vpc`. Specify `vpcId`, `vSwitchId`, and `securityGroupId`. |
+   * If repository authentication is required, provide both `customImage.username` and `customImage.password`. For anonymous access, omit both. The response does not return the password. The image pull network and the agent runtime network are configured separately.
+   * `useImageCache=true` applies only to ACR images. For custom images and code packages, set this field to `false` or omit it.
    * ### Runtime configuration
-   * Omitted fields in runtime.hpa use the following default values:
+   * Omitted fields in `runtime.hpa` use the following default values:
    * | Field | Default value | Valid values and description |
    * | --- | --- | --- |
-   * | enabled | false | Specifies whether to enable elastic scaling. |
-   * | minSandboxCount | 1 | The minimum number of instances. Valid values: 0 to 100. |
-   * | maxSandboxCount | 10 | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
-   * | maxConcurrentSessionsPerSandbox | 20 | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
-   * | sessionTtlSeconds | 600 | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
-   * If sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
-   * If network is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding enabled field.
-   * The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath must be an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overwrites.
-   * File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to complete the access point authorization first.
-   * The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path must be an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.
-   * Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no configuration is applied. When configuring logging.sls, specify both non-empty project and logstore.
+   * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
+   * | `minSandboxCount` | `1` | The minimum number of instances. Valid values: 0 to 100. |
+   * | `maxSandboxCount` | `10` | The maximum number of instances. Valid values: 0 to 100. This value cannot be less than the minimum value. |
+   * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
+   * | `sessionTtlSeconds` | `600` | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
+   * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide a valid HTTP request header name in `headerName`. Do not specify this field for other policies.
+   * If `network` is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding `enabled` field.
+   * The total number of items in `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` must use an absolute path within the container, such as `/data/train`. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overrides.
+   * File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to complete access point authorization first.
+   * The `path` for an OSS mount must be a non-empty directory prefix within a bucket. The `server` for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The `path` must be an existing non-empty relative directory within the access point. You cannot mount the root directory of the access point. If `readOnly` is omitted, it defaults to `false`.
+   * Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring `healthCheck`, you must provide `port`. Omitting the health check means no configuration is applied. When configuring `logging.sls`, provide both non-empty `project` and `logstore` values.
    * ### Query results and retries
-   * A successful response indicates that the request has been accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-   * The clientToken query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. If the parameters are the same, the existing acceptance result is returned. Use a new token for different submission content.
+   * A successful response indicates that the request has been accepted. Save the `agentId` and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check `latestVersionStatus`, `latestExecutionError`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status.
+   * The `clientToken` query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. The same parameters return the existing accepted result. Use a new token for different submission content.
    * 
    * @param tmpReq - CreateCustomAgentRequest
    * @param headers - map
@@ -1331,26 +1331,26 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.
+   * Creates a custom code or image agent in a specified workspace, supporting code package, ACR image, and custom image deployments, and executes the deployment asynchronously.
    * 
    * @remarks
    * Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the "Custom Code / Image" creation method in the console.
    * ### Preparations
-   * Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access user cloud resources.
+   * Prepare a writable workspace and submit `name`, `roleArn`, `artifact`, and `runtime`. In `runtime`, specify both `compute` and `sessionPolicy`. `roleArn` is the RAM role used by the agent to access user cloud resources.
    * ### Select a deployment method
    * | Deployment method | Required configuration |
    * | --- | --- |
-   * | ACR image | artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container. |
-   * | Custom image | artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required. |
-   * | Code package | artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code. |
-   * artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If this parameter is omitted, the default startup method of the image is used.
+   * | ACR image | `artifact.port`, and `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. |
+   * | Custom image | `artifact.port`, `artifact.container.type=custom`, and the complete `customImage`. The `clientToken` query parameter is required. |
+   * | Code package | `artifact.port`, and `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. |
+   * `artifact.code` and `artifact.container` are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using `artifact.container.entrypoint`. If omitted, the default startup method of the image is used.
    * ### Code package
-   * - ZIP and TAR.GZ formats are supported. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.
-   * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the active languageRuntime values.
-   * - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file directly based on the upload method, URL, and request headers in the response, and then commit sourceUri.
-   * - sourceUri supports oss:// or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
+   * - Supports ZIP and TAR.GZ formats. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.
+   * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the active `languageRuntime` values.
+   * - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file directly based on the upload method, URL, and request headers in the response, and then commit `sourceUri`.
+   * - `sourceUri` supports `oss://` or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must grant read permissions to the workspace role. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
    * - Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
-   * - entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
+   * - `entrypoint` is the startup command executed in the `/code` folder, such as `python main.py`. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
    * Sample request body for a code package (the runtime environment is subject to the query result):
    * ```json
    * {
@@ -1375,31 +1375,31 @@ export default class Client extends OpenApi {
    * }
    * ```
    * ### Custom image
-   * Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
+   * Specify the complete image address in `customImage.image`. Tags or digests are supported. Do not include protocols or user information. Configure the image pull network separately in `customImage.pullNetwork`:
    * | Pull method | Configuration |
    * | --- | --- |
-   * | Public network | type=public. Do not specify VPC fields. |
-   * | VPC | type=vpc. Specify vpcId, vSwitchId, and securityGroupId. |
-   * If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
-   * useImageCache=true applies only to ACR images. For custom images and code packages, set this parameter to false or omit it.
+   * | Internet | `type=public`. Do not specify VPC fields. |
+   * | VPC | `type=vpc`. Specify `vpcId`, `vSwitchId`, and `securityGroupId`. |
+   * If repository authentication is required, provide both `customImage.username` and `customImage.password`. For anonymous access, omit both. The response does not return the password. The image pull network and the agent runtime network are configured separately.
+   * `useImageCache=true` applies only to ACR images. For custom images and code packages, set this field to `false` or omit it.
    * ### Runtime configuration
-   * Omitted fields in runtime.hpa use the following default values:
+   * Omitted fields in `runtime.hpa` use the following default values:
    * | Field | Default value | Valid values and description |
    * | --- | --- | --- |
-   * | enabled | false | Specifies whether to enable elastic scaling. |
-   * | minSandboxCount | 1 | The minimum number of instances. Valid values: 0 to 100. |
-   * | maxSandboxCount | 10 | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
-   * | maxConcurrentSessionsPerSandbox | 20 | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
-   * | sessionTtlSeconds | 600 | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
-   * If sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
-   * If network is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding enabled field.
-   * The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath must be an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overwrites.
-   * File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to complete the access point authorization first.
-   * The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path must be an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.
-   * Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no configuration is applied. When configuring logging.sls, specify both non-empty project and logstore.
+   * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
+   * | `minSandboxCount` | `1` | The minimum number of instances. Valid values: 0 to 100. |
+   * | `maxSandboxCount` | `10` | The maximum number of instances. Valid values: 0 to 100. This value cannot be less than the minimum value. |
+   * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
+   * | `sessionTtlSeconds` | `600` | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
+   * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide a valid HTTP request header name in `headerName`. Do not specify this field for other policies.
+   * If `network` is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding `enabled` field.
+   * The total number of items in `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` must use an absolute path within the container, such as `/data/train`. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overrides.
+   * File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to complete access point authorization first.
+   * The `path` for an OSS mount must be a non-empty directory prefix within a bucket. The `server` for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The `path` must be an existing non-empty relative directory within the access point. You cannot mount the root directory of the access point. If `readOnly` is omitted, it defaults to `false`.
+   * Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring `healthCheck`, you must provide `port`. Omitting the health check means no configuration is applied. When configuring `logging.sls`, provide both non-empty `project` and `logstore` values.
    * ### Query results and retries
-   * A successful response indicates that the request has been accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-   * The clientToken query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. If the parameters are the same, the existing acceptance result is returned. Use a new token for different submission content.
+   * A successful response indicates that the request has been accepted. Save the `agentId` and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check `latestVersionStatus`, `latestExecutionError`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status.
+   * The `clientToken` query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. The same parameters return the existing accepted result. Use a new token for different submission content.
    * 
    * @param request - CreateCustomAgentRequest
    * @returns CreateCustomAgentResponse
@@ -2048,40 +2048,40 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.
+   * Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.
    * 
    * @remarks
-   * Creates an agent by using a platform-managed runtime framework. This corresponds to the "Managed Harness" creation method in the console, where you can configure the model, instructions, and skills.
+   * Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.
    * ### Required configurations
-   * Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform. You do not need to provide a code package or a container image.
-   * ### Harness and model
+   * Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform. You do not need to provide a code package or container image.
+   * ### Harness and models
    * | Harness | Model and connector configurations |
    * | --- | --- |
-   * | `qwenpaw` | This type is used by default if `harness` is omitted during creation. Set `model.modelConnectionId` to the workspace model connection ID, and set `model.modelName` to the name of the model created under this connection. |
+   * | `qwenpaw` | This type is used by default if `harness` is omitted during creation. Set `model.modelConnectionId` to the workspace model connection ID, and set `model.modelName` to the name of a model created under this connection. |
    * | `qodercli` | The qodercli connector must be enabled in the workspace. Set `model.modelConnectionId` to the model identifier returned by `ListConnectorModels`. `model.modelName` can be omitted. |
-   * `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This parameter can be omitted if only one key record exists, but must be specified if multiple records exist. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
+   * `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
    * The harness type cannot be changed after creation.
    * ### Instructions, templates, and skills
-   * `skills` uses the skill names in the workspace AI Registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
+   * `skills` uses the skill names in the workspace AI Registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files included in the package are used, and no version selector is provided.
    * For `template.aiRegistry`, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, `instruction`, `promptVariables`, and `subAgents` are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using `configuredSkills` and `skills`.
    * If no template is used, you can set instructions by using `instruction`, declare variables by using `promptVariables`, and configure up to 20 sub-agents by using `subAgents`. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use `tools[].type=MCP`.
    * ### Runtime configurations and mounts
-   * Omitted fields in `runtime.hpa` use the following default values:
+   * Fields omitted in `runtime.hpa` use the following default values:
    * | Field | Default value | Valid values and description |
    * | --- | --- | --- |
    * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
    * | `minSandboxCount` | `1` | The minimum number of instances. Valid values: 0 to 100. |
    * | `maxSandboxCount` | `10` | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
    * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 100. |
-   * | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. Valid values: 20 to 86400. |
-   * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must specify `headerName`. Do not specify this parameter for other policies.
+   * | `sessionTtlSeconds` | `600` | The maximum idle time for a session, in seconds. Valid values: 20 to 86400. |
+   * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide `headerName`. Do not specify this field for other policies.
    * If `network` is provided, you must specify both `accessInternet.enabled` and `accessVpc.enabled`. Actual access is restricted by the workspace network configurations.
-   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. The path cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
-   * File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using `GetWorkspaceAgenticFsMountRamAuthorizeUrl`.
+   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.
+   * File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using `GetWorkspaceAgenticFsMountRamAuthorizeUrl`.
    * The `path` for an OSS mount must be a non-empty directory prefix in a bucket. The `server` for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The `path` is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If `readOnly` is omitted, the default value is `false`.
    * `environment.variables` configures environment variables, and `environment.credentialReferences` references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.
    * ### Query deployment results
-   * A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and does not provide idempotence guarantees.
+   * A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
    * 
    * @param tmpReq - CreateManagedAgentRequest
    * @param headers - map
@@ -2126,40 +2126,40 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.
+   * Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.
    * 
    * @remarks
-   * Creates an agent by using a platform-managed runtime framework. This corresponds to the "Managed Harness" creation method in the console, where you can configure the model, instructions, and skills.
+   * Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.
    * ### Required configurations
-   * Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform. You do not need to provide a code package or a container image.
-   * ### Harness and model
+   * Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform. You do not need to provide a code package or container image.
+   * ### Harness and models
    * | Harness | Model and connector configurations |
    * | --- | --- |
-   * | `qwenpaw` | This type is used by default if `harness` is omitted during creation. Set `model.modelConnectionId` to the workspace model connection ID, and set `model.modelName` to the name of the model created under this connection. |
+   * | `qwenpaw` | This type is used by default if `harness` is omitted during creation. Set `model.modelConnectionId` to the workspace model connection ID, and set `model.modelName` to the name of a model created under this connection. |
    * | `qodercli` | The qodercli connector must be enabled in the workspace. Set `model.modelConnectionId` to the model identifier returned by `ListConnectorModels`. `model.modelName` can be omitted. |
-   * `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This parameter can be omitted if only one key record exists, but must be specified if multiple records exist. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
+   * `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
    * The harness type cannot be changed after creation.
    * ### Instructions, templates, and skills
-   * `skills` uses the skill names in the workspace AI Registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
+   * `skills` uses the skill names in the workspace AI Registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files included in the package are used, and no version selector is provided.
    * For `template.aiRegistry`, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, `instruction`, `promptVariables`, and `subAgents` are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using `configuredSkills` and `skills`.
    * If no template is used, you can set instructions by using `instruction`, declare variables by using `promptVariables`, and configure up to 20 sub-agents by using `subAgents`. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use `tools[].type=MCP`.
    * ### Runtime configurations and mounts
-   * Omitted fields in `runtime.hpa` use the following default values:
+   * Fields omitted in `runtime.hpa` use the following default values:
    * | Field | Default value | Valid values and description |
    * | --- | --- | --- |
    * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
    * | `minSandboxCount` | `1` | The minimum number of instances. Valid values: 0 to 100. |
    * | `maxSandboxCount` | `10` | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
    * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 100. |
-   * | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. Valid values: 20 to 86400. |
-   * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must specify `headerName`. Do not specify this parameter for other policies.
+   * | `sessionTtlSeconds` | `600` | The maximum idle time for a session, in seconds. Valid values: 20 to 86400. |
+   * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide `headerName`. Do not specify this field for other policies.
    * If `network` is provided, you must specify both `accessInternet.enabled` and `accessVpc.enabled`. Actual access is restricted by the workspace network configurations.
-   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. The path cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
-   * File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using `GetWorkspaceAgenticFsMountRamAuthorizeUrl`.
+   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.
+   * File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using `GetWorkspaceAgenticFsMountRamAuthorizeUrl`.
    * The `path` for an OSS mount must be a non-empty directory prefix in a bucket. The `server` for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The `path` is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If `readOnly` is omitted, the default value is `false`.
    * `environment.variables` configures environment variables, and `environment.credentialReferences` references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.
    * ### Query deployment results
-   * A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and does not provide idempotence guarantees.
+   * A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
    * 
    * @param request - CreateManagedAgentRequest
    * @returns CreateManagedAgentResponse
@@ -2552,7 +2552,7 @@ export default class Client extends OpenApi {
    * Creates a service endpoint.
    * 
    * @remarks
-   * Creates a named service endpoint that routes to a specific AgentVersion within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.
+   * Creates a named service endpoint that routes to a specific agent version within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.
    * 
    * @param tmpReq - CreateServiceEndpointRequest
    * @param headers - map
@@ -2600,7 +2600,7 @@ export default class Client extends OpenApi {
    * Creates a service endpoint.
    * 
    * @remarks
-   * Creates a named service endpoint that routes to a specific AgentVersion within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.
+   * Creates a named service endpoint that routes to a specific agent version within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.
    * 
    * @param request - CreateServiceEndpointRequest
    * @returns CreateServiceEndpointResponse
@@ -2795,11 +2795,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
+   * Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.
    * 
    * @remarks
-   * Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
-   * After successful creation, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.
+   * Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.
+   * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
    * 
    * @param tmpReq - CreateWorkspaceRequest
    * @param headers - map
@@ -2852,11 +2852,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
+   * Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.
    * 
    * @remarks
-   * Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
-   * After successful creation, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.
+   * Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.
+   * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
    * 
    * @param request - CreateWorkspaceRequest
    * @returns CreateWorkspaceResponse
@@ -4633,10 +4633,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 下载受保护的知识库原件
+   * Downloads the protected original file of a knowledge base.
    * 
    * @remarks
-   * 使用知识库绑定的客户密钥读取并解封原件。返回前核对当前授权和原件版本。
+   * Reads and unseals the original file by using the customer key bound to the knowledge base. Verifies the current authorization and original file version before returning the file.
    * 
    * @param request - DownloadProtectedOriginalRequest
    * @param headers - map
@@ -4663,10 +4663,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 下载受保护的知识库原件
+   * Downloads the protected original file of a knowledge base.
    * 
    * @remarks
-   * 使用知识库绑定的客户密钥读取并解封原件。返回前核对当前授权和原件版本。
+   * Reads and unseals the original file by using the customer key bound to the knowledge base. Verifies the current authorization and original file version before returning the file.
    * 
    * @param request - DownloadProtectedOriginalRequest
    * @returns DownloadProtectedOriginalResponse
@@ -4678,10 +4678,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Downloads a part of a protected original file from a knowledge base.
+   * Downloads a part of a protected original file in a knowledge base.
    * 
    * @remarks
-   * Re-verifies the authorization for the original file on each read. Verifies the SHA-256 hash of the complete file after concatenating the parts in sequence.
+   * Re-verifies the authorization of the original file on each read. After concatenating the parts in sequence, verifies the SHA-256 hash of the complete file.
    * 
    * @param request - DownloadProtectedOriginalPartRequest
    * @param headers - map
@@ -4708,10 +4708,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Downloads a part of a protected original file from a knowledge base.
+   * Downloads a part of a protected original file in a knowledge base.
    * 
    * @remarks
-   * Re-verifies the authorization for the original file on each read. Verifies the SHA-256 hash of the complete file after concatenating the parts in sequence.
+   * Re-verifies the authorization of the original file on each read. After concatenating the parts in sequence, verifies the SHA-256 hash of the complete file.
    * 
    * @param request - DownloadProtectedOriginalPartRequest
    * @returns DownloadProtectedOriginalPartResponse
@@ -7140,7 +7140,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-   * A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.
+   * A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.
    * 
    * @param request - GetServiceEndpointRequest
    * @param headers - map
@@ -7171,7 +7171,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-   * A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.
+   * A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.
    * 
    * @param request - GetServiceEndpointRequest
    * @returns GetServiceEndpointResponse
@@ -7508,11 +7508,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI registry namespace, and current network policies.
+   * Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AIRegistry namespace, and current network policies.
    * 
    * @remarks
    * Queries the basic information, associated resources, and network configurations of a workspace to check the status or verify the configurations.
-   * The response includes the lifecycle status, associated observability workspace, AI registry namespace, and current network policies.
+   * The returned information includes the lifecycle status, associated observability workspace, AI Registry namespace, and current network policies.
    * 
    * @param request - GetWorkspaceRequest
    * @param headers - map
@@ -7539,11 +7539,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI registry namespace, and current network policies.
+   * Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AIRegistry namespace, and current network policies.
    * 
    * @remarks
    * Queries the basic information, associated resources, and network configurations of a workspace to check the status or verify the configurations.
-   * The response includes the lifecycle status, associated observability workspace, AI registry namespace, and current network policies.
+   * The returned information includes the lifecycle status, associated observability workspace, AI Registry namespace, and current network policies.
    * 
    * @param request - GetWorkspaceRequest
    * @returns GetWorkspaceResponse
@@ -10214,10 +10214,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.
+   * Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.
    * 
    * @remarks
-   * Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.
+   * Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.
    * 
    * @param request - ListPredefinedModelsRequest
    * @param headers - map
@@ -10244,10 +10244,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.
+   * Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.
    * 
    * @remarks
-   * Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.
+   * Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.
    * 
    * @param request - ListPredefinedModelsRequest
    * @returns ListPredefinedModelsResponse
@@ -10259,10 +10259,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the protected knowledge base assets.
+   * Lists protected knowledge base assets.
    * 
    * @remarks
-   * Paginates by original asset ID. Verifies the customer key and current authorization before returning results. Returns the registration and processing status of the original assets and indicates whether published results are available.
+   * Paginates results by original asset ID. Verifies the customer key and current authorization before returning the response. Returns the registration and processing status of the original assets, and indicates whether published results are currently available.
    * 
    * @param request - ListProtectedKnowledgeBaseAssetsRequest
    * @param headers - map
@@ -10299,10 +10299,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the protected knowledge base assets.
+   * Lists protected knowledge base assets.
    * 
    * @remarks
-   * Paginates by original asset ID. Verifies the customer key and current authorization before returning results. Returns the registration and processing status of the original assets and indicates whether published results are available.
+   * Paginates results by original asset ID. Verifies the customer key and current authorization before returning the response. Returns the registration and processing status of the original assets, and indicates whether published results are currently available.
    * 
    * @param request - ListProtectedKnowledgeBaseAssetsRequest
    * @returns ListProtectedKnowledgeBaseAssetsResponse
@@ -10464,13 +10464,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query of service endpoints in a specified workspace. This paging operation supports filtering by target type, agent, collaboration component, and status.
+   * Performs a paged query of service endpoints in a specified workspace. The paging supports filtering by target type, agent, collaboration component, and status.
    * 
    * @remarks
-   * Performs a paged query of service endpoints in a workspace. This paging operation helps find access entries for agents or collaboration components.
-   * - Use `targetType`, `agentId`, `agentVersion`, `resourceBindingId`, `collaborationComponent`, and `status` to filter results.
-   * - Use `maxResults` to specify the Settings for the number of items per page. If omitted, the default value is 20.
-   * - Use the returned `nextToken` to continue paging and query the next page.
+   * Performs a paged query of service endpoints in a workspace. The paging helps find the access entries for agents or collaboration components.
+   * - Use targetType, agentId, agentVersion, resourceBindingId, collaborationComponent, and status to filter results.
+   * - Use maxResults to configure the Settings for the number of entries per page. If omitted, the default value is 20.
+   * - Use the returned nextToken to query the next page.
    * 
    * @param request - ListServiceEndpointsRequest
    * @param headers - map
@@ -10531,13 +10531,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query of service endpoints in a specified workspace. This paging operation supports filtering by target type, agent, collaboration component, and status.
+   * Performs a paged query of service endpoints in a specified workspace. The paging supports filtering by target type, agent, collaboration component, and status.
    * 
    * @remarks
-   * Performs a paged query of service endpoints in a workspace. This paging operation helps find access entries for agents or collaboration components.
-   * - Use `targetType`, `agentId`, `agentVersion`, `resourceBindingId`, `collaborationComponent`, and `status` to filter results.
-   * - Use `maxResults` to specify the Settings for the number of items per page. If omitted, the default value is 20.
-   * - Use the returned `nextToken` to continue paging and query the next page.
+   * Performs a paged query of service endpoints in a workspace. The paging helps find the access entries for agents or collaboration components.
+   * - Use targetType, agentId, agentVersion, resourceBindingId, collaborationComponent, and status to filter results.
+   * - Use maxResults to configure the Settings for the number of entries per page. If omitted, the default value is 20.
+   * - Use the returned nextToken to query the next page.
    * 
    * @param request - ListServiceEndpointsRequest
    * @returns ListServiceEndpointsResponse
@@ -10943,14 +10943,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for the workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
+   * Performs a paged query for workspaces under the current tenant. By default, the list does not return soft-deleted records whose status is Deleted. The server applies stable sorting to the results in chronological order of creation, and paging is supported.
    * 
    * @remarks
-   * Performs a paged query for the workspaces accessible to the current account for workspace selection or workspace overview.
-   * - Use `nameLike` to filter workspaces by name using fuzzy match.
-   * - Use `maxResults` to specify the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
-   * - Use `nextToken` to query the next page in the paging sequence, or use `skip` to skip a specified number of workspaces.
-   * The list is sorted by creation order. By default, deleted (`Deleted`) workspaces are not returned.
+   * Performs a paged query for workspaces accessible to the current account for workspace selection or workspace overview.
+   * - Use `nameLike` to filter by name using fuzzy match.
+   * - Use `maxResults` to configure the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+   * - Use `nextToken` to query the next page during paging, or use `skip` to skip a specified number of workspaces.
+   * The list is sorted in the order of creation. By default, deleted workspaces (with the `Deleted` status) are not returned.
    * 
    * @param request - ListWorkspacesRequest
    * @param headers - map
@@ -10995,14 +10995,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for the workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
+   * Performs a paged query for workspaces under the current tenant. By default, the list does not return soft-deleted records whose status is Deleted. The server applies stable sorting to the results in chronological order of creation, and paging is supported.
    * 
    * @remarks
-   * Performs a paged query for the workspaces accessible to the current account for workspace selection or workspace overview.
-   * - Use `nameLike` to filter workspaces by name using fuzzy match.
-   * - Use `maxResults` to specify the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
-   * - Use `nextToken` to query the next page in the paging sequence, or use `skip` to skip a specified number of workspaces.
-   * The list is sorted by creation order. By default, deleted (`Deleted`) workspaces are not returned.
+   * Performs a paged query for workspaces accessible to the current account for workspace selection or workspace overview.
+   * - Use `nameLike` to filter by name using fuzzy match.
+   * - Use `maxResults` to configure the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+   * - Use `nextToken` to query the next page during paging, or use `skip` to skip a specified number of workspaces.
+   * The list is sorted in the order of creation. By default, deleted workspaces (with the `Deleted` status) are not returned.
    * 
    * @param request - ListWorkspacesRequest
    * @returns ListWorkspacesResponse
@@ -11317,10 +11317,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 加工受保护的知识库原件
+   * Processes protected original documents in a knowledge base.
    * 
    * @remarks
-   * 验证用钥后按已保存原件派发受保护加工。任务异步执行；查询资产的 publishedResultAvailable 确认结果已发布。
+   * Dispatches protected processing based on saved original documents after key verification. The task runs asynchronously. Query the publishedResultAvailable field of the asset to confirm that the result is published.
    * 
    * @param request - ProcessProtectedOriginalRequest
    * @param headers - map
@@ -11347,10 +11347,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 加工受保护的知识库原件
+   * Processes protected original documents in a knowledge base.
    * 
    * @remarks
-   * 验证用钥后按已保存原件派发受保护加工。任务异步执行；查询资产的 publishedResultAvailable 确认结果已发布。
+   * Dispatches protected processing based on saved original documents after key verification. The task runs asynchronously. Query the publishedResultAvailable field of the asset to confirm that the result is published.
    * 
    * @param request - ProcessProtectedOriginalRequest
    * @returns ProcessProtectedOriginalResponse
@@ -12605,69 +12605,69 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.
+   * Updates the configuration of a custom code or image agent in a specified workspace and asynchronously executes the update. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.
    * 
    * @remarks
    * Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.
    * ### Update rules
-   * Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+   * Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
    * The update rules for each configuration are as follows.
-   * | Configuration | Update rules and precautions |
+   * | Configuration | Update method and precautions |
    * | --- | --- |
-   * | `name` | If omitted, the original name is retained. It cannot be `null` or a string of whitespace characters. |
-   * | `description` | If omitted, the original description is retained. Set to `null` to purge the description. |
-   * | `artifact` | When committing, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
-   * | `runtime` | When committing, specify both `compute` and `sessionPolicy`. To retain the elastic policy, commit the complete `hpa` object. |
-   * | `environment` | The environment variable list is replaced in its entirety. You must include all variables that you want to retain. |
-   * | `network` | When committing, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
-   * | `healthCheck` | When committing, you must specify `port`. Unspecified fields use default values. Set to `null` to remove the health check. |
-   * | `logging` | When committing `logging.sls`, you must specify both `project` and `logstore` with non-empty values. |
-   * | `protocol`, `ossMounts`, `agenticFsMounts` | When committing, the corresponding list is replaced in its entirety. Pass `[]` to clear the list. `agenticFsMounts` does not accept `null`. |
+   * | `name` | Omit to retain the original name. It cannot be `null` or a blank string. |
+   * | `description` | Omit to retain the original description. Pass `null` to clear the description. |
+   * | `artifact` | When submitting, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
+   * | `runtime` | When submitting, specify both `compute` and `sessionPolicy`. To retain the elastic policy, submit the complete `hpa`. |
+   * | `environment` | The environment variable list is replaced as a whole. It must include all variables that you want to retain. |
+   * | `network` | When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
+   * | `healthCheck` | When submitting, you must specify `port`. Other unspecified configurations use default values. Pass `null` to remove the health check. |
+   * | `logging` | When submitting `logging.sls`, specify non-empty `project` and `logstore` at the same time. |
+   * | `protocol`, `ossMounts`, `agenticFsMounts` | When submitting, the corresponding list is replaced as a whole. Pass `[]` to clear the corresponding list. `agenticFsMounts` does not accept `null`. |
    * ### Deployment artifacts
-   * Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.
+   * Three deployment methods are supported: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.
    * | Deployment method | Configuration requirements |
    * | --- | --- |
-   * | ACR image | When updating the image label, also provide `artifact.port`, and `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
-   * | Custom image | Settings: `artifact.container.type=custom`. Provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and label fields in `container`. |
-   * | Code package | Provide `artifact.port`, and `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not commit `container` at the same time. |
-   * **Custom images**
-   * - `customImage` must include the full image address `image` and the dedicated pull network `pullNetwork`. The image address must not contain a protocol or user information, and can include a label or summary.
-   * - To pull over the Internet, set `pullNetwork.type=public` and do not include VPC fields. To pull over a VPC, set `type=vpc` and specify `vpcId`, `vSwitchId`, and `securityGroupId`. The image pull network and the agent runtime network are configured separately.
-   * - If repository authentication is required, specify both `username` and `password` with non-empty values. For anonymous access, omit both. The password is not returned in the response.
-   * - Omitting the entire `customImage` object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.
-   * - Custom images and code packages do not support `useImageCache`. The value of this field in the final configuration must be `false`. If omitted for custom images, it defaults to `false`. When switching to a code package, if the original value is `true`, you must explicitly set it to `false`. For other sources, omitting this field retains the original value.
-   * **Code packages**
-   * - Supports ZIP or TAR.GZ formats. The compressed package size must not exceed `500000000` bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.
-   * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query active `languageRuntime` values.
-   * - `sourceUri` supports `oss://` URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.
-   * - For local code packages, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file based on the response, and then commit the returned `sourceUri`.
-   * - Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.
-   * ### Runtime configuration and auto-scaling
-   * Omitting the entire `runtime` object retains the original runtime configuration. When committing `runtime`, you must specify both `compute` and `sessionPolicy`.
-   * If you commit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, commit the complete `hpa` object.**
+   * | ACR image | When updating the image tag, provide `artifact.port`, as well as `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
+   * | Custom image | Set `artifact.container.type=custom`, provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and tag fields in `container`. |
+   * | Code package | Provide `artifact.port`, as well as `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not submit `container` at the same time. |
+   * **Custom image**
+   * - `customImage` must include the complete image address `image` and the independent pull network `pullNetwork`. The image address does not include a protocol or user information, and supports addresses with tags or digests.
+   * - For public network pulling, set `pullNetwork.type=public` and do not include VPC fields. For VPC pulling, set `type=vpc` and provide `vpcId`, `vSwitchId`, and `securityGroupId` at the same time. The image pull network and the agent runtime network are configured separately.
+   * - When repository authentication is required, provide non-empty `username` and `password` at the same time. For anonymous access, omit both. The response does not return the password.
+   * - Omitting the entire `customImage` retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.
+   * - Custom images and code packages do not support enabling `useImageCache`. The value of this field in the final configuration must be `false`. When this field is omitted for a custom image, it is treated as `false`. When switching to a code package, if the original configuration is `true`, you must explicitly change it to `false`. When updating other sources, omitting this field retains the original value.
+   * **Code package**
+   * - Supports ZIP or TAR.GZ. The compressed package size cannot exceed `500000000` bytes. Dependencies are packaged by the caller. The platform does not execute online building or dependency installation.
+   * - Query the available `languageRuntime` values by calling [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes).
+   * - `sourceUri` supports `oss://` addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.
+   * - For local code packages, first call [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file according to the response information, and then submit the returned `sourceUri`.
+   * - The new source is verified for read permissions, objects, and size before acceptance, and is transferred to a fixed copy on the platform. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.
+   * ### Runtime configuration and elasticity
+   * Omitting the entire `runtime` retains the original runtime configuration. When submitting `runtime`, you must specify both `compute` and `sessionPolicy`.
+   * If you submit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, submit the complete `hpa`.**
    * | Field | Default value | Description |
    * | --- | --- | --- |
-   * | `enabled` | `false` | Specifies whether to enable auto-scaling. |
+   * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
    * | `minSandboxCount` | `1` | The minimum number of instances. |
-   * | `maxSandboxCount` | `10` | The maximum number of instances, which must not be less than the minimum. |
+   * | `maxSandboxCount` | `10` | The maximum number of instances, which cannot be less than the minimum number. |
    * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
    * | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. |
    * The upper and lower limits of the number of instances are configuration values. You can query the current number of instances through `sandboxPhaseCounts`.
    * When `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must specify a valid HTTP request header name `headerName`. Do not specify `headerName` for other session policies.
    * ### Network and mounts
-   * Omitting the entire `network` object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
-   * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled`. Do not submit only one of them.
-   * The total number of `ossMounts` and `agenticFsMounts` must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts, but you cannot use `null` to clear them.
-   * In this operation, ACR images, custom images, and code packages use the same user mount target rules: `mountPath` is an absolute path in the container, such as `/data/train`, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.
+   * Omitting the entire `network` retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
+   * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled` at the same time. Do not submit only one of them.
+   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. When updating either list, you must include all mount items that you want to retain in the list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts. You cannot use `null` to clear them.
+   * In this operation, ACR images, custom images, and code packages all use the same user mount target rules: `mountPath` is the absolute path in the container, such as `/data/train`. It must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.
    * ### Environment variables
-   * Omitting the entire `environment` object retains the original configuration. When submitting `environment.variables`, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
-   * The following methods clear the user-configured environment variables:
+   * Omitting the entire `environment` retains the original configuration. When submitting `environment.variables`, the original list is replaced as a whole with the current list. You must include all variables that you want to retain.
+   * The following methods all clear the environment variables configured by the user:
    * - `environment.variables=[]`.
    * - `environment=null`.
-   * - Submitting `environment` but omitting `variables`, such as `environment={}`.
+   * - Submit `environment` but omit `variables`, such as `environment={}`.
    * Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.
    * ### Health checks and logging
-   * Omitting the entire `healthCheck` object retains the original configuration. Setting it to `null` removes the health check. When submitting this object, you must specify `port`. Unspecified items use the following default values.
+   * Omitting the entire `healthCheck` retains the original configuration. Passing `null` removes the health check. When submitting this object, you must specify `port`. Other unspecified items use the following default values.
    * | Field | Default value |
    * | --- | --- |
    * | `path` | `/healthz` |
@@ -12675,7 +12675,7 @@ export default class Client extends OpenApi {
    * | `timeoutSeconds` | `2` seconds |
    * | `unhealthyThreshold` | `3` times |
    * The health check port ranges from 1 to 65535. Health Check Interval, timeout period, and failure threshold must be positive integers, and the timeout period must be less than Health Check Interval. Do not submit `healthyThreshold`.
-   * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be specified at the same time and cannot be empty.
+   * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be provided at the same time and cannot be empty.
    * ### Asynchronous results and retries
    * `success=true` indicates that the update request has been accepted. Call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query the configuration processing result.
    * | Field | Purpose |
@@ -12683,10 +12683,10 @@ export default class Client extends OpenApi {
    * | `latestSpecVersion` | The latest expected configuration version. |
    * | `effectiveSpecVersion` | The effective configuration version. |
    * | `latestVersionStatus` | The processing status of the latest expected configuration version. |
-   * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry. |
+   * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry. |
    * | `status` | The overall status of the agent. |
-   * | `sandboxPhaseCounts` | A snapshot of the number of instances counted by phase. |
-   * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can query again later. `succeeded` indicates that the configuration is processed successfully. If `failed`, troubleshoot the configuration based on `latestExecutionError`.
+   * | `sandboxPhaseCounts` | The snapshot of the number of instances counted by phase. |
+   * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can continue to query later. `succeeded` indicates that the configuration is processed successfully. When the value is `failed`, troubleshoot the configuration based on `latestExecutionError`.
    * When explicitly submitting `customImage` or explicitly setting `artifact.container.type=custom`, you must provide `clientToken` in the query parameters. You can also optionally pass this parameter when updating ACR images or code packages to reuse the acceptance result of the same submission. The identifier is 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.
    * When retrying the same submission, reuse the original `clientToken`. The service returns the existing acceptance result based on the tenant, workspace, and this identifier. Use a new identifier when modifying the submission content.
    * 
@@ -12733,69 +12733,69 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.
+   * Updates the configuration of a custom code or image agent in a specified workspace and asynchronously executes the update. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.
    * 
    * @remarks
    * Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.
    * ### Update rules
-   * Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+   * Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
    * The update rules for each configuration are as follows.
-   * | Configuration | Update rules and precautions |
+   * | Configuration | Update method and precautions |
    * | --- | --- |
-   * | `name` | If omitted, the original name is retained. It cannot be `null` or a string of whitespace characters. |
-   * | `description` | If omitted, the original description is retained. Set to `null` to purge the description. |
-   * | `artifact` | When committing, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
-   * | `runtime` | When committing, specify both `compute` and `sessionPolicy`. To retain the elastic policy, commit the complete `hpa` object. |
-   * | `environment` | The environment variable list is replaced in its entirety. You must include all variables that you want to retain. |
-   * | `network` | When committing, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
-   * | `healthCheck` | When committing, you must specify `port`. Unspecified fields use default values. Set to `null` to remove the health check. |
-   * | `logging` | When committing `logging.sls`, you must specify both `project` and `logstore` with non-empty values. |
-   * | `protocol`, `ossMounts`, `agenticFsMounts` | When committing, the corresponding list is replaced in its entirety. Pass `[]` to clear the list. `agenticFsMounts` does not accept `null`. |
+   * | `name` | Omit to retain the original name. It cannot be `null` or a blank string. |
+   * | `description` | Omit to retain the original description. Pass `null` to clear the description. |
+   * | `artifact` | When submitting, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
+   * | `runtime` | When submitting, specify both `compute` and `sessionPolicy`. To retain the elastic policy, submit the complete `hpa`. |
+   * | `environment` | The environment variable list is replaced as a whole. It must include all variables that you want to retain. |
+   * | `network` | When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
+   * | `healthCheck` | When submitting, you must specify `port`. Other unspecified configurations use default values. Pass `null` to remove the health check. |
+   * | `logging` | When submitting `logging.sls`, specify non-empty `project` and `logstore` at the same time. |
+   * | `protocol`, `ossMounts`, `agenticFsMounts` | When submitting, the corresponding list is replaced as a whole. Pass `[]` to clear the corresponding list. `agenticFsMounts` does not accept `null`. |
    * ### Deployment artifacts
-   * Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.
+   * Three deployment methods are supported: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.
    * | Deployment method | Configuration requirements |
    * | --- | --- |
-   * | ACR image | When updating the image label, also provide `artifact.port`, and `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
-   * | Custom image | Settings: `artifact.container.type=custom`. Provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and label fields in `container`. |
-   * | Code package | Provide `artifact.port`, and `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not commit `container` at the same time. |
-   * **Custom images**
-   * - `customImage` must include the full image address `image` and the dedicated pull network `pullNetwork`. The image address must not contain a protocol or user information, and can include a label or summary.
-   * - To pull over the Internet, set `pullNetwork.type=public` and do not include VPC fields. To pull over a VPC, set `type=vpc` and specify `vpcId`, `vSwitchId`, and `securityGroupId`. The image pull network and the agent runtime network are configured separately.
-   * - If repository authentication is required, specify both `username` and `password` with non-empty values. For anonymous access, omit both. The password is not returned in the response.
-   * - Omitting the entire `customImage` object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.
-   * - Custom images and code packages do not support `useImageCache`. The value of this field in the final configuration must be `false`. If omitted for custom images, it defaults to `false`. When switching to a code package, if the original value is `true`, you must explicitly set it to `false`. For other sources, omitting this field retains the original value.
-   * **Code packages**
-   * - Supports ZIP or TAR.GZ formats. The compressed package size must not exceed `500000000` bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.
-   * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query active `languageRuntime` values.
-   * - `sourceUri` supports `oss://` URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.
-   * - For local code packages, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file based on the response, and then commit the returned `sourceUri`.
-   * - Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.
-   * ### Runtime configuration and auto-scaling
-   * Omitting the entire `runtime` object retains the original runtime configuration. When committing `runtime`, you must specify both `compute` and `sessionPolicy`.
-   * If you commit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, commit the complete `hpa` object.**
+   * | ACR image | When updating the image tag, provide `artifact.port`, as well as `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
+   * | Custom image | Set `artifact.container.type=custom`, provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and tag fields in `container`. |
+   * | Code package | Provide `artifact.port`, as well as `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not submit `container` at the same time. |
+   * **Custom image**
+   * - `customImage` must include the complete image address `image` and the independent pull network `pullNetwork`. The image address does not include a protocol or user information, and supports addresses with tags or digests.
+   * - For public network pulling, set `pullNetwork.type=public` and do not include VPC fields. For VPC pulling, set `type=vpc` and provide `vpcId`, `vSwitchId`, and `securityGroupId` at the same time. The image pull network and the agent runtime network are configured separately.
+   * - When repository authentication is required, provide non-empty `username` and `password` at the same time. For anonymous access, omit both. The response does not return the password.
+   * - Omitting the entire `customImage` retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.
+   * - Custom images and code packages do not support enabling `useImageCache`. The value of this field in the final configuration must be `false`. When this field is omitted for a custom image, it is treated as `false`. When switching to a code package, if the original configuration is `true`, you must explicitly change it to `false`. When updating other sources, omitting this field retains the original value.
+   * **Code package**
+   * - Supports ZIP or TAR.GZ. The compressed package size cannot exceed `500000000` bytes. Dependencies are packaged by the caller. The platform does not execute online building or dependency installation.
+   * - Query the available `languageRuntime` values by calling [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes).
+   * - `sourceUri` supports `oss://` addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.
+   * - For local code packages, first call [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file according to the response information, and then submit the returned `sourceUri`.
+   * - The new source is verified for read permissions, objects, and size before acceptance, and is transferred to a fixed copy on the platform. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.
+   * ### Runtime configuration and elasticity
+   * Omitting the entire `runtime` retains the original runtime configuration. When submitting `runtime`, you must specify both `compute` and `sessionPolicy`.
+   * If you submit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, submit the complete `hpa`.**
    * | Field | Default value | Description |
    * | --- | --- | --- |
-   * | `enabled` | `false` | Specifies whether to enable auto-scaling. |
+   * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
    * | `minSandboxCount` | `1` | The minimum number of instances. |
-   * | `maxSandboxCount` | `10` | The maximum number of instances, which must not be less than the minimum. |
+   * | `maxSandboxCount` | `10` | The maximum number of instances, which cannot be less than the minimum number. |
    * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
    * | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. |
    * The upper and lower limits of the number of instances are configuration values. You can query the current number of instances through `sandboxPhaseCounts`.
    * When `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must specify a valid HTTP request header name `headerName`. Do not specify `headerName` for other session policies.
    * ### Network and mounts
-   * Omitting the entire `network` object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
-   * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled`. Do not submit only one of them.
-   * The total number of `ossMounts` and `agenticFsMounts` must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts, but you cannot use `null` to clear them.
-   * In this operation, ACR images, custom images, and code packages use the same user mount target rules: `mountPath` is an absolute path in the container, such as `/data/train`, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.
+   * Omitting the entire `network` retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
+   * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled` at the same time. Do not submit only one of them.
+   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. When updating either list, you must include all mount items that you want to retain in the list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts. You cannot use `null` to clear them.
+   * In this operation, ACR images, custom images, and code packages all use the same user mount target rules: `mountPath` is the absolute path in the container, such as `/data/train`. It must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.
    * ### Environment variables
-   * Omitting the entire `environment` object retains the original configuration. When submitting `environment.variables`, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
-   * The following methods clear the user-configured environment variables:
+   * Omitting the entire `environment` retains the original configuration. When submitting `environment.variables`, the original list is replaced as a whole with the current list. You must include all variables that you want to retain.
+   * The following methods all clear the environment variables configured by the user:
    * - `environment.variables=[]`.
    * - `environment=null`.
-   * - Submitting `environment` but omitting `variables`, such as `environment={}`.
+   * - Submit `environment` but omit `variables`, such as `environment={}`.
    * Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.
    * ### Health checks and logging
-   * Omitting the entire `healthCheck` object retains the original configuration. Setting it to `null` removes the health check. When submitting this object, you must specify `port`. Unspecified items use the following default values.
+   * Omitting the entire `healthCheck` retains the original configuration. Passing `null` removes the health check. When submitting this object, you must specify `port`. Other unspecified items use the following default values.
    * | Field | Default value |
    * | --- | --- |
    * | `path` | `/healthz` |
@@ -12803,7 +12803,7 @@ export default class Client extends OpenApi {
    * | `timeoutSeconds` | `2` seconds |
    * | `unhealthyThreshold` | `3` times |
    * The health check port ranges from 1 to 65535. Health Check Interval, timeout period, and failure threshold must be positive integers, and the timeout period must be less than Health Check Interval. Do not submit `healthyThreshold`.
-   * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be specified at the same time and cannot be empty.
+   * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be provided at the same time and cannot be empty.
    * ### Asynchronous results and retries
    * `success=true` indicates that the update request has been accepted. Call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query the configuration processing result.
    * | Field | Purpose |
@@ -12811,10 +12811,10 @@ export default class Client extends OpenApi {
    * | `latestSpecVersion` | The latest expected configuration version. |
    * | `effectiveSpecVersion` | The effective configuration version. |
    * | `latestVersionStatus` | The processing status of the latest expected configuration version. |
-   * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry. |
+   * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry. |
    * | `status` | The overall status of the agent. |
-   * | `sandboxPhaseCounts` | A snapshot of the number of instances counted by phase. |
-   * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can query again later. `succeeded` indicates that the configuration is processed successfully. If `failed`, troubleshoot the configuration based on `latestExecutionError`.
+   * | `sandboxPhaseCounts` | The snapshot of the number of instances counted by phase. |
+   * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can continue to query later. `succeeded` indicates that the configuration is processed successfully. When the value is `failed`, troubleshoot the configuration based on `latestExecutionError`.
    * When explicitly submitting `customImage` or explicitly setting `artifact.container.type=custom`, you must provide `clientToken` in the query parameters. You can also optionally pass this parameter when updating ACR images or code packages to reuse the acceptance result of the same submission. The identifier is 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.
    * When retrying the same submission, reuse the original `clientToken`. The service returns the existing acceptance result based on the tenant, workspace, and this identifier. Use a new identifier when modifying the submission content.
    * 
@@ -13753,7 +13753,7 @@ export default class Client extends OpenApi {
    * Updates a service endpoint.
    * 
    * @remarks
-   * Updates the name, attached version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to reattach the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Reattaching or changing the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support reattaching agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is not active, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the attached version is retained. When a DEFAULT service endpoint is reattached from latest to another version, if the same agent still has a service endpoint attached to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit commit can trigger initial initialization or retry of a failed node. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm.
+   * Updates the name, bound version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to rebind the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Rebinding or changing the elastic policy triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support rebinding the agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the bound version is retained. When a DEFAULT service endpoint is rebound from latest to another version, if the same agent still has a service endpoint bound to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit submission can trigger initial initialization or a retry of a failed task. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status.
    * 
    * @param tmpReq - UpdateServiceEndpointRequest
    * @param headers - map
@@ -13801,7 +13801,7 @@ export default class Client extends OpenApi {
    * Updates a service endpoint.
    * 
    * @remarks
-   * Updates the name, attached version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to reattach the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Reattaching or changing the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support reattaching agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is not active, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the attached version is retained. When a DEFAULT service endpoint is reattached from latest to another version, if the same agent still has a service endpoint attached to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit commit can trigger initial initialization or retry of a failed node. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm.
+   * Updates the name, bound version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to rebind the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Rebinding or changing the elastic policy triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support rebinding the agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the bound version is retained. When a DEFAULT service endpoint is rebound from latest to another version, if the same agent still has a service endpoint bound to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit submission can trigger initial initialization or a retry of a failed task. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status.
    * 
    * @param request - UpdateServiceEndpointRequest
    * @returns UpdateServiceEndpointResponse
@@ -14110,10 +14110,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
+   * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
    * 
    * @remarks
-   * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+   * Updates the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
    * The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true`, and provide both `VpcId` and at least one `VSwitchIds`.
    * 
    * @param tmpReq - UpdateWorkspaceRequest
@@ -14163,10 +14163,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
+   * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
    * 
    * @remarks
-   * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+   * Updates the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
    * The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true`, and provide both `VpcId` and at least one `VSwitchIds`.
    * 
    * @param request - UpdateWorkspaceRequest
@@ -14293,10 +14293,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 上传受保护的知识库原件
+   * Uploads a protected original document to a knowledge base.
    * 
    * @remarks
-   * 验证客户密钥及当前授权，使用绑定密钥封套加密后提交原件。相同资产 ID 只允许重放相同文件。上传受理不会自动加工。
+   * Verifies the customer key and current authorization, and submits the original document after envelope encryption with the bound key. Only the same file can be replayed for the same asset ID. Accepted uploads are not automatically processed.
    * 
    * @param tmpReq - UploadProtectedOriginalRequest
    * @param headers - map
@@ -14335,10 +14335,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 上传受保护的知识库原件
+   * Uploads a protected original document to a knowledge base.
    * 
    * @remarks
-   * 验证客户密钥及当前授权，使用绑定密钥封套加密后提交原件。相同资产 ID 只允许重放相同文件。上传受理不会自动加工。
+   * Verifies the customer key and current authorization, and submits the original document after envelope encryption with the bound key. Only the same file can be replayed for the same asset ID. Accepted uploads are not automatically processed.
    * 
    * @param request - UploadProtectedOriginalRequest
    * @returns UploadProtectedOriginalResponse
@@ -14350,10 +14350,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 上传受保护的知识库原件分片
+   * Uploads a part of a protected original file for a knowledge base.
    * 
    * @remarks
-   * 对每片独立鉴权并加密暂存。全部分片上传后调用 CompleteProtectedOriginalUpload。
+   * Each part is independently authenticated and encrypted for temporary storage. After all parts are uploaded, call CompleteProtectedOriginalUpload.
    * 
    * @param tmpReq - UploadProtectedOriginalPartRequest
    * @param headers - map
@@ -14392,10 +14392,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 上传受保护的知识库原件分片
+   * Uploads a part of a protected original file for a knowledge base.
    * 
    * @remarks
-   * 对每片独立鉴权并加密暂存。全部分片上传后调用 CompleteProtectedOriginalUpload。
+   * Each part is independently authenticated and encrypted for temporary storage. After all parts are uploaded, call CompleteProtectedOriginalUpload.
    * 
    * @param request - UploadProtectedOriginalPartRequest
    * @returns UploadProtectedOriginalPartResponse

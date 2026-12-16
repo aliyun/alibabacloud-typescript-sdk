@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CreateManagedAgentRequest = exports.CreateManagedAgentRequestBody = exports.CreateManagedAgentRequestBodyTools = exports.CreateManagedAgentRequestBodyTemplate = exports.CreateManagedAgentRequestBodyTemplateAiRegistry = exports.CreateManagedAgentRequestBodySubAgents = exports.CreateManagedAgentRequestBodySubAgentsSkills = exports.CreateManagedAgentRequestBodySkills = exports.CreateManagedAgentRequestBodySkillsVersionSelector = exports.CreateManagedAgentRequestBodyRuntime = exports.CreateManagedAgentRequestBodyRuntimeSessionPolicy = exports.CreateManagedAgentRequestBodyRuntimeHpa = exports.CreateManagedAgentRequestBodyRuntimeCompute = exports.CreateManagedAgentRequestBodyPromptVariables = exports.CreateManagedAgentRequestBodyOssMounts = exports.CreateManagedAgentRequestBodyNetwork = exports.CreateManagedAgentRequestBodyNetworkAccessVpc = exports.CreateManagedAgentRequestBodyNetworkAccessInternet = exports.CreateManagedAgentRequestBodyModel = exports.CreateManagedAgentRequestBodyModelQuota = exports.CreateManagedAgentRequestBodyHitl = exports.CreateManagedAgentRequestBodyHitlAskUser = exports.CreateManagedAgentRequestBodyHarness = exports.CreateManagedAgentRequestBodyHarnessConfiguration = exports.CreateManagedAgentRequestBodyEnvironment = exports.CreateManagedAgentRequestBodyEnvironmentVariables = exports.CreateManagedAgentRequestBodyEnvironmentCredentialReferences = exports.CreateManagedAgentRequestBodyContextConfiguration = exports.CreateManagedAgentRequestBodyContextConfigurationBindings = exports.CreateManagedAgentRequestBodyAgenticFsMounts = void 0;
+exports.CreateManagedAgentRequest = exports.CreateManagedAgentRequestBody = exports.CreateManagedAgentRequestBodyTools = exports.CreateManagedAgentRequestBodyTemplate = exports.CreateManagedAgentRequestBodyTemplateAiRegistry = exports.CreateManagedAgentRequestBodySubAgents = exports.CreateManagedAgentRequestBodySubAgentsSkills = exports.CreateManagedAgentRequestBodySkills = exports.CreateManagedAgentRequestBodySkillsVersionSelector = exports.CreateManagedAgentRequestBodyRuntime = exports.CreateManagedAgentRequestBodyRuntimeSessionPolicy = exports.CreateManagedAgentRequestBodyRuntimeHpa = exports.CreateManagedAgentRequestBodyRuntimeCompute = exports.CreateManagedAgentRequestBodyPromptVariables = exports.CreateManagedAgentRequestBodyOssMounts = exports.CreateManagedAgentRequestBodyNetwork = exports.CreateManagedAgentRequestBodyNetworkAccessVpc = exports.CreateManagedAgentRequestBodyNetworkAccessInternet = exports.CreateManagedAgentRequestBodyModel = exports.CreateManagedAgentRequestBodyModelQuota = exports.CreateManagedAgentRequestBodyHitl = exports.CreateManagedAgentRequestBodyHitlAskUser = exports.CreateManagedAgentRequestBodyHarness = exports.CreateManagedAgentRequestBodyHarnessConfiguration = exports.CreateManagedAgentRequestBodyEnvironment = exports.CreateManagedAgentRequestBodyEnvironmentVariables = exports.CreateManagedAgentRequestBodyEnvironmentCredentialReferences = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints = exports.CreateManagedAgentRequestBodyContextConfiguration = exports.CreateManagedAgentRequestBodyContextConfigurationBindings = exports.CreateManagedAgentRequestBodyAgenticFsMounts = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
@@ -96,6 +96,131 @@ class CreateManagedAgentRequestBodyContextConfiguration extends $dara.Model {
     }
 }
 exports.CreateManagedAgentRequestBodyContextConfiguration = CreateManagedAgentRequestBodyContextConfiguration;
+class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints extends $dara.Model {
+    static names() {
+        return {
+            maxInstances: 'maxInstances',
+            minInstances: 'minInstances',
+            monthDays: 'monthDays',
+            time: 'time',
+            weekdays: 'weekdays',
+        };
+    }
+    static types() {
+        return {
+            maxInstances: 'number',
+            minInstances: 'number',
+            monthDays: { 'type': 'array', 'itemType': 'number' },
+            time: 'string',
+            weekdays: { 'type': 'array', 'itemType': 'number' },
+        };
+    }
+    validate() {
+        if (Array.isArray(this.monthDays)) {
+            $dara.Model.validateArray(this.monthDays);
+        }
+        if (Array.isArray(this.weekdays)) {
+            $dara.Model.validateArray(this.weekdays);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints = CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints;
+class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies extends $dara.Model {
+    static names() {
+        return {
+            endTime: 'endTime',
+            id: 'id',
+            priority: 'priority',
+            repeat: 'repeat',
+            startTime: 'startTime',
+            timePoints: 'timePoints',
+            timeZone: 'timeZone',
+            validity: 'validity',
+        };
+    }
+    static types() {
+        return {
+            endTime: 'string',
+            id: 'string',
+            priority: 'number',
+            repeat: 'string',
+            startTime: 'string',
+            timePoints: { 'type': 'array', 'itemType': CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints },
+            timeZone: 'string',
+            validity: 'string',
+        };
+    }
+    validate() {
+        if (Array.isArray(this.timePoints)) {
+            $dara.Model.validateArray(this.timePoints);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies = CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies;
+class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy extends $dara.Model {
+    static names() {
+        return {
+            enabled: 'enabled',
+            policies: 'policies',
+        };
+    }
+    static types() {
+        return {
+            enabled: 'boolean',
+            policies: { 'type': 'array', 'itemType': CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies },
+        };
+    }
+    validate() {
+        if (Array.isArray(this.policies)) {
+            $dara.Model.validateArray(this.policies);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy = CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy;
+class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy extends $dara.Model {
+    static names() {
+        return {
+            dynamicPolicy: 'dynamicPolicy',
+            enabled: 'enabled',
+            maxSandboxCount: 'maxSandboxCount',
+            minIdleSessions: 'minIdleSessions',
+            minSandboxCount: 'minSandboxCount',
+            scalingMode: 'scalingMode',
+        };
+    }
+    static types() {
+        return {
+            dynamicPolicy: CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy,
+            enabled: 'boolean',
+            maxSandboxCount: 'number',
+            minIdleSessions: 'number',
+            minSandboxCount: 'number',
+            scalingMode: 'string',
+        };
+    }
+    validate() {
+        if (this.dynamicPolicy && typeof this.dynamicPolicy.validate === 'function') {
+            this.dynamicPolicy.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy = CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy;
 class CreateManagedAgentRequestBodyEnvironmentCredentialReferences extends $dara.Model {
     static names() {
         return {
@@ -681,6 +806,7 @@ class CreateManagedAgentRequestBody extends $dara.Model {
             accessScope: 'accessScope',
             agenticFsMounts: 'agenticFsMounts',
             contextConfiguration: 'contextConfiguration',
+            defaultEndpointElasticityPolicy: 'defaultEndpointElasticityPolicy',
             description: 'description',
             environment: 'environment',
             harness: 'harness',
@@ -704,6 +830,7 @@ class CreateManagedAgentRequestBody extends $dara.Model {
             accessScope: 'string',
             agenticFsMounts: { 'type': 'array', 'itemType': CreateManagedAgentRequestBodyAgenticFsMounts },
             contextConfiguration: CreateManagedAgentRequestBodyContextConfiguration,
+            defaultEndpointElasticityPolicy: CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy,
             description: 'string',
             environment: CreateManagedAgentRequestBodyEnvironment,
             harness: CreateManagedAgentRequestBodyHarness,
@@ -727,6 +854,9 @@ class CreateManagedAgentRequestBody extends $dara.Model {
         }
         if (this.contextConfiguration && typeof this.contextConfiguration.validate === 'function') {
             this.contextConfiguration.validate();
+        }
+        if (this.defaultEndpointElasticityPolicy && typeof this.defaultEndpointElasticityPolicy.validate === 'function') {
+            this.defaultEndpointElasticityPolicy.validate();
         }
         if (this.environment && typeof this.environment.validate === 'function') {
             this.environment.validate();

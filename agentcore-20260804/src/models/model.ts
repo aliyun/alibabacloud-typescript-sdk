@@ -93,6 +93,10 @@ export { CreateCustomAgentRequestBodyArtifactContainer } from './CreateCustomAge
 export { CreateCustomAgentRequestBodyArtifact } from './CreateCustomAgentRequest';
 export { CreateCustomAgentRequestBodyCustomImagePullNetwork } from './CreateCustomAgentRequest';
 export { CreateCustomAgentRequestBodyCustomImage } from './CreateCustomAgentRequest';
+export { CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints } from './CreateCustomAgentRequest';
+export { CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies } from './CreateCustomAgentRequest';
+export { CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy } from './CreateCustomAgentRequest';
+export { CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy } from './CreateCustomAgentRequest';
 export { CreateCustomAgentRequestBodyEnvironmentVariables } from './CreateCustomAgentRequest';
 export { CreateCustomAgentRequestBodyEnvironment } from './CreateCustomAgentRequest';
 export { CreateCustomAgentRequestBodyHealthCheck } from './CreateCustomAgentRequest';
@@ -206,6 +210,10 @@ export { CreateKnowledgeBaseResponseBodyData } from './CreateKnowledgeBaseRespon
 export { CreateManagedAgentRequestBodyAgenticFsMounts } from './CreateManagedAgentRequest';
 export { CreateManagedAgentRequestBodyContextConfigurationBindings } from './CreateManagedAgentRequest';
 export { CreateManagedAgentRequestBodyContextConfiguration } from './CreateManagedAgentRequest';
+export { CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints } from './CreateManagedAgentRequest';
+export { CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies } from './CreateManagedAgentRequest';
+export { CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy } from './CreateManagedAgentRequest';
+export { CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy } from './CreateManagedAgentRequest';
 export { CreateManagedAgentRequestBodyEnvironmentCredentialReferences } from './CreateManagedAgentRequest';
 export { CreateManagedAgentRequestBodyEnvironmentVariables } from './CreateManagedAgentRequest';
 export { CreateManagedAgentRequestBodyEnvironment } from './CreateManagedAgentRequest';
@@ -659,6 +667,7 @@ export { GetServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyPolicies
 export { GetServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyPolicies } from './GetServiceEndpointResponseBody';
 export { GetServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicy } from './GetServiceEndpointResponseBody';
 export { GetServiceEndpointResponseBodyDataElasticityPolicy } from './GetServiceEndpointResponseBody';
+export { GetServiceEndpointResponseBodyDataSessionCapacity } from './GetServiceEndpointResponseBody';
 export { GetServiceEndpointResponseBodyDataTarget } from './GetServiceEndpointResponseBody';
 export { GetServiceEndpointResponseBodyData } from './GetServiceEndpointResponseBody';
 export { GetServiceEndpointApiKeyResponseBodyData } from './GetServiceEndpointApiKeyResponseBody';

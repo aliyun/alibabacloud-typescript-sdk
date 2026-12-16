@@ -21,7 +21,7 @@ export class DownloadProtectedOriginalPartResponseBodyData extends $dara.Model {
   contentBase64?: string;
   /**
    * @remarks
-   * The file name used by the caller when saving the file.
+   * The name used to save the original file.
    * 
    * @example
    * guide.txt
@@ -45,7 +45,7 @@ export class DownloadProtectedOriginalPartResponseBodyData extends $dara.Model {
   fileSize?: number;
   /**
    * @remarks
-   * The total number of parts calculated based on 4 MiB per part. The last part can be smaller.
+   * Calculated based on a part size of 4 MiB. The last part can be smaller.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class DownloadProtectedOriginalPartResponseBodyData extends $dara.Model {
   partCount?: number;
   /**
    * @remarks
-   * The sequence number of the part. Valid values: 1 to 13.
+   * The part number, starting from 1. A maximum of 13 parts are supported.
    * 
    * @example
    * 1
@@ -105,7 +105,7 @@ export class DownloadProtectedOriginalPartResponseBodyData extends $dara.Model {
 export class DownloadProtectedOriginalPartResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Returns SUCCESS if the request succeeds, or the corresponding error code if the request fails.
+   * Returns SUCCESS if the request is successful, or the corresponding error code if the request fails.
    * 
    * @example
    * SUCCESS
@@ -113,7 +113,7 @@ export class DownloadProtectedOriginalPartResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The bytes unsealed after the current authentication. Do not cache responses for original files.
+   * The bytes unsealed after the current authentication. Responses containing the original file must not be cached.
    */
   data?: DownloadProtectedOriginalPartResponseBodyData;
   /**
@@ -126,7 +126,7 @@ export class DownloadProtectedOriginalPartResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The processing result of the request. If the request fails, you can check the cause based on the code.
+   * The result of the request. If the request fails, refer to the code for the cause.
    * 
    * @example
    * success
@@ -134,7 +134,7 @@ export class DownloadProtectedOriginalPartResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request. Provide this ID when you troubleshoot issues.
+   * The unique identifier of the request. Provide this ID when troubleshooting issues.
    * 
    * @example
    * A4B61D85-7B55-4CE2-A1AC-117D60F34026

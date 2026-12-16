@@ -12,7 +12,7 @@ export declare class ListPredefinedModelsResponseBodyDataCapabilities extends $d
     document?: boolean;
     /**
      * @remarks
-     * Specifies whether the model is able to invoke multiple tools in a single response through tool calling.
+     * Indicates whether the model is able to invoke multiple tool calling in a single response.
      */
     multiToolCall?: boolean;
     /**
@@ -22,7 +22,7 @@ export declare class ListPredefinedModelsResponseBodyDataCapabilities extends $d
     reasoning?: boolean;
     /**
      * @remarks
-     * Specifies whether the model is able to invoke tools through streaming tool calling.
+     * Indicates whether the model supports streaming tool calling.
      */
     streamToolCall?: boolean;
     /**
@@ -54,7 +54,7 @@ export declare class ListPredefinedModelsResponseBodyDataCapabilities extends $d
 export declare class ListPredefinedModelsResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The model capability configuration.
+     * The model capability configurations.
      */
     capabilities?: ListPredefinedModelsResponseBodyDataCapabilities;
     /**
@@ -67,7 +67,7 @@ export declare class ListPredefinedModelsResponseBodyData extends $dara.Model {
     contextSize?: number;
     /**
      * @remarks
-     * The maximum number of output tokens supported by the model per generation.
+     * The maximum number of output tokens supported by the model in a single generation.
      *
      * @example
      * 131072
@@ -83,7 +83,7 @@ export declare class ListPredefinedModelsResponseBodyData extends $dara.Model {
     modelName?: string;
     /**
      * @remarks
-     * The release date of the model, in the YYYY-MM-DD format.
+     * The release date of the model. Format: YYYY-MM-DD.
      *
      * @example
      * 2025-02-01
@@ -103,7 +103,7 @@ export declare class ListPredefinedModelsResponseBodyData extends $dara.Model {
 export declare class ListPredefinedModelsResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. The value is SUCCESS if the request succeeds.
+     * The business status code. A value of SUCCESS indicates success.
      *
      * @example
      * SUCCESS
@@ -116,7 +116,7 @@ export declare class ListPredefinedModelsResponseBody extends $dara.Model {
     data?: ListPredefinedModelsResponseBodyData[];
     /**
      * @remarks
-     * The HTTP status code. The value is 200 if the request succeeds.
+     * The HTTP status code. A value of 200 indicates success.
      *
      * @example
      * 200
@@ -124,7 +124,7 @@ export declare class ListPredefinedModelsResponseBody extends $dara.Model {
     httpStatusCode?: number;
     /**
      * @remarks
-     * The request processing result message.
+     * The message about the request processing result.
      *
      * @example
      * success

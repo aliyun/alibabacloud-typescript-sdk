@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListServiceEndpointsRequest extends $dara.Model {
     /**
      * @remarks
-     * Filters by the target agent ID.
+     * Filters the results by target agent ID.
      *
      * @example
      * agent-123456
@@ -10,7 +10,7 @@ export declare class ListServiceEndpointsRequest extends $dara.Model {
     agentId?: string;
     /**
      * @remarks
-     * Filters by the target agent version.
+     * Filters the results by target agent version number.
      *
      * @example
      * v1
@@ -18,7 +18,7 @@ export declare class ListServiceEndpointsRequest extends $dara.Model {
     agentVersion?: string;
     /**
      * @remarks
-     * Filters by collaboration component type. Valid values: MATRIX_CLIENT, MATRIX_FEDERATION, and ELEMENT_WEB.
+     * Filters the results by collaboration component type. Valid values: MATRIX_CLIENT, MATRIX_FEDERATION, and ELEMENT_WEB.
      *
      * @example
      * ELEMENT_WEB
@@ -34,7 +34,7 @@ export declare class ListServiceEndpointsRequest extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The cursor used to query the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned from the previous call.
+     * The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned from the previous call.
      *
      * @example
      * djE6YWdlbnRjb3JlLnNlcnZpY2UtZW5kcG9pbnQubGlzdDoyMA
@@ -42,7 +42,7 @@ export declare class ListServiceEndpointsRequest extends $dara.Model {
     nextToken?: string;
     /**
      * @remarks
-     * Filters by the workspace resource binding ID of the target collaboration component.
+     * Filters the results by the workspace resource binding ID of the target collaboration component.
      *
      * @example
      * wrb-123456
@@ -50,7 +50,7 @@ export declare class ListServiceEndpointsRequest extends $dara.Model {
     resourceBindingId?: string;
     /**
      * @remarks
-     * Filters by service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.
+     * Filters the results by service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.
      *
      * @example
      * READY
@@ -58,7 +58,7 @@ export declare class ListServiceEndpointsRequest extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * Filters by target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.
+     * Filters the results by target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.
      *
      * @example
      * AGENT_VERSION
