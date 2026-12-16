@@ -1784,6 +1784,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the P2P single-desktop egress mode.
+   * 
+   * @param request - ModifyP2pDesktopEgressModeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyP2pDesktopEgressModeResponse
+   */
+  async modifyP2pDesktopEgressModeWithOptions(request: $_model.ModifyP2pDesktopEgressModeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyP2pDesktopEgressModeResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.desktopId)) {
+      body["DesktopId"] = request.desktopId;
+    }
+
+    if (!$dara.isNull(request.egressMode)) {
+      body["EgressMode"] = request.egressMode;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyP2pDesktopEgressMode",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyP2pDesktopEgressModeResponse>(await this.callApi(params, req, runtime), new $_model.ModifyP2pDesktopEgressModeResponse({}));
+  }
+
+  /**
+   * Modifies the P2P single-desktop egress mode.
+   * 
+   * @param request - ModifyP2pDesktopEgressModeRequest
+   * @returns ModifyP2pDesktopEgressModeResponse
+   */
+  async modifyP2pDesktopEgressMode(request: $_model.ModifyP2pDesktopEgressModeRequest): Promise<$_model.ModifyP2pDesktopEgressModeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyP2pDesktopEgressModeWithOptions(request, runtime);
+  }
+
+  /**
    * Modifies the name of a virtual private line in a specified workspace.
    * 
    * @param request - ModifySdnNameRequest

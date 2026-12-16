@@ -121,6 +121,9 @@ export { ListUserInvitationCodesResponse } from './ListUserInvitationCodesRespon
 export { ListVersionDistributionRequest } from './ListVersionDistributionRequest';
 export { ListVersionDistributionResponseBody } from './ListVersionDistributionResponseBody';
 export { ListVersionDistributionResponse } from './ListVersionDistributionResponse';
+export { ModifyP2pDesktopEgressModeRequest } from './ModifyP2pDesktopEgressModeRequest';
+export { ModifyP2pDesktopEgressModeResponseBody } from './ModifyP2pDesktopEgressModeResponseBody';
+export { ModifyP2pDesktopEgressModeResponse } from './ModifyP2pDesktopEgressModeResponse';
 export { ModifySdnNameRequest } from './ModifySdnNameRequest';
 export { ModifySdnNameResponseBody } from './ModifySdnNameResponseBody';
 export { ModifySdnNameResponse } from './ModifySdnNameResponse';
