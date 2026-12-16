@@ -30,6 +30,21 @@ export default class Client extends OpenApi {
      */
     addAppLoginMethod(request: $_model.AddAppLoginMethodRequest): Promise<$_model.AddAppLoginMethodResponse>;
     /**
+     * 站点内容聚合
+     *
+     * @param tmpReq - AggregateAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns AggregateAppDatabaseRecordsResponse
+     */
+    aggregateAppDatabaseRecordsWithOptions(tmpReq: $_model.AggregateAppDatabaseRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AggregateAppDatabaseRecordsResponse>;
+    /**
+     * 站点内容聚合
+     *
+     * @param request - AggregateAppDatabaseRecordsRequest
+     * @returns AggregateAppDatabaseRecordsResponse
+     */
+    aggregateAppDatabaseRecords(request: $_model.AggregateAppDatabaseRecordsRequest): Promise<$_model.AggregateAppDatabaseRecordsResponse>;
+    /**
      * Performs resource allocation of a Supabase instance.
      *
      * @remarks
@@ -107,6 +122,36 @@ export default class Client extends OpenApi {
      * @returns BatchCheckResourceMeasureResponse
      */
     batchCheckResourceMeasure(request: $_model.BatchCheckResourceMeasureRequest): Promise<$_model.BatchCheckResourceMeasureResponse>;
+    /**
+     * Updates site content in batches.
+     *
+     * @param tmpReq - BatchUpdateAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns BatchUpdateAppDatabaseRecordsResponse
+     */
+    batchUpdateAppDatabaseRecordsWithOptions(tmpReq: $_model.BatchUpdateAppDatabaseRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.BatchUpdateAppDatabaseRecordsResponse>;
+    /**
+     * Updates site content in batches.
+     *
+     * @param request - BatchUpdateAppDatabaseRecordsRequest
+     * @returns BatchUpdateAppDatabaseRecordsResponse
+     */
+    batchUpdateAppDatabaseRecords(request: $_model.BatchUpdateAppDatabaseRecordsRequest): Promise<$_model.BatchUpdateAppDatabaseRecordsResponse>;
+    /**
+     * Writes site content in batches.
+     *
+     * @param tmpReq - BatchUpsertAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns BatchUpsertAppDatabaseRecordsResponse
+     */
+    batchUpsertAppDatabaseRecordsWithOptions(tmpReq: $_model.BatchUpsertAppDatabaseRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.BatchUpsertAppDatabaseRecordsResponse>;
+    /**
+     * Writes site content in batches.
+     *
+     * @param request - BatchUpsertAppDatabaseRecordsRequest
+     * @returns BatchUpsertAppDatabaseRecordsResponse
+     */
+    batchUpsertAppDatabaseRecords(request: $_model.BatchUpsertAppDatabaseRecordsRequest): Promise<$_model.BatchUpsertAppDatabaseRecordsResponse>;
     /**
      * Binds a domain name to an application and automatically completes DNS resolution verification.
      *
@@ -334,6 +379,21 @@ export default class Client extends OpenApi {
      * @returns CreateAppChatResponse
      */
     createAppChat(request: $_model.CreateAppChatRequest): Promise<$_model.CreateAppChatResponse>;
+    /**
+     * 站点内容创建
+     *
+     * @param tmpReq - CreateAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CreateAppDatabaseRecordResponse
+     */
+    createAppDatabaseRecordWithOptions(tmpReq: $_model.CreateAppDatabaseRecordRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAppDatabaseRecordResponse>;
+    /**
+     * 站点内容创建
+     *
+     * @param request - CreateAppDatabaseRecordRequest
+     * @returns CreateAppDatabaseRecordResponse
+     */
+    createAppDatabaseRecord(request: $_model.CreateAppDatabaseRecordRequest): Promise<$_model.CreateAppDatabaseRecordResponse>;
     /**
      * Creates a website builder application instance.
      *
@@ -592,6 +652,21 @@ export default class Client extends OpenApi {
      * @returns CreateRbacRoleResponse
      */
     createRbacRole(request: $_model.CreateRbacRoleRequest): Promise<$_model.CreateRbacRoleResponse>;
+    /**
+     * 站点内容软删
+     *
+     * @param request - DeleteAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns DeleteAppDatabaseRecordResponse
+     */
+    deleteAppDatabaseRecordWithOptions(request: $_model.DeleteAppDatabaseRecordRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteAppDatabaseRecordResponse>;
+    /**
+     * 站点内容软删
+     *
+     * @param request - DeleteAppDatabaseRecordRequest
+     * @returns DeleteAppDatabaseRecordResponse
+     */
+    deleteAppDatabaseRecord(request: $_model.DeleteAppDatabaseRecordRequest): Promise<$_model.DeleteAppDatabaseRecordResponse>;
     /**
      * Deletes the SSL certificate bound to a website.
      *
@@ -1023,6 +1098,21 @@ export default class Client extends OpenApi {
      * @returns GetAppConversationLockStatusResponse
      */
     getAppConversationLockStatus(request: $_model.GetAppConversationLockStatusRequest): Promise<$_model.GetAppConversationLockStatusResponse>;
+    /**
+     * Retrieves the details of a site content record.
+     *
+     * @param tmpReq - GetAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAppDatabaseRecordResponse
+     */
+    getAppDatabaseRecordWithOptions(tmpReq: $_model.GetAppDatabaseRecordRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAppDatabaseRecordResponse>;
+    /**
+     * Retrieves the details of a site content record.
+     *
+     * @param request - GetAppDatabaseRecordRequest
+     * @returns GetAppDatabaseRecordResponse
+     */
+    getAppDatabaseRecord(request: $_model.GetAppDatabaseRecordRequest): Promise<$_model.GetAppDatabaseRecordResponse>;
     /**
      * Queries the table schema of a database.
      *
@@ -1593,10 +1683,10 @@ export default class Client extends OpenApi {
      */
     getIcpFilingInfoForPartner(request: $_model.GetIcpFilingInfoForPartnerRequest): Promise<$_model.GetIcpFilingInfoForPartnerResponse>;
     /**
-     * 查询合作商生图任务
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1604,10 +1694,10 @@ export default class Client extends OpenApi {
      */
     getImageGenerationTaskForPartnerWithOptions(request: $_model.GetImageGenerationTaskForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetImageGenerationTaskForPartnerResponse>;
     /**
-     * 查询合作商生图任务
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      * @returns GetImageGenerationTaskForPartnerResponse
@@ -2668,6 +2758,21 @@ export default class Client extends OpenApi {
      */
     pushResourceMeasure(request: $_model.PushResourceMeasureRequest): Promise<$_model.PushResourceMeasureResponse>;
     /**
+     * 站点内容查询
+     *
+     * @param tmpReq - QueryAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns QueryAppDatabaseRecordsResponse
+     */
+    queryAppDatabaseRecordsWithOptions(tmpReq: $_model.QueryAppDatabaseRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.QueryAppDatabaseRecordsResponse>;
+    /**
+     * 站点内容查询
+     *
+     * @param request - QueryAppDatabaseRecordsRequest
+     * @returns QueryAppDatabaseRecordsResponse
+     */
+    queryAppDatabaseRecords(request: $_model.QueryAppDatabaseRecordsRequest): Promise<$_model.QueryAppDatabaseRecordsResponse>;
+    /**
      * Queries the acquisition details of inspiration points, including the list of quota accounts and their expiration status.
      *
      * @remarks
@@ -3273,6 +3378,21 @@ export default class Client extends OpenApi {
      */
     rollbackAppPluginVersion(request: $_model.RollbackAppPluginVersionRequest): Promise<$_model.RollbackAppPluginVersionResponse>;
     /**
+     * Atomically saves site products, category associations, and SKUs.
+     *
+     * @param tmpReq - SaveAppProductAtomicRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns SaveAppProductAtomicResponse
+     */
+    saveAppProductAtomicWithOptions(tmpReq: $_model.SaveAppProductAtomicRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SaveAppProductAtomicResponse>;
+    /**
+     * Atomically saves site products, category associations, and SKUs.
+     *
+     * @param request - SaveAppProductAtomicRequest
+     * @returns SaveAppProductAtomicResponse
+     */
+    saveAppProductAtomic(request: $_model.SaveAppProductAtomicRequest): Promise<$_model.SaveAppProductAtomicResponse>;
+    /**
      * Saves a requirement.
      *
      * @remarks
@@ -3429,10 +3549,10 @@ export default class Client extends OpenApi {
      */
     submitAppSeoIndex(request: $_model.SubmitAppSeoIndexRequest): Promise<$_model.SubmitAppSeoIndexResponse>;
     /**
-     * 提交合作商异步批量生图任务
+     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
      *
      * @remarks
-     * 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3440,10 +3560,10 @@ export default class Client extends OpenApi {
      */
     submitImageGenerationTaskForPartnerWithOptions(request: $_model.SubmitImageGenerationTaskForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitImageGenerationTaskForPartnerResponse>;
     /**
-     * 提交合作商异步批量生图任务
+     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
      *
      * @remarks
-     * 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      * @returns SubmitImageGenerationTaskForPartnerResponse
@@ -3605,6 +3725,21 @@ export default class Client extends OpenApi {
      * @returns UpdateAppCodeResponse
      */
     updateAppCode(request: $_model.UpdateAppCodeRequest): Promise<$_model.UpdateAppCodeResponse>;
+    /**
+     * Updates a site content record.
+     *
+     * @param tmpReq - UpdateAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns UpdateAppDatabaseRecordResponse
+     */
+    updateAppDatabaseRecordWithOptions(tmpReq: $_model.UpdateAppDatabaseRecordRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAppDatabaseRecordResponse>;
+    /**
+     * Updates a site content record.
+     *
+     * @param request - UpdateAppDatabaseRecordRequest
+     * @returns UpdateAppDatabaseRecordResponse
+     */
+    updateAppDatabaseRecord(request: $_model.UpdateAppDatabaseRecordRequest): Promise<$_model.UpdateAppDatabaseRecordResponse>;
     /**
      * Updates a file.
      *

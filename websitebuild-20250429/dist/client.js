@@ -139,6 +139,80 @@ class Client extends openapi_core_1.default {
         return await this.addAppLoginMethodWithOptions(request, runtime);
     }
     /**
+     * 站点内容聚合
+     *
+     * @param tmpReq - AggregateAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns AggregateAppDatabaseRecordsResponse
+     */
+    async aggregateAppDatabaseRecordsWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.AggregateAppDatabaseRecordsShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.filters)) {
+            request.filtersShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json");
+        }
+        if (!$dara.isNull(tmpReq.groupBy)) {
+            request.groupByShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.groupBy, "GroupBy", "json");
+        }
+        if (!$dara.isNull(tmpReq.metrics)) {
+            request.metricsShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.metrics, "Metrics", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.distinctField)) {
+            query["DistinctField"] = request.distinctField;
+        }
+        if (!$dara.isNull(request.filtersShrink)) {
+            query["Filters"] = request.filtersShrink;
+        }
+        if (!$dara.isNull(request.groupByShrink)) {
+            query["GroupBy"] = request.groupByShrink;
+        }
+        if (!$dara.isNull(request.includeDeleted)) {
+            query["IncludeDeleted"] = request.includeDeleted;
+        }
+        if (!$dara.isNull(request.limit)) {
+            query["Limit"] = request.limit;
+        }
+        if (!$dara.isNull(request.metricsShrink)) {
+            query["Metrics"] = request.metricsShrink;
+        }
+        if (!$dara.isNull(request.mode)) {
+            query["Mode"] = request.mode;
+        }
+        if (!$dara.isNull(request.table)) {
+            query["Table"] = request.table;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "AggregateAppDatabaseRecords",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.AggregateAppDatabaseRecordsResponse({}));
+    }
+    /**
+     * 站点内容聚合
+     *
+     * @param request - AggregateAppDatabaseRecordsRequest
+     * @returns AggregateAppDatabaseRecordsResponse
+     */
+    async aggregateAppDatabaseRecords(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.aggregateAppDatabaseRecordsWithOptions(request, runtime);
+    }
+    /**
      * Performs resource allocation of a Supabase instance.
      *
      * @remarks
@@ -347,6 +421,136 @@ class Client extends openapi_core_1.default {
     async batchCheckResourceMeasure(request) {
         let runtime = new $dara.RuntimeOptions({});
         return await this.batchCheckResourceMeasureWithOptions(request, runtime);
+    }
+    /**
+     * Updates site content in batches.
+     *
+     * @param tmpReq - BatchUpdateAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns BatchUpdateAppDatabaseRecordsResponse
+     */
+    async batchUpdateAppDatabaseRecordsWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.BatchUpdateAppDatabaseRecordsShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.expectedRevisions)) {
+            request.expectedRevisionsShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.expectedRevisions, "ExpectedRevisions", "json");
+        }
+        if (!$dara.isNull(tmpReq.filters)) {
+            request.filtersShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json");
+        }
+        if (!$dara.isNull(tmpReq.ids)) {
+            request.idsShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.ids, "Ids", "json");
+        }
+        if (!$dara.isNull(tmpReq.patch)) {
+            request.patchShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.patch, "Patch", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.expectedRevisionsShrink)) {
+            query["ExpectedRevisions"] = request.expectedRevisionsShrink;
+        }
+        if (!$dara.isNull(request.filtersShrink)) {
+            query["Filters"] = request.filtersShrink;
+        }
+        if (!$dara.isNull(request.idsShrink)) {
+            query["Ids"] = request.idsShrink;
+        }
+        if (!$dara.isNull(request.limit)) {
+            query["Limit"] = request.limit;
+        }
+        if (!$dara.isNull(request.patchShrink)) {
+            query["Patch"] = request.patchShrink;
+        }
+        if (!$dara.isNull(request.table)) {
+            query["Table"] = request.table;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "BatchUpdateAppDatabaseRecords",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.BatchUpdateAppDatabaseRecordsResponse({}));
+    }
+    /**
+     * Updates site content in batches.
+     *
+     * @param request - BatchUpdateAppDatabaseRecordsRequest
+     * @returns BatchUpdateAppDatabaseRecordsResponse
+     */
+    async batchUpdateAppDatabaseRecords(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.batchUpdateAppDatabaseRecordsWithOptions(request, runtime);
+    }
+    /**
+     * Writes site content in batches.
+     *
+     * @param tmpReq - BatchUpsertAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns BatchUpsertAppDatabaseRecordsResponse
+     */
+    async batchUpsertAppDatabaseRecordsWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.BatchUpsertAppDatabaseRecordsShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.records)) {
+            request.recordsShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.records, "Records", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.conflictKey)) {
+            query["ConflictKey"] = request.conflictKey;
+        }
+        if (!$dara.isNull(request.limit)) {
+            query["Limit"] = request.limit;
+        }
+        if (!$dara.isNull(request.onExisting)) {
+            query["OnExisting"] = request.onExisting;
+        }
+        if (!$dara.isNull(request.recordsShrink)) {
+            query["Records"] = request.recordsShrink;
+        }
+        if (!$dara.isNull(request.table)) {
+            query["Table"] = request.table;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "BatchUpsertAppDatabaseRecords",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.BatchUpsertAppDatabaseRecordsResponse({}));
+    }
+    /**
+     * Writes site content in batches.
+     *
+     * @param request - BatchUpsertAppDatabaseRecordsRequest
+     * @returns BatchUpsertAppDatabaseRecordsResponse
+     */
+    async batchUpsertAppDatabaseRecords(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.batchUpsertAppDatabaseRecordsWithOptions(request, runtime);
     }
     /**
      * Binds a domain name to an application and automatically completes DNS resolution verification.
@@ -1041,6 +1245,59 @@ class Client extends openapi_core_1.default {
     async createAppChat(request) {
         let runtime = new $dara.RuntimeOptions({});
         return await this.createAppChatWithOptions(request, runtime);
+    }
+    /**
+     * 站点内容创建
+     *
+     * @param tmpReq - CreateAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CreateAppDatabaseRecordResponse
+     */
+    async createAppDatabaseRecordWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.CreateAppDatabaseRecordShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.record)) {
+            request.recordShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.record, "Record", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.clientToken)) {
+            query["ClientToken"] = request.clientToken;
+        }
+        if (!$dara.isNull(request.recordShrink)) {
+            query["Record"] = request.recordShrink;
+        }
+        if (!$dara.isNull(request.table)) {
+            query["Table"] = request.table;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "CreateAppDatabaseRecord",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateAppDatabaseRecordResponse({}));
+    }
+    /**
+     * 站点内容创建
+     *
+     * @param request - CreateAppDatabaseRecordRequest
+     * @returns CreateAppDatabaseRecordResponse
+     */
+    async createAppDatabaseRecord(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.createAppDatabaseRecordWithOptions(request, runtime);
     }
     /**
      * Creates a website builder application instance.
@@ -1830,6 +2087,57 @@ class Client extends openapi_core_1.default {
     async createRbacRole(request) {
         let runtime = new $dara.RuntimeOptions({});
         return await this.createRbacRoleWithOptions(request, runtime);
+    }
+    /**
+     * 站点内容软删
+     *
+     * @param request - DeleteAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns DeleteAppDatabaseRecordResponse
+     */
+    async deleteAppDatabaseRecordWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.checkReferences)) {
+            query["CheckReferences"] = request.checkReferences;
+        }
+        if (!$dara.isNull(request.expectedRevision)) {
+            query["ExpectedRevision"] = request.expectedRevision;
+        }
+        if (!$dara.isNull(request.id)) {
+            query["Id"] = request.id;
+        }
+        if (!$dara.isNull(request.table)) {
+            query["Table"] = request.table;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "DeleteAppDatabaseRecord",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.DeleteAppDatabaseRecordResponse({}));
+    }
+    /**
+     * 站点内容软删
+     *
+     * @param request - DeleteAppDatabaseRecordRequest
+     * @returns DeleteAppDatabaseRecordResponse
+     */
+    async deleteAppDatabaseRecord(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.deleteAppDatabaseRecordWithOptions(request, runtime);
     }
     /**
      * Deletes the SSL certificate bound to a website.
@@ -2904,6 +3212,71 @@ class Client extends openapi_core_1.default {
     async getAppConversationLockStatus(request) {
         let runtime = new $dara.RuntimeOptions({});
         return await this.getAppConversationLockStatusWithOptions(request, runtime);
+    }
+    /**
+     * Retrieves the details of a site content record.
+     *
+     * @param tmpReq - GetAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAppDatabaseRecordResponse
+     */
+    async getAppDatabaseRecordWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.GetAppDatabaseRecordShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.include)) {
+            request.includeShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.include, "Include", "json");
+        }
+        if (!$dara.isNull(tmpReq.lookupKey)) {
+            request.lookupKeyShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.lookupKey, "LookupKey", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.id)) {
+            query["Id"] = request.id;
+        }
+        if (!$dara.isNull(request.includeShrink)) {
+            query["Include"] = request.includeShrink;
+        }
+        if (!$dara.isNull(request.includeDeleted)) {
+            query["IncludeDeleted"] = request.includeDeleted;
+        }
+        if (!$dara.isNull(request.includeDeletedChildren)) {
+            query["IncludeDeletedChildren"] = request.includeDeletedChildren;
+        }
+        if (!$dara.isNull(request.lookupKeyShrink)) {
+            query["LookupKey"] = request.lookupKeyShrink;
+        }
+        if (!$dara.isNull(request.table)) {
+            query["Table"] = request.table;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "GetAppDatabaseRecord",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAppDatabaseRecordResponse({}));
+    }
+    /**
+     * Retrieves the details of a site content record.
+     *
+     * @param request - GetAppDatabaseRecordRequest
+     * @returns GetAppDatabaseRecordResponse
+     */
+    async getAppDatabaseRecord(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.getAppDatabaseRecordWithOptions(request, runtime);
     }
     /**
      * Queries the table schema of a database.
@@ -4221,10 +4594,10 @@ class Client extends openapi_core_1.default {
         return await this.getIcpFilingInfoForPartnerWithOptions(request, runtime);
     }
     /**
-     * 查询合作商生图任务
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4253,10 +4626,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetImageGenerationTaskForPartnerResponse({}));
     }
     /**
-     * 查询合作商生图任务
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      * @returns GetImageGenerationTaskForPartnerResponse
@@ -7297,6 +7670,98 @@ class Client extends openapi_core_1.default {
         return await this.pushResourceMeasureWithOptions(request, runtime);
     }
     /**
+     * 站点内容查询
+     *
+     * @param tmpReq - QueryAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns QueryAppDatabaseRecordsResponse
+     */
+    async queryAppDatabaseRecordsWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.QueryAppDatabaseRecordsShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.cursor)) {
+            request.cursorShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.cursor, "Cursor", "json");
+        }
+        if (!$dara.isNull(tmpReq.filters)) {
+            request.filtersShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json");
+        }
+        if (!$dara.isNull(tmpReq.include)) {
+            request.includeShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.include, "Include", "json");
+        }
+        if (!$dara.isNull(tmpReq.orderBy)) {
+            request.orderByShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.orderBy, "OrderBy", "json");
+        }
+        if (!$dara.isNull(tmpReq.select)) {
+            request.selectShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.select, "Select", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.cursorShrink)) {
+            query["Cursor"] = request.cursorShrink;
+        }
+        if (!$dara.isNull(request.filtersShrink)) {
+            query["Filters"] = request.filtersShrink;
+        }
+        if (!$dara.isNull(request.includeShrink)) {
+            query["Include"] = request.includeShrink;
+        }
+        if (!$dara.isNull(request.includeDeleted)) {
+            query["IncludeDeleted"] = request.includeDeleted;
+        }
+        if (!$dara.isNull(request.includeDeletedChildren)) {
+            query["IncludeDeletedChildren"] = request.includeDeletedChildren;
+        }
+        if (!$dara.isNull(request.needTotal)) {
+            query["NeedTotal"] = request.needTotal;
+        }
+        if (!$dara.isNull(request.orderByShrink)) {
+            query["OrderBy"] = request.orderByShrink;
+        }
+        if (!$dara.isNull(request.page)) {
+            query["Page"] = request.page;
+        }
+        if (!$dara.isNull(request.pageSize)) {
+            query["PageSize"] = request.pageSize;
+        }
+        if (!$dara.isNull(request.paginationMode)) {
+            query["PaginationMode"] = request.paginationMode;
+        }
+        if (!$dara.isNull(request.selectShrink)) {
+            query["Select"] = request.selectShrink;
+        }
+        if (!$dara.isNull(request.table)) {
+            query["Table"] = request.table;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "QueryAppDatabaseRecords",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.QueryAppDatabaseRecordsResponse({}));
+    }
+    /**
+     * 站点内容查询
+     *
+     * @param request - QueryAppDatabaseRecordsRequest
+     * @returns QueryAppDatabaseRecordsResponse
+     */
+    async queryAppDatabaseRecords(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.queryAppDatabaseRecordsWithOptions(request, runtime);
+    }
+    /**
      * Queries the acquisition details of inspiration points, including the list of quota accounts and their expiration status.
      *
      * @remarks
@@ -9047,6 +9512,80 @@ class Client extends openapi_core_1.default {
         return await this.rollbackAppPluginVersionWithOptions(request, runtime);
     }
     /**
+     * Atomically saves site products, category associations, and SKUs.
+     *
+     * @param tmpReq - SaveAppProductAtomicRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns SaveAppProductAtomicResponse
+     */
+    async saveAppProductAtomicWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.SaveAppProductAtomicShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.categoryIds)) {
+            request.categoryIdsShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.categoryIds, "CategoryIds", "json");
+        }
+        if (!$dara.isNull(tmpReq.product)) {
+            request.productShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.product, "Product", "json");
+        }
+        if (!$dara.isNull(tmpReq.skus)) {
+            request.skusShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.skus, "Skus", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.categoryIdsShrink)) {
+            query["CategoryIds"] = request.categoryIdsShrink;
+        }
+        if (!$dara.isNull(request.clientToken)) {
+            query["ClientToken"] = request.clientToken;
+        }
+        if (!$dara.isNull(request.expectedRevision)) {
+            query["ExpectedRevision"] = request.expectedRevision;
+        }
+        if (!$dara.isNull(request.externalSyncKey)) {
+            query["ExternalSyncKey"] = request.externalSyncKey;
+        }
+        if (!$dara.isNull(request.productShrink)) {
+            query["Product"] = request.productShrink;
+        }
+        if (!$dara.isNull(request.productId)) {
+            query["ProductId"] = request.productId;
+        }
+        if (!$dara.isNull(request.skusShrink)) {
+            query["Skus"] = request.skusShrink;
+        }
+        if (!$dara.isNull(request.syncMode)) {
+            query["SyncMode"] = request.syncMode;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "SaveAppProductAtomic",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.SaveAppProductAtomicResponse({}));
+    }
+    /**
+     * Atomically saves site products, category associations, and SKUs.
+     *
+     * @param request - SaveAppProductAtomicRequest
+     * @returns SaveAppProductAtomicResponse
+     */
+    async saveAppProductAtomic(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.saveAppProductAtomicWithOptions(request, runtime);
+    }
+    /**
      * Saves a requirement.
      *
      * @remarks
@@ -9526,10 +10065,10 @@ class Client extends openapi_core_1.default {
         return await this.submitAppSeoIndexWithOptions(request, runtime);
     }
     /**
-     * 提交合作商异步批量生图任务
+     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
      *
      * @remarks
-     * 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9567,10 +10106,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.SubmitImageGenerationTaskForPartnerResponse({}));
     }
     /**
-     * 提交合作商异步批量生图任务
+     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
      *
      * @remarks
-     * 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      * @returns SubmitImageGenerationTaskForPartnerResponse
@@ -9970,6 +10509,62 @@ class Client extends openapi_core_1.default {
     async updateAppCode(request) {
         let runtime = new $dara.RuntimeOptions({});
         return await this.updateAppCodeWithOptions(request, runtime);
+    }
+    /**
+     * Updates a site content record.
+     *
+     * @param tmpReq - UpdateAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns UpdateAppDatabaseRecordResponse
+     */
+    async updateAppDatabaseRecordWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.UpdateAppDatabaseRecordShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.patch)) {
+            request.patchShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.patch, "Patch", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.expectedRevision)) {
+            query["ExpectedRevision"] = request.expectedRevision;
+        }
+        if (!$dara.isNull(request.id)) {
+            query["Id"] = request.id;
+        }
+        if (!$dara.isNull(request.patchShrink)) {
+            query["Patch"] = request.patchShrink;
+        }
+        if (!$dara.isNull(request.table)) {
+            query["Table"] = request.table;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "UpdateAppDatabaseRecord",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.UpdateAppDatabaseRecordResponse({}));
+    }
+    /**
+     * Updates a site content record.
+     *
+     * @param request - UpdateAppDatabaseRecordRequest
+     * @returns UpdateAppDatabaseRecordResponse
+     */
+    async updateAppDatabaseRecord(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.updateAppDatabaseRecordWithOptions(request, runtime);
     }
     /**
      * Updates a file.
