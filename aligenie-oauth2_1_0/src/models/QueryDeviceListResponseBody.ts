@@ -3,7 +3,21 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class QueryDeviceListResponseBodyDeviceListDeviceUnionIds extends $dara.Model {
+  /**
+   * @remarks
+   * Organization ID
+   * 
+   * @example
+   * 123456
+   */
   organizationId?: string;
+  /**
+   * @remarks
+   * UnionId
+   * 
+   * @example
+   * cJwXrIut3zIgcKyCiS7aKMAiEiE
+   */
   unionId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -30,18 +44,39 @@ export class QueryDeviceListResponseBodyDeviceListDeviceUnionIds extends $dara.M
 
 export class QueryDeviceListResponseBodyDeviceList extends $dara.Model {
   /**
+   * @remarks
+   * Device image URL
+   * 
    * @example
    * https://XXXXXX
    */
   deviceIconUrl?: string;
+  /**
+   * @remarks
+   * Device name
+   * 
+   * @example
+   * CC10电池版
+   */
   deviceName?: string;
   /**
+   * @remarks
+   * UUID
+   * 
    * @example
    * jMR2********ojVJXk=
    */
   deviceOpenId?: string;
-  deviceUnionIds?: QueryDeviceListResponseBodyDeviceListDeviceUnionIds[];
   /**
+   * @remarks
+   * List of device UnionId information
+   */
+  deviceUnionIds?: QueryDeviceListResponseBodyDeviceListDeviceUnionIds[];
+  model?: string;
+  /**
+   * @remarks
+   * Status: 1 for online, 0 for offline
+   * 
    * @example
    * 1
    */
@@ -52,6 +87,7 @@ export class QueryDeviceListResponseBodyDeviceList extends $dara.Model {
       deviceName: 'DeviceName',
       deviceOpenId: 'DeviceOpenId',
       deviceUnionIds: 'DeviceUnionIds',
+      model: 'Model',
       online: 'Online',
     };
   }
@@ -62,6 +98,7 @@ export class QueryDeviceListResponseBodyDeviceList extends $dara.Model {
       deviceName: 'string',
       deviceOpenId: 'string',
       deviceUnionIds: { 'type': 'array', 'itemType': QueryDeviceListResponseBodyDeviceListDeviceUnionIds },
+      model: 'string',
       online: 'string',
     };
   }
@@ -79,18 +116,31 @@ export class QueryDeviceListResponseBodyDeviceList extends $dara.Model {
 }
 
 export class QueryDeviceListResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * Device List
+   */
   deviceList?: QueryDeviceListResponseBodyDeviceList[];
   /**
+   * @remarks
+   * Entity key
+   * 
    * @example
    * 125****0946
    */
   encodeKey?: string;
   /**
+   * @remarks
+   * Entity Type
+   * 
    * @example
    * PROJECT_ID
    */
   encodeType?: string;
   /**
+   * @remarks
+   * Request ID
+   * 
    * @example
    * 0EC7*726E
    */

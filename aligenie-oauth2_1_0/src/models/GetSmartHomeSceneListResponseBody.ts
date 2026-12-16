@@ -4,10 +4,20 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetSmartHomeSceneListResponseBodyFamilySceneListSceneList extends $dara.Model {
   /**
+   * @remarks
+   * Scenario ID
+   * 
    * @example
    * 6813AH5586qrw1P5ln/123==
    */
   sceneId?: string;
+  /**
+   * @remarks
+   * Scenario Name
+   * 
+   * @example
+   * 温馨模式
+   */
   sceneName?: string;
   static names(): { [key: string]: string } {
     return {
@@ -34,11 +44,25 @@ export class GetSmartHomeSceneListResponseBodyFamilySceneListSceneList extends $
 
 export class GetSmartHomeSceneListResponseBodyFamilySceneList extends $dara.Model {
   /**
+   * @remarks
+   * Family ID
+   * 
    * @example
    * 2iS1AH5eo8qrw1PYBL/Ulq==
    */
   familyId?: string;
+  /**
+   * @remarks
+   * Family Name
+   * 
+   * @example
+   * 我的家
+   */
   familyName?: string;
+  /**
+   * @remarks
+   * Scenario List
+   */
   sceneList?: GetSmartHomeSceneListResponseBodyFamilySceneListSceneList[];
   static names(): { [key: string]: string } {
     return {
@@ -69,8 +93,15 @@ export class GetSmartHomeSceneListResponseBodyFamilySceneList extends $dara.Mode
 }
 
 export class GetSmartHomeSceneListResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * Family-dimension scenario List
+   */
   familySceneList?: GetSmartHomeSceneListResponseBodyFamilySceneList[];
   /**
+   * @remarks
+   * Request ID
+   * 
    * @example
    * 435CF567-12DC-5761-AFA8-650774502E2D
    */

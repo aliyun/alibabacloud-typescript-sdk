@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class CreatePlayingListResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * Request ID
+   * 
    * @example
    * 10002398812
    */

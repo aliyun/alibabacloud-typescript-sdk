@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,7 +12,10 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
-    this._endpointRule = "";
+    this._productId = "AliGenie";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
+    this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("aligenie", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
   }
@@ -30,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建播放列表
+   * Create a playlist
    * 
    * @param tmpReq - CreatePlayingListRequest
    * @param headers - map
@@ -79,7 +83,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建播放列表
+   * Create a playlist
    * 
    * @param request - CreatePlayingListRequest
    * @returns CreatePlayingListResponse
@@ -91,7 +95,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 执行场景
+   * Execute scenario
    * 
    * @param request - ExecuteSceneRequest
    * @param headers - map
@@ -124,7 +128,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 执行场景
+   * Execute scenario
    * 
    * @param request - ExecuteSceneRequest
    * @returns ExecuteSceneResponse
@@ -136,7 +140,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 执行场景（全屋）
+   * Execute a scenario configured by the User in the Whole House App that includes third-party devices.
    * 
    * @param request - ExecuteSmartHomeSceneRequest
    * @param headers - map
@@ -173,7 +177,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 执行场景（全屋）
+   * Execute a scenario configured by the User in the Whole House App that includes third-party devices.
    * 
    * @param request - ExecuteSmartHomeSceneRequest
    * @returns ExecuteSmartHomeSceneResponse
@@ -185,13 +189,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取场景列表
+   * Retrieve the scenario list
    * 
+   * @param request - GetSceneListRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetSceneListResponse
    */
-  async getSceneListWithOptions(headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSceneListResponse> {
+  async getSceneListWithOptions(request: $_model.GetSceneListRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSceneListResponse> {
+    request.validate();
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: headers,
     });
@@ -210,23 +216,27 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取场景列表
+   * Retrieve the scenario list
+   * 
+   * @param request - GetSceneListRequest
    * @returns GetSceneListResponse
    */
-  async getSceneList(): Promise<$_model.GetSceneListResponse> {
+  async getSceneList(request: $_model.GetSceneListRequest): Promise<$_model.GetSceneListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
-    return await this.getSceneListWithOptions(headers, runtime);
+    return await this.getSceneListWithOptions(request, headers, runtime);
   }
 
   /**
-   * 获取场景列表（全屋）
+   * Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.
    * 
+   * @param request - GetSmartHomeSceneListRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetSmartHomeSceneListResponse
    */
-  async getSmartHomeSceneListWithOptions(headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSmartHomeSceneListResponse> {
+  async getSmartHomeSceneListWithOptions(request: $_model.GetSmartHomeSceneListRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSmartHomeSceneListResponse> {
+    request.validate();
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: headers,
     });
@@ -245,23 +255,27 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取场景列表（全屋）
+   * Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.
+   * 
+   * @param request - GetSmartHomeSceneListRequest
    * @returns GetSmartHomeSceneListResponse
    */
-  async getSmartHomeSceneList(): Promise<$_model.GetSmartHomeSceneListResponse> {
+  async getSmartHomeSceneList(request: $_model.GetSmartHomeSceneListRequest): Promise<$_model.GetSmartHomeSceneListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
-    return await this.getSmartHomeSceneListWithOptions(headers, runtime);
+    return await this.getSmartHomeSceneListWithOptions(request, headers, runtime);
   }
 
   /**
-   * 获取
+   * Obtain basic user information
    * 
+   * @param request - GetUserBasicInfoRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetUserBasicInfoResponse
    */
-  async getUserBasicInfoWithOptions(headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetUserBasicInfoResponse> {
+  async getUserBasicInfoWithOptions(request: $_model.GetUserBasicInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetUserBasicInfoResponse> {
+    request.validate();
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: headers,
     });
@@ -280,23 +294,27 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取
+   * Obtain basic user information
+   * 
+   * @param request - GetUserBasicInfoRequest
    * @returns GetUserBasicInfoResponse
    */
-  async getUserBasicInfo(): Promise<$_model.GetUserBasicInfoResponse> {
+  async getUserBasicInfo(request: $_model.GetUserBasicInfoRequest): Promise<$_model.GetUserBasicInfoResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
-    return await this.getUserBasicInfoWithOptions(headers, runtime);
+    return await this.getUserBasicInfoWithOptions(request, headers, runtime);
   }
 
   /**
-   * 获取天猫精灵用户绑定的手机号
+   * Retrieve the phone number attached to a Tmall Genie user
    * 
+   * @param request - GetUserPhoneRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetUserPhoneResponse
    */
-  async getUserPhoneWithOptions(headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetUserPhoneResponse> {
+  async getUserPhoneWithOptions(request: $_model.GetUserPhoneRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetUserPhoneResponse> {
+    request.validate();
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: headers,
     });
@@ -315,17 +333,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取天猫精灵用户绑定的手机号
+   * Retrieve the phone number attached to a Tmall Genie user
+   * 
+   * @param request - GetUserPhoneRequest
    * @returns GetUserPhoneResponse
    */
-  async getUserPhone(): Promise<$_model.GetUserPhoneResponse> {
+  async getUserPhone(request: $_model.GetUserPhoneRequest): Promise<$_model.GetUserPhoneResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
-    return await this.getUserPhoneWithOptions(headers, runtime);
+    return await this.getUserPhoneWithOptions(request, headers, runtime);
   }
 
   /**
-   * OAuth2令牌撤销端点
+   * OAuth 2.0 token revocation endpoint
    * 
    * @param request - OAuth2RevocationEndpointRequest
    * @param headers - OAuth2RevocationEndpointHeaders
@@ -375,7 +395,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * OAuth2令牌撤销端点
+   * OAuth 2.0 token revocation endpoint
    * 
    * @param request - OAuth2RevocationEndpointRequest
    * @returns OAuth2RevocationEndpointResponse
@@ -387,7 +407,9 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * OAuth2令牌端点
+   * The OAuth2 token endpoint currently supports the following two operations:  
+   * 1. Obtain an access_token by using an authorization code.  
+   * 2. Refresh an access_token by using a refresh token.
    * 
    * @param request - OAuth2TokenEndpointRequest
    * @param headers - OAuth2TokenEndpointHeaders
@@ -445,7 +467,9 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * OAuth2令牌端点
+   * The OAuth2 token endpoint currently supports the following two operations:  
+   * 1. Obtain an access_token by using an authorization code.  
+   * 2. Refresh an access_token by using a refresh token.
    * 
    * @param request - OAuth2TokenEndpointRequest
    * @returns OAuth2TokenEndpointResponse
@@ -457,7 +481,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 推送设备通知
+   * Push device notifications
    * 
    * @param tmpReq - PushDeviceNotificationRequest
    * @param headers - map
@@ -504,7 +528,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 推送设备通知
+   * Push device notifications
    * 
    * @param request - PushDeviceNotificationRequest
    * @returns PushDeviceNotificationResponse
@@ -516,13 +540,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询设备列表
+   * Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).
    * 
+   * @param request - QueryDeviceListRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns QueryDeviceListResponse
    */
-  async queryDeviceListWithOptions(headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.QueryDeviceListResponse> {
+  async queryDeviceListWithOptions(request: $_model.QueryDeviceListRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.QueryDeviceListResponse> {
+    request.validate();
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: headers,
     });
@@ -541,13 +567,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询设备列表
+   * Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).
+   * 
+   * @param request - QueryDeviceListRequest
    * @returns QueryDeviceListResponse
    */
-  async queryDeviceList(): Promise<$_model.QueryDeviceListResponse> {
+  async queryDeviceList(request: $_model.QueryDeviceListRequest): Promise<$_model.QueryDeviceListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
-    return await this.queryDeviceListWithOptions(headers, runtime);
+    return await this.queryDeviceListWithOptions(request, headers, runtime);
   }
 
 }

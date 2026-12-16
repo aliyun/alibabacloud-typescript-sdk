@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class ExecuteSceneRequest extends $dara.Model {
   /**
+   * @remarks
+   * Scenario ID
+   * 
    * @example
    * a84a55aa410e460a9ac753570c76fecc
    */

@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetUserPhoneResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * Phone number attached to the Tmall Genie user
+   * 
    * @example
    * 18612345678
    */

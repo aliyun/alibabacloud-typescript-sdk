@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class ExecuteSmartHomeSceneRequest extends $dara.Model {
   /**
    * @remarks
+   * Family ID
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class ExecuteSmartHomeSceneRequest extends $dara.Model {
   familyId?: string;
   /**
    * @remarks
+   * Scenario ID
+   * 
    * This parameter is required.
    * 
    * @example

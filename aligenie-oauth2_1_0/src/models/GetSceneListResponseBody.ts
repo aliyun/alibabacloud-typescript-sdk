@@ -4,10 +4,20 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetSceneListResponseBodySceneList extends $dara.Model {
   /**
+   * @remarks
+   * Scene ID
+   * 
    * @example
    * 840960b85c3c48e0bd7260c1718295fd
    */
   sceneId?: string;
+  /**
+   * @remarks
+   * Scene Name
+   * 
+   * @example
+   * 回家场景
+   */
   sceneName?: string;
   static names(): { [key: string]: string } {
     return {
@@ -34,10 +44,17 @@ export class GetSceneListResponseBodySceneList extends $dara.Model {
 
 export class GetSceneListResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * request ID
+   * 
    * @example
    * 435CF567-58DC-5761-AFA8-650772602E2D
    */
   requestId?: string;
+  /**
+   * @remarks
+   * scenario List
+   */
   sceneList?: GetSceneListResponseBodySceneList[];
   static names(): { [key: string]: string } {
     return {

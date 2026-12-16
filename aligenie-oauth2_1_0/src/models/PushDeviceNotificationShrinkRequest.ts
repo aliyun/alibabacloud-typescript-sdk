@@ -3,7 +3,15 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class PushDeviceNotificationShrinkRequest extends $dara.Model {
+  /**
+   * @remarks
+   * Identity information.
+   */
   tenantInfoShrink?: string;
+  /**
+   * @remarks
+   * Input parameter object for message push.
+   */
   bodyShrink?: string;
   static names(): { [key: string]: string } {
     return {
