@@ -6,7 +6,7 @@ export class CreateTicket4CopilotRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the user account.
-   * >Notice: Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\\"s identity.
+   * >Notice: Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\"s identity.
    * 
    * @example
    * 测试用户
@@ -70,7 +70,7 @@ export class CreateTicket4CopilotRequest extends $dara.Model {
    * 
    * - Maximum: 99,999.
    * 
-   * Each access decrements the ticket\\"s usage count by one.
+   * Each access decrements the ticket\"s usage count by one.
    * 
    * @example
    * 1
@@ -82,7 +82,7 @@ export class CreateTicket4CopilotRequest extends $dara.Model {
    * 
    * >Notice: 
    * 
-   * Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\\"s identity.
+   * Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\"s identity.
    * 
    * @example
    * 9c-asdawf-casxcasd-asdasd

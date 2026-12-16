@@ -1361,7 +1361,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates an AIPro Super Box embedding ticket.
+   * Generates an embedding ticket for the AIPro Super Box.
    * 
    * @param request - CreateTicket4AiProRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1420,7 +1420,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates an AIPro Super Box embedding ticket.
+   * Generates an embedding ticket for the AIPro Super Box.
    * 
    * @param request - CreateTicket4AiProRequest
    * @returns CreateTicket4AiProResponse
@@ -2315,7 +2315,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of tracking tasks. Note: If the caller\\"s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.
+   * Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.
    * 
    * @param request - GetMailTaskListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2358,7 +2358,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of tracking tasks. Note: If the caller\\"s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.
+   * Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.
    * 
    * @param request - GetMailTaskListRequest
    * @returns GetMailTaskListResponse
@@ -2603,7 +2603,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves acceleration engine task information from the management page of a workspace.
+   * Retrieves task information from the acceleration engine management page in a workspace.
    * 
    * @param request - ListAccelerationOfWorkspaceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2650,7 +2650,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves acceleration engine task information from the management page of a workspace.
+   * Retrieves task information from the acceleration engine management page in a workspace.
    * 
    * @param request - ListAccelerationOfWorkspaceRequest
    * @returns ListAccelerationOfWorkspaceResponse
@@ -4367,15 +4367,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Calls an API created in Data Service.
+   * Calls an API that is created in Data Service.
    * 
    * @remarks
    * ### Before you begin
-   * You must first create an API in the Data Service of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
+   * You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
    * ### Limits
    * * The Data Service feature is available only to Professional Edition users.
-   * * For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.
-   * * If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.
+   * * For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.
+   * * If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.
    * 
    * @param request - QueryDataRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4418,15 +4418,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Calls an API created in Data Service.
+   * Calls an API that is created in Data Service.
    * 
    * @remarks
    * ### Before you begin
-   * You must first create an API in the Data Service of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
+   * You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
    * ### Limits
    * * The Data Service feature is available only to Professional Edition users.
-   * * For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.
-   * * If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.
+   * * For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.
+   * * If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.
    * 
    * @param request - QueryDataRequest
    * @returns QueryDataResponse
@@ -5484,6 +5484,60 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the credit usage of users.
+   * 
+   * @param request - QueryUserCreditUsageRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns QueryUserCreditUsageResponse
+   */
+  async queryUserCreditUsageWithOptions(request: $_model.QueryUserCreditUsageRequest, runtime: $dara.RuntimeOptions): Promise<$_model.QueryUserCreditUsageResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.pageNum)) {
+      query["PageNum"] = request.pageNum;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.userGroupIds)) {
+      query["UserGroupIds"] = request.userGroupIds;
+    }
+
+    if (!$dara.isNull(request.userIds)) {
+      query["UserIds"] = request.userIds;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "QueryUserCreditUsage",
+      version: "2022-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.QueryUserCreditUsageResponse>(await this.callApi(params, req, runtime), new $_model.QueryUserCreditUsageResponse({}));
+  }
+
+  /**
+   * Queries the credit usage of users.
+   * 
+   * @param request - QueryUserCreditUsageRequest
+   * @returns QueryUserCreditUsageResponse
+   */
+  async queryUserCreditUsage(request: $_model.QueryUserCreditUsageRequest): Promise<$_model.QueryUserCreditUsageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.queryUserCreditUsageWithOptions(request, runtime);
+  }
+
+  /**
    * You can this operation to obtain information about child user groups under a specified parent user group.
    * 
    * @param request - QueryUserGroupListByParentIdRequest
@@ -6361,6 +6415,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Sets the credit limit for users.
+   * 
+   * @param request - SetUserCreditLimitRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SetUserCreditLimitResponse
+   */
+  async setUserCreditLimitWithOptions(request: $_model.SetUserCreditLimitRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetUserCreditLimitResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.creditLimit)) {
+      query["CreditLimit"] = request.creditLimit;
+    }
+
+    if (!$dara.isNull(request.userGroupIds)) {
+      query["UserGroupIds"] = request.userGroupIds;
+    }
+
+    if (!$dara.isNull(request.userIds)) {
+      query["UserIds"] = request.userIds;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SetUserCreditLimit",
+      version: "2022-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SetUserCreditLimitResponse>(await this.callApi(params, req, runtime), new $_model.SetUserCreditLimitResponse({}));
+  }
+
+  /**
+   * Sets the credit limit for users.
+   * 
+   * @param request - SetUserCreditLimitRequest
+   * @returns SetUserCreditLimitResponse
+   */
+  async setUserCreditLimit(request: $_model.SetUserCreditLimitRequest): Promise<$_model.SetUserCreditLimitResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.setUserCreditLimitWithOptions(request, runtime);
+  }
+
+  /**
    * Synchronize the question count permissions of a specified user to other users
    * 
    * @param request - SmartqAuthTransferRequest
@@ -6581,7 +6685,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the permission attributes of resource collaborative authorization.
+   * Modifies the permission attributes of collaborative resource authorization.
    * 
    * @param request - UpdateAuthorizationAttributesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6624,7 +6728,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the permission attributes of resource collaborative authorization.
+   * Modifies the permission attributes of collaborative resource authorization.
    * 
    * @param request - UpdateAuthorizationAttributesRequest
    * @returns UpdateAuthorizationAttributesResponse

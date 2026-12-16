@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWorkspaceRoleUsersRequest extends $dara.Model {
   /**
    * @remarks
-   * Keyword for the user\\"s nickname.
+   * Keyword for the user\"s nickname.
    * 
    * @example
    * test

@@ -22,8 +22,8 @@ export class CreateTicket4AiProResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * - true: Successful.
-   * - false: Failed.
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

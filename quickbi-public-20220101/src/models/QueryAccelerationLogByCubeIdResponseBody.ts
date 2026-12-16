@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryAccelerationLogByCubeIdResponseBodyResultData extends $dara.Model {
   /**
    * @remarks
-   * The duration. Unit: seconds.
+   * The duration, in seconds.
    * 
    * @example
    * 123
@@ -33,7 +33,7 @@ export class QueryAccelerationLogByCubeIdResponseBodyResultData extends $dara.Mo
    * 
    * - 0: pending
    * - 1: running
-   * - 2: succeeded
+   * - 2: completed
    * - 3: failed
    * - 4: canceled
    * - 5: warning
@@ -44,7 +44,7 @@ export class QueryAccelerationLogByCubeIdResponseBodyResultData extends $dara.Mo
   jobStatus?: string;
   /**
    * @remarks
-   * The task start time. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.
+   * The start time of the task. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.
    * 
    * @example
    * 2025/09/10 13:59:19
@@ -97,10 +97,10 @@ export class QueryAccelerationLogByCubeIdResponseBodyResult extends $dara.Model 
   data?: QueryAccelerationLogByCubeIdResponseBodyResultData[];
   /**
    * @remarks
-   * The next page. A value of NULL or 0 indicates that no next page exists.
+   * The next page. A value of NULL or 0 indicates that there is no next page.
    * 
    * @example
-   * null
+   * 1
    */
   next?: number;
   /**
@@ -121,10 +121,10 @@ export class QueryAccelerationLogByCubeIdResponseBodyResult extends $dara.Model 
   pageSize?: number;
   /**
    * @remarks
-   * The previous page. A value of NULL or 0 indicates that no previous page exists.
+   * The previous page. A value of NULL or 0 indicates that there is no previous page.
    * 
    * @example
-   * null
+   * 1
    */
   pre?: number;
   /**
@@ -190,18 +190,18 @@ export class QueryAccelerationLogByCubeIdResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The execution result of the operation. Valid values:
+   * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: The execution succeeded.
-   * - false: The execution failed.
+   * - true: The operation is successful.
+   * - false: The operation fails.
    */
   result?: QueryAccelerationLogByCubeIdResponseBodyResult;
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
    * 
-   * - true: The request succeeded.
-   * - false: The request failed.
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

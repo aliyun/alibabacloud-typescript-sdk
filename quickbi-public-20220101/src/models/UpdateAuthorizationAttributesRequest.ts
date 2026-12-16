@@ -8,8 +8,8 @@ export class UpdateAuthorizationAttributesRequest extends $dara.Model {
    * The edit permission type. Valid values:
    * 
    * - 0: Private.
-   * - 11: All workspace members except guests. For data forms, datasets, and data sources, this value indicates all workspace developers.
-   * - 12: Specified members. For data forms, datasets, and data sources, this value indicates specified developers.
+   * - 11: All workspace members except visitors. For data entry, datasets, and data sources, this value indicates all workspace developers.
+   * - 12: Specified members. For data entry, datasets, and data sources, this value indicates specified developers.
    * 
    * @example
    * 0
@@ -17,7 +17,7 @@ export class UpdateAuthorizationAttributesRequest extends $dara.Model {
   editPermissionType?: number;
   /**
    * @remarks
-   * The ID of the resource to modify.
+   * The ID of the resource to be modified.
    * 
    * This parameter is required.
    * 
@@ -29,14 +29,14 @@ export class UpdateAuthorizationAttributesRequest extends $dara.Model {
    * @remarks
    * The resource type. Valid values:
    * 
-   * - dashboard: dashboard.
-   * - screen: data visualization.
-   * - report: workbook.
-   * - ANALYSIS: ad hoc analysis.
-   * - dashboardOfflineQuery: self-service data retrieval.
-   * - dataForm: data form.
-   * - cube: dataset.
-   * - datasource: data source.
+   * - dashboard: Dashboard.
+   * - screen: Data screen.
+   * - report: Workbook.
+   * - ANALYSIS: Ad hoc analysis.
+   * - dashboardOfflineQuery: Self-service data retrieval.
+   * - dataForm: Data entry.
+   * - cube: Dataset.
+   * - datasource: Data source.
    * 
    * This parameter is required.
    * 
@@ -48,7 +48,7 @@ export class UpdateAuthorizationAttributesRequest extends $dara.Model {
    * @remarks
    * The usage permission type for datasets and data sources. Valid values:
    * 
-   * - 1: All workspace members except guests.
+   * - 1: All workspace members except visitors.
    * - 2: Specified members.
    * 
    * @example

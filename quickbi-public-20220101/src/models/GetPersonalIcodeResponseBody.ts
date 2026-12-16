@@ -21,7 +21,7 @@ export class GetPersonalICodeResponseBodyResult extends $dara.Model {
   icodeKey?: string;
   /**
    * @remarks
-   * The AccessKey type. Currently, only the value 1 is supported, which indicates a personal AccessKey.
+   * The AK type. Currently, only the value 1 is supported, which indicates a personal AK.
    * 
    * @example
    * 1
@@ -63,7 +63,7 @@ export class GetPersonalICodeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The AccessKey model.
+   * The AK model.
    * 
    * @example
    * {

@@ -21,7 +21,7 @@ export class QuerySmartqPermissionByCubeIdResponseBodyResult extends $dara.Model
   cubeName?: string;
   /**
    * @remarks
-   * Indicates whether the current user has permissions for Smart Q\\&A.
+   * Indicates whether the current user has permissions for Smart Q\&A.
    */
   hasPerssion?: boolean;
   static names(): { [key: string]: string } {

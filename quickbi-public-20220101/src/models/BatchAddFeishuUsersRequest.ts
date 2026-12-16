@@ -8,7 +8,7 @@ export class BatchAddFeishuUsersRequest extends $dara.Model {
    * The information about the users to be added.
    * 
    * @example
-   * {"ad****fd": "test", "82****5a": "t\\"t"}"
+   * {"ad****fd": "test", "82****5a": "t\"t"}"
    */
   feishuUsers?: string;
   /**

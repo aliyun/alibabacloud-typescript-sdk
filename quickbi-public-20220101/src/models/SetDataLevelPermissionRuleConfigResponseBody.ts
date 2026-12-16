@@ -27,7 +27,7 @@ export class SetDataLevelPermissionRuleConfigResponseBody extends $dara.Model {
    *                 "264b7a970b"
    *             ]
    *         },
-   *         "ruleContentJson": "{\\"pathId\\":[\\"264b7a970b\\"]}",
+   *         "ruleContentJson": "{\"pathId\":[\"264b7a970b\"]}",
    *         "ruleContentType": "COLUMN_FORBID"
    *     },
    *     "ruleId": "3971fa8e-f7e0-****-b6e3-5b3167dd7247",

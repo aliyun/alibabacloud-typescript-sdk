@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTicket4AiProRequest extends $dara.Model {
   /**
    * @remarks
-   * The account of the access user to bind. Use this parameter together with AccountType when QuickBIUserId is not specified.
+   * The account of the bound access user. This parameter is used in combination with AccountType when QuickBIUserId is not specified.
    * 
    * @example
    * test
@@ -14,11 +14,11 @@ export class CreateTicket4AiProRequest extends $dara.Model {
   /**
    * @remarks
    * The account type of the user. Valid values:
-   * - 1: Alibaba Cloud account.
-   * - 3: Quick BI custom account.
-   * - 4: DingTalk.
-   * - 5: RAM user.
-   * - 9: WeCom.
+   * - 1: Alibaba Cloud account
+   * - 3: Quick BI custom account
+   * - 4: DingTalk
+   * - 5: RAM user
+   * - 9: WeCom
    * 
    * @example
    * 1
@@ -36,7 +36,7 @@ export class CreateTicket4AiProRequest extends $dara.Model {
   aiProId?: string;
   /**
    * @remarks
-   * The custom pass-through parameter. If specified, it must be a valid JSON string.
+   * The custom pass-through parameter. If specified, the value must be a valid JSON string.
    * 
    * @example
    * test
@@ -52,7 +52,7 @@ export class CreateTicket4AiProRequest extends $dara.Model {
   expireTime?: number;
   /**
    * @remarks
-   * The QuickBI user ID of the access user to bind. Specify either this parameter or the combination of AccountName and AccountType.
+   * The Quick BI user ID of the bound access user. You must specify either this parameter or the combination of AccountName and AccountType. <notice>If neither is specified, the creator of the configuration is bound by default.</notice>
    * 
    * @example
    * test

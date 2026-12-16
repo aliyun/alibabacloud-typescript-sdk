@@ -60,7 +60,7 @@ export class ListDynamicTagResponseBodyResult extends $dara.Model {
    * The table name of the associated data source.
    * 
    * @example
-   * testTable02\\"\\"
+   * testTable02\"\"
    */
   tableName?: string;
   static names(): { [key: string]: string } {

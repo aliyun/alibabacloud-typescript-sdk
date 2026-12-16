@@ -5,10 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetMailTaskListRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number.
-   * 
-   * - Starts from: 1
-   * 
+   * The current page number.
+   * - Starting value: 1
    * - Default value: 1
    * 
    * @example
@@ -17,8 +15,7 @@ export class GetMailTaskListRequest extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
-   * 
+   * The number of entries per page.
    * - Default value: 25
    * 
    * @example
@@ -27,7 +24,7 @@ export class GetMailTaskListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Specifies whether the tracking task is paused.
+   * Specifies whether the subscription task is paused.
    * 
    * @example
    * true
@@ -35,7 +32,7 @@ export class GetMailTaskListRequest extends $dara.Model {
   paused?: boolean;
   /**
    * @remarks
-   * The nickname of the user who owns the tracking task. If this parameter is not specified, all tasks are returned.
+   * The nickname of the subscription owner. If this parameter is not specified, all subscription tasks are queried.
    * 
    * @example
    * test

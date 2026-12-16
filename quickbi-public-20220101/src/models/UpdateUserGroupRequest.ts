@@ -8,7 +8,7 @@ export class UpdateUserGroupRequest extends $dara.Model {
    * The description of the user group.
    * 
    * *   Format verification: Maximum length 255
-   * *   Special format verification: Chinese and English digits_ \\ / | () ] [
+   * *   Special format verification: Chinese and English digits_ \ / | () ] [
    * 
    * @example
    * Description
@@ -29,7 +29,7 @@ export class UpdateUserGroupRequest extends $dara.Model {
    * The name of the user group.
    * 
    * *   Format verification: Maximum length 255
-   * *   Special format verification: Chinese and English digits_ \\ / | () ] [
+   * *   Special format verification: Chinese and English digits_ \ / | () ] [
    * 
    * @example
    * pop0001

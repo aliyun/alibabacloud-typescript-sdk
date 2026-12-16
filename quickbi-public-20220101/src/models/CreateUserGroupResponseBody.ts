@@ -13,7 +13,7 @@ export class CreateUserGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the added user group is returned. An empty string \\"\\" is returned if the add fails.
+   * The ID of the added user group is returned. An empty string \"\" is returned if the add fails.
    * 
    * @example
    * f5eeb52e-d9c2-4a8b-80e3-47ab55c2****

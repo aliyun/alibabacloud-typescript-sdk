@@ -27,7 +27,7 @@ export class QueryUserGroupMemberResponseBodyResult extends $dara.Model {
    * The name of the user group or the nickname of the user group member.
    * 
    * @example
-   * Xiao Liu\\"s test user group
+   * Xiao Liu\"s test user group
    */
   name?: string;
   /**

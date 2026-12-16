@@ -23,7 +23,7 @@ export class UpdateUserTagMetaRequest extends $dara.Model {
   tagId?: string;
   /**
    * @remarks
-   * The name of the tag. The maximum length is 50 characters. Only letters, digits, and the /, \\, |, [, ], (, and ) symbols are allowed.
+   * The name of the tag. The maximum length is 50 characters. Only letters, digits, and the /, \, |, [, ], (, and ) symbols are allowed.
    * 
    * This parameter is required.
    * 

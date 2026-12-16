@@ -21,7 +21,7 @@ export class GetMailTaskListResponseBodyResultData extends $dara.Model {
   bizOwnerUserId?: string;
   /**
    * @remarks
-   * The mail ID of the tracking task.
+   * The mail ID of the subscription task.
    * 
    * @example
    * 2342526
@@ -29,10 +29,8 @@ export class GetMailTaskListResponseBodyResultData extends $dara.Model {
   mailId?: string;
   /**
    * @remarks
-   * Indicates whether the task is paused.
-   * 
+   * Specifies whether the task is paused. Valid values:
    * - true: The task is paused.
-   * 
    * - false: The task is not paused.
    * 
    * @example
@@ -41,7 +39,7 @@ export class GetMailTaskListResponseBodyResultData extends $dara.Model {
   paused?: boolean;
   /**
    * @remarks
-   * The name of the tracking task.
+   * The name of the subscription task.
    * 
    * @example
    * test
@@ -79,15 +77,15 @@ export class GetMailTaskListResponseBodyResultData extends $dara.Model {
 export class GetMailTaskListResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * An array of tracking task models.
+   * The array of subscription task information models.
    */
   data?: GetMailTaskListResponseBodyResultData[];
   /**
    * @remarks
-   * The next page number. A value of null or 0 indicates that there is no next page.
+   * The next page number. A value of NULL or 0 indicates that there is no next page.
    * 
    * @example
-   * 0
+   * 1
    */
   next?: number;
   /**
@@ -100,7 +98,7 @@ export class GetMailTaskListResponseBodyResult extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The number of entries per page that was set for the request.
+   * The number of entries per page specified in the request.
    * 
    * @example
    * 10
@@ -108,10 +106,10 @@ export class GetMailTaskListResponseBodyResult extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The previous page number. A value of null or 0 indicates that there is no previous page.
+   * The previous page number. A value of NULL or 0 indicates that there is no previous page.
    * 
    * @example
-   * 0
+   * 1
    */
   pre?: number;
   /**
@@ -169,7 +167,7 @@ export class GetMailTaskListResponseBodyResult extends $dara.Model {
 export class GetMailTaskListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0c52************8e1952a3
@@ -177,15 +175,13 @@ export class GetMailTaskListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The paging information for the tracking tasks.
+   * The pagination information of the subscription tasks.
    */
   result?: GetMailTaskListResponseBodyResult;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - true: The request was successful.
-   * 
+   * Specifies whether the request is successful. Valid values:
+   * - true: The request succeeded.
    * - false: The request failed.
    * 
    * @example

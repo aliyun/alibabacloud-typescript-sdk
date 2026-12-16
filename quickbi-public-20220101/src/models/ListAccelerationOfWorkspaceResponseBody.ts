@@ -29,7 +29,7 @@ export class ListAccelerationOfWorkspaceResponseBodyResultData extends $dara.Mod
   cubeName?: string;
   /**
    * @remarks
-   * The time when acceleration was enabled, in the format of YYYYMMDD HH:mm:ss.
+   * The time when acceleration was enabled in the YYYYMMDD HH:mm:ss format.
    * 
    * @example
    * 20250911 00:00:00
@@ -53,11 +53,10 @@ export class ListAccelerationOfWorkspaceResponseBodyResultData extends $dara.Mod
   jobId?: string;
   /**
    * @remarks
-   * The status. Valid values:
-   * 
+   * The task status. Valid values:
    * - 0: pending
    * - 1: running
-   * - 2: completed
+   * - 2: succeeded
    * - 3: failed
    * - 4: canceled
    * - 5: warning
@@ -68,7 +67,7 @@ export class ListAccelerationOfWorkspaceResponseBodyResultData extends $dara.Mod
   jobStatus?: number;
   /**
    * @remarks
-   * The last modification time, in the format of YYYYMMDD HH:mm:ss.
+   * The last update time in the YYYYMMDD HH:mm:ss format.
    * 
    * @example
    * 20250911 00:00:00
@@ -127,10 +126,10 @@ export class ListAccelerationOfWorkspaceResponseBodyResult extends $dara.Model {
   data?: ListAccelerationOfWorkspaceResponseBodyResultData[];
   /**
    * @remarks
-   * The next page number. A value of NULL or 0 indicates that there is no next page.
+   * The next page number. A value of NULL or 0 indicates that no next page exists.
    * 
    * @example
-   * null
+   * 1
    */
   next?: number;
   /**
@@ -143,7 +142,7 @@ export class ListAccelerationOfWorkspaceResponseBodyResult extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The number of rows per page specified in the request.
+   * The number of entries per page specified in the request.
    * 
    * @example
    * 10
@@ -151,15 +150,15 @@ export class ListAccelerationOfWorkspaceResponseBodyResult extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The previous page number. A value of NULL or 0 indicates that there is no previous page.
+   * The previous page number. A value of NULL or 0 indicates that no previous page exists.
    * 
    * @example
-   * 0
+   * 1
    */
   pre?: number;
   /**
    * @remarks
-   * The total number of rows.
+   * The total number of entries.
    * 
    * @example
    * 18
@@ -225,9 +224,8 @@ export class ListAccelerationOfWorkspaceResponseBody extends $dara.Model {
   result?: ListAccelerationOfWorkspaceResponseBodyResult;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - true: The request was successful.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request succeeded.
    * - false: The request failed.
    * 
    * @example

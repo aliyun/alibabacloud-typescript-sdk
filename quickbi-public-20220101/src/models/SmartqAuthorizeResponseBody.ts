@@ -13,7 +13,7 @@ export class SmartqAuthorizeResponseBodyResult extends $dara.Model {
   detailMessage?: string;
   /**
    * @remarks
-   * The Q\\&A resource ID.
+   * The Q\&A resource ID.
    * 
    * @example
    * 617277C****************ABA47E31

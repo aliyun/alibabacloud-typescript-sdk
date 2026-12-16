@@ -13,10 +13,10 @@ export class UpdateAuthorizationAttributesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The execution result of the operation. Valid values:
+   * The execution result of the API operation. Valid values:
    * 
-   * - true: Successful.
-   * - false: Failed.
+   * - true: The execution succeeded.
+   * - false: The execution failed.
    * 
    * @example
    * true
@@ -24,7 +24,7 @@ export class UpdateAuthorizationAttributesResponseBody extends $dara.Model {
   result?: boolean;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

@@ -77,7 +77,7 @@ export class UpdateUserRequest extends $dara.Model {
    * The nickname.
    * 
    * - Format check: The maximum length is 50 characters.
-   * - Special format check: Chinese characters, English letters, digits, _ \\ / | () ] [
+   * - Special format check: Chinese characters, English letters, digits, _ \ / | () ] [
    * 
    * @example
    * test

@@ -51,7 +51,7 @@ export class QueryWorksBloodRelationshipResponseBodyResultQueryParams extends $d
    * The expression of the calculated field.
    * 
    * @example
-   * BI_DATEADD([Time], 100, \\"day\\")
+   * BI_DATEADD([Time], 100, \"day\")
    */
   expression?: string;
   /**

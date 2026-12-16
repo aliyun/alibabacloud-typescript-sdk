@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAccelerationOfWorkspaceRequest extends $dara.Model {
   /**
    * @remarks
-   * The user ID in Quick BI, not your Alibaba Cloud account ID. You can call the QueryUserInfoByAccount operation to obtain the user ID.
+   * The user ID in Quick BI, which is not your Alibaba Cloud account ID. You can call the QueryUserInfoByAccount operation to obtain the user ID.
    * 
    * @example
    * 1***************139
@@ -29,9 +29,7 @@ export class ListAccelerationOfWorkspaceRequest extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The number of rows per page for a paged query.
-   * 
-   * Default value: 10.
+   * The number of entries per page for paging in a paged query. Default value: 10.
    * 
    * @example
    * 10

@@ -54,7 +54,7 @@ export class UpdateDataSourceRequest extends $dara.Model {
    *     "dsType": "mysql",
    *     "username": "root",
    *     "config":  {
-   *         "initialSql": "Set timezone = \\"-10\\""
+   *         "initialSql": "Set timezone = \"-10\""
    *     }
    * }
    */

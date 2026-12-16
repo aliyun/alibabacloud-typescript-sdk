@@ -13,7 +13,7 @@ export class ListDataSourceResponseBodyResult extends $dara.Model {
   creatorId?: string;
   /**
    * @remarks
-   * Owner\\"s nickname.
+   * Owner\"s nickname.
    * 
    * @example
    * system

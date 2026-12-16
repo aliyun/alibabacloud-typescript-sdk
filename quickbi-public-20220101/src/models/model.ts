@@ -105,6 +105,8 @@ export { QuerySharesToUserListResponseBodyResult } from './QuerySharesToUserList
 export { QuerySmartqPermissionByCubeIdResponseBodyResult } from './QuerySmartqPermissionByCubeIdResponseBody';
 export { QueryTicketInfoResponseBodyResult } from './QueryTicketInfoResponseBody';
 export { QueryUserByMobileAccountResponseBodyResult } from './QueryUserByMobileAccountResponseBody';
+export { QueryUserCreditUsageResponseBodyResultRecords } from './QueryUserCreditUsageResponseBody';
+export { QueryUserCreditUsageResponseBodyResult } from './QueryUserCreditUsageResponseBody';
 export { QueryUserGroupListByParentIdResponseBodyResult } from './QueryUserGroupListByParentIdResponseBody';
 export { QueryUserGroupMemberResponseBodyResult } from './QueryUserGroupMemberResponseBody';
 export { QueryUserInfoByAccountResponseBodyResult } from './QueryUserInfoByAccountResponseBody';
@@ -130,6 +132,8 @@ export { QueryWorkspaceRoleConfigResponseBodyResult } from './QueryWorkspaceRole
 export { QueryWorkspaceUserListResponseBodyResultDataRole } from './QueryWorkspaceUserListResponseBody';
 export { QueryWorkspaceUserListResponseBodyResultData } from './QueryWorkspaceUserListResponseBody';
 export { QueryWorkspaceUserListResponseBodyResult } from './QueryWorkspaceUserListResponseBody';
+export { SetUserCreditLimitResponseBodyResultFailedList } from './SetUserCreditLimitResponseBody';
+export { SetUserCreditLimitResponseBodyResult } from './SetUserCreditLimitResponseBody';
 export { SmartqAuthorizeResponseBodyResult } from './SmartqAuthorizeResponseBody';
 export { SmartqQueryAbilityResponseBodyResultMetaType } from './SmartqQueryAbilityResponseBody';
 export { SmartqQueryAbilityResponseBodyResultValues } from './SmartqQueryAbilityResponseBody';
@@ -458,6 +462,9 @@ export { QueryTicketInfoResponse } from './QueryTicketInfoResponse';
 export { QueryUserByMobileAccountRequest } from './QueryUserByMobileAccountRequest';
 export { QueryUserByMobileAccountResponseBody } from './QueryUserByMobileAccountResponseBody';
 export { QueryUserByMobileAccountResponse } from './QueryUserByMobileAccountResponse';
+export { QueryUserCreditUsageRequest } from './QueryUserCreditUsageRequest';
+export { QueryUserCreditUsageResponseBody } from './QueryUserCreditUsageResponseBody';
+export { QueryUserCreditUsageResponse } from './QueryUserCreditUsageResponse';
 export { QueryUserGroupListByParentIdRequest } from './QueryUserGroupListByParentIdRequest';
 export { QueryUserGroupListByParentIdResponseBody } from './QueryUserGroupListByParentIdResponseBody';
 export { QueryUserGroupListByParentIdResponse } from './QueryUserGroupListByParentIdResponse';
@@ -514,6 +521,9 @@ export { SetDataLevelPermissionRuleConfigResponse } from './SetDataLevelPermissi
 export { SetDataLevelPermissionWhiteListRequest } from './SetDataLevelPermissionWhiteListRequest';
 export { SetDataLevelPermissionWhiteListResponseBody } from './SetDataLevelPermissionWhiteListResponseBody';
 export { SetDataLevelPermissionWhiteListResponse } from './SetDataLevelPermissionWhiteListResponse';
+export { SetUserCreditLimitRequest } from './SetUserCreditLimitRequest';
+export { SetUserCreditLimitResponseBody } from './SetUserCreditLimitResponseBody';
+export { SetUserCreditLimitResponse } from './SetUserCreditLimitResponse';
 export { SmartqAuthTransferRequest } from './SmartqAuthTransferRequest';
 export { SmartqAuthTransferResponseBody } from './SmartqAuthTransferResponseBody';
 export { SmartqAuthTransferResponse } from './SmartqAuthTransferResponse';

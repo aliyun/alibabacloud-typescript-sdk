@@ -21,7 +21,7 @@ export class CreateUserGroupRequest extends $dara.Model {
    * The description of the user group.
    * 
    * *   Format verification: Maximum length 255
-   * *   Special format verification: Chinese and English digits_ \\ / | () ] [
+   * *   Special format verification: Chinese and English digits_ \ / | () ] [
    * 
    * @example
    * User group description
@@ -43,7 +43,7 @@ export class CreateUserGroupRequest extends $dara.Model {
    * The name of the RAM user group.
    * 
    * *   Format verification: Maximum length 255
-   * *   Special format verification: Chinese and English digits_ \\ / | () ] [
+   * *   Special format verification: Chinese and English digits_ \ / | () ] [
    * 
    * This parameter is required.
    * 

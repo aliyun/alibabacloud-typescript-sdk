@@ -6,7 +6,7 @@ export class SmartqAuthorizeRequest extends $dara.Model {
   /**
    * @remarks
    * An array of dataset IDs. Separate multiple IDs with commas.
-   * >Notice: This parameter is converted to the corresponding Q\\&A resource ID for authorization. If a \\`cubeId\\` does not correspond to an existing Q\\&A resource, an error is reported that the Q\\&A resource does not exist. Ensure that the \\`cubeId\\` is correct.
+   * >Notice: This parameter is converted to the corresponding Q\&A resource ID for authorization. If a \`cubeId\` does not correspond to an existing Q\&A resource, an error is reported that the Q\&A resource does not exist. Ensure that the \`cubeId\` is correct.
    * 
    * @example
    * wasdasd*******1235235sd,ASDAS*********ASDAW123
@@ -31,7 +31,7 @@ export class SmartqAuthorizeRequest extends $dara.Model {
   llmCubeThemes?: string;
   /**
    * @remarks
-   * An array of Q\\&A resource IDs. Separate multiple IDs with commas.
+   * An array of Q\&A resource IDs. Separate multiple IDs with commas.
    * 
    * @example
    * wasdasd*******1235235sd,ASDAS*********ASDAW123
@@ -54,7 +54,7 @@ export class SmartqAuthorizeRequest extends $dara.Model {
   /**
    * @remarks
    * An array of user IDs. Separate multiple IDs with commas.
-   * >Notice: The number of user IDs × (the number of Q\\&A resources + the number of analysis subjects) in a single request cannot exceed 100.
+   * >Notice: The number of user IDs × (the number of Q\&A resources + the number of analysis subjects) in a single request cannot exceed 100.
    * 
    * This parameter is required.
    * 
