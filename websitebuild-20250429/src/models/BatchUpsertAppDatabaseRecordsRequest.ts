@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchUpsertAppDatabaseRecordsRequest extends $dara.Model {
   /**
    * @remarks
-   * The business ID of the target site. Specify a site that the current account has permissions to manage and for which the standard CMS is initialized.
+   * The business ID of the target site. Use a site that the current account has permissions to manage and that has the standard CMS initialized.
    * 
    * @example
    * WS20261215090000000001
@@ -13,7 +13,7 @@ export class BatchUpsertAppDatabaseRecordsRequest extends $dara.Model {
   bizId?: string;
   /**
    * @remarks
-   * The key used to determine whether a record already exists. Use external_sync_key for products, articles, cases, blogs, and media, type_slug for categories, and relation_edge for content associations.
+   * The key used to determine whether a record already exists. Use external_sync_key for products, articles, cases, blogs, and media. Use type_slug for categories. Use relation_edge for content associations.
    * 
    * @example
    * external_sync_key
@@ -29,7 +29,7 @@ export class BatchUpsertAppDatabaseRecordsRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The action to take when an active record is matched. require_revision updates the record based on the version, and skip skips existing versioned records.
+   * The processing method when a valid record is matched. require_revision updates the record by version, and skip skips existing versioned records.
    * 
    * @example
    * require_revision
@@ -37,12 +37,12 @@ export class BatchUpsertAppDatabaseRecordsRequest extends $dara.Model {
   onExisting?: string;
   /**
    * @remarks
-   * Each element represents a record and contains the fields that correspond to the conflict key. To update an existing versioned record that matches the conflict key, specify ExpectedRevision in the element.
+   * Each element is a record that contains the fields corresponding to the conflict key. When an existing versioned record is matched and updated, provide ExpectedRevision in the element.
    */
   records?: { [key: string]: any }[];
   /**
    * @remarks
-   * The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products refers to products.
+   * The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents items.
    * 
    * @example
    * products

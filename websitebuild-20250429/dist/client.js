@@ -9557,7 +9557,7 @@ class Client extends openapi_core_1.default {
         return await this.rollbackAppPluginVersionWithOptions(request, runtime);
     }
     /**
-     * Atomically saves site products, category associations, and SKUs.
+     * Atomically saves a site product, its category associations, and SKUs.
      *
      * @param tmpReq - SaveAppProductAtomicRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9621,7 +9621,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.SaveAppProductAtomicResponse({}));
     }
     /**
-     * Atomically saves site products, category associations, and SKUs.
+     * Atomically saves a site product, its category associations, and SKUs.
      *
      * @param request - SaveAppProductAtomicRequest
      * @returns SaveAppProductAtomicResponse

@@ -10603,7 +10603,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Atomically saves site products, category associations, and SKUs.
+   * Atomically saves a site product, its category associations, and SKUs.
    * 
    * @param tmpReq - SaveAppProductAtomicRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10680,7 +10680,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Atomically saves site products, category associations, and SKUs.
+   * Atomically saves a site product, its category associations, and SKUs.
    * 
    * @param request - SaveAppProductAtomicRequest
    * @returns SaveAppProductAtomicResponse

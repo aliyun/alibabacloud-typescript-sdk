@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchUpdateAppDatabaseRecordsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of records that were successfully updated.
+   * The number of records that are successfully updated.
    * 
    * @example
    * 1
@@ -13,12 +13,12 @@ export class BatchUpdateAppDatabaseRecordsResponseBodyData extends $dara.Model {
   affectedCount?: number;
   /**
    * @remarks
-   * The records that failed to be updated, including the original index, record ID, and cause of failure.
+   * The list of records that fail to be updated, including the original index, record identifier, and cause of failure.
    */
   failedItems?: { [key: string]: any }[];
   /**
    * @remarks
-   * The UUIDs of the records that were successfully updated.
+   * The UUIDs of the records that are successfully updated.
    */
   updatedIds?: string[];
   static names(): { [key: string]: string } {
@@ -63,7 +63,7 @@ export class BatchUpdateAppDatabaseRecordsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The results of the batch update of site content records.
+   * The result of batch updating site content records.
    */
   data?: BatchUpdateAppDatabaseRecordsResponseBodyData;
   /**
@@ -71,12 +71,12 @@ export class BatchUpdateAppDatabaseRecordsResponseBody extends $dara.Model {
    * The error message returned when the request fails.
    * 
    * @example
-   * You are not authorized to access the target site
+   * No permissions to access the target site
    */
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID to troubleshoot issues.
+   * The unique identifier of the request. You can use this ID for troubleshooting.
    * 
    * @example
    * 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
@@ -84,7 +84,7 @@ export class BatchUpdateAppDatabaseRecordsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. For batch operations, also check the processing result of each record.
+   * Indicates whether the request is successful. For batch operations, also check the processing result of each record.
    * 
    * @example
    * true

@@ -63,7 +63,7 @@ export class AggregateAppDatabaseRecordsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The statistics result of the site content records.
+   * The aggregation results of the site content records.
    */
   data?: AggregateAppDatabaseRecordsResponseBodyData;
   /**

@@ -3393,7 +3393,7 @@ export default class Client extends OpenApi {
      */
     rollbackAppPluginVersion(request: $_model.RollbackAppPluginVersionRequest): Promise<$_model.RollbackAppPluginVersionResponse>;
     /**
-     * Atomically saves site products, category associations, and SKUs.
+     * Atomically saves a site product, its category associations, and SKUs.
      *
      * @param tmpReq - SaveAppProductAtomicRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3401,7 +3401,7 @@ export default class Client extends OpenApi {
      */
     saveAppProductAtomicWithOptions(tmpReq: $_model.SaveAppProductAtomicRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SaveAppProductAtomicResponse>;
     /**
-     * Atomically saves site products, category associations, and SKUs.
+     * Atomically saves a site product, its category associations, and SKUs.
      *
      * @param request - SaveAppProductAtomicRequest
      * @returns SaveAppProductAtomicResponse

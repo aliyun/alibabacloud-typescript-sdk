@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveAppProductAtomicResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether a new record was created.
+   * Indicates whether a record was created.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class SaveAppProductAtomicResponseBodyData extends $dara.Model {
   created?: boolean;
   /**
    * @remarks
-   * The saved product primary record.
+   * The saved product main record.
    * 
    * @example
    * {"id":"c45ac3e8-e885-4b8f-91c9-b5b9a3103c21","title":"Recycled paper bag","slug":"paper-bag","status":"draft","revision":3}
@@ -21,17 +21,17 @@ export class SaveAppProductAtomicResponseBodyData extends $dara.Model {
   product?: { [key: string]: any };
   /**
    * @remarks
-   * The product-category association records returned by this save operation.
+   * The product-category association records returned in this save operation.
    */
   productCategoryLinks?: { [key: string]: any }[];
   /**
    * @remarks
-   * The SKU records returned by this save operation.
+   * The SKU records returned in this save operation.
    */
   productSkus?: { [key: string]: any }[];
   /**
    * @remarks
-   * The record version number after the operation is completed, which can be used for the next version check.
+   * The record version number after the operation is completed. You can use this version number for the next version check.
    * 
    * @example
    * 3
@@ -86,7 +86,7 @@ export class SaveAppProductAtomicResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The result of saving the product along with its categories and specifications in a single transaction.
+   * The result of saving the product, its categories, and its specifications in a single transaction.
    */
   data?: SaveAppProductAtomicResponseBodyData;
   /**
@@ -94,12 +94,12 @@ export class SaveAppProductAtomicResponseBody extends $dara.Model {
    * The error message returned when the request fails.
    * 
    * @example
-   * No permission to access the target site
+   * No permissions to access the target site
    */
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used for troubleshooting.
+   * The unique identifier of the request. You can use this ID for troubleshooting.
    * 
    * @example
    * 2BF206B1-8ACB-48D1-9578-3BEF56881FC9

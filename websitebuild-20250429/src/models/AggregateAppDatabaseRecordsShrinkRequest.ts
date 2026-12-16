@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AggregateAppDatabaseRecordsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS has been initialized.
+   * The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS is initialized.
    * 
    * @example
    * WS20261215090000000001
@@ -21,7 +21,7 @@ export class AggregateAppDatabaseRecordsShrinkRequest extends $dara.Model {
   distinctField?: string;
   /**
    * @remarks
-   * The list of filter conditions. Each condition specifies the Field, Op, and Value parameters.
+   * The list of filter conditions. Each condition specifies a field (Field), an operator (Op), and a comparison value (Value).
    */
   filtersShrink?: string;
   /**
@@ -39,7 +39,7 @@ export class AggregateAppDatabaseRecordsShrinkRequest extends $dara.Model {
   includeDeleted?: boolean;
   /**
    * @remarks
-   * The maximum number of rows to return in the statistics result. The maximum value is 2000.
+   * The maximum number of rows to return in the aggregation results. Maximum value: 2000.
    * 
    * @example
    * 100
@@ -52,7 +52,10 @@ export class AggregateAppDatabaseRecordsShrinkRequest extends $dara.Model {
   metricsShrink?: string;
   /**
    * @remarks
-   * The statistics mode. group_agg performs grouping and aggregation by field, distinct_values is used to deduplicate values, and jsonb_specs_summary summarizes product specifications.
+   * The statistical method. Valid values:
+   * - group_agg: Performs grouping and aggregation by field.
+   * - distinct_values: Queries values to deduplicate.
+   * - jsonb_specs_summary: Summarizes product specifications.
    * 
    * @example
    * group_agg
@@ -60,7 +63,7 @@ export class AggregateAppDatabaseRecordsShrinkRequest extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The name of the site content table in lowercase. The available options depend on the operation. For example, products represents items.
+   * The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.
    * 
    * @example
    * products
