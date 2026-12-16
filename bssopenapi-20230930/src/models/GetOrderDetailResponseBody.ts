@@ -238,6 +238,11 @@ export class GetOrderDetailResponseBodyDataOrderListOrder extends $dara.Model {
   config?: string;
   createTime?: string;
   currency?: string;
+  /**
+   * @example
+   * 7.42372
+   */
+  exchangeRate?: string;
   extendInfos?: { [key: string]: string };
   instanceIds?: string;
   operator?: string;
@@ -257,6 +262,21 @@ export class GetOrderDetailResponseBodyDataOrderListOrder extends $dara.Model {
   quantity?: string;
   region?: string;
   relatedOrderId?: string;
+  /**
+   * @example
+   * HKD
+   */
+  settleCurrency?: string;
+  /**
+   * @example
+   * 104.45
+   */
+  settleTaxFee?: string;
+  /**
+   * @example
+   * 8.56
+   */
+  settleTotalPayFee?: string;
   subOrderId?: string;
   subscriptionType?: string;
   tax?: string;
@@ -270,6 +290,7 @@ export class GetOrderDetailResponseBodyDataOrderListOrder extends $dara.Model {
       config: 'Config',
       createTime: 'CreateTime',
       currency: 'Currency',
+      exchangeRate: 'ExchangeRate',
       extendInfos: 'ExtendInfos',
       instanceIds: 'InstanceIds',
       operator: 'Operator',
@@ -289,6 +310,9 @@ export class GetOrderDetailResponseBodyDataOrderListOrder extends $dara.Model {
       quantity: 'Quantity',
       region: 'Region',
       relatedOrderId: 'RelatedOrderId',
+      settleCurrency: 'SettleCurrency',
+      settleTaxFee: 'SettleTaxFee',
+      settleTotalPayFee: 'SettleTotalPayFee',
       subOrderId: 'SubOrderId',
       subscriptionType: 'SubscriptionType',
       tax: 'Tax',
@@ -305,6 +329,7 @@ export class GetOrderDetailResponseBodyDataOrderListOrder extends $dara.Model {
       config: 'string',
       createTime: 'string',
       currency: 'string',
+      exchangeRate: 'string',
       extendInfos: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       instanceIds: 'string',
       operator: 'string',
@@ -324,6 +349,9 @@ export class GetOrderDetailResponseBodyDataOrderListOrder extends $dara.Model {
       quantity: 'string',
       region: 'string',
       relatedOrderId: 'string',
+      settleCurrency: 'string',
+      settleTaxFee: 'string',
+      settleTotalPayFee: 'string',
       subOrderId: 'string',
       subscriptionType: 'string',
       tax: 'string',
