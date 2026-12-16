@@ -1360,6 +1360,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.
+   * 
+   * @param request - GetStoryboardRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetStoryboardResponse
+   */
+  async getStoryboardWithOptions(request: $_model.GetStoryboardRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetStoryboardResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.storyboardId)) {
+      query["StoryboardId"] = request.storyboardId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetStoryboard",
+      version: "2026-07-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetStoryboardResponse>(await this.callApi(params, req, runtime), new $_model.GetStoryboardResponse({}));
+  }
+
+  /**
+   * Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.
+   * 
+   * @param request - GetStoryboardRequest
+   * @returns GetStoryboardResponse
+   */
+  async getStoryboard(request: $_model.GetStoryboardRequest): Promise<$_model.GetStoryboardResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getStoryboardWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the status of storyboard generation tasks.
    * 
    * @param request - GetStoryboardTaskStatusRequest
@@ -2587,6 +2629,102 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Submits a video composition task.
+   * 
+   * @param request - SubmitStoryboardComposeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitStoryboardComposeResponse
+   */
+  async submitStoryboardComposeWithOptions(request: $_model.SubmitStoryboardComposeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitStoryboardComposeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.composeParams)) {
+      query["ComposeParams"] = request.composeParams;
+    }
+
+    if (!$dara.isNull(request.storyboardId)) {
+      query["StoryboardId"] = request.storyboardId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitStoryboardCompose",
+      version: "2026-07-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitStoryboardComposeResponse>(await this.callApi(params, req, runtime), new $_model.SubmitStoryboardComposeResponse({}));
+  }
+
+  /**
+   * Submits a video composition task.
+   * 
+   * @param request - SubmitStoryboardComposeRequest
+   * @returns SubmitStoryboardComposeResponse
+   */
+  async submitStoryboardCompose(request: $_model.SubmitStoryboardComposeRequest): Promise<$_model.SubmitStoryboardComposeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitStoryboardComposeWithOptions(request, runtime);
+  }
+
+  /**
+   * Submits materials for batch generation.
+   * 
+   * @param request - SubmitStoryboardMaterialGenerateRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitStoryboardMaterialGenerateResponse
+   */
+  async submitStoryboardMaterialGenerateWithOptions(request: $_model.SubmitStoryboardMaterialGenerateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitStoryboardMaterialGenerateResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.generateType)) {
+      query["GenerateType"] = request.generateType;
+    }
+
+    if (!$dara.isNull(request.materialIds)) {
+      query["MaterialIds"] = request.materialIds;
+    }
+
+    if (!$dara.isNull(request.storyboardId)) {
+      query["StoryboardId"] = request.storyboardId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitStoryboardMaterialGenerate",
+      version: "2026-07-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitStoryboardMaterialGenerateResponse>(await this.callApi(params, req, runtime), new $_model.SubmitStoryboardMaterialGenerateResponse({}));
+  }
+
+  /**
+   * Submits materials for batch generation.
+   * 
+   * @param request - SubmitStoryboardMaterialGenerateRequest
+   * @returns SubmitStoryboardMaterialGenerateResponse
+   */
+  async submitStoryboardMaterialGenerate(request: $_model.SubmitStoryboardMaterialGenerateRequest): Promise<$_model.SubmitStoryboardMaterialGenerateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitStoryboardMaterialGenerateWithOptions(request, runtime);
+  }
+
+  /**
    * Submits a storyboard shot script generation task.
    * 
    * @param request - SubmitStoryboardScriptGenerateRequest
@@ -2662,6 +2800,60 @@ export default class Client extends OpenApi {
   async submitStoryboardScriptGenerate(request: $_model.SubmitStoryboardScriptGenerateRequest): Promise<$_model.SubmitStoryboardScriptGenerateResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.submitStoryboardScriptGenerateWithOptions(request, runtime);
+  }
+
+  /**
+   * Submits batch storyboard generation.
+   * 
+   * @param request - SubmitStoryboardShotGenerateRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitStoryboardShotGenerateResponse
+   */
+  async submitStoryboardShotGenerateWithOptions(request: $_model.SubmitStoryboardShotGenerateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitStoryboardShotGenerateResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.mode)) {
+      query["Mode"] = request.mode;
+    }
+
+    if (!$dara.isNull(request.params)) {
+      query["Params"] = request.params;
+    }
+
+    if (!$dara.isNull(request.shotIds)) {
+      query["ShotIds"] = request.shotIds;
+    }
+
+    if (!$dara.isNull(request.storyboardId)) {
+      query["StoryboardId"] = request.storyboardId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitStoryboardShotGenerate",
+      version: "2026-07-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitStoryboardShotGenerateResponse>(await this.callApi(params, req, runtime), new $_model.SubmitStoryboardShotGenerateResponse({}));
+  }
+
+  /**
+   * Submits batch storyboard generation.
+   * 
+   * @param request - SubmitStoryboardShotGenerateRequest
+   * @returns SubmitStoryboardShotGenerateResponse
+   */
+  async submitStoryboardShotGenerate(request: $_model.SubmitStoryboardShotGenerateRequest): Promise<$_model.SubmitStoryboardShotGenerateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitStoryboardShotGenerateWithOptions(request, runtime);
   }
 
   /**
@@ -3418,6 +3610,106 @@ export default class Client extends OpenApi {
   async updateProject(request: $_model.UpdateProjectRequest): Promise<$_model.UpdateProjectResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateProjectWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies materials.
+   * 
+   * @param request - UpdateStoryboardMaterialRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateStoryboardMaterialResponse
+   */
+  async updateStoryboardMaterialWithOptions(request: $_model.UpdateStoryboardMaterialRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateStoryboardMaterialResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.materials)) {
+      query["Materials"] = request.materials;
+    }
+
+    if (!$dara.isNull(request.storyboardId)) {
+      query["StoryboardId"] = request.storyboardId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateStoryboardMaterial",
+      version: "2026-07-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateStoryboardMaterialResponse>(await this.callApi(params, req, runtime), new $_model.UpdateStoryboardMaterialResponse({}));
+  }
+
+  /**
+   * Modifies materials.
+   * 
+   * @param request - UpdateStoryboardMaterialRequest
+   * @returns UpdateStoryboardMaterialResponse
+   */
+  async updateStoryboardMaterial(request: $_model.UpdateStoryboardMaterialRequest): Promise<$_model.UpdateStoryboardMaterialResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateStoryboardMaterialWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates a shot.
+   * 
+   * @param request - UpdateStoryboardShotRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateStoryboardShotResponse
+   */
+  async updateStoryboardShotWithOptions(request: $_model.UpdateStoryboardShotRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateStoryboardShotResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.durationSeconds)) {
+      query["DurationSeconds"] = request.durationSeconds;
+    }
+
+    if (!$dara.isNull(request.shotDesc)) {
+      query["ShotDesc"] = request.shotDesc;
+    }
+
+    if (!$dara.isNull(request.shotId)) {
+      query["ShotId"] = request.shotId;
+    }
+
+    if (!$dara.isNull(request.storyboardId)) {
+      query["StoryboardId"] = request.storyboardId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateStoryboardShot",
+      version: "2026-07-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateStoryboardShotResponse>(await this.callApi(params, req, runtime), new $_model.UpdateStoryboardShotResponse({}));
+  }
+
+  /**
+   * Updates a shot.
+   * 
+   * @param request - UpdateStoryboardShotRequest
+   * @returns UpdateStoryboardShotResponse
+   */
+  async updateStoryboardShot(request: $_model.UpdateStoryboardShotRequest): Promise<$_model.UpdateStoryboardShotResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateStoryboardShotWithOptions(request, runtime);
   }
 
 }
