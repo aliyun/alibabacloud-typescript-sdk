@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class SaveChannelDraftResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The detailed reasons for access denial.
+     * The detailed cause of the access denial.
      *
      * @example
      * {}
@@ -10,7 +10,7 @@ export declare class SaveChannelDraftResponseBody extends $dara.Model {
     accessDeniedDetail?: string;
     /**
      * @remarks
-     * Indicates whether retries are allowed.
+     * Specifies whether retries are allowed.
      *
      * @example
      * False
@@ -18,7 +18,7 @@ export declare class SaveChannelDraftResponseBody extends $dara.Model {
     allowRetry?: boolean;
     /**
      * @remarks
-     * The name of the app.
+     * The app name.
      *
      * @example
      * spring-cloud-b
@@ -34,8 +34,8 @@ export declare class SaveChannelDraftResponseBody extends $dara.Model {
     dynamicCode?: string;
     /**
      * @remarks
-     * The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
-     * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
+     * The dynamic error message, which is used to replace `%s` in the error message of the **ErrMessage** response parameter.
+     * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
      *
      * @example
      * abc

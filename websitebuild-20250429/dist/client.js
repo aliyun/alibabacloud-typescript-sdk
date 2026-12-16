@@ -139,7 +139,7 @@ class Client extends openapi_core_1.default {
         return await this.addAppLoginMethodWithOptions(request, runtime);
     }
     /**
-     * 站点内容聚合
+     * Aggregates site content.
      *
      * @param tmpReq - AggregateAppDatabaseRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -203,7 +203,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.AggregateAppDatabaseRecordsResponse({}));
     }
     /**
-     * 站点内容聚合
+     * Aggregates site content.
      *
      * @param request - AggregateAppDatabaseRecordsRequest
      * @returns AggregateAppDatabaseRecordsResponse
@@ -1247,7 +1247,7 @@ class Client extends openapi_core_1.default {
         return await this.createAppChatWithOptions(request, runtime);
     }
     /**
-     * 站点内容创建
+     * Creates a site content record.
      *
      * @param tmpReq - CreateAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1290,7 +1290,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateAppDatabaseRecordResponse({}));
     }
     /**
-     * 站点内容创建
+     * Creates a site content record.
      *
      * @param request - CreateAppDatabaseRecordRequest
      * @returns CreateAppDatabaseRecordResponse
@@ -1694,7 +1694,7 @@ class Client extends openapi_core_1.default {
         return await this.createAppTokenServiceWithOptions(request, runtime);
     }
     /**
-     * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+     * Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
      *
      * @param request - CreateDesignLoginTicketForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1732,7 +1732,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateDesignLoginTicketForPartnerResponse({}));
     }
     /**
-     * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+     * Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
      *
      * @param request - CreateDesignLoginTicketForPartnerRequest
      * @returns CreateDesignLoginTicketForPartnerResponse
@@ -1742,10 +1742,10 @@ class Client extends openapi_core_1.default {
         return await this.createDesignLoginTicketForPartnerWithOptions(request, runtime);
     }
     /**
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @remarks
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @param tmpReq - CreateDistributionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1765,6 +1765,9 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.channelsShrink)) {
             query["Channels"] = request.channelsShrink;
         }
+        if (!$dara.isNull(request.websiteId)) {
+            query["WebsiteId"] = request.websiteId;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
         });
@@ -1782,10 +1785,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateDistributionResponse({}));
     }
     /**
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @remarks
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @param request - CreateDistributionRequest
      * @returns CreateDistributionResponse
@@ -2089,7 +2092,7 @@ class Client extends openapi_core_1.default {
         return await this.createRbacRoleWithOptions(request, runtime);
     }
     /**
-     * 站点内容软删
+     * Soft deletes a site content record.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2130,7 +2133,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.DeleteAppDatabaseRecordResponse({}));
     }
     /**
-     * 站点内容软删
+     * Soft deletes a site content record.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      * @returns DeleteAppDatabaseRecordResponse
@@ -2976,6 +2979,48 @@ class Client extends openapi_core_1.default {
     async exportRbacConfig(request) {
         let runtime = new $dara.RuntimeOptions({});
         return await this.exportRbacConfigWithOptions(request, runtime);
+    }
+    /**
+     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     *
+     * @param request - GenerateAppInstanceShareUrlForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GenerateAppInstanceShareUrlForPartnerResponse
+     */
+    async generateAppInstanceShareUrlForPartnerWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.publishOrderId)) {
+            query["PublishOrderId"] = request.publishOrderId;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "GenerateAppInstanceShareUrlForPartner",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.GenerateAppInstanceShareUrlForPartnerResponse({}));
+    }
+    /**
+     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     *
+     * @param request - GenerateAppInstanceShareUrlForPartnerRequest
+     * @returns GenerateAppInstanceShareUrlForPartnerResponse
+     */
+    async generateAppInstanceShareUrlForPartner(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.generateAppInstanceShareUrlForPartnerWithOptions(request, runtime);
     }
     /**
      * Retrieves the site preview URL for WanXiaoZhi 2.0.
@@ -4064,7 +4109,7 @@ class Client extends openapi_core_1.default {
         return await this.getAppSeoTrendsWithOptions(request, runtime);
     }
     /**
-     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
      *
      * @param request - GetAppServiceForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4096,7 +4141,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAppServiceForPartnerResponse({}));
     }
     /**
-     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
      *
      * @param request - GetAppServiceForPartnerRequest
      * @returns GetAppServiceForPartnerResponse
@@ -4378,7 +4423,7 @@ class Client extends openapi_core_1.default {
         return await this.getAppTokenServiceWithOptions(runtime);
     }
     /**
-     * Queries the website requirement analysis details.
+     * Queries the details of website requirement analysis.
      *
      * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4407,7 +4452,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAppWebsiteRequirementAnalysisForPartnerResponse({}));
     }
     /**
-     * Queries the website requirement analysis details.
+     * Queries the details of website requirement analysis.
      *
      * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
      * @returns GetAppWebsiteRequirementAnalysisForPartnerResponse
@@ -4594,10 +4639,10 @@ class Client extends openapi_core_1.default {
         return await this.getIcpFilingInfoForPartnerWithOptions(request, runtime);
     }
     /**
-     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+     * This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4626,10 +4671,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetImageGenerationTaskForPartnerResponse({}));
     }
     /**
-     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+     * This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      * @returns GetImageGenerationTaskForPartnerResponse
@@ -7670,7 +7715,7 @@ class Client extends openapi_core_1.default {
         return await this.pushResourceMeasureWithOptions(request, runtime);
     }
     /**
-     * 站点内容查询
+     * Queries site content records.
      *
      * @param tmpReq - QueryAppDatabaseRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7752,7 +7797,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.QueryAppDatabaseRecordsResponse({}));
     }
     /**
-     * 站点内容查询
+     * Queries site content records.
      *
      * @param request - QueryAppDatabaseRecordsRequest
      * @returns QueryAppDatabaseRecordsResponse
@@ -9221,10 +9266,10 @@ class Client extends openapi_core_1.default {
         return await this.reportGenerationTargetWithOptions(request, runtime);
     }
     /**
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @remarks
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @param request - RetryChannelPublishRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9253,10 +9298,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.RetryChannelPublishResponse({}));
     }
     /**
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @remarks
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @param request - RetryChannelPublishRequest
      * @returns RetryChannelPublishResponse
@@ -10065,10 +10110,10 @@ class Client extends openapi_core_1.default {
         return await this.submitAppSeoIndexWithOptions(request, runtime);
     }
     /**
-     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+     * Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
      *
      * @remarks
-     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+     * This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10106,10 +10151,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.SubmitImageGenerationTaskForPartnerResponse({}));
     }
     /**
-     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+     * Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
      *
      * @remarks
-     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+     * This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      * @returns SubmitImageGenerationTaskForPartnerResponse

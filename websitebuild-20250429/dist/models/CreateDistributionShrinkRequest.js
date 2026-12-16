@@ -31,12 +31,14 @@ class CreateDistributionShrinkRequest extends $dara.Model {
         return {
             articleId: 'ArticleId',
             channelsShrink: 'Channels',
+            websiteId: 'WebsiteId',
         };
     }
     static types() {
         return {
             articleId: 'string',
             channelsShrink: 'string',
+            websiteId: 'string',
         };
     }
     validate() {

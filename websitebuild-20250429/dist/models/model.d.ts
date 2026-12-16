@@ -59,6 +59,7 @@ export { DeleteAppPluginResponseBodyModule } from './DeleteAppPluginResponseBody
 export { DescribeAppDomainDnsRecordResponseBodyModule } from './DescribeAppDomainDnsRecordResponseBody';
 export { DispatchConsoleAPIForPartnerResponseBodyModule } from './DispatchConsoleApiforPartnerResponseBody';
 export { ExportMaterialFileResponseBodyModule } from './ExportMaterialFileResponseBody';
+export { GenerateAppInstanceShareUrlForPartnerResponseBodyModule } from './GenerateAppInstanceShareUrlForPartnerResponseBody';
 export { GetAIStaffPreviewUrlResponseBodyModule } from './GetAistaffPreviewUrlResponseBody';
 export { GetAklessTmpIdentityForPartnerResponseBodyDataCredentials } from './GetAklessTmpIdentityForPartnerResponseBody';
 export { GetAklessTmpIdentityForPartnerResponseBodyData } from './GetAklessTmpIdentityForPartnerResponseBody';
@@ -497,6 +498,9 @@ export { ExportMaterialFileResponse } from './ExportMaterialFileResponse';
 export { ExportRbacConfigRequest } from './ExportRbacConfigRequest';
 export { ExportRbacConfigResponseBody } from './ExportRbacConfigResponseBody';
 export { ExportRbacConfigResponse } from './ExportRbacConfigResponse';
+export { GenerateAppInstanceShareUrlForPartnerRequest } from './GenerateAppInstanceShareUrlForPartnerRequest';
+export { GenerateAppInstanceShareUrlForPartnerResponseBody } from './GenerateAppInstanceShareUrlForPartnerResponseBody';
+export { GenerateAppInstanceShareUrlForPartnerResponse } from './GenerateAppInstanceShareUrlForPartnerResponse';
 export { GetAIStaffPreviewUrlRequest } from './GetAistaffPreviewUrlRequest';
 export { GetAIStaffPreviewUrlResponseBody } from './GetAistaffPreviewUrlResponseBody';
 export { GetAIStaffPreviewUrlResponse } from './GetAistaffPreviewUrlResponse';

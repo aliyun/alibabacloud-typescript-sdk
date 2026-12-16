@@ -3,11 +3,50 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class QueryAppDatabaseRecordsResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * Indicates whether there is a next page.
+   * 
+   * @example
+   * true
+   */
   hasMore?: boolean;
+  /**
+   * @remarks
+   * The list of records on the current page. An empty list is returned if no records match.
+   */
   items?: { [key: string]: any }[];
+  /**
+   * @remarks
+   * The cursor returned when there is a next page. It includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.
+   * 
+   * @example
+   * {"UpdatedAt":"2026-12-15T08:30:20.123456Z","Id":"c45ac3e8-e885-4b8f-91c9-b5b9a3103c21"}
+   */
   nextCursor?: { [key: string]: string };
+  /**
+   * @remarks
+   * The current page number. This parameter is returned only for standard pagination.
+   * 
+   * @example
+   * 1
+   */
   page?: number;
+  /**
+   * @remarks
+   * The number of records per page used for this query.
+   * 
+   * @example
+   * 20
+   */
   pageSize?: number;
+  /**
+   * @remarks
+   * The total number of records that meet the conditions. This parameter may not be returned if the total count is not requested.
+   * 
+   * @example
+   * 45
+   */
   total?: number;
   static names(): { [key: string]: string } {
     return {
@@ -47,10 +86,42 @@ export class QueryAppDatabaseRecordsResponseBodyData extends $dara.Model {
 }
 
 export class QueryAppDatabaseRecordsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The error code returned when the request fails.
+   * 
+   * @example
+   * SITE_ACCESS_DENIED
+   */
   code?: string;
+  /**
+   * @remarks
+   * The result of the paging query for site content records.
+   */
   data?: QueryAppDatabaseRecordsResponseBodyData;
+  /**
+   * @remarks
+   * The error message returned when the request fails.
+   * 
+   * @example
+   * No permission to access the target site
+   */
   message?: string;
+  /**
+   * @remarks
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
+   * 
+   * @example
+   * 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.
+   * 
+   * @example
+   * true
+   */
   success?: boolean;
   static names(): { [key: string]: string } {
     return {

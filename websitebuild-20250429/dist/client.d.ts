@@ -30,7 +30,7 @@ export default class Client extends OpenApi {
      */
     addAppLoginMethod(request: $_model.AddAppLoginMethodRequest): Promise<$_model.AddAppLoginMethodResponse>;
     /**
-     * 站点内容聚合
+     * Aggregates site content.
      *
      * @param tmpReq - AggregateAppDatabaseRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -38,7 +38,7 @@ export default class Client extends OpenApi {
      */
     aggregateAppDatabaseRecordsWithOptions(tmpReq: $_model.AggregateAppDatabaseRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AggregateAppDatabaseRecordsResponse>;
     /**
-     * 站点内容聚合
+     * Aggregates site content.
      *
      * @param request - AggregateAppDatabaseRecordsRequest
      * @returns AggregateAppDatabaseRecordsResponse
@@ -380,7 +380,7 @@ export default class Client extends OpenApi {
      */
     createAppChat(request: $_model.CreateAppChatRequest): Promise<$_model.CreateAppChatResponse>;
     /**
-     * 站点内容创建
+     * Creates a site content record.
      *
      * @param tmpReq - CreateAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -388,7 +388,7 @@ export default class Client extends OpenApi {
      */
     createAppDatabaseRecordWithOptions(tmpReq: $_model.CreateAppDatabaseRecordRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAppDatabaseRecordResponse>;
     /**
-     * 站点内容创建
+     * Creates a site content record.
      *
      * @param request - CreateAppDatabaseRecordRequest
      * @returns CreateAppDatabaseRecordResponse
@@ -509,7 +509,7 @@ export default class Client extends OpenApi {
      */
     createAppTokenService(request: $_model.CreateAppTokenServiceRequest): Promise<$_model.CreateAppTokenServiceResponse>;
     /**
-     * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+     * Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
      *
      * @param request - CreateDesignLoginTicketForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -517,17 +517,17 @@ export default class Client extends OpenApi {
      */
     createDesignLoginTicketForPartnerWithOptions(request: $_model.CreateDesignLoginTicketForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDesignLoginTicketForPartnerResponse>;
     /**
-     * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+     * Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
      *
      * @param request - CreateDesignLoginTicketForPartnerRequest
      * @returns CreateDesignLoginTicketForPartnerResponse
      */
     createDesignLoginTicketForPartner(request: $_model.CreateDesignLoginTicketForPartnerRequest): Promise<$_model.CreateDesignLoginTicketForPartnerResponse>;
     /**
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @remarks
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @param tmpReq - CreateDistributionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -535,10 +535,10 @@ export default class Client extends OpenApi {
      */
     createDistributionWithOptions(tmpReq: $_model.CreateDistributionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDistributionResponse>;
     /**
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @remarks
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @param request - CreateDistributionRequest
      * @returns CreateDistributionResponse
@@ -653,7 +653,7 @@ export default class Client extends OpenApi {
      */
     createRbacRole(request: $_model.CreateRbacRoleRequest): Promise<$_model.CreateRbacRoleResponse>;
     /**
-     * 站点内容软删
+     * Soft deletes a site content record.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -661,7 +661,7 @@ export default class Client extends OpenApi {
      */
     deleteAppDatabaseRecordWithOptions(request: $_model.DeleteAppDatabaseRecordRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteAppDatabaseRecordResponse>;
     /**
-     * 站点内容软删
+     * Soft deletes a site content record.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      * @returns DeleteAppDatabaseRecordResponse
@@ -991,6 +991,21 @@ export default class Client extends OpenApi {
      * @returns ExportRbacConfigResponse
      */
     exportRbacConfig(request: $_model.ExportRbacConfigRequest): Promise<$_model.ExportRbacConfigResponse>;
+    /**
+     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     *
+     * @param request - GenerateAppInstanceShareUrlForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GenerateAppInstanceShareUrlForPartnerResponse
+     */
+    generateAppInstanceShareUrlForPartnerWithOptions(request: $_model.GenerateAppInstanceShareUrlForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GenerateAppInstanceShareUrlForPartnerResponse>;
+    /**
+     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     *
+     * @param request - GenerateAppInstanceShareUrlForPartnerRequest
+     * @returns GenerateAppInstanceShareUrlForPartnerResponse
+     */
+    generateAppInstanceShareUrlForPartner(request: $_model.GenerateAppInstanceShareUrlForPartnerRequest): Promise<$_model.GenerateAppInstanceShareUrlForPartnerResponse>;
     /**
      * Retrieves the site preview URL for WanXiaoZhi 2.0.
      *
@@ -1464,7 +1479,7 @@ export default class Client extends OpenApi {
      */
     getAppSeoTrends(request: $_model.GetAppSeoTrendsRequest): Promise<$_model.GetAppSeoTrendsResponse>;
     /**
-     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
      *
      * @param request - GetAppServiceForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1472,7 +1487,7 @@ export default class Client extends OpenApi {
      */
     getAppServiceForPartnerWithOptions(request: $_model.GetAppServiceForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAppServiceForPartnerResponse>;
     /**
-     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
      *
      * @param request - GetAppServiceForPartnerRequest
      * @returns GetAppServiceForPartnerResponse
@@ -1602,7 +1617,7 @@ export default class Client extends OpenApi {
      */
     getAppTokenService(): Promise<$_model.GetAppTokenServiceResponse>;
     /**
-     * Queries the website requirement analysis details.
+     * Queries the details of website requirement analysis.
      *
      * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1610,7 +1625,7 @@ export default class Client extends OpenApi {
      */
     getAppWebsiteRequirementAnalysisForPartnerWithOptions(request: $_model.GetAppWebsiteRequirementAnalysisForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAppWebsiteRequirementAnalysisForPartnerResponse>;
     /**
-     * Queries the website requirement analysis details.
+     * Queries the details of website requirement analysis.
      *
      * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
      * @returns GetAppWebsiteRequirementAnalysisForPartnerResponse
@@ -1683,10 +1698,10 @@ export default class Client extends OpenApi {
      */
     getIcpFilingInfoForPartner(request: $_model.GetIcpFilingInfoForPartnerRequest): Promise<$_model.GetIcpFilingInfoForPartnerResponse>;
     /**
-     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+     * This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1694,10 +1709,10 @@ export default class Client extends OpenApi {
      */
     getImageGenerationTaskForPartnerWithOptions(request: $_model.GetImageGenerationTaskForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetImageGenerationTaskForPartnerResponse>;
     /**
-     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+     * This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      * @returns GetImageGenerationTaskForPartnerResponse
@@ -2758,7 +2773,7 @@ export default class Client extends OpenApi {
      */
     pushResourceMeasure(request: $_model.PushResourceMeasureRequest): Promise<$_model.PushResourceMeasureResponse>;
     /**
-     * 站点内容查询
+     * Queries site content records.
      *
      * @param tmpReq - QueryAppDatabaseRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2766,7 +2781,7 @@ export default class Client extends OpenApi {
      */
     queryAppDatabaseRecordsWithOptions(tmpReq: $_model.QueryAppDatabaseRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.QueryAppDatabaseRecordsResponse>;
     /**
-     * 站点内容查询
+     * Queries site content records.
      *
      * @param request - QueryAppDatabaseRecordsRequest
      * @returns QueryAppDatabaseRecordsResponse
@@ -3252,10 +3267,10 @@ export default class Client extends OpenApi {
      */
     reportGenerationTarget(request: $_model.ReportGenerationTargetRequest): Promise<$_model.ReportGenerationTargetResponse>;
     /**
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @remarks
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @param request - RetryChannelPublishRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3263,10 +3278,10 @@ export default class Client extends OpenApi {
      */
     retryChannelPublishWithOptions(request: $_model.RetryChannelPublishRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RetryChannelPublishResponse>;
     /**
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @remarks
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @param request - RetryChannelPublishRequest
      * @returns RetryChannelPublishResponse
@@ -3549,10 +3564,10 @@ export default class Client extends OpenApi {
      */
     submitAppSeoIndex(request: $_model.SubmitAppSeoIndexRequest): Promise<$_model.SubmitAppSeoIndexResponse>;
     /**
-     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+     * Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
      *
      * @remarks
-     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+     * This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3560,10 +3575,10 @@ export default class Client extends OpenApi {
      */
     submitImageGenerationTaskForPartnerWithOptions(request: $_model.SubmitImageGenerationTaskForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitImageGenerationTaskForPartnerResponse>;
     /**
-     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+     * Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
      *
      * @remarks
-     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+     * This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      * @returns SubmitImageGenerationTaskForPartnerResponse

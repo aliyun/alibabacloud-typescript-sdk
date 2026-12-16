@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class SaveChannelDraftShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The content of the channel (outside China only).
+   * The channel content (outside China only).
    * 
    * @example
-   * Introduces the main features and usage of the website
+   * Describes the main features and usage of the website
    */
   adaptedContent?: string;
   /**
    * @remarks
-   * The title of the channel.
+   * The channel title.
    * 
    * @example
    * Website features and user guide
@@ -21,7 +21,7 @@ export class SaveChannelDraftShrinkRequest extends $dara.Model {
   adaptedTitle?: string;
   /**
    * @remarks
-   * The display name of the publishing account. If this parameter is left empty, the original value is not overwritten. Maximum length: 256 characters.
+   * The display name of the publishing account. An empty value does not overwrite the original value. Maximum length: 256 characters.
    * 
    * @example
    * Sample publishing account
@@ -29,7 +29,7 @@ export class SaveChannelDraftShrinkRequest extends $dara.Model {
   channelAccountName?: string;
   /**
    * @remarks
-   * The collection of cover images for the channel. This parameter overwrites all existing cover images.
+   * The collection of channel cover images (full overwrite).
    */
   coverImagesShrink?: string;
   /**

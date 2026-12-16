@@ -20,10 +20,19 @@ export class CreateDistributionShrinkRequest extends $dara.Model {
    * This parameter is required.
    */
   channelsShrink?: string;
+  /**
+   * @remarks
+   * The target website ID for the current official website distribution. This does not change the ownership of the main draft, session, or plan.
+   * 
+   * @example
+   * WS123456
+   */
+  websiteId?: string;
   static names(): { [key: string]: string } {
     return {
       articleId: 'ArticleId',
       channelsShrink: 'Channels',
+      websiteId: 'WebsiteId',
     };
   }
 
@@ -31,6 +40,7 @@ export class CreateDistributionShrinkRequest extends $dara.Model {
     return {
       articleId: 'string',
       channelsShrink: 'string',
+      websiteId: 'string',
     };
   }
 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitImageGenerationTaskForPartnerResponseBodyModule extends $dara.Model {
   /**
    * @remarks
-   * The status is PENDING for initial acceptance. Idempotent replay returns the current execution status of the original task. For images and partial failures, refer to the snapshot from the query API.
+   * The status is PENDING upon initial acceptance. Idempotent replay returns the current execution status of the original task. Refer to the query API snapshot for image and partial failure details.
    * 
    * @example
    * PENDING
@@ -55,7 +55,7 @@ export class SubmitImageGenerationTaskForPartnerResponseBodyModule extends $dara
 export class SubmitImageGenerationTaskForPartnerResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed cause of access denial. This parameter is returned only in scenarios such as RAM authentication failures.
+   * The detailed cause of access denial. Returned only in scenarios such as RAM authentication failures.
    * 
    * @example
    * {}
@@ -76,7 +76,7 @@ export class SubmitImageGenerationTaskForPartnerResponseBody extends $dara.Model
   appName?: string;
   /**
    * @remarks
-   * The dynamic error code returned by the platform to supplement the specific error.
+   * The dynamic error code returned by the platform, which is used to supplement the specific error.
    * 
    * @example
    * ERROR-oo1
@@ -84,7 +84,7 @@ export class SubmitImageGenerationTaskForPartnerResponseBody extends $dara.Model
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message used to replace parameter placeholders in the error message.
+   * The dynamic error message, which is used to replace parameter placeholders in the error message.
    * 
    * @example
    * SYSTEM_ERROR
@@ -92,12 +92,12 @@ export class SubmitImageGenerationTaskForPartnerResponseBody extends $dara.Model
   dynamicMessage?: string;
   /**
    * @remarks
-   * The list of error parameters returned to describe the parameters involved in the error.
+   * The list of error parameters returned, which is used to describe the parameters involved in the error.
    */
   errorArgs?: any[];
   /**
    * @remarks
-   * The error code returned when the request fails. This parameter is empty when the request is successful.
+   * The error code returned when the request fails. Empty when the request is successful.
    * 
    * @example
    * PartnerImage.InvalidRequest
@@ -105,7 +105,7 @@ export class SubmitImageGenerationTaskForPartnerResponseBody extends $dara.Model
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned when the request fails. This parameter is empty when the request is successful.
+   * The error message returned when the request fails. Empty when the request is successful.
    * 
    * @example
    * Invalid image generation parameters. Metering requires a specified site and a maximum of 10 images per batch
@@ -118,7 +118,7 @@ export class SubmitImageGenerationTaskForPartnerResponseBody extends $dara.Model
   module?: SubmitImageGenerationTaskForPartnerResponseBodyModule;
   /**
    * @remarks
-   * The unique identifier of the request, which is used to locate and troubleshoot call issues.
+   * The unique identifier of the request, which is used to locate and troubleshoot issues.
    * 
    * @example
    * 6C6B99AC-39EC-5350-874C-204128C905E6
@@ -126,7 +126,7 @@ export class SubmitImageGenerationTaskForPartnerResponseBody extends $dara.Model
   requestId?: string;
   /**
    * @remarks
-   * The root cause error code used to troubleshoot downstream or internal service exceptions.
+   * The root cause error code, which is used to troubleshoot downstream or internal service exceptions.
    * 
    * @example
    * SYSTEM.ERROR
@@ -134,7 +134,7 @@ export class SubmitImageGenerationTaskForPartnerResponseBody extends $dara.Model
   rootErrorCode?: string;
   /**
    * @remarks
-   * The root cause error message used to troubleshoot downstream or internal service exceptions.
+   * The root cause error message, which is used to troubleshoot downstream or internal service exceptions.
    * 
    * @example
    * System exception
@@ -142,12 +142,12 @@ export class SubmitImageGenerationTaskForPartnerResponseBody extends $dara.Model
   rootErrorMsg?: string;
   /**
    * @remarks
-   * Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the image generation is complete.
+   * Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the images are generated.
    */
   success?: boolean;
   /**
    * @remarks
-   * The synchronous processing identifier compatible with the legacy result structure. It does not indicate that the image generation task is synchronously completed.
+   * The synchronous processing identifier compatible with the existing result structure. It does not indicate that the image generation task is synchronously completed.
    */
   synchro?: boolean;
   static names(): { [key: string]: string } {

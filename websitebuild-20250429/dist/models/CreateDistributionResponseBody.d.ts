@@ -139,7 +139,7 @@ export declare class CreateDistributionResponseBodyModuleDrafts extends $dara.Mo
     failReason?: string;
     /**
      * @remarks
-     * The channel-specific publishing fields in JSON format.
+     * The JSON string of channel-specific publishing fields.
      *
      * @example
      * {}
@@ -147,7 +147,7 @@ export declare class CreateDistributionResponseBodyModuleDrafts extends $dara.Mo
     publishConfig?: string;
     /**
      * @remarks
-     * The publish time, in milliseconds.
+     * The publishing time. The value is a millisecond timestamp.
      *
      * @example
      * 1767225600000
@@ -191,7 +191,7 @@ export declare class CreateDistributionResponseBodyModule extends $dara.Model {
     batchId?: string;
     /**
      * @remarks
-     * The creation time, in milliseconds.
+     * The creation time. The value is a millisecond timestamp.
      *
      * @example
      * 1767225600000
@@ -216,7 +216,7 @@ export declare class CreateDistributionResponseBodyModule extends $dara.Model {
 export declare class CreateDistributionResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The detailed cause of access denial.
+     * The detailed reason for access denial.
      *
      * @example
      * {}

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule extends $dara.Model {
   /**
    * @remarks
-   * The Markdown content of the website requirement analysis for the original customer website building conversation. This field is returned only when the status is READY.
+   * The website requirement analysis Markdown for the original customer website building conversation. Returned only when the status is READY.
    * 
    * @example
    * Build a corporate website to showcase products and contact information
@@ -14,10 +14,10 @@ export class GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule extend
   /**
    * @remarks
    * The analysis status. Valid values:
-   * - READY: The analysis is completed.
-   * - EMPTY: No customer history is available.
-   * - PENDING: The analysis is in progress. You can query the same instance later.
-   * - FAILED: The analysis failed.
+   * - READY: Completed.
+   * - EMPTY: No customer history.
+   * - PENDING: Analysis in progress. You can query the same instance later.
+   * - FAILED: Analysis failed.
    * 
    * @example
    * READY
@@ -25,7 +25,7 @@ export class GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule extend
   analysisStatus?: string;
   /**
    * @remarks
-   * The customer input revision identifier. This field is returned only when the status is READY.
+   * The customer input revision identifier. Returned only when the status is READY.
    * 
    * @example
    * rev-1

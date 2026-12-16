@@ -3,8 +3,20 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class AggregateAppDatabaseRecordsResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The grouping and aggregation results. Each row contains the grouping fields and the metrics named by the Alias parameter.
+   */
   rows?: { [key: string]: any }[];
+  /**
+   * @remarks
+   * The list of available values summarized by product specification name.
+   */
   specs?: { [key: string]: any }[];
+  /**
+   * @remarks
+   * The list of distinct values for the specified field.
+   */
   values?: any[];
   static names(): { [key: string]: string } {
     return {
@@ -41,10 +53,42 @@ export class AggregateAppDatabaseRecordsResponseBodyData extends $dara.Model {
 }
 
 export class AggregateAppDatabaseRecordsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The error code returned when the request fails.
+   * 
+   * @example
+   * SITE_ACCESS_DENIED
+   */
   code?: string;
+  /**
+   * @remarks
+   * The statistics result of the site content records.
+   */
   data?: AggregateAppDatabaseRecordsResponseBodyData;
+  /**
+   * @remarks
+   * The error message returned when the request fails.
+   * 
+   * @example
+   * You do not have permissions to access the target site
+   */
   message?: string;
+  /**
+   * @remarks
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
+   * 
+   * @example
+   * 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * Indicates whether the request was successful. For batch operations, also check the processing result of each record.
+   * 
+   * @example
+   * true
+   */
   success?: boolean;
   static names(): { [key: string]: string } {
     return {

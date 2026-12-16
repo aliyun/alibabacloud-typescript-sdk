@@ -31,12 +31,14 @@ class CreateDistributionRequest extends $dara.Model {
         return {
             articleId: 'ArticleId',
             channels: 'Channels',
+            websiteId: 'WebsiteId',
         };
     }
     static types() {
         return {
             articleId: 'string',
             channels: { 'type': 'array', 'itemType': 'string' },
+            websiteId: 'string',
         };
     }
     validate() {

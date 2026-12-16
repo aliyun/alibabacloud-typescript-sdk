@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDesignLoginTicketForPartnerResponseBodyModule extends $dara.Model {
   /**
    * @remarks
-   * The full HTTPS passwordless login URL of the designer workspace, which includes a short-term ticket. This URL is used for direct browser redirection. Do not record the original URL in logs.
+   * The complete HTTPS password-free login URL of the designer workbench, which includes a short-term ticket. This URL is used for direct browser redirection. Do not record the original URL in logs.
    * 
    * @example
    * https://workbench.example.com/wxz/launch?website_ticket=demo-only-design-ticket&siteId=WS20261218000000000001
@@ -35,12 +35,12 @@ export class CreateDesignLoginTicketForPartnerResponseBodyModule extends $dara.M
 export class CreateDesignLoginTicketForPartnerResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The short-term passwordless login information for the designer that is returned upon successful issuance.
+   * The short-term password-free login information for the designer returned when the link is successfully issued.
    */
   module?: CreateDesignLoginTicketForPartnerResponseBodyModule;
   /**
    * @remarks
-   * The unique identifier of the OpenAPI request, which is used for log troubleshooting and joint debugging.
+   * The unique identifier of the current OpenAPI request. This ID is used for log troubleshooting and joint debugging.
    * 
    * @example
    * 4F795B1E-6214-4B2F-8D98-308C1CD0A6DA
