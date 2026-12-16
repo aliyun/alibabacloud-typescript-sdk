@@ -16,7 +16,7 @@ export class DescribeSlowLogRecordsResponseBodyDataResultSet extends $dara.Model
    * The query ID.
    * 
    * @example
-   * \\"ae915a3ad30e77e67a7215d05b658cc6\\"
+   * \"ae915a3ad30e77e67a7215d05b658cc6\"
    */
   initialQueryId?: string;
   /**

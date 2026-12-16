@@ -16,7 +16,7 @@ export class DescribeProcessListResponseBodyDataResultSet extends $dara.Model {
    * The query ID.
    * 
    * @example
-   * \\"79f7e40b-87e2-4ef4-b6df-21889a3a030e\\"
+   * \"79f7e40b-87e2-4ef4-b6df-21889a3a030e\"
    */
   initialQueryId?: string;
   /**

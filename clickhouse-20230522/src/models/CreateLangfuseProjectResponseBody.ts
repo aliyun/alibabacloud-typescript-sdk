@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateLangfuseProjectResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The time when the Langfuse project was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
+   * The creation time of the Langfuse project. The time is in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2026-06-24T10:14:33Z

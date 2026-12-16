@@ -109,9 +109,6 @@ export class DescribeDBInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * The tag information.
-   * 
-   * @example
-   * DescribeDBInstances
    */
   tags?: DescribeDBInstancesRequestTags[];
   /**

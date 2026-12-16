@@ -72,7 +72,7 @@ export class DescribeDBInstancesResponseBodyDataDBInstances extends $dara.Model 
   chargeType?: string;
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-12-04 21:16:15
@@ -88,7 +88,7 @@ export class DescribeDBInstancesResponseBodyDataDBInstances extends $dara.Model 
   DBInstanceId?: string;
   /**
    * @remarks
-   * Indicates whether deletion protection is enabled.
+   * Indicates whether release protection is enabled.
    * 
    * @example
    * False
@@ -96,7 +96,7 @@ export class DescribeDBInstancesResponseBodyDataDBInstances extends $dara.Model 
   deletionProtection?: string;
   /**
    * @remarks
-   * The parameter description.
+   * The description.
    * 
    * @example
    * test_desc
@@ -112,7 +112,7 @@ export class DescribeDBInstancesResponseBodyDataDBInstances extends $dara.Model 
   engine?: string;
   /**
    * @remarks
-   * The DPI engine version.
+   * The database engine version.
    * 
    * @example
    * 22.8
@@ -120,7 +120,7 @@ export class DescribeDBInstancesResponseBodyDataDBInstances extends $dara.Model 
   engineVersion?: string;
   /**
    * @remarks
-   * The expiration time.
+   * The expiration time. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2024-02-16 11:51:06
@@ -144,7 +144,7 @@ export class DescribeDBInstancesResponseBodyDataDBInstances extends $dara.Model 
   lockReason?: string;
   /**
    * @remarks
-   * The end time of the maintenance window.
+   * The end time of the maintenance window. The time is in the HH:mm:ssZ format, where Z indicates UTC.
    * 
    * @example
    * 04:00:00Z
@@ -152,7 +152,7 @@ export class DescribeDBInstancesResponseBodyDataDBInstances extends $dara.Model 
   maintainEndTime?: string;
   /**
    * @remarks
-   * The start time of the maintenance window.
+   * The start time of the maintenance window. The time is in the HH:mmZ format, where Z indicates UTC.
    * 
    * @example
    * 00:00Z
@@ -226,7 +226,7 @@ export class DescribeDBInstancesResponseBodyDataDBInstances extends $dara.Model 
   vSwitchId?: string;
   /**
    * @remarks
-   * VPC ID。
+   * The VPC ID.
    * 
    * @example
    * vpc-uf6kg****
@@ -373,7 +373,7 @@ export class DescribeDBInstancesResponseBodyData extends $dara.Model {
 export class DescribeDBInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned result.
+   * The returned results.
    */
   data?: DescribeDBInstancesResponseBodyData;
   /**

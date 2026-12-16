@@ -568,6 +568,60 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a Langfuse instance.
+   * 
+   * @param request - CreateLangfuseInstanceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateLangfuseInstanceResponse
+   */
+  async createLangfuseInstanceWithOptions(request: $_model.CreateLangfuseInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLangfuseInstanceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.clickHouseInstanceId)) {
+      query["ClickHouseInstanceId"] = request.clickHouseInstanceId;
+    }
+
+    if (!$dara.isNull(request.clickHouseInstanceType)) {
+      query["ClickHouseInstanceType"] = request.clickHouseInstanceType;
+    }
+
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateLangfuseInstance",
+      version: "2023-05-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateLangfuseInstanceResponse>(await this.callApi(params, req, runtime), new $_model.CreateLangfuseInstanceResponse({}));
+  }
+
+  /**
+   * Creates a Langfuse instance.
+   * 
+   * @param request - CreateLangfuseInstanceRequest
+   * @returns CreateLangfuseInstanceResponse
+   */
+  async createLangfuseInstance(request: $_model.CreateLangfuseInstanceRequest): Promise<$_model.CreateLangfuseInstanceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createLangfuseInstanceWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a Langfuse organization.
    * 
    * @param request - CreateLangfuseOrgRequest
@@ -1814,7 +1868,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of clusters.
+   * Queries the list of clusters.
    * 
    * @param request - DescribeDBInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1877,7 +1931,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of clusters.
+   * Queries the list of clusters.
    * 
    * @param request - DescribeDBInstancesRequest
    * @returns DescribeDBInstancesResponse
@@ -1981,6 +2035,52 @@ export default class Client extends OpenApi {
   async describeLangfuseEndpoints(request: $_model.DescribeLangfuseEndpointsRequest): Promise<$_model.DescribeLangfuseEndpointsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeLangfuseEndpointsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the details of a Langfuse instance.
+   * 
+   * @param request - DescribeLangfuseInstanceAttributeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeLangfuseInstanceAttributeResponse
+   */
+  async describeLangfuseInstanceAttributeWithOptions(request: $_model.DescribeLangfuseInstanceAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeLangfuseInstanceAttributeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBInstanceId)) {
+      query["DBInstanceId"] = request.DBInstanceId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeLangfuseInstanceAttribute",
+      version: "2023-05-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeLangfuseInstanceAttributeResponse>(await this.callApi(params, req, runtime), new $_model.DescribeLangfuseInstanceAttributeResponse({}));
+  }
+
+  /**
+   * Queries the details of a Langfuse instance.
+   * 
+   * @param request - DescribeLangfuseInstanceAttributeRequest
+   * @returns DescribeLangfuseInstanceAttributeResponse
+   */
+  async describeLangfuseInstanceAttribute(request: $_model.DescribeLangfuseInstanceAttributeRequest): Promise<$_model.DescribeLangfuseInstanceAttributeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeLangfuseInstanceAttributeWithOptions(request, runtime);
   }
 
   /**
@@ -2205,6 +2305,52 @@ export default class Client extends OpenApi {
   async describeLangfuseProjects(request: $_model.DescribeLangfuseProjectsRequest): Promise<$_model.DescribeLangfuseProjectsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeLangfuseProjectsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the SSO logon configuration of a Langfuse instance.
+   * 
+   * @param request - DescribeLangfuseSSOSettingsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeLangfuseSSOSettingsResponse
+   */
+  async describeLangfuseSSOSettingsWithOptions(request: $_model.DescribeLangfuseSSOSettingsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeLangfuseSSOSettingsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBInstanceId)) {
+      query["DBInstanceId"] = request.DBInstanceId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeLangfuseSSOSettings",
+      version: "2023-05-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeLangfuseSSOSettingsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeLangfuseSSOSettingsResponse({}));
+  }
+
+  /**
+   * Queries the SSO logon configuration of a Langfuse instance.
+   * 
+   * @param request - DescribeLangfuseSSOSettingsRequest
+   * @returns DescribeLangfuseSSOSettingsResponse
+   */
+  async describeLangfuseSSOSettings(request: $_model.DescribeLangfuseSSOSettingsRequest): Promise<$_model.DescribeLangfuseSSOSettingsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeLangfuseSSOSettingsWithOptions(request, runtime);
   }
 
   /**
@@ -3408,6 +3554,64 @@ export default class Client extends OpenApi {
   async modifyDBInstanceConnectionString(request: $_model.ModifyDBInstanceConnectionStringRequest): Promise<$_model.ModifyDBInstanceConnectionStringResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyDBInstanceConnectionStringWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates the logon configuration of a Langfuse instance.
+   * 
+   * @param request - ModifyLangfuseLoginSettingsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyLangfuseLoginSettingsResponse
+   */
+  async modifyLangfuseLoginSettingsWithOptions(request: $_model.ModifyLangfuseLoginSettingsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyLangfuseLoginSettingsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBInstanceId)) {
+      query["DBInstanceId"] = request.DBInstanceId;
+    }
+
+    if (!$dara.isNull(request.disableSignup)) {
+      query["DisableSignup"] = request.disableSignup;
+    }
+
+    if (!$dara.isNull(request.disableUsernamePassword)) {
+      query["DisableUsernamePassword"] = request.disableUsernamePassword;
+    }
+
+    if (!$dara.isNull(request.loginEndpointType)) {
+      query["LoginEndpointType"] = request.loginEndpointType;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyLangfuseLoginSettings",
+      version: "2023-05-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyLangfuseLoginSettingsResponse>(await this.callApi(params, req, runtime), new $_model.ModifyLangfuseLoginSettingsResponse({}));
+  }
+
+  /**
+   * Updates the logon configuration of a Langfuse instance.
+   * 
+   * @param request - ModifyLangfuseLoginSettingsRequest
+   * @returns ModifyLangfuseLoginSettingsResponse
+   */
+  async modifyLangfuseLoginSettings(request: $_model.ModifyLangfuseLoginSettingsRequest): Promise<$_model.ModifyLangfuseLoginSettingsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyLangfuseLoginSettingsWithOptions(request, runtime);
   }
 
   /**

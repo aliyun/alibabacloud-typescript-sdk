@@ -151,8 +151,7 @@ export class DescribeDBInstanceAttributeResponseBodyData extends $dara.Model {
   category?: string;
   /**
    * @remarks
-   * The billing method. 
-   * Enterprise Edition clusters only support the pay-as-you-go billing method.
+   * The billing method. Enterprise Edition clusters only support the pay-as-you-go billing method.
    * 
    * @example
    * POSTPAY
@@ -187,16 +186,17 @@ export class DescribeDBInstanceAttributeResponseBodyData extends $dara.Model {
    * Indicates whether release protection is enabled.
    * 
    * @example
-   * 0/1
+   * true
    */
   deletionProtection?: boolean;
   /**
    * @remarks
-   * The zone deployment status of the cluster. Valid values:
+   * The zone deployment mode of the cluster. Valid values:
+   * 
    * - single_az: Servers are deployed in the primary zone specified by ZoneId.
    * - multi_az: Servers are deployed in multiple zones specified by MultiZones.
    * 
-   * Keeper nodes are always deployed in multiple zones specified by MultiZones.
+   * Keepers are always deployed in multiple zones specified by MultiZones.
    * 
    * @example
    * single_az
@@ -245,7 +245,7 @@ export class DescribeDBInstanceAttributeResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
-   * > Pay-as-you-go clusters do not have an expiration time. An empty value is returned.
+   * > This parameter is empty for pay-as-you-go clusters because they do not expire.
    * 
    * @example
    * 2024-04-17T08:14:48Z
@@ -253,7 +253,7 @@ export class DescribeDBInstanceAttributeResponseBodyData extends $dara.Model {
   expireTime?: string;
   /**
    * @remarks
-   * The Langfuse instance IDs.
+   * The list of Langfuse instance IDs.
    */
   langfuseInstanceIds?: string[];
   /**
@@ -282,7 +282,7 @@ export class DescribeDBInstanceAttributeResponseBodyData extends $dara.Model {
   lockReason?: string;
   /**
    * @remarks
-   * The end time of the maintenance window.
+   * The end time of the maintenance window. Format: HH:mmZ. Z represents UTC.
    * 
    * @example
    * 12:00Z
@@ -290,7 +290,7 @@ export class DescribeDBInstanceAttributeResponseBodyData extends $dara.Model {
   maintainEndTime?: string;
   /**
    * @remarks
-   * The start time of the maintenance window.
+   * The start time of the maintenance window. Format: HH:mmZ. Z represents UTC.
    * 
    * @example
    * 11:00Z
@@ -356,7 +356,7 @@ export class DescribeDBInstanceAttributeResponseBodyData extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The maximum value for serverless elastic scaling.
+   * The maximum elastic scaling value for the serverless cluster.
    * 
    * @example
    * 32
@@ -364,7 +364,7 @@ export class DescribeDBInstanceAttributeResponseBodyData extends $dara.Model {
   scaleMax?: number;
   /**
    * @remarks
-   * The minimum value for serverless elastic scaling.
+   * The minimum elastic scaling value for the serverless cluster.
    * 
    * @example
    * 8
@@ -380,7 +380,7 @@ export class DescribeDBInstanceAttributeResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The purchased storage quota, in GB.
+   * The storage quota in GB.
    * 
    * @example
    * 100
@@ -424,6 +424,9 @@ export class DescribeDBInstanceAttributeResponseBodyData extends $dara.Model {
    */
   vpcId?: string;
   /**
+   * @remarks
+   * The public network Source Network Address Translation (SNAT) status of the WebUI service.
+   * 
    * @example
    * active
    */
@@ -550,7 +553,7 @@ export class DescribeDBInstanceAttributeResponseBodyData extends $dara.Model {
 export class DescribeDBInstanceAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response result.
+   * The response data.
    */
   data?: DescribeDBInstanceAttributeResponseBodyData;
   /**
