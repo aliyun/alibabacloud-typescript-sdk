@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StartInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -29,7 +29,7 @@ export class StartInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

@@ -200,10 +200,10 @@ export class GetConsumerProgressResponseBodyConsumerProgressTopicList extends $d
 export class GetConsumerProgressResponseBodyConsumerProgress extends $dara.Model {
   /**
    * @remarks
-   * The maximum storage time of the message data corresponding to all consumer offsets of the consumer group.
+   * The maximum storage time of the message data corresponding to all consumer offsets of the group.
    * > 
-   * >- This parameter is not supported for all topic types in serverless instances or for topics of the local storage type in reserved instances. The value is uniformly returned as -1.
-   * >- For topics of the cloud storage type in reserved instances, the creation timestamp of the corresponding message is returned only after a consumer group created through the console or API operations submits a consumer offset. If the corresponding message does not have a creation timestamp, -1 is returned.
+   * > - This parameter is not supported for all topic types in serverless instances or for topics of the local storage type in reserved instances. The value is uniformly returned as -1.
+   * > - For topics of the cloud storage type in reserved instances, the creation timestamp of the corresponding message is returned only after a group created through the console or API operations submits a consumer offset. If the corresponding message does not have a creation timestamp, -1 is returned.
    * 
    * @example
    * 1566874931649
@@ -213,7 +213,7 @@ export class GetConsumerProgressResponseBodyConsumerProgress extends $dara.Model
   topicList?: GetConsumerProgressResponseBodyConsumerProgressTopicList;
   /**
    * @remarks
-   * The total number of unconsumed messages for all topics, which is the message accumulation.
+   * The total number of unconsumed messages across all topics, which is the message accumulation.
    * 
    * @example
    * 0
@@ -222,7 +222,6 @@ export class GetConsumerProgressResponseBodyConsumerProgress extends $dara.Model
   /**
    * @remarks
    * The consumption status of the consumer group. Valid values:
-   * 
    * - UNKNOWN
    * - PREPARING_REBALANCE
    * - COMPLETING_REBALANCE

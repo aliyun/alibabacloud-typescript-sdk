@@ -72,7 +72,7 @@ export class DescribeAclsResponseBodyKafkaAclList extends $dara.Model {
 export class DescribeAclsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A 200 status code indicates success.
+   * The HTTP status code. A status code of 200 indicates a successful call.
    * 
    * @example
    * 200

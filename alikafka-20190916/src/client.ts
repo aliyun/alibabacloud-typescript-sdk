@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "alikafka";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("alikafka", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -142,7 +146,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Transfers a resource to another resource group.
+   * Transfers a resource to a different resource group.
    * 
    * @param request - ChangeResourceGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -181,7 +185,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Transfers a resource to another resource group.
+   * Transfers a resource to a different resource group.
    * 
    * @param request - ChangeResourceGroupRequest
    * @returns ChangeResourceGroupResponse
@@ -3156,10 +3160,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * You must purchase and deploy an ApsaraMQ for Kafka instance before you can send and receive messages. This topic describes how to deploy an instance by calling the StartInstance operation.
+   * To send and receive messages by using ApsaraMQ for Kafka (MSMQ), you must purchase and complete the deployment of an instance. This topic describes how to invoke the StartInstance operation for the deployment of an instance.
    * 
    * @remarks
-   * > The request frequency is limited to 2 queries per second (QPS) for each user.
+   * > The rate limit per user is 2 QPS.
    * 
    * @param request - StartInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3270,10 +3274,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * You must purchase and deploy an ApsaraMQ for Kafka instance before you can send and receive messages. This topic describes how to deploy an instance by calling the StartInstance operation.
+   * To send and receive messages by using ApsaraMQ for Kafka (MSMQ), you must purchase and complete the deployment of an instance. This topic describes how to invoke the StartInstance operation for the deployment of an instance.
    * 
    * @remarks
-   * > The request frequency is limited to 2 queries per second (QPS) for each user.
+   * > The rate limit per user is 2 QPS.
    * 
    * @param request - StartInstanceRequest
    * @returns StartInstanceResponse
@@ -3602,14 +3606,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * After an instance is deployed, you can modify configurations such as enabling Access Control List (ACL) and SSL, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to modify the configuration of an instance.
+   * Updates the configuration of an instance. You can modify whether ACL and SSL are enabled, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to update instance configurations.
    * 
    * @remarks
-   * ## **Permission information**
-   * RAM users must obtain authorization before they can call the **UpdateInstanceConfig** operation. For more information, see [RAM access policies](https://help.aliyun.com/document_detail/185815.html).
-   * | API                  | Action                   | Resource                      |
-   * | -------------------- | ------------------------ | ----------------------------- |
-   * | UpdateInstanceConfig | alikafka: UpdateInstance | acs:alikafka:*:*:{instanceId} |
+   * ## **Authorization**
+   * Resource Access Management (RAM) users must be authorized before they can invoke the **UpdateInstanceConfig** operation. For more information about authorization, see [RAM access policy](https://help.aliyun.com/document_detail/185815.html).
+   * | API         | Action           | Resource|
+   * | ------------- |------------   | ----- |
+   * |UpdateInstanceConfig|alikafka: UpdateInstance|acs:alikafka:*:*:{instanceId}|
    * 
    * @param request - UpdateInstanceConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3648,14 +3652,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * After an instance is deployed, you can modify configurations such as enabling Access Control List (ACL) and SSL, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to modify the configuration of an instance.
+   * Updates the configuration of an instance. You can modify whether ACL and SSL are enabled, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to update instance configurations.
    * 
    * @remarks
-   * ## **Permission information**
-   * RAM users must obtain authorization before they can call the **UpdateInstanceConfig** operation. For more information, see [RAM access policies](https://help.aliyun.com/document_detail/185815.html).
-   * | API                  | Action                   | Resource                      |
-   * | -------------------- | ------------------------ | ----------------------------- |
-   * | UpdateInstanceConfig | alikafka: UpdateInstance | acs:alikafka:*:*:{instanceId} |
+   * ## **Authorization**
+   * Resource Access Management (RAM) users must be authorized before they can invoke the **UpdateInstanceConfig** operation. For more information about authorization, see [RAM access policy](https://help.aliyun.com/document_detail/185815.html).
+   * | API         | Action           | Resource|
+   * | ------------- |------------   | ----- |
+   * |UpdateInstanceConfig|alikafka: UpdateInstance|acs:alikafka:*:*:{instanceId}|
    * 
    * @param request - UpdateInstanceConfigRequest
    * @returns UpdateInstanceConfigResponse
@@ -3889,7 +3893,7 @@ export default class Client extends OpenApi {
    * Upgrades a subscription instance.
    * 
    * @remarks
-   * Before you call this operation, make sure that you fully understand the billing method and pricing of subscription instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+   * Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
    * 
    * @param tmpReq - UpgradePrePayOrderRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3973,7 +3977,7 @@ export default class Client extends OpenApi {
    * Upgrades a subscription instance.
    * 
    * @remarks
-   * Before you call this operation, make sure that you fully understand the billing method and pricing of subscription instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+   * Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
    * 
    * @param request - UpgradePrePayOrderRequest
    * @returns UpgradePrePayOrderResponse

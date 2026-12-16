@@ -7,7 +7,7 @@ export class ChangeResourceGroupRequest extends $dara.Model {
    * @remarks
    * The ID of the destination resource group for the instance.
    * 
-   * > A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve complexities such as resource grouping and authorization management within a single cloud account. For more information, see [What is Resource Management](https://help.aliyun.com/document_detail/94475.html).
+   * > A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve complexities such as resource grouping and authorization management within a single cloud account. For more information, see [What is Resource Management?](https://help.aliyun.com/document_detail/94475.html).
    * 
    * This parameter is required.
    * 
@@ -27,7 +27,7 @@ export class ChangeResourceGroupRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource. Currently, only instance-level resources are supported.
+   * The ID of the resource to be tagged. Currently, only instances are supported.
    * 
    * For example, if the instance ID is alikafka_post-cn-v0h1fgs2xxxx, the resource ID is alikafka_post-cn-v0h1fgs2xxxx.
    * 

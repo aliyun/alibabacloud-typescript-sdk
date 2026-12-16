@@ -7,17 +7,17 @@ export class DescribeAclsRequest extends $dara.Model {
    * @remarks
    * The operation type. Valid values:
    * 
-   * - **Write**: Writes.
+   * - **Write**: write
    * 
-   * - **Read**: Reads.
+   * - **Read**: read
    *  
-   * - **Describe**: Reads a TransactionalId.
+   * - **Describe**: read TransactionalId
    *  
-   * - **IdempotentWrite**: Idempotently writes to a cluster. This parameter is not supported for Serverless instances. For Serverless instances, use IDEMPOTENT_WRITE.
+   * - **IdempotentWrite**: idempotent write to a cluster. This value is not supported for serverless instances. For serverless instances, use IDEMPOTENT_WRITE.
    *  
-   * - **IDEMPOTENT_WRITE**: Idempotently writes to a cluster. This parameter is available only for Serverless instances.
+   * - **IDEMPOTENT_WRITE**: idempotent write to a cluster. This value is available only for serverless instances.
    *  
-   * - **DESCRIBE_CONFIGS**: Queries configurations. This parameter is available only for Serverless instances.
+   * - **DESCRIBE_CONFIGS**: query configurations. This value is available only for serverless instances.
    * 
    * @example
    * Write
@@ -25,12 +25,12 @@ export class DescribeAclsRequest extends $dara.Model {
   aclOperationType?: string;
   /**
    * @remarks
-   * The permission type. Valid values:
+   * The authorization type. Valid values:
    * 
-   * - DENY: Denies access.
-   * - ALLOW: Allows access.
+   * - DENY: deny
+   * - ALLOW: allow
    * 
-   * > This parameter is supported only for Serverless instances.
+   * > This parameter is supported only for serverless instances.
    * 
    * @example
    * DENY
@@ -40,12 +40,12 @@ export class DescribeAclsRequest extends $dara.Model {
    * @remarks
    * The resource name.
    * 
-   * - The name of a topic or group.
+   * - The name of the topic or group.
    * 
-   * - You can use an asterisk (*) to represent the names of all topics or groups.
+   * - You can use an asterisk (*) to specify all topics or groups.
    * 
    * > 
-   * > - You can use an asterisk (*) to query authorized resources only after permissions are granted to all resources.
+   * > - You can query the authorized resources by using an asterisk (*) only after you grant permissions to all resources.
    * 
    * This parameter is required.
    * 
@@ -55,7 +55,7 @@ export class DescribeAclsRequest extends $dara.Model {
   aclResourceName?: string;
   /**
    * @remarks
-   * The match mode. Valid values:
+   * The matching mode. Valid values:
    * 
    * - LITERAL: exact match
    * 
@@ -88,11 +88,11 @@ export class DescribeAclsRequest extends $dara.Model {
    * 
    * 
    * 
-   * >- Only specific IP addresses or * (all IP addresses allowed) are supported. CIDR blocks are not supported.
-   * > - This parameter is supported only for Serverless instances.
+   * >- You can specify only a specific IP address or an asterisk (*) to allow all IP addresses. CIDR blocks are not supported.
+   * > - This parameter is supported only for serverless instances.
    * 
    * @example
-   * *
+   * 127.0.0.1
    */
   host?: string;
   /**
@@ -118,10 +118,10 @@ export class DescribeAclsRequest extends $dara.Model {
   /**
    * @remarks
    * The username.
-   * - You can use an asterisk (*) to represent all users.
+   * - You can use an asterisk (*) to specify all users.
    * 
    * > 
-   * > - You can use an asterisk (*) to query authorized users only after permissions are granted to all users.
+   * > - You can query the authorized users by using an asterisk (*) only after you grant permissions to all users.
    * 
    * This parameter is required.
    * 

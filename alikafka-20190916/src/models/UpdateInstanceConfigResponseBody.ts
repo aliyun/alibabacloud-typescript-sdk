@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateInstanceConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the call was successful.
+   * The status code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class UpdateInstanceConfigResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 4B6D821D-7F67-4CAA-9E13-A5A997C35***
