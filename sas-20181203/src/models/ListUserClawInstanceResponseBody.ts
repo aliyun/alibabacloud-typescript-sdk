@@ -1,0 +1,230 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class ListUserClawInstanceResponseBodyInstances extends $dara.Model {
+  /**
+   * @remarks
+   * A reserved field. This field is not populated in the list API and is always empty. Only the masked value in ApiKeyMasked is returned.
+   * 
+   * @example
+   * sk-demo****
+   */
+  apiKey?: string;
+  /**
+   * @remarks
+   * The masked API key. The format is **** followed by the last 8 characters of the plaintext key.
+   * 
+   * @example
+   * ****abcd1234
+   */
+  apiKeyMasked?: string;
+  /**
+   * @remarks
+   * The unique ID of the instance. It is a 32-character hexadecimal string without hyphens, based on a UUID.
+   * 
+   * @example
+   * b7e2f9a4c1d84e6f9a0b3c5d7e8f1a2b
+   */
+  clawId?: string;
+  /**
+   * @remarks
+   * The time when the instance was created. The value is a UNIX timestamp in milliseconds, represented as a string.
+   * 
+   * @example
+   * 1636962328000
+   */
+  createTime?: string;
+  /**
+   * @remarks
+   * The description or remark of the instance. The default value is - when the instance is created. You can modify it by calling UpdateUserClaw.
+   * 
+   * @example
+   * demo-description
+   */
+  description?: string;
+  /**
+   * @remarks
+   * The name of the model used by the instance. You can specify the model when you create the instance. If it is left empty, the default model of the server is used.
+   * 
+   * @example
+   * qwen-plus
+   */
+  model?: string;
+  /**
+   * @remarks
+   * The name of the instance. The default value is Security Center SasClaw when the instance is created.
+   * 
+   * @example
+   * Security Center SasClaw
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The region ID of the instance.
+   * 
+   * @example
+   * cn-hangzhou
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The specification label of the instance. The current value is 2C4G, which indicates 2 vCPUs and 4 GiB of memory.
+   * 
+   * @example
+   * 2C4G
+   */
+  specLabel?: string;
+  /**
+   * @remarks
+   * The instance status. Valid values:
+   * - **CREATING**: The instance is being created.
+   * - **RUNNING**: The instance is running.
+   * - **DELETING**: The instance is being deleted.
+   * - **CREATE_FAILED**: The instance failed to be created.
+   * - **DETETE_FAILED**: The instance failed to be deleted. Note the original spelling in the code.
+   * The list does not include DELETED instances.
+   * 
+   * @example
+   * RUNNING
+   */
+  status?: string;
+  /**
+   * @remarks
+   * The chat access token of the instance. It is a 32-character hexadecimal string without hyphens, based on a UUID, and is rotated periodically. This is a sensitive field.
+   * 
+   * @example
+   * 9a8b7c6d5e4f3a2b1c0d9e8f7a6b****
+   */
+  token?: string;
+  /**
+   * @remarks
+   * The access URL of the instance. The format is Public EIP:8000. This field is populated after the instance enters the RUNNING state.
+   * 
+   * @example
+   * 116.12.XX.XX:8000
+   */
+  url?: string;
+  /**
+   * @remarks
+   * The source CIDR block in the security group whitelist, which is used to allow access to the instance from the source IP address. It is specified during creation. Default value: an empty string.
+   * 
+   * @example
+   * 1.2.XX.XX
+   */
+  whiteIp?: string;
+  static names(): { [key: string]: string } {
+    return {
+      apiKey: 'ApiKey',
+      apiKeyMasked: 'ApiKeyMasked',
+      clawId: 'ClawId',
+      createTime: 'CreateTime',
+      description: 'Description',
+      model: 'Model',
+      name: 'Name',
+      regionId: 'RegionId',
+      specLabel: 'SpecLabel',
+      status: 'Status',
+      token: 'Token',
+      url: 'Url',
+      whiteIp: 'WhiteIp',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      apiKey: 'string',
+      apiKeyMasked: 'string',
+      clawId: 'string',
+      createTime: 'string',
+      description: 'string',
+      model: 'string',
+      name: 'string',
+      regionId: 'string',
+      specLabel: 'string',
+      status: 'string',
+      token: 'string',
+      url: 'string',
+      whiteIp: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListUserClawInstanceResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The current page number. This value is echoed from the request. Default value: 1.
+   * 
+   * @example
+   * 1
+   */
+  currentPage?: number;
+  /**
+   * @remarks
+   * The list of SasClaw instances. Each item represents a user instance.
+   */
+  instances?: ListUserClawInstanceResponseBodyInstances[];
+  /**
+   * @remarks
+   * The number of entries per page. This value is echoed from the request. Default value: 20. The server does not currently paginate the list.
+   * 
+   * @example
+   * 20
+   */
+  pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+   * 
+   * @example
+   * 32A73759-4C0F-4801-BE98-901223ACEE9A
+   */
+  requestId?: string;
+  /**
+   * @remarks
+   * The total number of instances that meet the conditions.
+   * 
+   * @example
+   * 1
+   */
+  totalCount?: number;
+  static names(): { [key: string]: string } {
+    return {
+      currentPage: 'CurrentPage',
+      instances: 'Instances',
+      pageSize: 'PageSize',
+      requestId: 'RequestId',
+      totalCount: 'TotalCount',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      currentPage: 'number',
+      instances: { 'type': 'array', 'itemType': ListUserClawInstanceResponseBodyInstances },
+      pageSize: 'number',
+      requestId: 'string',
+      totalCount: 'number',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.instances)) {
+      $dara.Model.validateArray(this.instances);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+

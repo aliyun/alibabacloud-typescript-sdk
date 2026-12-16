@@ -1,0 +1,229 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class ListAiBomResponseBodyList extends $dara.Model {
+  /**
+   * @remarks
+   * The BOM asset name, which is the asset subtype identifier. For valid values, see the BomName request parameter. For AI services and tools, this field specifies the specific service or tool name.
+   * 
+   * @example
+   * ecsInstance
+   */
+  bomName?: string;
+  /**
+   * @remarks
+   * The display name of the BOM asset, which is translated and returned based on the Lang parameter. For AI tools and components (BomType=4), the tool name is directly returned. If the translation fails, the original identifier is returned.
+   * 
+   * @example
+   * ECS instance
+   */
+  bomShowName?: string;
+  /**
+   * @remarks
+   * The BOM type. Valid values:
+   * - **0**: AI workload.
+   * - **1**: AI image artifact.
+   * - **2**: AI development and training.
+   * - **3**: AI service.
+   * - **4**: AI tool and component.
+   * 
+   * @example
+   * 0
+   */
+  bomType?: number;
+  /**
+   * @remarks
+   * The display name of the BOM type, which is translated and returned based on the Lang parameter. The corresponding Chinese values are: AI工作负载, AI镜像制品, AI开发与训练, AI服务, and AI工具与组件.
+   * 
+   * @example
+   * AI workload
+   */
+  bomTypeShowName?: string;
+  /**
+   * @remarks
+   * The number of assets of the BOM asset subtype.
+   * 
+   * @example
+   * 10
+   */
+  count?: number;
+  /**
+   * @remarks
+   * The extended information, which is a JSON string. Internal keys: vendor (cloud provider code: 0=Alibaba Cloud, 3=Tencent Cloud, 4=Huawei Cloud, 5=Azure, 7=AWS), assetType/assetSubType (CSPM cloud asset type/subtype code), and assetId (cloud asset dimension ID). Records for AI services (BomType=3) contain secretKeyList (the list of associated key sensitive file identifiers). This field is empty for AI tools and components (BomType=4). Keys with empty values are not returned.
+   * 
+   * @example
+   * {"vendor":0,"assetType":53}
+   */
+  extendInfo?: string;
+  /**
+   * @remarks
+   * The number of assets with risks in the BOM asset subtype. For ECS images and snapshots, this field counts agentless detection risks. For other assets, this field counts Cloud Security Posture Management (CSPM) risks.
+   * 
+   * @example
+   * 3
+   */
+  riskCount?: number;
+  static names(): { [key: string]: string } {
+    return {
+      bomName: 'BomName',
+      bomShowName: 'BomShowName',
+      bomType: 'BomType',
+      bomTypeShowName: 'BomTypeShowName',
+      count: 'Count',
+      extendInfo: 'ExtendInfo',
+      riskCount: 'RiskCount',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      bomName: 'string',
+      bomShowName: 'string',
+      bomType: 'number',
+      bomTypeShowName: 'string',
+      count: 'number',
+      extendInfo: 'string',
+      riskCount: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListAiBomResponseBodyPageInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The actual number of entries returned on the current page.
+   * 
+   * @example
+   * 20
+   */
+  count?: number;
+  /**
+   * @remarks
+   * The current page number.
+   * 
+   * @example
+   * 1
+   */
+  currentPage?: number;
+  /**
+   * @remarks
+   * The number of entries returned per page.
+   * 
+   * @example
+   * 20
+   */
+  pageSize?: number;
+  /**
+   * @remarks
+   * The total number of records that meet the filter conditions.
+   * 
+   * @example
+   * 50
+   */
+  totalCount?: number;
+  static names(): { [key: string]: string } {
+    return {
+      count: 'Count',
+      currentPage: 'CurrentPage',
+      pageSize: 'PageSize',
+      totalCount: 'TotalCount',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      count: 'number',
+      currentPage: 'number',
+      pageSize: 'number',
+      totalCount: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListAiBomResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The list of AI-BOM records. Each row corresponds to the statistics of a BOM asset subtype.
+   */
+  list?: ListAiBomResponseBodyList[];
+  /**
+   * @remarks
+   * The maximum number of entries per page for token-based pagination. This is a reserved field and is not returned in the current implementation. It is always empty.
+   * 
+   * @example
+   * 20
+   */
+  maxResults?: number;
+  /**
+   * @remarks
+   * The token for the next page. This is a reserved field and is not returned in the current implementation. It is always empty. Use PageInfo for pagination.
+   * 
+   * @example
+   * demo-next-token
+   */
+  nextToken?: string;
+  /**
+   * @remarks
+   * The pagination information.
+   */
+  pageInfo?: ListAiBomResponseBodyPageInfo;
+  /**
+   * @remarks
+   * The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+   * 
+   * @example
+   * 3B3F3A90-46A5-4023-A2D8-D68B14262F96
+   */
+  requestId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      list: 'List',
+      maxResults: 'MaxResults',
+      nextToken: 'NextToken',
+      pageInfo: 'PageInfo',
+      requestId: 'RequestId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      list: { 'type': 'array', 'itemType': ListAiBomResponseBodyList },
+      maxResults: 'number',
+      nextToken: 'string',
+      pageInfo: ListAiBomResponseBodyPageInfo,
+      requestId: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.list)) {
+      $dara.Model.validateArray(this.list);
+    }
+    if(this.pageInfo && typeof (this.pageInfo as any).validate === 'function') {
+      (this.pageInfo as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+

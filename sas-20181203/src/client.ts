@@ -1087,6 +1087,100 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates or updates the automatic vulnerability fix configuration in Security Center and supports configuring the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.
+   * 
+   * @param request - AddOrUpdateAutoFixConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AddOrUpdateAutoFixConfigResponse
+   */
+  async addOrUpdateAutoFixConfigWithOptions(request: $_model.AddOrUpdateAutoFixConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AddOrUpdateAutoFixConfigResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.allUuid)) {
+      query["AllUuid"] = request.allUuid;
+    }
+
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.configId)) {
+      query["ConfigId"] = request.configId;
+    }
+
+    if (!$dara.isNull(request.enable)) {
+      query["Enable"] = request.enable;
+    }
+
+    if (!$dara.isNull(request.necessity)) {
+      query["Necessity"] = request.necessity;
+    }
+
+    if (!$dara.isNull(request.needSnapshot)) {
+      query["NeedSnapshot"] = request.needSnapshot;
+    }
+
+    if (!$dara.isNull(request.periodUnit)) {
+      query["PeriodUnit"] = request.periodUnit;
+    }
+
+    if (!$dara.isNull(request.rules)) {
+      query["Rules"] = request.rules;
+    }
+
+    if (!$dara.isNull(request.snapshotName)) {
+      query["SnapshotName"] = request.snapshotName;
+    }
+
+    if (!$dara.isNull(request.snapshotTime)) {
+      query["SnapshotTime"] = request.snapshotTime;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.targetEndTime)) {
+      query["TargetEndTime"] = request.targetEndTime;
+    }
+
+    if (!$dara.isNull(request.targetStartTime)) {
+      query["TargetStartTime"] = request.targetStartTime;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["Type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AddOrUpdateAutoFixConfig",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AddOrUpdateAutoFixConfigResponse>(await this.callApi(params, req, runtime), new $_model.AddOrUpdateAutoFixConfigResponse({}));
+  }
+
+  /**
+   * Creates or updates the automatic vulnerability fix configuration in Security Center and supports configuring the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.
+   * 
+   * @param request - AddOrUpdateAutoFixConfigRequest
+   * @returns AddOrUpdateAutoFixConfigResponse
+   */
+  async addOrUpdateAutoFixConfig(request: $_model.AddOrUpdateAutoFixConfigRequest): Promise<$_model.AddOrUpdateAutoFixConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.addOrUpdateAutoFixConfigWithOptions(request, runtime);
+  }
+
+  /**
    * Connects to a self-managed image repository.
    * 
    * @remarks
@@ -4193,6 +4287,80 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 创建文件检测自定义规则
+   * 
+   * @param request - CreateFileDetectCustomRuleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateFileDetectCustomRuleResponse
+   */
+  async createFileDetectCustomRuleWithOptions(request: $_model.CreateFileDetectCustomRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateFileDetectCustomRuleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.assetSelectionFlag)) {
+      query["AssetSelectionFlag"] = request.assetSelectionFlag;
+    }
+
+    if (!$dara.isNull(request.bucketList)) {
+      query["BucketList"] = request.bucketList;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.eventName)) {
+      query["EventName"] = request.eventName;
+    }
+
+    if (!$dara.isNull(request.remark)) {
+      query["Remark"] = request.remark;
+    }
+
+    if (!$dara.isNull(request.riskLevel)) {
+      query["RiskLevel"] = request.riskLevel;
+    }
+
+    if (!$dara.isNull(request.ruleContent)) {
+      query["RuleContent"] = request.ruleContent;
+    }
+
+    if (!$dara.isNull(request.source)) {
+      query["Source"] = request.source;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateFileDetectCustomRule",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateFileDetectCustomRuleResponse>(await this.callApi(params, req, runtime), new $_model.CreateFileDetectCustomRuleResponse({}));
+  }
+
+  /**
+   * 创建文件检测自定义规则
+   * 
+   * @param request - CreateFileDetectCustomRuleRequest
+   * @returns CreateFileDetectCustomRuleResponse
+   */
+  async createFileDetectCustomRule(request: $_model.CreateFileDetectCustomRuleRequest): Promise<$_model.CreateFileDetectCustomRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createFileDetectCustomRuleWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves file upload parameters.
    * 
    * @remarks
@@ -6645,6 +6813,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a SasClaw instance. Validates the model and API key (uses the server default if empty), checks the per-user instance limit (default is 10), creates the instance through an internal API after a VPC is selected, encrypts and stores the API key, and returns the instance ID and the initial status CREATING.
+   * 
+   * @param request - CreateUserClawRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateUserClawResponse
+   */
+  async createUserClawWithOptions(request: $_model.CreateUserClawRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateUserClawResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.apiKey)) {
+      query["ApiKey"] = request.apiKey;
+    }
+
+    if (!$dara.isNull(request.model)) {
+      query["Model"] = request.model;
+    }
+
+    if (!$dara.isNull(request.whiteIp)) {
+      query["WhiteIp"] = request.whiteIp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateUserClaw",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateUserClawResponse>(await this.callApi(params, req, runtime), new $_model.CreateUserClawResponse({}));
+  }
+
+  /**
+   * Creates a SasClaw instance. Validates the model and API key (uses the server default if empty), checks the per-user instance limit (default is 10), creates the instance through an internal API after a VPC is selected, encrypts and stores the API key, and returns the instance ID and the initial status CREATING.
+   * 
+   * @param request - CreateUserClawRequest
+   * @returns CreateUserClawResponse
+   */
+  async createUserClaw(request: $_model.CreateUserClawRequest): Promise<$_model.CreateUserClawResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createUserClawWithOptions(request, runtime);
+  }
+
+  /**
    * Saves the risk level settings for baseline checks of a user.
    * 
    * @param request - CreateUserSettingRequest
@@ -6692,6 +6910,41 @@ export default class Client extends OpenApi {
   async createUserSetting(request: $_model.CreateUserSettingRequest): Promise<$_model.CreateUserSettingResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.createUserSettingWithOptions(request, runtime);
+  }
+
+  /**
+   * Generates a ticket for accessing Simple Log Service (SLS) logs without logging on. This ticket is used to view the SLS logs of member accounts in multi-account (resource directory) scenarios.
+   * 
+   * @param request - CreateUserTicketRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateUserTicketResponse
+   */
+  async createUserTicketWithOptions(request: $_model.CreateUserTicketRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateUserTicketResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({ });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateUserTicket",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateUserTicketResponse>(await this.callApi(params, req, runtime), new $_model.CreateUserTicketResponse({}));
+  }
+
+  /**
+   * Generates a ticket for accessing Simple Log Service (SLS) logs without logging on. This ticket is used to view the SLS logs of member accounts in multi-account (resource directory) scenarios.
+   * 
+   * @param request - CreateUserTicketRequest
+   * @returns CreateUserTicketResponse
+   */
+  async createUserTicket(request: $_model.CreateUserTicketRequest): Promise<$_model.CreateUserTicketResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createUserTicketWithOptions(request, runtime);
   }
 
   /**
@@ -9448,6 +9701,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * sasClaw删除
+   * 
+   * @param request - DeleteUserClawRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteUserClawResponse
+   */
+  async deleteUserClawWithOptions(request: $_model.DeleteUserClawRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteUserClawResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.clawId)) {
+      query["ClawId"] = request.clawId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteUserClaw",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteUserClawResponse>(await this.callApi(params, req, runtime), new $_model.DeleteUserClawResponse({}));
+  }
+
+  /**
+   * sasClaw删除
+   * 
+   * @param request - DeleteUserClawRequest
+   * @returns DeleteUserClawResponse
+   */
+  async deleteUserClaw(request: $_model.DeleteUserClawRequest): Promise<$_model.DeleteUserClawResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteUserClawWithOptions(request, runtime);
+  }
+
+  /**
    * Deletes a specified honeypot instance.
    * 
    * @param request - DeleteVpcHoneyPotRequest
@@ -10012,6 +10307,64 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the overview information of AI-BOM and returns asset names, counts, and extended information based on the business type.
+   * 
+   * @param request - DescribeAiBomSummaryRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeAiBomSummaryResponse
+   */
+  async describeAiBomSummaryWithOptions(request: $_model.DescribeAiBomSummaryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAiBomSummaryResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bizType)) {
+      query["BizType"] = request.bizType;
+    }
+
+    if (!$dara.isNull(request.endTime)) {
+      query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.extend)) {
+      query["Extend"] = request.extend;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeAiBomSummary",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeAiBomSummaryResponse>(await this.callApi(params, req, runtime), new $_model.DescribeAiBomSummaryResponse({}));
+  }
+
+  /**
+   * Queries the overview information of AI-BOM and returns asset names, counts, and extended information based on the business type.
+   * 
+   * @param request - DescribeAiBomSummaryRequest
+   * @returns DescribeAiBomSummaryResponse
+   */
+  async describeAiBomSummary(request: $_model.DescribeAiBomSummaryRequest): Promise<$_model.DescribeAiBomSummaryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeAiBomSummaryWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the details of a security alert event. Alert events are categorized into alerts and exceptions. An alert event contains multiple exception events.
    * 
    * @param request - DescribeAlarmEventDetailRequest
@@ -10536,6 +10889,64 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the list of assets.
+   * 
+   * @param request - DescribeAssetListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeAssetListResponse
+   */
+  async describeAssetListWithOptions(request: $_model.DescribeAssetListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAssetListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.filterConditions)) {
+      query["FilterConditions"] = request.filterConditions;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sourceIp)) {
+      query["SourceIp"] = request.sourceIp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeAssetList",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeAssetListResponse>(await this.callApi(params, req, runtime), new $_model.DescribeAssetListResponse({}));
+  }
+
+  /**
+   * Queries the list of assets.
+   * 
+   * @param request - DescribeAssetListRequest
+   * @returns DescribeAssetListResponse
+   */
+  async describeAssetList(request: $_model.DescribeAssetListRequest): Promise<$_model.DescribeAssetListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeAssetListWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the core count statistics information of assets protected by Security Center.
    * 
    * @param request - DescribeAssetSummaryRequest
@@ -10757,6 +11168,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 查询证明者
+   * 
+   * @param request - DescribeAttestorRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeAttestorResponse
+   */
+  async describeAttestorWithOptions(request: $_model.DescribeAttestorRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAttestorResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.resourceOwnerId)) {
+      query["ResourceOwnerId"] = request.resourceOwnerId;
+    }
+
+    if (!$dara.isNull(request.sourceIp)) {
+      query["SourceIp"] = request.sourceIp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeAttestor",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeAttestorResponse>(await this.callApi(params, req, runtime), new $_model.DescribeAttestorResponse({}));
+  }
+
+  /**
+   * 查询证明者
+   * 
+   * @param request - DescribeAttestorRequest
+   * @returns DescribeAttestorResponse
+   */
+  async describeAttestor(request: $_model.DescribeAttestorRequest): Promise<$_model.DescribeAttestorResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeAttestorWithOptions(request, runtime);
+  }
+
+  /**
    * Queries attestors.
    * 
    * @param request - DescribeAttestorsRequest
@@ -10854,6 +11315,114 @@ export default class Client extends OpenApi {
   async describeAutoDelConfig(request: $_model.DescribeAutoDelConfigRequest): Promise<$_model.DescribeAutoDelConfigResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeAutoDelConfigWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix interval, execution time window, fix scope, and snapshot settings.
+   * 
+   * @param request - DescribeAutoFixConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeAutoFixConfigResponse
+   */
+  async describeAutoFixConfigWithOptions(request: $_model.DescribeAutoFixConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAutoFixConfigResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.configId)) {
+      query["ConfigId"] = request.configId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeAutoFixConfig",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeAutoFixConfigResponse>(await this.callApi(params, req, runtime), new $_model.DescribeAutoFixConfigResponse({}));
+  }
+
+  /**
+   * Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix interval, execution time window, fix scope, and snapshot settings.
+   * 
+   * @param request - DescribeAutoFixConfigRequest
+   * @returns DescribeAutoFixConfigResponse
+   */
+  async describeAutoFixConfig(request: $_model.DescribeAutoFixConfigRequest): Promise<$_model.DescribeAutoFixConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeAutoFixConfigWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the list of Linux software vulnerability (CVE) records that automatic fix batches overwrite for a specified server. If the Uuid parameter is empty, an empty list is directly returned (equivalent to a required parameter). You can optionally filter the results by the automatic fix node ID (TaskId). If this parameter is not specified, all automatic fix batches for the server are queried. The server first queries the fix batch table to obtain the vulnerability ID set, and then queries the vulnerability records. Only vulnerabilities with a status of 1 (Unfixed), 2 (Fix failed), 4 (Fixing), 6 (authenticate), 7 (Fixed), or 8 (Fixed and pending restart) are returned. The server uses paging to return vulnerability details (fix progress, fix necessity, extension information, and server information). If no matching batch is found, an empty list is returned.
+   * 
+   * @param request - DescribeAutoFixVulListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeAutoFixVulListResponse
+   */
+  async describeAutoFixVulListWithOptions(request: $_model.DescribeAutoFixVulListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAutoFixVulListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.taskId)) {
+      query["TaskId"] = request.taskId;
+    }
+
+    if (!$dara.isNull(request.uuid)) {
+      query["Uuid"] = request.uuid;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeAutoFixVulList",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeAutoFixVulListResponse>(await this.callApi(params, req, runtime), new $_model.DescribeAutoFixVulListResponse({}));
+  }
+
+  /**
+   * Queries the list of Linux software vulnerability (CVE) records that automatic fix batches overwrite for a specified server. If the Uuid parameter is empty, an empty list is directly returned (equivalent to a required parameter). You can optionally filter the results by the automatic fix node ID (TaskId). If this parameter is not specified, all automatic fix batches for the server are queried. The server first queries the fix batch table to obtain the vulnerability ID set, and then queries the vulnerability records. Only vulnerabilities with a status of 1 (Unfixed), 2 (Fix failed), 4 (Fixing), 6 (authenticate), 7 (Fixed), or 8 (Fixed and pending restart) are returned. The server uses paging to return vulnerability details (fix progress, fix necessity, extension information, and server information). If no matching batch is found, an empty list is returned.
+   * 
+   * @param request - DescribeAutoFixVulListRequest
+   * @returns DescribeAutoFixVulListResponse
+   */
+  async describeAutoFixVulList(request: $_model.DescribeAutoFixVulListRequest): Promise<$_model.DescribeAutoFixVulListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeAutoFixVulListWithOptions(request, runtime);
   }
 
   /**
@@ -11280,6 +11849,56 @@ export default class Client extends OpenApi {
   async describeBinarySecurityPolicies(request: $_model.DescribeBinarySecurityPoliciesRequest): Promise<$_model.DescribeBinarySecurityPoliciesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeBinarySecurityPoliciesWithOptions(request, runtime);
+  }
+
+  /**
+   * 查询策略
+   * 
+   * @param request - DescribeBinarySecurityPolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeBinarySecurityPolicyResponse
+   */
+  async describeBinarySecurityPolicyWithOptions(request: $_model.DescribeBinarySecurityPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeBinarySecurityPolicyResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.resourceOwnerId)) {
+      query["ResourceOwnerId"] = request.resourceOwnerId;
+    }
+
+    if (!$dara.isNull(request.sourceIp)) {
+      query["SourceIp"] = request.sourceIp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeBinarySecurityPolicy",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeBinarySecurityPolicyResponse>(await this.callApi(params, req, runtime), new $_model.DescribeBinarySecurityPolicyResponse({}));
+  }
+
+  /**
+   * 查询策略
+   * 
+   * @param request - DescribeBinarySecurityPolicyRequest
+   * @returns DescribeBinarySecurityPolicyResponse
+   */
+  async describeBinarySecurityPolicy(request: $_model.DescribeBinarySecurityPolicyRequest): Promise<$_model.DescribeBinarySecurityPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeBinarySecurityPolicyWithOptions(request, runtime);
   }
 
   /**
@@ -18035,6 +18654,60 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs a paged query to retrieve the container image asset list of the current account. This operation supports paging, filtering by repository name and risk status, and returns basic image information, vulnerability and alerting statistics, and risk status. Container asset security information is asynchronously refreshed before the query.
+   * 
+   * @param request - DescribeImageListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeImageListResponse
+   */
+  async describeImageListWithOptions(request: $_model.DescribeImageListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeImageListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.repoName)) {
+      query["RepoName"] = request.repoName;
+    }
+
+    if (!$dara.isNull(request.riskStatus)) {
+      query["RiskStatus"] = request.riskStatus;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeImageList",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeImageListResponse>(await this.callApi(params, req, runtime), new $_model.DescribeImageListResponse({}));
+  }
+
+  /**
+   * Performs a paged query to retrieve the container image asset list of the current account. This operation supports paging, filtering by repository name and risk status, and returns basic image information, vulnerability and alerting statistics, and risk status. Container asset security information is asynchronously refreshed before the query.
+   * 
+   * @param request - DescribeImageListRequest
+   * @returns DescribeImageListResponse
+   */
+  async describeImageList(request: $_model.DescribeImageListRequest): Promise<$_model.DescribeImageListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeImageListWithOptions(request, runtime);
+  }
+
+  /**
    * Queries affected images by build risk with paging.
    * 
    * @param request - DescribeImageListByBuildRiskRequest
@@ -19829,6 +20502,41 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the multi-account management account information for the current Alibaba Cloud account and returns the control pattern of the account.
+   * 
+   * @param request - DescribeMonitorAccountInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeMonitorAccountInfoResponse
+   */
+  async describeMonitorAccountInfoWithOptions(request: $_model.DescribeMonitorAccountInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeMonitorAccountInfoResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({ });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeMonitorAccountInfo",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeMonitorAccountInfoResponse>(await this.callApi(params, req, runtime), new $_model.DescribeMonitorAccountInfoResponse({}));
+  }
+
+  /**
+   * Queries the multi-account management account information for the current Alibaba Cloud account and returns the control pattern of the account.
+   * 
+   * @param request - DescribeMonitorAccountInfoRequest
+   * @returns DescribeMonitorAccountInfoResponse
+   */
+  async describeMonitorAccountInfo(request: $_model.DescribeMonitorAccountInfoRequest): Promise<$_model.DescribeMonitorAccountInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeMonitorAccountInfoWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the list of monitored accounts for multi-account management.
    * 
    * @remarks
@@ -20258,6 +20966,52 @@ export default class Client extends OpenApi {
   async describeOnceTaskLeafRecordPage(request: $_model.DescribeOnceTaskLeafRecordPageRequest): Promise<$_model.DescribeOnceTaskLeafRecordPageResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeOnceTaskLeafRecordPageWithOptions(request, runtime);
+  }
+
+  /**
+   * 查询运营信息
+   * 
+   * @param request - DescribeOperateInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeOperateInfoResponse
+   */
+  async describeOperateInfoWithOptions(request: $_model.DescribeOperateInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeOperateInfoResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.sourceIp)) {
+      query["SourceIp"] = request.sourceIp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeOperateInfo",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeOperateInfoResponse>(await this.callApi(params, req, runtime), new $_model.DescribeOperateInfoResponse({}));
+  }
+
+  /**
+   * 查询运营信息
+   * 
+   * @param request - DescribeOperateInfoRequest
+   * @returns DescribeOperateInfoResponse
+   */
+  async describeOperateInfo(request: $_model.DescribeOperateInfoRequest): Promise<$_model.DescribeOperateInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeOperateInfoWithOptions(request, runtime);
   }
 
   /**
@@ -21505,6 +22259,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the global multi-account configurations in a resource directory (RD) folder and retrieves the global configuration values saved in the administrator account dimension based on the configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If the Settings for this configuration have not been applied, an empty Config object is returned.
+   * 
+   * @param request - DescribeRdGlobalConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeRdGlobalConfigResponse
+   */
+  async describeRdGlobalConfigWithOptions(request: $_model.DescribeRdGlobalConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeRdGlobalConfigResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.code)) {
+      query["Code"] = request.code;
+    }
+
+    if (!$dara.isNull(request.sourceIp)) {
+      query["SourceIp"] = request.sourceIp;
+    }
+
+    if (!$dara.isNull(request.subCode)) {
+      query["SubCode"] = request.subCode;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeRdGlobalConfig",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeRdGlobalConfigResponse>(await this.callApi(params, req, runtime), new $_model.DescribeRdGlobalConfigResponse({}));
+  }
+
+  /**
+   * Queries the global multi-account configurations in a resource directory (RD) folder and retrieves the global configuration values saved in the administrator account dimension based on the configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If the Settings for this configuration have not been applied, an empty Config object is returned.
+   * 
+   * @param request - DescribeRdGlobalConfigRequest
+   * @returns DescribeRdGlobalConfigResponse
+   */
+  async describeRdGlobalConfig(request: $_model.DescribeRdGlobalConfigRequest): Promise<$_model.DescribeRdGlobalConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeRdGlobalConfigWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the export information of a security report.
    * 
    * @param request - DescribeReportExportRequest
@@ -22195,6 +22999,108 @@ export default class Client extends OpenApi {
   async describeRisks(request: $_model.DescribeRisksRequest): Promise<$_model.DescribeRisksResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeRisksWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries asset details based on the displayed columns on the Server(s) tab. The detailed information includes the server information, tag, VPC, operating system, and region.
+   * 
+   * @remarks
+   * The ID of the request.
+   * 
+   * @param request - DescribeSasAssetStatisticsColumnRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSasAssetStatisticsColumnResponse
+   */
+  async describeSasAssetStatisticsColumnWithOptions(request: $_model.DescribeSasAssetStatisticsColumnRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSasAssetStatisticsColumnResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.sourceIp)) {
+      query["SourceIp"] = request.sourceIp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeSasAssetStatisticsColumn",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeSasAssetStatisticsColumnResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSasAssetStatisticsColumnResponse({}));
+  }
+
+  /**
+   * Queries asset details based on the displayed columns on the Server(s) tab. The detailed information includes the server information, tag, VPC, operating system, and region.
+   * 
+   * @remarks
+   * The ID of the request.
+   * 
+   * @param request - DescribeSasAssetStatisticsColumnRequest
+   * @returns DescribeSasAssetStatisticsColumnResponse
+   */
+  async describeSasAssetStatisticsColumn(request: $_model.DescribeSasAssetStatisticsColumnRequest): Promise<$_model.DescribeSasAssetStatisticsColumnResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeSasAssetStatisticsColumnWithOptions(request, runtime);
+  }
+
+  /**
+   * 查询健康状况
+   * 
+   * @param request - DescribeSasLeftConditionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSasLeftConditionResponse
+   */
+  async describeSasLeftConditionWithOptions(request: $_model.DescribeSasLeftConditionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSasLeftConditionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.conditionType)) {
+      query["ConditionType"] = request.conditionType;
+    }
+
+    if (!$dara.isNull(request.filterConditions)) {
+      query["FilterConditions"] = request.filterConditions;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.sourceIp)) {
+      query["SourceIp"] = request.sourceIp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeSasLeftCondition",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeSasLeftConditionResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSasLeftConditionResponse({}));
+  }
+
+  /**
+   * 查询健康状况
+   * 
+   * @param request - DescribeSasLeftConditionRequest
+   * @returns DescribeSasLeftConditionResponse
+   */
+  async describeSasLeftCondition(request: $_model.DescribeSasLeftConditionRequest): Promise<$_model.DescribeSasLeftConditionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeSasLeftConditionWithOptions(request, runtime);
   }
 
   /**
@@ -25581,6 +26487,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and vulnerability name.
+   * 
+   * @param request - DescribeVulAiAssessmentResultsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeVulAiAssessmentResultsResponse
+   */
+  async describeVulAiAssessmentResultsWithOptions(request: $_model.DescribeVulAiAssessmentResultsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVulAiAssessmentResultsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.ruleNameList)) {
+      query["RuleNameList"] = request.ruleNameList;
+    }
+
+    if (!$dara.isNull(request.typeList)) {
+      query["TypeList"] = request.typeList;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeVulAiAssessmentResults",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeVulAiAssessmentResultsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeVulAiAssessmentResultsResponse({}));
+  }
+
+  /**
+   * Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and vulnerability name.
+   * 
+   * @param request - DescribeVulAiAssessmentResultsRequest
+   * @returns DescribeVulAiAssessmentResultsResponse
+   */
+  async describeVulAiAssessmentResults(request: $_model.DescribeVulAiAssessmentResultsRequest): Promise<$_model.DescribeVulAiAssessmentResultsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeVulAiAssessmentResultsWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the status of a vulnerability scanning node for a specified server.
    * 
    * @param request - DescribeVulCheckTaskStatusDetailRequest
@@ -26542,6 +27494,132 @@ export default class Client extends OpenApi {
   async describeWebLockConfigList(request: $_model.DescribeWebLockConfigListRequest): Promise<$_model.DescribeWebLockConfigListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeWebLockConfigListWithOptions(request, runtime);
+  }
+
+  /**
+   * 查询防止篡改事件
+   * 
+   * @param request - DescribeWebLockEventsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeWebLockEventsResponse
+   */
+  async describeWebLockEventsWithOptions(request: $_model.DescribeWebLockEventsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeWebLockEventsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.aliUid)) {
+      query["AliUid"] = request.aliUid;
+    }
+
+    if (!$dara.isNull(request.bid)) {
+      query["Bid"] = request.bid;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.dealed)) {
+      query["Dealed"] = request.dealed;
+    }
+
+    if (!$dara.isNull(request.eventIds)) {
+      query["EventIds"] = request.eventIds;
+    }
+
+    if (!$dara.isNull(request.eventName)) {
+      query["EventName"] = request.eventName;
+    }
+
+    if (!$dara.isNull(request.from)) {
+      query["From"] = request.from;
+    }
+
+    if (!$dara.isNull(request.gmtEventEndTs)) {
+      query["GmtEventEndTs"] = request.gmtEventEndTs;
+    }
+
+    if (!$dara.isNull(request.gmtEventStartTs)) {
+      query["GmtEventStartTs"] = request.gmtEventStartTs;
+    }
+
+    if (!$dara.isNull(request.groupId)) {
+      query["GroupId"] = request.groupId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.level)) {
+      query["Level"] = request.level;
+    }
+
+    if (!$dara.isNull(request.operation)) {
+      query["Operation"] = request.operation;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.processName)) {
+      query["ProcessName"] = request.processName;
+    }
+
+    if (!$dara.isNull(request.remark)) {
+      query["Remark"] = request.remark;
+    }
+
+    if (!$dara.isNull(request.statusList)) {
+      query["StatusList"] = request.statusList;
+    }
+
+    if (!$dara.isNull(request.tag)) {
+      query["Tag"] = request.tag;
+    }
+
+    if (!$dara.isNull(request.timeBegin)) {
+      query["TimeBegin"] = request.timeBegin;
+    }
+
+    if (!$dara.isNull(request.timeEnd)) {
+      query["TimeEnd"] = request.timeEnd;
+    }
+
+    if (!$dara.isNull(request.uuid)) {
+      query["Uuid"] = request.uuid;
+    }
+
+    if (!$dara.isNull(request.uuids)) {
+      query["Uuids"] = request.uuids;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeWebLockEvents",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeWebLockEventsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeWebLockEventsResponse({}));
+  }
+
+  /**
+   * 查询防止篡改事件
+   * 
+   * @param request - DescribeWebLockEventsRequest
+   * @returns DescribeWebLockEventsResponse
+   */
+  async describeWebLockEvents(request: $_model.DescribeWebLockEventsRequest): Promise<$_model.DescribeWebLockEventsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeWebLockEventsWithOptions(request, runtime);
   }
 
   /**
@@ -27869,6 +28947,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Executes an anti-ransomware task based on the task type.
+   * 
+   * @param request - ExecBackupClientTaskRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ExecBackupClientTaskResponse
+   */
+  async execBackupClientTaskWithOptions(request: $_model.ExecBackupClientTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ExecBackupClientTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.execType)) {
+      query["ExecType"] = request.execType;
+    }
+
+    if (!$dara.isNull(request.policyId)) {
+      query["PolicyId"] = request.policyId;
+    }
+
+    if (!$dara.isNull(request.uuidList)) {
+      query["UuidList"] = request.uuidList;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ExecBackupClientTask",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ExecBackupClientTaskResponse>(await this.callApi(params, req, runtime), new $_model.ExecBackupClientTaskResponse({}));
+  }
+
+  /**
+   * Executes an anti-ransomware task based on the task type.
+   * 
+   * @param request - ExecBackupClientTaskRequest
+   * @returns ExecBackupClientTaskResponse
+   */
+  async execBackupClientTask(request: $_model.ExecBackupClientTaskRequest): Promise<$_model.ExecBackupClientTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.execBackupClientTaskWithOptions(request, runtime);
+  }
+
+  /**
    * Executes a specified policy to scan the servers within the policy for check items.
    * 
    * @param request - ExecStrategyRequest
@@ -27916,6 +29044,74 @@ export default class Client extends OpenApi {
   async execStrategy(request: $_model.ExecStrategyRequest): Promise<$_model.ExecStrategyResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.execStrategyWithOptions(request, runtime);
+  }
+
+  /**
+   * Exports a specified Cloud Security Posture Management (CSPM) AI report as a PDF file. The report must be successfully generated (Status=SUCCESS). This operation preferentially reuses unexpired export records. If the download URL expires but the file still exists, a new Object Storage Service (OSS) signed URL is generated. Otherwise, a new export record is created. This operation returns the export task ID, export status, signed download URL, and URL expiration time. You can call the GetCspmAiReportExportInfo operation to query the export status.
+   * 
+   * @remarks
+   * ## Request description
+   * - `ReportId` is a required parameter used to specify the task ID of the CSPM AI report to be exported.
+   * - `ExportType` is an optional parameter. The default value is `PDF`. The current version only supports exporting to PDF format.
+   * - `Force` is an optional Boolean parameter. The default value is `false`. If set to `true`, the report is forcibly regenerated even if it has been successfully exported before.
+   * - `IdempotentKey` is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from causing the same operation to be executed multiple times.
+   * - When the report is being exported, the `DownloadUrl` in the response is `null` until the export is complete and the download link is provided.
+   * - When an existing export record is successfully reused, the previous download link and its validity period are directly returned.
+   * 
+   * @param request - ExportCspmAiReportRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ExportCspmAiReportResponse
+   */
+  async exportCspmAiReportWithOptions(request: $_model.ExportCspmAiReportRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ExportCspmAiReportResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.force)) {
+      query["Force"] = request.force;
+    }
+
+    if (!$dara.isNull(request.idempotentKey)) {
+      query["IdempotentKey"] = request.idempotentKey;
+    }
+
+    if (!$dara.isNull(request.reportId)) {
+      query["ReportId"] = request.reportId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ExportCspmAiReport",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ExportCspmAiReportResponse>(await this.callApi(params, req, runtime), new $_model.ExportCspmAiReportResponse({}));
+  }
+
+  /**
+   * Exports a specified Cloud Security Posture Management (CSPM) AI report as a PDF file. The report must be successfully generated (Status=SUCCESS). This operation preferentially reuses unexpired export records. If the download URL expires but the file still exists, a new Object Storage Service (OSS) signed URL is generated. Otherwise, a new export record is created. This operation returns the export task ID, export status, signed download URL, and URL expiration time. You can call the GetCspmAiReportExportInfo operation to query the export status.
+   * 
+   * @remarks
+   * ## Request description
+   * - `ReportId` is a required parameter used to specify the task ID of the CSPM AI report to be exported.
+   * - `ExportType` is an optional parameter. The default value is `PDF`. The current version only supports exporting to PDF format.
+   * - `Force` is an optional Boolean parameter. The default value is `false`. If set to `true`, the report is forcibly regenerated even if it has been successfully exported before.
+   * - `IdempotentKey` is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from causing the same operation to be executed multiple times.
+   * - When the report is being exported, the `DownloadUrl` in the response is `null` until the export is complete and the download link is provided.
+   * - When an existing export record is successfully reused, the previous download link and its validity period are directly returned.
+   * 
+   * @param request - ExportCspmAiReportRequest
+   * @returns ExportCspmAiReportResponse
+   */
+  async exportCspmAiReport(request: $_model.ExportCspmAiReportRequest): Promise<$_model.ExportCspmAiReportResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.exportCspmAiReportWithOptions(request, runtime);
   }
 
   /**
@@ -28858,6 +30054,98 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a global one-time task for multi-account management in a resource directory. Asynchronously dispatches the task in batches to all managed member accounts based on the task name. The multi-account management feature must be enabled. Otherwise, the ServiceDisable error is returned. The calling account must be the resource directory management account or a delegated administrator account. If no managed member accounts exist, an empty result is returned. You can call the GetRdGlobalOnceTaskResultInfo operation to query the task progress. In the current version, the server does not populate the data.* response fields.
+   * 
+   * @param request - GenerateRdGlobalOnceTaskRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GenerateRdGlobalOnceTaskResponse
+   */
+  async generateRdGlobalOnceTaskWithOptions(request: $_model.GenerateRdGlobalOnceTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GenerateRdGlobalOnceTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.param)) {
+      query["Param"] = request.param;
+    }
+
+    if (!$dara.isNull(request.taskName)) {
+      query["TaskName"] = request.taskName;
+    }
+
+    if (!$dara.isNull(request.taskType)) {
+      query["TaskType"] = request.taskType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GenerateRdGlobalOnceTask",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GenerateRdGlobalOnceTaskResponse>(await this.callApi(params, req, runtime), new $_model.GenerateRdGlobalOnceTaskResponse({}));
+  }
+
+  /**
+   * Creates a global one-time task for multi-account management in a resource directory. Asynchronously dispatches the task in batches to all managed member accounts based on the task name. The multi-account management feature must be enabled. Otherwise, the ServiceDisable error is returned. The calling account must be the resource directory management account or a delegated administrator account. If no managed member accounts exist, an empty result is returned. You can call the GetRdGlobalOnceTaskResultInfo operation to query the task progress. In the current version, the server does not populate the data.* response fields.
+   * 
+   * @param request - GenerateRdGlobalOnceTaskRequest
+   * @returns GenerateRdGlobalOnceTaskResponse
+   */
+  async generateRdGlobalOnceTask(request: $_model.GenerateRdGlobalOnceTaskRequest): Promise<$_model.GenerateRdGlobalOnceTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.generateRdGlobalOnceTaskWithOptions(request, runtime);
+  }
+
+  /**
+   * Generates attachment upload information.
+   * 
+   * @param request - GenerateUploadFileInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GenerateUploadFileInfoResponse
+   */
+  async generateUploadFileInfoWithOptions(request: $_model.GenerateUploadFileInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GenerateUploadFileInfoResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.type)) {
+      query["Type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GenerateUploadFileInfo",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GenerateUploadFileInfoResponse>(await this.callApi(params, req, runtime), new $_model.GenerateUploadFileInfoResponse({}));
+  }
+
+  /**
+   * Generates attachment upload information.
+   * 
+   * @param request - GenerateUploadFileInfoRequest
+   * @returns GenerateUploadFileInfoResponse
+   */
+  async generateUploadFileInfo(request: $_model.GenerateUploadFileInfoRequest): Promise<$_model.GenerateUploadFileInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.generateUploadFileInfoWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves account labels.
    * 
    * @param request - GetAccountLabelRequest
@@ -29755,6 +31043,52 @@ export default class Client extends OpenApi {
   async getAttackPathWhitelist(request: $_model.GetAttackPathWhitelistRequest): Promise<$_model.GetAttackPathWhitelistResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getAttackPathWhitelistWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the asset overview statistics information for attack surface management and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
+   * 
+   * @param request - GetAttackSurfaceStatisticsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAttackSurfaceStatisticsResponse
+   */
+  async getAttackSurfaceStatisticsWithOptions(request: $_model.GetAttackSurfaceStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAttackSurfaceStatisticsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.scene)) {
+      query["Scene"] = request.scene;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAttackSurfaceStatistics",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAttackSurfaceStatisticsResponse>(await this.callApi(params, req, runtime), new $_model.GetAttackSurfaceStatisticsResponse({}));
+  }
+
+  /**
+   * Queries the asset overview statistics information for attack surface management and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
+   * 
+   * @param request - GetAttackSurfaceStatisticsRequest
+   * @returns GetAttackSurfaceStatisticsResponse
+   */
+  async getAttackSurfaceStatistics(request: $_model.GetAttackSurfaceStatisticsRequest): Promise<$_model.GetAttackSurfaceStatisticsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getAttackSurfaceStatisticsWithOptions(request, runtime);
   }
 
   /**
@@ -31252,6 +32586,54 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the export status of a Cloud Security Posture Management (CSPM) AI report by export task ID, and returns the export status, the signed Object Storage Service (OSS) download URL of the report PDF, and the URL expiration time. The export task ID is returned by ExportCspmAiReport. This operation does not regenerate the signed URL. If the download URL expires, you must call ExportCspmAiReport again to refresh it.
+   * 
+   * @remarks
+   * ## Request description.
+   * 
+   * @param request - GetCspmAiReportExportInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetCspmAiReportExportInfoResponse
+   */
+  async getCspmAiReportExportInfoWithOptions(request: $_model.GetCspmAiReportExportInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetCspmAiReportExportInfoResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.exportId)) {
+      query["ExportId"] = request.exportId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetCspmAiReportExportInfo",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetCspmAiReportExportInfoResponse>(await this.callApi(params, req, runtime), new $_model.GetCspmAiReportExportInfoResponse({}));
+  }
+
+  /**
+   * Queries the export status of a Cloud Security Posture Management (CSPM) AI report by export task ID, and returns the export status, the signed Object Storage Service (OSS) download URL of the report PDF, and the URL expiration time. The export task ID is returned by ExportCspmAiReport. This operation does not regenerate the signed URL. If the download URL expires, you must call ExportCspmAiReport again to refresh it.
+   * 
+   * @remarks
+   * ## Request description.
+   * 
+   * @param request - GetCspmAiReportExportInfoRequest
+   * @returns GetCspmAiReportExportInfoResponse
+   */
+  async getCspmAiReportExportInfo(request: $_model.GetCspmAiReportExportInfoRequest): Promise<$_model.GetCspmAiReportExportInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getCspmAiReportExportInfoWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the release information of the current client version.
    * 
    * @param request - GetCurrentVersionPublishRequest
@@ -31475,6 +32857,87 @@ export default class Client extends OpenApi {
   async getDockerhubImageRiskStatistic(request: $_model.GetDockerhubImageRiskStatisticRequest): Promise<$_model.GetDockerhubImageRiskStatisticResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getDockerhubImageRiskStatisticWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the details of a feedback ticket.
+   * 
+   * @param request - GetFeedbackInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetFeedbackInfoResponse
+   */
+  async getFeedbackInfoWithOptions(request: $_model.GetFeedbackInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetFeedbackInfoResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.feedbackId)) {
+      query["FeedbackId"] = request.feedbackId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetFeedbackInfo",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetFeedbackInfoResponse>(await this.callApi(params, req, runtime), new $_model.GetFeedbackInfoResponse({}));
+  }
+
+  /**
+   * Queries the details of a feedback ticket.
+   * 
+   * @param request - GetFeedbackInfoRequest
+   * @returns GetFeedbackInfoResponse
+   */
+  async getFeedbackInfo(request: $_model.GetFeedbackInfoRequest): Promise<$_model.GetFeedbackInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getFeedbackInfoWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the statistics information of feedback tickets.
+   * 
+   * @param request - GetFeedbackSummaryRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetFeedbackSummaryResponse
+   */
+  async getFeedbackSummaryWithOptions(request: $_model.GetFeedbackSummaryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetFeedbackSummaryResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({ });
+    let params = new $OpenApiUtil.Params({
+      action: "GetFeedbackSummary",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetFeedbackSummaryResponse>(await this.callApi(params, req, runtime), new $_model.GetFeedbackSummaryResponse({}));
+  }
+
+  /**
+   * Queries the statistics information of feedback tickets.
+   * 
+   * @param request - GetFeedbackSummaryRequest
+   * @returns GetFeedbackSummaryResponse
+   */
+  async getFeedbackSummary(request: $_model.GetFeedbackSummaryRequest): Promise<$_model.GetFeedbackSummaryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getFeedbackSummaryWithOptions(request, runtime);
   }
 
   /**
@@ -33795,6 +35258,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). Specifically, it queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batch across all managed member accounts. The multi-account management service must be activated.
+   * 
+   * @param request - GetRdGlobalOnceTaskResultInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetRdGlobalOnceTaskResultInfoResponse
+   */
+  async getRdGlobalOnceTaskResultInfoWithOptions(request: $_model.GetRdGlobalOnceTaskResultInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetRdGlobalOnceTaskResultInfoResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.taskName)) {
+      query["TaskName"] = request.taskName;
+    }
+
+    if (!$dara.isNull(request.taskType)) {
+      query["TaskType"] = request.taskType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetRdGlobalOnceTaskResultInfo",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetRdGlobalOnceTaskResultInfoResponse>(await this.callApi(params, req, runtime), new $_model.GetRdGlobalOnceTaskResultInfoResponse({}));
+  }
+
+  /**
+   * Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). Specifically, it queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batch across all managed member accounts. The multi-account management service must be activated.
+   * 
+   * @param request - GetRdGlobalOnceTaskResultInfoRequest
+   * @returns GetRdGlobalOnceTaskResultInfoResponse
+   */
+  async getRdGlobalOnceTaskResultInfo(request: $_model.GetRdGlobalOnceTaskResultInfoRequest): Promise<$_model.GetRdGlobalOnceTaskResultInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getRdGlobalOnceTaskResultInfoWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the directory structure of resource organizations in a resource directory for multi-account security management.
    * 
    * @remarks
@@ -34644,6 +36153,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the module permission information required for cloud vendor authorization. Returns a list of role names required to authorize each permission module (such as HOST for servers and SIEM for threat detection and response) for a specified cloud vendor based on the vendor identity. This information is used to configure vendor-side authorization based on the least privilege principle when you connect multi-cloud assets. The permission data is dynamically configured on the server. If the Vendor value is invalid, -101 (InvalidParameter) is returned. If no permission information is configured for the vendor, Data is empty.
+   * 
+   * @param request - GetVendorModulesPermissionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetVendorModulesPermissionResponse
+   */
+  async getVendorModulesPermissionWithOptions(request: $_model.GetVendorModulesPermissionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetVendorModulesPermissionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.vendor)) {
+      query["Vendor"] = request.vendor;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetVendorModulesPermission",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetVendorModulesPermissionResponse>(await this.callApi(params, req, runtime), new $_model.GetVendorModulesPermissionResponse({}));
+  }
+
+  /**
+   * Queries the module permission information required for cloud vendor authorization. Returns a list of role names required to authorize each permission module (such as HOST for servers and SIEM for threat detection and response) for a specified cloud vendor based on the vendor identity. This information is used to configure vendor-side authorization based on the least privilege principle when you connect multi-cloud assets. The permission data is dynamically configured on the server. If the Vendor value is invalid, -101 (InvalidParameter) is returned. If no permission information is configured for the vendor, Data is empty.
+   * 
+   * @param request - GetVendorModulesPermissionRequest
+   * @returns GetVendorModulesPermissionResponse
+   */
+  async getVendorModulesPermission(request: $_model.GetVendorModulesPermissionRequest): Promise<$_model.GetVendorModulesPermissionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getVendorModulesPermissionWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the configuration of a periodic virus scan task.
    * 
    * @param request - GetVirusScanConfigRequest
@@ -35438,6 +36989,110 @@ export default class Client extends OpenApi {
   async ignoreIdcProbeScanResult(request: $_model.IgnoreIdcProbeScanResultRequest): Promise<$_model.IgnoreIdcProbeScanResultResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.ignoreIdcProbeScanResultWithOptions(request, runtime);
+  }
+
+  /**
+   * Initializes the business module configurations of Security Center, such as weak password baselines and Cloud Security Posture Management (CSPM) check items. Binds pay-as-you-go host authorizations to a specified list of assets, and supports trial activation and automatic binding settings for new assets.
+   * 
+   * @param request - InitSasModuleRuleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns InitSasModuleRuleResponse
+   */
+  async initSasModuleRuleWithOptions(request: $_model.InitSasModuleRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.InitSasModuleRuleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.autoBind)) {
+      query["AutoBind"] = request.autoBind;
+    }
+
+    if (!$dara.isNull(request.instances)) {
+      query["Instances"] = request.instances;
+    }
+
+    if (!$dara.isNull(request.isTrial)) {
+      query["IsTrial"] = request.isTrial;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "InitSasModuleRule",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.InitSasModuleRuleResponse>(await this.callApi(params, req, runtime), new $_model.InitSasModuleRuleResponse({}));
+  }
+
+  /**
+   * Initializes the business module configurations of Security Center, such as weak password baselines and Cloud Security Posture Management (CSPM) check items. Binds pay-as-you-go host authorizations to a specified list of assets, and supports trial activation and automatic binding settings for new assets.
+   * 
+   * @param request - InitSasModuleRuleRequest
+   * @returns InitSasModuleRuleResponse
+   */
+  async initSasModuleRule(request: $_model.InitSasModuleRuleRequest): Promise<$_model.InitSasModuleRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.initSasModuleRuleWithOptions(request, runtime);
+  }
+
+  /**
+   * Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, initializes business module configurations, and supports specifying an asset list, trial activation, and automatic binding of new assets.
+   * 
+   * @param request - InitSasPostPaidAsyncRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns InitSasPostPaidAsyncResponse
+   */
+  async initSasPostPaidAsyncWithOptions(request: $_model.InitSasPostPaidAsyncRequest, runtime: $dara.RuntimeOptions): Promise<$_model.InitSasPostPaidAsyncResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.autoBind)) {
+      query["AutoBind"] = request.autoBind;
+    }
+
+    if (!$dara.isNull(request.autoCloseSwitch)) {
+      query["AutoCloseSwitch"] = request.autoCloseSwitch;
+    }
+
+    if (!$dara.isNull(request.instances)) {
+      query["Instances"] = request.instances;
+    }
+
+    if (!$dara.isNull(request.isTrial)) {
+      query["IsTrial"] = request.isTrial;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "InitSasPostPaidAsync",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.InitSasPostPaidAsyncResponse>(await this.callApi(params, req, runtime), new $_model.InitSasPostPaidAsyncResponse({}));
+  }
+
+  /**
+   * Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, initializes business module configurations, and supports specifying an asset list, trial activation, and automatic binding of new assets.
+   * 
+   * @param request - InitSasPostPaidAsyncRequest
+   * @returns InitSasPostPaidAsyncResponse
+   */
+  async initSasPostPaidAsync(request: $_model.InitSasPostPaidAsyncRequest): Promise<$_model.InitSasPostPaidAsyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.initSasPostPaidAsyncWithOptions(request, runtime);
   }
 
   /**
@@ -36413,6 +38068,76 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the list of AI Bill of Materials (AI-BOM) for a user. Filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.
+   * 
+   * @param request - ListAiBomRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAiBomResponse
+   */
+  async listAiBomWithOptions(request: $_model.ListAiBomRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAiBomResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bomName)) {
+      query["BomName"] = request.bomName;
+    }
+
+    if (!$dara.isNull(request.bomType)) {
+      query["BomType"] = request.bomType;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.riskStatus)) {
+      query["RiskStatus"] = request.riskStatus;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAiBom",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAiBomResponse>(await this.callApi(params, req, runtime), new $_model.ListAiBomResponse({}));
+  }
+
+  /**
+   * Queries the list of AI Bill of Materials (AI-BOM) for a user. Filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.
+   * 
+   * @param request - ListAiBomRequest
+   * @returns ListAiBomResponse
+   */
+  async listAiBom(request: $_model.ListAiBomRequest): Promise<$_model.ListAiBomResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listAiBomWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the configurations for cleaning offline hosts whose provider cannot be identified.
    * 
    * @param request - ListAssetCleanConfigRequest
@@ -36659,6 +38384,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries whether specified server assets can be selected under a specified asset selection business type. If an asset is not supported, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.
+   * 
+   * @param request - ListAssetSelectionTargetSupportStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAssetSelectionTargetSupportStatusResponse
+   */
+  async listAssetSelectionTargetSupportStatusWithOptions(request: $_model.ListAssetSelectionTargetSupportStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAssetSelectionTargetSupportStatusResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessType)) {
+      query["BusinessType"] = request.businessType;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.targetList)) {
+      query["TargetList"] = request.targetList;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAssetSelectionTargetSupportStatus",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAssetSelectionTargetSupportStatusResponse>(await this.callApi(params, req, runtime), new $_model.ListAssetSelectionTargetSupportStatusResponse({}));
+  }
+
+  /**
+   * Queries whether specified server assets can be selected under a specified asset selection business type. If an asset is not supported, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.
+   * 
+   * @param request - ListAssetSelectionTargetSupportStatusRequest
+   * @returns ListAssetSelectionTargetSupportStatusResponse
+   */
+  async listAssetSelectionTargetSupportStatus(request: $_model.ListAssetSelectionTargetSupportStatusRequest): Promise<$_model.ListAssetSelectionTargetSupportStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listAssetSelectionTargetSupportStatusWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves a list of attack analysis events.
    * 
    * @param request - ListAttackEventInfoRequest
@@ -36866,6 +38641,80 @@ export default class Client extends OpenApi {
   async listAttackPathWhitelist(request: $_model.ListAttackPathWhitelistRequest): Promise<$_model.ListAttackPathWhitelistResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listAttackPathWhitelistWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paged query to retrieve the list of attack surface path events that end at a specified cloud service asset. This paging operation locates the destination asset by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.
+   * 
+   * @param request - ListAttackSurfacePathEventRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAttackSurfacePathEventResponse
+   */
+  async listAttackSurfacePathEventWithOptions(request: $_model.ListAttackSurfacePathEventRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAttackSurfacePathEventResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.assetRegionId)) {
+      query["AssetRegionId"] = request.assetRegionId;
+    }
+
+    if (!$dara.isNull(request.assetSubType)) {
+      query["AssetSubType"] = request.assetSubType;
+    }
+
+    if (!$dara.isNull(request.assetType)) {
+      query["AssetType"] = request.assetType;
+    }
+
+    if (!$dara.isNull(request.criteria)) {
+      query["Criteria"] = request.criteria;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.vendor)) {
+      query["Vendor"] = request.vendor;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAttackSurfacePathEvent",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAttackSurfacePathEventResponse>(await this.callApi(params, req, runtime), new $_model.ListAttackSurfacePathEventResponse({}));
+  }
+
+  /**
+   * Performs a paged query to retrieve the list of attack surface path events that end at a specified cloud service asset. This paging operation locates the destination asset by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.
+   * 
+   * @param request - ListAttackSurfacePathEventRequest
+   * @returns ListAttackSurfacePathEventResponse
+   */
+  async listAttackSurfacePathEvent(request: $_model.ListAttackSurfacePathEventRequest): Promise<$_model.ListAttackSurfacePathEventResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listAttackSurfacePathEventWithOptions(request, runtime);
   }
 
   /**
@@ -37951,6 +39800,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the list of choke points in attack surface management by using paging and returns the node type, name, details, number of attack paths passing through each node, and number of sensitive assets.
+   * 
+   * @param request - ListChokePointNodeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListChokePointNodeResponse
+   */
+  async listChokePointNodeWithOptions(request: $_model.ListChokePointNodeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListChokePointNodeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.nodeName)) {
+      query["NodeName"] = request.nodeName;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListChokePointNode",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListChokePointNodeResponse>(await this.callApi(params, req, runtime), new $_model.ListChokePointNodeResponse({}));
+  }
+
+  /**
+   * Queries the list of choke points in attack surface management by using paging and returns the node type, name, details, number of attack paths passing through each node, and number of sensitive assets.
+   * 
+   * @param request - ListChokePointNodeRequest
+   * @returns ListChokePointNodeResponse
+   */
+  async listChokePointNode(request: $_model.ListChokePointNodeRequest): Promise<$_model.ListChokePointNodeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listChokePointNodeWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
    * 
    * @param request - ListClientAlertModeRequest
@@ -38793,6 +40692,74 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs a paged query on the asset discovery checklist for Attack Surface Management (CAASM). This paging operation returns discovered expose assets, along with their ownership status, sources, and statistics information, categorized by type such as subdomains, IP addresses, certificates, cloud resources, and websites.
+   * 
+   * @remarks
+   * The paginated inventory of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain their historical category semantics. For domain name details, applications, endpoints, URLs, APIs, and certificates, use the GetDiscoveryAsset operation for pagination. This operation does not support Category values from 20 to 24.
+   * 
+   * @param request - ListDiscoveryAssetsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListDiscoveryAssetsResponse
+   */
+  async listDiscoveryAssetsWithOptions(request: $_model.ListDiscoveryAssetsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListDiscoveryAssetsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.category)) {
+      query["Category"] = request.category;
+    }
+
+    if (!$dara.isNull(request.criteria)) {
+      query["Criteria"] = request.criteria;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.groupByRoot)) {
+      query["GroupByRoot"] = request.groupByRoot;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListDiscoveryAssets",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListDiscoveryAssetsResponse>(await this.callApi(params, req, runtime), new $_model.ListDiscoveryAssetsResponse({}));
+  }
+
+  /**
+   * Performs a paged query on the asset discovery checklist for Attack Surface Management (CAASM). This paging operation returns discovered expose assets, along with their ownership status, sources, and statistics information, categorized by type such as subdomains, IP addresses, certificates, cloud resources, and websites.
+   * 
+   * @remarks
+   * The paginated inventory of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain their historical category semantics. For domain name details, applications, endpoints, URLs, APIs, and certificates, use the GetDiscoveryAsset operation for pagination. This operation does not support Category values from 20 to 24.
+   * 
+   * @param request - ListDiscoveryAssetsRequest
+   * @returns ListDiscoveryAssetsResponse
+   */
+  async listDiscoveryAssets(request: $_model.ListDiscoveryAssetsRequest): Promise<$_model.ListDiscoveryAssetsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listDiscoveryAssetsWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the risk overview of official Docker Hub images.
    * 
    * @param request - ListDockerhubImageRequest
@@ -38832,6 +40799,126 @@ export default class Client extends OpenApi {
   async listDockerhubImage(request: $_model.ListDockerhubImageRequest): Promise<$_model.ListDockerhubImageResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listDockerhubImageWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the list of feedback tickets.
+   * 
+   * @param request - ListFeedbackRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListFeedbackResponse
+   */
+  async listFeedbackWithOptions(request: $_model.ListFeedbackRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListFeedbackResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.readStatus)) {
+      query["ReadStatus"] = request.readStatus;
+    }
+
+    if (!$dara.isNull(request.useNextToken)) {
+      query["UseNextToken"] = request.useNextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListFeedback",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListFeedbackResponse>(await this.callApi(params, req, runtime), new $_model.ListFeedbackResponse({}));
+  }
+
+  /**
+   * Queries the list of feedback tickets.
+   * 
+   * @param request - ListFeedbackRequest
+   * @returns ListFeedbackResponse
+   */
+  async listFeedback(request: $_model.ListFeedbackRequest): Promise<$_model.ListFeedbackResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listFeedbackWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries custom threat tags.
+   * 
+   * @param request - ListFileDetectCustomEventNameRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListFileDetectCustomEventNameResponse
+   */
+  async listFileDetectCustomEventNameWithOptions(request: $_model.ListFileDetectCustomEventNameRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListFileDetectCustomEventNameResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.idList)) {
+      query["IdList"] = request.idList;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListFileDetectCustomEventName",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListFileDetectCustomEventNameResponse>(await this.callApi(params, req, runtime), new $_model.ListFileDetectCustomEventNameResponse({}));
+  }
+
+  /**
+   * Queries custom threat tags.
+   * 
+   * @param request - ListFileDetectCustomEventNameRequest
+   * @returns ListFileDetectCustomEventNameResponse
+   */
+  async listFileDetectCustomEventName(request: $_model.ListFileDetectCustomEventNameRequest): Promise<$_model.ListFileDetectCustomEventNameResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listFileDetectCustomEventNameWithOptions(request, runtime);
   }
 
   /**
@@ -41348,6 +43435,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the list of kernels supported by plugins.
+   * 
+   * @param request - ListPluginSupportKernelStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListPluginSupportKernelStatusResponse
+   */
+  async listPluginSupportKernelStatusWithOptions(request: $_model.ListPluginSupportKernelStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListPluginSupportKernelStatusResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.kernel)) {
+      query["Kernel"] = request.kernel;
+    }
+
+    if (!$dara.isNull(request.os)) {
+      query["Os"] = request.os;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListPluginSupportKernelStatus",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListPluginSupportKernelStatusResponse>(await this.callApi(params, req, runtime), new $_model.ListPluginSupportKernelStatusResponse({}));
+  }
+
+  /**
+   * Queries the list of kernels supported by plugins.
+   * 
+   * @param request - ListPluginSupportKernelStatusRequest
+   * @returns ListPluginSupportKernelStatusResponse
+   */
+  async listPluginSupportKernelStatus(request: $_model.ListPluginSupportKernelStatusRequest): Promise<$_model.ListPluginSupportKernelStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listPluginSupportKernelStatusWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the security risks of pod groups.
    * 
    * @param request - ListPodRiskRequest
@@ -41637,6 +43770,72 @@ export default class Client extends OpenApi {
   async listRdDefaultSyncList(request: $_model.ListRdDefaultSyncListRequest): Promise<$_model.ListRdDefaultSyncListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listRdDefaultSyncListWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paged query on the list of risky assets in the attack surface. Risky assets refer to cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic information of the assets, the number of reachable attack paths, and the statistics of path risk levels.
+   * 
+   * @param request - ListRiskAttackSurfaceAssetsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListRiskAttackSurfaceAssetsResponse
+   */
+  async listRiskAttackSurfaceAssetsWithOptions(request: $_model.ListRiskAttackSurfaceAssetsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListRiskAttackSurfaceAssetsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.criteria)) {
+      query["Criteria"] = request.criteria;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.endTime)) {
+      query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["Order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.orderBy)) {
+      query["OrderBy"] = request.orderBy;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListRiskAttackSurfaceAssets",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListRiskAttackSurfaceAssetsResponse>(await this.callApi(params, req, runtime), new $_model.ListRiskAttackSurfaceAssetsResponse({}));
+  }
+
+  /**
+   * Performs a paged query on the list of risky assets in the attack surface. Risky assets refer to cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic information of the assets, the number of reachable attack paths, and the statistics of path risk levels.
+   * 
+   * @param request - ListRiskAttackSurfaceAssetsRequest
+   * @returns ListRiskAttackSurfaceAssetsResponse
+   */
+  async listRiskAttackSurfaceAssets(request: $_model.ListRiskAttackSurfaceAssetsRequest): Promise<$_model.ListRiskAttackSurfaceAssetsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listRiskAttackSurfaceAssetsWithOptions(request, runtime);
   }
 
   /**
@@ -42541,6 +44740,64 @@ export default class Client extends OpenApi {
   async listUnknownThreatDetectStrategy(request: $_model.ListUnknownThreatDetectStrategyRequest): Promise<$_model.ListUnknownThreatDetectStrategyResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listUnknownThreatDetectStrategyWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the list of SasClaw instances for the current user and returns information such as the instance ID, model, status, access URL, masked API key, and token. Only instances that are not deleted and are in the current deployment region are returned. Note: The server does not currently paginate the list. The PageSize and CurrentPage parameters are only echoed back.
+   * 
+   * @param request - ListUserClawInstanceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListUserClawInstanceResponse
+   */
+  async listUserClawInstanceWithOptions(request: $_model.ListUserClawInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListUserClawInstanceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.clawId)) {
+      query["ClawId"] = request.clawId;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sourceIp)) {
+      query["SourceIp"] = request.sourceIp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListUserClawInstance",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListUserClawInstanceResponse>(await this.callApi(params, req, runtime), new $_model.ListUserClawInstanceResponse({}));
+  }
+
+  /**
+   * Queries the list of SasClaw instances for the current user and returns information such as the instance ID, model, status, access URL, masked API key, and token. Only instances that are not deleted and are in the current deployment region are returned. Note: The server does not currently paginate the list. The PageSize and CurrentPage parameters are only echoed back.
+   * 
+   * @param request - ListUserClawInstanceRequest
+   * @returns ListUserClawInstanceResponse
+   */
+  async listUserClawInstance(request: $_model.ListUserClawInstanceRequest): Promise<$_model.ListUserClawInstanceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listUserClawInstanceWithOptions(request, runtime);
   }
 
   /**
@@ -45586,6 +47843,106 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 修改模块配置
+   * 
+   * @param request - ModifyModuleConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyModuleConfigResponse
+   */
+  async modifyModuleConfigWithOptions(request: $_model.ModifyModuleConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyModuleConfigResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.configName)) {
+      query["ConfigName"] = request.configName;
+    }
+
+    if (!$dara.isNull(request.moduleName)) {
+      query["ModuleName"] = request.moduleName;
+    }
+
+    if (!$dara.isNull(request.sourceIp)) {
+      query["SourceIp"] = request.sourceIp;
+    }
+
+    if (!$dara.isNull(request.uuidList)) {
+      query["UuidList"] = request.uuidList;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyModuleConfig",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyModuleConfigResponse>(await this.callApi(params, req, runtime), new $_model.ModifyModuleConfigResponse({}));
+  }
+
+  /**
+   * 修改模块配置
+   * 
+   * @param request - ModifyModuleConfigRequest
+   * @returns ModifyModuleConfigResponse
+   */
+  async modifyModuleConfig(request: $_model.ModifyModuleConfigRequest): Promise<$_model.ModifyModuleConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyModuleConfigWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the policy mode of managed member accounts in multi-account management. Sets the policy mode in batches for a comma-separated list of member account IDs, where 0 indicates custom and 1 indicates inherited. The accounts must be in the managed list of the calling account or its Resource Directory management account. Otherwise, AccountIdNotInResourceDirectory is returned. If the mode is invalid, IllegalAccountMode is returned. The calling account can be a Resource Directory management account or a delegated administrator account.
+   * 
+   * @param request - ModifyMonitorAccountsModeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyMonitorAccountsModeResponse
+   */
+  async modifyMonitorAccountsModeWithOptions(request: $_model.ModifyMonitorAccountsModeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyMonitorAccountsModeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.accountIds)) {
+      query["AccountIds"] = request.accountIds;
+    }
+
+    if (!$dara.isNull(request.mode)) {
+      query["Mode"] = request.mode;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyMonitorAccountsMode",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyMonitorAccountsModeResponse>(await this.callApi(params, req, runtime), new $_model.ModifyMonitorAccountsModeResponse({}));
+  }
+
+  /**
+   * Modifies the policy mode of managed member accounts in multi-account management. Sets the policy mode in batches for a comma-separated list of member account IDs, where 0 indicates custom and 1 indicates inherited. The accounts must be in the managed list of the calling account or its Resource Directory management account. Otherwise, AccountIdNotInResourceDirectory is returned. If the mode is invalid, IllegalAccountMode is returned. The calling account can be a Resource Directory management account or a delegated administrator account.
+   * 
+   * @param request - ModifyMonitorAccountsModeRequest
+   * @returns ModifyMonitorAccountsModeResponse
+   */
+  async modifyMonitorAccountsMode(request: $_model.ModifyMonitorAccountsModeRequest): Promise<$_model.ModifyMonitorAccountsModeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyMonitorAccountsModeWithOptions(request, runtime);
+  }
+
+  /**
    * Modifies the notification configuration.
    * 
    * @param request - ModifyNoticeConfigRequest
@@ -46027,6 +48384,60 @@ export default class Client extends OpenApi {
   async modifyPushAllTask(request: $_model.ModifyPushAllTaskRequest): Promise<$_model.ModifyPushAllTaskResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyPushAllTaskWithOptions(request, runtime);
+  }
+
+  /**
+   * Sets the global configurations for a resource directory (RD) in multi-account management. Saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.
+   * 
+   * @param request - ModifyRdGlobalConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyRdGlobalConfigResponse
+   */
+  async modifyRdGlobalConfigWithOptions(request: $_model.ModifyRdGlobalConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyRdGlobalConfigResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.code)) {
+      query["Code"] = request.code;
+    }
+
+    if (!$dara.isNull(request.config)) {
+      query["Config"] = request.config;
+    }
+
+    if (!$dara.isNull(request.sourceIp)) {
+      query["SourceIp"] = request.sourceIp;
+    }
+
+    if (!$dara.isNull(request.subCode)) {
+      query["SubCode"] = request.subCode;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyRdGlobalConfig",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyRdGlobalConfigResponse>(await this.callApi(params, req, runtime), new $_model.ModifyRdGlobalConfigResponse({}));
+  }
+
+  /**
+   * Sets the global configurations for a resource directory (RD) in multi-account management. Saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.
+   * 
+   * @param request - ModifyRdGlobalConfigRequest
+   * @returns ModifyRdGlobalConfigResponse
+   */
+  async modifyRdGlobalConfig(request: $_model.ModifyRdGlobalConfigRequest): Promise<$_model.ModifyRdGlobalConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyRdGlobalConfigWithOptions(request, runtime);
   }
 
   /**
@@ -47765,6 +50176,48 @@ export default class Client extends OpenApi {
   async openSensitiveFileScan(request: $_model.OpenSensitiveFileScanRequest): Promise<$_model.OpenSensitiveFileScanResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.openSensitiveFileScanWithOptions(request, runtime);
+  }
+
+  /**
+   * 开通后付费免费试用套餐
+   * 
+   * @param request - OpenTrialPackageRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OpenTrialPackageResponse
+   */
+  async openTrialPackageWithOptions(request: $_model.OpenTrialPackageRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OpenTrialPackageResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.autoCloseSwitch)) {
+      query["AutoCloseSwitch"] = request.autoCloseSwitch;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OpenTrialPackage",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OpenTrialPackageResponse>(await this.callApi(params, req, runtime), new $_model.OpenTrialPackageResponse({}));
+  }
+
+  /**
+   * 开通后付费免费试用套餐
+   * 
+   * @param request - OpenTrialPackageRequest
+   * @returns OpenTrialPackageResponse
+   */
+  async openTrialPackage(request: $_model.OpenTrialPackageRequest): Promise<$_model.OpenTrialPackageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.openTrialPackageWithOptions(request, runtime);
   }
 
   /**
@@ -51345,6 +53798,98 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Submits a Cloud Security Posture Management (CSPM) AI intelligent report generation task. Currently, only the HISTORY_DATA mode is supported. After validating the cloud vendors, time range, and check item scope, the system creates a report task. The server asynchronously performs AI aggregation, PDF rendering, and uploading, and then returns the report ID and the initial status (PROCESSING). After the report is generated, you can call the ExportCspmAiReport operation to export and download it.
+   * 
+   * @remarks
+   * ## Request description
+   * - The Mode parameter specifies the report generation mode. Valid values: HISTORY_DATA and SCAN_AND_REPORT.
+   * - If Mode is set to HISTORY_DATA, you must specify the Vendors and TimeRangeType parameters. If TimeRangeType is set to CUSTOM, you must also specify the StartTime and EndTime parameters.
+   * - If you select the SCAN_AND_REPORT mode, you must specify the scope of assets to scan by using the AssetScope and AssetIds parameters.
+   * - checkScope is a JSON string that defines the types and specific ID lists of check items.
+   * - You can use IdempotentKey to ensure the idempotence of the request.
+   * - After the task is submitted, the system returns the unique identifier ReportId and the current status Status of the report task.
+   * 
+   * @param request - SubmitCspmAiReportRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitCspmAiReportResponse
+   */
+  async submitCspmAiReportWithOptions(request: $_model.SubmitCspmAiReportRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitCspmAiReportResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.checkScope)) {
+      query["CheckScope"] = request.checkScope;
+    }
+
+    if (!$dara.isNull(request.endTime)) {
+      query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.idempotentKey)) {
+      query["IdempotentKey"] = request.idempotentKey;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.mode)) {
+      query["Mode"] = request.mode;
+    }
+
+    if (!$dara.isNull(request.reportName)) {
+      query["ReportName"] = request.reportName;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.taskId)) {
+      query["TaskId"] = request.taskId;
+    }
+
+    if (!$dara.isNull(request.vendors)) {
+      query["Vendors"] = request.vendors;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitCspmAiReport",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitCspmAiReportResponse>(await this.callApi(params, req, runtime), new $_model.SubmitCspmAiReportResponse({}));
+  }
+
+  /**
+   * Submits a Cloud Security Posture Management (CSPM) AI intelligent report generation task. Currently, only the HISTORY_DATA mode is supported. After validating the cloud vendors, time range, and check item scope, the system creates a report task. The server asynchronously performs AI aggregation, PDF rendering, and uploading, and then returns the report ID and the initial status (PROCESSING). After the report is generated, you can call the ExportCspmAiReport operation to export and download it.
+   * 
+   * @remarks
+   * ## Request description
+   * - The Mode parameter specifies the report generation mode. Valid values: HISTORY_DATA and SCAN_AND_REPORT.
+   * - If Mode is set to HISTORY_DATA, you must specify the Vendors and TimeRangeType parameters. If TimeRangeType is set to CUSTOM, you must also specify the StartTime and EndTime parameters.
+   * - If you select the SCAN_AND_REPORT mode, you must specify the scope of assets to scan by using the AssetScope and AssetIds parameters.
+   * - checkScope is a JSON string that defines the types and specific ID lists of check items.
+   * - You can use IdempotentKey to ensure the idempotence of the request.
+   * - After the task is submitted, the system returns the unique identifier ReportId and the current status Status of the report task.
+   * 
+   * @param request - SubmitCspmAiReportRequest
+   * @returns SubmitCspmAiReportResponse
+   */
+  async submitCspmAiReport(request: $_model.SubmitCspmAiReportRequest): Promise<$_model.SubmitCspmAiReportResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitCspmAiReportWithOptions(request, runtime);
+  }
+
+  /**
    * Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.
    * 
    * @param request - SubmitOperationTaskRequest
@@ -51634,6 +54179,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Uninstalls Server Guard.
+   * 
+   * @param request - UninstallAegisRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UninstallAegisResponse
+   */
+  async uninstallAegisWithOptions(request: $_model.UninstallAegisRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UninstallAegisResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.reason)) {
+      query["Reason"] = request.reason;
+    }
+
+    if (!$dara.isNull(request.uuids)) {
+      query["Uuids"] = request.uuids;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UninstallAegis",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UninstallAegisResponse>(await this.callApi(params, req, runtime), new $_model.UninstallAegisResponse({}));
+  }
+
+  /**
+   * Uninstalls Server Guard.
+   * 
+   * @param request - UninstallAegisRequest
+   * @returns UninstallAegisResponse
+   */
+  async uninstallAegis(request: $_model.UninstallAegisRequest): Promise<$_model.UninstallAegisResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.uninstallAegisWithOptions(request, runtime);
+  }
+
+  /**
    * Uninstalls the anti-ransomware client.
    * 
    * @param request - UninstallBackupClientRequest
@@ -51723,6 +54314,56 @@ export default class Client extends OpenApi {
   async uninstallUniBackupAgent(request: $_model.UninstallUniBackupAgentRequest): Promise<$_model.UninstallUniBackupAgentResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.uninstallUniBackupAgentWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates or deletes account labels of a specified series for an Alibaba Cloud account, and supports batch input of label values for user tagging scenarios such as the public preview of Attack Surface Management (CAASM).
+   * 
+   * @param request - UpdateAccountLabelRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateAccountLabelResponse
+   */
+  async updateAccountLabelWithOptions(request: $_model.UpdateAccountLabelRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAccountLabelResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.labelSeries)) {
+      query["LabelSeries"] = request.labelSeries;
+    }
+
+    if (!$dara.isNull(request.labelTypes)) {
+      query["LabelTypes"] = request.labelTypes;
+    }
+
+    if (!$dara.isNull(request.operation)) {
+      query["Operation"] = request.operation;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateAccountLabel",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateAccountLabelResponse>(await this.callApi(params, req, runtime), new $_model.UpdateAccountLabelResponse({}));
+  }
+
+  /**
+   * Creates or deletes account labels of a specified series for an Alibaba Cloud account, and supports batch input of label values for user tagging scenarios such as the public preview of Attack Surface Management (CAASM).
+   * 
+   * @param request - UpdateAccountLabelRequest
+   * @returns UpdateAccountLabelResponse
+   */
+  async updateAccountLabel(request: $_model.UpdateAccountLabelRequest): Promise<$_model.UpdateAccountLabelResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateAccountLabelWithOptions(request, runtime);
   }
 
   /**
@@ -51894,6 +54535,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables the specified automatic vulnerability fix configuration. Both periodic tasks (cron) and one-time tasks (once) are supported, and the status is synchronized to the corresponding scheduled tasks.
+   * 
+   * @param request - UpdateAutoFixConfigStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateAutoFixConfigStatusResponse
+   */
+  async updateAutoFixConfigStatusWithOptions(request: $_model.UpdateAutoFixConfigStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAutoFixConfigStatusResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.configId)) {
+      query["ConfigId"] = request.configId;
+    }
+
+    if (!$dara.isNull(request.enable)) {
+      query["Enable"] = request.enable;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateAutoFixConfigStatus",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateAutoFixConfigStatusResponse>(await this.callApi(params, req, runtime), new $_model.UpdateAutoFixConfigStatusResponse({}));
+  }
+
+  /**
+   * Enables or disables the specified automatic vulnerability fix configuration. Both periodic tasks (cron) and one-time tasks (once) are supported, and the status is synchronized to the corresponding scheduled tasks.
+   * 
+   * @param request - UpdateAutoFixConfigStatusRequest
+   * @returns UpdateAutoFixConfigStatusResponse
+   */
+  async updateAutoFixConfigStatus(request: $_model.UpdateAutoFixConfigStatusRequest): Promise<$_model.UpdateAutoFixConfigStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateAutoFixConfigStatusWithOptions(request, runtime);
+  }
+
+  /**
    * Updates a baseline whitelist record.
    * 
    * @param request - UpdateBaselineCheckWhiteRecordRequest
@@ -51957,6 +54644,84 @@ export default class Client extends OpenApi {
   async updateBaselineCheckWhiteRecord(request: $_model.UpdateBaselineCheckWhiteRecordRequest): Promise<$_model.UpdateBaselineCheckWhiteRecordResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateBaselineCheckWhiteRecordWithOptions(request, runtime);
+  }
+
+  /**
+   * Processes the ownership status of domain name, IP address, and certificate assets in attack surface management (asset discovery) in batches. For domain names, it also maintains ownership information such as the business system, owner department, and exclusion reason, and handles associated IP assets in conjunction.
+   * 
+   * @param request - UpdateCaasmAssetStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateCaasmAssetStatusResponse
+   */
+  async updateCaasmAssetStatusWithOptions(request: $_model.UpdateCaasmAssetStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateCaasmAssetStatusResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessSystem)) {
+      query["BusinessSystem"] = request.businessSystem;
+    }
+
+    if (!$dara.isNull(request.category)) {
+      query["Category"] = request.category;
+    }
+
+    if (!$dara.isNull(request.criteria)) {
+      query["Criteria"] = request.criteria;
+    }
+
+    if (!$dara.isNull(request.exclusionReason)) {
+      query["ExclusionReason"] = request.exclusionReason;
+    }
+
+    if (!$dara.isNull(request.handleRelated)) {
+      query["HandleRelated"] = request.handleRelated;
+    }
+
+    if (!$dara.isNull(request.idList)) {
+      query["IdList"] = request.idList;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.ownerDepartment)) {
+      query["OwnerDepartment"] = request.ownerDepartment;
+    }
+
+    if (!$dara.isNull(request.relatedIpAssetIdList)) {
+      query["RelatedIpAssetIdList"] = request.relatedIpAssetIdList;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateCaasmAssetStatus",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateCaasmAssetStatusResponse>(await this.callApi(params, req, runtime), new $_model.UpdateCaasmAssetStatusResponse({}));
+  }
+
+  /**
+   * Processes the ownership status of domain name, IP address, and certificate assets in attack surface management (asset discovery) in batches. For domain names, it also maintains ownership information such as the business system, owner department, and exclusion reason, and handles associated IP assets in conjunction.
+   * 
+   * @param request - UpdateCaasmAssetStatusRequest
+   * @returns UpdateCaasmAssetStatusResponse
+   */
+  async updateCaasmAssetStatus(request: $_model.UpdateCaasmAssetStatusRequest): Promise<$_model.UpdateCaasmAssetStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateCaasmAssetStatusWithOptions(request, runtime);
   }
 
   /**
@@ -54347,6 +57112,64 @@ export default class Client extends OpenApi {
   async updateUnknownThreatDetectStrategy(request: $_model.UpdateUnknownThreatDetectStrategyRequest): Promise<$_model.UpdateUnknownThreatDetectStrategyResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateUnknownThreatDetectStrategyWithOptions(request, runtime);
+  }
+
+  /**
+   * 更新sasClaw相关配置
+   * 
+   * @param request - UpdateUserClawRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateUserClawResponse
+   */
+  async updateUserClawWithOptions(request: $_model.UpdateUserClawRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateUserClawResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.apiKey)) {
+      query["ApiKey"] = request.apiKey;
+    }
+
+    if (!$dara.isNull(request.clawId)) {
+      query["ClawId"] = request.clawId;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.model)) {
+      query["Model"] = request.model;
+    }
+
+    if (!$dara.isNull(request.whiteIp)) {
+      query["WhiteIp"] = request.whiteIp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateUserClaw",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateUserClawResponse>(await this.callApi(params, req, runtime), new $_model.UpdateUserClawResponse({}));
+  }
+
+  /**
+   * 更新sasClaw相关配置
+   * 
+   * @param request - UpdateUserClawRequest
+   * @returns UpdateUserClawResponse
+   */
+  async updateUserClaw(request: $_model.UpdateUserClawRequest): Promise<$_model.UpdateUserClawResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateUserClawWithOptions(request, runtime);
   }
 
   /**
