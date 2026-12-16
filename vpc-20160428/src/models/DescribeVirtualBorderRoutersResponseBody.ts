@@ -392,7 +392,7 @@ export class DescribeVirtualBorderRoutersResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Maximum value: **50**. Default value: **10**.
+   * The number of entries per page in a paged query. The maximum value is **50**, and the default value is **10**.
    * 
    * @example
    * 10

@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class SecondApplyPhysicalConnectionLOARequestPMInfo extends $dara.Model {
   /**
    * @remarks
-   * The ID number of the construction engineer. You can enter an ID card number or an international passport number.
+   * The ID number of the construction engineer. You can enter an ID card number or a passport number.
    * 
-   * You can configure the information of up to 16 construction engineers.
+   * You can configure information for up to 16 construction engineers.
    * 
    * @example
    * 5****************9
@@ -18,7 +18,7 @@ export class SecondApplyPhysicalConnectionLOARequestPMInfo extends $dara.Model {
    * The type of the ID document of the construction engineer. Valid values:
    * 
    * - **IDCard**: ID card.
-   * - **Passport**: international passport.
+   * - **Passport**: passport.
    * 
    * @example
    * IDCard
@@ -102,7 +102,7 @@ export class SecondApplyPhysicalConnectionLOARequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The name of the customer company that accesses the Express Connect circuit.
+   * The name of the company that connects to the Express Connect circuit.
    * 
    * This parameter is required.
    * 
@@ -154,7 +154,7 @@ export class SecondApplyPhysicalConnectionLOARequest extends $dara.Model {
   PMInfo?: SecondApplyPhysicalConnectionLOARequestPMInfo[];
   /**
    * @remarks
-   * The geographic location where the Express Connect circuit is deployed.
+   * The geographical location where the Express Connect circuit is deployed.
    * 
    * @example
    * Hangzhou
@@ -162,7 +162,7 @@ export class SecondApplyPhysicalConnectionLOARequest extends $dara.Model {
   peerLocation?: string;
   /**
    * @remarks
-   * The region where the Express Connect circuit is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
+   * The region where the Express Connect circuit is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 

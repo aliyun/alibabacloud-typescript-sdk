@@ -45,7 +45,7 @@ export class GetIpv4GatewayAttributeResponseBodyTags extends $dara.Model {
 export class GetIpv4GatewayAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
    * 
    * @example
    * 2022-02-24T09:02:36Z
@@ -65,7 +65,7 @@ export class GetIpv4GatewayAttributeResponseBody extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The description of the IPv4 gateway.
+   * The description of the IPv4 gateway instance.
    * 
    * @example
    * new
@@ -81,7 +81,7 @@ export class GetIpv4GatewayAttributeResponseBody extends $dara.Model {
   ipv4GatewayId?: string;
   /**
    * @remarks
-   * The name of the IPv4 gateway.
+   * The name of the IPv4 gateway instance.
    * 
    * @example
    * name
@@ -89,7 +89,7 @@ export class GetIpv4GatewayAttributeResponseBody extends $dara.Model {
   ipv4GatewayName?: string;
   /**
    * @remarks
-   * The ID of the route table associated with the IPv4 gateway.
+   * The ID of the route table associated with the IPv4 gateway instance.
    * 
    * @example
    * vtb-5ts0ohchwkp3dydt2****
@@ -113,19 +113,19 @@ export class GetIpv4GatewayAttributeResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The status of the IPv4 gateway. Valid values:
+   * The status of the IPv4 gateway instance. Valid values:
    * 
-   * - **Creating**: The IPv4 gateway is being created.
+   * - **Creating**: The instance is being created.
    * 
-   * - **Created**: The IPv4 gateway is created and available.
+   * - **Created**: The instance is created and available.
    * 
-   * - **Modifying**: The IPv4 gateway is being modified.
+   * - **Modifying**: The instance is being modified.
    * 
-   * - **Deleting**: The IPv4 gateway is being deleted.
+   * - **Deleting**: The instance is being deleted.
    * 
-   * - **Deleted**: The IPv4 gateway is deleted.
+   * - **Deleted**: The instance is deleted.
    * 
-   * - **Activating**: The IPv4 gateway is being activated.
+   * - **Activating**: The instance is being activated.
    * 
    * @example
    * Created
@@ -133,12 +133,12 @@ export class GetIpv4GatewayAttributeResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tags?: GetIpv4GatewayAttributeResponseBodyTags[];
   /**
    * @remarks
-   * The ID of the VPC associated with the IPv4 gateway.
+   * The ID of the VPC associated with the IPv4 gateway instance.
    * 
    * @example
    * vpc-5tsrxlw7dv074gci4****

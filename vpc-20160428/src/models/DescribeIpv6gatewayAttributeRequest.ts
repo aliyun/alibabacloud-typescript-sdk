@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeIpv6GatewayAttributeRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the IPv6 gateway to query.
+   * The ID of the IPv6 gateway.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class DescribeIpv6GatewayAttributeRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID of the IPv6 gateway. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+   * The region ID of the IPv6 gateway. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 

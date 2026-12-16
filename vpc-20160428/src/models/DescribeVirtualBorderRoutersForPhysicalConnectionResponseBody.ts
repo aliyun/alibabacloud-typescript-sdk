@@ -131,7 +131,7 @@ export class DescribeVirtualBorderRoutersForPhysicalConnectionResponseBody exten
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page during paging in a paged query. Maximum value: **50**. Default value: **10**.
+   * The number of entries per page for a paging query. Maximum value: **50**. Default value: **10**.
    * 
    * @example
    * 10

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVirtualBorderRoutersForPhysicalConnectionRequestFilter extends $dara.Model {
   /**
    * @remarks
-   * The filter condition. You can specify up to five filter conditions. Supported filter conditions:
+   * The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:
    * 
    * * **PhysicalConnectionId**: instance ID of the Express Connect circuit.
    * 
@@ -27,7 +27,7 @@ export class DescribeVirtualBorderRoutersForPhysicalConnectionRequestFilter exte
   key?: string;
   /**
    * @remarks
-   * The filter value corresponding to the filter condition. You can specify multiple filter values for a single filter condition. The filter values are evaluated by using the OR logical operator. If a resource matches one of the filter values, it matches the filter condition.
+   * The filter value specified based on the key. You can specify multiple filter values for a single key. The filter values have an OR relationship. If a resource matches one of the filter values, it matches the filter condition.
    * 
    * @example
    * Active
@@ -76,7 +76,7 @@ export class DescribeVirtualBorderRoutersForPhysicalConnectionRequest extends $d
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page during paging in a paged query. Maximum value: **50**. Default value: **10**.
+   * The number of entries per page for a paging query. Maximum value: **50**. Default value: **10**.
    * 
    * @example
    * 10
@@ -94,7 +94,7 @@ export class DescribeVirtualBorderRoutersForPhysicalConnectionRequest extends $d
   physicalConnectionId?: string;
   /**
    * @remarks
-   * The region where the Express Connect circuit is located. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+   * The region where the Express Connect circuit is located. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
    * 
    * This parameter is required.
    * 

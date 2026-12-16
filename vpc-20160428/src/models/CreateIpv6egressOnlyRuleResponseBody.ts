@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateIpv6EgressOnlyRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the egress-only rule.
+   * The ID of the IPv6 egress-only rule.
    * 
    * @example
    * ipv6py-hp3w98rmlbqp01245****

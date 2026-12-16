@@ -50,10 +50,10 @@ export class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersEgressRules
    * @remarks
    * The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
    * 
-   * - **ALL**: all protocols
-   * - **ICMP**: Internet Control Message Protocol
-   * - **TCP**: Transmission Control Protocol
-   * - **UDP**: User Datagram Protocol
+   * - **ALL**: All protocols.
+   * - **ICMP**: Internet Control Message Protocol.
+   * - **TCP**: Transmission Control Protocol.
+   * - **UDP**: User Datagram Protocol.
    * 
    * @example
    * TCP
@@ -79,9 +79,9 @@ export class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersEgressRules
    * @remarks
    * The direction of the network traffic. Valid values:
    * 
-   * - **egress**: outbound
+   * - **egress**: Outbound.
    * 
-   * - **ingress**: inbound
+   * - **ingress**: Inbound.
    * 
    * @example
    * egress
@@ -107,13 +107,13 @@ export class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersEgressRules
    * @remarks
    * The status of the outbound rule. Valid values:
    * 
-   * - **Creating**: creating
+   * - **Creating**: The rule is being created.
    * 
-   * - **Created**: created
+   * - **Created**: The rule is created.
    * 
-   * - **Modifying**: modifying
+   * - **Modifying**: The rule is being modified.
    * 
-   * - **Deleting**: deleting
+   * - **Deleting**: The rule is being deleted.
    * 
    * @example
    * Created
@@ -210,10 +210,10 @@ export class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersIngressRule
    * @remarks
    * The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
    * 
-   * - **ALL**: all protocols
-   * - **ICMP**: Internet Control Message Protocol
-   * - **TCP**: Transmission Control Protocol
-   * - **UDP**: User Datagram Protocol
+   * - **ALL**: All protocols.
+   * - **ICMP**: Internet Control Message Protocol.
+   * - **TCP**: Transmission Control Protocol.
+   * - **UDP**: User Datagram Protocol.
    * 
    * @example
    * ALL
@@ -239,9 +239,9 @@ export class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersIngressRule
    * @remarks
    * The direction of the network traffic. Valid values:
    * 
-   * - **egress**: outbound
+   * - **egress**: Outbound.
    * 
-   * - **ingress**: inbound
+   * - **ingress**: Inbound.
    * 
    * @example
    * ingress
@@ -267,13 +267,13 @@ export class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersIngressRule
    * @remarks
    * The status of the inbound rule. Valid values:
    * 
-   * - **Creating**: creating
+   * - **Creating**: The rule is being created.
    * 
-   * - **Created**: created
+   * - **Created**: The rule is created.
    * 
-   * - **Modifying**: modifying
+   * - **Modifying**: The rule is being modified.
    * 
-   * - **Deleting**: deleting
+   * - **Deleting**: The rule is being deleted.
    * 
    * @example
    * Created
@@ -365,7 +365,7 @@ export class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersTags extend
 export class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFilters extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the traffic mirror filter. The time is displayed in UTC and follows the ISO 8601 standard. The time is accurate to minutes and in the YYYY-MM-DDThh:mmZ format.
+   * The creation time of the traffic mirror filter. The time is displayed in UTC and follows the ISO 8601 standard. The time is accurate to minutes and formatted as YYYY-MM-DDThh:mmZ.
    * 
    * @example
    * 2023-09-05T15:26Z
@@ -373,12 +373,12 @@ export class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFilters extends $d
   creationTime?: string;
   /**
    * @remarks
-   * The details of the outbound rules.
+   * The list of outbound rule details.
    */
   egressRules?: ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersEgressRules[];
   /**
    * @remarks
-   * The details of the inbound rules.
+   * The list of inbound rule details.
    */
   ingressRules?: ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersIngressRules[];
   /**
@@ -422,13 +422,13 @@ export class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFilters extends $d
    * @remarks
    * The status of the traffic mirror filter. Valid values:
    * 
-   * - **Creating**: creating
+   * - **Creating**: The filter is being created.
    * 
-   * - **Created**: created
+   * - **Created**: The filter is created.
    * 
-   * - **Modifying**: modifying
+   * - **Modifying**: The filter is being modified.
    * 
-   * - **Deleting**: deleting
+   * - **Deleting**: The filter is being deleted.
    * 
    * @example
    * Created
@@ -483,7 +483,7 @@ export class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFilters extends $d
 export class ListTrafficMirrorFiltersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned for the current query.
+   * The number of entries returned in the current query.
    * 
    * @example
    * 5
@@ -499,9 +499,9 @@ export class ListTrafficMirrorFiltersResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that indicates whether a next query is available. Valid values:
-   * - If **NextToken** is empty, no subsequent query is available.
-   * - If **NextToken** returns a value, the value indicates the token for the next query.
+   * The token used to query the next page of results. Valid values:
+   * - If **NextToken** is empty, no subsequent query is required.
+   * - If **NextToken** returns a value, the value indicates the token used to start the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -525,7 +525,7 @@ export class ListTrafficMirrorFiltersResponseBody extends $dara.Model {
   totalCount?: string;
   /**
    * @remarks
-   * The details of the traffic mirror filters.
+   * The list of traffic mirror filter details.
    */
   trafficMirrorFilters?: ListTrafficMirrorFiltersResponseBodyTrafficMirrorFilters[];
   static names(): { [key: string]: string } {

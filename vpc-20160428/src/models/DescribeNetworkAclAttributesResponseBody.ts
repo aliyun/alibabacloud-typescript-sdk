@@ -258,7 +258,7 @@ export class DescribeNetworkAclAttributesResponseBodyNetworkAclAttributeTags ext
 export class DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute extends $dara.Model {
   /**
    * @remarks
-   * The time when the network ACL was created.
+   * The time when the network ACL was created. The time follows the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2021-12-25 11:33:27
@@ -294,7 +294,7 @@ export class DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute extends
    * @remarks
    * The Alibaba Cloud account ID to which the network ACL belongs.
    * 
-   * >Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.
+   * >Notice: This value is of the Long type and may lose precision in some programming languages. Use it with caution.
    * 
    * @example
    * 2546073170691****
@@ -313,9 +313,9 @@ export class DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute extends
    * @remarks
    * The status of the associated resource. Valid values:
    * 
-   * - **Available**: The resource is available.
+   * - **Available**: Available.
    * 
-   * - **Modifying**: The resource is being configured.
+   * - **Modifying**: Being configured.
    * 
    * @example
    * Available
@@ -324,7 +324,7 @@ export class DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute extends
   tags?: DescribeNetworkAclAttributesResponseBodyNetworkAclAttributeTags;
   /**
    * @remarks
-   * The ID of the virtual private cloud (VPC) associated with the network ACL.
+   * The ID of the VPC associated with the network ACL.
    * 
    * @example
    * vpc-a2d33rfpl72k5defr****
@@ -393,7 +393,7 @@ export class DescribeNetworkAclAttributesResponseBody extends $dara.Model {
   networkAclAttribute?: DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * F5905F9C-0161-4E72-9CB1-1F3F3CF6268A

@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstanceList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the associated instance.
+   * The ID of the instance to which the QoS policy is associated.
    * 
    * @example
-   * pc-bp159zj8zujwy3p07****
+   * pc-bp159zj8zujwy3p07j83e
    */
   instanceId?: string;
   /**
    * @remarks
-   * The configuration progress of the associated instance. Valid values: **0** to **100**.
+   * The configuration progress of the instance to which the QoS policy is associated. Valid values: **0** to **100**.
    * 
    * @example
    * 100
@@ -21,12 +21,10 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstan
   instanceProgressing?: number;
   /**
    * @remarks
-   * The status of the associated instance. Valid values:
+   * The state of the instance to which the QoS policy is associated. Valid values:
    * 
    * - **Normal**: The instance is available.
-   * 
    * - **Configuring**: The instance is being configured.
-   * 
    * - **Deleting**: The instance is being deleted.
    * 
    * @example
@@ -35,7 +33,7 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstan
   instanceStatus?: string;
   /**
    * @remarks
-   * The type of the associated instance. Valid value: **PHYSICALCONNECTION** (Express Connect circuit).
+   * The type of the instance to which the QoS policy is associated. Only **PHYSICALCONNECTION** is returned.
    * 
    * @example
    * PHYSICALCONNECTION
@@ -71,11 +69,10 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstan
 export class DescribeExpressConnectTrafficQosResponseBodyQosListQueueList extends $dara.Model {
   /**
    * @remarks
-   * The bandwidth percentage of the QoS queue.
+   * The percentage of bandwidth allocated to a QoS queue.
    * 
-   * * When the QoS queue type is **Medium**, this parameter is required. Valid values: **1** to **100**.
-   * 
-   * * When the QoS queue type is **Default**, the value of this parameter is "-".
+   * - If QueueType is set to **Medium**, this parameter is required. Valid values: **1** to **100**.
+   * - If QueueType is set to **Default**, a value of - is returned.
    * 
    * @example
    * 100
@@ -86,14 +83,14 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosListQueueList extend
    * The ID of the QoS policy.
    * 
    * @example
-   * qos-pksbqfmotl5hzq****
+   * qos-pksbqfmotl5hzqmhf8
    */
   qosId?: string;
   /**
    * @remarks
    * The description of the QoS queue.
    * 
-   * The description must be **0** to **256** characters in length, and cannot start with `http://` or `https://`.
+   * The description can be up to **256** characters in length. It cannot start with `http://` or `https://`.
    * 
    * @example
    * qos-queue-test
@@ -104,14 +101,14 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosListQueueList extend
    * The ID of the QoS queue.
    * 
    * @example
-   * qos-queue-9nyx2u7n71s2rc****
+   * qos-queue-9nyx2u7n71s2rcy4n5
    */
   queueId?: string;
   /**
    * @remarks
    * The name of the QoS queue.
    * 
-   * The name must be **0** to **128** characters in length, and cannot start with `http://` or `https://`.
+   * The name can be up to **128** characters in length and cannot start with `http://` or `https://`.
    * 
    * @example
    * qos-queue-test
@@ -121,13 +118,12 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosListQueueList extend
    * @remarks
    * The type of the QoS queue. Valid values:
    * 
-   * - **High**: High-priority queue.
+   * - **High**: high-priority queue.
+   * - **Medium**: standard queue.
+   * - **Default**: default queue.
    * 
-   * - **Medium**: Medium-priority queue.
    * 
-   * - **Default**: Default-priority queue.
-   * 
-   * > You cannot create a default-priority queue.
+   * > You cannot create a default queue.
    * 
    * @example
    * High
@@ -135,13 +131,11 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosListQueueList extend
   queueType?: string;
   /**
    * @remarks
-   * The status of the QoS queue. Valid values:
+   * The state of the QoS queue. Valid values:
    * 
-   * - **Normal**: The queue is available.
-   * 
-   * - **Configuring**: The queue is being configured.
-   * 
-   * - **Deleting**: The queue is being deleted.
+   * - **Normal**: The QoS queue is available.
+   * - **Configuring**: The QoS queue is being configured.
+   * - **Deleting**: The QoS queue is being deleted.
    * 
    * @example
    * Normal
@@ -183,7 +177,7 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosListQueueList extend
 export class DescribeExpressConnectTrafficQosResponseBodyQosListTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource.
+   * The tag key.
    * 
    * @example
    * FinanceDept
@@ -191,7 +185,7 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosListTags extends $da
   key?: string;
   /**
    * @remarks
-   * The tag value of the resource.
+   * The tag value.
    * 
    * @example
    * FinanceJoshua
@@ -223,12 +217,12 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosListTags extends $da
 export class DescribeExpressConnectTrafficQosResponseBodyQosList extends $dara.Model {
   /**
    * @remarks
-   * The list of associated instances.
+   * The information about the instances to which the QoS policy is associated.
    */
   associatedInstanceList?: DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstanceList[];
   /**
    * @remarks
-   * The overall configuration progress of the QoS policy. Valid values: **0** to **100**.
+   * The configuration progress of the QoS policy. Valid values: **0** to **100**.
    * 
    * @example
    * 100
@@ -236,9 +230,9 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosList extends $dara.M
   progressing?: number;
   /**
    * @remarks
-   * The description of the QoS policy. 
+   * The description of the QoS policy.
    * 
-   * The description must be **0** to **256** characters in length, and cannot start with `http://` or `https://`.
+   * The description can be up to 256 characters in length. It cannot start with `http://` or `https://`.
    * 
    * @example
    * qos-test
@@ -254,9 +248,9 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosList extends $dara.M
   qosId?: string;
   /**
    * @remarks
-   * The name of the QoS policy. 
+   * The name of the QoS policy.
    * 
-   * The name must be **0** to **128** characters in length, and cannot start with `http://` or `https://`.
+   * The name can be up to 128 characters in length and cannot start with `http://` or `https://`.
    * 
    * @example
    * qos-test
@@ -264,7 +258,7 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosList extends $dara.M
   qosName?: string;
   /**
    * @remarks
-   * The list of QoS queues.
+   * The information about the QoS queues.
    */
   queueList?: DescribeExpressConnectTrafficQosResponseBodyQosListQueueList[];
   /**
@@ -277,13 +271,12 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosList extends $dara.M
   resourceGroupId?: string;
   /**
    * @remarks
-   * The status of the QoS policy. Valid values:
+   * The state of the QoS policy. Valid values:
    * 
    * - **Normal**: The QoS policy is available.
-   * 
    * - **Configuring**: The QoS policy is being configured.
    * 
-   * > When a QoS policy is in the Configuring state, most creation, update, and deletion operations for QoS policies, QoS queues, and QoS rules are restricted.
+   *  > If a QoS policy is in the Configuring state, you cannot perform most of the operations to create, update, or delete QoS policies, QoS queues, or QoS rules.
    * 
    * @example
    * Normal
@@ -291,7 +284,7 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosList extends $dara.M
   status?: string;
   /**
    * @remarks
-   * The tags of the resource.
+   * The tag list.
    */
   tags?: DescribeExpressConnectTrafficQosResponseBodyQosListTags[];
   static names(): { [key: string]: string } {
@@ -343,7 +336,7 @@ export class DescribeExpressConnectTrafficQosResponseBodyQosList extends $dara.M
 export class DescribeExpressConnectTrafficQosResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries on the current page.
+   * The total number of entries returned.
    * 
    * @example
    * 1
@@ -351,7 +344,7 @@ export class DescribeExpressConnectTrafficQosResponseBody extends $dara.Model {
   count?: string;
   /**
    * @remarks
-   * The number of entries to return per page. Valid values: **1** to **100**. Default value: **20**.
+   * The number of entries per page. Valid values: **1 to 100**. Default value: 20.
    * 
    * @example
    * 20
@@ -359,11 +352,10 @@ export class DescribeExpressConnectTrafficQosResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. Valid values:
+   * A pagination token. It can be used in the next request to retrieve a new page of results.
    * 
-   * - Leave empty for the first query or when no next query is required.
-   * 
-   * - If a next query is required, set the value to the **NextToken** value returned by the previous API call.
+   * *   If **NextToken** is empty, no next page exists.
+   * *   If a value is returned for **NextToken**, the value can be used in the next request to retrieve a new page of results.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -371,7 +363,7 @@ export class DescribeExpressConnectTrafficQosResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The list of QoS policies.
+   * The information about QoS policies.
    */
   qosList?: DescribeExpressConnectTrafficQosResponseBodyQosList[];
   /**
@@ -384,7 +376,7 @@ export class DescribeExpressConnectTrafficQosResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The number of returned entries.
    * 
    * @example
    * 10

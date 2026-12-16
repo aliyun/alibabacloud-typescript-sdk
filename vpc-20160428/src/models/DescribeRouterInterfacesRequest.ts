@@ -5,29 +5,29 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRouterInterfacesRequestFilter extends $dara.Model {
   /**
    * @remarks
-   * The filter key. You can specify up to five filter keys. The following filter keys are supported:
+   * The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:
    * 
-   * - **RouterInterfaceId**: The ID of the router interface.
+   * - **RouterInterfaceId**: the ID of the router interface.
    * 
-   * - **RouterId**: The ID of the router.
+   * - **RouterId**: the ID of the router.
    * 
-   * - **RouterType**: The type of the router. Valid values: **VRouter** and **VBR**.
+   * - **RouterType**: the type of the router. Valid values: **VRouter** and **VBR**.
    * 
-   * - **RouterInterfaceOwnerId**: The ID of the Alibaba Cloud account to which the router interface belongs.
+   * - **RouterInterfaceOwnerId**: the ID of the Alibaba Cloud account to which the router interface belongs.
    * 
-   * - **OppositeInterfaceId**: The ID of the peer router interface.
+   * - **OppositeInterfaceId**: the ID of the peer router interface.
    * 
-   * - **OppositeRouterType**: The type of the peer router. Valid values: **VRouter** and **VBR**.
+   * - **OppositeRouterType**: the type of the peer router interface. Valid values: **VRouter** and **VBR**.
    * 
-   * - **OppositeRouterId**: The ID of the peer router.
+   * - **OppositeRouterId**: the ID of the peer router.
    * 
-   * - **OppositeInterfaceOwnerId**: The ID of the Alibaba Cloud account to which the peer router interface belongs.
+   * - **OppositeInterfaceOwnerId**: the ID of the Alibaba Cloud account to which the peer router interface belongs.
    * 
-   * - **Status**: The status of the router interface.
+   * - **Status**: the status of the router interface.
    * 
-   * - **Name**: The name of the router interface.
+   * - **Name**: the name of the router interface.
    * 
-   * > Multiple values for a filter key are evaluated by using the OR operator. A resource matches the filter condition if it matches one of the values. Multiple filter keys are evaluated by using the AND operator. A resource is returned in the query result only if it matches all the specified filter conditions.
+   * > If you specify multiple values for a filter condition, the values are associated by using the OR operator. A router interface matches the filter condition if it matches one of the values. If you specify multiple filter conditions, the filter conditions are associated by using the AND operator. A router interface is returned only if it matches all the filter conditions.
    * 
    * @example
    * Filter.1.Status
@@ -35,7 +35,7 @@ export class DescribeRouterInterfacesRequestFilter extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The filter value specified for the filter key. You can specify multiple filter values for a filter key. Multiple filter values are evaluated by using the OR operator. A resource matches the filter condition if it matches one of the filter values.
+   * The filter value corresponding to the filter condition. You can specify multiple values for a filter condition. The values are associated by using the OR operator. A router interface matches the filter condition if it matches one of the values.
    * 
    * @example
    * Filter.1.Active 1
@@ -132,7 +132,7 @@ export class DescribeRouterInterfacesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. Default value: **1**.
+   * The number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -140,7 +140,7 @@ export class DescribeRouterInterfacesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paging query. Maximum value: **50**. Default value: **10**.
+   * The number of entries to return per page for paging in a paged query. Maximum value: **50**. Default value: **10**.
    * 
    * @example
    * 10

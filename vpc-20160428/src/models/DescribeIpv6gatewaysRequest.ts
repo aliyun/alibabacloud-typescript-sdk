@@ -69,7 +69,7 @@ export class DescribeIpv6GatewaysRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number.
+   * The current page number.
    * 
    * @example
    * 1

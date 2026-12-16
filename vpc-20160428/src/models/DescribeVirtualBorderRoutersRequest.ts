@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVirtualBorderRoutersRequestFilter extends $dara.Model {
   /**
    * @remarks
-   * The filter key. You can specify up to five filter keys. Valid values:
+   * The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:
    * 
    * * **PhysicalConnectionId**: instance ID of the Express Connect circuit.
    * 
@@ -27,7 +27,7 @@ export class DescribeVirtualBorderRoutersRequestFilter extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The filter value corresponding to the filter key. You can specify multiple filter values for a single filter key. The filter values have an OR relationship. If a resource matches one of the filter values, it matches the filter condition.
+   * The filter value specified based on the key. You can specify multiple filter values for a single key. The filter values are evaluated by using the OR operator. If a resource matches one of the filter values, it matches the filter condition.
    * 
    * @example
    * Active
@@ -62,7 +62,9 @@ export class DescribeVirtualBorderRoutersRequestFilter extends $dara.Model {
 export class DescribeVirtualBorderRoutersRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. The tag key cannot be an empty string. A tag key can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. The tag key cannot be an empty string.
+   * 
+   * A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceDept
@@ -70,7 +72,9 @@ export class DescribeVirtualBorderRoutersRequestTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string. A tag value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+   * 
+   * A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceJoshua
@@ -107,11 +111,11 @@ export class DescribeVirtualBorderRoutersRequest extends $dara.Model {
   filter?: DescribeVirtualBorderRoutersRequestFilter[];
   /**
    * @remarks
-   * Specifies whether to include VBRs that belong to other Alibaba Cloud accounts. Valid values:
+   * Specifies whether to include cross-account VBRs. Valid values:
    * 
-   * - **true**: includes VBRs that belong to other accounts.
+   * - **true**: Include.
    * 
-   * - **false** (default): does not include VBRs that belong to other accounts.
+   * - **false** (default): Do not include.
    * 
    * @example
    * false
@@ -128,7 +132,7 @@ export class DescribeVirtualBorderRoutersRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page in a paging query. Maximum value: **50**. Default value: **10**.
+   * The number of entries per page in a paging query. Maximum value: **50**. Default value: **10**.
    * 
    * @example
    * 10
@@ -146,7 +150,9 @@ export class DescribeVirtualBorderRoutersRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group. For more information about resource groups, see [What is a resource group?](https://help.aliyun.com/document_detail/94475.html).
+   * The ID of the resource group.
+   * 
+   * For more information about resource groups, see [What is a resource group?](https://help.aliyun.com/document_detail/94475.html).
    * 
    * @example
    * rg-acfmxazb4ph6aiy****

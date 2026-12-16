@@ -7,9 +7,9 @@ export class ListTagResourcesRequestTag extends $dara.Model {
    * @remarks
    * The tag key of the resource. You can specify up to 20 tag keys.
    * 
-   * A tag key can be up to 128 characters in length. It cannot be an empty string or start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * A tag key can be up to 128 characters in length. It cannot be an empty string and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
-   * > Specify at least **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**).
+   * > Specify at least one of the **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) parameters.
    * 
    * @example
    * FinanceDept
@@ -19,9 +19,9 @@ export class ListTagResourcesRequestTag extends $dara.Model {
    * @remarks
    * The tag value of the resource. You can specify up to 20 tag values.
    * 
-   * The tag value can be up to 128 characters in length and can be an empty string. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * A tag value can be up to 128 characters in length. It can be an empty string but cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
-   * > Specify at least **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**).
+   * > Specify at least one of the **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) parameters.
    * 
    * @example
    * FinanceJoshua
@@ -61,11 +61,11 @@ export class ListTagResourcesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Valid values:
+   * The token for the next query. Valid values:
    * 
-   * - Leave this parameter empty for the first request or if no subsequent query exists.
+   * - If this is the first query or no next query is required, leave this parameter empty.
    * 
-   * - If a subsequent query exists, set this parameter to the **NextToken** value returned by the previous API call.
+   * - If a next query is required, set this parameter to the **NextToken** value returned from the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -77,7 +77,7 @@ export class ListTagResourcesRequest extends $dara.Model {
    * @remarks
    * The region ID of the resource.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -98,25 +98,25 @@ export class ListTagResourcesRequest extends $dara.Model {
   /**
    * @remarks
    * The resource type. Valid values:
-   * - **VPC**: virtual private cloud (VPC) instance.
-   * - **VSWITCH**: virtual switch instance.
-   * - **ROUTETABLE**: route table instance.
-   * - **EIP**: elastic IP address (EIP) instance.
-   * - **VPNGATEWAY**: VPN gateway instance.
-   * - **NATGATEWAY**: NAT gateway instance.
-   * - **COMMONBANDWIDTHPACKAGE**: Internet Shared Bandwidth instance.
-   * - **PREFIXLIST**: prefix list instance.
-   * - **PUBLICIPADDRESSPOOL**: IP IPAM pool instance.
-   * - **IPV4GATEWAY**: IPv4 gateway instance.
-   * - **IPV6GATEWAY**: IPv6 gateway instance.
-   * - **NETWORKACL**: network ACL instance.
-   * - **TRAFFICMIRRORFILTER**: traffic mirror filter instance.
-   * - **TRAFFICMIRRORSESSION**: traffic mirror session instance.
-   * - **FLOWLOG**: flow log instance.
-   * - **HAVIP**: high-availability virtual IP address (HAVIP) instance.
-   * - **DHCPOPTIONSSET**: DHCP options set instance.
-   * - **GATEWAYENDPOINT**: gateway endpoint instance.
-   * - **IPV6ADDRESS**: IPv6 address instance.
+   * - **VPC**: virtual private cloud (VPC) instance
+   * - **VSWITCH**: vSwitch instance
+   * - **ROUTETABLE**: route table instance
+   * - **EIP**: EIP instance
+   * - **VPNGATEWAY**: VPN gateway instance
+   * - **NATGATEWAY**: NAT gateway instance
+   * - **COMMONBANDWIDTHPACKAGE**: Internet Shared Bandwidth instance
+   * - **PREFIXLIST**: prefix list instance
+   * - **PUBLICIPADDRESSPOOL**: IPAM pool instance
+   * - **IPV4GATEWAY**: IPv4 gateway instance
+   * - **IPV6GATEWAY**: IPv6 gateway instance
+   * - **NETWORKACL**: network ACL instance
+   * - **TRAFFICMIRRORFILTER**: traffic mirror filter instance
+   * - **TRAFFICMIRRORSESSION**: traffic mirror session instance
+   * - **FLOWLOG**: flow log instance
+   * - **HAVIP**: high-availability virtual IP address instance
+   * - **DHCPOPTIONSSET**: DHCP options set instance
+   * - **GATEWAYENDPOINT**: gateway endpoint instance
+   * - **IPV6ADDRESS**: IPv6 address instance
    * 
    * > The resource type value is case-insensitive.
    * 

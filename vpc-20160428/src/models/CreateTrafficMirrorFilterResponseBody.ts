@@ -13,7 +13,7 @@ export class CreateTrafficMirrorFilterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the traffic mirroring belongs.
+   * The ID of the resource group to which the traffic mirror filter belongs.
    * 
    * @example
    * rg-bp67acfmxazb4ph****

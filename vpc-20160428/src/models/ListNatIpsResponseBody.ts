@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNatIpsResponseBodyNatIps extends $dara.Model {
   /**
    * @remarks
-   * The CIDR block of the IP prefix to which the NAT IP address belongs.
+   * The IP prefix CIDR block to which the NAT IP address belongs.
    * 
    * @example
    * 192.168.0.0/28
@@ -75,12 +75,12 @@ export class ListNatIpsResponseBodyNatIps extends $dara.Model {
    * @remarks
    * The status of the NAT IP address. Valid values:
    * 
-   * - **Available**: Available.
-   * - **Deleted**: Deleted.
-   * - **Deleting**: Deleting.
-   * - **Creating**: Creating.
-   * - **Associated**: Associated with an SNAT or DNAT entry.
-   * - **Associating**: Being associated with an SNAT or DNAT entry.
+   * - **Available**: The NAT IP address is available.
+   * - **Deleted**: The NAT IP address is deleted.
+   * - **Deleting**: The NAT IP address is being deleted.
+   * - **Creating**: The NAT IP address is being created.
+   * - **Associated**: The NAT IP address is associated with an SNAT or DNAT entry.
+   * - **Associating**: The NAT IP address is being associated with an SNAT or DNAT entry.
    * 
    * @example
    * Available
@@ -131,9 +131,9 @@ export class ListNatIpsResponseBody extends $dara.Model {
   natIps?: ListNatIpsResponseBodyNatIps[];
   /**
    * @remarks
-   * The token that is used to start the next query. Valid values:
-   * - If **NextToken** is empty, no next query is available.
-   * - If **NextToken** has a return value, the value indicates the token used to start the next query.
+   * The token that is used for the next query. Valid values:
+   * - If **NextToken** is empty, no next query is to be sent.
+   * - If **NextToken** returns a value, the value indicates the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****

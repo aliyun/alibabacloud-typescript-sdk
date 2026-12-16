@@ -13,7 +13,7 @@ export class CreateCommonBandwidthPackageResponseBody extends $dara.Model {
   bandwidthPackageId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * FF39F653-033E-4CD9-9EDF-3CCA5A71FBC3

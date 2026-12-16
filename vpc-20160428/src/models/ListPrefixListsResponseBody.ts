@@ -45,12 +45,12 @@ export class ListPrefixListsResponseBodyPrefixListsTags extends $dara.Model {
 export class ListPrefixListsResponseBodyPrefixLists extends $dara.Model {
   /**
    * @remarks
-   * The Classless Inter-Domain Routing information of the prefix list.
+   * The Classless Inter-Domain Routing block information of the prefix list.
    */
   cidrBlocks?: string[];
   /**
    * @remarks
-   * The time when the prefix list was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+   * The time when the prefix list was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
    * 
    * @example
    * 2022-07-12T14:22:32Z
@@ -69,7 +69,7 @@ export class ListPrefixListsResponseBodyPrefixLists extends $dara.Model {
   ipVersion?: string;
   /**
    * @remarks
-   * The maximum number of entries of Classless Inter-Domain Routing in the prefix list.
+   * The maximum number of entries for Classless Inter-Domain Routing blocks in the prefix list.
    * 
    * @example
    * 10
@@ -131,7 +131,7 @@ export class ListPrefixListsResponseBodyPrefixLists extends $dara.Model {
   prefixListType?: string;
   /**
    * @remarks
-   * The region ID of the prefix list.
+   * The ID of the region where the prefix list resides.
    * 
    * @example
    * cn-hangzhou
@@ -149,8 +149,8 @@ export class ListPrefixListsResponseBodyPrefixLists extends $dara.Model {
    * @remarks
    * The sharing type of the prefix list. Valid values:
    * 
-   * - **Shared**: The prefix list is shared.
-   * - Empty: The prefix list is not shared.
+   * - **Shared**: The prefix list is a shared prefix list.
+   * - Empty: The prefix list is not a shared prefix list.
    * 
    * @example
    * Shared
@@ -170,7 +170,7 @@ export class ListPrefixListsResponseBodyPrefixLists extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The list of tags.
+   * The tags.
    */
   tags?: ListPrefixListsResponseBodyPrefixListsTags[];
   static names(): { [key: string]: string } {
@@ -239,9 +239,9 @@ export class ListPrefixListsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query. Valid values:
-   * - If **NextToken** is empty, no subsequent query is required.
-   * - If **NextToken** is returned, the value indicates the token for the next query.
+   * The token used to retrieve the next page of results. Valid values:
+   * - If **NextToken** is empty, no subsequent pages are available.
+   * - If **NextToken** returns a value, the value is the token used to start the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -249,7 +249,7 @@ export class ListPrefixListsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The details of the prefix lists.
+   * The information about the prefix lists returned.
    */
   prefixLists?: ListPrefixListsResponseBodyPrefixLists[];
   /**

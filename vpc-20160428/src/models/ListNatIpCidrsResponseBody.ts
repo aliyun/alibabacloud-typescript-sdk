@@ -64,7 +64,7 @@ export class ListNatIpCidrsResponseBodyNatIpCidrs extends $dara.Model {
   natIpCidrName?: string;
   /**
    * @remarks
-   * The status of the NAT CIDR block. Valid values: **Available**, which indicates that the NAT CIDR block is active.
+   * The status of the NAT CIDR block. Valid value: **Available**, which indicates that the NAT CIDR block is active.
    * 
    * @example
    * Available
@@ -108,14 +108,14 @@ export class ListNatIpCidrsResponseBodyNatIpCidrs extends $dara.Model {
 export class ListNatIpCidrsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of NAT CIDR blocks.
+   * The NAT CIDR blocks.
    */
   natIpCidrs?: ListNatIpCidrsResponseBodyNatIpCidrs[];
   /**
    * @remarks
-   * The token for the next query. Valid values:
-   * - If **NextToken** is empty, no next query is available.
-   * - If **NextToken** returns a value, the value indicates the token for the next query.
+   * The token that is used to query the next page.
+   * - If **NextToken** is empty, no next query is to be sent.
+   * - If **NextToken** is returned, the value indicates the token that is used to start the next query.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883

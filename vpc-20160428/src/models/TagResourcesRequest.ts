@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TagResourcesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key. You must specify at least one tag key and can specify up to 20 tag keys.
+   * The key of the tag. You must enter at least one tag key and can enter up to 20 tag keys.
    * 
    * A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
@@ -17,7 +17,7 @@ export class TagResourcesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. You must specify at least one tag value and can specify up to 20 tag values.
+   * The value of the tag. You must enter at least one tag value and can enter up to 20 tag values.
    * 
    * A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
@@ -55,9 +55,9 @@ export class TagResourcesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID of the resources to which you want to create and attach tags.
+   * The region ID of the resource to which you want to create and attach tags.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
    * 
    * This parameter is required.
    * 
@@ -67,7 +67,7 @@ export class TagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource IDs. You can specify up to 50 resource IDs.
+   * The ID of the resource. You can enter up to 50 resource IDs.
    * 
    * This parameter is required.
    * 
@@ -82,11 +82,11 @@ export class TagResourcesRequest extends $dara.Model {
    * The resource type. Valid values:
    * - **VPC**: virtual private cloud (VPC) instance.
    * - **VSWITCH**: vSwitch instance.
-   * - **ROUTETABLE**: route table instance.
-   * - **EIP**: EIP instance.
+   * - **ROUTETABLE**: routing table instance.
+   * - **EIP**: elastic IP address (EIP) instance.
    * - **VPNGATEWAY**: VPN gateway instance.
    * - **NATGATEWAY**: NAT gateway instance.
-   * - **COMMONBANDWIDTHPACKAGE**: shared bandwidth instance.
+   * - **COMMONBANDWIDTHPACKAGE**: Internet Shared Bandwidth instance.
    * - **PREFIXLIST**: prefix list instance.
    * - **PUBLICIPADDRESSPOOL**: IPAM pool instance.
    * - **IPV4GATEWAY**: IPv4 gateway instance.
@@ -95,7 +95,7 @@ export class TagResourcesRequest extends $dara.Model {
    * - **TRAFFICMIRRORFILTER**: traffic mirror filter instance.
    * - **TRAFFICMIRRORSESSION**: traffic mirror session instance.
    * - **FLOWLOG**: flow log instance.
-   * - **HAVIP**: high-availability virtual IP address instance.
+   * - **HAVIP**: high-availability (active) virtual IP address instance.
    * - **DHCPOPTIONSSET**: DHCP options set instance.
    * - **GATEWAYENDPOINT**: gateway endpoint instance.
    * - **IPV6ADDRESS**: IPv6 address instance.

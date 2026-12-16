@@ -31,11 +31,11 @@ export class ListIpsecServersRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Valid values:
+   * The pagination token for the next query. Valid values:
    * 
-   * - You do not need to specify this parameter for the first request or if no subsequent query exists.
+   * - Leave this parameter empty for the first query or when no subsequent query is required.
    * 
-   * - If a subsequent query exists, set the value to the **NextToken** value returned by the previous API call.
+   * - For a subsequent query, set the value to the **NextToken** value returned by the previous API call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****
@@ -45,7 +45,7 @@ export class ListIpsecServersRequest extends $dara.Model {
    * @remarks
    * The region ID of the IPsec server.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -55,9 +55,9 @@ export class ListIpsecServersRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID of the IPsec server.
+   * The ID of the resource group to which the IPsec server belongs.
    * 
-   * The IPsec server belongs to the same resource group as the associated VPN gateway instance. You can call the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2794055.html) operation to query the resource group ID of the VPN gateway instance.
+   * The IPsec server belongs to the same resource group as its associated VPN gateway. You can call the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2794055.html) operation to query the ID of the resource group to which the VPN gateway belongs.
    * 
    * @example
    * rg-acfmzs372yg****

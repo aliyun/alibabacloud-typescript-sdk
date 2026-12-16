@@ -37,7 +37,7 @@ export class ModifySslVpnServerResponseBody extends $dara.Model {
   connections?: number;
   /**
    * @remarks
-   * The creation time of the SSL server.
+   * The time when the SSL-VPN server was created. The time is displayed as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1492753580000
@@ -47,9 +47,8 @@ export class ModifySslVpnServerResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether two-factor authentication is enabled.
    * 
-   * - **true**: Enabled.
-   * 
-   * - **false** (default): Disabled.
+   * - **true**: Two-factor authentication is enabled.
+   * - **false** (default): Two-factor authentication is disabled.
    * 
    * @example
    * false
@@ -65,7 +64,7 @@ export class ModifySslVpnServerResponseBody extends $dara.Model {
   IDaaSApplicationId?: string;
   /**
    * @remarks
-   * The instance ID of the IDaaS EIAM.
+   * The IDaaS EIAM instance ID.
    * 
    * @example
    * idaas-cn-hangzhou-****
@@ -75,8 +74,8 @@ export class ModifySslVpnServerResponseBody extends $dara.Model {
    * @remarks
    * The version of the IDaaS EIAM instance.
    * 
-   * - This parameter is returned only when the SSL server is bound to an IDaaS EIAM 2.0 instance. Valid value: **EIAM 2.0**.
-   * - This parameter is not returned if the SSL server is bound to an IDaaS EIAM 1.0 instance.
+   * - The system returns this parameter only when the SSL server is bound to an IDaaS EIAM 2.0 instance. Valid value: **EIAM 2.0**.
+   * - If the SSL server is bound to an IDaaS EIAM 1.0 instance, the system does not return this parameter.
    * 
    * @example
    * EIAM 2.0
@@ -108,7 +107,7 @@ export class ModifySslVpnServerResponseBody extends $dara.Model {
   maxConnections?: number;
   /**
    * @remarks
-   * The name of the SSL server.
+   * The name of the SSL-VPN server.
    * 
    * @example
    * test
@@ -116,7 +115,7 @@ export class ModifySslVpnServerResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The port of the SSL server.
+   * The port of the SSL-VPN server.
    * 
    * @example
    * 1194
@@ -124,7 +123,7 @@ export class ModifySslVpnServerResponseBody extends $dara.Model {
   port?: number;
   /**
    * @remarks
-   * The protocol used by the SSL server.
+   * The protocol used by the SSL-VPN server.
    * 
    * @example
    * UDP
@@ -132,7 +131,7 @@ export class ModifySslVpnServerResponseBody extends $dara.Model {
   proto?: string;
   /**
    * @remarks
-   * The region ID of the SSL server.
+   * The region ID of the SSL-VPN server.
    * 
    * @example
    * cn-hangzhou
@@ -148,9 +147,9 @@ export class ModifySslVpnServerResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the SSL server belongs.
+   * The ID of the resource group to which the SSL-VPN server belongs.
    * 
-   * The SSL server belongs to the same resource group as its associated VPN gateway. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
+   * The SSL-VPN server belongs to the same resource group as its associated VPN gateway instance. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
    * 
    * @example
    * rg-acfmzs372yg****
@@ -158,7 +157,7 @@ export class ModifySslVpnServerResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The ID of the SSL server.
+   * The ID of the SSL-VPN server.
    * 
    * @example
    * vss-bp18q7hzj6largv4v****
@@ -166,7 +165,7 @@ export class ModifySslVpnServerResponseBody extends $dara.Model {
   sslVpnServerId?: string;
   /**
    * @remarks
-   * The instance ID of the VPN gateway.
+   * The VPN gateway instance ID.
    * 
    * @example
    * vpn-bp1q8bgx4xnkm2ogj****

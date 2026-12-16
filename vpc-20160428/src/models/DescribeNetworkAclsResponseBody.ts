@@ -361,7 +361,7 @@ export class DescribeNetworkAclsResponseBody extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of entries per page for a paging query.
+   * The number of entries per page in a paging query.
    * 
    * @example
    * 10

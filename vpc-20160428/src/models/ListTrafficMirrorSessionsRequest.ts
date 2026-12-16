@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTrafficMirrorSessionsRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+   * The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, it cannot be an empty string.
    * 
    * A tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
@@ -15,7 +15,7 @@ export class ListTrafficMirrorSessionsRequestTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+   * The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, it can be an empty string.
    * 
    * A tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
@@ -61,7 +61,7 @@ export class ListTrafficMirrorSessionsRequest extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The maximum number of entries to return for a single request. Valid values: **1** to **100**. Default value: **10**.
+   * The maximum number of entries to return for this query. Valid values: **1** to **100**. Default value: **10**.
    * 
    * @example
    * 10
@@ -69,9 +69,9 @@ export class ListTrafficMirrorSessionsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. Valid values:
-   * - For the first query and when no next query is required, you do not need to specify this parameter.
-   * - If a next query is required, set the value to the NextToken value returned from the previous API call.
+   * The token used to retrieve the next page of results. Valid values:
+   * - If this is your first request or no subsequent request is required, leave this parameter empty.
+   * - If a subsequent request is required, set this parameter to the value of NextToken returned from the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -81,9 +81,9 @@ export class ListTrafficMirrorSessionsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The priority of the traffic mirror session. Valid values: **1** to **32766**.
+   * The priority of traffic mirror session. Valid values: **1** to **32766**.
    * 
-   * A smaller value indicates a higher priority. The priorities of traffic mirror sessions created by the same Alibaba Cloud account in the same region must be unique.
+   * A smaller value indicates a higher priority. The priorities of traffic mirror sessions created by the same account in the same region must be unique.
    * 
    * @example
    * 1
@@ -91,7 +91,7 @@ export class ListTrafficMirrorSessionsRequest extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The region ID of the traffic mirror session. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list. For more information about the regions that support traffic mirroring, see [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
+   * The region ID of the traffic mirror session. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list. For more information about regions that support traffic mirroring, see [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
    * 
    * This parameter is required.
    * 
@@ -142,7 +142,7 @@ export class ListTrafficMirrorSessionsRequest extends $dara.Model {
   trafficMirrorSessionName?: string;
   /**
    * @remarks
-   * The instance ID of the traffic mirror source. Currently, only elastic network interfaces (ENIs) are supported as traffic mirror sources.
+   * The instance ID of the traffic mirror source. Currently, only the elastic network interface controller (NIC) is supported as a traffic mirror source.
    * 
    * @example
    * eni-j6c8znm5l1yt4sox*****
@@ -150,7 +150,7 @@ export class ListTrafficMirrorSessionsRequest extends $dara.Model {
   trafficMirrorSourceId?: string;
   /**
    * @remarks
-   * The instance ID of the traffic mirror destination. Currently, elastic network interfaces (ENIs) and internal-facing SLB instances are supported as traffic mirror destinations.
+   * The instance ID of the traffic mirror destination. Currently, the elastic network interface controller (NIC) and internal-facing SLB instances are supported as traffic mirror destinations.
    * 
    * @example
    * eni-j6c2fp57q8rr47rp****
@@ -158,7 +158,7 @@ export class ListTrafficMirrorSessionsRequest extends $dara.Model {
   trafficMirrorTargetId?: string;
   /**
    * @remarks
-   * The virtual network identifier (VNI) that is used to distinguish different mirrored traffic. Valid values: **0** to **16777215**. You can use the VNI to distinguish mirrored traffic of different sessions at the traffic mirror destination. You can specify a custom VNI or let the system randomly allocate one. To let the system randomly allocate a VNI, do not specify this parameter.
+   * The virtual network identifier (VNI) used to distinguish different mirrored traffic. Valid values: **0** to **16777215**. You can use the VNI to distinguish mirrored traffic of different sessions at the traffic mirror destination. You can specify a custom VNI or let the system randomly allocate one. To let the system randomly allocate a VNI, do not specify this parameter.
    * 
    * @example
    * 10

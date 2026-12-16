@@ -229,7 +229,7 @@ export class DescribeRouterInterfacesResponseBodyRouterInterfaceSet extends $dar
 export class DescribeRouterInterfacesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number. Default value: **1**.
+   * The number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -237,7 +237,7 @@ export class DescribeRouterInterfacesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paging query. Maximum value: **50**. Default value: **10**.
+   * The number of entries to return per page for paging in a paged query. Maximum value: **50**. Default value: **10**.
    * 
    * @example
    * 10
@@ -254,7 +254,7 @@ export class DescribeRouterInterfacesResponseBody extends $dara.Model {
   routerInterfaceSet?: DescribeRouterInterfacesResponseBodyRouterInterfaceSet;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of entries returned.
    * 
    * @example
    * 1

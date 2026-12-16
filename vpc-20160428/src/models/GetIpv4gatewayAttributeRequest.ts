@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetIpv4GatewayAttributeRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the IPv4 gateway.
+   * The instance ID of the IPv4 gateway to query.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,9 @@ export class GetIpv4GatewayAttributeRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID of the IPv4 gateway. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+   * The region ID of the IPv4 gateway instance to query.
+   * 
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
    * 
    * This parameter is required.
    * 

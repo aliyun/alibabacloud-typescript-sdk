@@ -146,7 +146,7 @@ export class DescribeIpv6GatewaysResponseBody extends $dara.Model {
   ipv6Gateways?: DescribeIpv6GatewaysResponseBodyIpv6Gateways;
   /**
    * @remarks
-   * The page number.
+   * The current page number.
    * 
    * @example
    * 1

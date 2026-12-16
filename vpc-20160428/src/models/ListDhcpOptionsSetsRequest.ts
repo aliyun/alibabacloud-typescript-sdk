@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDhcpOptionsSetsRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+   * The tag key of the resource. You can enter up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
    * 
    * A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
@@ -15,7 +15,7 @@ export class ListDhcpOptionsSetsRequestTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+   * The tag value of the resource. You can enter up to 20 tag values. If you specify this parameter, you can enter an empty string.
    * 
    * A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
@@ -49,7 +49,7 @@ export class ListDhcpOptionsSetsRequestTags extends $dara.Model {
 export class ListDhcpOptionsSetsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the DHCP options set. You can specify up to 20 DHCP options set IDs.
+   * The ID of the DHCP options set. You can enter up to 20 DHCP options set IDs.
    * 
    * @example
    * dopt-o6w0df4epg9zo8isy****
@@ -59,7 +59,7 @@ export class ListDhcpOptionsSetsRequest extends $dara.Model {
    * @remarks
    * The name of the DHCP options set.
    * 
-   * The name must be 1 to 128 characters in length, and must start with an English letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).
+   * The name must be 1 to 128 characters in length, and must start with an uppercase or lowercase English letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).
    * 
    * @example
    * test
@@ -69,7 +69,7 @@ export class ListDhcpOptionsSetsRequest extends $dara.Model {
    * @remarks
    * The hostname suffix, such as example.com.
    * 
-   * After you associate VPC with a DHCP options set, the system performs synchronization of the hostname suffix to the ECS instances in the VPC.
+   * After you associate VPC with the DHCP options set, the system performs automatic synchronization of the hostname suffix to the ECS instances in the VPC.
    * 
    * @example
    * example.com
@@ -86,8 +86,8 @@ export class ListDhcpOptionsSetsRequest extends $dara.Model {
   /**
    * @remarks
    * The token for the next query. Valid values:
-   * - For the first query or when no subsequent query is required, leave this parameter empty.
-   * - For a subsequent query, set this parameter to the **NextToken** value returned by the previous API call.
+   * - If this is the first query or no subsequent query is to be sent, leave this parameter empty.
+   * - If a subsequent query is to be sent, set the value to the **NextToken** value returned from the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -97,9 +97,9 @@ export class ListDhcpOptionsSetsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the region where the DHCP options sets reside.
+   * The region ID of the DHCP options sets to query.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain region IDs.
    * 
    * This parameter is required.
    * 

@@ -29,9 +29,9 @@ export class ListIpsecServersResponseBodyIpsecServersIkeConfig extends $dara.Mod
   ikeLifetime?: number;
   /**
    * @remarks
-   * The IKE version negotiation mode. Valid values:
+   * The IKE negotiation mode. Valid values:
    * 
-   * **main**: main mode. Negotiations are highly secure.
+   * - **main**: main mode. This mode provides high security during the negotiation process.
    * 
    * @example
    * main
@@ -55,7 +55,7 @@ export class ListIpsecServersResponseBodyIpsecServersIkeConfig extends $dara.Mod
   ikeVersion?: string;
   /**
    * @remarks
-   * The identifier of the IPsec server. The value can be in the FQDN or IP address format. The default value is the public IP address of the selected VPN gateway.
+   * The IPsec server identifier. FQDN and IP address formats are supported. Default value: the public IP address of the selected VPN gateway.
    * 
    * @example
    * 116.64.XX.XX
@@ -63,7 +63,7 @@ export class ListIpsecServersResponseBodyIpsecServersIkeConfig extends $dara.Mod
   localId?: string;
   /**
    * @remarks
-   * The identifier of the peer. The value can be in the FQDN or IP address format. The default value is empty.
+   * The peer identifier. FQDN and IP address formats are supported. Default value: empty.
    * 
    * @example
    * 139.67.XX.XX
@@ -167,7 +167,7 @@ export class ListIpsecServersResponseBodyIpsecServersIpsecConfig extends $dara.M
 export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
   /**
    * @remarks
-   * The client CIDR block, which is the CIDR block from which IP addresses are assigned to the virtual network interface controllers (NICs) of clients.
+   * The client CIDR block, which is the IP address range allocated to the virtual NIC of the client.
    * 
    * @example
    * 10.0.0.0/24
@@ -177,7 +177,7 @@ export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
    * @remarks
    * The time when the IPsec server was created.
    * 
-   * T is the delimiter and Z indicates UTC (Coordinated Universal Time).
+   * T is the delimiter, and Z indicates Coordinated Universal Time (UTC).
    * 
    * @example
    * 2018-12-03T10:11:55Z
@@ -185,11 +185,11 @@ export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
+   * Specifies whether to delete the negotiated IPsec tunnel and initiate a new negotiation.
    * 
-   * - **true**: Negotiations are reinitiated after the configuration is complete.
+   * - **true**: Negotiation is initiated immediately after the configuration is completed.
    * 
-   * - **false**: Negotiations are reinitiated when traffic is detected.
+   * - **false**: Negotiation is initiated when inbound traffic is detected.
    * 
    * @example
    * false
@@ -197,7 +197,7 @@ export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
   effectImmediately?: boolean;
   /**
    * @remarks
-   * The instance ID of IDaaS.
+   * The IDaaS instance ID.
    * 
    * @example
    * idaas-cn-hangzhou-****
@@ -205,7 +205,7 @@ export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
   IDaaSInstanceId?: string;
   /**
    * @remarks
-   * The configurations of Phase 1 negotiations.
+   * The configuration for Phase 1 negotiation.
    */
   ikeConfig?: ListIpsecServersResponseBodyIpsecServersIkeConfig;
   /**
@@ -218,7 +218,7 @@ export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
   internetIp?: string;
   /**
    * @remarks
-   * The configurations of Phase 2 negotiations.
+   * The configuration for Phase 2 negotiation.
    */
   ipsecConfig?: ListIpsecServersResponseBodyIpsecServersIpsecConfig;
   /**
@@ -239,7 +239,7 @@ export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
   ipsecServerName?: string;
   /**
    * @remarks
-   * The local CIDR block, which is the VPC-side CIDR block that needs to communicate with the client CIDR block.
+   * The local CIDR block, which refers to the CIDR block on the VPC side that communicates with the client CIDR block.
    * 
    * @example
    * 192.168.0.0/16,172.17.0.0/16
@@ -248,7 +248,7 @@ export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
   /**
    * @remarks
    * The maximum number of SSL-VPN connections supported by the VPN gateway.
-   * > SSL-VPN and the IPsec server share the SSL-VPN connections. For example, if the maximum number of SSL-VPN connections is 5 and three SSL clients are already connected to SSL-VPN, only two more clients can connect to the IPsec server.
+   * > SSL-VPN and IPsec servers share the SSL-VPN connection quota. For example, if the SSL-VPN connection quota is 5 and 3 SSL clients are connected to the SSL-VPN, you can connect 2 more clients to the IPsec server.
    * 
    * @example
    * 5
@@ -256,11 +256,11 @@ export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
   maxConnections?: number;
   /**
    * @remarks
-   * Indicates whether two-factor authentication is enabled.
+   * Specifies whether two-factor authentication is enabled.
    * 
-   * - **true**: Two-factor authentication is enabled.
+   * - **true**: Enabled.
    * 
-   * - **false**: Two-factor authentication is disabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -268,7 +268,7 @@ export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
   multiFactorAuthEnabled?: boolean;
   /**
    * @remarks
-   * The number of clients that are connected to the IPsec server.
+   * The number of clients connected to the IPsec server.
    * 
    * @example
    * 1
@@ -284,7 +284,7 @@ export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
   psk?: string;
   /**
    * @remarks
-   * Indicates whether pre-shared key authentication is enabled. The value is **true**, which indicates that pre-shared key authentication is enabled.
+   * Specifies whether pre-shared key authentication is enabled. A value of **true** indicates that pre-shared key authentication is enabled.
    * 
    * @example
    * true
@@ -300,7 +300,7 @@ export class ListIpsecServersResponseBodyIpsecServers extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID of the IPsec server.
+   * The ID of the resource group to which the IPsec server belongs.
    * 
    * You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
    * 
@@ -393,11 +393,11 @@ export class ListIpsecServersResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Valid values:
+   * The pagination token for the next query. Valid values:
    * 
-   * - If **NextToken** is empty, no subsequent query exists.
+   * - If **NextToken** is empty, no subsequent query is required.
    * 
-   * - If **NextToken** is returned, the value indicates the token for the next query.
+   * - If **NextToken** returns a value, the value is the token used to start the next query.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****
@@ -413,7 +413,7 @@ export class ListIpsecServersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 10

@@ -7,9 +7,9 @@ import * as $dara from '@darabonba/typescript';
 export class AllocateEipAddressRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+   * The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
    * 
-   * A tag key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+   * A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * TestKey
@@ -17,7 +17,7 @@ export class AllocateEipAddressRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. If you specify this parameter, you cannot specify an empty string. A tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+   * The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. If you specify this parameter, you cannot enter an empty string. A tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
    * 
    * @example
    * FinanceJoshua
@@ -49,7 +49,7 @@ export class AllocateEipAddressRequestTag extends $dara.Model {
 export class AllocateEipAddressRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the special activity. You do not need to specify this parameter.
+   * The ID of the special activity. You do not need to configure this parameter.
    * 
    * @example
    * 123456
@@ -59,11 +59,11 @@ export class AllocateEipAddressRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable automatic payment. Valid values:
    * 
-   * - **false** (default): disables automatic payment. After an order is generated, you must go to the User Center to complete the payment.
+   * - **false** (default): disables automatic payment. After an order is generated, you must go to the Billing Management console to complete the payment.
    * 
-   * - **true**: enables automatic payment. The order is automatically paid.
+   * - **true**: enables automatic payment. The system automatically pays for the order.
    * 
-   * This parameter is required if **InstanceChargeType** is set to **PrePaid**. If **InstanceChargeType** is set to **PostPaid**, you do not need to specify this parameter.
+   * This parameter is required if **InstanceChargeType** is set to **PrePaid**. You do not need to specify this parameter if **InstanceChargeType** is set to **PostPaid**.
    * 
    * @example
    * false
@@ -116,7 +116,7 @@ export class AllocateEipAddressRequest extends $dara.Model {
    * 
    * For more information about BGP (Multi-ISP) and BGP (Multi-ISP) Pro lines, see [EIP line types](https://help.aliyun.com/document_detail/32321.html).
    * 
-   * - If you are a whitelisted user of single-ISP bandwidth, you can also select the following types:
+   * - If you are a single-ISP bandwidth whitelist user, you can also shift to the following types:
    *     - **ChinaTelecom**: China Telecom
    *     - **ChinaUnicom**: China Unicom
    *     - **ChinaMobile**: China Mobile
@@ -209,7 +209,7 @@ export class AllocateEipAddressRequest extends $dara.Model {
    * 
    * If **PricingCycle** is set to **Year**, valid values for **Period** are **1** to **5**.
    * 
-   * This parameter is required if **InstanceChargeType** is set to **PrePaid**. If **InstanceChargeType** is set to **PostPaid**, you do not need to specify this parameter.
+   * This parameter is required if **InstanceChargeType** is set to **PrePaid**. You do not need to specify this parameter if **InstanceChargeType** is set to **PostPaid**.
    * 
    * @example
    * 1
@@ -218,10 +218,10 @@ export class AllocateEipAddressRequest extends $dara.Model {
   /**
    * @remarks
    * The billing cycle of the subscription. Valid values:
-   * - **Month** (default): monthly subscription.
-   * - **Year**: yearly subscription.
+   * - **Month** (default): monthly billing.
+   * - **Year**: yearly billing.
    * 
-   * This parameter is required if **InstanceChargeType** is set to **PrePaid**. If **InstanceChargeType** is set to **PostPaid**, you do not need to specify this parameter.
+   * This parameter is required if **InstanceChargeType** is set to **PrePaid**. You do not need to specify this parameter if **InstanceChargeType** is set to **PostPaid**.
    * 
    * @example
    * Month
@@ -229,11 +229,11 @@ export class AllocateEipAddressRequest extends $dara.Model {
   pricingCycle?: string;
   /**
    * @remarks
-   * The ID of the IP address pool.
+   * The ID of the IPAM pool.
    * 
-   * The EIP is allocated from the IP address pool.
+   * The EIP is allocated from this IPAM pool.
    * 
-   * By default, the IP address pool feature is disabled. To use this feature, apply for the IP address pool quota privilege quota Center. For more information, see [Increase quotas privilege quota Center](https://help.aliyun.com/document_detail/108213.html).
+   * By default, the IPAM pool feature is not available. To use this feature, apply for the IPAM pool privilege quota in Quota Center to upgrade your quota. For more information, see [Increase quotas by using Quota Center](https://help.aliyun.com/document_detail/108213.html).
    * 
    * @example
    * pippool-2vc0kxcedhquybdsz****
@@ -243,7 +243,7 @@ export class AllocateEipAddressRequest extends $dara.Model {
    * @remarks
    * The region ID of the EIP.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -267,12 +267,12 @@ export class AllocateEipAddressRequest extends $dara.Model {
    * 
    * - If this parameter is left empty, Anti-DDoS Basic is used by default.
    * 
-   * - If this parameter is set to **AntiDDoS_Enhanced**, Anti-DDoS Pro/Premium is used.
+   * - If this parameter is set to **AntiDDoS_Enhanced**, Anti-DDoS (Enhanced) is used.
    * 
    * You can specify only one security protection level.
    * 
    * @example
-   * AntiDDoS_Enhanced
+   * ["AntiDDoS_Enhanced"]
    */
   securityProtectionTypes?: string[];
   /**

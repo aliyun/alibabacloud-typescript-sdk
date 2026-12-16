@@ -7,7 +7,7 @@ export class ListVirtualPhysicalConnectionsRequestTags extends $dara.Model {
    * @remarks
    * The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
    * 
-   * The tag key can be up to 64 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * The tag key can be up to 64 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceDept
@@ -17,7 +17,7 @@ export class ListVirtualPhysicalConnectionsRequestTags extends $dara.Model {
    * @remarks
    * The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
    * 
-   * The tag value can be up to 128 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * The tag value can be up to 128 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceJoshua
@@ -49,7 +49,7 @@ export class ListVirtualPhysicalConnectionsRequestTags extends $dara.Model {
 export class ListVirtualPhysicalConnectionsRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the shared Express Connect circuits have been confirmed and accepted by the tenant. Valid values:
+   * Specifies whether the shared Express Connect circuit is confirmed and accepted by the tenant. Valid values:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -60,7 +60,7 @@ export class ListVirtualPhysicalConnectionsRequest extends $dara.Model {
   isConfirmed?: boolean;
   /**
    * @remarks
-   * The number of entries per page when you query results by page. Valid values: **1** to **100**. Default value: **20**.
+   * The number of entries to return on each page. Valid values: **1** to **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -68,9 +68,9 @@ export class ListVirtualPhysicalConnectionsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Specifies whether a next query token exists. Valid values:
-   * - You do not need to specify this parameter for the first query or if no next query exists.
-   * - If a next query exists, set this parameter to the NextToken value returned by the previous API call.
+   * The token for the next query. Valid values:
+   * - If this is the first query or no next query is to be sent, you do not need to specify this parameter.
+   * - If a next query is to be sent, set the value to the NextToken value returned from the last API call.
    * 
    * @example
    * dd20****
@@ -78,9 +78,7 @@ export class ListVirtualPhysicalConnectionsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the Express Connect circuit associated with the shared Express Connect circuits.
-   * 
-   * In the following content of this topic, the Express Connect circuit associated with the shared Express Connect circuits is referred to as the Express Connect circuit, to distinguish it from the shared Express Connect circuits.
+   * The ID of the Express Connect circuit associated with shared Express Connect circuits. In this topic, the Express Connect circuit associated with shared Express Connect circuits is referred to as the Express Connect circuit to distinguish it from shared Express Connect circuits.
    * 
    * @example
    * pc-bp1ciz7ekd2grn1as****
@@ -88,9 +86,9 @@ export class ListVirtualPhysicalConnectionsRequest extends $dara.Model {
   physicalConnectionId?: string;
   /**
    * @remarks
-   * The region ID of the shared Express Connect circuits.
+   * The region ID of shared Express Connect circuits.
    * 
-   * You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+   * You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 
@@ -100,7 +98,7 @@ export class ListVirtualPhysicalConnectionsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the shared Express Connect circuits belong.
+   * The ID of the resource group to which shared Express Connect circuits belong.
    * 
    * @example
    * rg-acfmxazb4p****
@@ -108,12 +106,12 @@ export class ListVirtualPhysicalConnectionsRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The tag list.
+   * The list of tags.
    */
   tags?: ListVirtualPhysicalConnectionsRequestTags[];
   /**
    * @remarks
-   * The Alibaba Cloud account information of the shared Express Connect circuits owner.
+   * The Alibaba Cloud account information of the owner of shared Express Connect circuits.
    * 
    * @example
    * 189xxx
@@ -121,11 +119,11 @@ export class ListVirtualPhysicalConnectionsRequest extends $dara.Model {
   virtualPhysicalConnectionAliUids?: string[];
   /**
    * @remarks
-   * The business status of the shared Express Connect circuits. Valid values:
+   * The business status of shared Express Connect circuits. Valid values:
    * 
    * - **Normal**: Normal.
-   * - **FinancialLocked**: Locked due to overdue payment.
-   * - **SecurityLocked**: Locked for security reasons.
+   * - **FinancialLocked**: Locked due to overdue payments.
+   * - **SecurityLocked**: Locked due to security reasons.
    * 
    * @example
    * Normal
@@ -133,7 +131,7 @@ export class ListVirtualPhysicalConnectionsRequest extends $dara.Model {
   virtualPhysicalConnectionBusinessStatus?: string;
   /**
    * @remarks
-   * The shared Express Connect circuits information.
+   * Information about shared Express Connect circuits.
    * 
    * @example
    * pc-xxx
@@ -141,7 +139,7 @@ export class ListVirtualPhysicalConnectionsRequest extends $dara.Model {
   virtualPhysicalConnectionIds?: string[];
   /**
    * @remarks
-   * The business status information of the shared Express Connect circuits.
+   * The business status information of shared Express Connect circuits.
    * 
    * @example
    * pc-xxx
@@ -149,7 +147,7 @@ export class ListVirtualPhysicalConnectionsRequest extends $dara.Model {
   virtualPhysicalConnectionStatuses?: string[];
   /**
    * @remarks
-   * The VLAN ID of the shared Express Connect circuits.
+   * The VLAN ID of shared Express Connect circuits.
    * 
    * @example
    * pc-xxx

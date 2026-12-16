@@ -63,7 +63,7 @@ export class Describe95TrafficResponseBodyTraffic95SummaryTraffic95DetailList ex
 export class Describe95TrafficResponseBodyTraffic95Summary extends $dara.Model {
   /**
    * @remarks
-   * The peak bandwidth of the Internet Shared Bandwidth instance on the queried date. Unit: Mbit/s.
+   * The peak bandwidth of the Internet Shared Bandwidth instance on the queried day. Unit: Mbit/s.
    * 
    * @example
    * 20000.0
@@ -89,10 +89,10 @@ export class Describe95TrafficResponseBodyTraffic95Summary extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The billable methods of the Internet Shared Bandwidth instance on the queried date. Valid values:
-   * - **PayBy95**: enhanced 95th percentile billing.
-   * - **PayByBandwidth**: pay-by-bandwidth.
-   * - **PayByDominantTraffic**: pay-by-dominant-traffic.
+   * The billable methods of the Internet Shared Bandwidth instance on the queried day. Valid values:
+   * - **PayBy95**: enhanced 95th percentile billing method
+   * - **PayByBandwidth**: pay-by-bandwidth
+   * - **PayByDominantTraffic**: pay-by-dominant-traffic
    * 
    * @example
    * PayBy95
@@ -100,7 +100,7 @@ export class Describe95TrafficResponseBodyTraffic95Summary extends $dara.Model {
   internetChargeType?: string;
   /**
    * @remarks
-   * The minimum guaranteed bandwidth of the Internet Shared Bandwidth instance on the queried date. Unit: Mbit/s.
+   * The minimum bandwidth commitment of the Internet Shared Bandwidth instance on the queried day. Unit: Mbit/s.
    * 
    * @example
    * 0.0

@@ -180,7 +180,7 @@ export class ListDhcpOptionsSetsResponseBodyDhcpOptionsSets extends $dara.Model 
    * 
    * - **InUse**: In use.
    * 
-   * - **Pending**: Being configured.
+   * - **Pending**: Pending.
    * 
    * - **Deleted**: Deleted.
    * 
@@ -247,8 +247,8 @@ export class ListDhcpOptionsSetsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The token for the next query. Valid values:
-   * - If **NextToken** is empty, no subsequent query is required.
-   * - If **NextToken** returns a value, the value is the token for the next query.
+   * - If **NextToken** is empty, no subsequent query is available.
+   * - If **NextToken** returns a value, the value indicates the token used to start the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd********

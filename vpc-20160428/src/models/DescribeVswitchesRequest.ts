@@ -49,9 +49,9 @@ export class DescribeVSwitchesRequestTag extends $dara.Model {
 export class DescribeVSwitchesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to perform only a dry run on the request. Valid values:
-   * - **true**: performs only a dry run. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-   * - **false** (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
+   * Specifies whether to only precheck the request. Valid values:
+   * - **true**: The system prechecks the request without creating resources. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+   * - **false** (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.
    * 
    * @example
    * true
@@ -61,9 +61,9 @@ export class DescribeVSwitchesRequest extends $dara.Model {
    * @remarks
    * Specifies whether to query the vSwitches that have IPv6 CIDR blocks enabled in the specified region. Valid values:
    * 
-   * - **true**: queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
+   * - **true**: Queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
    * 
-   * - **false**: does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
+   * - **false**: Does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
    * 
    * If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
    * 
@@ -76,9 +76,9 @@ export class DescribeVSwitchesRequest extends $dara.Model {
   enableIpv6?: boolean;
   /**
    * @remarks
-   * Specifies whether to query the IPv6-only vSwitches in the specified region. Valid values:
-   * - **true**: queries the IPv6-only vSwitches in the specified region.
-   * - **false**: queries the non-IPv6-only vSwitches in the specified region.
+   * Specifies whether to query the IPv6 single-stack vSwitches in the specified region. Valid values:
+   * - **true**: Queries the IPv6 single-stack vSwitches in the specified region.
+   * - **false**: Queries the vSwitches that are not IPv6 single-stack in the specified region.
    * 
    * If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
    * 
@@ -93,9 +93,9 @@ export class DescribeVSwitchesRequest extends $dara.Model {
    * @remarks
    * Specifies whether to query the default vSwitch in the specified region. Valid values: 
    * 
-   * - **true**: queries the default vSwitch in the specified region.  
+   * - **true**: Queries the default vSwitch in the specified region.  
    * 
-   * - **false**: does not query the default vSwitch in the specified region.  
+   * - **false**: Does not query the default vSwitch in the specified region.  
    * 
    * If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
    * 
@@ -123,7 +123,7 @@ export class DescribeVSwitchesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the region to which the vSwitch belongs. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+   * The region ID of the vSwitch. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * > You must specify at least one of the **RegionId** and **VpcId** parameters.
    * 
@@ -156,7 +156,7 @@ export class DescribeVSwitchesRequest extends $dara.Model {
   tag?: DescribeVSwitchesRequestTag[];
   /**
    * @remarks
-   * The ID of the vSwitch that you want to query.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-23dscddcffvf3****
@@ -174,7 +174,7 @@ export class DescribeVSwitchesRequest extends $dara.Model {
   vSwitchName?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID for resource ownership.
+   * The Alibaba Cloud account ID of the resource ownership.
    * 
    * @example
    * 2546073170691****
@@ -182,7 +182,7 @@ export class DescribeVSwitchesRequest extends $dara.Model {
   vSwitchOwnerId?: number;
   /**
    * @remarks
-   * The ID of the VPC to which the vSwitch you want to query belongs. 
+   * The ID of the VPC to which the vSwitch to be queried belongs. 
    * 
    * > You must specify at least one of the **RegionId** and **VpcId** parameters.
    * 
@@ -192,7 +192,7 @@ export class DescribeVSwitchesRequest extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The ID of the zone to which the vSwitch belongs. You can call the [DescribeZones](https://help.aliyun.com/document_detail/36064.html) operation to query zone IDs.
+   * The zone ID of the vSwitch. You can call the [DescribeZones](https://help.aliyun.com/document_detail/36064.html) operation to query zone IDs.
    * 
    * @example
    * cn-hangzhou-d

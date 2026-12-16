@@ -61,9 +61,9 @@ export class DescribeIpv6GatewayAttributeResponseBody extends $dara.Model {
    * 
    * - **Normal**: Normal.
    * 
-   * - **FinancialLocked**: financial lock.
+   * - **FinancialLocked**: Locked due to overdue payments.
    * 
-   * - **SecurityLocked**: security lock.
+   * - **SecurityLocked**: Locked due to security reasons.
    * 
    * @example
    * Normal
@@ -71,7 +71,7 @@ export class DescribeIpv6GatewayAttributeResponseBody extends $dara.Model {
   businessStatus?: string;
   /**
    * @remarks
-   * The time when the IPv6 gateway was created.
+   * The time when the IPv6 gateway was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
    * 
    * @example
    * 2018-12-05T09:21:35Z
@@ -87,7 +87,7 @@ export class DescribeIpv6GatewayAttributeResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The expiration time of the IPv6 gateway.
+   * The expiration time of the IPv6 gateway. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
    * 
    * @example
    * 2019-1-05T09:21:35Z
@@ -98,7 +98,7 @@ export class DescribeIpv6GatewayAttributeResponseBody extends $dara.Model {
    * The ID of the gateway route table associated with the IPv6 gateway.
    * 
    * 
-   * > This parameter is displayed only for IPv6 gateways that are associated with a gateway route table.
+   * > This parameter is returned only when the IPv6 gateway is associated with a gateway route table.
    * 
    * @example
    * vtb-5ts0ohchwkp3dydt2****
@@ -130,9 +130,9 @@ export class DescribeIpv6GatewayAttributeResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the IPv6 gateway owner.
+   * The Alibaba Cloud account ID to which the IPv6 gateway belongs.
    * 
-   * >Notice: This value is of the Long type. Precision loss may occur in certain programming languages. Use this value with caution.
+   * >Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.
    * 
    * @example
    * 2546073170691****
@@ -156,7 +156,7 @@ export class DescribeIpv6GatewayAttributeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmxazb4ph6aiy****
@@ -166,9 +166,9 @@ export class DescribeIpv6GatewayAttributeResponseBody extends $dara.Model {
    * @remarks
    * The status of the IPv6 gateway. Valid values:
    * 
-   * - **Pending**: being configured.
+   * - **Pending**: The IPv6 gateway is being configured.
    * 
-   * - **Available**: active.
+   * - **Available**: The IPv6 gateway is available.
    * 
    * @example
    * Available

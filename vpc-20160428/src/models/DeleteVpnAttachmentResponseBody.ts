@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteVpnAttachmentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned by the current task. A value of **200** indicates that the task is successful.
+   * The status code returned for the current task. A value of **200** indicates that the task is successful.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DeleteVpnAttachmentResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message returned by the current task.
+   * The message returned for the current task.
    * 
    * @example
    * successful
@@ -29,10 +29,10 @@ export class DeleteVpnAttachmentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the current task is successfully executed.
+   * Indicates whether the current task was successfully executed.
    * 
-   * - **true**: The task is successfully executed.
-   * - **false**: The task failed to be executed.
+   * - **true**: The task was successfully executed.
+   * - **false**: The task was not successfully executed.
    * 
    * @example
    * true

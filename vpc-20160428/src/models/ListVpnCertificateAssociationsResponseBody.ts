@@ -7,7 +7,7 @@ export class ListVpnCertificateAssociationsResponseBodyVpnCertificateRelations e
    * @remarks
    * The time when the association was created.
    * 
-   * The time is displayed in UTC in the YYYY-MM-DDThh:mm:ssZ format.
+   * The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
    * 
    * @example
    * 2020-12-29T09:30:29Z
@@ -15,7 +15,7 @@ export class ListVpnCertificateAssociationsResponseBodyVpnCertificateRelations e
   associationTime?: string;
   /**
    * @remarks
-   * The certificate ID.
+   * The ID of the certificate.
    * 
    * @example
    * 6bfe4218-ea1d****
@@ -23,7 +23,7 @@ export class ListVpnCertificateAssociationsResponseBodyVpnCertificateRelations e
   certificateId?: string;
   /**
    * @remarks
-   * The certificate type.
+   * The certificate type. Valid values:
    * 
    * - **Encryption**: encryption certificate.
    * 
@@ -81,7 +81,7 @@ export class ListVpnCertificateAssociationsResponseBodyVpnCertificateRelations e
 export class ListVpnCertificateAssociationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries returned on each page.
    * 
    * @example
    * 10
@@ -89,11 +89,11 @@ export class ListVpnCertificateAssociationsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Valid values:
+   * The token for the next query. Valid values:
    * 
-   * - If **NextToken** is empty, no subsequent query exists.
+   * - If **NextToken** is empty, no subsequent query is required.
    * 
-   * - If **NextToken** is returned, the value indicates the token for the next query.
+   * - If **NextToken** returns a value, the value indicates the token used to start the next query.
    * 
    * @example
    * caeba0bbb2be****

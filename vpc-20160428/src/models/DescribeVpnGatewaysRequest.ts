@@ -51,9 +51,9 @@ export class DescribeVpnGatewaysRequest extends $dara.Model {
    * @remarks
    * The billing status of the VPN gateway. Valid values:
    * 
-   * - **Normal**: normal.
+   * - **Normal**: Normal.
    * 
-   * - **FinancialLocked**: locked due to overdue payment.
+   * - **FinancialLocked**: financial lock due to overdue payment.
    * 
    * @example
    * Normal
@@ -62,8 +62,8 @@ export class DescribeVpnGatewaysRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the VPN gateway. Valid values:
-   * - Traditional: traditional VPN gateway that covers IPsec and SSL features.
-   * - Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.
+   * - **Traditional**: traditional VPN gateway, which supports both IPsec-VPN and SSL-VPN.
+   * - **Enhanced.SiteToSite**: enhanced site-to-cloud VPN gateway, which supports only IPsec-VPN.
    * 
    * @example
    * Enhanced.SiteToSite
@@ -71,11 +71,11 @@ export class DescribeVpnGatewaysRequest extends $dara.Model {
   gatewayType?: string;
   /**
    * @remarks
-   * Specifies whether to include pending order data. Valid values:
+   * Specifies whether to include unactivated order data. Valid values:
    * 
-   * - **false** (default): does not include pending order data.
+   * - **false** (default): does not include unactivated order data.
    * 
-   * - **true**: includes pending order data.
+   * - **true**: includes unactivated order data.
    * 
    * @example
    * true
@@ -85,7 +85,7 @@ export class DescribeVpnGatewaysRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number of the list. Default value: **1**.
+   * The page number. Default value: **1**.
    * 
    * @example
    * 1
@@ -93,7 +93,7 @@ export class DescribeVpnGatewaysRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for paging queries. Valid values: **1** to **50**. Default value: **10**.
+   * The number of entries per page in a paging query. Valid values: **1** to **50**. Default value: **10**.
    * 
    * @example
    * 10
@@ -115,7 +115,7 @@ export class DescribeVpnGatewaysRequest extends $dara.Model {
    * @remarks
    * The ID of the resource group to which the VPN gateway belongs.
    * 
-   * You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group IDs.
+   * You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query the resource group ID.
    * 
    * @example
    * rg-acfmzs372yg****
@@ -127,15 +127,15 @@ export class DescribeVpnGatewaysRequest extends $dara.Model {
    * @remarks
    * The status of the VPN gateway. Valid values:
    * 
-   * - **init**: initializing.
+   * - **init**: The VPN gateway is being initialized.
    * 
-   * - **provisioning**: preparing.
+   * - **provisioning**: The VPN gateway is being provisioned.
    * 
-   * - **active**: Normal.
+   * - **active**: The VPN gateway is active.
    * 
-   * - **updating**: updating.
+   * - **updating**: The VPN gateway is being updated.
    * 
-   * - **deleting**: deleting.
+   * - **deleting**: The VPN gateway is being deleted.
    * 
    * @example
    * active

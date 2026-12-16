@@ -29,7 +29,7 @@ export class DescribePublicIpAddressResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query.
+   * The number of entries per page for a paged query.
    * 
    * @example
    * 100
@@ -45,7 +45,7 @@ export class DescribePublicIpAddressResponseBody extends $dara.Model {
   publicIpAddress?: string[];
   /**
    * @remarks
-   * The region ID of the public IP address.
+   * The ID of the region to which the public IP address belongs.
    * 
    * @example
    * cn-hangzhou
