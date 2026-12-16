@@ -3301,7 +3301,7 @@ class Client extends openapi_core_1.default {
      * Creates API keys in batches.
      *
      * @remarks
-     * Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.
+     * Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before calling this operation, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.
      *
      * @param request - CreateBatchConsumerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3325,8 +3325,14 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.description)) {
             query["Description"] = request.description;
         }
+        if (!$dara.isNull(request.expireTime)) {
+            query["ExpireTime"] = request.expireTime;
+        }
         if (!$dara.isNull(request.gwClusterId)) {
             query["GwClusterId"] = request.gwClusterId;
+        }
+        if (!$dara.isNull(request.points)) {
+            query["Points"] = request.points;
         }
         if (!$dara.isNull(request.regionId)) {
             query["RegionId"] = request.regionId;
@@ -3351,7 +3357,7 @@ class Client extends openapi_core_1.default {
      * Creates API keys in batches.
      *
      * @remarks
-     * Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.
+     * Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before calling this operation, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.
      *
      * @param request - CreateBatchConsumerRequest
      * @returns CreateBatchConsumerResponse

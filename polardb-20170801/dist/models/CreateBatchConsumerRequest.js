@@ -34,7 +34,9 @@ class CreateBatchConsumerRequest extends $dara.Model {
             count: 'Count',
             creditToken: 'CreditToken',
             description: 'Description',
+            expireTime: 'ExpireTime',
             gwClusterId: 'GwClusterId',
+            points: 'Points',
             regionId: 'RegionId',
         };
     }
@@ -45,7 +47,9 @@ class CreateBatchConsumerRequest extends $dara.Model {
             count: 'number',
             creditToken: 'string',
             description: 'string',
+            expireTime: 'string',
             gwClusterId: 'string',
+            points: 'number',
             regionId: 'string',
         };
     }

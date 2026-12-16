@@ -21,7 +21,7 @@ export class ItemsEngineConfigsValue extends $dara.Model {
   directCommand?: string;
   /**
    * @remarks
-   * The default model parameters for the inference engine. The case of business keys and the value types of nested JSON are preserved.
+   * The default model parameters of the inference engine. The case of business keys and the value types of nested JSON are preserved.
    * 
    * @example
    * {"--max-model-len":32768}

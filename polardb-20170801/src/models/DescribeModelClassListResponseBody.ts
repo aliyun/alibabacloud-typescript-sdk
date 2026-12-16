@@ -22,7 +22,7 @@ export class DescribeModelClassListResponseBodyItems extends $dara.Model {
   cpu?: number;
   /**
    * @remarks
-   * The default model capacity for the specification.
+   * The default model capacity of the specification.
    * 
    * @example
    * 1000
@@ -43,7 +43,7 @@ export class DescribeModelClassListResponseBodyItems extends $dara.Model {
   engineConfigs?: { [key: string]: ItemsEngineConfigsValue };
   /**
    * @remarks
-   * The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. If price inquiry is unavailable, an empty string is returned.
+   * The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. This parameter is an empty string if the price inquiry is unavailable.
    * 
    * @example
    * 28.75
@@ -59,7 +59,7 @@ export class DescribeModelClassListResponseBodyItems extends $dara.Model {
   memoryClass?: number;
   /**
    * @remarks
-   * The discounted monthly subscription price of the specification for the customer, in CNY. If price inquiry is unavailable, an empty string is returned.
+   * The discounted monthly subscription price of the specification for the customer, in CNY. This parameter is an empty string if the price inquiry is unavailable.
    * 
    * @example
    * 20700.00
@@ -67,7 +67,7 @@ export class DescribeModelClassListResponseBodyItems extends $dara.Model {
   monthlyDiscountPrice?: string;
   /**
    * @remarks
-   * The original monthly subscription price of the specification, in CNY. If price inquiry is unavailable, an empty string is returned.
+   * The original monthly subscription price of the specification, in CNY. This parameter is an empty string if the price inquiry is unavailable.
    * 
    * @example
    * 20700.00

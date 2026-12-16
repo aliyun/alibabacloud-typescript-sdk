@@ -10,7 +10,7 @@ export declare class CreateBatchConsumerResponseBodyItems extends $dara.Model {
     active?: boolean;
     /**
      * @remarks
-     * The complete API key. This value is returned only in the current response.
+     * The complete API key. This value is returned only in this response.
      *
      * @example
      * 6c4b1f0317cd4fd7a5b446d3503d**
@@ -42,7 +42,7 @@ export declare class CreateBatchConsumerResponseBodyItems extends $dara.Model {
     apiStatus?: string;
     /**
      * @remarks
-     * The budget limit, which is equal to the points of a single package.
+     * The budget quota, which is equal to the points per package.
      *
      * @example
      * 3000
@@ -50,7 +50,7 @@ export declare class CreateBatchConsumerResponseBodyItems extends $dara.Model {
     budgetLimit?: number;
     /**
      * @remarks
-     * The ID of the budget policy. Each key has an independent policy.
+     * The ID of the budget policy. Each key has an independent budget policy.
      *
      * @example
      * 023aacc1effc4b56bb154bfbec6ba9**
@@ -74,7 +74,7 @@ export declare class CreateBatchConsumerResponseBodyItems extends $dara.Model {
     consumerGroupId?: string;
     /**
      * @remarks
-     * The ID of the consumer.
+     * The user ID.
      *
      * @example
      * c-mqveroemc***
@@ -100,7 +100,7 @@ export declare class CreateBatchConsumerResponseBodyItems extends $dara.Model {
      * @remarks
      * The expiration time.
      *
-     * The time is displayed in the ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDTHH:mm:ssZ.
+     * The time is in ISO 8601 format and uses the UTC time zone. Format: YYYY-MM-DDTHH:mm:ssZ.
      *
      * @example
      * 2025-06-25T09:37:10Z
@@ -169,6 +169,9 @@ export declare class CreateBatchConsumerResponseBody extends $dara.Model {
     /**
      * @remarks
      * The list of consumer objects.
+     *
+     * @example
+     * [{"consumerId":"c-2ze3x6i1d7g5rto28","name":"campaign-user-1","consumerGroupId":"cg-example","apiKey":"sk-****","gwClusterId":"pg-example","apiKeyStatus":"Active","status":"Active","gmtCreated":"2026-12-15 10:00:00","gmtModified":"2026-12-15 10:00:00","description":"campaign-user-1","apiKeyMd5":"d41d8cd98f00b204e9800998ecf8427e","budgetPolicyId":"bp-2ze3x6i1d7g5rto28","budgetLimit":100,"budgetUsed":0,"expireTime":"2027-01-31T23:59:59+08:00","active":true,"expired":false}]
      */
     items?: CreateBatchConsumerResponseBodyItems[];
     /**
@@ -202,7 +205,7 @@ export declare class CreateBatchConsumerResponseBody extends $dara.Model {
     pageSize?: number;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * A7E6A8FD-C50B-46B2-BA85-D8B8D3******
