@@ -45,7 +45,7 @@ export class CreateClusterShrinkRequestTag extends $dara.Model {
 export class CreateClusterShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the cluster.
+   * The cluster description.
    * 
    * @example
    * Standard cluster test
@@ -53,7 +53,7 @@ export class CreateClusterShrinkRequest extends $dara.Model {
   clusterDescription?: string;
   /**
    * @remarks
-   * The name of the cluster.
+   * The cluster name.
    * 
    * @example
    * Standard_Cluster
@@ -61,7 +61,7 @@ export class CreateClusterShrinkRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The type of the cluster.
+   * The cluster type.
    * 
    * @example
    * Lite
@@ -69,7 +69,7 @@ export class CreateClusterShrinkRequest extends $dara.Model {
   clusterType?: string;
   /**
    * @remarks
-   * The components (software instances).
+   * The components, which are software instances.
    */
   componentsShrink?: string;
   /**

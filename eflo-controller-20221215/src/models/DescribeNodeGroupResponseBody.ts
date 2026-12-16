@@ -2,10 +2,60 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class DescribeNodeGroupResponseBodyNetworkInterface extends $dara.Model {
+  /**
+   * @remarks
+   * The communication mode of the elastic network interface (ENI). Valid values: Standard: uses the TCP communication mode. HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
+   * 
+   * @example
+   * Standard
+   */
+  networkInterfaceTrafficMode?: string;
+  /**
+   * @remarks
+   * The type of elastic network interfaces (ENIs). Currently, only Primary is supported, which indicates the primary network interface controller (NIC).
+   * 
+   * @example
+   * Primary
+   */
+  networkInterfaceType?: string;
+  /**
+   * @remarks
+   * The number of queues for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Make sure that the total QueuePairNumber of all network interfaces does not exceed the maximum value allowed by the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type.
+   * 
+   * @example
+   * 120
+   */
+  queuePairNumber?: number;
+  static names(): { [key: string]: string } {
+    return {
+      networkInterfaceTrafficMode: 'NetworkInterfaceTrafficMode',
+      networkInterfaceType: 'NetworkInterfaceType',
+      queuePairNumber: 'QueuePairNumber',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      networkInterfaceTrafficMode: 'string',
+      networkInterfaceType: 'string',
+      queuePairNumber: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeNodeGroupResponseBodySystemDisk extends $dara.Model {
   /**
    * @remarks
-   * The category of the cloud disk.
+   * The cloud disk category.
    * 
    * @example
    * system
@@ -14,15 +64,15 @@ export class DescribeNodeGroupResponseBodySystemDisk extends $dara.Model {
   /**
    * @remarks
    * Specifies whether the system cloud disk is encrypted. Valid values:
-   * - true: The system cloud disk is encrypted.
-   * - false: The system cloud disk is not encrypted.
+   * - true: The disk is encrypted.
+   * - false: The disk is not encrypted.
    * 
    * Default value: false.
    * 
    * 
-   * >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk. This ensures that the created cloud disk uses the key of the account that the image is shared with.</notice>
+   * >Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk is encrypted by using the key of the account that receives the shared image.
    * 
-   * > You cannot encrypt the system cloud disk when you create an instance in Hong Kong (China) Zone D or Singapore Zone A.
+   * > System cloud disk encryption during instance creation is not supported in China (Hong Kong) Zone D and Singapore Zone A.
    * 
    * @example
    * false
@@ -30,12 +80,12 @@ export class DescribeNodeGroupResponseBodySystemDisk extends $dara.Model {
   encrypted?: boolean;
   /**
    * @remarks
-   * The KMS key ID for the system cloud disk.
+   * The KMS key ID corresponding to the system cloud disk.
    * 
-   * If the Encrypted parameter is set to true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-   * - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
+   * If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+   * - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
    * - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
-   * - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+   * - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
    * - In other cases, the service key is used by default.
    * 
    * @example
@@ -62,10 +112,10 @@ export class DescribeNodeGroupResponseBodySystemDisk extends $dara.Model {
    *   - PL1: 20 to 2048.
    *   - PL2: 461 to 2048.
    *   - PL3: 1261 to 2048.
-   * - ESSD AutoPL cloud disk: 1 to 2048.
+   * - ESSD AutoPL: 1 to 2048.
    * - Other cloud disk types: 20 to 2048.
    * 
-   * Default value: max{20, the size of the image specified by the ImageId parameter}.
+   * Default value: the larger value between 20 and the size of the image specified by the ImageId parameter.
    * 
    * @example
    * 1024
@@ -111,7 +161,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   az?: string;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * i111987311754895199538
@@ -119,7 +169,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The name of the cluster.
+   * The cluster name.
    * 
    * @example
    * aliyun-basic-cluster
@@ -127,7 +177,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The creation time in ISO 8601 format.
+   * The creation time. The time is in ISO 8601 format.
    * 
    * @example
    * 2025-07-07T17:19:42.980000
@@ -143,7 +193,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   fileSystemMountEnabled?: boolean;
   /**
    * @remarks
-   * The ID of the image.
+   * The image ID.
    * 
    * @example
    * i190720111752146430748
@@ -188,6 +238,11 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   machineType?: string;
   /**
    * @remarks
+   * The network interface parameters.
+   */
+  networkInterface?: DescribeNodeGroupResponseBodyNetworkInterface[];
+  /**
+   * @remarks
    * The number of nodes.
    * 
    * @example
@@ -196,7 +251,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   nodeCount?: string;
   /**
    * @remarks
-   * The description of the node group.
+   * The node group description.
    * 
    * @example
    * lingjun alinux node group
@@ -204,7 +259,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   nodeGroupDescription?: string;
   /**
    * @remarks
-   * The ID of the node group.
+   * The node group ID.
    * 
    * @example
    * i120982301752461697971
@@ -212,7 +267,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The name of the node group.
+   * The node group name.
    * 
    * @example
    * test-ack
@@ -220,7 +275,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   nodeGroupName?: string;
   /**
    * @remarks
-   * The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created.
+   * The name of the RAM role for the node. You can call the ListRoles operation of the RAM API to query the RAM roles that you have created.
    * 
    * @example
    * xianwen-test-ram-role
@@ -241,7 +296,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   systemDisk?: DescribeNodeGroupResponseBodySystemDisk;
   /**
    * @remarks
-   * The update time in ISO 8601 format.
+   * The update time. The time is in ISO 8601 format.
    * 
    * @example
    * 2025-08-20T11:18:11.164000
@@ -259,7 +314,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   userData?: string;
   /**
    * @remarks
-   * Specifies whether GPU virtualization and partitioning are supported.
+   * Specifies whether GPU virtualization splitting is supported.
    * 
    * @example
    * False
@@ -277,6 +332,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
       keyPairName: 'KeyPairName',
       loginType: 'LoginType',
       machineType: 'MachineType',
+      networkInterface: 'NetworkInterface',
       nodeCount: 'NodeCount',
       nodeGroupDescription: 'NodeGroupDescription',
       nodeGroupId: 'NodeGroupId',
@@ -302,6 +358,7 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
       keyPairName: 'string',
       loginType: 'string',
       machineType: 'string',
+      networkInterface: { 'type': 'array', 'itemType': DescribeNodeGroupResponseBodyNetworkInterface },
       nodeCount: 'string',
       nodeGroupDescription: 'string',
       nodeGroupId: 'string',
@@ -316,6 +373,9 @@ export class DescribeNodeGroupResponseBody extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.networkInterface)) {
+      $dara.Model.validateArray(this.networkInterface);
+    }
     if(this.systemDisk && typeof (this.systemDisk as any).validate === 'function') {
       (this.systemDisk as any).validate();
     }
