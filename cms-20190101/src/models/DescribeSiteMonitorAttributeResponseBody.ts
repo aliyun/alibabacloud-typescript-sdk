@@ -1413,6 +1413,12 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   sse?: boolean;
   steps?: DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonSteps;
   /**
+   * @remarks
+   * Specifies whether page elements are allowed to fail to load. Valid values:
+   * 
+   * - `false`: Page elements are allowed to fail to load.
+   * - `true`: Page elements are not allowed to fail to load.
+   * 
    * @example
    * false
    */

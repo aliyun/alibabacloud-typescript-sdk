@@ -13,14 +13,14 @@ export class PutExporterRuleRequest extends $dara.Model {
   describe?: string;
   /**
    * @remarks
-   * The destination for data export.
+   * The destinations for data export.
    * 
    * This parameter is required.
    */
   dstNames?: string[];
   /**
    * @remarks
-   * The name of the metric. > For more information, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+   * The name of the metric. For more information, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
    * 
    * @example
    * CPUUtilization
@@ -28,7 +28,7 @@ export class PutExporterRuleRequest extends $dara.Model {
   metricName?: string;
   /**
    * @remarks
-   * The data namespace of the Alibaba Cloud service. For more information, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+   * The data namespace of the Alibaba Cloud service. For more information, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
    * 
    * @example
    * acs_ecs_dashboard
@@ -39,7 +39,7 @@ export class PutExporterRuleRequest extends $dara.Model {
    * @remarks
    * The name of the rule.
    * 
-   * > If the rule name is the same as an existing name, the rule is modified. Otherwise, a new rule is created.
+   * > If the specified rule name already exists, the existing rule is modified. Otherwise, a new rule is created.
    * 
    * @example
    * rule1_****
@@ -49,7 +49,7 @@ export class PutExporterRuleRequest extends $dara.Model {
    * @remarks
    * The time window for exporting data. Unit: seconds.
    * 
-   * > - To export data for multiple windows, separate the values with commas (,).
+   * > - To export data for multiple time windows, separate the values with commas (,).
    * - Data export for a time window of less than 60 seconds is not supported.
    * 
    * @example

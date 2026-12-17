@@ -253,6 +253,8 @@ export { DescribeMetricRuleTemplateListResponseBodyTemplatesTemplateApplyHistori
 export { DescribeMetricRuleTemplateListResponseBodyTemplatesTemplateApplyHistories } from './DescribeMetricRuleTemplateListResponseBody';
 export { DescribeMetricRuleTemplateListResponseBodyTemplatesTemplate } from './DescribeMetricRuleTemplateListResponseBody';
 export { DescribeMetricRuleTemplateListResponseBodyTemplates } from './DescribeMetricRuleTemplateListResponseBody';
+export { DescribeMetricUnitListResponseBodyResultDescription } from './DescribeMetricUnitListResponseBody';
+export { DescribeMetricUnitListResponseBodyResult } from './DescribeMetricUnitListResponseBody';
 export { DescribeMonitorGroupCategoriesResponseBodyMonitorGroupCategoriesMonitorGroupCategoryCategoryItem } from './DescribeMonitorGroupCategoriesResponseBody';
 export { DescribeMonitorGroupCategoriesResponseBodyMonitorGroupCategoriesMonitorGroupCategory } from './DescribeMonitorGroupCategoriesResponseBody';
 export { DescribeMonitorGroupCategoriesResponseBodyMonitorGroupCategories } from './DescribeMonitorGroupCategoriesResponseBody';
@@ -714,6 +716,9 @@ export { DescribeMetricRuleTemplateListResponse } from './DescribeMetricRuleTemp
 export { DescribeMetricTopRequest } from './DescribeMetricTopRequest';
 export { DescribeMetricTopResponseBody } from './DescribeMetricTopResponseBody';
 export { DescribeMetricTopResponse } from './DescribeMetricTopResponse';
+export { DescribeMetricUnitListRequest } from './DescribeMetricUnitListRequest';
+export { DescribeMetricUnitListResponseBody } from './DescribeMetricUnitListResponseBody';
+export { DescribeMetricUnitListResponse } from './DescribeMetricUnitListResponse';
 export { DescribeMonitorGroupCategoriesRequest } from './DescribeMonitorGroupCategoriesRequest';
 export { DescribeMonitorGroupCategoriesResponseBody } from './DescribeMonitorGroupCategoriesResponseBody';
 export { DescribeMonitorGroupCategoriesResponse } from './DescribeMonitorGroupCategoriesResponse';

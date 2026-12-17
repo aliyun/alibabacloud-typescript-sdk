@@ -33,8 +33,8 @@ export class DeleteMonitoringAgentProcessResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: Successful.
-   * - false: Failed.
+   * - true: The operation was successful.
+   * - false: The operation failed.
    * 
    * @example
    * true
