@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTranslationTaskResponseBodyDataConfig extends $dara.Model {
   /**
    * @remarks
-   * The security level.
+   * The confidentiality level. Valid values:
    * - public: Standard confidentiality.
    * 
    * @example
@@ -14,7 +14,7 @@ export class GetTranslationTaskResponseBodyDataConfig extends $dara.Model {
   securityLevel?: string;
   /**
    * @remarks
-   * The source file language.
+   * The source language of the file.
    * 
    * @example
    * zh
@@ -22,9 +22,9 @@ export class GetTranslationTaskResponseBodyDataConfig extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * The translation style. This parameter takes effect only when the translation file is a PPT file.
-   * - normal: Standard. The original information is fully preserved.
-   * - minimal: More concise information with a more visually appealing layout.
+   * The translation style. This setting takes effect only when the translated file is a PPT file. Valid values:
+   * - normal: Standard. Complete original information is preserved.
+   * - minimal: Minimalist. Information is more concise and the layout is more visually appealing.
    * 
    * @example
    * minimal
@@ -40,8 +40,8 @@ export class GetTranslationTaskResponseBodyDataConfig extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * The translation template.
-   * - common: General-purpose.
+   * The translation template. Valid values:
+   * - common: General.
    * 
    * @example
    * common
@@ -87,7 +87,7 @@ export class GetTranslationTaskResponseBodyDataExtractedTerms extends $dara.Mode
   sourceTerm?: string;
   /**
    * @remarks
-   * The translated term.
+   * The target term.
    * 
    * @example
    * dog
@@ -119,7 +119,31 @@ export class GetTranslationTaskResponseBodyDataExtractedTerms extends $dara.Mode
 export class GetTranslationTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The translation task ID of a previously submitted task. This parameter is passed in when resubmitting a translation task.
+   * The request ID of the agent platform for document body translation. This field is empty if the ID is not obtained. This ID is different from the RequestId of the current query.
+   * 
+   * @example
+   * mq-408cc8807278e81cdfab3940af825d03ecc33aa2d9d35d95f57bac406587
+   */
+  agentRequestId?: string;
+  /**
+   * @remarks
+   * The session ID of the agent used for document body translation. This field is empty if the ID is not obtained.
+   * 
+   * @example
+   * word-62199-1797410206185
+   */
+  agentSessionId?: string;
+  /**
+   * @remarks
+   * The trace ID of the agent platform for document body translation. This field is empty if the ID is not obtained.
+   * 
+   * @example
+   * cc8e9885-a08c-393a-b9cf-eea9a37a0f74
+   */
+  agentTraceId?: string;
+  /**
+   * @remarks
+   * The ID of the original translation task. This field is returned when a translation task is resubmitted.
    * 
    * @example
    * f9c35b0453b
@@ -132,7 +156,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   config?: GetTranslationTaskResponseBodyDataConfig;
   /**
    * @remarks
-   * The credits consumed by this task.
+   * The number of credits consumed by the task.
    * 
    * @example
    * 2.5510
@@ -148,7 +172,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   costTime?: number;
   /**
    * @remarks
-   * The error message when the task fails.
+   * The error message returned when the task fails.
    * 
    * @example
    * error
@@ -156,7 +180,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The estimated credits to be consumed.
+   * The estimated number of credits to be consumed.
    * 
    * @example
    * 2.5510
@@ -172,7 +196,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   estimatedTime?: number;
   /**
    * @remarks
-   * The terms used in this task.
+   * The terms used in the task.
    */
   extractedTerms?: GetTranslationTaskResponseBodyDataExtractedTerms[];
   /**
@@ -185,7 +209,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   fileFormat?: string;
   /**
    * @remarks
-   * The file name.
+   * The name of the file.
    * 
    * @example
    * translated_a_file.pptx
@@ -193,7 +217,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The task completion time, expressed as a 13-digit timestamp.
+   * The time when the task was completed. The value is a 13-digit timestamp.
    * 
    * @example
    * 1774147442
@@ -201,7 +225,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   finishedAt?: string;
   /**
    * @remarks
-   * The languages that support font modification and the corresponding font lists. The key of the map identifies the language type. Currently supported languages include English, French, Indonesian, and Japanese.
+   * The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.
    * 
    * @example
    * {
@@ -235,7 +259,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   fonts?: { [key: string]: string[] };
   /**
    * @remarks
-   * The organization ID.
+   * The ID of the organization to which the task belongs.
    * 
    * @example
    * org_e5b74*****9c94209
@@ -243,7 +267,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   orgId?: string;
   /**
    * @remarks
-   * The source file address.
+   * The URL of the source file.
    * 
    * @example
    * translated_a_file.pptx
@@ -259,7 +283,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   pageCount?: number;
   /**
    * @remarks
-   * The progress, expressed as a percentage number.
+   * The progress of the task, represented as a percentage.
    * 
    * @example
    * 90
@@ -267,7 +291,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   progress?: number;
   /**
    * @remarks
-   * The task status.
+   * The status of the task.
    * 
    * @example
    * PROCESSING
@@ -275,7 +299,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The translation task ID.
+   * The ID of the translation task.
    * 
    * @example
    * f9c35b0453b
@@ -283,9 +307,8 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The task type.
-   * 
-   * - DOCUMENT: Document type.
+   * The type of the task. Valid values:
+   * - DOCUMENT: Document.
    * 
    * @example
    * DOCUMENT
@@ -301,7 +324,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   wordCount?: number;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the workspace to which the task belongs.
    * 
    * @example
    * c2b898f******c985c
@@ -309,6 +332,9 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   workSpaceId?: string;
   static names(): { [key: string]: string } {
     return {
+      agentRequestId: 'AgentRequestId',
+      agentSessionId: 'AgentSessionId',
+      agentTraceId: 'AgentTraceId',
       baseTaskId: 'BaseTaskId',
       config: 'Config',
       costCredits: 'CostCredits',
@@ -335,6 +361,9 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      agentRequestId: 'string',
+      agentSessionId: 'string',
+      agentTraceId: 'string',
       baseTaskId: 'string',
       config: GetTranslationTaskResponseBodyDataConfig,
       costCredits: 'number',

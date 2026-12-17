@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetTranslationTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The API key that identifies a member accounts identity. You can obtain it from the RuiYiBao console.
+   * The API key that represents the identity of member accounts. You can obtain the API key from the Ruiyibao console.
    * 
    * @example
-   * ***
+   * sk-0123456789ab****0123456789abcdef
    */
   APIKey?: string;
   /**
    * @remarks
-   * The translation task ID, which is the TaskId obtained from UploadTranslationFile.
+   * The ID of the translation task. This ID is returned by the UploadTranslationFile operation.
    * 
    * This parameter is required.
    * 
