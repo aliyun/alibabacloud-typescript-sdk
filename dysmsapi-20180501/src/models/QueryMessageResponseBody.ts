@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryMessageResponseBodyNumberDetail extends $dara.Model {
   /**
    * @remarks
-   * The carrier that owns the mobile phone number.
+   * The carrier network to which the number belongs.
    * 
    * @example
    * CMI
@@ -15,7 +15,7 @@ export class QueryMessageResponseBodyNumberDetail extends $dara.Model {
   carrier?: string;
   /**
    * @remarks
-   * The country to which the mobile phone number belongs.
+   * The country to which the number belongs.
    * 
    * @example
    * China
@@ -23,7 +23,7 @@ export class QueryMessageResponseBodyNumberDetail extends $dara.Model {
   country?: string;
   /**
    * @remarks
-   * The region to which the mobile phone number belongs.
+   * The region to which the number belongs.
    * 
    * @example
    * HongKong
@@ -57,7 +57,7 @@ export class QueryMessageResponseBodyNumberDetail extends $dara.Model {
 export class QueryMessageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the message.
+   * The delivery status code of the SMS message.
    * 
    * @example
    * DELIVERED
@@ -65,7 +65,7 @@ export class QueryMessageResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The description of the SMS delivery status code.
    * 
    * @example
    * success
@@ -73,7 +73,7 @@ export class QueryMessageResponseBody extends $dara.Model {
   errorDescription?: string;
   /**
    * @remarks
-   * The content of the message.
+   * The content of the SMS message.
    * 
    * @example
    * Hello!
@@ -81,7 +81,7 @@ export class QueryMessageResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the message.
+   * The message ID.
    * 
    * @example
    * 1008030xxx3003
@@ -89,12 +89,12 @@ export class QueryMessageResponseBody extends $dara.Model {
   messageId?: string;
   /**
    * @remarks
-   * The details about the mobile phone number.
+   * The number details.
    */
   numberDetail?: QueryMessageResponseBodyNumberDetail;
   /**
    * @remarks
-   * The time when the delivery receipt was received from the carrier.
+   * The time when the carrier receipt is received for the sent SMS message.
    * 
    * @example
    * Mon, 24 Dec 2018 16:58:22 +0800
@@ -102,7 +102,7 @@ export class QueryMessageResponseBody extends $dara.Model {
   receiveDate?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * F655A8D5-B967-440B-8683-DAD6FF8D28D0
@@ -110,7 +110,7 @@ export class QueryMessageResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status code of the delivery request.
+   * The submission status of the SMS message.
    * 
    * @example
    * OK
@@ -118,7 +118,7 @@ export class QueryMessageResponseBody extends $dara.Model {
   responseCode?: string;
   /**
    * @remarks
-   * The description of the delivery request status.
+   * The detailed description of the SMS submission status.
    * 
    * @example
    * The SMS Send Request was accepted
@@ -126,7 +126,7 @@ export class QueryMessageResponseBody extends $dara.Model {
   responseDescription?: string;
   /**
    * @remarks
-   * The time when the message was sent to the carrier.
+   * The time when the SMS message is forwarded to the carrier.
    * 
    * @example
    * Mon, 24 Dec 2018 16:58:22 +0800
@@ -134,11 +134,10 @@ export class QueryMessageResponseBody extends $dara.Model {
   sendDate?: string;
   /**
    * @remarks
-   * The delivery status of the message.
-   * 
-   * *   1: The message was sent.
-   * *   2: The message failed to be sent.
-   * *   3: The message is being sent.
+   * The delivery status of the SMS message. Valid values:
+   * - 1: Delivered.
+   * - 2: Delivery failed. 
+   * - 3: Delivering.
    * 
    * @example
    * 1
@@ -146,7 +145,7 @@ export class QueryMessageResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The mobile phone number to which the message was sent.
+   * The recipient number.
    * 
    * @example
    * 6581xxx810

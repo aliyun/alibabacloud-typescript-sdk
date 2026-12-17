@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryMessageRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the message.
+   * The message ID.
    * 
    * This parameter is required.
    * 

@@ -13,7 +13,7 @@ export class ConversionDataResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Status code. Returning OK means the request was successful. For other error codes, please refer to the [Error codes](https://help.aliyun.com/document_detail/180674.html) list.
+   * The status code. A value of OK indicates that the request is successful. For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/doc-detail/180674.html).
    * 
    * @example
    * OK

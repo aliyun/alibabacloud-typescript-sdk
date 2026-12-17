@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SendMessageToGlobeRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the channel.
+   * The channel ID.
    * 
    * @example
    * 3790
@@ -13,7 +13,7 @@ export class SendMessageToGlobeRequest extends $dara.Model {
   channelId?: string;
   /**
    * @remarks
-   * The mobile phone number of the sender. You can also specify a sender ID. The sender ID can contain both letters and digits. If it does, the ID must be between 1 to 11 characters in length. If the sender ID contains only digits, it must be 1 to 15 characters in length.
+   * The sender ID. Sender IDs are supported and can contain only digits and letters. A sender ID that contains letters can be up to 11 characters in length, and a sender ID that contains only digits can be up to 15 characters in length.
    * 
    * @example
    * Alicloud321
@@ -21,7 +21,7 @@ export class SendMessageToGlobeRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The content of the message.
+   * The content of the text message.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class SendMessageToGlobeRequest extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the messaging campaign. It must be 1 to 255 characters in length. The ID is the value of the TaskId field in the delivery receipt of the message.
+   * The task ID. The ID can be up to 255 characters in length. You can obtain the task ID from the TaskId field in the text message receipt.
    * 
    * @example
    * 123****789
@@ -39,11 +39,11 @@ export class SendMessageToGlobeRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The mobile phone number to which the message is sent. You must add the dialing code to the beginning of the mobile phone number. Example: 8521245567\\*\\*\\*\\*.
+   * The recipient phone number. Format: `Country code+Phone number`. Example: 8521245567\*\*\*\*.
    * 
-   * For more information, see [Dialing codes](https://www.alibabacloud.com/help/en/sms/product-overview/dialing-codes?spm=a2c63.p38356.0.0.48b940a1PFYRMz).
+   * For more information about country codes, see [Dialing codes](https://www.alibabacloud.com/help/zh/short-message-service/latest/dialing-codes).
    * 
-   * >  You cannot call the SendMessageToGlobe operation to send messages to the Chinese mainland.
+   * > The SendMessageToGlobe operation does not support sending text messages to the Chinese mainland.
    * 
    * This parameter is required.
    * 
@@ -51,10 +51,20 @@ export class SendMessageToGlobeRequest extends $dara.Model {
    * 8521245567****
    */
   to?: string;
+  /**
+   * @remarks
+   * The message type. Valid values:
+   * - OTP: verification code message.
+   * - NOTIFY: notification message.
+   * - MKT: promotional message.
+   * 
+   * @example
+   * NOTIFY
+   */
   type?: string;
   /**
    * @remarks
-   * The validity period of the message. Unit: seconds.
+   * The validity period of the text message. Unit: seconds.
    * 
    * @example
    * 600

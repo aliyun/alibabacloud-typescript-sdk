@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SendMessageToGlobeResponseBodyNumberDetail extends $dara.Model {
   /**
    * @remarks
-   * The carrier that owns the mobile phone number.
+   * The carrier network to which the phone number belongs.
    * 
    * @example
    * CMI
@@ -13,7 +13,7 @@ export class SendMessageToGlobeResponseBodyNumberDetail extends $dara.Model {
   carrier?: string;
   /**
    * @remarks
-   * The country to which the mobile phone number belongs.
+   * The country to which the phone number belongs.
    * 
    * @example
    * China
@@ -21,7 +21,7 @@ export class SendMessageToGlobeResponseBodyNumberDetail extends $dara.Model {
   country?: string;
   /**
    * @remarks
-   * The region to which the mobile phone number belongs.
+   * The region to which the phone number belongs.
    * 
    * @example
    * HongKong
@@ -55,7 +55,7 @@ export class SendMessageToGlobeResponseBodyNumberDetail extends $dara.Model {
 export class SendMessageToGlobeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The sender ID returned.
+   * The sender ID. The value is the sender ID that you specified in the request.
    * 
    * @example
    * Alicloud321
@@ -63,7 +63,7 @@ export class SendMessageToGlobeResponseBody extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The ID of the message.
+   * The message ID.
    * 
    * @example
    * 1008030300****
@@ -71,12 +71,12 @@ export class SendMessageToGlobeResponseBody extends $dara.Model {
   messageId?: string;
   /**
    * @remarks
-   * The details about the mobile phone number of the recipient.
+   * The details of the phone number.
    */
   numberDetail?: SendMessageToGlobeResponseBodyNumberDetail;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * F655A8D5-B967-440B-8683-DAD6FF8DE990
@@ -84,7 +84,7 @@ export class SendMessageToGlobeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status code of the delivery request.
+   * The submit status code of the text message.
    * 
    * @example
    * OK
@@ -92,7 +92,7 @@ export class SendMessageToGlobeResponseBody extends $dara.Model {
   responseCode?: string;
   /**
    * @remarks
-   * The description of the delivery request status.
+   * The description of the submit status code.
    * 
    * @example
    * The SMS Send Request was accepted
@@ -100,7 +100,7 @@ export class SendMessageToGlobeResponseBody extends $dara.Model {
   responseDescription?: string;
   /**
    * @remarks
-   * The number of messages that incurred fees.
+   * The number of billed message segments.
    * 
    * @example
    * 1
@@ -108,7 +108,7 @@ export class SendMessageToGlobeResponseBody extends $dara.Model {
   segments?: string;
   /**
    * @remarks
-   * The mobile phone number to which the message was sent.
+   * The recipient phone number.
    * 
    * @example
    * 1380000****

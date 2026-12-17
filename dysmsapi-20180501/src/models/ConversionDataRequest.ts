@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class ConversionDataRequest extends $dara.Model {
   /**
    * @remarks
-   * Conversion rate monitoring return value.
-   * 
-   * >  The value of this parameter is of type double, and the value is between [0,1].
+   * The reported value for conversion rate monitoring.
+   * > The value must be of the double type and fall within the range of [0, 1].
    * 
    * This parameter is required.
    * 
@@ -17,9 +16,9 @@ export class ConversionDataRequest extends $dara.Model {
   conversionRate?: string;
   /**
    * @remarks
-   * Timestamp of the conversion rate observation should be a Unix timestamp, a millisecond-level long integer.
+   * The time when the conversion rate is observed. The value must be a UNIX timestamp in milliseconds.
    * 
-   * >  If this field is not specified: the current timestamp is the default.
+   * > If this parameter is not specified, the current timestamp is used by default.
    * 
    * @example
    * 1349055900000

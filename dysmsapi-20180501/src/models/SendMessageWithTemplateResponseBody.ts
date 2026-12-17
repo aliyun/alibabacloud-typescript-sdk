@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SendMessageWithTemplateResponseBodyNumberDetail extends $dara.Model {
   /**
    * @remarks
-   * The carrier that owns the mobile phone number.
+   * The carrier network to which the phone number belongs.
    * 
    * @example
    * China Mobile
@@ -13,7 +13,7 @@ export class SendMessageWithTemplateResponseBodyNumberDetail extends $dara.Model
   carrier?: string;
   /**
    * @remarks
-   * The country to which the mobile phone number belongs.
+   * The country to which the phone number belongs.
    * 
    * @example
    * China
@@ -21,7 +21,7 @@ export class SendMessageWithTemplateResponseBodyNumberDetail extends $dara.Model
   country?: string;
   /**
    * @remarks
-   * The region to which the mobile phone number belongs.
+   * The region to which the phone number belongs.
    * 
    * @example
    * Nanjing, Jiangsu
@@ -55,7 +55,7 @@ export class SendMessageWithTemplateResponseBodyNumberDetail extends $dara.Model
 export class SendMessageWithTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the message.
+   * The message ID.
    * 
    * @example
    * 1**************3
@@ -63,12 +63,12 @@ export class SendMessageWithTemplateResponseBody extends $dara.Model {
   messageId?: string;
   /**
    * @remarks
-   * The details about the mobile phone number of the recipient.
+   * The details of the phone number.
    */
   numberDetail?: SendMessageWithTemplateResponseBodyNumberDetail;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * F655A8D5-B967-440B-8683-DAD6FF8D23D6
@@ -76,7 +76,7 @@ export class SendMessageWithTemplateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status code of the delivery request.
+   * The submission status of the text message.
    * 
    * @example
    * OK
@@ -84,7 +84,7 @@ export class SendMessageWithTemplateResponseBody extends $dara.Model {
   responseCode?: string;
   /**
    * @remarks
-   * The description of the delivery request status.
+   * The detailed description of the text message submission status.
    * 
    * @example
    * The SMS Send Request was accepted
@@ -92,7 +92,7 @@ export class SendMessageWithTemplateResponseBody extends $dara.Model {
   responseDescription?: string;
   /**
    * @remarks
-   * The number of messages that incurred fees.
+   * The number of billed text message segments.
    * 
    * @example
    * 1
@@ -100,7 +100,7 @@ export class SendMessageWithTemplateResponseBody extends $dara.Model {
   segments?: string;
   /**
    * @remarks
-   * The mobile phone number to which the message was sent. The dialing code was added to the beginning of the mobile phone number. Example: 861503871\\*\\*\\*\\*.
+   * The phone number of the recipient. Format: country code + phone number. Example: 861503871\*\*\*\*.
    * 
    * @example
    * 861503871****

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchSendMessageToGlobeRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the delivery channel.
+   * The ID of the text message channel.
    * 
    * @example
    * sms-djnfjn344
@@ -13,7 +13,7 @@ export class BatchSendMessageToGlobeRequest extends $dara.Model {
   channelId?: string;
   /**
    * @remarks
-   * The mobile phone number of the sender. You can specify the sender ID when you call the API operation. The sender ID can contain only digits and letters. If the sender ID contains letters, it can be a maximum of 11 characters in length. If the sender ID contains only digits, it can be a maximum of 15 characters in length.
+   * The sender ID. Sender IDs are supported and can contain only digits and letters. A sender ID that contains letters can be up to 11 characters in length, and a sender ID that contains only digits can be up to 15 characters in length.
    * 
    * @example
    * Alicloud321
@@ -21,17 +21,17 @@ export class BatchSendMessageToGlobeRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The content of the message.
+   * The message content.
    * 
    * This parameter is required.
    * 
    * @example
-   * [\\"message to 931520581****\\",\\"message to 931530581****\\",\\"message to 931540581****\\",\\"message to 931550581****\\"]
+   * [\"message to 931520581****\",\"message to 931530581****\",\"message to 931540581****\",\"message to 931550581****\"]
    */
   message?: string;
   /**
    * @remarks
-   * The ID of the messaging campaign. It must be 1 to 255 characters in length. The ID is the value of the TaskId field in the delivery receipt of the message.
+   * The task ID. The value can be up to 255 characters in length. You can obtain the task ID from the TaskId field in the text message receipt.
    * 
    * @example
    * 123789****
@@ -39,22 +39,23 @@ export class BatchSendMessageToGlobeRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The mobile phone number of the recipient. You must add the dialing code to the beginning of each mobile phone number.
+   * The recipient number. The number format is: country code + phone number.
    * 
-   * For more information, see [Dialing codes](https://help.aliyun.com/document_detail/158400.html).
+   * For more information about country codes, see [Dialing codes](https://www.alibabacloud.com/help/zh/short-message-service/latest/dialing-codes).
    * 
    * This parameter is required.
    * 
    * @example
-   * [\\"931520581****\\",\\"931530581****\\",\\"931540581****\\",\\"931550581****\\"]
+   * [\"931520581****\",\"931530581****\",\"931540581****\",\"931550581****\"]
    */
   to?: string;
   /**
    * @remarks
-   * The type of the message. Valid values:
+   * The message type. Valid values:
    * 
-   * *   **NOTIFY**: notification
-   * *   **MKT**: promotional message
+   * - **NOTIFY**: notification message.
+   * 
+   * - **MKT**: promotional message.
    * 
    * @example
    * NOTIFY
@@ -62,7 +63,7 @@ export class BatchSendMessageToGlobeRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The validity period of the message. Unit: seconds.
+   * The validity period of the text message. Unit: seconds.
    * 
    * @example
    * 600

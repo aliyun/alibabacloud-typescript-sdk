@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchSendMessageToGlobeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of the mobile phone numbers that failed to receive the messages.
+   * The list of numbers to which the text messages failed to be sent.
    * 
    * @example
    * ["931520581****","931530581****"]
@@ -13,7 +13,7 @@ export class BatchSendMessageToGlobeResponseBody extends $dara.Model {
   failedList?: string;
   /**
    * @remarks
-   * The sender ID that was returned. The API operation returns the sender ID that you have specified in the request parameters.
+   * The sender ID. The value is the sender ID that you specified in the request.
    * 
    * @example
    * Alicloud321
@@ -21,7 +21,7 @@ export class BatchSendMessageToGlobeResponseBody extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The ID of the sent message.
+   * The IDs of the messages that were successfully sent.
    * 
    * @example
    * ["123****","124****"]
@@ -29,7 +29,7 @@ export class BatchSendMessageToGlobeResponseBody extends $dara.Model {
   messageIdList?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * F655A8D5-B967-440B-8683-DAD6FF8D28D3
@@ -37,7 +37,7 @@ export class BatchSendMessageToGlobeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The HTTP status code. If OK is returned, the request is successful. For more information, see [Error codes](https://help.aliyun.com/document_detail/180674.html).
+   * The response code. A value of OK indicates that the request is successful. For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/short-message-service/latest/error-codes).
    * 
    * @example
    * OK
@@ -45,7 +45,7 @@ export class BatchSendMessageToGlobeResponseBody extends $dara.Model {
   responseCode?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The description of the response code.
    * 
    * @example
    * The SMS Send Request was accepted
@@ -53,7 +53,7 @@ export class BatchSendMessageToGlobeResponseBody extends $dara.Model {
   responseDescription?: string;
   /**
    * @remarks
-   * The number of sent messages.
+   * The number of text messages that were successfully sent.
    * 
    * @example
    * 2
