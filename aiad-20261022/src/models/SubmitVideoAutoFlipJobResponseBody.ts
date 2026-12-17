@@ -5,24 +5,27 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitVideoAutoFlipJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 已受理的任务 ID。返回 ID 不代表处理完成，请通过 Get/List 查询结果。
+   * The ID of the accepted job. A returned ID does not indicate that processing is complete. Query the result by using the Get or List operation.
    * 
    * This parameter is required.
    * 
    * @example
-   * vaf_4e1aa349c07c417fa307a8d0792ea6ee
+   * vaf_1e513a549c2e45d1abfd1c1493f524a0
    */
   jobId?: string;
   /**
    * @remarks
-   * 本次请求 ID，由平台生成并由后端回填。
+   * The ID of the request.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * 88DA9D85-2BEE-57D2-896D-3D201B4F34DC
    */
   requestId?: string;
   /**
    * @remarks
-   * 成功响应固定为 true
+   * Indicates whether the request is successful. The value is true if the request is successful.
    * 
    * This parameter is required.
    */

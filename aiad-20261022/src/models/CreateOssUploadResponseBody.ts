@@ -5,66 +5,99 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOssUploadResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 本次上传专用 STS 临时 AccessKeyId；不得记录到日志。
+   * The temporary AccessKey ID for this upload.
+   * 
+   * @example
+   * STS.ABC1****9XYZ
    */
   accessKeyId?: string;
   /**
    * @remarks
-   * 本次上传专用 STS 临时密钥；不得持久化或记录到日志。
+   * The temporary AccessKey secret for this upload.
+   * 
+   * @example
+   * a6Ft****s8Qp
    */
   accessKeySecret?: string;
   /**
    * @remarks
-   * 本次上传目标 Bucket；调用方使用签发结果，不自行指定。
+   * The destination bucket for this upload.
+   * 
+   * @example
+   * creative-assets-7c82a9
    */
   bucket?: string;
   /**
    * @remarks
-   * 本次上传目标 OSS Endpoint。
+   * The destination OSS endpoint for this upload.
+   * 
+   * @example
+   * https://oss-cn-shanghai.aliyuncs.com
    */
   endpoint?: string;
   /**
    * @remarks
-   * 临时上传凭证过期时间。
+   * The expiration time of the temporary upload credential.
+   * 
+   * @example
+   * 2030-01-07T04:00:00Z
    */
   expiration?: string;
   /**
    * @remarks
-   * 本次上传目标对象键。
+   * The destination object key for this upload.
+   * 
+   * @example
+   * assets/2030/01/07/08/image/d493ec9b612371f1b3e6bb9d5492a201.png
    */
   objectKey?: string;
   /**
    * @remarks
-   * 预览临时地址，可能为空。
+   * The temporary URL for preview. This value may be empty.
+   * 
+   * @example
+   * https://cdn.example.com/assets/2030/01/07/08/image/d493ec9b612371f1b3e6bb9d5492a201.png
    */
   previewUrl?: string;
   /**
    * @remarks
-   * 临时凭证附带的区域，可能为空。
+   * The region associated with the temporary credentials. This value may be empty.
+   * 
+   * @example
+   * cn-shanghai
    */
   region?: string;
   /**
    * @remarks
-   * 本次请求标识。
+   * The ID of the request.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * C7B3E87C-586C-5EB7-AEA8-5A5DFFD7F359
    */
   requestId?: string;
   /**
    * @remarks
-   * 本次上传专用 STS SecurityToken。
+   * The security token that is used together with the temporary access key.
+   * 
+   * @example
+   * CAIS****9w==
    */
   securityToken?: string;
   /**
    * @remarks
-   * POP 成功响应固定为 true；由 PopResponseAdvice 在 DTO 外补充。
+   * Indicates whether the request was successful. The value is true if the request is successful.
    * 
    * This parameter is required.
    */
   success?: boolean;
   /**
    * @remarks
-   * 上传记录业务句柄；值是服务端返回的字符串，不是自增主键。
+   * The ID of the upload record. You can use this ID to confirm the upload or reference the file.
+   * 
+   * @example
+   * upl_5811457b1f3949239c7183159b67a2ec
    */
   uploadRecordId?: string;
   static names(): { [key: string]: string } {
