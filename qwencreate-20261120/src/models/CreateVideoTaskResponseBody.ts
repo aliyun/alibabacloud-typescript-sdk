@@ -13,7 +13,7 @@ export class CreateVideoTaskResponseBodyData extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The task end time in ISO 8601 format with the time zone offset, such as `2026-11-20T20:01:00+08:00`. This parameter can be empty if the task has not ended.
+   * The task end time in ISO 8601 format with the time zone offset, such as 2026-11-20T20:01:00+08:00. This parameter is empty if the task has not ended.
    * 
    * @example
    * 2026-11-20T20:01:00+08:00
@@ -29,7 +29,7 @@ export class CreateVideoTaskResponseBodyData extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The task submission time in ISO 8601 format with the UTC+8 time zone offset, such as `2026-11-19T00:00:00+08:00`.
+   * The task submission time in ISO 8601 format with the UTC+8 time zone offset, such as 2026-11-19T00:00:00+08:00.
    * 
    * @example
    * 2026-11-19T00:00:00+08:00
@@ -37,7 +37,7 @@ export class CreateVideoTaskResponseBodyData extends $dara.Model {
   submitTime?: string;
   /**
    * @remarks
-   * The task ID. When calling GetGenerationTask, pass this value as taskId to query the task progress and generation results.
+   * The task ID. When you call GetGenerationTask, pass this value as taskId to query the task progress and generation results.
    * 
    * @example
    * tsk_8a7247f39b2c4d80a6e51c70fd93b142
@@ -45,7 +45,7 @@ export class CreateVideoTaskResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The task status. Valid values: `PENDING` for waiting to be processed, `RUNNING` for processing, `SUCCEEDED` for success, `FAILED` for failure, and `CANCELED` for canceled.
+   * The task status. Valid values: PENDING (waiting to be processed), RUNNING (being processed), SUCCEEDED (successful), FAILED (failed), and CANCELED (canceled).
    * 
    * @example
    * FAILED
@@ -53,7 +53,7 @@ export class CreateVideoTaskResponseBodyData extends $dara.Model {
   taskStatus?: string;
   /**
    * @remarks
-   * The task type. For video generation tasks created by this operation, the value is `VIDEO_GENERATION`.
+   * The task type. For video generation tasks created by this operation, the value is VIDEO_GENERATION.
    * 
    * @example
    * VIDEO_GENERATION
@@ -95,7 +95,7 @@ export class CreateVideoTaskResponseBodyData extends $dara.Model {
 export class CreateVideoTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code of the request processing. `OK` indicates that the call is successful, and the task progress is subject to data.taskStatus. If the call fails, the corresponding error code is returned.
+   * The result code of the request. A value of OK indicates that the call is successful, and the task progress is subject to data.taskStatus. If the call fails, the corresponding error code is returned.
    * 
    * @example
    * OK
@@ -103,12 +103,12 @@ export class CreateVideoTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The video generation task information, including the task ID, task type, current status, and submission time. The value is `null` if the call fails.
+   * The video generation task information, including the task ID, task type, current status, and submission time. The value is null if the call fails.
    */
   data?: CreateVideoTaskResponseBodyData;
   /**
    * @remarks
-   * The result description of the API call. The value is `SUCCESS` if the call is successful, or the cause of failure if the call fails.
+   * The result description of the API call. The value is SUCCESS if the call is successful, or the cause of the failure if the call fails.
    * 
    * @example
    * SUCCESS
@@ -116,7 +116,7 @@ export class CreateVideoTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID of the API call. Provide this value when troubleshooting call issues. To query the task progress, use data.taskId.
+   * The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.
    * 
    * @example
    * demo-request-001
