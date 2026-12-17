@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAppDatabaseRecordResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The record returned by this operation. The fields depend on the target table.
+   * The record returned by the operation. The fields depend on the target table.
    * 
    * @example
    * {"id":"c45ac3e8-e885-4b8f-91c9-b5b9a3103c21","title":"Recycled paper bag","slug":"paper-bag","status":"draft","revision":3}
@@ -38,7 +38,7 @@ export class GetAppDatabaseRecordResponseBodyData extends $dara.Model {
 export class GetAppDatabaseRecordResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned when the request fails.
+   * The error code returned if the request fails.
    * 
    * @example
    * SITE_ACCESS_DENIED
@@ -51,7 +51,7 @@ export class GetAppDatabaseRecordResponseBody extends $dara.Model {
   data?: GetAppDatabaseRecordResponseBodyData;
   /**
    * @remarks
-   * The error message returned when the request fails.
+   * The error message returned if the request fails.
    * 
    * @example
    * No permissions to access the target site
@@ -59,7 +59,7 @@ export class GetAppDatabaseRecordResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used for troubleshooting.
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
@@ -67,7 +67,7 @@ export class GetAppDatabaseRecordResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.
+   * Indicates whether the request was successful. For batch operations, also check the processing result of each record.
    * 
    * @example
    * true

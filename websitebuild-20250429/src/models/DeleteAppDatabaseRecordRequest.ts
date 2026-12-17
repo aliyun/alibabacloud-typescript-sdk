@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteAppDatabaseRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The business ID of the target site. Use a site that the current account has permissions to manage and that has standard CMS initialized.
+   * The business ID of the target site. Use a site that the current account has permissions to manage and that has been initialized with the standard CMS.
    * 
    * @example
    * WS20261215090000000001
@@ -13,7 +13,7 @@ export class DeleteAppDatabaseRecordRequest extends $dara.Model {
   bizId?: string;
   /**
    * @remarks
-   * Specifies whether to check reference relationships. This check is mandatory when deleting categories or single pages, and false is not allowed.
+   * Specifies whether to check reference relationships. This parameter must be set to true when you delete categories or single pages.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class DeleteAppDatabaseRecordRequest extends $dara.Model {
   checkReferences?: boolean;
   /**
    * @remarks
-   * Required when modifying a record with a version number. Use the revision returned when reading the record. If a version conflict occurs, re-read the record first.
+   * Required when modifying a record that has a version number. Use the revision returned when you read the record. If a version conflict occurs, re-read the record first.
    * 
    * @example
    * 2
@@ -37,7 +37,7 @@ export class DeleteAppDatabaseRecordRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents products.
+   * The name of the site content table. Use lowercase table names. The valid values depend on the operation. For example, products represents commodities.
    * 
    * @example
    * products

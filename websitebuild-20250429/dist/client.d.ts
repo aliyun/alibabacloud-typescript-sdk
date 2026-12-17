@@ -653,7 +653,7 @@ export default class Client extends OpenApi {
      */
     createRbacRole(request: $_model.CreateRbacRoleRequest): Promise<$_model.CreateRbacRoleResponse>;
     /**
-     * Soft deletes a site content record.
+     * Soft deletes site content records.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -661,7 +661,7 @@ export default class Client extends OpenApi {
      */
     deleteAppDatabaseRecordWithOptions(request: $_model.DeleteAppDatabaseRecordRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteAppDatabaseRecordResponse>;
     /**
-     * Soft deletes a site content record.
+     * Soft deletes site content records.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      * @returns DeleteAppDatabaseRecordResponse
@@ -992,7 +992,7 @@ export default class Client extends OpenApi {
      */
     exportRbacConfig(request: $_model.ExportRbacConfigRequest): Promise<$_model.ExportRbacConfigResponse>;
     /**
-     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     * Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.
      *
      * @param request - GenerateAppInstanceShareUrlForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1000,7 +1000,7 @@ export default class Client extends OpenApi {
      */
     generateAppInstanceShareUrlForPartnerWithOptions(request: $_model.GenerateAppInstanceShareUrlForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GenerateAppInstanceShareUrlForPartnerResponse>;
     /**
-     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     * Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.
      *
      * @param request - GenerateAppInstanceShareUrlForPartnerRequest
      * @returns GenerateAppInstanceShareUrlForPartnerResponse
@@ -3393,7 +3393,7 @@ export default class Client extends OpenApi {
      */
     rollbackAppPluginVersion(request: $_model.RollbackAppPluginVersionRequest): Promise<$_model.RollbackAppPluginVersionResponse>;
     /**
-     * Atomically saves a site product, its category associations, and SKUs.
+     * Atomically saves products, category associations, and SKUs for a site.
      *
      * @param tmpReq - SaveAppProductAtomicRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3401,7 +3401,7 @@ export default class Client extends OpenApi {
      */
     saveAppProductAtomicWithOptions(tmpReq: $_model.SaveAppProductAtomicRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SaveAppProductAtomicResponse>;
     /**
-     * Atomically saves a site product, its category associations, and SKUs.
+     * Atomically saves products, category associations, and SKUs for a site.
      *
      * @param request - SaveAppProductAtomicRequest
      * @returns SaveAppProductAtomicResponse
@@ -3741,7 +3741,7 @@ export default class Client extends OpenApi {
      */
     updateAppCode(request: $_model.UpdateAppCodeRequest): Promise<$_model.UpdateAppCodeResponse>;
     /**
-     * Updates a site content record.
+     * Updates site content.
      *
      * @param tmpReq - UpdateAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3749,7 +3749,7 @@ export default class Client extends OpenApi {
      */
     updateAppDatabaseRecordWithOptions(tmpReq: $_model.UpdateAppDatabaseRecordRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAppDatabaseRecordResponse>;
     /**
-     * Updates a site content record.
+     * Updates site content.
      *
      * @param request - UpdateAppDatabaseRecordRequest
      * @returns UpdateAppDatabaseRecordResponse

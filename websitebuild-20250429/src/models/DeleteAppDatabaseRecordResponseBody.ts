@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteAppDatabaseRecordResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the record was already soft deleted before the request. Repeated deletions do not update the version or deletion time.
+   * Indicates whether the record was already soft-deleted before the request. Repeated deletions do not update the version or deletion time.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class DeleteAppDatabaseRecordResponseBodyData extends $dara.Model {
   alreadyDeleted?: boolean;
   /**
    * @remarks
-   * Indicates whether a soft delete was performed in this request.
+   * Indicates whether the soft delete operation is performed in the current request.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class DeleteAppDatabaseRecordResponseBodyData extends $dara.Model {
   deleted?: boolean;
   /**
    * @remarks
-   * The time when the record was first soft deleted.
+   * The time when the record was first soft-deleted.
    * 
    * @example
    * 2026-12-15T08:30:20Z
@@ -37,7 +37,7 @@ export class DeleteAppDatabaseRecordResponseBodyData extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The record version number after the operation is completed, which can be used for the next version check.
+   * The version number of the record after the operation is completed. You can use this version number for the next version check.
    * 
    * @example
    * 3
@@ -96,7 +96,7 @@ export class DeleteAppDatabaseRecordResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used for troubleshooting.
+   * The unique identifier of the request. You can use this ID for troubleshooting.
    * 
    * @example
    * 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
@@ -104,7 +104,7 @@ export class DeleteAppDatabaseRecordResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.
+   * Indicates whether the request is successful. For batch operations, also check the processing result of each record.
    * 
    * @example
    * true

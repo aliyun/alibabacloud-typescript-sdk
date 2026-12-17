@@ -13,12 +13,12 @@ export class QueryAppDatabaseRecordsResponseBodyData extends $dara.Model {
   hasMore?: boolean;
   /**
    * @remarks
-   * The list of records on the current page. An empty list is returned if no records match the conditions.
+   * The list of records on the current page. An empty list is returned if no records match.
    */
   items?: { [key: string]: any }[];
   /**
    * @remarks
-   * The cursor returned when a next page exists. It includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.
+   * The cursor returned when a next page exists. The cursor includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.
    * 
    * @example
    * {"UpdatedAt":"2026-12-15T08:30:20.123456Z","Id":"c45ac3e8-e885-4b8f-91c9-b5b9a3103c21"}
@@ -26,7 +26,7 @@ export class QueryAppDatabaseRecordsResponseBodyData extends $dara.Model {
   nextCursor?: { [key: string]: string };
   /**
    * @remarks
-   * The current page number. This parameter is returned only for offset pagination.
+   * The current page number. This field is returned only for standard pagination.
    * 
    * @example
    * 1
@@ -34,7 +34,7 @@ export class QueryAppDatabaseRecordsResponseBodyData extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The number of records per page used in the current query.
+   * The number of records per page used in this query.
    * 
    * @example
    * 20
@@ -42,7 +42,7 @@ export class QueryAppDatabaseRecordsResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records that match the conditions. This parameter may not be returned if the total count is not requested.
+   * The total number of records that meet the conditions. This field may not be returned if the total count is not requested.
    * 
    * @example
    * 45
@@ -104,7 +104,7 @@ export class QueryAppDatabaseRecordsResponseBody extends $dara.Model {
    * The error message returned when the request fails.
    * 
    * @example
-   * You are not authorized to access the target site
+   * You do not have permissions to access the target site
    */
   message?: string;
   /**

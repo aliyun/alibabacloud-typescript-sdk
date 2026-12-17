@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class AggregateAppDatabaseRecordsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The grouping and aggregation results. Each row contains the grouping fields and the metrics named by the Alias parameter.
+   * The grouping and aggregation results. Each row contains the grouping fields and metrics named by their aliases.
    */
   rows?: { [key: string]: any }[];
   /**
    * @remarks
-   * The list of available values summarized by product specification name.
+   * The list of available values summarized by item specification name.
    */
   specs?: { [key: string]: any }[];
   /**
@@ -63,7 +63,7 @@ export class AggregateAppDatabaseRecordsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The aggregation results of the site content records.
+   * The results of aggregating site content records.
    */
   data?: AggregateAppDatabaseRecordsResponseBodyData;
   /**
@@ -71,12 +71,12 @@ export class AggregateAppDatabaseRecordsResponseBody extends $dara.Model {
    * The error message returned when the request fails.
    * 
    * @example
-   * You do not have permissions to access the target site
+   * You do not have permission to access the target site
    */
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID to troubleshoot issues.
+   * The unique identifier of the request, which can be used for troubleshooting.
    * 
    * @example
    * 2BF206B1-8ACB-48D1-9578-3BEF56881FC9

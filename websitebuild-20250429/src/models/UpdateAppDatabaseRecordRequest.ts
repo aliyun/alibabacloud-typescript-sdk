@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAppDatabaseRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The business ID of the target site. Specify a site that the current account has permissions to manage and that is initialized with standard CMS.
+   * The business ID of the destination site. Specify a site that the current account has permissions to manage and that is initialized with standard CMS.
    * 
    * @example
    * WS20261215090000000001
@@ -13,7 +13,7 @@ export class UpdateAppDatabaseRecordRequest extends $dara.Model {
   bizId?: string;
   /**
    * @remarks
-   * Required when modifying a record with a revision number. Use the revision returned when you read the record. If a version conflict occurs, re-read the record first.
+   * Required when you modify a record with a version number. Use the revision returned when you read the record. If a version conflict occurs, re-read the record first.
    * 
    * @example
    * 2
@@ -21,7 +21,7 @@ export class UpdateAppDatabaseRecordRequest extends $dara.Model {
   expectedRevision?: number;
   /**
    * @remarks
-   * The UUID of the target record.
+   * The UUID of the destination record.
    * 
    * @example
    * c45ac3e8-e885-4b8f-91c9-b5b9a3103c21
@@ -29,15 +29,12 @@ export class UpdateAppDatabaseRecordRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Contains only the writable columns that need to be modified. Fields that are not specified retain their original values.
-   * 
-   * @example
-   * {"title":"Thickened recycled paper bag"}
+   * The JSON payload for partially updating the record. The fields must be included in the write whitelist.
    */
   patch?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the site content table. Use a lowercase table name. The available options depend on the operation. For example, products represents products.
+   * The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.
    * 
    * @example
    * products

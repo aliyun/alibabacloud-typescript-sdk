@@ -13,12 +13,12 @@ export class BatchUpsertAppDatabaseRecordsResponseBodyData extends $dara.Model {
   failedCount?: number;
   /**
    * @remarks
-   * The processing results of individual records. Locate the input record by the original sequence number and determine whether it was successful based on the status.
+   * The processing result of each record. You can locate the input record by its original index and determine whether the operation was successful based on the status.
    */
   results?: { [key: string]: any }[];
   /**
    * @remarks
-   * The number of records skipped according to the processing strategy.
+   * The number of records skipped based on the processing policy.
    * 
    * @example
    * 1
@@ -96,7 +96,7 @@ export class BatchUpsertAppDatabaseRecordsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used for troubleshooting.
+   * The unique identifier of the request. You can use this ID for troubleshooting.
    * 
    * @example
    * 2BF206B1-8ACB-48D1-9578-3BEF56881FC9

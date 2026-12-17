@@ -77,7 +77,7 @@ export class CreateAppDatabaseRecordResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. For batch operations, also check the processing result of each record.
+   * Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.
    * 
    * @example
    * true

@@ -165,20 +165,11 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.distinctField)) {
             query["DistinctField"] = request.distinctField;
         }
-        if (!$dara.isNull(request.filtersShrink)) {
-            query["Filters"] = request.filtersShrink;
-        }
-        if (!$dara.isNull(request.groupByShrink)) {
-            query["GroupBy"] = request.groupByShrink;
-        }
         if (!$dara.isNull(request.includeDeleted)) {
             query["IncludeDeleted"] = request.includeDeleted;
         }
         if (!$dara.isNull(request.limit)) {
             query["Limit"] = request.limit;
-        }
-        if (!$dara.isNull(request.metricsShrink)) {
-            query["Metrics"] = request.metricsShrink;
         }
         if (!$dara.isNull(request.mode)) {
             query["Mode"] = request.mode;
@@ -186,8 +177,19 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.table)) {
             query["Table"] = request.table;
         }
+        let body = {};
+        if (!$dara.isNull(request.filtersShrink)) {
+            body["Filters"] = request.filtersShrink;
+        }
+        if (!$dara.isNull(request.groupByShrink)) {
+            body["GroupBy"] = request.groupByShrink;
+        }
+        if (!$dara.isNull(request.metricsShrink)) {
+            body["Metrics"] = request.metricsShrink;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
         });
         let params = new openapi_core_2.$OpenApiUtil.Params({
             action: "AggregateAppDatabaseRecords",
@@ -449,26 +451,28 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.bizId)) {
             query["BizId"] = request.bizId;
         }
-        if (!$dara.isNull(request.expectedRevisionsShrink)) {
-            query["ExpectedRevisions"] = request.expectedRevisionsShrink;
-        }
-        if (!$dara.isNull(request.filtersShrink)) {
-            query["Filters"] = request.filtersShrink;
-        }
-        if (!$dara.isNull(request.idsShrink)) {
-            query["Ids"] = request.idsShrink;
-        }
         if (!$dara.isNull(request.limit)) {
             query["Limit"] = request.limit;
-        }
-        if (!$dara.isNull(request.patchShrink)) {
-            query["Patch"] = request.patchShrink;
         }
         if (!$dara.isNull(request.table)) {
             query["Table"] = request.table;
         }
+        let body = {};
+        if (!$dara.isNull(request.expectedRevisionsShrink)) {
+            body["ExpectedRevisions"] = request.expectedRevisionsShrink;
+        }
+        if (!$dara.isNull(request.filtersShrink)) {
+            body["Filters"] = request.filtersShrink;
+        }
+        if (!$dara.isNull(request.idsShrink)) {
+            body["Ids"] = request.idsShrink;
+        }
+        if (!$dara.isNull(request.patchShrink)) {
+            body["Patch"] = request.patchShrink;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
         });
         let params = new openapi_core_2.$OpenApiUtil.Params({
             action: "BatchUpdateAppDatabaseRecords",
@@ -520,14 +524,16 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.onExisting)) {
             query["OnExisting"] = request.onExisting;
         }
-        if (!$dara.isNull(request.recordsShrink)) {
-            query["Records"] = request.recordsShrink;
-        }
         if (!$dara.isNull(request.table)) {
             query["Table"] = request.table;
         }
+        let body = {};
+        if (!$dara.isNull(request.recordsShrink)) {
+            body["Records"] = request.recordsShrink;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
         });
         let params = new openapi_core_2.$OpenApiUtil.Params({
             action: "BatchUpsertAppDatabaseRecords",
@@ -1267,14 +1273,16 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.clientToken)) {
             query["ClientToken"] = request.clientToken;
         }
-        if (!$dara.isNull(request.recordShrink)) {
-            query["Record"] = request.recordShrink;
-        }
         if (!$dara.isNull(request.table)) {
             query["Table"] = request.table;
         }
+        let body = {};
+        if (!$dara.isNull(request.recordShrink)) {
+            body["Record"] = request.recordShrink;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
         });
         let params = new openapi_core_2.$OpenApiUtil.Params({
             action: "CreateAppDatabaseRecord",
@@ -2092,7 +2100,7 @@ class Client extends openapi_core_1.default {
         return await this.createRbacRoleWithOptions(request, runtime);
     }
     /**
-     * Soft deletes a site content record.
+     * Soft deletes site content records.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2133,7 +2141,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.DeleteAppDatabaseRecordResponse({}));
     }
     /**
-     * Soft deletes a site content record.
+     * Soft deletes site content records.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      * @returns DeleteAppDatabaseRecordResponse
@@ -2981,7 +2989,7 @@ class Client extends openapi_core_1.default {
         return await this.exportRbacConfigWithOptions(request, runtime);
     }
     /**
-     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     * Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.
      *
      * @param request - GenerateAppInstanceShareUrlForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3013,7 +3021,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.GenerateAppInstanceShareUrlForPartnerResponse({}));
     }
     /**
-     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     * Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.
      *
      * @param request - GenerateAppInstanceShareUrlForPartnerRequest
      * @returns GenerateAppInstanceShareUrlForPartnerResponse
@@ -3282,23 +3290,25 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.id)) {
             query["Id"] = request.id;
         }
-        if (!$dara.isNull(request.includeShrink)) {
-            query["Include"] = request.includeShrink;
-        }
         if (!$dara.isNull(request.includeDeleted)) {
             query["IncludeDeleted"] = request.includeDeleted;
         }
         if (!$dara.isNull(request.includeDeletedChildren)) {
             query["IncludeDeletedChildren"] = request.includeDeletedChildren;
         }
-        if (!$dara.isNull(request.lookupKeyShrink)) {
-            query["LookupKey"] = request.lookupKeyShrink;
-        }
         if (!$dara.isNull(request.table)) {
             query["Table"] = request.table;
         }
+        let body = {};
+        if (!$dara.isNull(request.includeShrink)) {
+            body["Include"] = request.includeShrink;
+        }
+        if (!$dara.isNull(request.lookupKeyShrink)) {
+            body["LookupKey"] = request.lookupKeyShrink;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
         });
         let params = new openapi_core_2.$OpenApiUtil.Params({
             action: "GetAppDatabaseRecord",
@@ -7744,15 +7754,6 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.bizId)) {
             query["BizId"] = request.bizId;
         }
-        if (!$dara.isNull(request.cursorShrink)) {
-            query["Cursor"] = request.cursorShrink;
-        }
-        if (!$dara.isNull(request.filtersShrink)) {
-            query["Filters"] = request.filtersShrink;
-        }
-        if (!$dara.isNull(request.includeShrink)) {
-            query["Include"] = request.includeShrink;
-        }
         if (!$dara.isNull(request.includeDeleted)) {
             query["IncludeDeleted"] = request.includeDeleted;
         }
@@ -7761,9 +7762,6 @@ class Client extends openapi_core_1.default {
         }
         if (!$dara.isNull(request.needTotal)) {
             query["NeedTotal"] = request.needTotal;
-        }
-        if (!$dara.isNull(request.orderByShrink)) {
-            query["OrderBy"] = request.orderByShrink;
         }
         if (!$dara.isNull(request.page)) {
             query["Page"] = request.page;
@@ -7774,14 +7772,28 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.paginationMode)) {
             query["PaginationMode"] = request.paginationMode;
         }
-        if (!$dara.isNull(request.selectShrink)) {
-            query["Select"] = request.selectShrink;
-        }
         if (!$dara.isNull(request.table)) {
             query["Table"] = request.table;
         }
+        let body = {};
+        if (!$dara.isNull(request.cursorShrink)) {
+            body["Cursor"] = request.cursorShrink;
+        }
+        if (!$dara.isNull(request.filtersShrink)) {
+            body["Filters"] = request.filtersShrink;
+        }
+        if (!$dara.isNull(request.includeShrink)) {
+            body["Include"] = request.includeShrink;
+        }
+        if (!$dara.isNull(request.orderByShrink)) {
+            body["OrderBy"] = request.orderByShrink;
+        }
+        if (!$dara.isNull(request.selectShrink)) {
+            body["Select"] = request.selectShrink;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
         });
         let params = new openapi_core_2.$OpenApiUtil.Params({
             action: "QueryAppDatabaseRecords",
@@ -9557,7 +9569,7 @@ class Client extends openapi_core_1.default {
         return await this.rollbackAppPluginVersionWithOptions(request, runtime);
     }
     /**
-     * Atomically saves a site product, its category associations, and SKUs.
+     * Atomically saves products, category associations, and SKUs for a site.
      *
      * @param tmpReq - SaveAppProductAtomicRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9580,9 +9592,6 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.bizId)) {
             query["BizId"] = request.bizId;
         }
-        if (!$dara.isNull(request.categoryIdsShrink)) {
-            query["CategoryIds"] = request.categoryIdsShrink;
-        }
         if (!$dara.isNull(request.clientToken)) {
             query["ClientToken"] = request.clientToken;
         }
@@ -9592,20 +9601,25 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.externalSyncKey)) {
             query["ExternalSyncKey"] = request.externalSyncKey;
         }
-        if (!$dara.isNull(request.productShrink)) {
-            query["Product"] = request.productShrink;
-        }
         if (!$dara.isNull(request.productId)) {
             query["ProductId"] = request.productId;
-        }
-        if (!$dara.isNull(request.skusShrink)) {
-            query["Skus"] = request.skusShrink;
         }
         if (!$dara.isNull(request.syncMode)) {
             query["SyncMode"] = request.syncMode;
         }
+        let body = {};
+        if (!$dara.isNull(request.categoryIdsShrink)) {
+            body["CategoryIds"] = request.categoryIdsShrink;
+        }
+        if (!$dara.isNull(request.productShrink)) {
+            body["Product"] = request.productShrink;
+        }
+        if (!$dara.isNull(request.skusShrink)) {
+            body["Skus"] = request.skusShrink;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
         });
         let params = new openapi_core_2.$OpenApiUtil.Params({
             action: "SaveAppProductAtomic",
@@ -9621,7 +9635,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.SaveAppProductAtomicResponse({}));
     }
     /**
-     * Atomically saves a site product, its category associations, and SKUs.
+     * Atomically saves products, category associations, and SKUs for a site.
      *
      * @param request - SaveAppProductAtomicRequest
      * @returns SaveAppProductAtomicResponse
@@ -10556,7 +10570,7 @@ class Client extends openapi_core_1.default {
         return await this.updateAppCodeWithOptions(request, runtime);
     }
     /**
-     * Updates a site content record.
+     * Updates site content.
      *
      * @param tmpReq - UpdateAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10579,14 +10593,16 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.id)) {
             query["Id"] = request.id;
         }
-        if (!$dara.isNull(request.patchShrink)) {
-            query["Patch"] = request.patchShrink;
-        }
         if (!$dara.isNull(request.table)) {
             query["Table"] = request.table;
         }
+        let body = {};
+        if (!$dara.isNull(request.patchShrink)) {
+            body["Patch"] = request.patchShrink;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
         });
         let params = new openapi_core_2.$OpenApiUtil.Params({
             action: "UpdateAppDatabaseRecord",
@@ -10602,7 +10618,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.UpdateAppDatabaseRecordResponse({}));
     }
     /**
-     * Updates a site content record.
+     * Updates site content.
      *
      * @param request - UpdateAppDatabaseRecordRequest
      * @returns UpdateAppDatabaseRecordResponse
