@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSasContainerWebDefenseRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 7532B7EE-7CE7-5F4D-BF04-B12447DDCAE1

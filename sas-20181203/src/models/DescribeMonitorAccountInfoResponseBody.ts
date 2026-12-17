@@ -7,7 +7,7 @@ export class DescribeMonitorAccountInfoResponseBody extends $dara.Model {
    * @remarks
    * The multi-account control pattern of the current account. Valid values:
    * - **0**: Custom policy.
-   * - **1**: Inherits the policy of the management account.
+   * - **1**: Inherited management account policy.
    * 
    * @example
    * 0

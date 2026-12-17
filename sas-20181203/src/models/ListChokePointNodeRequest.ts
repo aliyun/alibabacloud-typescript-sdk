@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListChokePointNodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number. Default value: 1.
+   * The current page number. Default value: 1.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListChokePointNodeRequest extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: 10.
+   * The number of entries per page. Default value: 10.
    * 
    * @example
    * 10

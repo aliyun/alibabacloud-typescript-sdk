@@ -4,16 +4,35 @@ import * as $dara from '@darabonba/typescript';
 
 export class CreateFileDetectCustomRuleRequestRuleContent extends $dara.Model {
   /**
+   * @remarks
+   * The type of the matching item. Valid values:
+   * 
+   * - **md5**: The MD5 hash of the file.
+   * - **sha256**: The SHA-256 hash of the file.
+   * - **path**: The file path.
+   * 
    * @example
    * PATH
    */
   itemType?: string;
   /**
+   * @remarks
+   * The value of the matching item.
+   * 
    * @example
    * /root/1.sh
    */
   itemValue?: string;
   /**
+   * @remarks
+   * The matching operator. Valid values:
+   * 
+   * - **str_equal**: Equal to.
+   * - **str_not_equal**: Not equal to.
+   * - **contains**: Contains.
+   * - **not_contains**: Does not contain.
+   * - **regex**: Regular expression match.
+   * 
    * @example
    * contains
    */
@@ -45,38 +64,83 @@ export class CreateFileDetectCustomRuleRequestRuleContent extends $dara.Model {
 
 export class CreateFileDetectCustomRuleRequest extends $dara.Model {
   /**
+   * @remarks
+   * The asset scope. Valid values:
+   * 
+   * - **all_bucket**: All assets.
+   * 
    * @example
    * all_bucket
    */
   assetSelectionFlag?: string;
+  /**
+   * @remarks
+   * The list of buckets to which the rule applies.
+   */
   bucketList?: string[];
   /**
+   * @remarks
+   * The alert description.
+   * 
    * @example
-   * 检测到核心业务目录下的可疑脚本文件
+   * Suspicious script file detected in the core business directory
    */
   description?: string;
   /**
+   * @remarks
+   * The name of the threat tag.
+   * 
    * @example
    * WEBSHELL
    */
   eventName?: string;
   /**
+   * @remarks
+   * The remark.
+   * 
    * @example
-   * 核心业务目录检测规则
+   * Detection rule for core business directories
    */
   remark?: string;
   /**
+   * @remarks
+   * The risk level. Valid values:
+   * 
+   * - **high**: High risk.
+   * 
+   * - **medium**: Medium risk.
+   * 
+   * - **low**: Low risk.
+   * 
    * @example
    * high
    */
   riskLevel?: string;
+  /**
+   * @remarks
+   * The rule content.
+   */
   ruleContent?: CreateFileDetectCustomRuleRequestRuleContent[];
   /**
+   * @remarks
+   * The type of the service to which the rule applies. Valid values:
+   * 
+   * - **OSS**: Object Storage Service (OSS).
+   * - **NAS**: File Storage NAS.
+   * 
+   * If you do not specify this parameter, the rule applies to file detection events of all service types.
+   * 
    * @example
    * OSS
    */
   source?: string;
   /**
+   * @remarks
+   * The enabling status of the rule. Valid values:
+   * 
+   * - **0**: Disabled.
+   * - **1**: Enabled.
+   * 
    * @example
    * 0
    */

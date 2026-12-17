@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class OpenTrialPackageRequest extends $dara.Model {
   /**
+   * @remarks
+   * Specifies whether to automatically deactivate the trial plan upon expiration. Valid values: 1: Enabled. 0: Disabled. Default value: 1.
+   * 
    * @example
    * 1
    */

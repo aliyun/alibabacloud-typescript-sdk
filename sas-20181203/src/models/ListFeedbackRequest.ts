@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFeedbackRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number in a paged query. If no paging Settings are specified, page 1 is displayed by default.
+   * The number of the current page displayed in a paged query. When using paging, if no Settings are specified, page 1 is displayed by default.
    * 
    * @example
    * 1
@@ -24,7 +24,7 @@ export class ListFeedbackRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+   * The number of entries to return per page in a paginated query. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 20
@@ -34,7 +34,7 @@ export class ListFeedbackRequest extends $dara.Model {
    * @remarks
    * The token that specifies the position from which to start reading. If you leave this parameter empty, the query starts from the beginning.
    * 
-   * > You do not need to specify this parameter in the first call. The response to the first call includes the NextToken value for the second call. The response to each subsequent call includes the NextToken value for the next call.
+   * > You do not need to specify this parameter in the first call. The response includes the NextToken value for the second call. Each subsequent response includes the NextToken value for the next call.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6k+AtdhNE3kgQEK36GujZ5on+tWdc+4WoaoMP/kUNxxxx
@@ -52,7 +52,7 @@ export class ListFeedbackRequest extends $dara.Model {
   readStatus?: number;
   /**
    * @remarks
-   * Specifies whether to use the NextToken method to retrieve data. Default value: **false**. Valid values:
+   * Specifies whether to use the NextToken method to retrieve the feedback ticket list. Default value: **false**. Valid values:
    * - **true**: Use the NextToken method.
    * - **false**: Do not use the NextToken method.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddCloudVendorAccountAKResponseBodyDataAuthModules extends $dara.Model {
   /**
    * @remarks
-   * The exception information of the module.
+   * The module exception information.
    * 
    * @example
    * ak_domain_error
@@ -13,11 +13,11 @@ export class AddCloudVendorAccountAKResponseBodyDataAuthModules extends $dara.Mo
   message?: string;
   /**
    * @remarks
-   * The code of the module. Valid values:
-   * - **HOST**: Host
-   * - **CSPM**: Cloud product configuration check
-   * - **SIEM**: CloudSiem
-   * - **TRIAL**: Log audit
+   * The module code. Valid values:
+   * - **HOST**: Host.
+   * - **CSPM**: Cloud product configuration check.
+   * - **SIEM**: Cloud SIEM.
+   * - **TRIAL**: Log audit.
    * 
    * @example
    * HOST
@@ -41,11 +41,11 @@ export class AddCloudVendorAccountAKResponseBodyDataAuthModules extends $dara.Mo
   moduleDisp?: string;
   /**
    * @remarks
-   * The status of the module. Valid values:
-   * - **0**: In use
-   * - **1**: Usage exception
-   * - **2**: Validating
-   * - **3**: Validation timed out
+   * The module status. Valid values:
+   * - **0**: In use.
+   * - **1**: Usage exception.
+   * - **2**: Validity verification in progress.
+   * - **3**: Validity verification timed out.
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class AddCloudVendorAccountAKResponseBodyDataAuthModules extends $dara.Mo
   moduleServiceStatus?: number;
   /**
    * @remarks
-   * The description of the permissions associated with the module.
+   * The description of the associated permissions for the module.
    * 
    * @example
    * Read permission of the cloud server or virtual machine
@@ -95,8 +95,8 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
    * @remarks
    * The AK type. Valid values:
    * 
-   * - **primary**: primary account
-   * - **sub**: sub-account
+   * - **primary**: Primary account.
+   * - **sub**: Sub-account.
    * 
    * @example
    * sub
@@ -127,7 +127,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   ctdrCloudUserId?: string;
   /**
    * @remarks
-   * The exception information of the AK.
+   * The AK exception information.
    * 
    * @example
    * The IAM user is forbidden in the currently selected region
@@ -144,10 +144,10 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The usage status of the AK. Valid values:
-   * - **0**: In use
-   * - **1**: Usage exception
-   * - **2**: Validating
-   * - **3**: Validation timed out
+   * - **0**: In use.
+   * - **1**: Usage exception.
+   * - **2**: Validity verification in progress.
+   * - **3**: Validity verification timed out.
    * 
    * @example
    * 0
@@ -155,9 +155,9 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   serviceStatus?: number;
   /**
    * @remarks
-   * The status of the AK. Valid values:
-   * - **0**: Enabled
-   * - **1**: Disabled
+   * The AK status. Valid values:
+   * - **0**: Enabled.
+   * - **1**: Disabled.
    * 
    * @example
    * 0
@@ -166,21 +166,21 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The cloud asset vendor. Valid values:
-   * - **Tencent**: Tencent Cloud
-   * - **HUAWEICLOUD**: Huawei Cloud
-   * - **Azure**: Azure
-   * - **AWS**: AWS
-   * - **VOLCENGINE**: Volcengine
-   * - **google**: Google Cloud
-   * - **CHAITIN**: Chaitin Tech
-   * - **FORTINET**: Fortinet
-   * - **THREATBOOK**: ThreatBook
-   * - **KingsoftCloud**: Kingsoft Cloud
-   * - **UCloud**: UCloud
-   * - **BaiduCloud**: Baidu AI Cloud
-   * - **WIZ**: Wiz
-   * - **OracleCloud**: Oracle Cloud
-   * - **StateCloud**: China Telecom Cloud
+   * - **Tencent**: Tencent Cloud.
+   * - **HUAWEICLOUD**: Huawei Cloud.
+   * - **Azure**: Azure.
+   * - **AWS**: AWS.
+   * - **VOLCENGINE**: Volcengine.
+   * - **google**: Google Cloud.
+   * - **CHAITIN**: Chaitin Tech.
+   * - **FORTINET**: Fortinet.
+   * - **THREATBOOK**: ThreatBook.
+   * - **KingsoftCloud**: Kingsoft Cloud.
+   * - **UCloud**: UCloud.
+   * - **BaiduCloud**: Baidu AI Cloud.
+   * - **WIZ**: Wiz.
+   * - **OracleCloud**: Oracle Cloud.
+   * - **StateCloud**: e-Surfing Cloud.
    * 
    * @example
    * Tencent
@@ -189,7 +189,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The name of the AK account.
-   * >This parameter is used to identify the account to which the third-party host assets belong.
+   * >This parameter is used to identify the account information to which the third-party host assets belong.
    * 
    * @example
    * test

@@ -13,7 +13,7 @@ export class UninstallAegisRequest extends $dara.Model {
   reason?: string;
   /**
    * @remarks
-   * The UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.
+   * The list of UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.
    * 
    * This parameter is required.
    * 

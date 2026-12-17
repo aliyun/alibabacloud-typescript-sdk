@@ -5,8 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCycleTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the configuration.
-   * >Call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to obtain this parameter.
+   * The ID of the configuration. You can call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to query the value of this parameter.
    * 
    * This parameter is required.
    * 

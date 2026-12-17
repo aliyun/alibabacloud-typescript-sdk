@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSuspEventExportInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The processing status of suspicious events. Valid values:
+   * The processing status of the suspicious events. Valid values:
    * - **exporting**: Processing.
    * - **success**: Succeeded.
    * - **failed**: Failed.
@@ -57,7 +57,7 @@ export class DescribeSuspEventExportInfoResponseBody extends $dara.Model {
   link?: string;
   /**
    * @remarks
-   * The export progress percentage of suspicious events.
+   * The export progress percentage of the suspicious events.
    * 
    * @example
    * 100

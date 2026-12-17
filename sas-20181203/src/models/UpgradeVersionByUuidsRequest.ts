@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeVersionByUuidsRequest extends $dara.Model {
   /**
    * @remarks
-   * The target version to which you want to upgrade.
+   * The target version to which the agent is upgraded.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class UpgradeVersionByUuidsRequest extends $dara.Model {
   upgradeVersion?: string;
   /**
    * @remarks
-   * The list of UUIDs of the assets to be checked.
+   * The UUIDs of the assets to be checked.
    * 
    * This parameter is required.
    */

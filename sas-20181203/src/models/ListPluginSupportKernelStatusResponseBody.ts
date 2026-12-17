@@ -9,7 +9,7 @@ export class ListPluginSupportKernelStatusResponseBodyList extends $dara.Model {
    * 
    * - **alihips**: Executes the virus and trojan protection feature.
    * - **alisecguard**: Executes the attack prevention feature.
-   * - **alinet**: Protects servers against network attacks.
+   * - **alinet**: Protects servers against network-side attacks.
    * - **aliwebguard**: Executes the file tamper-proofing feature.
    * 
    * @example
@@ -53,7 +53,7 @@ export class ListPluginSupportKernelStatusResponseBodyList extends $dara.Model {
 export class ListPluginSupportKernelStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of information about kernels supported by plugins.
+   * The list of information about the kernels supported by the plugin.
    */
   list?: ListPluginSupportKernelStatusResponseBodyList[];
   /**

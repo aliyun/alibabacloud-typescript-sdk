@@ -10,7 +10,7 @@ export class AddPublishBatchRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Batch1
+   * Batch 1
    */
   batchName?: string;
   /**
@@ -25,10 +25,10 @@ export class AddPublishBatchRequest extends $dara.Model {
   interval?: number;
   /**
    * @remarks
-   * The dimension for asset selection. Valid values:
+   * The asset selection dimension. Valid values:
    * 
-   * - **0**: server instance
-   * - **1**: server group
+   * - **0**: machine instance
+   * - **1**: machine group
    * - **2**: VPC-connected instance ID
    * 
    * @example
@@ -37,7 +37,7 @@ export class AddPublishBatchRequest extends $dara.Model {
   operationBase?: number;
   /**
    * @remarks
-   * The target version to which you want to upgrade.
+   * Specifies the target upgrade version.
    * 
    * This parameter is required.
    * 

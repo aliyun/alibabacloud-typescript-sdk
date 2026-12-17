@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeContainerAppsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the container cluster. Note: This parameter is required. If this parameter is not specified, the service returns a 400 error.
+   * The ID of the container cluster. Note: This parameter is required. If it is not provided, the service returns a 400 error.
    * 
    * @example
    * ca0a686115432429ca26cf780f5e9fff5
@@ -13,7 +13,7 @@ export class DescribeContainerAppsRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number for a paged query.
+   * The page number for paging.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class DescribeContainerAppsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The application value to query. Fuzzy match is supported.
+   * The application value to query. Fuzzy matching is supported.
    * 
    * @example
    * cas-adad-qeqwe
@@ -31,8 +31,7 @@ export class DescribeContainerAppsRequest extends $dara.Model {
   fieldValue?: string;
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned.
-   * > Do not leave PageSize empty.
+   * The maximum number of entries to return per page during paging. The default value is 20. If this parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.
    * 
    * This parameter is required.
    * 

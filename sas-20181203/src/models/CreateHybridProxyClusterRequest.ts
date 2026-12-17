@@ -5,29 +5,29 @@ import * as $dara from '@darabonba/typescript';
 export class CreateHybridProxyClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the cluster.
+   * The cluster name.
    * 
    * This parameter is required.
    * 
    * @example
-   * Chester-Test
+   * hybrid-proxy-cluster-01
    */
   clusterName?: string;
   /**
    * @remarks
-   * The endpoint of the cluster.
-   * >  You can specify an IP address or a domain name
+   * The access address of the cluster.
+   * > The access IP address or domain name.
    * 
    * @example
-   * 192.168.xx.xx
+   * 117.71.xx.xx
    */
   ip?: string;
   /**
    * @remarks
-   * The description of the cluster.
+   * The cluster remark.
    * 
    * @example
-   * remark test
+   * testRemark
    */
   remark?: string;
   static names(): { [key: string]: string } {

@@ -13,7 +13,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssetsAssetInfo extends $da
   assetSubType?: number;
   /**
    * @remarks
-   * The Asset Type of the cloud asset.
+   * The cloud asset type.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssetsAssetInfo extends $da
   instanceId?: string;
   /**
    * @remarks
-   * The name of the cloud asset instance. If the name is empty, the instance ID is returned instead.
+   * The name of the cloud asset instance. If the name is empty, the instance ID is returned.
    * 
    * @example
    * db-server-01
@@ -37,7 +37,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssetsAssetInfo extends $da
   instanceName?: string;
   /**
    * @remarks
-   * The ID of the region where the cloud asset is located.
+   * The region ID of the cloud asset.
    * 
    * @example
    * cn-hangzhou
@@ -85,7 +85,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssetsAssetInfo extends $da
 export class ListDiscoveryAssetsResponseBodyDiscoveryAssetsTagList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the tag.
+   * The tag ID.
    * 
    * @example
    * 1
@@ -136,7 +136,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   assetCount?: number;
   /**
    * @remarks
-   * The asset details. It is a JSON string and is returned only in the subdomain scenario. The keys include portPreview (port preview list), portTotalCount, urlCount, pageUrlCount, apiUrlCount, staticUrlCount, and apiCount.
+   * The asset details. The value is a JSON string and is returned only in the subdomain scenario. Keys include portPreview (port preview list), portTotalCount, urlCount, pageUrlCount, apiUrlCount, staticUrlCount, and apiCount.
    * 
    * @example
    * {"portPreview":["80","443"],"portTotalCount":2,"urlCount":10,"pageUrlCount":6,"apiUrlCount":4,"staticUrlCount":3,"apiCount":2}
@@ -157,7 +157,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   brand?: string;
   /**
    * @remarks
-   * The type of the certificate.
+   * The certificate type.
    * 
    * @example
    * DV
@@ -165,7 +165,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   certType?: string;
   /**
    * @remarks
-   * The version of the certificate.
+   * The certificate version.
    * 
    * @example
    * 3
@@ -173,7 +173,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   certVersion?: string;
   /**
    * @remarks
-   * The country or region to which the IP address belongs.
+   * The country to which the IP address belongs.
    * 
    * @example
    * CN
@@ -181,7 +181,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   country?: string;
   /**
    * @remarks
-   * The creation time. It is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS registration time. In the certificate scenario, this is the effective period of the certificate. In the website scenario, this is the discovery time.
+   * The creation time. The value is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS registration time. In the certificate scenario, this is the effective period of the certificate. In the website scenario, this is the discovery time.
    * 
    * @example
    * 1657244824669
@@ -189,7 +189,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   createTime?: number;
   /**
    * @remarks
-   * The WHOIS name server information. It is returned as an original string and may be a JSON array string.
+   * The WHOIS name server information. The value is a raw string and may be a JSON array string.
    * 
    * @example
    * ["ns1.example.test"]
@@ -205,7 +205,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   domain?: string;
   /**
    * @remarks
-   * The original value of the WHOIS domain name status.
+   * The original WHOIS domain name status.
    * 
    * @example
    * ok
@@ -213,7 +213,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   domainStatus?: string;
   /**
    * @remarks
-   * The expiration time. It is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS expiration time. In the certificate scenario, this is the expiration time of the certificate.
+   * The expiration time. The value is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS expiration time. In the certificate scenario, this is the expiration time of the certificate.
    * 
    * @example
    * 1688780824669
@@ -253,7 +253,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   issuer?: string;
   /**
    * @remarks
-   * The status of the certificate. Valid values:
+   * The certificate status. Valid values:
    * - **ASSIGNED**: Normal.
    * - **EXPIRED**: Expired.
    * - **INVALID**: Invalid.
@@ -346,7 +346,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   rootDomain?: string;
   /**
    * @remarks
-   * The certificate sequence number.
+   * The certificate serial number sequence.
    * 
    * @example
    * 0A1B2C3D4E5F
@@ -362,10 +362,10 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   service?: string;
   /**
    * @remarks
-   * The source of the asset. Valid values:
+   * The asset source. Valid values:
    * - **CLOUD_ASSET**: Cloud asset.
    * - **MULTI_CLOUD_ASSET**: Multi-cloud asset.
-   * - **OUT_CLOUD**: Off-cloud asset.
+   * - **OUT_CLOUD**: Asset outside the cloud.
    * - **BLUE_TEAM_SCAN**: Blue team scan.
    * - **ALIYUN_OPENAPI**: Alibaba Cloud OpenAPI.
    * - **BLUE_TEAM_CUSTOM_FEATURE**: Blue team custom feature.
@@ -402,7 +402,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   tagList?: ListDiscoveryAssetsResponseBodyDiscoveryAssetsTagList[];
   /**
    * @remarks
-   * The name of the website. This field is not returned in the current version.
+   * The website name. This field is not returned in the current version.
    * 
    * @example
    * example-site
@@ -410,7 +410,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   webName?: string;
   /**
    * @remarks
-   * The URL of the website.
+   * The website URL.
    * 
    * @example
    * https://www.example.test/one
@@ -418,7 +418,7 @@ export class ListDiscoveryAssetsResponseBodyDiscoveryAssets extends $dara.Model 
   webUrl?: string;
   /**
    * @remarks
-   * The version of the website. This field is not returned in the current version.
+   * The website version. This field is not returned in the current version.
    * 
    * @example
    * 1.0
@@ -555,7 +555,7 @@ export class ListDiscoveryAssetsResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -599,7 +599,7 @@ export class ListDiscoveryAssetsResponseBodyPageInfo extends $dara.Model {
 export class ListDiscoveryAssetsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of discovered assets.
+   * The asset discovery list.
    */
   discoveryAssets?: ListDiscoveryAssetsResponseBodyDiscoveryAssets[];
   /**
@@ -609,7 +609,7 @@ export class ListDiscoveryAssetsResponseBody extends $dara.Model {
   pageInfo?: ListDiscoveryAssetsResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+   * The ID of the request.
    * 
    * @example
    * 3B3F3A90-46A5-4023-A2D8-D68B14262F96

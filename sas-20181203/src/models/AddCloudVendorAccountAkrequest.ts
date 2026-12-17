@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class AddCloudVendorAccountAKRequest extends $dara.Model {
   /**
    * @remarks
-   * The AccessKey (AK) type. Valid values:
+   * The AK type. Valid values:
    * 
-   * - **primary**: primary account
-   * - **sub**: sub-account
-   * - **ctdr**: Agentic SOC
-   * >Warning: When the vendor is **CHAITIN**, **FORTINET**, **THREATBOOK**, or **WIZ**, set this parameter to **ctdr**. When the vendor is **OracleCloud**, **google**, **BaiduCloud**, or **StateCloud**, set this parameter to **sub**.</warning>
+   * - **primary**: Primary account.
+   * - **sub**: Sub-account.
+   * - **ctdr**: Agentic SOC.
+   * >Warning: When the vendor is **CHAITIN**, **FORTINET**, **THREATBOOK**, or **WIZ**, set this parameter to **ctdr**. When the vendor is **OracleCloud**, **google**, **BaiduCloud**, or **StateCloud**, set this parameter to **sub**.
    * 
    * This parameter is required.
    * 
@@ -22,14 +22,14 @@ export class AddCloudVendorAccountAKRequest extends $dara.Model {
    * @remarks
    * The list of modules associated with the AK.
    * 
-   * When AkType is set to ctdr, this parameter is required. You must specify at least one module, such as SIEM, HOST, or CSPM. If this parameter is not provided, the API returns HTTP 400 with the error code -101.
+   * When AkType is set to ctdr, this parameter is required and at least one module must be provided, such as SIEM, HOST, or CSPM. If this parameter is not provided, the API returns HTTP 400 with the error code -101.
    */
   authModules?: string[];
   /**
    * @remarks
    * The account ID.
    * 
-   * > The account ID of the connected cloud vendor. This parameter is required when the permission description includes Threat Detection and Response.
+   * > The account ID of the connected cloud vendor. This parameter is required when AkType is set to ctdr.
    * 
    * @example
    * azure_demo_1
@@ -38,9 +38,9 @@ export class AddCloudVendorAccountAKRequest extends $dara.Model {
   /**
    * @remarks
    * The domain to which the connected account belongs. Valid values:
-   * - **china**: China
-   * - **global**: Global
-   * - **europe**: Huawei Cloud Europe
+   * - **china**: China.
+   * - **global**: Global.
+   * - **europe**: Huawei Cloud Europe.
    * 
    * > This parameter is valid and required only when **Vendor** is set to **HUAWEICLOUD**, **Azure**, **AWS**, **VOLCENGINE**, **KingsoftCloud**, **UCloud**, **BaiduCloud**, or **OracleCloud**. For **KingsoftCloud** and **BaiduCloud**, set this parameter to **china**. For **OracleCloud**, set this parameter to **global**.
    * 
@@ -61,9 +61,9 @@ export class AddCloudVendorAccountAKRequest extends $dara.Model {
   extendInfo?: string;
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * The language type of the request and response messages. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -72,7 +72,7 @@ export class AddCloudVendorAccountAKRequest extends $dara.Model {
   /**
    * @remarks
    * The list of regions used for AK information verification. This parameter is valid only when **Vendor** is set to **AWS** or **OracleCloud**.
-   * >You can call the [ListCloudVendorRegions](~~ListCloudVendorRegions~~) operation to obtain this parameter.
+   * >You can call the [ListCloudVendorRegions](~~ListCloudVendorRegions~~) operation to retrieve this parameter.
    */
   regions?: string[];
   /**
@@ -80,27 +80,27 @@ export class AddCloudVendorAccountAKRequest extends $dara.Model {
    * The AK parameter ID. Valid values:
    * 
    * - When AkType is set to primary:
-   * - - **Tencent**: AccessKey ID of the primary account
-   * - - **HUAWEICLOUD**: AccessKey ID of the primary account
-   * - - **Azure**: Client ID
-   * - - **AWS**: AccessKey ID of the primary account
-   * - - **VOLCENGINE**: AccessKey ID of the primary account
-   * - - **KingsoftCloud**: AccessKey ID of the primary account
-   * - - **UCloud**: AccessKey ID of the primary account
+   *   - **Tencent**: AccessKey ID of the primary account.
+   *   - **HUAWEICLOUD**: AccessKey ID of the primary account.
+   *   - **Azure**: Client ID.
+   *   - **AWS**: AccessKey ID of the primary account.
+   *   - **VOLCENGINE**: AccessKey ID of the primary account.
+   *   - **KingsoftCloud**: AccessKey ID of the primary account.
+   *   - **UCloud**: AccessKey ID of the primary account.
    * - When AkType is set to sub:
-   * - - **Tencent**: AccessKey ID of the sub-account
-   * - - **HUAWEICLOUD**: AccessKey ID of the sub-account
-   * - - **Azure**: Client ID
-   * - - **AWS**: AccessKey ID of the sub-account
-   * - - **VOLCENGINE**: AccessKey ID of the sub-account
-   * - - **google**: private_key_id
-   * - - **OracleCloud**: OCID of the sub-user
-   * - - **BaiduCloud**: AccessKey ID of the sub-account
-   * - - **KingsoftCloud**: AccessKey ID of the sub-account
-   * - - **UCloud**: AccessKey ID of the sub-account
-   * - - **StateCloud**: AccessKey ID of the sub-account
+   *   - **Tencent**: AccessKey ID of the sub-account.
+   *   - **HUAWEICLOUD**: AccessKey ID of the sub-account.
+   *   - **Azure**: Client ID.
+   *   - **AWS**: AccessKey ID of the sub-account.
+   *   - **VOLCENGINE**: AccessKey ID of the sub-account.
+   *   - **google**: private_key_id.
+   *   - **OracleCloud**: OCID of the sub-user.
+   *   - **BaiduCloud**: AccessKey ID of the sub-account.
+   *   - **KingsoftCloud**: AccessKey ID of the sub-account.
+   *   - **UCloud**: AccessKey ID of the sub-account.
+   *   - **StateCloud**: AccessKey ID of the sub-account.
    * 
-   * >If AkType is set to **primary**, this value is the secret ID of the primary account in the third-party cloud. If AkType is set to **sub**, this value is the AccessKey ID of the sub-account in the third-party cloud. For **Azure**, no distinction is made, and this value is the **appId** of the authentication information. Google Cloud is accessed through a service account, AkType defaults to sub, and this value is obtained from the private_key_id property of the JSON-formatted service key file. When the vendor is **OracleCloud**, this value is the OCID of the sub-user.
+   * >If AkType is set to **primary**, this value is the Secret ID of the primary account in the third-party cloud. If AkType is set to **sub**, this value is the AccessKey ID of the sub-account in the third-party cloud. For **Azure**, this parameter is not differentiated and the value is the **appId** of the authentication information. Google Cloud is accessed through a service account, and AkType defaults to **sub**. The value is obtained from the private_key_id property of the JSON-formatted service key file. When the vendor is **OracleCloud**, this value is the OCID of the sub-user.
    * 
    * This parameter is required.
    * 
@@ -112,25 +112,25 @@ export class AddCloudVendorAccountAKRequest extends $dara.Model {
    * @remarks
    * The AK parameter secret. Valid values:
    * - When AkType is set to primary:
-   * - - **Tencent**: SecretAccessKey of the primary account
-   * - - **HUAWEICLOUD**: SecretAccessKey of the primary account
-   * - - **Azure**: Client secret
-   * - - **AWS**: SecretAccessKey of the primary account
-   * - - **VOLCENGINE**: SecretAccessKey of the primary account
-   * - - **KingsoftCloud**: SecretAccessKey of the primary account
-   * - - **UCloud**: SecretAccessKey of the primary account
+   *   - **Tencent**: Secret access key of the primary account.
+   *   - **HUAWEICLOUD**: Secret access key of the primary account.
+   *   - **Azure**: Client secret.
+   *   - **AWS**: Secret access key of the primary account.
+   *   - **VOLCENGINE**: Secret access key of the primary account.
+   *   - **KingsoftCloud**: Secret access key of the primary account.
+   *   - **UCloud**: Secret access key of the primary account.
    * - When AkType is set to sub:
-   * - - **Tencent**: SecretAccessKey of the sub-account
-   * - - **HUAWEICLOUD**: SecretAccessKey of the sub-account
-   * - - **Azure**: Client secret
-   * - - **AWS**: SecretAccessKey of the sub-account
-   * - - **google**: private_key
-   * - - **OracleCloud**: private_key of the sub-user
-   * - - **BaiduCloud**: SecretAccessKey of the sub-account
-   * - - **KingsoftCloud**: SecretAccessKey of the sub-account
-   * - - **UCloud**: SecretAccessKey of the sub-account
-   * - - **StateCloud**: SecretAccessKey of the sub-account
-   * >If AkType is set to **primary**, this value is the Secret Access Key of the primary account in the third-party cloud. If AkType is set to **sub**, this value is the Secret Access Key of the sub-account in the third-party cloud. For **Azure**, no distinction is made, and this value is the **password** of the authentication information. Google Cloud is accessed through a service account, AkType defaults to sub, and this value is obtained from the private_key property of the JSON-formatted service key file. For **OracleCloud**, this value is obtained from the content of the corresponding private key file.
+   *   - **Tencent**: Secret access key of the sub-account.
+   *   - **HUAWEICLOUD**: Secret access key of the sub-account.
+   *   - **Azure**: Client secret.
+   *   - **AWS**: Secret access key of the sub-account.
+   *   - **google**: private_key.
+   *   - **OracleCloud**: Private key of the sub-user.
+   *   - **BaiduCloud**: Secret access key of the sub-account.
+   *   - **KingsoftCloud**: Secret access key of the sub-account.
+   *   - **UCloud**: Secret access key of the sub-account.
+   *   - **StateCloud**: Secret access key of the sub-account.
+   * >If AkType is set to **primary**, this value is the secret access key of the primary account in the third-party cloud. If AkType is set to **sub**, this value is the secret access key of the sub-account in the third-party cloud. For **Azure**, this parameter is not differentiated and the value is the **password** of the authentication information. Google Cloud is accessed through a service account, and AkType defaults to **sub**. The value is obtained from the private_key property of the JSON-formatted service key file. For **OracleCloud**, this value is obtained from the content of the corresponding private key file.
    * 
    * This parameter is required.
    * 
@@ -142,7 +142,7 @@ export class AddCloudVendorAccountAKRequest extends $dara.Model {
    * @remarks
    * The list of subscription IDs.
    * 
-   * > **[Deprecated]** This parameter is no longer valid.
+   * > This parameter is no longer valid.
    */
   subscriptionIds?: string[];
   /**
@@ -157,21 +157,21 @@ export class AddCloudVendorAccountAKRequest extends $dara.Model {
   /**
    * @remarks
    * The cloud asset vendor. Valid values:
-   * - **Tencent**: Tencent Cloud
-   * - **HUAWEICLOUD**: Huawei Cloud
-   * - **Azure**: Azure
-   * - **AWS**: AWS
-   * - **VOLCENGINE**: Volcengine
-   * - **google**: Google Cloud
-   * - **CHAITIN**: Chaitin Tech
-   * - **FORTINET**: Fortinet
-   * - **THREATBOOK**: ThreatBook
-   * - **KingsoftCloud**: Kingsoft Cloud
-   * - **UCloud**: UCloud
-   * - **BaiduCloud**: Baidu AI Cloud
-   * - **WIZ**: Wiz
-   * - **OracleCloud**: Oracle Cloud
-   * - **StateCloud**: China Telecom Cloud
+   * - **Tencent**: Tencent Cloud.
+   * - **HUAWEICLOUD**: Huawei Cloud.
+   * - **Azure**: Azure.
+   * - **AWS**: AWS.
+   * - **VOLCENGINE**: Volcengine.
+   * - **google**: Google Cloud.
+   * - **CHAITIN**: Chaitin Tech.
+   * - **FORTINET**: Fortinet.
+   * - **THREATBOOK**: ThreatBook.
+   * - **KingsoftCloud**: Kingsoft Cloud.
+   * - **UCloud**: UCloud.
+   * - **BaiduCloud**: Baidu AI Cloud.
+   * - **WIZ**: Wiz.
+   * - **OracleCloud**: Oracle Cloud.
+   * - **StateCloud**: e-Surfing Cloud.
    * 
    * This parameter is required.
    * 
@@ -182,7 +182,7 @@ export class AddCloudVendorAccountAKRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the AK account.
-   * >This parameter is used to identify the account to which the third-party host assets belong.
+   * >This parameter is used to identify the account information to which the third-party host assets belong.
    * 
    * @example
    * test
@@ -190,7 +190,7 @@ export class AddCloudVendorAccountAKRequest extends $dara.Model {
   vendorAuthAlias?: string;
   /**
    * @remarks
-   * The account name corresponding to the SecretId.
+   * The account name corresponding to SecretId.
    * > This parameter is required when **Vendor** is set to **UCloud**.
    * 
    * @example

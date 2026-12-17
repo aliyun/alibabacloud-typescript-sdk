@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFeedbackResponseBodyFeedbacks extends $dara.Model {
   /**
    * @remarks
-   * The time when the feedback ticket was created.
+   * The time when the feedback ticket was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1773215949000
@@ -91,7 +91,7 @@ export class ListFeedbackResponseBodyFeedbacks extends $dara.Model {
 export class ListFeedbackResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries on the current page.
    * 
    * @example
    * 4
@@ -99,9 +99,9 @@ export class ListFeedbackResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query. This parameter applies to standard paging.
+   * The page number of the current page displayed in a paged query when using paging.
    * 
-   * > This parameter is not returned when **UseNextToken** is set to **true**.
+   * > This parameter is not returned if **UseNextToken** is set to **true**.
    * 
    * @example
    * 1
@@ -119,7 +119,7 @@ export class ListFeedbackResponseBodyPageInfo extends $dara.Model {
    * @remarks
    * The NextToken value returned when the NextToken method is used.
    * 
-   * > This parameter is returned when the NextToken method is used. If this parameter is empty, no more data is available.
+   * > This parameter is returned only when the NextToken method is used. If this parameter is empty, no more data is available.
    * 
    * @example
    * AAAAAWWsWaKf+JGhJQiSgFAWTx8=

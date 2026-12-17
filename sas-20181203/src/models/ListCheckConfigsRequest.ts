@@ -13,7 +13,7 @@ export class ListCheckConfigsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page.
+   * The maximum number of entries to return on each page during a paged query. This parameter specifies the paging size.
    * 
    * @example
    * 20
@@ -22,7 +22,7 @@ export class ListCheckConfigsRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the member account in the resource directory (Alibaba Cloud account).
-   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 127608589417****

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRiskAttackSurfaceAssetsResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page in a paged query.
+   * The number of entries returned on the current page in a paging query.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyPageInfo extends $dara.Model
   count?: number;
   /**
    * @remarks
-   * The current page number returned in a paged query.
+   * The current page number in a paging query.
    * 
    * @example
    * 1
@@ -65,7 +65,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyPageInfo extends $dara.Model
 export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssetsPathStatistics extends $dara.Model {
   /**
    * @remarks
-   * The number of high-risk paths. A path is considered high-risk if its score is not lower than the high-risk threshold. The default threshold is 80 and can be configured on the server.
+   * The number of high-risk paths. A path is high-risk if its score is greater than or equal to the high-risk threshold. The default threshold is 80 and can be configured on the server.
    * 
    * @example
    * 0
@@ -73,7 +73,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssetsPathStatistics ext
   highCnt?: number;
   /**
    * @remarks
-   * The number of low-risk paths. A path is considered low-risk if its score is lower than the medium-risk threshold. The default threshold is 50 and can be configured on the server.
+   * The number of low-risk paths. A path is low-risk if its score is less than the medium-risk threshold. The default threshold is 50 and can be configured on the server.
    * 
    * @example
    * 0
@@ -81,7 +81,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssetsPathStatistics ext
   lowCnt?: number;
   /**
    * @remarks
-   * The number of medium-risk paths. A path is considered medium-risk if its score is not lower than the medium-risk threshold (default: 50) and lower than the high-risk threshold (default: 80). The thresholds can be configured on the server.
+   * The number of medium-risk paths. A path is medium-risk if its score is greater than or equal to the medium-risk threshold and less than the high-risk threshold. The default medium-risk threshold is 50 and the default high-risk threshold is 80. You can configure both thresholds on the server.
    * 
    * @example
    * 0
@@ -115,10 +115,10 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssetsPathStatistics ext
 export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Model {
   /**
    * @remarks
-   * The asset subtype code of the cloud service asset. This parameter is interpreted together with AssetType. Known valid values:
-   * - When AssetType is 0 (ECS): **100**.
-   * - When AssetType is 1 (Load balancing): **0** indicates CLB, **1** indicates ALB, and **3** indicates NLB.
-   * - When AssetType is 9 (VPC): **0** indicates NAT gateway, and **1** indicates EIP.
+   * The asset subtype code of the cloud asset. This code is interpreted together with AssetType. Known valid values:
+   * - When AssetType is 0 (ECS), the value is **100**.
+   * - When AssetType is 1 (Load balancing), **0** indicates CLB, **1** indicates ALB, and **3** indicates NLB.
+   * - When AssetType is 9 (VPC), **0** indicates NAT, and **1** indicates EIP.
    * 
    * @example
    * 100
@@ -126,13 +126,13 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Mod
   assetSubType?: number;
   /**
    * @remarks
-   * The asset type code of the cloud service asset in the cloud asset platform coding system. This parameter, together with Vendor and AssetSubType, forms a triplet to locate the asset type. Known valid values:
+   * The asset type code of the cloud asset in the cloud asset platform coding system. This code forms a triplet with Vendor and AssetSubType to identify the asset type. Known valid values:
    * - **0**: ECS.
    * - **1**: Load balancing (CLB, ALB, or NLB).
-   * - **3**: ApsaraDB RDS.
-   * - **4**: ApsaraDB for MongoDB.
-   * - **5**: ApsaraDB for Redis.
-   * - **9**: VPC (NAT gateway or EIP).
+   * - **3**: RDS.
+   * - **4**: MongoDB.
+   * - **5**: Redis.
+   * - **9**: VPC (NAT or EIP).
    * - **12**: CDN.
    * - **13**: Certificate.
    * - **17**: WAF.
@@ -142,7 +142,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Mod
    * - **40**: Function Compute.
    * - **50**: Domain name.
    * - **53**: PAI.
-   * - **71**: ApsaraDB for Memcache.
+   * - **71**: Memcache.
    * 
    * @example
    * 0
@@ -150,7 +150,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Mod
   assetType?: number;
   /**
    * @remarks
-   * The ID of the risky asset record. This ID can be used as the value for the id filter key in Criteria.
+   * The ID of the risky asset record. You can use this ID as the value for the id filter key in Criteria.
    * 
    * @example
    * 1024
@@ -158,7 +158,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Mod
   id?: number;
   /**
    * @remarks
-   * The instance ID of the cloud service asset.
+   * The instance ID of the cloud asset.
    * 
    * @example
    * i-bp1g6wxdwps7s9dz****
@@ -166,7 +166,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Mod
   instanceId?: string;
   /**
    * @remarks
-   * The instance name. For ECS assets, the value is the machine name from the basic asset information in Security Center. For non-ECS assets, the value is the instance name from the cloud asset details. If the instance name cannot be obtained, the instance ID is used.
+   * The instance name. For ECS assets, the value is the machine name from the basic asset information in Security Center. For non-ECS assets, the value is the instance name from the cloud asset details. If the instance name is unavailable, the instance ID is used.
    * 
    * @example
    * abc_centos7.2_005
@@ -174,7 +174,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Mod
   instanceName?: string;
   /**
    * @remarks
-   * The public IP address of the server. This field is returned only for ECS assets. For non-ECS assets, this field is empty.
+   * The public IP address of the server. This field is returned only for ECS assets and is empty for non-ECS assets.
    * 
    * @example
    * 116.12.XX.XX
@@ -182,7 +182,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Mod
   internetIp?: string;
   /**
    * @remarks
-   * The private IP address of the server. This field is returned only for ECS assets. For non-ECS assets, this field is empty.
+   * The private IP address of the server. This field is returned only for ECS assets and is empty for non-ECS assets.
    * 
    * @example
    * 192.168.XX.XX
@@ -190,7 +190,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Mod
   intranetIp?: string;
   /**
    * @remarks
-   * The number of reachable attack paths that end at this asset. If the value is empty, 0 is returned.
+   * The number of reachable attack paths that end at the asset. If no paths exist, 0 is returned.
    * 
    * @example
    * 0
@@ -198,7 +198,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Mod
   pathCnt?: number;
   /**
    * @remarks
-   * The statistics of risk levels for attack paths that end at this asset. The paths are counted in tiers based on path scores and thresholds.
+   * The statistics on the risk levels of attack paths that end at the asset. Paths are counted in tiers based on path scores and thresholds.
    */
   pathStatistics?: ListRiskAttackSurfaceAssetsResponseBodyRiskAssetsPathStatistics;
   /**
@@ -212,12 +212,12 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Mod
   regionId?: string;
   /**
    * @remarks
-   * The list of asset risk tags.
+   * The list of risk tags for the asset.
    */
   tags?: string[];
   /**
    * @remarks
-   * The UUID of the asset. For ECS assets, the value is the UUID of the Security Center agent on the server. For non-ECS assets, the value is the cloud service instance ID.
+   * The UUID of the asset. For ECS assets, the value is the UUID of the Security Center agent on the server. For non-ECS assets, the value is the instance ID of the cloud asset.
    * 
    * @example
    * dd803d9e-a337-4add-9c5b-7d503e08****
@@ -225,7 +225,7 @@ export class ListRiskAttackSurfaceAssetsResponseBodyRiskAssets extends $dara.Mod
   uuid?: string;
   /**
    * @remarks
-   * The vendor code of the cloud service asset. Valid values:
+   * The vendor code of the cloud asset. Valid values:
    * - **0**: Alibaba Cloud.
    * - **3**: Tencent Cloud.
    * - **4**: Huawei Cloud.
@@ -297,7 +297,7 @@ export class ListRiskAttackSurfaceAssetsResponseBody extends $dara.Model {
   pageInfo?: ListRiskAttackSurfaceAssetsResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 3956048F-9D73-5EDB-834B-4827BB48****
@@ -305,7 +305,7 @@ export class ListRiskAttackSurfaceAssetsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of risky assets. Each item represents an attack surface risk record where the cloud asset serves as the endpoint.
+   * The list of risky assets. Each item represents an attack surface risk record where the cloud asset is the endpoint.
    */
   riskAssets?: ListRiskAttackSurfaceAssetsResponseBodyRiskAssets[];
   static names(): { [key: string]: string } {

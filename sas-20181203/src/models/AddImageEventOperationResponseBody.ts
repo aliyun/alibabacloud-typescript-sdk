@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddImageEventOperationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The rule conditions. The value is in JSON format. Valid keys:
+   * The rule conditions in JSON format. Valid keys:
    * - **condition**: The matching condition.
    * - **type**: The matching type.
    * - **value**: The matching value.
@@ -16,7 +16,7 @@ export class AddImageEventOperationResponseBodyData extends $dara.Model {
   conditions?: string;
   /**
    * @remarks
-   * The alert metric keyword.
+   * The alert item keyword.
    * 
    * @example
    * PEM
@@ -24,7 +24,7 @@ export class AddImageEventOperationResponseBodyData extends $dara.Model {
   eventKey?: string;
   /**
    * @remarks
-   * The alert metric name.
+   * The alert item name.
    * 
    * @example
    * PEM
@@ -32,8 +32,8 @@ export class AddImageEventOperationResponseBodyData extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The Alarm Metric for alerting. Valid values:
-   * - **sensitiveFile**: Sensitive file.
+   * The alerting type. Valid values:
+   * - **sensitiveFile**: Sensitive files.
    * 
    * @example
    * sensitiveFile
@@ -58,7 +58,7 @@ export class AddImageEventOperationResponseBodyData extends $dara.Model {
   operationCode?: string;
   /**
    * @remarks
-   * The rule scope. The value is in JSON format. Valid keys:
+   * The rule scope in JSON format. Valid keys:
    * - **type**: The scope type.
    * - **value**: The scope value.
    * 
@@ -102,7 +102,7 @@ export class AddImageEventOperationResponseBodyData extends $dara.Model {
 export class AddImageEventOperationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned.
+   * The status code returned by the API request.
    * 
    * @example
    * 200
@@ -115,7 +115,7 @@ export class AddImageEventOperationResponseBody extends $dara.Model {
   data?: AddImageEventOperationResponseBodyData;
   /**
    * @remarks
-   * The message returned.
+   * The message returned by the API request.
    * 
    * @example
    * successful
@@ -123,7 +123,7 @@ export class AddImageEventOperationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The unique request ID.
    * 
    * @example
    * 0C8487EF-50C2-54BB-8634-10F8C35D****
@@ -131,9 +131,9 @@ export class AddImageEventOperationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call is successful. Valid values:
+   * Indicates whether the API call was successful. Valid values:
    * 
-   * - **true**: The API call succeeded.
+   * - **true**: The API call was successful.
    * - **false**: The API call failed.
    * 
    * @example

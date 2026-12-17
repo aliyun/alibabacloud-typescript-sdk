@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddIdcProbeRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the data center.
+   * The name of the IDC.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AddIdcProbeRequest extends $dara.Model {
   idcName?: string;
   /**
    * @remarks
-   * The region ID.
+   * The region.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class AddIdcProbeRequest extends $dara.Model {
   intervalPeriod?: number;
   /**
    * @remarks
-   * The settings of the CIDR block.
+   * The CIDR block settings.
    * 
    * This parameter is required.
    * 
@@ -56,9 +56,8 @@ export class AddIdcProbeRequest extends $dara.Model {
   /**
    * @remarks
    * The unit of the scan interval. Valid values:
-   * 
-   * *   **day**
-   * *   **hour**
+   * - **day**: Day.
+   * - **hour**: Hour.
    * 
    * This parameter is required.
    * 
@@ -68,9 +67,8 @@ export class AddIdcProbeRequest extends $dara.Model {
   periodUnit?: string;
   /**
    * @remarks
-   * The UUID of the server. Separate multiple UUIDs with commas (,).
-   * 
-   * >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUID.
+   * The UUIDs of the servers. Separate multiple UUIDs with commas (,).
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
    * 
    * This parameter is required.
    * 

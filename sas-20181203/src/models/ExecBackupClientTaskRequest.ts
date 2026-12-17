@@ -16,8 +16,8 @@ export class ExecBackupClientTaskRequest extends $dara.Model {
   execType?: string;
   /**
    * @remarks
-   * The ID of the policy for which the task is to be executed.
-   * > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+   * The ID of the policy for which you want to execute the task.
+   * > Call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
    * 
    * @example
    * 123
@@ -25,7 +25,7 @@ export class ExecBackupClientTaskRequest extends $dara.Model {
   policyId?: number;
   /**
    * @remarks
-   * The list of UUIDs of the servers on which to execute the task.
+   * The list of UUIDs of the servers on which you want to execute the task.
    * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    */
   uuidList?: string[];

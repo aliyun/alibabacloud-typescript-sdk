@@ -16,9 +16,9 @@ export class GetFeedbackInfoRequest extends $dara.Model {
   feedbackId?: string;
   /**
    * @remarks
-   * The language of the request and response messages. Default value: **zh**. Valid values:
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
