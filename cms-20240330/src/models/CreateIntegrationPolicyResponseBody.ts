@@ -37,7 +37,7 @@ export class CreateIntegrationPolicyResponseBodyPolicy extends $dara.Model {
   policyType?: string;
   /**
    * @remarks
-   * The region ID.
+   * The region.
    * 
    * @example
    * cn-heyuan
@@ -103,7 +103,7 @@ export class CreateIntegrationPolicyResponseBody extends $dara.Model {
   created?: boolean;
   /**
    * @remarks
-   * The policy.
+   * The uploaded policy.
    */
   policy?: CreateIntegrationPolicyResponseBodyPolicy;
   /**

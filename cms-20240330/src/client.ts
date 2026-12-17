@@ -317,6 +317,125 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Counts the number of alert history records grouped by field values.
+   * 
+   * @param tmpReq - CountAlertHistoriesByFieldsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CountAlertHistoriesByFieldsResponse
+   */
+  async countAlertHistoriesByFieldsWithOptions(tmpReq: $_model.CountAlertHistoriesByFieldsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CountAlertHistoriesByFieldsResponse> {
+    tmpReq.validate();
+    let request = new $_model.CountAlertHistoriesByFieldsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.fieldList)) {
+      request.fieldListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.fieldList, "fieldList", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.labelFilter)) {
+      request.labelFilterShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.labelFilter, "labelFilter", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.notificationFilter)) {
+      request.notificationFilterShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.notificationFilter, "notificationFilter", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.alertRuleId)) {
+      query["alertRuleId"] = request.alertRuleId;
+    }
+
+    if (!$dara.isNull(request.bizSource)) {
+      query["bizSource"] = request.bizSource;
+    }
+
+    if (!$dara.isNull(request.displayNameKeyWord)) {
+      query["displayNameKeyWord"] = request.displayNameKeyWord;
+    }
+
+    if (!$dara.isNull(request.fieldListShrink)) {
+      query["fieldList"] = request.fieldListShrink;
+    }
+
+    if (!$dara.isNull(request.instanceKey)) {
+      query["instanceKey"] = request.instanceKey;
+    }
+
+    if (!$dara.isNull(request.labelFilterShrink)) {
+      query["labelFilter"] = request.labelFilterShrink;
+    }
+
+    if (!$dara.isNull(request.latestLevel)) {
+      query["latestLevel"] = request.latestLevel;
+    }
+
+    if (!$dara.isNull(request.maxLevel)) {
+      query["maxLevel"] = request.maxLevel;
+    }
+
+    if (!$dara.isNull(request.notificationFilterShrink)) {
+      query["notificationFilter"] = request.notificationFilterShrink;
+    }
+
+    if (!$dara.isNull(request.observeResourceGlobalScope)) {
+      query["observeResourceGlobalScope"] = request.observeResourceGlobalScope;
+    }
+
+    if (!$dara.isNull(request.observeResourceInstanceId)) {
+      query["observeResourceInstanceId"] = request.observeResourceInstanceId;
+    }
+
+    if (!$dara.isNull(request.observeResourceType)) {
+      query["observeResourceType"] = request.observeResourceType;
+    }
+
+    if (!$dara.isNull(request.startTimeFrom)) {
+      query["startTimeFrom"] = request.startTimeFrom;
+    }
+
+    if (!$dara.isNull(request.startTimeTo)) {
+      query["startTimeTo"] = request.startTimeTo;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CountAlertHistoriesByFields",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertHistories/countByFields`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CountAlertHistoriesByFieldsResponse>(await this.callApi(params, req, runtime), new $_model.CountAlertHistoriesByFieldsResponse({}));
+  }
+
+  /**
+   * Counts the number of alert history records grouped by field values.
+   * 
+   * @param request - CountAlertHistoriesByFieldsRequest
+   * @returns CountAlertHistoriesByFieldsResponse
+   */
+  async countAlertHistoriesByFields(request: $_model.CountAlertHistoriesByFieldsRequest): Promise<$_model.CountAlertHistoriesByFieldsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.countAlertHistoriesByFieldsWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Installs an integration component to perform an integration.
    * 
    * @remarks
@@ -1626,6 +1745,10 @@ export default class Client extends OpenApi {
       body["apiVersion"] = request.apiVersion;
     }
 
+    if (!$dara.isNull(request.dryRun)) {
+      body["dryRun"] = request.dryRun;
+    }
+
     if (!$dara.isNull(request.entityGroup)) {
       body["entityGroup"] = request.entityGroup;
     }
@@ -2798,7 +2921,7 @@ export default class Client extends OpenApi {
    * Deletes addon release information.
    * 
    * @remarks
-   * 请先通过 ListIntegrationPolicies 查询已存在的接入策略，取得 `policyId`；再使用 ListAddonReleases 查询该策略下的组件接入记录，取得 `addonReleaseName`，最后调用本接口删除对应记录。尚无接入策略时，可先使用 CreateIntegrationPolicy 创建。
+   * First, call ListIntegrationPolicies to query existing integration policies and obtain the `policyId`. Then, call ListAddonReleases to query the component integration records under the policy and obtain the `addonReleaseName`. Finally, call this operation to delete the corresponding record. If no integration policy exists, call CreateIntegrationPolicy to create one first.
    * 
    * @param request - DeleteAddonReleaseRequest
    * @param headers - map
@@ -2810,6 +2933,10 @@ export default class Client extends OpenApi {
     let query : {[key: string ]: any} = { };
     if (!$dara.isNull(request.addonName)) {
       query["addonName"] = request.addonName;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["dryRun"] = request.dryRun;
     }
 
     if (!$dara.isNull(request.force)) {
@@ -2842,7 +2969,7 @@ export default class Client extends OpenApi {
    * Deletes addon release information.
    * 
    * @remarks
-   * 请先通过 ListIntegrationPolicies 查询已存在的接入策略，取得 `policyId`；再使用 ListAddonReleases 查询该策略下的组件接入记录，取得 `addonReleaseName`，最后调用本接口删除对应记录。尚无接入策略时，可先使用 CreateIntegrationPolicy 创建。
+   * First, call ListIntegrationPolicies to query existing integration policies and obtain the `policyId`. Then, call ListAddonReleases to query the component integration records under the policy and obtain the `addonReleaseName`. Finally, call this operation to delete the corresponding record. If no integration policy exists, call CreateIntegrationPolicy to create one first.
    * 
    * @param request - DeleteAddonReleaseRequest
    * @returns DeleteAddonReleaseResponse
@@ -4884,6 +5011,107 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Previews the monitoring metrics data within a specified time range.
+   * 
+   * @param request - DescribeMetricDataForAlertPreviewRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeMetricDataForAlertPreviewResponse
+   */
+  async describeMetricDataForAlertPreviewWithOptions(request: $_model.DescribeMetricDataForAlertPreviewRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeMetricDataForAlertPreviewResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.comparator)) {
+      query["comparator"] = request.comparator;
+    }
+
+    if (!$dara.isNull(request.conditionConfig)) {
+      query["conditionConfig"] = request.conditionConfig;
+    }
+
+    if (!$dara.isNull(request.datasource)) {
+      query["datasource"] = request.datasource;
+    }
+
+    if (!$dara.isNull(request.datasourceConfig)) {
+      query["datasourceConfig"] = request.datasourceConfig;
+    }
+
+    if (!$dara.isNull(request.direction)) {
+      query["direction"] = request.direction;
+    }
+
+    if (!$dara.isNull(request.endTime)) {
+      query["endTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.forecastHorizonSecs)) {
+      query["forecastHorizonSecs"] = request.forecastHorizonSecs;
+    }
+
+    if (!$dara.isNull(request.limit)) {
+      query["limit"] = request.limit;
+    }
+
+    if (!$dara.isNull(request.previewAction)) {
+      query["previewAction"] = request.previewAction;
+    }
+
+    if (!$dara.isNull(request.query)) {
+      query["query"] = request.query;
+    }
+
+    if (!$dara.isNull(request.queryConfig)) {
+      query["queryConfig"] = request.queryConfig;
+    }
+
+    if (!$dara.isNull(request.queryIndex)) {
+      query["queryIndex"] = request.queryIndex;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["startTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.threshold)) {
+      query["threshold"] = request.threshold;
+    }
+
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeMetricDataForAlertPreview",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/metric/preview/list`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeMetricDataForAlertPreviewResponse>(await this.callApi(params, req, runtime), new $_model.DescribeMetricDataForAlertPreviewResponse({}));
+  }
+
+  /**
+   * Previews the monitoring metrics data within a specified time range.
+   * 
+   * @param request - DescribeMetricDataForAlertPreviewRequest
+   * @returns DescribeMetricDataForAlertPreviewResponse
+   */
+  async describeMetricDataForAlertPreview(request: $_model.DescribeMetricDataForAlertPreviewRequest): Promise<$_model.DescribeMetricDataForAlertPreviewResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.describeMetricDataForAlertPreviewWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Queries metadata.
    * 
    * @remarks
@@ -5306,7 +5534,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts the integration.
+   * Starts an integration.
    * 
    * @remarks
    * Starts an integration based on the specified ID.
@@ -5342,7 +5570,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts the integration.
+   * Starts an integration.
    * 
    * @remarks
    * Starts an integration based on the specified ID.
@@ -6785,7 +7013,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries Access Center policy information.
+   * Queries access center policy information.
    * 
    * @param request - GetIntegrationPolicyRequest
    * @param headers - map
@@ -6812,7 +7040,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries Access Center policy information.
+   * Queries access center policy information.
    * 
    * @param request - GetIntegrationPolicyRequest
    * @returns GetIntegrationPolicyResponse
@@ -7232,7 +7460,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the notification policy.
+   * Retrieves a notification policy.
    * 
    * @param request - GetNotifyStrategyRequest
    * @param headers - map
@@ -7265,7 +7493,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the notification policy.
+   * Retrieves a notification policy.
    * 
    * @param request - GetNotifyStrategyRequest
    * @returns GetNotifyStrategyResponse
@@ -7763,6 +7991,55 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getServiceWithOptions(workspace, serviceId, request, headers, runtime);
+  }
+
+  /**
+   * Queries the application monitoring dictionary in a specified workspace and returns the text corresponding to exception, SQL, or API codes by application.
+   * 
+   * @param request - GetServiceDictionaryRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetServiceDictionaryResponse
+   */
+  async getServiceDictionaryWithOptions(workspace: string, type: string, request: $_model.GetServiceDictionaryRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetServiceDictionaryResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.metaKeys)) {
+      body["metaKeys"] = request.metaKeys;
+    }
+
+    if (!$dara.isNull(request.metaType)) {
+      body["metaType"] = request.metaType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetServiceDictionary",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/workspace/${$dara.URL.percentEncode(workspace)}/service-dictionary/${$dara.URL.percentEncode(type)}`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetServiceDictionaryResponse>(await this.callApi(params, req, runtime), new $_model.GetServiceDictionaryResponse({}));
+  }
+
+  /**
+   * Queries the application monitoring dictionary in a specified workspace and returns the text corresponding to exception, SQL, or API codes by application.
+   * 
+   * @param request - GetServiceDictionaryRequest
+   * @returns GetServiceDictionaryResponse
+   */
+  async getServiceDictionary(workspace: string, type: string, request: $_model.GetServiceDictionaryRequest): Promise<$_model.GetServiceDictionaryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getServiceDictionaryWithOptions(workspace, type, request, headers, runtime);
   }
 
   /**
@@ -8703,6 +8980,140 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the alert metric groups of CloudMonitor 2.0.
+   * 
+   * @param request - ListAlertMetricGroupsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAlertMetricGroupsResponse
+   */
+  async listAlertMetricGroupsWithOptions(request: $_model.ListAlertMetricGroupsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAlertMetricGroupsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.alertMetricGroupId)) {
+      query["alertMetricGroupId"] = request.alertMetricGroupId;
+    }
+
+    if (!$dara.isNull(request.alertMetricGroupIdPrefix)) {
+      query["alertMetricGroupIdPrefix"] = request.alertMetricGroupIdPrefix;
+    }
+
+    if (!$dara.isNull(request.datasourceType)) {
+      query["datasourceType"] = request.datasourceType;
+    }
+
+    if (!$dara.isNull(request.includeDetails)) {
+      query["includeDetails"] = request.includeDetails;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAlertMetricGroups",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertMetricGroups`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAlertMetricGroupsResponse>(await this.callApi(params, req, runtime), new $_model.ListAlertMetricGroupsResponse({}));
+  }
+
+  /**
+   * Queries the alert metric groups of CloudMonitor 2.0.
+   * 
+   * @param request - ListAlertMetricGroupsRequest
+   * @returns ListAlertMetricGroupsResponse
+   */
+  async listAlertMetricGroups(request: $_model.ListAlertMetricGroupsRequest): Promise<$_model.ListAlertMetricGroupsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAlertMetricGroupsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the alert metrics for CloudMonitor 2.0.
+   * 
+   * @param request - ListAlertMetricsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAlertMetricsResponse
+   */
+  async listAlertMetricsWithOptions(request: $_model.ListAlertMetricsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAlertMetricsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.alertMetricId)) {
+      query["alertMetricId"] = request.alertMetricId;
+    }
+
+    if (!$dara.isNull(request.group)) {
+      query["group"] = request.group;
+    }
+
+    if (!$dara.isNull(request.includeDetails)) {
+      query["includeDetails"] = request.includeDetails;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAlertMetrics",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertMetrics`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAlertMetricsResponse>(await this.callApi(params, req, runtime), new $_model.ListAlertMetricsResponse({}));
+  }
+
+  /**
+   * Queries the alert metrics for CloudMonitor 2.0.
+   * 
+   * @param request - ListAlertMetricsRequest
+   * @returns ListAlertMetricsResponse
+   */
+  async listAlertMetrics(request: $_model.ListAlertMetricsRequest): Promise<$_model.ListAlertMetricsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAlertMetricsWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Queries notification templates.
    * 
    * @param tmpReq - ListAlertNotifyTemplatesRequest
@@ -8919,6 +9330,59 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listAlertWebhooksWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Lists the artifacts of a specified digital worker.
+   * 
+   * @param request - ListArtifactsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListArtifactsResponse
+   */
+  async listArtifactsWithOptions(name: string, request: $_model.ListArtifactsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListArtifactsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.artifactPath)) {
+      query["artifactPath"] = request.artifactPath;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListArtifacts",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/artifacts`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListArtifactsResponse>(await this.callApi(params, req, runtime), new $_model.ListArtifactsResponse({}));
+  }
+
+  /**
+   * Lists the artifacts of a specified digital worker.
+   * 
+   * @param request - ListArtifactsRequest
+   * @returns ListArtifactsResponse
+   */
+  async listArtifacts(name: string, request: $_model.ListArtifactsRequest): Promise<$_model.ListArtifactsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listArtifactsWithOptions(name, request, headers, runtime);
   }
 
   /**
@@ -9430,7 +9894,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists skill versions.
+   * Lists the skill versions.
    * 
    * @remarks
    * Lists historical skill versions.
@@ -9460,7 +9924,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists skill versions.
+   * Lists the skill versions.
    * 
    * @remarks
    * Lists historical skill versions.
@@ -11286,6 +11750,71 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the subscription and notification policies in a specified workspace by using paging.
+   * 
+   * @param request - ListSubscriptionAndNotifyStrategiesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSubscriptionAndNotifyStrategiesResponse
+   */
+  async listSubscriptionAndNotifyStrategiesWithOptions(request: $_model.ListSubscriptionAndNotifyStrategiesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListSubscriptionAndNotifyStrategiesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.orderBy)) {
+      query["orderBy"] = request.orderBy;
+    }
+
+    if (!$dara.isNull(request.orderDesc)) {
+      query["orderDesc"] = request.orderDesc;
+    }
+
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSubscriptionAndNotifyStrategies",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/api/eventbase/strategy/subscription-and-notify/listV2`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSubscriptionAndNotifyStrategiesResponse>(await this.callApi(params, req, runtime), new $_model.ListSubscriptionAndNotifyStrategiesResponse({}));
+  }
+
+  /**
+   * Queries the subscription and notification policies in a specified workspace by using paging.
+   * 
+   * @param request - ListSubscriptionAndNotifyStrategiesRequest
+   * @returns ListSubscriptionAndNotifyStrategiesResponse
+   */
+  async listSubscriptionAndNotifyStrategies(request: $_model.ListSubscriptionAndNotifyStrategiesRequest): Promise<$_model.ListSubscriptionAndNotifyStrategiesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listSubscriptionAndNotifyStrategiesWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Queries subscriptions.
    * 
    * @param request - ListSubscriptionsRequest
@@ -11656,7 +12185,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+   * Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
    * 
    * @remarks
    * Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
@@ -11710,7 +12239,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+   * Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
    * 
    * @remarks
    * Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
@@ -13057,7 +13586,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the integration.
+   * Updates an integration.
    * 
    * @remarks
    * Updates the integration configuration.
@@ -13094,7 +13623,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the integration.
+   * Updates an integration.
    * 
    * @remarks
    * Updates the integration configuration.
@@ -14848,6 +15377,55 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateTransformerWithOptions(transformerId, request, headers, runtime);
+  }
+
+  /**
+   * Adjusts the execution order of event processing flows.
+   * 
+   * @param request - UpdateTransformerSortIdRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateTransformerSortIdResponse
+   */
+  async updateTransformerSortIdWithOptions(transformerId: string, request: $_model.UpdateTransformerSortIdRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateTransformerSortIdResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.sortId)) {
+      query["sortId"] = request.sortId;
+    }
+
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateTransformerSortId",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/transformers/${$dara.URL.percentEncode(transformerId)}/updateSortId`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateTransformerSortIdResponse>(await this.callApi(params, req, runtime), new $_model.UpdateTransformerSortIdResponse({}));
+  }
+
+  /**
+   * Adjusts the execution order of event processing flows.
+   * 
+   * @param request - UpdateTransformerSortIdRequest
+   * @returns UpdateTransformerSortIdResponse
+   */
+  async updateTransformerSortId(transformerId: string, request: $_model.UpdateTransformerSortIdRequest): Promise<$_model.UpdateTransformerSortIdResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateTransformerSortIdWithOptions(transformerId, request, headers, runtime);
   }
 
   /**

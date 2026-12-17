@@ -6,7 +6,7 @@ import { IncidentForView } from "./IncidentForView";
 export class ResolveIncidentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The single alert template object.
+   * The alert template object.
    * 
    * @example
    * 6

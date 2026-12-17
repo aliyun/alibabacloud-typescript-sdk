@@ -52,7 +52,7 @@ export class CreateDigitalEmployeeSkillRequestFiles extends $dara.Model {
 export class CreateDigitalEmployeeSkillRequest extends $dara.Model {
   /**
    * @remarks
-   * The skill description.
+   * The description of the skill.
    * 
    * @example
    * test
@@ -83,7 +83,7 @@ export class CreateDigitalEmployeeSkillRequest extends $dara.Model {
   files?: CreateDigitalEmployeeSkillRequestFiles[];
   /**
    * @remarks
-   * The remark.
+   * The remarks.
    * 
    * @example
    * remark
@@ -91,7 +91,7 @@ export class CreateDigitalEmployeeSkillRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The skill name.
+   * The name of the skill.
    * 
    * This parameter is required.
    * 

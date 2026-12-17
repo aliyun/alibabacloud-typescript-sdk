@@ -13,7 +13,7 @@ export class CreateDigitalEmployeeSkillResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The skill name.
+   * The name of the skill.
    * 
    * @example
    * skill

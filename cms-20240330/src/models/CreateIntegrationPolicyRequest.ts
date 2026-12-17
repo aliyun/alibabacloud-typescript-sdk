@@ -29,7 +29,7 @@ export class CreateIntegrationPolicyRequestEntityGroup extends $dara.Model {
   clusterNamespace?: string;
   /**
    * @remarks
-   * Specifies whether to disable unique policy binding. If this feature is enabled, you can create multiple policies for a single container cluster.
+   * Specifies whether to disable the unique binding of the policy. If this parameter is set to true, you can create multiple policies for a single container cluster.
    * 
    * @example
    * true
@@ -95,7 +95,7 @@ export class CreateIntegrationPolicyRequestEntityGroup extends $dara.Model {
 export class CreateIntegrationPolicyRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key.
+   * The key of the tag.
    * 
    * @example
    * use
@@ -103,7 +103,7 @@ export class CreateIntegrationPolicyRequestTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value.
+   * The value of the tag.
    * 
    * @example
    * database
@@ -135,12 +135,20 @@ export class CreateIntegrationPolicyRequestTags extends $dara.Model {
 export class CreateIntegrationPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The policy creation version. Valid values: v1 and v2. If you do not specify this parameter or leave it empty, v2 is used. If you specify v1, a v1-compatible environment is created for ECS and Cloud.
+   * The policy creation version. Valid values: v1 and v2. If this parameter is not specified or is left empty, v2 is used. If v1 is specified, a v1-compatible environment is created for ECS and Cloud.
    * 
    * @example
    * v2
    */
   apiVersion?: string;
+  /**
+   * @remarks
+   * Specifies whether to perform only pre-checks. Default value: false. If this parameter is set to true, parameter, permission, and resource read checks are retained, but no policy or dependent resources are created, no data is written to the business database, and no asynchronous tasks are submitted. If this parameter is not specified or is set to false, the normal process is executed.
+   * 
+   * @example
+   * true
+   */
+  dryRun?: boolean;
   /**
    * @remarks
    * The entity group used to create the policy. You can quickly create the policy by using the entity group. The clusterId and vpcId parameters are independent of each other.
@@ -156,7 +164,7 @@ export class CreateIntegrationPolicyRequest extends $dara.Model {
   policyName?: string;
   /**
    * @remarks
-   * The policy type, such as CS, ECS, or Cloud.
+   * The policy type. Valid values: CS, ECS, and Cloud.
    * 
    * This parameter is required.
    * 
@@ -179,7 +187,7 @@ export class CreateIntegrationPolicyRequest extends $dara.Model {
   tags?: CreateIntegrationPolicyRequestTags[];
   /**
    * @remarks
-   * The workspace. If you do not specify this parameter, a default workspace is created or used.
+   * The workspace.
    * 
    * @example
    * prometheus
@@ -188,6 +196,7 @@ export class CreateIntegrationPolicyRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       apiVersion: 'apiVersion',
+      dryRun: 'dryRun',
       entityGroup: 'entityGroup',
       policyName: 'policyName',
       policyType: 'policyType',
@@ -200,6 +209,7 @@ export class CreateIntegrationPolicyRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       apiVersion: 'string',
+      dryRun: 'boolean',
       entityGroup: CreateIntegrationPolicyRequestEntityGroup,
       policyName: 'string',
       policyType: 'string',

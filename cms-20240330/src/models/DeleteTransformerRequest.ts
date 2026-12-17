@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteTransformerRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the workspace.
+   * The workspace name.
    * 
    * This parameter is required.
    * 

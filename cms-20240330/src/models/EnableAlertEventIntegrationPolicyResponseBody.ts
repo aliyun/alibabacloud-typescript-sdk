@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EnableAlertEventIntegrationPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the integration.
+   * The returned integration ID.
    * 
    * @example
    * 11ebd9ef8b614829bcb492af2c941a3f

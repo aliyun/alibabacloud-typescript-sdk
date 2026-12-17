@@ -2,7 +2,86 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess extends $dara.Model {
+  /**
+   * @remarks
+   * The access control type of the Classic Load Balancer (CLB) listener. Valid values:
+   * - off: Disabled.
+   * - white: Whitelist.
+   * - black: Blacklist.
+   * This field is omitted for Network Load Balancer (NLB) instances.
+   * 
+   * @example
+   * white
+   */
+  aclType?: string;
+  /**
+   * @remarks
+   * Indicates whether the control plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.
+   * 
+   * @example
+   * true
+   */
+  controlPlaneAccessible?: boolean;
+  /**
+   * @remarks
+   * Indicates whether the data plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.
+   * 
+   * @example
+   * false
+   */
+  dataPlaneAccessible?: boolean;
+  /**
+   * @remarks
+   * The access control entries for the internal API server port listener. Bare IP addresses are normalized to /32 or /128. This field is omitted for Network Load Balancer (NLB) instances.
+   */
+  entries?: string[];
+  /**
+   * @remarks
+   * The ID of the internal load balancer instance for the control plane. Both Classic Load Balancer (CLB) instances with the lb- prefix and Network Load Balancer (NLB) instances with the nlb- prefix are supported.
+   * 
+   * @example
+   * lb-bp1example123456789
+   */
+  loadBalancerId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      aclType: 'aclType',
+      controlPlaneAccessible: 'controlPlaneAccessible',
+      dataPlaneAccessible: 'dataPlaneAccessible',
+      entries: 'entries',
+      loadBalancerId: 'loadBalancerId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      aclType: 'string',
+      controlPlaneAccessible: 'boolean',
+      dataPlaneAccessible: 'boolean',
+      entries: { 'type': 'array', 'itemType': 'string' },
+      loadBalancerId: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.entries)) {
+      $dara.Model.validateArray(this.entries);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetIntegrationPolicyResponseBodyPolicyBindResource extends $dara.Model {
+  /**
+   * @remarks
+   * The internal API server connectivity of the cluster attached to the access policy. This field is returned only when you query a single Container Service (CS) policy and obtain the internal load balancer information.
+   */
+  apiServerAccess?: GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess;
   /**
    * @remarks
    * The cluster ID.
@@ -21,7 +100,7 @@ export class GetIntegrationPolicyResponseBodyPolicyBindResource extends $dara.Mo
   clusterType?: string;
   /**
    * @remarks
-   * The UID of the actual owner of the bound resource in cross-account scenarios.
+   * The actual owner UID of the bound resource in cross-account scenarios.
    * 
    * @example
    * 12xxxx
@@ -45,6 +124,7 @@ export class GetIntegrationPolicyResponseBodyPolicyBindResource extends $dara.Mo
   vpcId?: string;
   static names(): { [key: string]: string } {
     return {
+      apiServerAccess: 'apiServerAccess',
       clusterId: 'clusterId',
       clusterType: 'clusterType',
       entityUserId: 'entityUserId',
@@ -55,6 +135,7 @@ export class GetIntegrationPolicyResponseBodyPolicyBindResource extends $dara.Mo
 
   static types(): { [key: string]: any } {
     return {
+      apiServerAccess: GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess,
       clusterId: 'string',
       clusterType: 'string',
       entityUserId: 'string',
@@ -64,6 +145,9 @@ export class GetIntegrationPolicyResponseBodyPolicyBindResource extends $dara.Mo
   }
 
   validate() {
+    if(this.apiServerAccess && typeof (this.apiServerAccess as any).validate === 'function') {
+      (this.apiServerAccess as any).validate();
+    }
     super.validate();
   }
 
@@ -75,7 +159,7 @@ export class GetIntegrationPolicyResponseBodyPolicyBindResource extends $dara.Mo
 export class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesAnnotations extends $dara.Model {
   /**
    * @remarks
-   * The operation performed.
+   * The operation to perform.
    * 
    * @example
    * add
@@ -133,12 +217,12 @@ export class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesFieldRu
   fieldKey?: string;
   /**
    * @remarks
-   * The field content.
+   * The field values.
    */
   fieldValues?: string[];
   /**
    * @remarks
-   * The operation performed.
+   * The operation to perform.
    * 
    * @example
    * add
@@ -183,7 +267,7 @@ export class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesIpMatch
   ipCidr?: string;
   /**
    * @remarks
-   * The key of the IP address field.
+   * The key of the IP field.
    * 
    * @example
    * test-key
@@ -215,7 +299,7 @@ export class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesIpMatch
 export class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesLabels extends $dara.Model {
   /**
    * @remarks
-   * The operation performed.
+   * The operation to perform.
    * 
    * @example
    * add
@@ -265,7 +349,7 @@ export class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesLabels 
 export class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesTags extends $dara.Model {
   /**
    * @remarks
-   * The operation performed.
+   * The operation to perform.
    * 
    * @example
    * add
@@ -325,7 +409,7 @@ export class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRules extend
   entityTypes?: string[];
   /**
    * @remarks
-   * The list of property rules.
+   * The list of field rules.
    */
   fieldRules?: GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesFieldRules[];
   /**
@@ -335,7 +419,7 @@ export class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRules extend
   instanceIds?: string[];
   /**
    * @remarks
-   * The IP address matching rule.
+   * The IP match rule.
    */
   ipMatchRule?: GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesIpMatchRule;
   /**
@@ -454,7 +538,7 @@ export class GetIntegrationPolicyResponseBodyPolicyEntityGroup extends $dara.Mod
   entityRules?: GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRules;
   /**
    * @remarks
-   * The query condition.
+   * Used for queries.
    * 
    * @example
    * status: 200 AND totalTime > 0.5
@@ -618,12 +702,12 @@ export class GetIntegrationPolicyResponseBodyPolicy extends $dara.Model {
   apiVersion?: string;
   /**
    * @remarks
-   * The bound resource information.
+   * The information about the bound resources.
    */
   bindResource?: GetIntegrationPolicyResponseBodyPolicyBindResource;
   /**
    * @remarks
-   * The installation status of umodel in the container environment.
+   * The umodel installation status in the container environment.
    * 
    * @example
    * true

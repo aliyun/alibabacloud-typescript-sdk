@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
+   * The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
    * 
    * @example
    * acs.ecs.instance
@@ -13,7 +13,7 @@ export class ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries extends
   entityType?: string;
   /**
    * @remarks
-   * The SPL used to query this entity type. Filter conditions are retained in this statement.
+   * The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.
    * 
    * @example
    * .entity with(type=\"acs.ecs.instance\")
@@ -211,7 +211,7 @@ export class ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus extend
   interURL?: string;
   /**
    * @remarks
-   * The internal network endpoint of the storage instance.
+   * The internal network access endpoint of the storage instance.
    * 
    * @example
    * https://cn-hangzhou-intranet.arms.aliyuncs.com
@@ -227,7 +227,7 @@ export class ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus extend
   name?: string;
   /**
    * @remarks
-   * The project to which data is actually written.
+   * The actual project to which data is written.
    * 
    * @example
    * cms-project
@@ -391,7 +391,7 @@ export class ListWorkspaceAddonReleasesResponseBodyReleases extends $dara.Model 
   entityGroupId?: string;
   /**
    * @remarks
-   * The statements used to query the workspace EntityStore and obtain the connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.
+   * The statements used to query the workspace EntityStore and retrieve connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.
    */
   entityQueries?: ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries[];
   /**
@@ -436,7 +436,7 @@ export class ListWorkspaceAddonReleasesResponseBodyReleases extends $dara.Model 
   releaseName?: string;
   /**
    * @remarks
-   * The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.
+   * The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.
    * 
    * @example
    * Ready
@@ -505,7 +505,7 @@ export class ListWorkspaceAddonReleasesResponseBodyReleases extends $dara.Model 
 export class ListWorkspaceAddonReleasesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token for the next page. An empty value indicates that there are no more pages. The example shows the format only. Do not construct it manually.
+   * The pagination token for the next page. An empty value indicates that no more pages are available. The example shows only the format. Do not construct the value.
    * 
    * @example
    * MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDowLjE2NS4w
@@ -513,7 +513,7 @@ export class ListWorkspaceAddonReleasesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The add-on releases on the current page. Use the nextToken value in the response to query the next page.
+   * The add-on releases on the current page. To query the next page, use the nextToken value in the response.
    */
   releases?: ListWorkspaceAddonReleasesResponseBodyReleases[];
   /**

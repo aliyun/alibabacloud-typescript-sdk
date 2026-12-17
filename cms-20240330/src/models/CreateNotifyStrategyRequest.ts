@@ -11,7 +11,7 @@ export class CreateNotifyStrategyRequest extends $dara.Model {
   body?: NotifyStrategyForModify;
   /**
    * @remarks
-   * The name of the workspace.
+   * The workspace name.
    * 
    * @example
    * workspace-test

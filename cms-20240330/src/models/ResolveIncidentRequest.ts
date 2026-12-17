@@ -16,7 +16,7 @@ export class ResolveIncidentRequest extends $dara.Model {
    * The name of the operator.
    * 
    * @example
-   * Zhang San
+   * John Doe
    */
   operatorName?: string;
   /**
@@ -29,10 +29,10 @@ export class ResolveIncidentRequest extends $dara.Model {
   rootCauseCategory?: string;
   /**
    * @remarks
-   * The description of the Solutions.
+   * The Solutions description.
    * 
    * @example
-   * Normal operation restored after restarting the service
+   * Recovered to normal after restarting the service
    */
   solution?: string;
   /**

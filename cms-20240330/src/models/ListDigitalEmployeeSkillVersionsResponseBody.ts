@@ -31,7 +31,7 @@ export class ListDigitalEmployeeSkillVersionsResponseBodyData extends $dara.Mode
   displayName?: string;
   /**
    * @remarks
-   * Indicates whether it is enabled.
+   * Indicates whether the skill version is enabled.
    * 
    * @example
    * true

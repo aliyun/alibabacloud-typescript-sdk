@@ -25,7 +25,7 @@ export class ListWorkspaceAddonReleasesShrinkRequest extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The maximum number of releases to return per page. If this parameter is omitted or set to 0, the default value 100 is used. The maximum value is 1000.
+   * The maximum number of releases to return on each page. If this parameter is omitted or set to 0, the default value 100 is used. The maximum value is 1000.
    * 
    * @example
    * 100
@@ -33,7 +33,7 @@ export class ListWorkspaceAddonReleasesShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Do not specify this parameter for the first request. For subsequent requests, use the nextToken value returned from the previous page. An empty response indicates that no more pages are available. The example shows the format only. Do not construct the token manually.
+   * The pagination token. Do not specify this parameter for the first request. For subsequent requests, use the nextToken value returned from the previous page. An empty response indicates that no more pages are available. The example only shows the format. Do not construct the token manually.
    * 
    * @example
    * MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDowLjE2NS4w

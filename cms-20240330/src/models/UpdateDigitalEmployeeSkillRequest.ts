@@ -85,7 +85,7 @@ export class UpdateDigitalEmployeeSkillRequest extends $dara.Model {
   files?: UpdateDigitalEmployeeSkillRequestFiles[];
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * remark
