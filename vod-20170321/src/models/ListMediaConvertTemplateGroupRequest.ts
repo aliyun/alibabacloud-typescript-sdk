@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMediaConvertTemplateGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries to return per page. Default value: **30**. Valid values: **1** to **200**.
+   * The maximum number of entries to return on each page. Default value: **30**. Valid values: **1** to **200**.
    * 
    * @example
    * 30
@@ -13,7 +13,7 @@ export class ListMediaConvertTemplateGroupRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination cursor. You do not need to specify this parameter for the first call. The value is a string in the format of page_N, where N is the page number. You can pass the NextToken value returned in the previous response to obtain the next page. If the response does not return NextToken, all data has been read.
+   * The pagination cursor. You do not need to specify this parameter for the first call. The value is a string in the format of page_N, where N is the page number. You can specify the NextToken value returned in the previous response to obtain the next page. If no NextToken is returned in the response, all data has been read.
    * 
    * @example
    * page_2

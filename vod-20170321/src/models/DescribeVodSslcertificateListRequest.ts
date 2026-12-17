@@ -22,7 +22,7 @@ export class DescribeVodSSLCertificateListRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size. Valid values: any integer from 1 to 1000.
+   * The number of entries per page. Valid values: any integer from 1 to 1000.
    * 
    * @example
    * 10
@@ -30,7 +30,7 @@ export class DescribeVodSSLCertificateListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The certificate name for fuzzy match.
+   * The keyword for fuzzy match of certificate names.
    * 
    * @example
    * certabc

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitAIImageAuditJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The image review task ID.
+   * The ID of the image review task.
    * 
    * @example
    * b1aa3024aee64*****6dc8ca20dbc328

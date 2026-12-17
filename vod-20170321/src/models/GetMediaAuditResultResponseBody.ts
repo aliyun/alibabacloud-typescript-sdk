@@ -7,16 +7,16 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultAudioResult extends 
    * @remarks
    * The category of the moderation result. Valid values:
    * 
-   * - **normal**: Normal content.
-   * - **spam**: Spam.
-   * - **ad**: Ads.
-   * - **politics**: Political content.
-   * - **terrorism**: Terrorist content.
-   * - **abuse**: Abuse.
-   * - **porn**: Pornographic content.
-   * - **flood**: Flooding.
-   * - **contraband**: Contraband.
-   * - **meaningless**: Meaningless content.
+   * - **normal**: normal.
+   * - **spam**: spam.
+   * - **ad**: ads.
+   * - **politics**: political content.
+   * - **terrorism**: terrorism.
+   * - **abuse**: abuse.
+   * - **porn**: pornography.
+   * - **flood**: flooding.
+   * - **contraband**: contraband.
+   * - **meaningless**: meaningless.
    * 
    * @example
    * normal
@@ -24,7 +24,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultAudioResult extends 
   label?: string;
   /**
    * @remarks
-   * The moderation scenario. Fixed value: **antispam**.
+   * The moderation scene. Fixed value: **antispam**.
    * 
    * @example
    * antispam
@@ -32,7 +32,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultAudioResult extends 
   scene?: string;
   /**
    * @remarks
-   * The confidence score for the matched label in the audio. Valid values: `[0, 100]`. The score indicates the probability that the audio belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The score of the audio that hits the label. Valid values: `[0, 100]`. The score indicates the probability that the audio belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 99.91
@@ -40,11 +40,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultAudioResult extends 
   score?: string;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The suggestion for the content moderation result. Valid values:
    * 
-   * - **block**: The content is blocked.
-   * - **review**: The content requires manual review.
-   * - **pass**: The content passes the moderation.
+   * - **block**: violation.
+   * - **review**: suspected.
+   * - **pass**: passed.
    * 
    * @example
    * pass
@@ -82,54 +82,54 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultImageResultResult ex
    * @remarks
    * The category of the moderation result.
    * 
-   * When the scene is **porn**, valid values are:
+   * If the scene is **porn**, valid values:
    * 
-   * - **porn**: Pornographic content.
-   * - **sexy**: Sexy content.
-   * - **normal**: Normal content.
+   * - **porn**: pornography.
+   * - **sexy**: sexy.
+   * - **normal**: normal.
    * 
-   * When the scene is **terrorism**, valid values are:
+   * If the scene is **terrorism**, valid values:
    * 
-   * - **normal**: Normal content.
-   * - **bloody**: Bloody content.
-   * - **explosion**: Explosions and smoke.
-   * - **outfit**: Special outfits.
-   * - **logo**: Special logos.
-   * - **weapon**: Weapons.
-   * - **politics**: Political content.
-   * - **violence**: Violence.
-   * - **crowd**: Crowds.
-   * - **parade**: Parades.
-   * - **carcrash**: Car crashes.
-   * - **flag**: Flags.
-   * - **location**: Landmarks.
-   * - **others**: Others.
+   * - **normal**: normal.
+   * - **bloody**: bloody.
+   * - **explosion**: explosion and smoke.
+   * - **outfit**: special outfits.
+   * - **logo**: special logos.
+   * - **weapon**: weapons.
+   * - **politics**: political content.
+   * - **violence**: fighting.
+   * - **crowd**: gatherings.
+   * - **parade**: parades.
+   * - **carcrash**: car crashes.
+   * - **flag**: flags.
+   * - **location**: landmarks.
+   * - **others**: others.
    * 
-   * When the scene is **ad**, valid values are:
+   * If the scene is **ad**, valid values:
    * 
-   * - **normal**: Normal content.
-   * - **ad**: Other ads.
-   * - **politics**: Text containing political content.
-   * - **porn**: Text containing pornographic content.
-   * - **abuse**: Text containing abusive content.
-   * - **terrorism**: Text containing terrorist content.
-   * - **contraband**: Text containing contraband content.
-   * - **spam**: Text containing other spam content.
-   * - **npx**: Intrusive ads.
+   * - **normal**: normal.
+   * - **ad**: other ads.
+   * - **politics**: text containing political content.
+   * - **porn**: text containing pornographic content.
+   * - **abuse**: text containing abusive content.
+   * - **terrorism**: text containing terrorism content.
+   * - **contraband**: text containing contraband content.
+   * - **spam**: text containing other spam content.
+   * - **npx**: intrusive ads.
    * - **qrcode**: QR codes.
-   * - **programCode**: Mini program codes.
+   * - **programCode**: mini program codes.
    * 
-   * When the scene is **live**, valid values are:
-   * - **normal**: Normal content.
-   * - **meaningless**: No content in the image, such as a black or white screen.
+   * If the scene is **live**, valid values:
+   * - **normal**: normal.
+   * - **meaningless**: no content in the image, such as a black or white screen.
    * - **PIP**: Picture-in-Picture (PiP).
-   * - **smoking**: Smoking.
-   * - **drivelive**: Live streaming in a car.
+   * - **smoking**: smoking.
+   * - **drivelive**: live streaming in a vehicle.
    * 
-   * When the scene is **logo**, valid values are:
-   * - **normal**: Normal content.
-   * - **TV**: Regulated logos.
-   * - **trademark**: Trademarks.
+   * If the scene is **logo**, valid values:
+   * - **normal**: normal.
+   * - **TV**: regulated logos.
+   * - **trademark**: trademarks.
    * 
    * @example
    * porn
@@ -137,13 +137,13 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultImageResultResult ex
   label?: string;
   /**
    * @remarks
-   * The moderation scenario. Valid values:
+   * The moderation scene. Valid values:
    * 
-   * - **porn**: Pornography detection.
-   * - **terrorism**: Terrorist and political content detection.
-   * - **ad**: Image and text violation detection.
-   * - **live**: Inappropriate scene detection.
-   * - **logo**: Image logo detection.
+   * - **porn**: pornography detection.
+   * - **terrorism**: terrorism and political content detection.
+   * - **ad**: image and text violation detection.
+   * - **live**: undesirable scene detection.
+   * - **logo**: image logo detection.
    * 
    * @example
    * porn
@@ -151,7 +151,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultImageResultResult ex
   scene?: string;
   /**
    * @remarks
-   * The confidence score for the matched label in the image. Valid values: `[0, 100]`. The score indicates the probability that the image belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The score of the image that hits the label. Valid values: `[0, 100]`. The score indicates the probability that the image belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100.00000
@@ -159,11 +159,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultImageResultResult ex
   score?: string;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The suggestion for the content moderation result. Valid values:
    * 
-   * - **block**: The content is blocked.
-   * - **review**: The content requires manual review.
-   * - **pass**: The content passes the moderation.
+   * - **block**: violation.
+   * - **review**: suspected.
+   * - **pass**: passed.
    * 
    * @example
    * pass
@@ -201,12 +201,12 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultImageResult extends 
    * @remarks
    * The category of the image moderation result. Multiple values are separated by commas (,). Valid values:
    * 
-   * - **porn**: Pornographic content.
-   * - **terrorism**: Terrorist and political content.
-   * - **ad**: Image and text violations.
-   * - **live**: Inappropriate scenes.
-   * - **logo**: Image logos.
-   * - **normal**: Normal content.
+   * - **porn**: pornographic content.
+   * - **terrorism**: terrorism and political content.
+   * - **ad**: image and text violations.
+   * - **live**: undesirable scenes.
+   * - **logo**: image logos.
+   * - **normal**: normal.
    * 
    * @example
    * porn
@@ -219,11 +219,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultImageResult extends 
   result?: GetMediaAuditResultResponseBodyMediaAuditResultImageResultResult[];
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The suggestion for the content moderation result. Valid values:
    * 
-   * - **block**: The content is blocked.
-   * - **review**: The content requires manual review.
-   * - **pass**: The content passes the moderation.
+   * - **block**: violation.
+   * - **review**: suspected.
+   * - **pass**: passed.
    * 
    * @example
    * pass
@@ -290,13 +290,13 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultTextResult extends $
    * @remarks
    * The category of the moderation result. Valid values:
    * 
-   * - **spam**: Spam.
-   * - **ad**: Ads.
-   * - **abuse**: Abuse.
-   * - **flood**: Flooding.
-   * - **contraband**: Contraband.
-   * - **meaningless**: Meaningless content.
-   * - **normal**: Normal content.
+   * - **spam**: spam.
+   * - **ad**: ads.
+   * - **abuse**: abuse.
+   * - **flood**: flooding.
+   * - **contraband**: contraband.
+   * - **meaningless**: meaningless.
+   * - **normal**: normal.
    * 
    * @example
    * ad
@@ -304,7 +304,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultTextResult extends $
   label?: string;
   /**
    * @remarks
-   * The moderation scenario. Fixed value: **antispam**.
+   * The moderation scene. Fixed value: **antispam**.
    * 
    * @example
    * antispam
@@ -312,7 +312,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultTextResult extends $
   scene?: string;
   /**
    * @remarks
-   * The confidence score for the matched label in the text snapshot. Valid values: `[0, 100]`. The score indicates the probability that the text belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The score of the text snapshot that hits the label. Valid values: `[0, 100]`. The score indicates the probability that the text belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100.00000
@@ -320,11 +320,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultTextResult extends $
   score?: string;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The suggestion for the content moderation result. Valid values:
    * 
-   * - **block**: The content is blocked.
-   * - **review**: The content requires manual review.
-   * - **pass**: The content passes the moderation.
+   * - **block**: violation.
+   * - **review**: suspected.
+   * - **pass**: passed.
    * 
    * @example
    * pass
@@ -381,17 +381,17 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultC
   /**
    * @remarks
    * The category of the ad moderation result. Valid values:
-   * - **normal**: Normal content.
-   * - **ad**: Other ads.
-   * - **politics**: Text containing political content.
-   * - **porn**: Text containing pornographic content.
-   * - **abuse**: Text containing abusive content.
-   * - **terrorism**: Text containing terrorist content.
-   * - **contraband**: Text containing contraband content.
-   * - **spam**: Text containing other spam content.
-   * - **npx**: Intrusive ads.
+   * - **normal**: normal.
+   * - **ad**: other ads.
+   * - **politics**: text containing political content.
+   * - **porn**: text containing pornographic content.
+   * - **abuse**: text containing abusive content.
+   * - **terrorism**: text containing terrorism content.
+   * - **contraband**: text containing contraband content.
+   * - **spam**: text containing other spam content.
+   * - **npx**: intrusive ads.
    * - **qrcode**: QR codes.
-   * - **programCode**: Mini program codes.
+   * - **programCode**: mini program codes.
    * 
    * @example
    * ad
@@ -424,17 +424,17 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultT
   /**
    * @remarks
    * The category of the ad moderation result. Valid values:
-   * - **normal**: Normal content.
-   * - **ad**: Other ads.
-   * - **politics**: Text containing political content.
-   * - **porn**: Text containing pornographic content.
-   * - **abuse**: Text containing abusive content.
-   * - **terrorism**: Text containing terrorist content.
-   * - **contraband**: Text containing contraband content.
-   * - **spam**: Text containing other spam content.
-   * - **npx**: Intrusive ads.
+   * - **normal**: normal.
+   * - **ad**: other ads.
+   * - **politics**: text containing political content.
+   * - **porn**: text containing pornographic content.
+   * - **abuse**: text containing abusive content.
+   * - **terrorism**: text containing terrorism content.
+   * - **contraband**: text containing contraband content.
+   * - **spam**: text containing other spam content.
+   * - **npx**: intrusive ads.
    * - **qrcode**: QR codes.
-   * - **programCode**: Mini program codes.
+   * - **programCode**: mini program codes.
    * 
    * @example
    * ad
@@ -442,7 +442,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultT
   label?: string;
   /**
    * @remarks
-   * The confidence score for the matched label in the video snapshot. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The score of the video snapshot that hits the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -494,7 +494,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultT
 export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResult extends $dara.Model {
   /**
    * @remarks
-   * The average confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The average score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -502,23 +502,23 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResult 
   averageScore?: string;
   /**
    * @remarks
-   * The number of video snapshots for each category in the moderation result.
+   * The categories of the moderation results and the number of video snapshots for each category.
    */
   counterList?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultCounterList[];
   /**
    * @remarks
    * The category of the ad moderation result. Valid values:
-   * - **normal**: Normal content.
-   * - **ad**: Other ads.
-   * - **politics**: Text containing political content.
-   * - **porn**: Text containing pornographic content.
-   * - **abuse**: Text containing abusive content.
-   * - **terrorism**: Text containing terrorist content.
-   * - **contraband**: Text containing contraband content.
-   * - **spam**: Text containing other spam content.
-   * - **npx**: Intrusive ads.
+   * - **normal**: normal.
+   * - **ad**: other ads.
+   * - **politics**: text containing political content.
+   * - **porn**: text containing pornographic content.
+   * - **abuse**: text containing abusive content.
+   * - **terrorism**: text containing terrorism content.
+   * - **contraband**: text containing contraband content.
+   * - **spam**: text containing other spam content.
+   * - **npx**: intrusive ads.
    * - **qrcode**: QR codes.
-   * - **programCode**: Mini program codes.
+   * - **programCode**: mini program codes.
    * 
    * @example
    * ad
@@ -526,7 +526,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResult 
   label?: string;
   /**
    * @remarks
-   * The maximum confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -534,11 +534,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResult 
   maxScore?: string;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The suggestion for the content moderation result. Valid values:
    * 
-   * - **block**: The content is blocked.
-   * - **review**: The content requires manual review.
-   * - **pass**: The content passes the moderation.
+   * - **block**: violation.
+   * - **review**: suspected.
+   * - **pass**: passed.
    * 
    * @example
    * block
@@ -546,7 +546,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResult 
   suggestion?: string;
   /**
    * @remarks
-   * The information about the video snapshots with the highest scores for the matched label.
+   * The information about the video snapshots with the highest scores for the hit label.
    */
   topList?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultTopList[];
   static names(): { [key: string]: string } {
@@ -589,12 +589,18 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResult 
 export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhancedResultCounterList extends $dara.Model {
   /**
    * @remarks
-   * The number of video snapshots for the corresponding label.
+   * The number of video frames for the corresponding label.
+   * 
+   * @example
+   * 10
    */
   count?: number;
   /**
    * @remarks
    * The moderation result label.
+   * 
+   * @example
+   * porn
    */
   label?: string;
   static names(): { [key: string]: string } {
@@ -624,21 +630,33 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnha
   /**
    * @remarks
    * The moderation result category.
+   * 
+   * @example
+   * porn
    */
   label?: string;
   /**
    * @remarks
-   * The confidence score of the video snapshot that matches the label.
+   * The confidence score of the video snapshot for the matched label.
+   * 
+   * @example
+   * 99.5
    */
   score?: string;
   /**
    * @remarks
-   * The timestamp of the video snapshot in the video.
+   * The position of the video snapshot in the video.
+   * 
+   * @example
+   * 2026-01-02T03:04:05Z
    */
   timestamp?: string;
   /**
    * @remarks
    * The URL of the video snapshot.
+   * 
+   * @example
+   * https://example.com/audit/snapshot-00001.jpg
    */
   url?: string;
   static names(): { [key: string]: string } {
@@ -671,7 +689,10 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnha
 export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhancedResult extends $dara.Model {
   /**
    * @remarks
-   * The average confidence score of the matched frames. This parameter is not returned if no frames are matched.
+   * The average confidence score of the matched frames. This field is left empty if no frames are matched.
+   * 
+   * @example
+   * 99.5
    */
   averageScore?: string;
   /**
@@ -689,12 +710,15 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnha
   label?: string;
   /**
    * @remarks
-   * The maximum confidence score of the matched frames. This parameter is not returned if no frames are matched.
+   * The maximum confidence score of the matched frames. This field is left empty if no frames are matched.
+   * 
+   * @example
+   * 100
    */
   maxScore?: string;
   /**
    * @remarks
-   * The image moderation conclusion, which is mapped from frameResult.riskLevel: high is mapped to block, medium or low is mapped to review, and none is mapped to pass.
+   * The frame moderation conclusion, which is mapped from frameResult.riskLevel: high maps to block, medium or low maps to review, and none maps to pass.
    * 
    * @example
    * pass
@@ -754,11 +778,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResul
   /**
    * @remarks
    * The category of the moderation result. Valid values:
-   * - **normal**: Normal content.
-   * - **meaningless**: No content in the image, such as a black or white screen.
+   * - **normal**: normal.
+   * - **meaningless**: no content in the image, such as a black or white screen.
    * - **PIP**: Picture-in-Picture (PiP).
-   * - **smoking**: Smoking.
-   * - **drivelive**: Live streaming in a car.
+   * - **smoking**: smoking.
+   * - **drivelive**: live streaming in a vehicle.
    * 
    * @example
    * smoking
@@ -791,11 +815,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResul
   /**
    * @remarks
    * The category of the moderation result. Valid values:
-   * - **normal**: Normal content.
-   * - **meaningless**: No content in the image, such as a black or white screen.
+   * - **normal**: normal.
+   * - **meaningless**: no content in the image, such as a black or white screen.
    * - **PIP**: Picture-in-Picture (PiP).
-   * - **smoking**: Smoking.
-   * - **drivelive**: Live streaming in a car.
+   * - **smoking**: smoking.
+   * - **drivelive**: live streaming in a vehicle.
    * 
    * @example
    * smoking
@@ -803,7 +827,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResul
   label?: string;
   /**
    * @remarks
-   * The confidence score for the matched label in the video snapshot. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The score of the video snapshot that hits the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -855,7 +879,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResul
 export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResult extends $dara.Model {
   /**
    * @remarks
-   * The average confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The average score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -863,17 +887,17 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResul
   averageScore?: string;
   /**
    * @remarks
-   * The number of video snapshots for each inappropriate content category in the moderation result.
+   * The categories of the undesirable moderation results and the number of video snapshots for each category.
    */
   counterList?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResultCounterList[];
   /**
    * @remarks
    * The category of the moderation result. Valid values:
-   * - **normal**: Normal content.
-   * - **meaningless**: No content in the image, such as a black or white screen.
+   * - **normal**: normal.
+   * - **meaningless**: no content in the image, such as a black or white screen.
    * - **PIP**: Picture-in-Picture (PiP).
-   * - **smoking**: Smoking.
-   * - **drivelive**: Live streaming in a car.
+   * - **smoking**: smoking.
+   * - **drivelive**: live streaming in a vehicle.
    * 
    * @example
    * smoking
@@ -881,7 +905,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResul
   label?: string;
   /**
    * @remarks
-   * The maximum confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -889,11 +913,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResul
   maxScore?: string;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The suggestion for the content moderation result. Valid values:
    * 
-   * - **block**: The content is blocked.
-   * - **review**: The content requires manual review.
-   * - **pass**: The content passes the moderation.
+   * - **block**: violation.
+   * - **review**: suspected.
+   * - **pass**: passed.
    * 
    * @example
    * block
@@ -901,7 +925,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResul
   suggestion?: string;
   /**
    * @remarks
-   * The information about the video snapshots with the highest scores for the matched label.
+   * The information about the video snapshots with the highest scores for the hit label.
    */
   topList?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResultTopList[];
   static names(): { [key: string]: string } {
@@ -953,9 +977,9 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResul
   /**
    * @remarks
    * The category of the logo moderation result. Valid values:
-   * - **normal**: Normal content.
-   * - **TV**: Regulated logos.
-   * - **trademark**: Trademarks.
+   * - **normal**: normal.
+   * - **TV**: regulated logos.
+   * - **trademark**: trademarks.
    * 
    * @example
    * TV
@@ -988,9 +1012,9 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResul
   /**
    * @remarks
    * The category of the logo moderation result. Valid values:
-   * - **normal**: Normal content.
-   * - **TV**: Regulated logos.
-   * - **trademark**: Trademarks.
+   * - **normal**: normal.
+   * - **TV**: regulated logos.
+   * - **trademark**: trademarks.
    * 
    * @example
    * TV
@@ -998,7 +1022,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResul
   label?: string;
   /**
    * @remarks
-   * The confidence score for the matched label in the video snapshot. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The score of the video snapshot that hits the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -1050,7 +1074,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResul
 export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResult extends $dara.Model {
   /**
    * @remarks
-   * The average confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The average score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -1058,15 +1082,15 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResul
   averageScore?: string;
   /**
    * @remarks
-   * The number of video snapshots for each category in the moderation result.
+   * The categories of the moderation results and the number of video snapshots for each category.
    */
   counterList?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResultCounterList[];
   /**
    * @remarks
    * The category of the logo moderation result. Valid values:
-   * - **normal**: Normal content.
-   * - **TV**: Regulated logos.
-   * - **trademark**: Trademarks.
+   * - **normal**: normal.
+   * - **TV**: regulated logos.
+   * - **trademark**: trademarks.
    * 
    * @example
    * TV
@@ -1074,7 +1098,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResul
   label?: string;
   /**
    * @remarks
-   * The maximum confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -1082,11 +1106,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResul
   maxScore?: string;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The suggestion for the content moderation result. Valid values:
    * 
-   * - **block**: The content is blocked.
-   * - **review**: The content requires manual review.
-   * - **pass**: The content passes the moderation.
+   * - **block**: violation.
+   * - **review**: suspected.
+   * - **pass**: passed.
    * 
    * @example
    * block
@@ -1094,7 +1118,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResul
   suggestion?: string;
   /**
    * @remarks
-   * The information about the video snapshots with the highest scores for the matched label.
+   * The information about the video snapshots with the highest scores for the hit label.
    */
   topList?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResultTopList[];
   static names(): { [key: string]: string } {
@@ -1145,11 +1169,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResul
   count?: number;
   /**
    * @remarks
-   * The pornography moderation result. Valid values:
+   * The pornography detection result. Valid values:
    * 
-   * - **porn**: Pornographic content.
-   * - **sexy**: Sexy content.
-   * - **normal**: Normal content.
+   * - **porn**: pornography.
+   * - **sexy**: sexy.
+   * - **normal**: normal.
    * 
    * @example
    * porn
@@ -1181,11 +1205,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResul
 export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResultTopList extends $dara.Model {
   /**
    * @remarks
-   * The pornography moderation result. Valid values:
+   * The pornography detection result. Valid values:
    * 
-   * - **porn**: Pornographic content.
-   * - **sexy**: Sexy content.
-   * - **normal**: Normal content.
+   * - **porn**: pornography.
+   * - **sexy**: sexy.
+   * - **normal**: normal.
    * 
    * @example
    * porn
@@ -1193,7 +1217,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResul
   label?: string;
   /**
    * @remarks
-   * The confidence score for the matched label in the video snapshot. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The score of the video snapshot that hits the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100.0000
@@ -1245,7 +1269,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResul
 export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResult extends $dara.Model {
   /**
    * @remarks
-   * The average confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The average score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -1253,16 +1277,16 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResul
   averageScore?: string;
   /**
    * @remarks
-   * The number of video snapshots for each category in the moderation result.
+   * The categories of the moderation results and the number of video snapshots for each category.
    */
   counterList?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResultCounterList[];
   /**
    * @remarks
-   * The pornography moderation result. Valid values:
+   * The pornography detection result. Valid values:
    * 
-   * - **porn**: Pornographic content.
-   * - **sexy**: Sexy content.
-   * - **normal**: Normal content.
+   * - **porn**: pornography.
+   * - **sexy**: sexy.
+   * - **normal**: normal.
    * 
    * @example
    * porn
@@ -1270,7 +1294,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResul
   label?: string;
   /**
    * @remarks
-   * The maximum confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -1278,11 +1302,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResul
   maxScore?: string;
   /**
    * @remarks
-   * The pornography moderation suggestion. Valid values:
+   * The suggestion for the pornography detection result. Valid values:
    * 
-   * - **block**: The content is blocked.
-   * - **review**: The content requires manual review.
-   * - **pass**: The content passes the moderation.
+   * - **block**: violation.
+   * - **review**: suspected.
+   * - **pass**: passed.
    * 
    * @example
    * pass
@@ -1290,7 +1314,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResul
   suggestion?: string;
   /**
    * @remarks
-   * The information about the video snapshots with the highest scores for the matched label.
+   * The information about the video snapshots with the highest scores for the hit label.
    */
   topList?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResultTopList[];
   static names(): { [key: string]: string } {
@@ -1342,20 +1366,20 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorism
   /**
    * @remarks
    * The moderation label for terrorism and political content. Valid values:
-   * - **normal**: The content is normal.
-   * - **bloody**: The content contains bloody scenes.
-   * - **explosion**: The content contains explosions and smoke.
-   * - **outfit**: The content contains special outfits.
-   * - **logo**: The content contains special logos.
-   * - **weapon**: The content contains weapons.
-   * - **politics**: The content contains political elements.
-   * - **violence**: The content contains violence.
-   * - **crowd**: The content contains crowd gatherings.
-   * - **parade**: The content contains parades.
-   * - **carcrash**: The content contains car crash scenes.
-   * - **flag**: The content contains flags.
-   * - **location**: The content contains landmarks.
-   * - **others**: The content contains other elements.
+   * - **normal**: normal
+   * - **bloody**: bloody scenes
+   * - **explosion**: explosions or smoke
+   * - **outfit**: special outfits
+   * - **logo**: special logos
+   * - **weapon**: weapons
+   * - **politics**: political content
+   * - **violence**: fighting or violence
+   * - **crowd**: crowd gathering
+   * - **parade**: parades
+   * - **carcrash**: car crash scenes
+   * - **flag**: flags
+   * - **location**: landmarks
+   * - **others**: other content
    * 
    * @example
    * outfit
@@ -1388,20 +1412,20 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorism
   /**
    * @remarks
    * The moderation label for terrorism and political content. Valid values:
-   * - **normal**: The content is normal.
-   * - **bloody**: The content contains bloody scenes.
-   * - **explosion**: The content contains explosions and smoke.
-   * - **outfit**: The content contains special outfits.
-   * - **logo**: The content contains special logos.
-   * - **weapon**: The content contains weapons.
-   * - **politics**: The content contains political elements.
-   * - **violence**: The content contains violence.
-   * - **crowd**: The content contains crowd gatherings.
-   * - **parade**: The content contains parades.
-   * - **carcrash**: The content contains car crash scenes.
-   * - **flag**: The content contains flags.
-   * - **location**: The content contains landmarks.
-   * - **others**: The content contains other elements.
+   * - **normal**: normal
+   * - **bloody**: bloody scenes
+   * - **explosion**: explosions or smoke
+   * - **outfit**: special outfits
+   * - **logo**: special logos
+   * - **weapon**: weapons
+   * - **politics**: political content
+   * - **violence**: fighting or violence
+   * - **crowd**: crowd gathering
+   * - **parade**: parades
+   * - **carcrash**: car crash scenes
+   * - **flag**: flags
+   * - **location**: landmarks
+   * - **others**: other content
    * 
    * @example
    * normal
@@ -1409,7 +1433,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorism
   label?: string;
   /**
    * @remarks
-   * The confidence score for the matched label in the video snapshot. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The score of the video snapshot that hits the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100.000
@@ -1461,7 +1485,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorism
 export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorismResult extends $dara.Model {
   /**
    * @remarks
-   * The average confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The average score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -1475,20 +1499,20 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorism
   /**
    * @remarks
    * The moderation label for terrorism and political content. Valid values:
-   * - **normal**: The content is normal.
-   * - **bloody**: The content contains bloody scenes.
-   * - **explosion**: The content contains explosions and smoke.
-   * - **outfit**: The content contains special outfits.
-   * - **logo**: The content contains special logos.
-   * - **weapon**: The content contains weapons.
-   * - **politics**: The content contains political elements.
-   * - **violence**: The content contains violence.
-   * - **crowd**: The content contains crowd gatherings.
-   * - **parade**: The content contains parades.
-   * - **carcrash**: The content contains car crash scenes.
-   * - **flag**: The content contains flags.
-   * - **location**: The content contains landmarks.
-   * - **others**: The content contains other elements.
+   * - **normal**: normal
+   * - **bloody**: bloody scenes
+   * - **explosion**: explosions or smoke
+   * - **outfit**: special outfits
+   * - **logo**: special logos
+   * - **weapon**: weapons
+   * - **politics**: political content
+   * - **violence**: fighting or violence
+   * - **crowd**: crowd gathering
+   * - **parade**: parades
+   * - **carcrash**: car crash scenes
+   * - **flag**: flags
+   * - **location**: landmarks
+   * - **others**: other content
    * 
    * @example
    * normal
@@ -1496,7 +1520,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorism
   label?: string;
   /**
    * @remarks
-   * The maximum confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+   * The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
    * 
    * @example
    * 100
@@ -1507,7 +1531,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorism
    * The moderation suggestion for terrorism and political content. Valid values:
    * - **block**: The content is blocked.
    * - **review**: The content requires manual review.
-   * - **pass**: The content passes the moderation.
+   * - **pass**: The content passes the review.
    * 
    * @example
    * pass
@@ -1515,7 +1539,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorism
   suggestion?: string;
   /**
    * @remarks
-   * The information about the video snapshots with the highest scores for the matched label.
+   * The information about the video snapshots with the highest scores for the hit label.
    */
   topList?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorismResultTopList[];
   static names(): { [key: string]: string } {
@@ -1563,18 +1587,18 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResult extends 
   adResult?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResult;
   /**
    * @remarks
-   * The GreenEnhanced moderation result.
+   * The moderation result for the GreenEnhanced route.
    */
   greenEnhancedResult?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhancedResult;
   /**
    * @remarks
    * The category of the moderation result. Valid values:
-   * - **porn**: Pornographic content.
-   * - **terrorism**: Terrorist and political content.
-   * - **ad**: Image and text violations.
-   * - **live**: Inappropriate scenes.
-   * - **logo**: Image logos.
-   * - **normal**: Normal content.
+   * - **porn**: pornographic content.
+   * - **terrorism**: terrorism and political content.
+   * - **ad**: image and text violations.
+   * - **live**: undesirable scenes.
+   * - **logo**: image logos.
+   * - **normal**: normal.
    * 
    * @example
    * porn
@@ -1582,7 +1606,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResult extends 
   label?: string;
   /**
    * @remarks
-   * The inappropriate content moderation result.
+   * The undesirable content moderation result.
    */
   liveResult?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResult;
   /**
@@ -1592,16 +1616,16 @@ export class GetMediaAuditResultResponseBodyMediaAuditResultVideoResult extends 
   logoResult?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResult;
   /**
    * @remarks
-   * The pornography moderation result.
+   * The pornography detection result.
    */
   pornResult?: GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResult;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The suggestion for the content moderation result. Valid values:
    * 
-   * - **block**: The content is blocked.
-   * - **review**: The content requires manual review.
-   * - **pass**: The content passes the moderation.
+   * - **block**: violation.
+   * - **review**: suspected.
+   * - **pass**: passed.
    * 
    * @example
    * pass
@@ -1670,9 +1694,9 @@ export class GetMediaAuditResultResponseBodyMediaAuditResult extends $dara.Model
    * @remarks
    * The moderated content that contains violations. Multiple values are separated by commas (,). Valid values:
    * 
-   * - **video**: Video.
-   * - **image-cover**: Thumbnail.
-   * - **text-title**: Title.
+   * - **video**: video.
+   * - **image-cover**: thumbnail.
+   * - **text-title**: title.
    * 
    * @example
    * video
@@ -1690,14 +1714,14 @@ export class GetMediaAuditResultResponseBodyMediaAuditResult extends $dara.Model
   imageResult?: GetMediaAuditResultResponseBodyMediaAuditResultImageResult[];
   /**
    * @remarks
-   * The category of the moderation result. Multiple values are separated by commas (,). Valid values:
-   * - **porn**: Pornographic content.
-   * - **terrorism**: Terrorist and political content.
-   * - **ad**: Image and text violations.
-   * - **live**: Inappropriate scenes.
-   * - **logo**: Image logos.
-   * - **audio**: Audio anti-spam.
-   * - **normal**: Normal content.
+   * The category of the content moderation result. Multiple values are separated by commas (,). Valid values:
+   * - **porn**: pornographic content.
+   * - **terrorism**: terrorism and political content.
+   * - **ad**: image and text violations.
+   * - **live**: undesirable scenes.
+   * - **logo**: image logos.
+   * - **audio**: audio anti-spam.
+   * - **normal**: normal.
    * 
    * @example
    * porn
@@ -1705,11 +1729,11 @@ export class GetMediaAuditResultResponseBodyMediaAuditResult extends $dara.Model
   label?: string;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The suggestion for the content moderation result. Valid values:
    * 
-   * - **block**: The content is blocked.
-   * - **review**: The content requires manual review.
-   * - **pass**: The content passes the moderation.
+   * - **block**: violation.
+   * - **review**: suspected.
+   * - **pass**: passed.
    * 
    * @example
    * pass
@@ -1773,7 +1797,7 @@ export class GetMediaAuditResultResponseBodyMediaAuditResult extends $dara.Model
 export class GetMediaAuditResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The moderation result.
+   * The content moderation result.
    */
   mediaAuditResult?: GetMediaAuditResultResponseBodyMediaAuditResult;
   /**

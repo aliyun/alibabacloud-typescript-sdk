@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListLiveRecordVideoRequest extends $dara.Model {
   /**
    * @remarks
-   * The application name used for recording.
+   * The application name used during recording.
    * 
    * @example
    * testApp
@@ -13,7 +13,7 @@ export class ListLiveRecordVideoRequest extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The live streaming domain name used for recording.
+   * The live domain name used during recording.
    * 
    * @example
    * example.com
@@ -21,7 +21,7 @@ export class ListLiveRecordVideoRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The end time of the recording operation. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+   * The end time of the recording operation, which is when the live program recording ends. The end time must be later than the start time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
    * 
    * @example
    * 2017-01-11T13:00:00Z
@@ -56,7 +56,7 @@ export class ListLiveRecordVideoRequest extends $dara.Model {
   sortBy?: string;
   /**
    * @remarks
-   * The start time of the recording operation, which is when the live program recording starts. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+   * The start time of the recording operation, which is when the live program recording starts. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
    * 
    * @example
    * 2017-01-11T12:00:00Z
@@ -64,7 +64,7 @@ export class ListLiveRecordVideoRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The name of the live stream used for recording.
+   * The name of the live stream used during recording.
    * 
    * @example
    * live-test

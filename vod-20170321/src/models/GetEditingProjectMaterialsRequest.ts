@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetEditingProjectMaterialsRequest extends $dara.Model {
   /**
    * @remarks
-   * The material type. Valid values:
+   * The type of the material. Valid values:
+   * 
    * - **video**: video
    * - **audio**: audio-only
    * - **image**: image
@@ -19,8 +20,8 @@ export class GetEditingProjectMaterialsRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the online editing project. You can obtain the ID by using one of the following methods:
-   * - Log on to the [ApsaraVideo VOD console](https://vod.console.aliyun.com), choose **Production center** > **Video editing**, and view the ID.
-   * - The value of the ProjectId response parameter returned when you create a project by calling the **Create an online editing project** operation.
+   * - Log on to the [ApsaraVideo VOD console](https://vod.console.aliyun.com), choose **Production Center** > **video editing**, and view the ID.
+   * - The value of the ProjectId response parameter returned when you call the **Create an online editing project** operation.
    * 
    * This parameter is required.
    * 
@@ -32,7 +33,8 @@ export class GetEditingProjectMaterialsRequest extends $dara.Model {
   resourceOwnerId?: string;
   /**
    * @remarks
-   * The material type. Valid values:
+   * The type of the material. Valid values:
+   * 
    * - **video**: video
    * - **audio**: audio-only
    * 

@@ -21,7 +21,7 @@ export class GetJobDetailResponseBodyAIJobDetail extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The job ID.
+   * The task ID.
    * 
    * @example
    * 5c9dff751ba**********59d50a967f5
@@ -69,8 +69,8 @@ export class GetJobDetailResponseBodyAIJobDetail extends $dara.Model {
    * @remarks
    * The trigger method. Valid values:
    * 
-   * - Auto: Automatically triggered by a workflow.
-   * - Manual: Manually submitted.
+   * - Auto: The task is automatically triggered by a workflow.
+   * - Manual: The task is manually submitted.
    * 
    * @example
    * Auto
@@ -140,7 +140,7 @@ export class GetJobDetailResponseBodySnapshotJobDetail extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The job ID.
+   * The task ID.
    * 
    * @example
    * 63df12s0**********4hdq249t82kr91
@@ -178,8 +178,8 @@ export class GetJobDetailResponseBodySnapshotJobDetail extends $dara.Model {
    * @remarks
    * The trigger method. Valid values:
    * 
-   * - Auto: Automatically triggered by a workflow.
-   * - Manual: Manually submitted.
+   * - Auto: The task is automatically triggered by a workflow.
+   * - Manual: The task is manually submitted.
    * 
    * @example
    * Auto
@@ -265,7 +265,7 @@ export class GetJobDetailResponseBodyTranscodeJobDetail extends $dara.Model {
   definition?: string;
   /**
    * @remarks
-   * The job ID.
+   * The task ID.
    * 
    * @example
    * 2dc1634e**********3f1d22d1a0174e
@@ -277,9 +277,9 @@ export class GetJobDetailResponseBodyTranscodeJobDetail extends $dara.Model {
    * 
    * - Submitted: The task is submitted.
    * - Transcoding: The task is being transcoded.
-   * - TranscodeSuccess: Transcoding succeeded.
-   * - TranscodeFail: Transcoding failed.
-   * - TranscodeCancelled: Transcoding is canceled.
+   * - TranscodeSuccess: The task is transcoded.
+   * - TranscodeFail: The task failed to be transcoded.
+   * - TranscodeCancelled: The transcoding task is canceled.
    * 
    * @example
    * TranscodeSuccess
@@ -390,7 +390,10 @@ export class GetJobDetailResponseBodyWorkflowTaskDetailWorkflow extends $dara.Mo
   status?: string;
   /**
    * @remarks
-   * The workflow type. By default, this field is not populated.
+   * The workflow type. This field is not populated by default.
+   * 
+   * @example
+   * Transcode
    */
   type?: string;
   /**
@@ -476,7 +479,7 @@ export class GetJobDetailResponseBodyWorkflowTaskDetail extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The job ID.
+   * The task ID.
    * 
    * @example
    * 46ecc024******92c8e26237e51
@@ -544,7 +547,7 @@ export class GetJobDetailResponseBodyWorkflowTaskDetail extends $dara.Model {
 export class GetJobDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the AI task. This field has a value only when TaskType is AI.
+   * The detailed information about the AI task. This field has a value only when TaskType is set to AI.
    */
   AIJobDetail?: GetJobDetailResponseBodyAIJobDetail;
   /**
@@ -557,7 +560,7 @@ export class GetJobDetailResponseBody extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * 6708D849-F109-1A6C-AC91-************
@@ -565,17 +568,17 @@ export class GetJobDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The details of the snapshot task. This field has a value only when JobType is Snapshot.
+   * The detailed information about the snapshot task. This field has a value only when JobType is set to Snapshot.
    */
   snapshotJobDetail?: GetJobDetailResponseBodySnapshotJobDetail;
   /**
    * @remarks
-   * The details of the transcoding task. This field has a value only when JobType is Transcode.
+   * The detailed information about the transcoding task. This field has a value only when JobType is set to Transcode.
    */
   transcodeJobDetail?: GetJobDetailResponseBodyTranscodeJobDetail;
   /**
    * @remarks
-   * The details of the workflow task. This field has a value only when TaskType is Workflow.
+   * The detailed information about the workflow task. This field has a value only when TaskType is set to Workflow.
    */
   workflowTaskDetail?: GetJobDetailResponseBodyWorkflowTaskDetail;
   static names(): { [key: string]: string } {

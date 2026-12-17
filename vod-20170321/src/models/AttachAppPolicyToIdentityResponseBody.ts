@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AttachAppPolicyToIdentityResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The Policy Name of the failed policy.
+   * The failed policy names.
    */
   failedPolicyNames?: string[];
   /**

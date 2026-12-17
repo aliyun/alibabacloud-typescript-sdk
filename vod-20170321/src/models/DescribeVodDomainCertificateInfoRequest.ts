@@ -13,6 +13,13 @@ export class DescribeVodDomainCertificateInfoRequest extends $dara.Model {
    * example.com
    */
   domainName?: string;
+  /**
+   * @remarks
+   * The internal version control parameter.
+   * 
+   * @example
+   * 15682584300
+   */
   heraApiAutoVersion?: string;
   ownerId?: number;
   static names(): { [key: string]: string } {

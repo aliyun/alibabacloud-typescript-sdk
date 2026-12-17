@@ -344,14 +344,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a ManifestEdit track orchestration template for the SubmitEditMediaManifestJob task to configure video, audio, and subtitle tracks based on the template.
+   * Creates a ManifestEdit track orchestration template for the SubmitEditMediaManifestJob task to configure video, audio, and subtitle tracks based on fixed template settings.
    * 
    * @remarks
-   * ## Request description
-   * - The `Name` parameter is required and must pass the `COMPLEX_STRING_SPACE_ALLOWED` format validation.
-   * - Other parameters are optional, but if provided, they must meet the corresponding format requirements.
-   * - The `EncryptType` parameter supports a combination of multiple encryption methods. For more information, refer to the valid values.
-   * - When HLS encryption is used, `EncryptConfig` must include information such as `DecryptKeyUri`, `KeyServiceType`, `CipherText`, and `MasterKeyId`.
+   * - The **Name** parameter is required. It must be 1 to 128 characters in length and can contain Chinese characters, letters, digits, underscores (_), number signs (#), hyphens (-), and spaces.
+   * - **Templates** is a list of track template configurations. You can specify up to three templates, and the **Type** values must be unique. If a track type (Video, Audio, or Subtitle) is not specified, a placeholder item in the disabled state is automatically added.
+   * - Video and Audio tracks are matched with preset templates based on **Definition** and **Container.Format** (default: m3u8). If no match is found, a custom transcoding template for the MediaConvert pipeline is created. Subtitle tracks always reference preset templates.
+   * - After the template is created, a template ID is returned. You can call the GetManifestEditTemplate operation to query the template or use the SubmitEditMediaManifestJob operation to consume the template.
    * 
    * @param request - AddManifestEditTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -386,14 +385,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a ManifestEdit track orchestration template for the SubmitEditMediaManifestJob task to configure video, audio, and subtitle tracks based on the template.
+   * Creates a ManifestEdit track orchestration template for the SubmitEditMediaManifestJob task to configure video, audio, and subtitle tracks based on fixed template settings.
    * 
    * @remarks
-   * ## Request description
-   * - The `Name` parameter is required and must pass the `COMPLEX_STRING_SPACE_ALLOWED` format validation.
-   * - Other parameters are optional, but if provided, they must meet the corresponding format requirements.
-   * - The `EncryptType` parameter supports a combination of multiple encryption methods. For more information, refer to the valid values.
-   * - When HLS encryption is used, `EncryptConfig` must include information such as `DecryptKeyUri`, `KeyServiceType`, `CipherText`, and `MasterKeyId`.
+   * - The **Name** parameter is required. It must be 1 to 128 characters in length and can contain Chinese characters, letters, digits, underscores (_), number signs (#), hyphens (-), and spaces.
+   * - **Templates** is a list of track template configurations. You can specify up to three templates, and the **Type** values must be unique. If a track type (Video, Audio, or Subtitle) is not specified, a placeholder item in the disabled state is automatically added.
+   * - Video and Audio tracks are matched with preset templates based on **Definition** and **Container.Format** (default: m3u8). If no match is found, a custom transcoding template for the MediaConvert pipeline is created. Subtitle tracks always reference preset templates.
+   * - After the template is created, a template ID is returned. You can call the GetManifestEditTemplate operation to query the template or use the SubmitEditMediaManifestJob operation to consume the template.
    * 
    * @param request - AddManifestEditTemplateRequest
    * @returns AddManifestEditTemplateResponse
@@ -404,13 +402,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建MediaConvert模版组
+   * Creates a MediaConvert transcoding template group, or appends transcoding template configurations to an existing MediaConvert transcoding template group.
    * 
    * @remarks
-   * - 传入**Name**时创建新的转码模板组；传入**TranscodeTemplateGroupId**时向指定的转码模板组追加转码模板配置，已有模板与新增模板总数不能超过20个。
-   * - 追加模式下不支持传入**GroupConfig**，组级配置变更请调用UpdateMediaConvertTemplateGroup接口。
-   * - 创建转码模板组需要正常可用的存储地址；若没有可用的存储地址，模板创建会失败（您可以在**视频点播控制台 > 配置管理 > 媒资管理配置 > 存储管理**中，激活**点播系统bucket**获取可用的存储地址）。
-   * - 本接口的单用户QPS限制为5次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。
+   * - Specify **Name** to create a new transcoding template group. Specify **TranscodeTemplateGroupId** to append transcoding template configurations to the specified transcoding template group. The total number of existing and new templates cannot exceed 20.
+   * - **GroupConfig** is not supported in append mode. To modify group-level configurations, call the UpdateMediaConvertTemplateGroup operation.
+   * - Creating a transcoding template group requires a valid and available storage address. If no available storage address exists, template creation fails. You can activate the **VOD system bucket** to obtain an available storage address by navigating to **ApsaraVideo VOD console > Configuration Management > Media Asset Management Settings > Storage Management**.
+   * - The queries per second (QPS) limit per user is 5. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
    * 
    * @param request - AddMediaConvertTemplateGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -457,13 +455,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建MediaConvert模版组
+   * Creates a MediaConvert transcoding template group, or appends transcoding template configurations to an existing MediaConvert transcoding template group.
    * 
    * @remarks
-   * - 传入**Name**时创建新的转码模板组；传入**TranscodeTemplateGroupId**时向指定的转码模板组追加转码模板配置，已有模板与新增模板总数不能超过20个。
-   * - 追加模式下不支持传入**GroupConfig**，组级配置变更请调用UpdateMediaConvertTemplateGroup接口。
-   * - 创建转码模板组需要正常可用的存储地址；若没有可用的存储地址，模板创建会失败（您可以在**视频点播控制台 > 配置管理 > 媒资管理配置 > 存储管理**中，激活**点播系统bucket**获取可用的存储地址）。
-   * - 本接口的单用户QPS限制为5次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。
+   * - Specify **Name** to create a new transcoding template group. Specify **TranscodeTemplateGroupId** to append transcoding template configurations to the specified transcoding template group. The total number of existing and new templates cannot exceed 20.
+   * - **GroupConfig** is not supported in append mode. To modify group-level configurations, call the UpdateMediaConvertTemplateGroup operation.
+   * - Creating a transcoding template group requires a valid and available storage address. If no available storage address exists, template creation fails. You can activate the **VOD system bucket** to obtain an available storage address by navigating to **ApsaraVideo VOD console > Configuration Management > Media Asset Management Settings > Storage Management**.
+   * - The queries per second (QPS) limit per user is 5. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
    * 
    * @param request - AddMediaConvertTemplateGroupRequest
    * @returns AddMediaConvertTemplateGroupResponse
@@ -824,11 +822,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes this operation to grant access permissions for ApsaraVideo VOD applications to a specified identity, such as a Resource Access Management (RAM) user or a RAM role.
+   * Invokes this operation to attach ApsaraVideo VOD application access permissions to a specified identity (Resource Access Management (RAM) user or RAM role).
    * 
    * @remarks
-   * >Notice:  You can grant a maximum of 10 application permissions to each Resource Access Management (RAM) user or RAM role.
-   * >Notice:  You must have application administrator permissions to invoke this operation. We recommend that you use your Alibaba Cloud account to invoke this operation for the first time.
+   * <notice>Each Resource Access Management (RAM) user or RAM role can be granted a maximum of 10 application permissions.</notice>
+   * <notice>To invoke this operation, you must have application administrator permissions. For the first invocation, use the Alibaba Cloud account.</notice>
    * - If the policy name is VODAppAdministratorAccess, AppId is optional. For other policies, AppId is required.
    * 
    * @param request - AttachAppPolicyToIdentityRequest
@@ -872,11 +870,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes this operation to grant access permissions for ApsaraVideo VOD applications to a specified identity, such as a Resource Access Management (RAM) user or a RAM role.
+   * Invokes this operation to attach ApsaraVideo VOD application access permissions to a specified identity (Resource Access Management (RAM) user or RAM role).
    * 
    * @remarks
-   * >Notice:  You can grant a maximum of 10 application permissions to each Resource Access Management (RAM) user or RAM role.
-   * >Notice:  You must have application administrator permissions to invoke this operation. We recommend that you use your Alibaba Cloud account to invoke this operation for the first time.
+   * <notice>Each Resource Access Management (RAM) user or RAM role can be granted a maximum of 10 application permissions.</notice>
+   * <notice>To invoke this operation, you must have application administrator permissions. For the first invocation, use the Alibaba Cloud account.</notice>
    * - If the policy name is VODAppAdministratorAccess, AppId is optional. For other policies, AppId is required.
    * 
    * @param request - AttachAppPolicyToIdentityRequest
@@ -888,11 +886,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the basic information and source file information of media assets in batches.
+   * Retrieves the basic information and source file information of media assets.
    * 
    * @remarks
    * - You can retrieve the information of up to 20 audio and video files at a time.
-   * - After an audio or video file is uploaded, ApsaraVideo VOD analyzes the uploaded source file. Therefore, media asset information is generated asynchronously. You can configure [event notifications](https://help.aliyun.com/document_detail/55627.html) for [Audio and Video Analysis Completed](https://help.aliyun.com/document_detail/99935.html). After receiving the [Audio and Video Analysis Completed](https://help.aliyun.com/document_detail/99935.html) event notification, call this operation to retrieve the audio and video information.
+   * - After an audio or video file is uploaded, ApsaraVideo VOD analyzes the uploaded source file. Therefore, media asset information is generated asynchronously. You can configure [event notifications](https://help.aliyun.com/document_detail/55627.html) for [audio and video analysis completion](https://help.aliyun.com/document_detail/99935.html). After you receive the event notification for [audio and video analysis completion](https://help.aliyun.com/document_detail/99935.html), call this operation to retrieve the audio and video information.
    * 
    * @param request - BatchGetMediaInfosRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -927,11 +925,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the basic information and source file information of media assets in batches.
+   * Retrieves the basic information and source file information of media assets.
    * 
    * @remarks
    * - You can retrieve the information of up to 20 audio and video files at a time.
-   * - After an audio or video file is uploaded, ApsaraVideo VOD analyzes the uploaded source file. Therefore, media asset information is generated asynchronously. You can configure [event notifications](https://help.aliyun.com/document_detail/55627.html) for [Audio and Video Analysis Completed](https://help.aliyun.com/document_detail/99935.html). After receiving the [Audio and Video Analysis Completed](https://help.aliyun.com/document_detail/99935.html) event notification, call this operation to retrieve the audio and video information.
+   * - After an audio or video file is uploaded, ApsaraVideo VOD analyzes the uploaded source file. Therefore, media asset information is generated asynchronously. You can configure [event notifications](https://help.aliyun.com/document_detail/55627.html) for [audio and video analysis completion](https://help.aliyun.com/document_detail/99935.html). After you receive the event notification for [audio and video analysis completion](https://help.aliyun.com/document_detail/99935.html), call this operation to retrieve the audio and video information.
    * 
    * @param request - BatchGetMediaInfosRequest
    * @returns BatchGetMediaInfosResponse
@@ -2223,8 +2221,8 @@ export default class Client extends OpenApi {
    * Deletes a specified ManifestEdit track orchestration template.
    * 
    * @remarks
-   * - After the template is deleted, the template and its track configurations cannot be recovered. Submitted tasks are not affected. However, submitting a SubmitEditMediaManifestJob task by using the deleted template ID will fail.
-   * - The custom transcoding template configurations associated with the template in the MediaConvert pipeline are also cleared (preset templates are not affected).
+   * - After deletion, the template and its track configurations cannot be recovered. Submitted jobs are not affected, but resubmitting a SubmitEditMediaManifestJob job with the deleted template ID will fail.
+   * - The custom transcoding template configurations associated with the MediaConvert pipeline of the template are also cleared (preset templates are not affected).
    * 
    * @param request - DeleteManifestEditTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2258,8 +2256,8 @@ export default class Client extends OpenApi {
    * Deletes a specified ManifestEdit track orchestration template.
    * 
    * @remarks
-   * - After the template is deleted, the template and its track configurations cannot be recovered. Submitted tasks are not affected. However, submitting a SubmitEditMediaManifestJob task by using the deleted template ID will fail.
-   * - The custom transcoding template configurations associated with the template in the MediaConvert pipeline are also cleared (preset templates are not affected).
+   * - After deletion, the template and its track configurations cannot be recovered. Submitted jobs are not affected, but resubmitting a SubmitEditMediaManifestJob job with the deleted template ID will fail.
+   * - The custom transcoding template configurations associated with the MediaConvert pipeline of the template are also cleared (preset templates are not affected).
    * 
    * @param request - DeleteManifestEditTemplateRequest
    * @returns DeleteManifestEditTemplateResponse
@@ -2270,13 +2268,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除 MediaConvert 模板组
+   * Deletes a MediaConvert transcoding template group, or deletes specified transcoding templates in a template group.
    * 
    * @remarks
-   * - **ForceDelGroup**取值为**true**（默认值）时删除整个转码模板组；取值为**false**时，需通过**TranscodeTemplateIdList**指定要删除的转码模板。
-   * - 逐模板删除时不允许删除组内最后一个转码模板；如需删除整个模板组，请使用默认的ForceDelGroup。
-   * - 删除请求同步返回，MediaConvert链路侧的模板清理异步执行。
-   * - 本接口的单用户QPS限制为5次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。
+   * - If **ForceDelGroup** is set to **true** (default), the entire transcoding template group is deleted. If it is set to **false**, you must specify the transcoding templates to delete by using **TranscodeTemplateIdList**.
+   * - When deleting templates one by one, you cannot delete the last transcoding template in the group. To delete the entire template group, use the default value of ForceDelGroup.
+   * - The deletion request returns a synchronous response, and template cleanup on the MediaConvert side is performed asynchronously.
+   * - The per-user QPS limit is 5. Exceeding this limit triggers throttling, which may affect your services. Call this operation at a reasonable frequency.
    * 
    * @param request - DeleteMediaConvertTemplateGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2315,13 +2313,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除 MediaConvert 模板组
+   * Deletes a MediaConvert transcoding template group, or deletes specified transcoding templates in a template group.
    * 
    * @remarks
-   * - **ForceDelGroup**取值为**true**（默认值）时删除整个转码模板组；取值为**false**时，需通过**TranscodeTemplateIdList**指定要删除的转码模板。
-   * - 逐模板删除时不允许删除组内最后一个转码模板；如需删除整个模板组，请使用默认的ForceDelGroup。
-   * - 删除请求同步返回，MediaConvert链路侧的模板清理异步执行。
-   * - 本接口的单用户QPS限制为5次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。
+   * - If **ForceDelGroup** is set to **true** (default), the entire transcoding template group is deleted. If it is set to **false**, you must specify the transcoding templates to delete by using **TranscodeTemplateIdList**.
+   * - When deleting templates one by one, you cannot delete the last transcoding template in the group. To delete the entire template group, use the default value of ForceDelGroup.
+   * - The deletion request returns a synchronous response, and template cleanup on the MediaConvert side is performed asynchronously.
+   * - The per-user QPS limit is 5. Exceeding this limit triggers throttling, which may affect your services. Call this operation at a reasonable frequency.
    * 
    * @param request - DeleteMediaConvertTemplateGroupRequest
    * @returns DeleteMediaConvertTemplateGroupResponse
@@ -3294,10 +3292,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the certificate list.
+   * Queries the certificate list information.
    * 
    * @remarks
-   * - The service endpoint currently supports only **China (Shanghai)**.
+   * - Currently, the service endpoint supports only **China (Shanghai)**.
    * 
    * @param request - DescribeVodCertificateListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3336,10 +3334,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the certificate list.
+   * Queries the certificate list information.
    * 
    * @remarks
-   * - The service endpoint currently supports only **China (Shanghai)**.
+   * - Currently, the service endpoint supports only **China (Shanghai)**.
    * 
    * @param request - DescribeVodCertificateListRequest
    * @returns DescribeVodCertificateListResponse
@@ -5524,10 +5522,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries certificate list information by domain name.
+   * Queries the certificate list by domain name.
    * 
    * @remarks
-   * This operation currently supports only the **China (Shanghai)** region.
+   * This operation is currently supported only in the **China (Shanghai)** region.
    * 
    * @param request - DescribeVodSSLCertificateListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5578,10 +5576,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries certificate list information by domain name.
+   * Queries the certificate list by domain name.
    * 
    * @remarks
-   * This operation currently supports only the **China (Shanghai)** region.
+   * This operation is currently supported only in the **China (Shanghai)** region.
    * 
    * @param request - DescribeVodSSLCertificateListRequest
    * @returns DescribeVodSSLCertificateListResponse
@@ -6132,11 +6130,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates a key for secure download. The secure download feature of ApsaraVideo Player SDK encrypts videos with a key file when they are downloaded to a local device. This ensures that the videos can only be decrypted and played by using the key file generated by a pre-bound unique app, which effectively protects video content and prevents downloaded videos from being maliciously played or distributed.
+   * Generates a key for secure download. The secure download feature of ApsaraVideo Player SDK encrypts videos downloaded to local devices by using a key file. This ensures that the videos can only be decrypted and played by the uniquely bound app. This effectively protects video content and prevents downloaded videos from being maliciously played or distributed.
    * 
    * @remarks
    * - To use the secure download feature, you must first enable the download feature and set the download method to secure download in the ApsaraVideo VOD console. For more information, see [Download settings](https://help.aliyun.com/document_detail/86107.html).
-   * - After generating a key for secure download, you must configure the key in ApsaraVideo Player SDK. For more information, see [Secure download](https://help.aliyun.com/document_detail/124735.html).
+   * - After you generate a key for secure download, you must configure the key in ApsaraVideo Player SDK. For more information, see [Secure download](https://help.aliyun.com/document_detail/124735.html).
    * 
    * @param request - GenerateDownloadSecretKeyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6183,11 +6181,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates a key for secure download. The secure download feature of ApsaraVideo Player SDK encrypts videos with a key file when they are downloaded to a local device. This ensures that the videos can only be decrypted and played by using the key file generated by a pre-bound unique app, which effectively protects video content and prevents downloaded videos from being maliciously played or distributed.
+   * Generates a key for secure download. The secure download feature of ApsaraVideo Player SDK encrypts videos downloaded to local devices by using a key file. This ensures that the videos can only be decrypted and played by the uniquely bound app. This effectively protects video content and prevents downloaded videos from being maliciously played or distributed.
    * 
    * @remarks
    * - To use the secure download feature, you must first enable the download feature and set the download method to secure download in the ApsaraVideo VOD console. For more information, see [Download settings](https://help.aliyun.com/document_detail/86107.html).
-   * - After generating a key for secure download, you must configure the key in ApsaraVideo Player SDK. For more information, see [Secure download](https://help.aliyun.com/document_detail/124735.html).
+   * - After you generate a key for secure download, you must configure the key in ApsaraVideo Player SDK. For more information, see [Secure download](https://help.aliyun.com/document_detail/124735.html).
    * 
    * @param request - GenerateDownloadSecretKeyRequest
    * @returns GenerateDownloadSecretKeyResponse
@@ -6320,12 +6318,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries automated review jobs. After an AI job is submitted, it is processed asynchronously. You can call this operation to query the job information in real time.
+   * Queries automated review jobs. After an AI job is submitted, it is processed asynchronously. You can call this operation to query job information in real time.
    * 
    * @remarks
    * <props="intl">
    * - This operation is supported only in the Singapore region.
-   * - Image resources in the results of automated review jobs are retained in the free storage provided by ApsaraVideo VOD for only two weeks. They are automatically deleted after two weeks.
+   * - Image resources in the results of automated review jobs are retained in the free storage provided by ApsaraVideo VOD for only two weeks. After two weeks, they are automatically deleted.
    * 
    * @param request - GetAIMediaAuditJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6356,12 +6354,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries automated review jobs. After an AI job is submitted, it is processed asynchronously. You can call this operation to query the job information in real time.
+   * Queries automated review jobs. After an AI job is submitted, it is processed asynchronously. You can call this operation to query job information in real time.
    * 
    * @remarks
    * <props="intl">
    * - This operation is supported only in the Singapore region.
-   * - Image resources in the results of automated review jobs are retained in the free storage provided by ApsaraVideo VOD for only two weeks. They are automatically deleted after two weeks.
+   * - Image resources in the results of automated review jobs are retained in the free storage provided by ApsaraVideo VOD for only two weeks. After two weeks, they are automatically deleted.
    * 
    * @param request - GetAIMediaAuditJobRequest
    * @returns GetAIMediaAuditJobResponse
@@ -7007,7 +7005,7 @@ export default class Client extends OpenApi {
    * Queries the list of materials to be edited in an online editing project.
    * 
    * @remarks
-   * During the editing process, materials can be added to the timeline, but they are not necessarily fully used.
+   * During video editing, materials can be added to the timeline but may not be fully used.
    * 
    * @param request - GetEditingProjectMaterialsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7065,7 +7063,7 @@ export default class Client extends OpenApi {
    * Queries the list of materials to be edited in an online editing project.
    * 
    * @remarks
-   * During the editing process, materials can be added to the timeline, but they are not necessarily fully used.
+   * During video editing, materials can be added to the timeline but may not be fully used.
    * 
    * @param request - GetEditingProjectMaterialsRequest
    * @returns GetEditingProjectMaterialsResponse
@@ -7385,7 +7383,7 @@ export default class Client extends OpenApi {
    * ### Usage notes
    * This operation is supported only in the Singapore region.
    * ### QPS limit
-   * The queries per second (QPS) limit per user for this operation is 20. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342790.html).
+   * The QPS limit per user is 20 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342790.html).
    * 
    * @param request - GetMediaAuditResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7423,7 +7421,7 @@ export default class Client extends OpenApi {
    * ### Usage notes
    * This operation is supported only in the Singapore region.
    * ### QPS limit
-   * The queries per second (QPS) limit per user for this operation is 20. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342790.html).
+   * The QPS limit per user is 20 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342790.html).
    * 
    * @param request - GetMediaAuditResultRequest
    * @returns GetMediaAuditResultResponse
@@ -7547,8 +7545,8 @@ export default class Client extends OpenApi {
    * Queries the configuration details of a specified MediaConvert (MC) transcoding template group, including the group information and the list of transcoding templates.
    * 
    * @remarks
-   * - You can only query custom transcoding template groups created by calling AddMediaConvertTemplateGroup for the MC link. If you query a template group that does not exist or is not part of the MC link, the InvalidTranscodeTemplateGroup.NotFound error is returned.
-   * - The queries per second (QPS) limit per user for this API operation is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+   * - This operation only supports querying custom transcoding template groups of the MC link created by calling AddMediaConvertTemplateGroup. If the queried template group does not exist or does not belong to the MC link, the InvalidTranscodeTemplateGroup.NotFound error is returned.
+   * - The queries per second (QPS) limit per user for this API operation is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
    * 
    * @param request - GetMediaConvertTemplateGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7582,8 +7580,8 @@ export default class Client extends OpenApi {
    * Queries the configuration details of a specified MediaConvert (MC) transcoding template group, including the group information and the list of transcoding templates.
    * 
    * @remarks
-   * - You can only query custom transcoding template groups created by calling AddMediaConvertTemplateGroup for the MC link. If you query a template group that does not exist or is not part of the MC link, the InvalidTranscodeTemplateGroup.NotFound error is returned.
-   * - The queries per second (QPS) limit per user for this API operation is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+   * - This operation only supports querying custom transcoding template groups of the MC link created by calling AddMediaConvertTemplateGroup. If the queried template group does not exist or does not belong to the MC link, the InvalidTranscodeTemplateGroup.NotFound error is returned.
+   * - The queries per second (QPS) limit per user for this API operation is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
    * 
    * @param request - GetMediaConvertTemplateGroupRequest
    * @returns GetMediaConvertTemplateGroupResponse
@@ -8836,10 +8834,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes this operation to list the application permissions granted to a specified account identity (Resource Access Management (RAM) user or RAM role).
+   * Invokes this API operation to list the application permissions granted to a specified account identity (Resource Access Management (RAM) user or RAM role).
    * 
    * @remarks
-   * - The **IdentityType** and **IdentityName** parameters take effect only when the caller invokes this operation with administrator permissions. Otherwise, only the application access policies granted to the current account identity are returned.
+   * - The **IdentityType** and **IdentityName** parameters are valid only when the API operation is invoked by an account identity with administrator permissions. Otherwise, only the application access policy granted to the current account identity is returned.
    * 
    * @param request - ListAppPoliciesForIdentityRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8878,10 +8876,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes this operation to list the application permissions granted to a specified account identity (Resource Access Management (RAM) user or RAM role).
+   * Invokes this API operation to list the application permissions granted to a specified account identity (Resource Access Management (RAM) user or RAM role).
    * 
    * @remarks
-   * - The **IdentityType** and **IdentityName** parameters take effect only when the caller invokes this operation with administrator permissions. Otherwise, only the application access policies granted to the current account identity are returned.
+   * - The **IdentityType** and **IdentityName** parameters are valid only when the API operation is invoked by an account identity with administrator permissions. Otherwise, only the application access policy granted to the current account identity is returned.
    * 
    * @param request - ListAppPoliciesForIdentityRequest
    * @returns ListAppPoliciesForIdentityResponse
@@ -9050,10 +9048,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of Live to VOD videos.
+   * Queries the list of Live to VOD videos.
    * 
    * @remarks
-   * You can retrieve up to 5,000 records that match the specified filter conditions.
+   * You can retrieve up to 5,000 records that meet the specified filter conditions.
    * 
    * @param request - ListLiveRecordVideoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9112,10 +9110,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of Live to VOD videos.
+   * Queries the list of Live to VOD videos.
    * 
    * @remarks
-   * You can retrieve up to 5,000 records that match the specified filter conditions.
+   * You can retrieve up to 5,000 records that meet the specified filter conditions.
    * 
    * @param request - ListLiveRecordVideoRequest
    * @returns ListLiveRecordVideoResponse
@@ -9126,7 +9124,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of created ManifestEdit track orchestration templates by paging.
+   * Invokes this API to perform a paged query on the list of created ManifestEdit track orchestration templates.
    * 
    * @param request - ListManifestEditTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9161,7 +9159,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of created ManifestEdit track orchestration templates by paging.
+   * Invokes this API to perform a paged query on the list of created ManifestEdit track orchestration templates.
    * 
    * @param request - ListManifestEditTemplateRequest
    * @returns ListManifestEditTemplateResponse
@@ -9172,12 +9170,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of custom transcoding template groups for the MediaConvert (MC) pipeline by using paging.
+   * Queries the list of custom transcoding template groups in the MediaConvert (MC) pipeline by using paging.
    * 
    * @remarks
-   * - Only custom transcoding template groups for the MC pipeline created by calling AddMediaConvertTemplateGroup under the current account (with an optional application specified) are returned. Preset template groups are not included.
+   * - Returns only custom transcoding template groups for the MC pipeline created by calling AddMediaConvertTemplateGroup under the current account (you can specify an application). Preset template groups are not included.
    * - Results are sorted in ascending order by creation time. Pagination is implemented by using MaxResults and NextToken.
-   * - The queries per second (QPS) limit per user for this operation is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+   * - The queries per second (QPS) limit for a single user is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
    * 
    * @param request - ListMediaConvertTemplateGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9212,12 +9210,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of custom transcoding template groups for the MediaConvert (MC) pipeline by using paging.
+   * Queries the list of custom transcoding template groups in the MediaConvert (MC) pipeline by using paging.
    * 
    * @remarks
-   * - Only custom transcoding template groups for the MC pipeline created by calling AddMediaConvertTemplateGroup under the current account (with an optional application specified) are returned. Preset template groups are not included.
+   * - Returns only custom transcoding template groups for the MC pipeline created by calling AddMediaConvertTemplateGroup under the current account (you can specify an application). Preset template groups are not included.
    * - Results are sorted in ascending order by creation time. Pagination is implemented by using MaxResults and NextToken.
-   * - The queries per second (QPS) limit per user for this operation is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+   * - The queries per second (QPS) limit for a single user is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
    * 
    * @param request - ListMediaConvertTemplateGroupRequest
    * @returns ListMediaConvertTemplateGroupResponse
@@ -10514,7 +10512,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the default transcoding template group configuration.
+   * Sets the default transcoding template configuration.
    * 
    * @param request - SetDefaultTranscodeTemplateGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10523,6 +10521,10 @@ export default class Client extends OpenApi {
   async setDefaultTranscodeTemplateGroupWithOptions(request: $_model.SetDefaultTranscodeTemplateGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetDefaultTranscodeTemplateGroupResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.appId)) {
+      query["AppId"] = request.appId;
+    }
+
     if (!$dara.isNull(request.transcodeTemplateGroupId)) {
       query["TranscodeTemplateGroupId"] = request.transcodeTemplateGroupId;
     }
@@ -10545,7 +10547,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the default transcoding template group configuration.
+   * Sets the default transcoding template configuration.
    * 
    * @param request - SetDefaultTranscodeTemplateGroupRequest
    * @returns SetDefaultTranscodeTemplateGroupResponse
@@ -10744,10 +10746,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures whether the certificate feature is enabled for a specified domain name and modifies certificate information.
+   * Sets the status of the certificate feature for a domain name and updates the certificate information.
    * 
    * @remarks
-   * - Currently, the service address supports only **China (Shanghai)**.
+   * - The service endpoint is currently supported only in **China (Shanghai)**.
    * 
    * @param request - SetVodDomainCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10802,10 +10804,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures whether the certificate feature is enabled for a specified domain name and modifies certificate information.
+   * Sets the status of the certificate feature for a domain name and updates the certificate information.
    * 
    * @remarks
-   * - Currently, the service address supports only **China (Shanghai)**.
+   * - The service endpoint is currently supported only in **China (Shanghai)**.
    * 
    * @param request - SetVodDomainCertificateRequest
    * @returns SetVodDomainCertificateResponse
@@ -10816,12 +10818,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables the certificate feature for a domain name and updates the certificate information.
+   * Sets whether to enable the certificate feature for a domain name and updates the certificate information.
    * 
    * @remarks
-   * - This operation is currently supported only in the **China (Shanghai)** region.
+   * - This operation is supported only in the **China (Shanghai)** region.
    * - Rate limit per user: 30 calls per second.
    * - Request method: POST.
+   * - The DomainName parameter must be set to an accelerated domain name that is added to ApsaraVideo VOD within the current account. You can call the [DescribeVodUserDomains](~~DescribeVodUserDomains~~) operation to query the domain name. If the domain name is not added, you must call the [AddVodDomain](~~AddVodDomain~~) operation to add the domain name first. Before you add the domain name, you must complete the ICP filing and verify the ownership of the domain name.
    * 
    * @param request - SetVodDomainSSLCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10892,12 +10895,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables the certificate feature for a domain name and updates the certificate information.
+   * Sets whether to enable the certificate feature for a domain name and updates the certificate information.
    * 
    * @remarks
-   * - This operation is currently supported only in the **China (Shanghai)** region.
+   * - This operation is supported only in the **China (Shanghai)** region.
    * - Rate limit per user: 30 calls per second.
    * - Request method: POST.
+   * - The DomainName parameter must be set to an accelerated domain name that is added to ApsaraVideo VOD within the current account. You can call the [DescribeVodUserDomains](~~DescribeVodUserDomains~~) operation to query the domain name. If the domain name is not added, you must call the [AddVodDomain](~~AddVodDomain~~) operation to add the domain name first. Before you add the domain name, you must complete the ICP filing and verify the ownership of the domain name.
    * 
    * @param request - SetVodDomainSSLCertificateRequest
    * @returns SetVodDomainSSLCertificateResponse
@@ -10908,14 +10912,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits an automated review task for an image. The task is asynchronously executed after it is submitted. The task may not be complete when the response is returned.
+   * Submits an automated review task for an image. The task runs asynchronously after submission, and may not be completed when the API returns a response.
    * 
    * @remarks
-   * - **Before you use this operation, make sure that you are familiar with the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">see [Automated review billing](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
-   * - <props="china">This operation is supported only in the **China (Shanghai), China (Beijing), and Singapore** regions.<props="intl">This operation is supported only in the Singapore region.
-   * - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a task, the task ID is returned. At this point, the task is not complete and enters a queue for asynchronous execution. The final result is sent through a callback notification. You can also call [Query automated review job](https://help.aliyun.com/document_detail/454959.html) to query the task status.
-   * - The size of a single image cannot exceed 20 MB. The height or width cannot exceed 30,000 px. The total number of pixels cannot exceed 250 million px.
-   * - (Recommended) The image resolution is at least 256 × 256 px. A lower resolution may affect the review results.
+   * - **Before calling this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">refer to [Billing of automated review](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
+   * - <props="china">This operation is currently supported only in the **China (Shanghai), China (Beijing), and Singapore** regions.<props="intl">This operation is supported only in the Singapore region.
+   * - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After a task is submitted, a task ID is returned. The task is not yet completed and enters a background queue for asynchronous execution. The final result is sent through a callback notification. You can also call the [Query automated review tasks](https://help.aliyun.com/document_detail/454959.html) operation to query the task status.
+   * - The size of a single image cannot exceed 20 MB, the height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million.
+   * - (Recommended) The image resolution is at least 256 × 256 pixels. A lower resolution may affect the review results.
    * 
    * @param request - SubmitAIImageAuditJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10982,14 +10986,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits an automated review task for an image. The task is asynchronously executed after it is submitted. The task may not be complete when the response is returned.
+   * Submits an automated review task for an image. The task runs asynchronously after submission, and may not be completed when the API returns a response.
    * 
    * @remarks
-   * - **Before you use this operation, make sure that you are familiar with the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">see [Automated review billing](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
-   * - <props="china">This operation is supported only in the **China (Shanghai), China (Beijing), and Singapore** regions.<props="intl">This operation is supported only in the Singapore region.
-   * - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a task, the task ID is returned. At this point, the task is not complete and enters a queue for asynchronous execution. The final result is sent through a callback notification. You can also call [Query automated review job](https://help.aliyun.com/document_detail/454959.html) to query the task status.
-   * - The size of a single image cannot exceed 20 MB. The height or width cannot exceed 30,000 px. The total number of pixels cannot exceed 250 million px.
-   * - (Recommended) The image resolution is at least 256 × 256 px. A lower resolution may affect the review results.
+   * - **Before calling this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">refer to [Billing of automated review](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
+   * - <props="china">This operation is currently supported only in the **China (Shanghai), China (Beijing), and Singapore** regions.<props="intl">This operation is supported only in the Singapore region.
+   * - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After a task is submitted, a task ID is returned. The task is not yet completed and enters a background queue for asynchronous execution. The final result is sent through a callback notification. You can also call the [Query automated review tasks](https://help.aliyun.com/document_detail/454959.html) operation to query the task status.
+   * - The size of a single image cannot exceed 20 MB, the height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million.
+   * - (Recommended) The image resolution is at least 256 × 256 pixels. A lower resolution may affect the review results.
    * 
    * @param request - SubmitAIImageAuditJobRequest
    * @returns SubmitAIImageAuditJobResponse
@@ -11162,14 +11166,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits an automated review job for audio and video files. The job is executed asynchronously after submission, and the job may not be complete when the response is returned.
+   * Submits an automated review job for audio and video files. The job is executed asynchronously after a successful submission, and the job may not be completed when the API response is returned.
    * 
    * @remarks
-   * - **Before using this operation, make sure that you are familiar with the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">refer to [Automated review billing](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
-   * - This operation currently supports only the **Shanghai**, **Beijing**, and **Singapore** regions.
-   * - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a task, a task ID is returned. The task is not yet complete at this point and enters a queue for asynchronous execution. The final result is sent through a callback notification. You can also call [Query automated review job](https://help.aliyun.com/document_detail/454959.html) to query the task status.
+   * - **Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">refer to [Automated review billing](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
+   * - This operation is currently supported only in the **China (Shanghai)**, **China (Beijing)**, and **Singapore** regions.
+   * - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a job, a job ID is returned. The job is not completed at this time and is queued for asynchronous execution in the background. The final result is notified through a callback. You can also call the [Query automated review jobs](https://help.aliyun.com/document_detail/454959.html) operation to actively query the job status.
    * - For the development guide on submitting automated review jobs, refer to [Automated review](https://help.aliyun.com/document_detail/101148.html).
-   * - After an automated review job is complete, the image resources generated during the job are retained for free for only two weeks in the VOD system bucket allocated by ApsaraVideo VOD. The images are automatically deleted after two weeks.
+   * - After an automated review job is completed, the image resources generated during the job are retained free of charge for only two weeks in the VOD system bucket allocated by ApsaraVideo VOD. The resources are automatically deleted after two weeks.
    * 
    * @param request - SubmitAIMediaAuditJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11232,14 +11236,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits an automated review job for audio and video files. The job is executed asynchronously after submission, and the job may not be complete when the response is returned.
+   * Submits an automated review job for audio and video files. The job is executed asynchronously after a successful submission, and the job may not be completed when the API response is returned.
    * 
    * @remarks
-   * - **Before using this operation, make sure that you are familiar with the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">refer to [Automated review billing](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
-   * - This operation currently supports only the **Shanghai**, **Beijing**, and **Singapore** regions.
-   * - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a task, a task ID is returned. The task is not yet complete at this point and enters a queue for asynchronous execution. The final result is sent through a callback notification. You can also call [Query automated review job](https://help.aliyun.com/document_detail/454959.html) to query the task status.
+   * - **Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">refer to [Automated review billing](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
+   * - This operation is currently supported only in the **China (Shanghai)**, **China (Beijing)**, and **Singapore** regions.
+   * - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a job, a job ID is returned. The job is not completed at this time and is queued for asynchronous execution in the background. The final result is notified through a callback. You can also call the [Query automated review jobs](https://help.aliyun.com/document_detail/454959.html) operation to actively query the job status.
    * - For the development guide on submitting automated review jobs, refer to [Automated review](https://help.aliyun.com/document_detail/101148.html).
-   * - After an automated review job is complete, the image resources generated during the job are retained for free for only two weeks in the VOD system bucket allocated by ApsaraVideo VOD. The images are automatically deleted after two weeks.
+   * - After an automated review job is completed, the image resources generated during the job are retained free of charge for only two weeks in the VOD system bucket allocated by ApsaraVideo VOD. The resources are automatically deleted after two weeks.
    * 
    * @param request - SubmitAIMediaAuditJobRequest
    * @returns SubmitAIMediaAuditJobResponse
@@ -11398,12 +11402,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This API operation is used to incrementally edit the manifest of an existing HLS/DASH AUTO stream (definition=7) without re-transcoding.
+   * - This API operation incrementally edits the manifest of an existing HLS/DASH AUTO stream (definition=7) without re-transcoding.
    * - `VideoId` and `JobId` are required parameters for authentication isolation and consistency verification.
    * - You can specify `TemplateId` to apply a predefined manifest editing template.
-   * - It supports appending, removing, and replacing audio, subtitle, and video tracks.
+   * - Adding, removing, and replacing audio, subtitle, and video tracks are supported.
    * - The output configuration `OutputConfig` specifies the storage location of the edited manifest.
-   * - You can pass custom data in `UserData` as pass-through information.
+   * - You can pass custom data `UserData` as pass-through information.
    * 
    * @param request - SubmitEditMediaManifestJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11470,12 +11474,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This API operation is used to incrementally edit the manifest of an existing HLS/DASH AUTO stream (definition=7) without re-transcoding.
+   * - This API operation incrementally edits the manifest of an existing HLS/DASH AUTO stream (definition=7) without re-transcoding.
    * - `VideoId` and `JobId` are required parameters for authentication isolation and consistency verification.
    * - You can specify `TemplateId` to apply a predefined manifest editing template.
-   * - It supports appending, removing, and replacing audio, subtitle, and video tracks.
+   * - Adding, removing, and replacing audio, subtitle, and video tracks are supported.
    * - The output configuration `OutputConfig` specifies the storage location of the edited manifest.
-   * - You can pass custom data in `UserData` as pass-through information.
+   * - You can pass custom data `UserData` as pass-through information.
    * 
    * @param request - SubmitEditMediaManifestJobRequest
    * @returns SubmitEditMediaManifestJobResponse
@@ -11800,11 +11804,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates a VOD workflow for a video.
+   * Initiates an ApsaraVideo VOD workflow for a video.
    * 
    * @remarks
-   * - **Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Using a workflow may incur fees for transcoding, encryption, automated review, and other services. For more information about billing, see [Billing overview of ApsaraVideo VOD](https://help.aliyun.com/document_detail/188307.html).**
-   * - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified by a callback. You can also call the [Get job details](https://help.aliyun.com/document_detail/2861326.html) operation to query the job status.
+   * - **Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Using a workflow may incur fees for transcoding, encryption, and automated review. For more information about billing, see [Billing overview of ApsaraVideo VOD](https://help.aliyun.com/document_detail/188307.html).**
+   * - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified through a callback. You can also call the [Get job details](https://help.aliyun.com/document_detail/2861326.html) operation to query the job status.
    * - You can call this operation to initiate a workflow processing job for a video. For more information about workflows, see [Workflows](https://help.aliyun.com/document_detail/115347.html).
    * 
    * @param request - SubmitWorkflowJobRequest
@@ -11844,11 +11848,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates a VOD workflow for a video.
+   * Initiates an ApsaraVideo VOD workflow for a video.
    * 
    * @remarks
-   * - **Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Using a workflow may incur fees for transcoding, encryption, automated review, and other services. For more information about billing, see [Billing overview of ApsaraVideo VOD](https://help.aliyun.com/document_detail/188307.html).**
-   * - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified by a callback. You can also call the [Get job details](https://help.aliyun.com/document_detail/2861326.html) operation to query the job status.
+   * - **Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Using a workflow may incur fees for transcoding, encryption, and automated review. For more information about billing, see [Billing overview of ApsaraVideo VOD](https://help.aliyun.com/document_detail/188307.html).**
+   * - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified through a callback. You can also call the [Get job details](https://help.aliyun.com/document_detail/2861326.html) operation to query the job status.
    * - You can call this operation to initiate a workflow processing job for a video. For more information about workflows, see [Workflows](https://help.aliyun.com/document_detail/115347.html).
    * 
    * @param request - SubmitWorkflowJobRequest

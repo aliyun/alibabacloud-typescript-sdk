@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTranscodeTemplateList extends $dara.Model {
   /**
    * @remarks
-   * The transcoding parameters for the audio stream. The value is a JSON string that includes Codec, Bitrate, Samplerate, and Channels. The default value of Codec is AAC.
+   * The transcoding parameters for the audio stream. The value is a JSON string that includes parameters such as Codec (default value: AAC), Bitrate, Samplerate, and Channels.
    * 
    * @example
    * {"Codec":"AAC","Bitrate":"128","Samplerate":"44100"}
@@ -13,7 +13,7 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTrans
   audio?: string;
   /**
    * @remarks
-   * The container format configuration. The value is a JSON string that includes Format. Valid values for Format: mp4, m3u8, and mpd.
+   * The container format configuration. The value is a JSON string that contains the Format parameter. Valid values of Format: mp4, m3u8, and mpd.
    * 
    * @example
    * {"Format":"m3u8"}
@@ -29,7 +29,7 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTrans
   definition?: string;
   /**
    * @remarks
-   * The encryption configuration. The value is a JSON string that includes EncryptType and EncryptConfig.
+   * The encryption configuration. The value is a JSON string that includes parameters such as EncryptType and EncryptConfig.
    * 
    * @example
    * {"EncryptType":"Private"}
@@ -37,7 +37,7 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTrans
   encryptSetting?: string;
   /**
    * @remarks
-   * The muxing parameters. The value is a JSON string. When you generate an m3u8 file, you can set Segment.Duration to specify the segment duration.
+   * The muxing parameters. The value is a JSON string. When you generate an M3U8 file, you can set the segment duration by using the Segment.Duration parameter.
    * 
    * @example
    * {"Segment":{"Duration":"10"}}
@@ -45,7 +45,7 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTrans
   muxConfig?: string;
   /**
    * @remarks
-   * The packaging configuration. The value is a JSON string that includes PackageType. This parameter is used for video and subtitle packaging templates.
+   * The packaging configuration. The value is a JSON string that is used for video and subtitle packaging templates and includes parameters such as PackageType.
    * 
    * @example
    * {"PackageType":"HLSPackage"}
@@ -53,7 +53,7 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTrans
   packageSetting?: string;
   /**
    * @remarks
-   * The list of subtitle configurations. The value is a JSON string array.
+   * The list of subtitle configurations. The value is an array of JSON strings.
    * 
    * @example
    * [{"Language":"eng"}]
@@ -69,7 +69,7 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTrans
   templateName?: string;
   /**
    * @remarks
-   * The general transcoding configuration. The value is a JSON string that includes TransMode and other parameters.
+   * The general transcoding configuration. The value is a JSON string that includes parameters such as TransMode.
    * 
    * @example
    * {"TransMode":"ONE"}
@@ -85,7 +85,7 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTrans
   transcodeTemplateId?: string;
   /**
    * @remarks
-   * The templatetype. Valid values: **Normal**: normal transcoding template. **VideoPackage**: video packaging template. **SubtitlePackage**: subtitle packaging template.
+   * The template type. Valid values: **Normal**: regular transcoding template. **VideoPackage**: video packaging template. **SubtitlePackage**: subtitle packaging template.
    * 
    * @example
    * Normal
@@ -93,7 +93,7 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTrans
   type?: string;
   /**
    * @remarks
-   * The transcoding parameters for the video stream. The value is a JSON string that includes Codec, Bitrate, Width, Height, and Fps. The default value of Codec is H.264.
+   * The transcoding parameters for the video stream. The value is a JSON string that includes parameters such as Codec (default value: H.264), Bitrate, Width, Height, and Fps.
    * 
    * @example
    * {"Codec":"H.264","Bitrate":"2000","Width":"1280","Height":"720"}
@@ -155,7 +155,7 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTrans
 export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroup extends $dara.Model {
   /**
    * @remarks
-   * The application ID. Default value: **app-1000000**. For more information, see [Multiple applications](https://help.aliyun.com/document_detail/113600.html).
+   * The application ID. Default value: **app-1000000**. For more information, see [Multi-application](https://help.aliyun.com/document_detail/113600.html).
    * 
    * @example
    * app-****
@@ -163,7 +163,7 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroup exte
   appId?: string;
   /**
    * @remarks
-   * The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
+   * The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is in UTC.
    * 
    * @example
    * 2026-04-10T08:00:00Z
@@ -179,7 +179,7 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroup exte
   groupConfig?: string;
   /**
    * @remarks
-   * The modification time. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
+   * The modification time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is in UTC.
    * 
    * @example
    * 2026-04-10T08:00:00Z
@@ -195,7 +195,9 @@ export class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroup exte
   name?: string;
   /**
    * @remarks
-   * The type of the template group, which is determined by the purpose of the first template in the group. Valid values: **Normal**: normal transcoding template group. **VideoPackage**: video packaging template group.
+   * The type of the template group, which is determined by the purpose of the first template in the group. Valid values:
+   * - **Normal**: regular transcoding template group
+   * - **VideoPackage**: video packaging template group
    * 
    * @example
    * Normal

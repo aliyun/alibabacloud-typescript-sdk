@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMediaConvertTemplateGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the transcoding template group. Only MC transcoding template groups created by calling AddMediaConvertTemplateGroup can be queried.
+   * The ID of the transcoding template group. You can only query MC transcoding template groups created by calling AddMediaConvertTemplateGroup.
    * 
    * This parameter is required.
    * 

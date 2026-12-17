@@ -68,9 +68,9 @@ export class AddEditingProjectMaterialsResponseBodyMaterialList extends $dara.Mo
    * @remarks
    * The type of the media asset. Valid values:
    * 
-   * - **video**: video
-   * - **audio**: audio-only
-   * - **image**: image
+   * - **video**: video.
+   * - **audio**: audio-only.
+   * - **image**: image.
    * 
    * @example
    * video
@@ -94,20 +94,20 @@ export class AddEditingProjectMaterialsResponseBodyMaterialList extends $dara.Mo
   size?: number;
   /**
    * @remarks
-   * The array of snapshot URLs for the media asset.
+   * The URLs of the media asset snapshots.
    */
   snapshots?: string[];
   /**
    * @remarks
-   * The sprite configuration.
+   * The sprite configurations.
    * 
    * @example
-   * xxx
+   * {"pad":"1","color":"kqpde","num":"74","tm":"21","mgin":"9","lines":"91","cols":"95","wd":"904","hg":"57"}
    */
   spriteConfig?: string;
   /**
    * @remarks
-   * The array of sprite URLs for the media asset.
+   * The URLs of the media asset sprites.
    */
   sprites?: string[];
   /**

@@ -13,7 +13,7 @@ export class ListAppPoliciesForIdentityResponseBodyAppPolicyList extends $dara.M
   appId?: string;
   /**
    * @remarks
-   * The time when the application policy was granted to the role. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+   * The time when the application policy granted to the role was created. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
    * 
    * @example
    * 2019-01-01T01:01:01Z
@@ -29,7 +29,7 @@ export class ListAppPoliciesForIdentityResponseBodyAppPolicyList extends $dara.M
   description?: string;
   /**
    * @remarks
-   * The time when the application policy granted to the role was last modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+   * The time when the application policy granted to the role was modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
    * 
    * @example
    * 2019-01-01T01:08:01Z
@@ -46,8 +46,8 @@ export class ListAppPoliciesForIdentityResponseBodyAppPolicyList extends $dara.M
   /**
    * @remarks
    * The policy type. Valid values:
-   * - **System**: system policy.
-   * - **Custom**: user-defined policy.
+   * - **System**: system policy
+   * - **Custom**: custom policy
    * 
    * @example
    * System
@@ -58,7 +58,7 @@ export class ListAppPoliciesForIdentityResponseBodyAppPolicyList extends $dara.M
    * The policy value.
    * 
    * @example
-   * ****
+   * {"Version":1,"Statement":[{"Action":"*","Resource":"dnh:*","Effect":"Vvxge"}]}
    */
   policyValue?: string;
   static names(): { [key: string]: string } {

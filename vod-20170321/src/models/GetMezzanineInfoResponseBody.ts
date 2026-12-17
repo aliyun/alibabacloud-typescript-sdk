@@ -32,7 +32,7 @@ export class GetMezzanineInfoResponseBodyMezzanineAudioStreamList extends $dara.
   channels?: string;
   /**
    * @remarks
-   * The long name of the codec format.
+   * The full name of the codec format.
    * 
    * @example
    * AAC (Advanced Audio Coding)
@@ -120,7 +120,7 @@ export class GetMezzanineInfoResponseBodyMezzanineAudioStreamList extends $dara.
   sampleRate?: string;
   /**
    * @remarks
-   * The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+   * The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
    * 
    * @example
    * 2017-01-11T12:00:00Z
@@ -204,7 +204,7 @@ export class GetMezzanineInfoResponseBodyMezzanineVideoStreamList extends $dara.
   bitrate?: string;
   /**
    * @remarks
-   * The long name of the codec format.
+   * The full name of the codec format.
    * 
    * @example
    * H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
@@ -356,7 +356,7 @@ export class GetMezzanineInfoResponseBodyMezzanineVideoStreamList extends $dara.
   sar?: string;
   /**
    * @remarks
-   * The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+   * The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
    * 
    * @example
    * 2017-01-11T12:00:00Z
@@ -461,7 +461,7 @@ export class GetMezzanineInfoResponseBodyMezzanine extends $dara.Model {
   bitrate?: string;
   /**
    * @remarks
-   * The time when the file was created. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+   * The time when the file was created. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
    * 
    * @example
    * 2017-11-14T09:15:50Z
@@ -478,6 +478,9 @@ export class GetMezzanineInfoResponseBodyMezzanine extends $dara.Model {
   /**
    * @remarks
    * The MD5 hash of the source file.
+   * 
+   * @example
+   * 6d5f8c9a3b2e1d4c7a8b9c0d1e2f3a4b
    */
   fileMD5?: string;
   /**
@@ -514,12 +517,12 @@ export class GetMezzanineInfoResponseBodyMezzanine extends $dara.Model {
   height?: number;
   /**
    * @remarks
-   * The output URL type. Valid values:
+   * The type of the output URL. Valid values:
    * 
    * - **oss**: the back-to-origin URL.
    * - **cdn** (default): the accelerated URL.
    * 
-   * > Only OSS URLs for MP4 playback are supported.
+   * > Only OSS URLs for MP4 files are supported.
    * 
    * @example
    * oss
@@ -529,10 +532,10 @@ export class GetMezzanineInfoResponseBodyMezzanine extends $dara.Model {
    * @remarks
    * The preprocessing status. Valid values:
    * 
-   * - **UnPreprocess**: Not preprocessed.
-   * - **Preprocessing**: Being preprocessed.
-   * - **PreprocessSucceed**: Preprocessed.
-   * - **PreprocessFailed**: Preprocessing failed.
+   * - **UnPreprocess**: The file is not preprocessed.
+   * - **Preprocessing**: The file is being preprocessed.
+   * - **PreprocessSucceed**: The file is preprocessed.
+   * - **PreprocessFailed**: The file fails to be preprocessed.
    * 
    * @example
    * UnPreprocess
@@ -548,10 +551,10 @@ export class GetMezzanineInfoResponseBodyMezzanine extends $dara.Model {
   restoreExpiration?: string;
   /**
    * @remarks
-   * The media asset restoration status. Valid values:
+   * The restoration status of the media asset. Valid values:
    * - **Processing**: Restoring.
    * - **Success**: Restored.
-   * - **Failed**: Restoration failed.
+   * - **Failed**: The restoration failed.
    * 
    * @example
    * Success
@@ -580,13 +583,13 @@ export class GetMezzanineInfoResponseBodyMezzanine extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The media asset storage class. Valid values:
+   * The storage class of the media asset. Valid values:
    * 
    * - **Standard**: Standard.
-   * - **IA**: Infrequent Access for media assets.
+   * - **IA**: Infrequent access for media assets.
    * - **Archive**: Archive for media assets.
    * - **ColdArchive**: Cold Archive for media assets.
-   * - **SourceIA**: Infrequent Access for source files.
+   * - **SourceIA**: Infrequent access for source files.
    * - **SourceArchive**: Archive for source files.
    * - **SourceColdArchive**: Cold Archive for source files.
    * - **Changing**: The storage class of the media asset is being changed.

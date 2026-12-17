@@ -8,7 +8,7 @@ export class GenerateDownloadSecretKeyResponseBody extends $dara.Model {
    * The generated secure download key.
    * 
    * @example
-   * ***
+   * 3f8a1c9d7b2e4a6f05c8d91b7e3a2f60
    */
   appEncryptKey?: string;
   /**

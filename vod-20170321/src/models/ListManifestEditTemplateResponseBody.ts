@@ -37,7 +37,7 @@ export class ListManifestEditTemplateResponseBodyTemplateList extends $dara.Mode
   name?: string;
   /**
    * @remarks
-   * The status of the template. Valid values: **1**: enabled. **0**: disabled.
+   * The status of the template. Valid values: **1** (enabled) and **0** (disabled).
    * 
    * @example
    * 1

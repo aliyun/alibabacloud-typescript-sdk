@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class AddManifestEditTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * **The request ID.**
+   * **The ID of the request.**
    * 
    * @example
-   * req-001
+   * 25818875-5F78-4AF6-D7393642CA58****
    */
   requestId?: string;
   /**
@@ -16,7 +16,7 @@ export class AddManifestEditTemplateResponseBody extends $dara.Model {
    * **The ID of the new template.**
    * 
    * @example
-   * met-abc123
+   * 9c6581d59240de5e258ffa4c71a3e01b
    */
   templateId?: string;
   static names(): { [key: string]: string } {

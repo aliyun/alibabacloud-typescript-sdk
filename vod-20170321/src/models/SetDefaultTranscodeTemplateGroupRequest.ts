@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class SetDefaultTranscodeTemplateGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The transcoding template group ID.
+   * The application ID.
+   * 
+   * @example
+   * app-*
+   */
+  appId?: string;
+  /**
+   * @remarks
+   * The ID of the transcoding template group.
    * 
    * This parameter is required.
    * 
@@ -15,12 +23,14 @@ export class SetDefaultTranscodeTemplateGroupRequest extends $dara.Model {
   transcodeTemplateGroupId?: string;
   static names(): { [key: string]: string } {
     return {
+      appId: 'AppId',
       transcodeTemplateGroupId: 'TranscodeTemplateGroupId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      appId: 'string',
       transcodeTemplateGroupId: 'string',
     };
   }

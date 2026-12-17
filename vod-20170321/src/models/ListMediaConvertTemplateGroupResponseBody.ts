@@ -45,7 +45,9 @@ export class ListMediaConvertTemplateGroupResponseBodyTemplateGroupList extends 
   name?: string;
   /**
    * @remarks
-   * The type of the template group. Valid values: **Normal**: normal transcoding template group; **VideoPackage**: video packaging template group.
+   * The type of the template group. Valid values:
+   * - **Normal**: normal transcoding template group
+   * - **VideoPackage**: video packaging template group
    * 
    * @example
    * Normal

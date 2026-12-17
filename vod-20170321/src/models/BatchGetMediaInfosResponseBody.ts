@@ -37,7 +37,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMediaInfo extends $dara.Mod
   coverURL?: string;
   /**
    * @remarks
-   * The time when the audio or video file was created. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+   * The time when the audio or video file was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
    * 
    * @example
    * 2017-11-14T09:15:50Z
@@ -53,10 +53,10 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMediaInfo extends $dara.Mod
   description?: string;
   /**
    * @remarks
-   * The status of the offline download switch. After you enable the offline download feature, mobile users can use ApsaraVideo Player to cache videos to their local devices for offline viewing. For more information, see [Offline download](https://help.aliyun.com/document_detail/86107.html). Valid values:
+   * The status of the offline download switch. After you enable the offline download feature, mobile users can use ApsaraVideo Player to cache videos to their local devices for offline playback. For more information, see [Offline download](https://help.aliyun.com/document_detail/86107.html). Valid values:
    * 
-   * - **on**: The offline download feature is enabled.
-   * - **off**: The offline download feature is disabled.
+   * - **on**: Enabled. Offline download is allowed.
+   * - **off**: Disabled. Offline download is not allowed.
    * 
    * @example
    * on
@@ -72,7 +72,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMediaInfo extends $dara.Mod
   mediaId?: string;
   /**
    * @remarks
-   * The time when the audio or video file was last updated. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+   * The time when the audio or video file was last updated. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
    * 
    * @example
    * 2017-06-26T06:38:48Z
@@ -80,7 +80,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMediaInfo extends $dara.Mod
   modificationTime?: string;
   /**
    * @remarks
-   * The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens (-), and underscores (_). The ID must be unique within the user dimension.
+   * The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens (-), and underscores (_). The ID must be unique within a user.
    * 
    * @example
    * 123-123
@@ -99,7 +99,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMediaInfo extends $dara.Mod
    * The restoration status of the media asset. Valid values:
    * - **Processing**: The media asset is being restored.
    * - **Success**: The media asset is restored.
-   * - **Failed**: The restoration failed.
+   * - **Failed**: The media asset failed to be restored.
    * 
    * @example
    * Success
@@ -107,7 +107,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMediaInfo extends $dara.Mod
   restoreStatus?: string;
   /**
    * @remarks
-   * The array of video snapshot URLs.
+   * The array of URLs for video snapshots.
    */
   snapshots?: string[];
   /**
@@ -115,10 +115,10 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMediaInfo extends $dara.Mod
    * The video status. Valid values:
    * 
    * - **Uploading**: The video is being uploaded.
-   * - **UploadFail**: The upload failed.
-   * - **UploadSucc**: The upload is complete.
+   * - **UploadFail**: The video failed to be uploaded.
+   * - **UploadSucc**: The video is uploaded.
    * - **Transcoding**: The video is being transcoded.
-   * - **TranscodeFail**: The transcoding failed.
+   * - **TranscodeFail**: The video failed to be transcoded.
    * - **Blocked**: The video is blocked.
    * - **Normal**: The video is normal.
    * 
@@ -275,7 +275,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoAudioStreamLis
   channels?: string;
   /**
    * @remarks
-   * The long name of the codec.
+   * The long name of the codec format.
    * 
    * @example
    * AAC (Advanced Audio Coding)
@@ -283,7 +283,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoAudioStreamLis
   codecLongName?: string;
   /**
    * @remarks
-   * The short name of the codec.
+   * The short name of the codec format.
    * 
    * @example
    * aac
@@ -323,7 +323,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoAudioStreamLis
   duration?: string;
   /**
    * @remarks
-   * The index of the audio stream, which indicates the position of the audio stream in all media streams.
+   * The index of the audio stream, which identifies the position of the audio stream in all media streams.
    * 
    * @example
    * 0
@@ -347,7 +347,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoAudioStreamLis
   numFrames?: string;
   /**
    * @remarks
-   * The sampling format.
+   * The sample format.
    * 
    * @example
    * fltp
@@ -363,7 +363,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoAudioStreamLis
   sampleRate?: string;
   /**
    * @remarks
-   * The start time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+   * The start time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
    * 
    * @example
    * 2017-01-11T12:00:00Z
@@ -447,7 +447,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamLis
   bitrate?: string;
   /**
    * @remarks
-   * The long name of the codec.
+   * The long name of the codec format.
    * 
    * @example
    * H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
@@ -455,7 +455,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamLis
   codecLongName?: string;
   /**
    * @remarks
-   * The short name of the codec.
+   * The short name of the codec format.
    * 
    * @example
    * h264
@@ -519,7 +519,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamLis
   HDRType?: string;
   /**
    * @remarks
-   * Indicates whether the video contains B-frames.
+   * Specifies whether the video has B-frames.
    * 
    * @example
    * 0
@@ -535,7 +535,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamLis
   height?: string;
   /**
    * @remarks
-   * The index of the video stream, which indicates the position of the video stream in all media streams.
+   * The index of the video stream, which identifies the position of the video stream in all media streams.
    * 
    * @example
    * 1
@@ -583,7 +583,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamLis
   profile?: string;
   /**
    * @remarks
-   * The rotation angle of the video. Value range: [0, 360).
+   * The rotation angle of the video. Valid values: [0, 360).
    * 
    * @example
    * 90
@@ -599,7 +599,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamLis
   sar?: string;
   /**
    * @remarks
-   * The start time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+   * The start time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
    * 
    * @example
    * 2017-01-11T12:00:00Z
@@ -704,7 +704,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfo extends $dara
   bitrate?: string;
   /**
    * @remarks
-   * The time when the file was created. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+   * The time when the file was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
    * 
    * @example
    * 2017-11-14T09:15:50Z
@@ -720,7 +720,10 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfo extends $dara
   duration?: string;
   /**
    * @remarks
-   * The MD5 hash value of the source file.
+   * The MD5 hash of the source file.
+   * 
+   * @example
+   * 6d5f8c9a3b2e1d4c7a8b9c0d1e2f3a4b
    */
   fileMD5?: string;
   /**
@@ -741,7 +744,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfo extends $dara
   fileURL?: string;
   /**
    * @remarks
-   * The frame rate of the file. Unit: frames per second.
+   * The frame rate of the file, in frames per second.
    * 
    * @example
    * 25.0000
@@ -777,7 +780,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfo extends $dara
    * 
    * - **Uploading**: The file is being uploaded. This is the initial status of the file.
    * - **Normal**: The file is uploaded.
-   * - **UploadFail**: The upload failed.
+   * - **UploadFail**: The file failed to be uploaded.
    * - **Deleted**: The file is deleted.
    * 
    * @example
@@ -853,7 +856,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfo extends $dara
 export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.Model {
   /**
    * @remarks
-   * The color depth. The value is an integer.
+   * The color bit depth. The value is an integer.
    * 
    * @example
    * 8
@@ -869,7 +872,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
   bitrate?: string;
   /**
    * @remarks
-   * The short name of the codec.
+   * The short name of the codec format.
    * 
    * @example
    * h264
@@ -877,7 +880,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
   codecName?: string;
   /**
    * @remarks
-   * The creation time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+   * The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
    * 
    * @example
    * 2022-04-18T07:37:15Z
@@ -887,16 +890,16 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
    * @remarks
    * The definition of the video stream. Valid values:
    * 
-   * - **FD**: smooth
-   * - **LD**: standard definition
-   * - **SD**: high definition
-   * - **HD**: ultra-high definition
-   * - **OD**: original quality
-   * - **2K**: 2K
-   * - **4K**: 4K
-   * - **SQ**: standard audio quality
-   * - **HQ**: high audio quality
-   * - **AUTO**: adaptive bitrate
+   * - **FD**: Smooth.
+   * - **LD**: Standard definition.
+   * - **SD**: High definition.
+   * - **HD**: Ultra high definition.
+   * - **OD**: Original.
+   * - **2K**: 2K.
+   * - **4K**: 4K.
+   * - **SQ**: Standard sound quality.
+   * - **HQ**: High sound quality.
+   * - **AUTO**: Adaptive bitrate.
    * 
    * @example
    * LD
@@ -914,8 +917,8 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
    * @remarks
    * Specifies whether the media stream is encrypted. Valid values:
    * 
-   * - **0**: no
-   * - **1**: yes
+   * - **0**: No.
+   * - **1**: Yes.
    * 
    * @example
    * 1
@@ -925,9 +928,9 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
    * @remarks
    * The encryption mode of the media stream. Valid values:
    * 
-   * - **License**: local decryption mode
+   * - **License**: Local decryption mode.
    * 
-   * > If the encryption mode is **License**, the stream can only be played by using the ApsaraVideo Player SDK.
+   * > If the encryption mode is **License**, the video can be played only by using the ApsaraVideo Player SDK.
    * 
    * @example
    * License
@@ -937,10 +940,10 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
    * @remarks
    * The encryption type of the media stream. Valid values:
    * 
-   * - **AliyunVoDEncryption**: Alibaba Cloud video encryption
-   * - **HLSEncryption**: HLS encryption
+   * - **AliyunVoDEncryption**: Alibaba Cloud video encryption.
+   * - **HLSEncryption**: HLS encryption.
    * 
-   * > If the encryption type is **AliyunVoDEncryption**, the stream can only be played by using the ApsaraVideo Player SDK.
+   * > If the encryption type is **AliyunVoDEncryption**, the video can be played only by using the ApsaraVideo Player SDK.
    * 
    * @example
    * AliyunVoDEncryption
@@ -948,9 +951,9 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
   encryptType?: string;
   /**
    * @remarks
-   * The format of the media stream.
-   * - If the media file is a video, valid values are **mp4** and **m3u8**.
-   * - If the media file is audio-only, the valid value is **mp3**.
+   * The format of the media stream. 
+   * - If the media file is a video, the value is **mp4** or **m3u8**.
+   * - If the media file is audio-only, the value is **mp3**.
    * 
    * @example
    * m3u8
@@ -980,7 +983,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
   HDRType?: string;
   /**
    * @remarks
-   * The height of the media stream. Unit: pixels.
+   * The height of the media stream. Unit: px.
    * 
    * @example
    * 640
@@ -988,7 +991,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
   height?: number;
   /**
    * @remarks
-   * The custom watermark information for the copyright watermark. This field is returned only when `JobType` is set to `2`.
+   * The custom watermark information of the copyright watermark. This field is returned only when JobType is 2.
    * 
    * @example
    * CopyrightMarkTest
@@ -1005,8 +1008,8 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
   /**
    * @remarks
    * The digital watermarking type. Valid values:
-   * - **1**: tracing watermark
-   * - **2**: copyright watermark
+   * - **1**: Tracing watermark.
+   * - **2**: Copyright watermark.
    * 
    * @example
    * 2
@@ -1014,7 +1017,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
   jobType?: number;
   /**
    * @remarks
-   * The update time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+   * The update time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
    * 
    * @example
    * 2022-04-20T06:32:19Z
@@ -1024,9 +1027,9 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
    * @remarks
    * The transcoding type. Valid values:
    * 
-   * - **0**: standard transcoding
-   * - **1.0**: Narrowband HD 1.0 transcoding
-   * - **2.0**: Narrowband HD 2.0 transcoding
+   * - **0**: Standard transcoding.
+   * - **1.0**: Narrowband HD 1.0 transcoding.
+   * - **2.0**: Narrowband HD 2.0 transcoding.
    * 
    * @example
    * 0
@@ -1047,7 +1050,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
   size?: number;
   /**
    * @remarks
-   * The output specification of video transcoding. For more information about the valid values and descriptions, see [Output specifications: Specification](~~124671#section-6bv-l0g-opq~~).
+   * The output specification of the audio and video transcoding. For more information about the valid values and descriptions, see [Output specifications: Specification](~~124671#section-6bv-l0g-opq~~).
    * 
    * @example
    * H264.LD
@@ -1058,7 +1061,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
    * The status of the media stream. Valid values:
    * 
    * - **Normal**: The stream is in the normal state. This state marks the latest transcoded stream for each definition and format.
-   * - **Invisible**: The stream is in the invisible state. If multiple transcoded streams exist for the same definition and format, only the latest stream is marked as Normal, and the other streams are marked as Invisible.
+   * - **Invisible**: The stream is in the invisible state. If multiple duplicate transcoded streams exist for the same definition and format, only the latest stream is marked as normal, and the other streams are marked as invisible.
    * 
    * @example
    * Normal
@@ -1066,8 +1069,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
   status?: string;
   /**
    * @remarks
-   * The type of the media stream.
-   * If the media stream is a video, the value is **video**. If the media stream is audio-only, the value is **audio**.
+   * The type of the media stream. If the media stream is a video, the value is **video**. If the media stream is audio-only, the value is **audio**.
    * 
    * @example
    * video
@@ -1099,7 +1101,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList extends $dara.
   watermarkId?: string;
   /**
    * @remarks
-   * The width of the media stream. Unit: pixels.
+   * The width of the media stream. Unit: px.
    * 
    * @example
    * 360
@@ -1241,7 +1243,7 @@ export class BatchGetMediaInfosResponseBodyMediaInfos extends $dara.Model {
 export class BatchGetMediaInfosResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of media asset IDs for which operations are forbidden. This is typically caused by a lack of multi-application permissions. For more information, see [Multi-application](https://help.aliyun.com/document_detail/113600.html).
+   * The list of media asset IDs for which operations are forbidden. This is usually because you do not have the required permissions for the multi-application feature. For more information, see [Multi-application](https://help.aliyun.com/document_detail/113600.html).
    */
   forbiddenMediaIds?: string[];
   /**

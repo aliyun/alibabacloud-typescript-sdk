@@ -14,7 +14,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataAudioResult extends 
    * - **terrorism**: Terrorist content.
    * - **abuse**: Abuse.
    * - **porn**: Pornographic content.
-   * - **flood**: Flooding.
+   * - **flood**: Spam flooding.
    * - **contraband**: Contraband.
    * - **meaningless**: Meaningless.
    * 
@@ -40,10 +40,10 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataAudioResult extends 
   score?: string;
   /**
    * @remarks
-   * The review suggestion. Valid values:
+   * The review result suggestion. Valid values:
    * 
    * - **block**: Violation.
-   * - **review**: Suspected violation.
+   * - **review**: Suspected.
    * - **pass**: Passed.
    * 
    * @example
@@ -98,9 +98,9 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult ex
    * - **weapon**: Weapon.
    * - **politics**: Political content.
    * - **violence**: Violence.
-   * - **crowd**: Crowd.
+   * - **crowd**: Crowd gathering.
    * - **parade**: Parade.
-   * - **carcrash**: Car crash.
+   * - **carcrash**: Car crash scene.
    * - **flag**: Flag.
    * - **location**: Landmark.
    * - **others**: Others.
@@ -128,7 +128,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult ex
    * 
    * When the scene is **logo**, valid values:
    * - **normal**: Normal.
-   * - **TV**: Regulated logo included.
+   * - **TV**: Controlled logo included.
    * - **trademark**: Trademark included.
    * 
    * @example
@@ -159,10 +159,10 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult ex
   score?: string;
   /**
    * @remarks
-   * The review suggestion. Valid values:
+   * The review result suggestion. Valid values:
    * 
    * - **block**: Violation.
-   * - **review**: Suspected violation.
+   * - **review**: Suspected.
    * - **pass**: Passed.
    * 
    * @example
@@ -219,10 +219,10 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResult extends 
   result?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult[];
   /**
    * @remarks
-   * The review suggestion. Valid values:
+   * The review result suggestion. Valid values:
    * 
    * - **block**: Violation.
-   * - **review**: Suspected violation.
+   * - **review**: Suspected.
    * - **pass**: Passed.
    * 
    * @example
@@ -292,7 +292,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataTextResult extends $
    * - **spam**: Spam content.
    * - **ad**: Ad.
    * - **abuse**: Abuse.
-   * - **flood**: Flooding.
+   * - **flood**: Spam flooding.
    * - **contraband**: Contraband.
    * - **meaningless**: Meaningless.
    * - **normal**: Normal.
@@ -319,10 +319,10 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataTextResult extends $
   score?: string;
   /**
    * @remarks
-   * The review suggestion. Valid values:
+   * The review result suggestion. Valid values:
    * 
    * - **block**: Violation.
-   * - **review**: Suspected violation.
+   * - **review**: Suspected.
    * - **pass**: Passed.
    * 
    * @example
@@ -533,10 +533,10 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResult 
   maxScore?: string;
   /**
    * @remarks
-   * The review suggestion. Valid values:
+   * The review result suggestion. Valid values:
    * 
    * - **block**: Violation.
-   * - **review**: Suspected violation.
+   * - **review**: Suspected.
    * - **pass**: Passed.
    * 
    * @example
@@ -545,7 +545,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResult 
   suggestion?: string;
   /**
    * @remarks
-   * The information about the video snapshots with the highest scores for the hit label.
+   * The information about the video snapshots with the highest scores under the hit label.
    */
   topList?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResultTopList[];
   static names(): { [key: string]: string } {
@@ -588,12 +588,18 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResult 
 export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultCounterList extends $dara.Model {
   /**
    * @remarks
-   * The number of video frames that correspond to the label.
+   * The number of video frames for the corresponding tag.
+   * 
+   * @example
+   * 10
    */
   count?: number;
   /**
    * @remarks
-   * The moderation result label.
+   * The category of the moderation result.
+   * 
+   * @example
+   * porn
    */
   label?: string;
   static names(): { [key: string]: string } {
@@ -622,22 +628,34 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnha
 export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultTopList extends $dara.Model {
   /**
    * @remarks
-   * The moderation category.
+   * The category of the moderation result.
+   * 
+   * @example
+   * porn
    */
   label?: string;
   /**
    * @remarks
-   * The confidence score of the video snapshot that hits the label.
+   * The confidence score of the video snapshot that hit the label.
+   * 
+   * @example
+   * 99.5
    */
   score?: string;
   /**
    * @remarks
    * The position of the video snapshot in the video.
+   * 
+   * @example
+   * 2026-01-02T03:04:05Z
    */
   timestamp?: string;
   /**
    * @remarks
    * The URL of the video snapshot.
+   * 
+   * @example
+   * https://example.com/audit/snapshot-00001.jpg
    */
   url?: string;
   static names(): { [key: string]: string } {
@@ -671,16 +689,19 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnha
   /**
    * @remarks
    * The average confidence score of the hit frames. This parameter is not returned if no frames are hit.
+   * 
+   * @example
+   * 99.5
    */
   averageScore?: string;
   /**
    * @remarks
-   * The aggregated count of violation labels, including Label (the Green label) and Count (the number of frames that hit the label).
+   * The aggregation of violation tag counts, including Label for the Green tag and Count for the number of hit frames for the tag.
    */
   counterList?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultCounterList[];
   /**
    * @remarks
-   * The union of hit Green native labels, separated by commas, such as pornographic_adultContent_tii. If no labels are hit, the value is normal.
+   * The union of the hit native Green tags, which are concatenated by commas, such as pornographic_adultContent_tii. If no tags are hit, the value is normal.
    * 
    * @example
    * normal
@@ -689,6 +710,9 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnha
   /**
    * @remarks
    * The highest confidence score of the hit frames. This parameter is not returned if no frames are hit.
+   * 
+   * @example
+   * 100
    */
   maxScore?: string;
   /**
@@ -701,7 +725,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnha
   suggestion?: string;
   /**
    * @remarks
-   * The details of the hit frames, sorted in descending order of confidence score.
+   * The details of the hit frames, sorted by confidence score in descending order.
    */
   topList?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultTopList[];
   static names(): { [key: string]: string } {
@@ -752,12 +776,12 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResul
   count?: number;
   /**
    * @remarks
-   * The moderation category. Valid values:
+   * The category of the moderation result. Valid values:
    * - **normal**: normal
-   * - **meaningless**: the image contains no content, such as a black or white screen
+   * - **meaningless**: no content in the image, such as a black or white screen
    * - **PIP**: Picture-in-Picture (PiP)
    * - **smoking**: smoking
-   * - **drivelive**: live streaming inside a vehicle
+   * - **drivelive**: in-car live streaming
    * 
    * @example
    * smoking
@@ -789,12 +813,12 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResul
 export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultTopList extends $dara.Model {
   /**
    * @remarks
-   * The moderation category. Valid values:
+   * The category of the moderation result. Valid values:
    * - **normal**: normal
-   * - **meaningless**: the image contains no content, such as a black or white screen
+   * - **meaningless**: no content in the image, such as a black or white screen
    * - **PIP**: Picture-in-Picture (PiP)
    * - **smoking**: smoking
-   * - **drivelive**: live streaming inside a vehicle
+   * - **drivelive**: in-car live streaming
    * 
    * @example
    * smoking
@@ -862,17 +886,17 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResul
   averageScore?: string;
   /**
    * @remarks
-   * The moderation categories and the number of video snapshots for each category.
+   * The categories of the moderation result and the number of video snapshots for each category.
    */
   counterList?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultCounterList[];
   /**
    * @remarks
-   * The moderation category. Valid values:
+   * The category of the moderation result. Valid values:
    * - **normal**: normal
-   * - **meaningless**: the image contains no content, such as a black or white screen
+   * - **meaningless**: no content in the image, such as a black or white screen
    * - **PIP**: Picture-in-Picture (PiP)
    * - **smoking**: smoking
-   * - **drivelive**: live streaming inside a vehicle
+   * - **drivelive**: in-car live streaming
    * 
    * @example
    * smoking
@@ -888,10 +912,10 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResul
   maxScore?: string;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The suggestion for the moderation result. Valid values:
    * - **block**: The content violates regulations.
-   * - **review**: The content is suspected of violating regulations.
-   * - **pass**: The content passes the moderation.
+   * - **review**: The content is suspected of a violation.
+   * - **pass**: The content passed the moderation.
    * 
    * @example
    * block
@@ -899,7 +923,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResul
   suggestion?: string;
   /**
    * @remarks
-   * The information about the video snapshots with the highest scores for the hit label.
+   * The information about the video snapshots with the highest scores under the hit label.
    */
   topList?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultTopList[];
   static names(): { [key: string]: string } {
@@ -950,10 +974,10 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResul
   count?: number;
   /**
    * @remarks
-   * The logo moderation category. Valid values:
+   * The category of the logo moderation result. Valid values:
    * - **normal**: normal
-   * - **TV**: the image contains a regulated logo
-   * - **trademark**: the image contains a trademark
+   * - **TV**: contains a regulated logo
+   * - **trademark**: contains a trademark
    * 
    * @example
    * TV
@@ -985,10 +1009,10 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResul
 export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultTopList extends $dara.Model {
   /**
    * @remarks
-   * The logo moderation category. Valid values:
+   * The category of the logo moderation result. Valid values:
    * - **normal**: normal
-   * - **TV**: the image contains a regulated logo
-   * - **trademark**: the image contains a trademark
+   * - **TV**: contains a regulated logo
+   * - **trademark**: contains a trademark
    * 
    * @example
    * TV
@@ -1056,15 +1080,15 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResul
   averageScore?: string;
   /**
    * @remarks
-   * The moderation categories and the number of video snapshots for each category.
+   * The categories of the moderation result and the number of video snapshots for each category.
    */
   counterList?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultCounterList[];
   /**
    * @remarks
-   * The logo moderation category. Valid values:
+   * The category of the logo moderation result. Valid values:
    * - **normal**: normal
-   * - **TV**: the image contains a regulated logo
-   * - **trademark**: the image contains a trademark
+   * - **TV**: contains a regulated logo
+   * - **trademark**: contains a trademark
    * 
    * @example
    * TV
@@ -1080,10 +1104,10 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResul
   maxScore?: string;
   /**
    * @remarks
-   * The logo moderation suggestion. Valid values:
+   * The suggestion for the logo moderation. Valid values:
    * - **block**: The content violates regulations.
-   * - **review**: The content is suspected of violating regulations.
-   * - **pass**: The content passes the moderation.
+   * - **review**: The content is suspected of a violation.
+   * - **pass**: The content passed the moderation.
    * 
    * @example
    * block
@@ -1091,7 +1115,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResul
   suggestion?: string;
   /**
    * @remarks
-   * The information about the video snapshots with the highest scores for the hit label.
+   * The information about the video snapshots with the highest scores under the hit label.
    */
   topList?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultTopList[];
   static names(): { [key: string]: string } {
@@ -1142,7 +1166,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResul
   count?: number;
   /**
    * @remarks
-   * The pornography detection result. Valid values:
+   * The pornography detection review result. Valid values:
    * 
    * - **porn**: Pornographic.
    * - **sexy**: Sexy.
@@ -1178,7 +1202,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResul
 export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultTopList extends $dara.Model {
   /**
    * @remarks
-   * The pornography detection result. Valid values:
+   * The pornography detection review result. Valid values:
    * 
    * - **porn**: Pornographic.
    * - **sexy**: Sexy.
@@ -1255,7 +1279,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResul
   counterList?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultCounterList[];
   /**
    * @remarks
-   * The pornography detection result. Valid values:
+   * The pornography detection review result. Valid values:
    * 
    * - **porn**: Pornographic.
    * - **sexy**: Sexy.
@@ -1275,10 +1299,10 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResul
   maxScore?: string;
   /**
    * @remarks
-   * The pornography detection suggestion. Valid values:
+   * The pornography detection review suggestion. Valid values:
    * 
    * - **block**: Violation.
-   * - **review**: Suspected violation.
+   * - **review**: Suspected.
    * - **pass**: Passed.
    * 
    * @example
@@ -1287,7 +1311,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResul
   suggestion?: string;
   /**
    * @remarks
-   * The information about the video snapshots with the highest scores for the hit label.
+   * The information about the video snapshots with the highest scores under the hit label.
    */
   topList?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultTopList[];
   static names(): { [key: string]: string } {
@@ -1347,9 +1371,9 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorism
    * - **weapon**: Weapon.
    * - **politics**: Political content.
    * - **violence**: Violence.
-   * - **crowd**: Crowd.
+   * - **crowd**: Crowd gathering.
    * - **parade**: Parade.
-   * - **carcrash**: Car crash.
+   * - **carcrash**: Car crash scene.
    * - **flag**: Flag.
    * - **location**: Landmark.
    * - **others**: Others.
@@ -1394,9 +1418,9 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorism
    * - **weapon**: Weapon.
    * - **politics**: Political content.
    * - **violence**: Violence.
-   * - **crowd**: Crowd.
+   * - **crowd**: Crowd gathering.
    * - **parade**: Parade.
-   * - **carcrash**: Car crash.
+   * - **carcrash**: Car crash scene.
    * - **flag**: Flag.
    * - **location**: Landmark.
    * - **others**: Others.
@@ -1482,9 +1506,9 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorism
    * - **weapon**: Weapon.
    * - **politics**: Political content.
    * - **violence**: Violence.
-   * - **crowd**: Crowd.
+   * - **crowd**: Crowd gathering.
    * - **parade**: Parade.
-   * - **carcrash**: Car crash.
+   * - **carcrash**: Car crash scene.
    * - **flag**: Flag.
    * - **location**: Landmark.
    * - **others**: Others.
@@ -1506,7 +1530,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorism
    * The terrorist and political content review suggestion. Valid values:
    * 
    * - **block**: Violation.
-   * - **review**: Suspected violation.
+   * - **review**: Suspected.
    * - **pass**: Passed.
    * 
    * @example
@@ -1515,7 +1539,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorism
   suggestion?: string;
   /**
    * @remarks
-   * The information about the video snapshots with the highest scores for the hit label.
+   * The information about the video snapshots with the highest scores under the hit label.
    */
   topList?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResultTopList[];
   static names(): { [key: string]: string } {
@@ -1563,7 +1587,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResult extends 
   adResult?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResult;
   /**
    * @remarks
-   * The GreenEnhanced moderation result.
+   * The moderation result of the GreenEnhanced route.
    */
   greenEnhancedResult?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResult;
   /**
@@ -1592,15 +1616,15 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResult extends 
   logoResult?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResult;
   /**
    * @remarks
-   * The pornography detection result.
+   * The pornography detection review result.
    */
   pornResult?: GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResult;
   /**
    * @remarks
-   * The video review suggestion. Valid values:
+   * The video review result suggestion. Valid values:
    * 
    * - **block**: Violation.
-   * - **review**: Suspected violation.
+   * - **review**: Suspected.
    * - **pass**: Passed.
    * 
    * @example
@@ -1706,10 +1730,10 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobData extends $dara.Model
   label?: string;
   /**
    * @remarks
-   * The review suggestion. Valid values:
+   * The review result suggestion. Valid values:
    * 
    * - **block**: Violation.
-   * - **review**: Suspected violation.
+   * - **review**: Suspected.
    * - **pass**: Passed.
    * 
    * @example
@@ -1774,7 +1798,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJobData extends $dara.Model
 export class GetAIMediaAuditJobResponseBodyMediaAuditJob extends $dara.Model {
   /**
    * @remarks
-   * The job error code. Check this field when the job status is fail.
+   * The job error code. This field is applicable when the status is fail.
    * 
    * @example
    * 0
@@ -1819,7 +1843,7 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJob extends $dara.Model {
   mediaId?: string;
   /**
    * @remarks
-   * The job error message. Check this field when the job status is fail.
+   * The job error message. This field is applicable when the status is fail.
    * 
    * @example
    * OK
@@ -1829,8 +1853,8 @@ export class GetAIMediaAuditJobResponseBodyMediaAuditJob extends $dara.Model {
    * @remarks
    * The job status. Valid values:
    * 
-   * - **success**: Succeeded.
-   * - **fail**: Failed.
+   * - **success**: Success.
+   * - **fail**: Failure.
    * - **init**: Initialized.
    * - **processing**: Processing.
    * 
