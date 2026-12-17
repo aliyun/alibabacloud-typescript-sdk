@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BindZoneVpcRequestVpcs extends $dara.Model {
   /**
    * @remarks
-   * The ID of the region where the VPC is located.
+   * The region ID of the VPC.
    * 
    * @example
    * cn-beijing
@@ -13,7 +13,7 @@ export class BindZoneVpcRequestVpcs extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the VPC.
+   * The ID of the VPC. If the zone is already associated with a VPC and this parameter is not specified, the zone is dissociated from the VPC.
    * 
    * @example
    * vpc-f8zvrvr1payllgz38****
@@ -23,9 +23,9 @@ export class BindZoneVpcRequestVpcs extends $dara.Model {
    * @remarks
    * The type of the VPC. Valid values:
    * 
-   * - **STANDARD**: a standard VPC.
+   * - **STANDARD**: standard VPC.
    * 
-   * - **EDS**: an Elastic Desktop Service VPC.
+   * - **EDS**: EDS workspace VPC.
    * 
    * @example
    * STANDARD
@@ -59,7 +59,7 @@ export class BindZoneVpcRequestVpcs extends $dara.Model {
 export class BindZoneVpcRequest extends $dara.Model {
   /**
    * @remarks
-   * A client-generated token that is used to ensure the idempotence of the request. You can use the client to generate a unique token for the request. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * Ensures the idempotence of the request. Generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
    * 
    * @example
    * 6447728c8578e66aacf062d2df4446dc
@@ -69,11 +69,11 @@ export class BindZoneVpcRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * - `zh`: Chinese.
+   * - zh: Chinese.
    * 
-   * - `en`: English.
+   * - en: English.
    * 
-   * Default value: `en`.
+   * Default value: en.
    * 
    * @example
    * en
@@ -81,7 +81,7 @@ export class BindZoneVpcRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The IP address of the client.
+   * The user IP address.
    * 
    * @example
    * 127.0.XX.XX
@@ -89,14 +89,13 @@ export class BindZoneVpcRequest extends $dara.Model {
   userClientIp?: string;
   /**
    * @remarks
-   * The VPCs.
-   * 
-   * > If you leave this parameter empty, all VPCs bound to the zone are unbound.
+   * The list of VPCs.
+   * >If this parameter is left empty, all VPCs are dissociated.
    */
   vpcs?: BindZoneVpcRequestVpcs[];
   /**
    * @remarks
-   * The unique ID of the zone.
+   * The ID of the zone.
    * 
    * This parameter is required.
    * 

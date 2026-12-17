@@ -7,11 +7,11 @@ export class DescribeZoneInfoRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * - **zh**: Chinese.
+   * * **zh**: Chinese.
    * 
-   * - **en**: English.
+   * * **en**: English.
    * 
-   * Default: **en**
+   * Default value: **en**.
    * 
    * @example
    * en
@@ -19,7 +19,7 @@ export class DescribeZoneInfoRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The unique ID of the zone.
+   * The ID of the zone.
    * 
    * This parameter is required.
    * 

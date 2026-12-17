@@ -80,7 +80,7 @@ export class DescribeIntranetUserCanAnalysisVpcsResponseBody extends $dara.Model
   curPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries per page.
    * 
    * @example
    * 1
@@ -96,7 +96,7 @@ export class DescribeIntranetUserCanAnalysisVpcsResponseBody extends $dara.Model
   requestId?: string;
   /**
    * @remarks
-   * The total number of pages.
+   * The total number of pages of the queried workspaces.
    * 
    * @example
    * 0
@@ -110,10 +110,6 @@ export class DescribeIntranetUserCanAnalysisVpcsResponseBody extends $dara.Model
    * 35
    */
   totalSize?: number;
-  /**
-   * @remarks
-   * A list of VPCs that the user can analyze.
-   */
   userCanAnalysisVpcsPopResults?: DescribeIntranetUserCanAnalysisVpcsResponseBodyUserCanAnalysisVpcsPopResults;
   static names(): { [key: string]: string } {
     return {

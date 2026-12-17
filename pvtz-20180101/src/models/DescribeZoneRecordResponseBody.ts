@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeZoneRecordResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the record was created.
+   * The creation time in UTC. Format: yyyy-MM-ddTHH:mmZ.
    * 
    * @example
    * 2018-01-23T03:15Z
@@ -13,7 +13,7 @@ export class DescribeZoneRecordResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The timestamp that indicates when the record was created.
+   * The creation timestamp.
    * 
    * @example
    * 1516775741000
@@ -21,7 +21,7 @@ export class DescribeZoneRecordResponseBody extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * The DNS resolution line.
+   * The DNS line.
    * 
    * @example
    * default
@@ -29,7 +29,7 @@ export class DescribeZoneRecordResponseBody extends $dara.Model {
   line?: string;
   /**
    * @remarks
-   * The priority of the mail exchange (MX) record.
+   * The priority of the MX record.
    * 
    * @example
    * 5
@@ -45,7 +45,7 @@ export class DescribeZoneRecordResponseBody extends $dara.Model {
   recordId?: number;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * test record
@@ -61,7 +61,7 @@ export class DescribeZoneRecordResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The host record.
+   * The hostname record.
    * 
    * @example
    * www
@@ -70,10 +70,8 @@ export class DescribeZoneRecordResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status of the DNS record. Valid values:
-   * 
-   * - **ENABLE**: The DNS record is enabled.
-   * 
-   * - **DISABLE**: The DNS record is paused.
+   * - **ENABLE**: Enabled.                                 
+   * - **DISABLE**: Disabled.
    * 
    * @example
    * ENABLE
@@ -81,7 +79,7 @@ export class DescribeZoneRecordResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time to live (TTL).
+   * The time-to-live (TTL).
    * 
    * @example
    * 60
@@ -97,7 +95,7 @@ export class DescribeZoneRecordResponseBody extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The time when the record was last updated.
+   * The update time in UTC. Format: yyyy-MM-ddTHH:mmZ.
    * 
    * @example
    * 2018-01-24T06:35Z
@@ -105,7 +103,7 @@ export class DescribeZoneRecordResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The timestamp that indicates when the record was last updated.
+   * The update timestamp.
    * 
    * @example
    * 1516775741000

@@ -6,10 +6,8 @@ export class DescribeUserVpcAuthorizationsResponseBodyUsers extends $dara.Model 
   /**
    * @remarks
    * The authorization type. Valid values:
-   * 
-   * - NORMAL: A regular authorization.
-   * 
-   * - CLOUD_PRODUCT: An authorization for an Alibaba Cloud service.
+   * - NORMAL: Regular authorization.
+   * - CLOUD_PRODUCT: Cloud service authorization.
    * 
    * @example
    * NORMAL
@@ -17,7 +15,7 @@ export class DescribeUserVpcAuthorizationsResponseBodyUsers extends $dara.Model 
   authType?: string;
   /**
    * @remarks
-   * The name of the Alibaba Cloud account that owns the authorized resources.
+   * The name of the Alibaba Cloud account to which the authorized resources belong.
    * 
    * @example
    * alidn****@test.com
@@ -25,7 +23,7 @@ export class DescribeUserVpcAuthorizationsResponseBodyUsers extends $dara.Model 
   authorizedAliyunId?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account that owns the authorized resources.
+   * The ID of the Alibaba Cloud account to which the authorized resources belong.
    * 
    * @example
    * 141339776561****
@@ -33,7 +31,7 @@ export class DescribeUserVpcAuthorizationsResponseBodyUsers extends $dara.Model 
   authorizedUserId?: number;
   /**
    * @remarks
-   * The time when the authorization was created.
+   * The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
    * 
    * @example
    * 2023-05-08T02:31Z
@@ -41,7 +39,7 @@ export class DescribeUserVpcAuthorizationsResponseBodyUsers extends $dara.Model 
   createTime?: string;
   /**
    * @remarks
-   * The timestamp that indicates when the authorization was created.
+   * The creation timestamp.
    * 
    * @example
    * 1672740294000
@@ -79,7 +77,7 @@ export class DescribeUserVpcAuthorizationsResponseBodyUsers extends $dara.Model 
 export class DescribeUserVpcAuthorizationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned data.
+   * The current page number.
    * 
    * @example
    * 1
@@ -95,7 +93,7 @@ export class DescribeUserVpcAuthorizationsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The request ID.
    * 
    * @example
    * 46973D4C-E3E4-4ABA-9190-9A9DE406C7E
@@ -119,7 +117,7 @@ export class DescribeUserVpcAuthorizationsResponseBody extends $dara.Model {
   totalPages?: number;
   /**
    * @remarks
-   * The information about the Alibaba Cloud accounts that own the authorized resources.
+   * The information about the Alibaba Cloud accounts to which the authorized resources belong.
    */
   users?: DescribeUserVpcAuthorizationsResponseBodyUsers[];
   static names(): { [key: string]: string } {

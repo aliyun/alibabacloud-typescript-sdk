@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSyncEcsHostTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the request.
+   * The request ID.
    * 
    * @example
    * test-FC9A-4595-8D96-089D73D7A63D
@@ -13,11 +13,10 @@ export class UpdateSyncEcsHostTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - True: The request succeeded.
-   * 
-   * - False: The request failed.
+   * - True: Successful.
+   * - False: Failed.
    * 
    * @example
    * true

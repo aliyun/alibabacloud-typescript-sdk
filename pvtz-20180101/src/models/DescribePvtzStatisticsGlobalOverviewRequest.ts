@@ -13,7 +13,7 @@ export class DescribePvtzStatisticsGlobalOverviewRequestNetworkParams extends $d
   regionId?: string;
   /**
    * @remarks
-   * The VPC ID.
+   * VPC ID。
    * 
    * @example
    * vpc-bp1y5y4wk5810n50cx765
@@ -21,7 +21,7 @@ export class DescribePvtzStatisticsGlobalOverviewRequestNetworkParams extends $d
   vpcId?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the VPC belongs.
+   * The VPC owner.
    * 
    * @example
    * 5924158341670144
@@ -29,11 +29,13 @@ export class DescribePvtzStatisticsGlobalOverviewRequestNetworkParams extends $d
   vpcOwner?: string;
   /**
    * @remarks
-   * The type of the VPC. Valid values:
+   * The VPC type.
    * 
-   * - **STANDARD**: standard VPC
+   * Valid values:
    * 
-   * - **EDS**: Elastic Desktop Service (EDS) VPC
+   * - **STANDARD**: standard VPC.
+   * 
+   * - **EDS**: Elastic Desktop Service workspace VPC.
    * 
    * @example
    * STANDARD
@@ -74,7 +76,7 @@ export class DescribePvtzStatisticsGlobalOverviewRequest extends $dara.Model {
   networkParams?: DescribePvtzStatisticsGlobalOverviewRequestNetworkParams[];
   /**
    * @remarks
-   * The statistical period. Valid values: `DAY`, `WEEK`, and `MONTH`.
+   * The statistical period.
    * 
    * @example
    * DAY, WEEK, MONTH
@@ -82,7 +84,7 @@ export class DescribePvtzStatisticsGlobalOverviewRequest extends $dara.Model {
   overviewPeriod?: string;
   /**
    * @remarks
-   * The region.
+   * The service region.
    * 
    * @example
    * cn-hangzhou

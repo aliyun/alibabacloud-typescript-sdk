@@ -163,7 +163,7 @@ export class DescribeZonesResponseBodyZones extends $dara.Model {
 export class DescribeZonesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned data.
+   * The page number of the returned page.
    * 
    * @example
    * 1

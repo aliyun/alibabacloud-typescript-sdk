@@ -13,7 +13,7 @@ export class UpdateZoneRecordWeightResponseBody extends $dara.Model {
   recordId?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 39CB16E5-4180-49F2-A060-23C0ECEB80D9

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCustomLineInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
    * 
    * @example
    * 2018-01-23T03:15Z
@@ -13,7 +13,7 @@ export class DescribeCustomLineInfoResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The creation timestamp in milliseconds.
+   * The creation timestamp.
    * 
    * @example
    * 1516775741000
@@ -29,15 +29,11 @@ export class DescribeCustomLineInfoResponseBody extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The subtype of the creator. Valid values:
-   * 
-   * - `CUSTOM`: Alibaba Cloud account
-   * 
-   * - `SUB`: RAM user
-   * 
-   * - `STS`: assumed role
-   * 
-   * - `OTHER`: other roles
+   * The type of the creator. Valid values:
+   * - CUSTOM: Alibaba Cloud account
+   * - SUB: RAM user
+   * - STS: role assumption
+   * - OTHER: other roles
    * 
    * @example
    * CUSTOM
@@ -45,20 +41,25 @@ export class DescribeCustomLineInfoResponseBody extends $dara.Model {
   creatorSubType?: string;
   /**
    * @remarks
-   * The creator type. Valid values:
-   * 
-   * - `USER`: user
-   * 
-   * - `SYSTEM`: system
+   * The role of the creator. Valid values:
+   * - USER: user
+   * - SYSTEM: system
    * 
    * @example
    * USER
    */
   creatorType?: string;
+  /**
+   * @remarks
+   * The network type. Valid values: INTERNET (public network) and INTRANET (internal network).
+   * 
+   * @example
+   * INTRANET
+   */
   dnscategory?: string;
   /**
    * @remarks
-   * A list of IPv4 address segments.
+   * The list of IPv4 CIDR blocks.
    */
   ipv4s?: string[];
   /**
@@ -71,7 +72,7 @@ export class DescribeCustomLineInfoResponseBody extends $dara.Model {
   lineId?: string;
   /**
    * @remarks
-   * The custom line name.
+   * The name of the custom line.
    * 
    * @example
    * Test
@@ -87,7 +88,7 @@ export class DescribeCustomLineInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The last update time.
+   * The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
    * 
    * @example
    * 2018-01-24T06:35Z
@@ -95,7 +96,7 @@ export class DescribeCustomLineInfoResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The last update timestamp in milliseconds.
+   * The update timestamp.
    * 
    * @example
    * 1516775741000

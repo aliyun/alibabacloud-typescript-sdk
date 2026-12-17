@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRequestGraphRequest extends $dara.Model {
   /**
    * @remarks
-   * The data ID. This parameter is used with BizType.
+   * The data ID. This parameter is used together with BizType:
    * 
    * - If BizType is set to AUTH_ZONE, set this parameter to the zone ID.
-   * 
    * - If BizType is set to RESOLVER_RULE, set this parameter to the forwarding rule ID.
    * 
    * @example
@@ -19,9 +18,8 @@ export class DescribeRequestGraphRequest extends $dara.Model {
    * @remarks
    * The business type. Valid values:
    * 
-   * - AUTH_ZONE: An authoritative zone.
-   * 
-   * - RESOLVER_RULE: A forwarding rule.
+   * - AUTH_ZONE: Authoritative zone.
+   * - RESOLVER_RULE: Forwarding rule.
    * 
    * @example
    * AUTH_ZONE
@@ -29,7 +27,7 @@ export class DescribeRequestGraphRequest extends $dara.Model {
   bizType?: string;
   /**
    * @remarks
-   * The end of the time range to query. This is a UNIX timestamp.
+   * The end time (timestamp).
    * 
    * This parameter is required.
    * 
@@ -39,7 +37,7 @@ export class DescribeRequestGraphRequest extends $dara.Model {
   endTimestamp?: number;
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language of the returned values. Valid values:
    * 
    * - zh: Chinese.
    * 
@@ -53,7 +51,7 @@ export class DescribeRequestGraphRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The start of the time range to query. This is a UNIX timestamp.
+   * The start time (timestamp).
    * 
    * This parameter is required.
    * 
@@ -63,7 +61,7 @@ export class DescribeRequestGraphRequest extends $dara.Model {
   startTimestamp?: number;
   /**
    * @remarks
-   * The user\\"s IP address.
+   * The IP address of the user.
    * 
    * @example
    * 192.168.XX.XX
@@ -71,7 +69,7 @@ export class DescribeRequestGraphRequest extends $dara.Model {
   userClientIp?: string;
   /**
    * @remarks
-   * The ID of the Virtual Private Cloud (VPC).
+   * The VPC ID.
    * 
    * @example
    * vpc-f8zvrvr1payllgz38****
@@ -80,8 +78,7 @@ export class DescribeRequestGraphRequest extends $dara.Model {
   /**
    * @remarks
    * The zone ID.
-   * 
-   * > To query the number of requests for a zone, specify either ZoneId or both BizType and BizId.
+   * >When querying the request volume data for a zone, you can specify either ZoneId or the combination of BizType and BizId.
    * 
    * @example
    * 29c752a01cd281a20ddcfa****

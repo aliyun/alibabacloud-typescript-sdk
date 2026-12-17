@@ -114,7 +114,7 @@ export class SearchCustomLinesResponseBody extends $dara.Model {
   customLines?: SearchCustomLinesResponseBodyCustomLines;
   /**
    * @remarks
-   * The page number. The default value is 1.
+   * The current page number. Default value: 1.
    * 
    * @example
    * 1
@@ -122,7 +122,7 @@ export class SearchCustomLinesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for a paged query. The maximum value is **100**. The default value is **10**.
+   * The settings for the number of entries to return on each page during paging in a paged query. Maximum value: **100**. Default value: **10**.
    * 
    * @example
    * 10

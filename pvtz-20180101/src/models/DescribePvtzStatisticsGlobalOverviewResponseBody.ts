@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePvtzStatisticsGlobalOverviewResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The average resolution latency for all VPCs with traffic analysis enabled. The average resolution latency is the average time from when an Alibaba Cloud DNS server receives a DNS query to when it returns a response.
+   * The average resolution latency across all VPCs that have network traffic analysis enabled. The average resolution latency is the average time elapsed from when the Alibaba Cloud DNS server receives a DNS query request to when it generates and returns a resolution response.
    * 
    * @example
    * 15
@@ -13,7 +13,7 @@ export class DescribePvtzStatisticsGlobalOverviewResponseBodyData extends $dara.
   avgResolveLatency?: number;
   /**
    * @remarks
-   * The trend in the average resolution latency for all VPCs with traffic analysis enabled.
+   * The trend of the average resolution latency across all VPCs that have network traffic analysis enabled.
    * 
    * @example
    * -2
@@ -21,7 +21,7 @@ export class DescribePvtzStatisticsGlobalOverviewResponseBodyData extends $dara.
   avgResolveLatencyTrend?: number;
   /**
    * @remarks
-   * The average resolution success rate for all VPCs with traffic analysis enabled.
+   * The average resolution success rate across all VPCs that have network traffic analysis enabled.
    * 
    * @example
    * 98
@@ -29,7 +29,7 @@ export class DescribePvtzStatisticsGlobalOverviewResponseBodyData extends $dara.
   avgSuccessRatio?: number;
   /**
    * @remarks
-   * The trend in the average resolution success rate for all VPCs with traffic analysis enabled.
+   * The trend of the average resolution success rate across all VPCs that have network traffic analysis enabled.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class DescribePvtzStatisticsGlobalOverviewResponseBodyData extends $dara.
   avgSuccessRatioTrend?: number;
   /**
    * @remarks
-   * The total number of resolutions for all VPCs with traffic analysis enabled.
+   * The total number of DNS resolutions across all VPCs that have network traffic analysis enabled.
    * 
    * @example
    * 100000
@@ -45,7 +45,7 @@ export class DescribePvtzStatisticsGlobalOverviewResponseBodyData extends $dara.
   totalResolveCount?: number;
   /**
    * @remarks
-   * The trend in the resolution volume for all VPCs with traffic analysis enabled.
+   * The trend of DNS resolution volume across all VPCs that have network traffic analysis enabled.
    * 
    * @example
    * 5
@@ -85,12 +85,12 @@ export class DescribePvtzStatisticsGlobalOverviewResponseBodyData extends $dara.
 export class DescribePvtzStatisticsGlobalOverviewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The statistical results.
+   * The statistics result.
    */
   data?: DescribePvtzStatisticsGlobalOverviewResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * Id of the request
    * 
    * @example
    * 0B7AD377-7E86-44A8-B9A8-53E8666E72FE

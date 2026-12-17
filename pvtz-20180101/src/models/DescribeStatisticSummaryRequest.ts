@@ -19,7 +19,7 @@ export class DescribeStatisticSummaryRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The user\\"s IP address.
+   * The user\"s IP address.
    * 
    * @example
    * 127.0.XX.XX

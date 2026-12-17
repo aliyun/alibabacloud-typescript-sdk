@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteZoneRequest extends $dara.Model {
   /**
    * @remarks
-   * A client token to ensure the idempotence of the request. Generate a unique value from your client for this parameter. The token must contain only ASCII characters and be no more than 64 characters in length.
+   * Ensures the idempotence of the request. You can generate a value from your client to ensure that the value is unique across different requests. The value can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * 21079fa016944979537637959d09bc
@@ -19,7 +19,7 @@ export class DeleteZoneRequest extends $dara.Model {
    * 
    * - en: English.
    * 
-   * Default: en.
+   * Default value: en.
    * 
    * @example
    * en
@@ -27,7 +27,7 @@ export class DeleteZoneRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The IP address of the client.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.XX.XX
@@ -35,9 +35,9 @@ export class DeleteZoneRequest extends $dara.Model {
   userClientIp?: string;
   /**
    * @remarks
-   * The unique ID of the zone.
+   * The zone ID, which uniquely identifies the zone.
    * 
-   * > You must dissociate a built-in authoritative domain name from its scope before you delete it.
+   * > If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.
    * 
    * This parameter is required.
    * 

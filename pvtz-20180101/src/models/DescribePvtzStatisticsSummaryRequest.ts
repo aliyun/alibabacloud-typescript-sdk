@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePvtzStatisticsSummaryRequestNetworkParams extends $dara.Model {
   /**
    * @remarks
-   * The ID of the region where the VPC is deployed.
+   * The region ID.
    * 
    * @example
    * cn-shanghai
@@ -13,7 +13,7 @@ export class DescribePvtzStatisticsSummaryRequestNetworkParams extends $dara.Mod
   regionId?: string;
   /**
    * @remarks
-   * The ID of the VPC.
+   * VPC ID。
    * 
    * @example
    * vpc-bp1uvv79h1t8unnzdh3nq
@@ -21,7 +21,7 @@ export class DescribePvtzStatisticsSummaryRequestNetworkParams extends $dara.Mod
   vpcId?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account that owns the VPC.
+   * The VPC owner.
    * 
    * @example
    * 1256177436790486
@@ -29,11 +29,11 @@ export class DescribePvtzStatisticsSummaryRequestNetworkParams extends $dara.Mod
   vpcOwner?: string;
   /**
    * @remarks
-   * The type of the VPC.
+   * The VPC type. Valid values:
    * 
-   * - STANDARD: A standard VPC.
+   * - STANDARD: Standard VPC.
    * 
-   * - EDS: A VPC for Elastic Desktop Service (EDS).
+   * - EDS: WUYING Workspace VPC.
    * 
    * @example
    * STANDARD
@@ -69,7 +69,7 @@ export class DescribePvtzStatisticsSummaryRequestNetworkParams extends $dara.Mod
 export class DescribePvtzStatisticsSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * The sort order. Valid values: ASC and DESC.
+   * The sort direction (ASC, DESC).
    * 
    * @example
    * ASC
@@ -85,7 +85,7 @@ export class DescribePvtzStatisticsSummaryRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The end of the time range to query, specified as a UNIX timestamp in milliseconds.
+   * The end time (UNIX timestamp).
    * 
    * @example
    * 1571673600000
@@ -93,7 +93,7 @@ export class DescribePvtzStatisticsSummaryRequest extends $dara.Model {
   endTimestamp?: string;
   /**
    * @remarks
-   * Specifies the type of change in request volume to report. Valid values: up (request spikes) and down (request drops).
+   * The report on subdomains with sudden increases or decreases in request volume.
    * 
    * @example
    * up
@@ -101,10 +101,11 @@ export class DescribePvtzStatisticsSummaryRequest extends $dara.Model {
   growType?: string;
   /**
    * @remarks
-   * The statistics module. Valid values: AUTHORITY, AUTH_FAST, AUTH_SLOW, GLOBAL, CACHE, FORWARD, and RECURSION.
+   * The statistics module.
    * 
    * @example
-   * AUTH_FAST
+   * AUTHORITY
+   * Statistics module (AUTH_FAST, AUTH_SLOW, GLOBAL, CACHE, FORWARD, RECURSION)
    */
   module?: string;
   /**
@@ -114,7 +115,7 @@ export class DescribePvtzStatisticsSummaryRequest extends $dara.Model {
   networkParams?: DescribePvtzStatisticsSummaryRequestNetworkParams[];
   /**
    * @remarks
-   * The field by which to sort the results. To sort by fluctuation ratio, set this parameter to fluctuation_ratio.
+   * The sort field. Sort by fluctuation rate: fluctuation_ratio.
    * 
    * @example
    * fluctuation_ratio
@@ -122,7 +123,7 @@ export class DescribePvtzStatisticsSummaryRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The page number to return.
+   * The page number of the returned data.
    * 
    * @example
    * 2
@@ -138,7 +139,7 @@ export class DescribePvtzStatisticsSummaryRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The time granularity for the statistics.
+   * The statistical period.
    * 
    * @example
    * day
@@ -154,7 +155,7 @@ export class DescribePvtzStatisticsSummaryRequest extends $dara.Model {
   rcode?: string;
   /**
    * @remarks
-   * The region.
+   * The service region.
    * 
    * @example
    * cn-hangzhou
@@ -162,7 +163,7 @@ export class DescribePvtzStatisticsSummaryRequest extends $dara.Model {
   serverRegion?: string;
   /**
    * @remarks
-   * The beginning of the time range to query, specified as a UNIX timestamp in milliseconds.
+   * The start time (UNIX timestamp).
    * 
    * @example
    * 1571587200000
@@ -170,20 +171,20 @@ export class DescribePvtzStatisticsSummaryRequest extends $dara.Model {
   startTimestamp?: string;
   /**
    * @remarks
-   * The type of statistics to collect. Valid values: QTYPE_RATIO: The ratio of DNS request record types. NEGATIVE_RCODE: Statistics on negative DNS responses. RCODE_DOMAIN: The top domain names that receive negative responses. RCODE_SOURCE_IP: The top source IP addresses for requests to a specified domain name that receive negative responses. REQUEST_ZONE: The top zones by request volume. REQUEST_DOMAIN: The top subdomains by request volume. VPC_RATIO: The ratio of request sources. SOURCE_VPC: Analysis of high-traffic source networks. SOURCE_IP: Statistics on source IP addresses. LINE_RATIO: The percentage of traffic per resolution line. LINE_HIT: Details about resolution line hits.
+   * The collection statistics type.
    * 
    * @example
-   * - QTYPE_RATIO: Distribution ratio of DNS request record types.
-   * - NEGATIVE_RCODE: Negative DNS response type statistics.
-   * - RCODE_DOMAIN: Top domains by negative response count
-   * - RCODE_SOURCE_IP: Top source IP addresses requesting a specific domain with negative responses.
-   * - REQUEST_ZONE: Domain request volume ranking (zone level).
-   * - REQUEST_DOMAIN: Subdomain request volume ranking (domain name level).
-   * - VPC_RATIO: Request source distribution ratio.
-   * - SOURCE_VPC: Hot source network analysis for requests.
-   * - SOURCE_IP: Request source IP address statistics.
-   * - LINE_RATIO: Traffic distribution ratio by resolution line.
-   * - LINE_HIT: Resolution line hit details.
+   * QTYPE_RATIO: Ratio of DNS request record types
+   * NEGATIVE_RCODE: Statistics on DNS negative response types
+   * RCODE_DOMAIN: Top ranking of negative response domain names
+   * RCODE_SOURCE_IP: Top ranking of request source addresses for a specific negative response domain name
+   * REQUEST_ZONE: Domain name request volume ranking (zone level)
+   * REQUEST_DOMAIN: Subdomain request volume ranking (domain name level)
+   * VPC_RATIO: Request source ratio
+   * SOURCE_VPC: Request hotspot source network analysis
+   * SOURCE_IP: Request source address statistics
+   * LINE_RATIO: Resolution line traffic ratio
+   * LINE_HIT: Resolution line hit details
    */
   statisticalType?: string;
   /**

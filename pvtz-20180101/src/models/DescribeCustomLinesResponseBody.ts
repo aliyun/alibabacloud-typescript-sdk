@@ -114,7 +114,7 @@ export class DescribeCustomLinesResponseBody extends $dara.Model {
   customLines?: DescribeCustomLinesResponseBodyCustomLines;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number. Starting value: **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -122,7 +122,7 @@ export class DescribeCustomLinesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **10**.
    * 
    * @example
    * 10
@@ -138,7 +138,7 @@ export class DescribeCustomLinesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 100
@@ -146,7 +146,7 @@ export class DescribeCustomLinesResponseBody extends $dara.Model {
   totalItems?: number;
   /**
    * @remarks
-   * The total number of pages returned.
+   * The total number of pages.
    * 
    * @example
    * 5

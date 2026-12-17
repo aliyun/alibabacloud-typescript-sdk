@@ -45,7 +45,7 @@ export class DescribeZonesRequestResourceTag extends $dara.Model {
 export class DescribeZonesRequest extends $dara.Model {
   /**
    * @remarks
-   * The keyword of the zone name. The search is not case-sensitive. You can set the SearchMode parameter to switch between exact search and fuzzy search. The default mode is fuzzy search.
+   * The keyword of the zone name. The keyword is case-insensitive. You can set the SearchMode parameter to specify exact search or fuzzy search. By default, fuzzy search is used.
    * 
    * @example
    * test
@@ -53,7 +53,7 @@ export class DescribeZonesRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language of the returned values. Valid values:
    * 
    * - zh: Chinese.
    * 
@@ -67,7 +67,7 @@ export class DescribeZonesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number Settings for paging in a paged query. The starting value is 1. Default value: 1.
    * 
    * @example
    * 1
@@ -75,7 +75,7 @@ export class DescribeZonesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Maximum value: **100**. Default value: **20**.
+   * The number of entries per page Settings for paging in a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -83,7 +83,7 @@ export class DescribeZonesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region ID of the VPC that is associated with the zone.
+   * The region ID of the VPC associated with the zone.
    * 
    * @example
    * cn-hangzhou
@@ -91,7 +91,7 @@ export class DescribeZonesRequest extends $dara.Model {
   queryRegionId?: string;
   /**
    * @remarks
-   * The ID of the VPC that is associated with the zone.
+   * The ID of the VPC associated with the zone.
    * 
    * @example
    * vpc-f8zvrvr1payllgz38****
@@ -107,16 +107,15 @@ export class DescribeZonesRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The resource tags that are added to the zone.
+   * The resource tags associated with the zone.
    */
   resourceTag?: DescribeZonesRequestResourceTag[];
   /**
    * @remarks
-   * The search mode. This parameter takes effect only when the Keyword parameter is specified. Valid values:
+   * The search mode that applies to the Keyword parameter. Valid values:
    * 
-   * - **LIKE**: fuzzy search (default)
-   * 
-   * - **EXACT**: exact search
+   * - **LIKE**: fuzzy search (default).
+   * - **EXACT**: exact search.
    * 
    * Default value: **LIKE**.
    * 
@@ -127,18 +126,14 @@ export class DescribeZonesRequest extends $dara.Model {
   /**
    * @remarks
    * The list of cloud service types.
-   * 
-   * @example
-   * BLINK
    */
   zoneTag?: string[];
   /**
    * @remarks
-   * The type of the zones to query. Valid values:
+   * The type of zones to query. Valid values:
    * 
    * - **AUTH_ZONE**: authoritative zones.
-   * 
-   * - **CLOUD_PRODUCT_ZONE**: zones for cloud services.
+   * - **CLOUD_PRODUCT_ZONE**: zones used by cloud services.
    * 
    * Default value: **AUTH_ZONE**.
    * 

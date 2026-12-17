@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePvtzStatisticsSummaryResponseBodyPageData extends $dara.Model {
   /**
    * @remarks
-   * The UNIX timestamp for the start of the current statistical period, rounded down to the minute.
+   * The start time of the current period (the 0th second of the minute).
    * 
    * @example
    * 1776774900000
@@ -13,7 +13,7 @@ export class DescribePvtzStatisticsSummaryResponseBodyPageData extends $dara.Mod
   aggrTimestamp?: number;
   /**
    * @remarks
-   * The total number of requests.
+   * The total number of tasks.
    * 
    * @example
    * 4
@@ -37,7 +37,7 @@ export class DescribePvtzStatisticsSummaryResponseBodyPageData extends $dara.Mod
   fluctuationValue?: number;
   /**
    * @remarks
-   * The average resolution latency, in milliseconds (ms).
+   * The average resolution latency, in ms.
    * 
    * @example
    * 30
@@ -61,7 +61,7 @@ export class DescribePvtzStatisticsSummaryResponseBodyPageData extends $dara.Mod
   module?: string;
   /**
    * @remarks
-   * The value from the previous statistical period.
+   * The value of the previous period.
    * 
    * @example
    * 2227
@@ -77,7 +77,7 @@ export class DescribePvtzStatisticsSummaryResponseBodyPageData extends $dara.Mod
   protocol?: string;
   /**
    * @remarks
-   * The DNS query type.
+   * The request record type.
    * 
    * @example
    * A
@@ -85,7 +85,7 @@ export class DescribePvtzStatisticsSummaryResponseBodyPageData extends $dara.Mod
   qtype?: string;
   /**
    * @remarks
-   * The success rate.
+   * The success rate or ratio.
    * 
    * @example
    * 30
@@ -101,7 +101,7 @@ export class DescribePvtzStatisticsSummaryResponseBodyPageData extends $dara.Mod
   rcode?: string;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The request source IP address.
    * 
    * @example
    * 110.19.60.72
@@ -109,7 +109,7 @@ export class DescribePvtzStatisticsSummaryResponseBodyPageData extends $dara.Mod
   sourceIp?: string;
   /**
    * @remarks
-   * The source ISP of the request.
+   * The ISP of the request source.
    * 
    * @example
    * telecom
@@ -117,7 +117,7 @@ export class DescribePvtzStatisticsSummaryResponseBodyPageData extends $dara.Mod
   sourceIsp?: string;
   /**
    * @remarks
-   * The source region of the request.
+   * The source region of the product.
    * 
    * @example
    * cn-beijing
@@ -125,7 +125,7 @@ export class DescribePvtzStatisticsSummaryResponseBodyPageData extends $dara.Mod
   sourceRegion?: string;
   /**
    * @remarks
-   * The VPC ID.
+   * VPC ID。
    * 
    * @example
    * vpc-bp1uvv79h1t8unnzdh3nq
@@ -133,11 +133,9 @@ export class DescribePvtzStatisticsSummaryResponseBodyPageData extends $dara.Mod
   vpcId?: string;
   /**
    * @remarks
-   * The ID of the zone. The operation\\"s behavior depends on whether you specify this parameter:
-   * 
-   * - If you specify a ZoneId, the operation returns the change log of DNS records for that zone.<br>
-   * 
-   * - If you omit ZoneId, the operation returns the change log of all zone operations and DNS resolution changes for all zones in your account.
+   * The zone ID. Whether this parameter is empty:<br>
+   * - If ZoneId is not empty, the DNS record change logs of the current zone are returned.<br>
+   * - If ZoneId is empty, the operation logs and DNS record change logs of all zones under the current account are returned.
    * 
    * @example
    * 479226c2db1f9bed449b0502c13bcd9d
@@ -217,12 +215,12 @@ export class DescribePvtzStatisticsSummaryResponseBody extends $dara.Model {
   curPage?: number;
   /**
    * @remarks
-   * A list of statistical entries for the current page.
+   * The pagination data.
    */
   pageData?: DescribePvtzStatisticsSummaryResponseBodyPageData[];
   /**
    * @remarks
-   * The number of entries per page. The maximum value is **100**. The default value is **10**.
+   * The number of entries per page for paging. Maximum value: **100**. Default value: **10**.
    * 
    * @example
    * 1
@@ -230,7 +228,7 @@ export class DescribePvtzStatisticsSummaryResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * Id of the request
    * 
    * @example
    * F0FCB52A-D512-41A0-8595-40234EDCFD8B

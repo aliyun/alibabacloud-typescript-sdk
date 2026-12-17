@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CheckZoneNameResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of the check. Valid values:
+   * The check result. Valid values:
    * 
-   * - **true**: The zone name can be added.
-   * 
-   * - **false**: The zone name cannot be added.
+   * - **true**: The zone can be added.
+   * - **false**: The zone cannot be added.
    * 
    * @example
    * true
@@ -17,7 +16,7 @@ export class CheckZoneNameResponseBody extends $dara.Model {
   check?: boolean;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The ID of the request.
    * 
    * @example
    * CA29B88F-A571-4123-80D5-768AC2F7F806

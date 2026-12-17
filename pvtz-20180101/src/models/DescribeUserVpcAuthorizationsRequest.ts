@@ -6,10 +6,8 @@ export class DescribeUserVpcAuthorizationsRequest extends $dara.Model {
   /**
    * @remarks
    * The authorization type. Valid values:
-   * 
-   * - NORMAL: A regular authorization.
-   * 
-   * - CLOUD_PRODUCT: An authorization for an Alibaba Cloud service.
+   * - NORMAL: Regular authorization.
+   * - CLOUD_PRODUCT: Cloud service authorization.
    * 
    * @example
    * NORMAL
@@ -17,7 +15,7 @@ export class DescribeUserVpcAuthorizationsRequest extends $dara.Model {
   authType?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account that owns the authorized resources.
+   * The ID of the Alibaba Cloud account to which the authorized resources belong.
    * 
    * @example
    * 141339776561****
@@ -25,7 +23,7 @@ export class DescribeUserVpcAuthorizationsRequest extends $dara.Model {
   authorizedUserId?: number;
   /**
    * @remarks
-   * The page number. The value starts from 1. The default value is 1.
+   * The page number for paging in a paged query. Settings: the starting value is 1. Default value: 1.
    * 
    * @example
    * 1
@@ -33,7 +31,7 @@ export class DescribeUserVpcAuthorizationsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. The maximum value is 100. The default value is 20.
+   * The data volume per page for paging in a paged query. Settings: the maximum value is 100. Default value: 20.
    * 
    * @example
    * 20

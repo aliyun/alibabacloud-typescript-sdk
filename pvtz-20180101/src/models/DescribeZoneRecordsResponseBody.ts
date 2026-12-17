@@ -96,7 +96,7 @@ export class DescribeZoneRecordsResponseBodyRecords extends $dara.Model {
 export class DescribeZoneRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The current page number.
    * 
    * @example
    * 1
@@ -104,7 +104,7 @@ export class DescribeZoneRecordsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page.
+   * The number of entries returned per page.
    * 
    * @example
    * 100
@@ -113,7 +113,7 @@ export class DescribeZoneRecordsResponseBody extends $dara.Model {
   records?: DescribeZoneRecordsResponseBodyRecords;
   /**
    * @remarks
-   * The request ID.
+   * The unique identifier of the request.
    * 
    * @example
    * 7B07FBC3-3A53-4939-A3C6-2BDFE407BAB2

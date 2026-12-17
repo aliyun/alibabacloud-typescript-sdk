@@ -13,7 +13,7 @@ export class DescribePvtzStatisticsHistoryRequestNetworkParams extends $dara.Mod
   regionId?: string;
   /**
    * @remarks
-   * The ID of the VPC.
+   * The VPC ID. The unique identifier of the VPC.
    * 
    * @example
    * vpc-bp1hneq5pcy2gv87op0uf
@@ -21,7 +21,7 @@ export class DescribePvtzStatisticsHistoryRequestNetworkParams extends $dara.Mod
   vpcId?: string;
   /**
    * @remarks
-   * The ID of the VPC owner.
+   * The VPC owner.
    * 
    * @example
    * 1634808626233933
@@ -31,9 +31,9 @@ export class DescribePvtzStatisticsHistoryRequestNetworkParams extends $dara.Mod
    * @remarks
    * The VPC type. Valid values:
    * 
-   * - `STANDARD`: Standard VPC.
+   * - STANDARD: standard VPC.
    * 
-   * - `EDS`: Elastic Desktop Service VPC.
+   * - EDS: EDS workspace VPC.
    * 
    * @example
    * STANDARD
@@ -77,7 +77,7 @@ export class DescribePvtzStatisticsHistoryRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The end of the query time range. This value is a UNIX timestamp in milliseconds.
+   * The end time (timestamp).
    * 
    * @example
    * 1571673600000
@@ -88,7 +88,7 @@ export class DescribePvtzStatisticsHistoryRequest extends $dara.Model {
    * The statistics module.
    * 
    * @example
-   * AUTH
+   * Statistics module (AUTH\FORWARD)
    */
   module?: string;
   /**
@@ -114,7 +114,7 @@ export class DescribePvtzStatisticsHistoryRequest extends $dara.Model {
   serverRegion?: string;
   /**
    * @remarks
-   * The start of the query time range. This value is a UNIX timestamp in milliseconds.
+   * The start time (timestamp).
    * 
    * @example
    * 1516779348000
@@ -122,17 +122,17 @@ export class DescribePvtzStatisticsHistoryRequest extends $dara.Model {
   startTimestamp?: string;
   /**
    * @remarks
-   * The type of statistics to collect.
+   * The collection statistics type.
    * 
    * @example
-   * - PROTOCOL: DNS request statistics by UDP and TCP protocol (global domain statistics only).
-   * - FORWARD: Forwarding resolution volume, including successful resolutions, failed resolutions, and total resolutions.
-   * - RECURSION: Recursive resolution volume, including successful resolutions, failed resolutions, and total resolutions.
-   * - QTYPE: Distribution of DNS request record types, such as A, AAAA, CNAME, and MX.
-   * - RCODE: Negative DNS response statistics.
-   * - SUCCESS_RATIO: Average resolution success rate (resolution success rate = number of valid responses matching the requested record type (QTYPE) / total number of resolutions).
-   * - LATENCY: Average DNS resolution latency (ms), which is the average time elapsed from when the Alibaba Cloud DNS server receives a DNS query to when it generates and returns a response.
-   * - REQUEST: DNS request volume statistics, showing QPS query trends.
+   * PROTOCOL: statistics on DNS requests by UDP and TCP protocols (only for global domain name statistics).
+   * FORWARD: forwarded resolution volume, including the number of successful resolutions, failed resolutions, and total resolutions.
+   * RECURSION: recursive resolution volume, including the number of successful resolutions, failed resolutions, and total resolutions.
+   * QTYPE: distribution of DNS request record types, such as A, AAAA, CNAME, and MX.
+   * RCODE: statistics on DNS negative responses.
+   * SUCCESS_RATIO: average resolution success rate (resolution success rate = number of valid responses matching the requested record type (QTYPE) / total number of resolutions).
+   * LATENCY: average DNS resolution latency (ms), which refers to the average time taken by Alibaba Cloud DNS servers from receiving a DNS query request to generating and returning a resolution response.
+   * REQUEST: statistics on DNS request volume, showing the QPS query trend
    */
   statisticalType?: string;
   /**

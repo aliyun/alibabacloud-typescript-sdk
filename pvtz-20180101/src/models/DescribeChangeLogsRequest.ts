@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeChangeLogsRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time. This value is a UNIX timestamp.
+   * The end time (UNIX timestamp).
    * 
    * @example
    * 2516779348000
@@ -13,23 +13,18 @@ export class DescribeChangeLogsRequest extends $dara.Model {
   endTimestamp?: number;
   /**
    * @remarks
-   * The type of log to obtain. Valid values:
+   * The log type to retrieve. Valid values:
    * 
-   * - **PV_ZONE**: operation logs of built-in authoritative zones.
+   * - **PV_ZONE**: Operation logs for built-in authoritative zones.
+   * - **PV_RECORD**: Operation logs for DNS records.
+   * - **RESOLVER_RULE**: Operation logs for forwarding rules.
+   * - **CUSTOM_LINE**: Operation logs for custom lines.
+   * - **RESOLVER_ENDPOINT**: Operation logs for outbound endpoints.
+   * - **INBOUND_ENDPOINT**: Operation logs for inbound endpoints.
+   * - **CACHE_RESERVE_DOMAIN**: Operation logs for cache-reserved domain names.
    * 
-   * - **PV_RECORD**: operation logs of DNS records.
    * 
-   * - **RESOLVER_RULE**: operation logs of forwarding rules.
-   * 
-   * - **CUSTOM_LINE**: operation logs of custom lines.
-   * 
-   * - **RESOLVER_ENDPOINT**: operation logs of outbound endpoints.
-   * 
-   * - **INBOUND_ENDPOINT**: operation logs of inbound endpoints.
-   * 
-   * - **CACHE_RESERVE_DOMAIN**: operation logs of domains for which cache is retained.
-   * 
-   * > If you specify another value, this parameter is ignored and logs of all types are returned.
+   * > Other values are ignored, and logs of all types are retrieved.
    * 
    * @example
    * PV_ZONE
@@ -37,7 +32,7 @@ export class DescribeChangeLogsRequest extends $dara.Model {
   entityType?: string;
   /**
    * @remarks
-   * The keyword, such as a behavior or content. Fuzzy search is supported. The keyword is not case-sensitive.
+   * The keyword, such as an action or content. Fuzzy match is supported and is case-insensitive.
    * 
    * @example
    * test
@@ -51,7 +46,7 @@ export class DescribeChangeLogsRequest extends $dara.Model {
    * 
    * - en: English.
    * 
-   * Default value: en
+   * Default value: en.
    * 
    * @example
    * en
@@ -59,7 +54,7 @@ export class DescribeChangeLogsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.
+   * The page number for a paged query. The starting value is 1. Default value: 1.
    * 
    * @example
    * 1
@@ -67,7 +62,7 @@ export class DescribeChangeLogsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Maximum value: 100. Default value: 20.
+   * The number of entries per page for a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 100
@@ -75,7 +70,7 @@ export class DescribeChangeLogsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start time. This value is a UNIX timestamp.
+   * The start time (UNIX timestamp).
    * 
    * @example
    * 1516779348000
@@ -91,11 +86,9 @@ export class DescribeChangeLogsRequest extends $dara.Model {
   userClientIp?: string;
   /**
    * @remarks
-   * The ID of the zone.
-   * 
-   * - If you specify this parameter, the operation returns the change logs of DNS records for the specified zone.<br>
-   * 
-   * - If you leave this parameter empty, the operation returns the change logs of all zones and DNS records that belong to the current account.
+   * The zone ID. 
+   * - If ZoneId is not empty, the change logs of DNS records for the specified zone are retrieved.<br>
+   * - If ZoneId is empty, the operation logs for all zones and the change logs of DNS records for all zones under the current account are retrieved.
    * 
    * @example
    * df2d03865266bd9842306db586d3****

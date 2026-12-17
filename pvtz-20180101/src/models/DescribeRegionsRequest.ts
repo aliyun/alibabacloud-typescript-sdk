@@ -7,12 +7,10 @@ export class DescribeRegionsRequest extends $dara.Model {
    * @remarks
    * The supported language. Valid values:
    * 
-   * - zh-CN: Chinese
-   * 
-   * - en-US: English
+   * - zh-CN: Chinese.
+   * - en-US: English.
    * 
    * Default value: en-US.
-   * 
    * > This parameter has a higher priority than Lang.
    * 
    * @example
@@ -21,7 +19,7 @@ export class DescribeRegionsRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the authorized resources belong.
+   * The ID of the Alibaba Cloud account to which the authorized resource belongs.
    * 
    * @example
    * 141339776561****
@@ -31,9 +29,9 @@ export class DescribeRegionsRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * - **zh**: Chinese.
+   * * **zh**: Chinese.
    * 
-   * - **en**: English.
+   * * **en**: English.
    * 
    * Default value: **en**.
    * 
@@ -47,11 +45,9 @@ export class DescribeRegionsRequest extends $dara.Model {
    * @remarks
    * The scenario. Valid values:
    * 
-   * - AUTH: built-in authoritative server
-   * 
-   * - FWD: forwarding management
-   * 
-   * - RA: traffic analysis
+   * - AUTH: built-in authoritative DNS.
+   * - FWD: forwarding management.
+   * - RA: network traffic analysis.
    * 
    * @example
    * AUTH
@@ -67,11 +63,12 @@ export class DescribeRegionsRequest extends $dara.Model {
   userClientIp?: string;
   /**
    * @remarks
-   * The type of the VPC. Valid values:
+   * The VPC type. Valid values:
    * 
    * - STANDARD: standard VPC.
    * 
-   * - EDS: Elastic Desktop Service (EDS) VPC.
+   * - EDS: EDS workspace VPC.
+   * Default value: STANDARD.
    * 
    * @example
    * STANDARD

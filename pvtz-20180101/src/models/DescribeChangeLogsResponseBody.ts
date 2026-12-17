@@ -91,7 +91,7 @@ export class DescribeChangeLogsResponseBody extends $dara.Model {
   changeLogs?: DescribeChangeLogsResponseBodyChangeLogs;
   /**
    * @remarks
-   * The page number of the returned data.
+   * The current page number of the returned data.
    * 
    * @example
    * 1
@@ -115,7 +115,7 @@ export class DescribeChangeLogsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of logs.
+   * The total number of log entries.
    * 
    * @example
    * 1
@@ -123,7 +123,7 @@ export class DescribeChangeLogsResponseBody extends $dara.Model {
   totalItems?: number;
   /**
    * @remarks
-   * The total number of pages returned.
+   * The total number of pages.
    * 
    * @example
    * 1

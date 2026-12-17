@@ -126,7 +126,7 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   bindVpcs?: DescribeZoneInfoResponseBodyBindVpcs;
   /**
    * @remarks
-   * The time when the zone was created.
+   * The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
    * 
    * @example
    * 2024-07-15T09:40Z
@@ -134,7 +134,7 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The timestamp that indicates when the zone was created.
+   * The creation timestamp.
    * 
    * @example
    * 1721036404000
@@ -158,11 +158,10 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   creatorType?: string;
   /**
    * @remarks
-   * The DNS group. Valid values:
+   * The built-in authoritative zone group. Valid values:
    * 
-   * - **NORMAL_ZONE**: Regular group
-   * 
-   * - **FAST_ZONE**: Fast group
+   * - **NORMAL_ZONE**: Standard zone group.
+   * - **FAST_ZONE**: Fast zone group.
    * 
    * @example
    * FAST_ZONE
@@ -170,11 +169,10 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   dnsGroup?: string;
   /**
    * @remarks
-   * The status of switching the DNS group for the zone. You can switch a zone between the regular and fast groups. Valid values:
+   * Indicates whether the zone is switching zone groups (between the standard zone group and the fast zone group). Valid values:
    * 
-   * - true: The DNS group is being switched.
-   * 
-   * - false: The DNS group is not being switched.
+   * - true: Switching.
+   * - false: Not switching.
    * 
    * @example
    * false
@@ -183,10 +181,8 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the zone is a reverse lookup zone. Valid values:
-   * 
-   * - true: The zone is a reverse lookup zone.
-   * 
-   * - false: The zone is not a reverse lookup zone.
+   * - true: Yes.
+   * - false: No.
    * 
    * @example
    * false
@@ -194,11 +190,11 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   isPtr?: boolean;
   /**
    * @remarks
-   * Indicates whether the recursive proxy for subdomains is enabled.
+   * Indicates whether recursive proxying for subdomains is enabled. Description:
    * 
-   * - ZONE: Disabled. If a non-existent subdomain is resolved, an NXDOMAIN response is returned to indicate that the subdomain does not exist.
+   * - ZONE: Disabled. If a query is made for a non-existent subdomain under the domain name, NXDOMAIN is returned to indicate that the subdomain does not exist.
    * 
-   * - RECORD: Enabled. If a non-existent subdomain is resolved, the system queries the forwarding and recursion modules in sequence and uses the final result to respond to the DNS query.
+   * - RECORD: Enabled. If a query is made for a non-existent subdomain under the domain name, the system queries the forwarding and recursive modules in sequence and responds with the final resolution result.
    * 
    * @example
    * ZONE
@@ -206,7 +202,7 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   proxyPattern?: string;
   /**
    * @remarks
-   * The total number of DNS records in the zone.
+   * The total number of DNS records configured for the zone.
    * 
    * @example
    * 5
@@ -214,7 +210,7 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   recordCount?: number;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * test
@@ -222,7 +218,7 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The ID of the request.
    * 
    * @example
    * F73F41A3-B6DD-42CA-A793-FFF93277835D
@@ -238,11 +234,10 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Indicates whether secondary DNS is enabled. Valid values:
+   * Indicates whether Secondary DNS is enabled. Valid values:
    * 
-   * - **true**: Enabled
-   * 
-   * - **false**: Disabled
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * false
@@ -250,7 +245,7 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   slaveDns?: boolean;
   /**
    * @remarks
-   * The time when the zone was last updated.
+   * The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
    * 
    * @example
    * 2024-07-22T09:39Z
@@ -258,7 +253,7 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The timestamp that indicates when the zone was last updated.
+   * The update timestamp.
    * 
    * @example
    * 1721641148000
@@ -266,7 +261,7 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   updateTimestamp?: number;
   /**
    * @remarks
-   * The unique ID of the zone.
+   * The ID of the zone.
    * 
    * @example
    * df2d03865266bd9842306db586d3****
@@ -290,11 +285,9 @@ export class DescribeZoneInfoResponseBody extends $dara.Model {
   zoneTag?: string;
   /**
    * @remarks
-   * The type of the zone. Valid values:
-   * 
+   * The zone type. Valid values:
    * - **AUTH_ZONE**: Authoritative zone.
-   * 
-   * - **CLOUD_PRODUCT_ZONE**: Authoritative zone for a cloud product.
+   * - **CLOUD_PRODUCT_ZONE**: Cloud product authoritative zone.
    * 
    * @example
    * AUTH_ZONE

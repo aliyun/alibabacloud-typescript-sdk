@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeIntranetUserCanAnalysisVpcsRequest extends $dara.Model {
   /**
    * @remarks
-   * The network type.
+   * The query type.
    * 
    * @example
    * CLOUD
@@ -13,7 +13,7 @@ export class DescribeIntranetUserCanAnalysisVpcsRequest extends $dara.Model {
   networkType?: string;
   /**
    * @remarks
-   * The page number.
+   * The current page number of the returned data.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeIntranetUserCanAnalysisVpcsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 100
@@ -29,7 +29,7 @@ export class DescribeIntranetUserCanAnalysisVpcsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The level in the query hierarchy. For example, you can query for VPCs that belong to a specific cloud account.
+   * The query level, such as a specific VPC under an account.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class DescribeIntranetUserCanAnalysisVpcsRequest extends $dara.Model {
   queryTreeLevel?: number;
   /**
    * @remarks
-   * The region ID.
+   * The region ID, returned when the query level is region.
    * 
    * @example
    * cn-beijing
@@ -45,7 +45,7 @@ export class DescribeIntranetUserCanAnalysisVpcsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The owner of the VPC.
+   * The VPC owner.
    * 
    * @example
    * 1204673843521685
@@ -53,7 +53,7 @@ export class DescribeIntranetUserCanAnalysisVpcsRequest extends $dara.Model {
   vpcOwner?: number;
   /**
    * @remarks
-   * The VPC type.
+   * The VPC type, returned when the query level is VPC type.
    * 
    * @example
    * STANDARD

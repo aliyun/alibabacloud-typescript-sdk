@@ -7,11 +7,10 @@ export class DeleteUserVpcAuthorizationRequest extends $dara.Model {
    * @remarks
    * The authorization type. Valid values:
    * 
-   * - NORMAL: Standard authorization.
+   * - NORMAL: standard authorization.
+   * - CLOUD_PRODUCT: cloud service authorization.
    * 
-   * - CLOUD_PRODUCT: Cloud product authorization.
-   * 
-   * Default value: NORMAL
+   * Default value: NORMAL.
    * 
    * @example
    * NORMAL

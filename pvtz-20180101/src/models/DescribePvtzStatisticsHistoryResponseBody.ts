@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePvtzStatisticsHistoryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of requests.
+   * The total number of tasks.
    * 
    * @example
    * 29
@@ -21,7 +21,7 @@ export class DescribePvtzStatisticsHistoryResponseBodyData extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The number of failed requests.
+   * The number of negative responses.
    * 
    * @example
    * 100
@@ -29,7 +29,7 @@ export class DescribePvtzStatisticsHistoryResponseBodyData extends $dara.Model {
   failCount?: number;
   /**
    * @remarks
-   * The protocol.
+   * The protocol type.
    * 
    * @example
    * UDP、TCP
@@ -37,7 +37,7 @@ export class DescribePvtzStatisticsHistoryResponseBodyData extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The query type.
+   * The request record type.
    * 
    * @example
    * A
@@ -45,7 +45,7 @@ export class DescribePvtzStatisticsHistoryResponseBodyData extends $dara.Model {
   qtype?: string;
   /**
    * @remarks
-   * The success rate.
+   * The success rate or proportion.
    * 
    * @example
    * 95
@@ -53,7 +53,7 @@ export class DescribePvtzStatisticsHistoryResponseBodyData extends $dara.Model {
   ratio?: number;
   /**
    * @remarks
-   * The number of successful requests.
+   * The total number of successes.
    * 
    * @example
    * 5
@@ -61,7 +61,7 @@ export class DescribePvtzStatisticsHistoryResponseBodyData extends $dara.Model {
   successCount?: number;
   /**
    * @remarks
-   * The timestamp of the data point. Unit: milliseconds.
+   * The statistics time (timestamp).
    * 
    * @example
    * 1687190400000
@@ -69,7 +69,7 @@ export class DescribePvtzStatisticsHistoryResponseBodyData extends $dara.Model {
   timestamp?: number;
   /**
    * @remarks
-   * The name of the zone.
+   * The zone name.
    * 
    * @example
    * cn-zhangjiakou-share.log.aliyuncs.com
@@ -115,12 +115,12 @@ export class DescribePvtzStatisticsHistoryResponseBodyData extends $dara.Model {
 export class DescribePvtzStatisticsHistoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The statistical data.
+   * The statistics results.
    */
   data?: DescribePvtzStatisticsHistoryResponseBodyData[];
   /**
    * @remarks
-   * The request ID.
+   * Id of the request
    * 
    * @example
    * 46973D4C-E3E4-4ABA-9190-9A9DE406C7E

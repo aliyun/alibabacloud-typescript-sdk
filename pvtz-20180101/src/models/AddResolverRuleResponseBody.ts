@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddResolverRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 725B8BED-901F-480C-BBAC-FA59A18580C1

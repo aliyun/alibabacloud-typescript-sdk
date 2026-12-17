@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class AddResolverRuleRequestEdgeDnsClusters extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the self-managed DNS cluster.
+   * 
+   * @example
+   * ec-1234567890123456789
+   */
   clusterId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -28,9 +35,8 @@ export class AddResolverRuleRequestEdgeDnsClusters extends $dara.Model {
 export class AddResolverRuleRequestForwardIp extends $dara.Model {
   /**
    * @remarks
-   * The IP address of the destination server.
-   * 
-   * > The IP addresses in the following ranges are reserved by the system and cannot be used as the IP addresses of external DNS systems: 100.100.2.136 to 100.100.2.138 and 100.100.2.116 to 100.100.2.118.
+   * The IP address of the forwarding destination.
+   * > IP addresses in the following CIDR blocks are reserved for the system and cannot be configured as IP addresses of the external DNS system: 100.100.2.136 to 100.100.2.138, and 100.100.2.116 to 100.100.2.118.
    * 
    * This parameter is required.
    * 
@@ -40,7 +46,7 @@ export class AddResolverRuleRequestForwardIp extends $dara.Model {
   ip?: string;
   /**
    * @remarks
-   * The port number of the destination server.
+   * The port number of the forwarding destination.
    * 
    * This parameter is required.
    * 
@@ -72,9 +78,37 @@ export class AddResolverRuleRequestForwardIp extends $dara.Model {
 }
 
 export class AddResolverRuleRequestVpcs extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the region where the VPC resides.
+   * 
+   * @example
+   * cn-shenzhen
+   */
   regionId?: string;
+  /**
+   * @remarks
+   * The ID of the VPC.
+   * 
+   * @example
+   * vpc-bp1abcdefghijklmno
+   */
   vpcId?: string;
+  /**
+   * @remarks
+   * The type of the VPC.
+   * 
+   * @example
+   * STANDARD
+   */
   vpcType?: string;
+  /**
+   * @remarks
+   * The ID of the user to which the VPC belongs.
+   * 
+   * @example
+   * 1344387
+   */
   vpcUserId?: number;
   static names(): { [key: string]: string } {
     return {
@@ -104,10 +138,14 @@ export class AddResolverRuleRequestVpcs extends $dara.Model {
 }
 
 export class AddResolverRuleRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The list of self-managed DNS clusters associated with the forwarding rule.
+   */
   edgeDnsClusters?: AddResolverRuleRequestEdgeDnsClusters[];
   /**
    * @remarks
-   * The ID of the outbound endpoint. The outbound endpoint forwards DNS queries to the specified destination IP addresses.
+   * The ID of the outbound endpoint. The outbound endpoint is used to forward DNS query traffic to the IP addresses specified in the destination IP address list.
    * 
    * @example
    * hr****
@@ -115,9 +153,8 @@ export class AddResolverRuleRequest extends $dara.Model {
   endpointId?: string;
   /**
    * @remarks
-   * The IP addresses and ports of the destination servers in the external DNS system to which DNS queries are forwarded. You can specify up to **6** destination servers. Both private and public IP addresses are supported.
-   * 
-   * > If you specify public IP addresses for the external DNS servers, and the Elastic Compute Service (ECS) instances in the VPC of the outbound endpoint do not have public IP addresses, enable a NAT Gateway and configure SNAT entries.
+   * The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded. You can specify up to **6** IP addresses and ports. Both private and private IP addresses are supported.
+   * > If the external DNS server you specify uses a private IP address and the ECS instances in the VPC of the outbound endpoint do not have private IP addresses, activate a NAT gateway and configure SNAT entries for the VPC NAT gateway.
    * 
    * This parameter is required.
    */
@@ -138,7 +175,7 @@ export class AddResolverRuleRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The name of the forwarding rule. Name the rule as needed.
+   * The name of the forwarding rule. Specify a name based on your business requirements and the business meaning.
    * 
    * @example
    * test
@@ -146,18 +183,22 @@ export class AddResolverRuleRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The type of the forwarding rule. The only valid value is OUTBOUND. This value indicates that DNS queries are forwarded to an external IP address.
-   * 
+   * The type of the forwarding rule. Valid values:
+   * - OUTBOUND: Forwards DNS queries to external IP addresses. Currently, this is the only supported value.
    * > You cannot change this value after the forwarding rule is created.
    * 
    * @example
    * OUTBOUND
    */
   type?: string;
+  /**
+   * @remarks
+   * The list of VPCs associated with the forwarding rule.
+   */
   vpcs?: AddResolverRuleRequestVpcs[];
   /**
    * @remarks
-   * The domain name (zone) for which you want to forward DNS queries.
+   * The domain name (zone) for which DNS resolution requests need to be forwarded.
    * 
    * > You cannot change this value after the forwarding rule is created.
    * 

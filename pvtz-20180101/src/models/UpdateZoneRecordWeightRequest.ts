@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateZoneRecordWeightRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, the system automatically generates a value. To ensure uniqueness across different requests, the value cannot exceed 64 ASCII characters.
+   * The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, the server generates a random value. The token must be unique across different requests and can be up to 64 ASCII characters in length.
    * 
    * @example
    * 210bc45716943908285687176dcf0a
@@ -31,7 +31,7 @@ export class UpdateZoneRecordWeightRequest extends $dara.Model {
   recordId?: number;
   /**
    * @remarks
-   * The updated weight value `[0,100]`.
+   * The updated weight. Valid values: 0 to 100.
    * 
    * This parameter is required.
    * 

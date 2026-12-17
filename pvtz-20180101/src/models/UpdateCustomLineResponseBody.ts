@@ -13,7 +13,7 @@ export class UpdateCustomLineResponseBody extends $dara.Model {
   lineId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 0B7AD377-7E86-44A8-B9A8-53E8666E72FE

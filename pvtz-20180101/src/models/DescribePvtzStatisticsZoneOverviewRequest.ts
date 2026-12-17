@@ -13,7 +13,7 @@ export class DescribePvtzStatisticsZoneOverviewRequestNetworkParams extends $dar
   regionId?: string;
   /**
    * @remarks
-   * The ID of the VPC.
+   * VPC ID。
    * 
    * @example
    * vpc-uf68l2l04nqoyg7ie1kaw
@@ -21,7 +21,7 @@ export class DescribePvtzStatisticsZoneOverviewRequestNetworkParams extends $dar
   vpcId?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the VPC belongs.
+   * The VPC owner.
    * 
    * @example
    * 5209821778041881
@@ -29,11 +29,11 @@ export class DescribePvtzStatisticsZoneOverviewRequestNetworkParams extends $dar
   vpcOwner?: string;
   /**
    * @remarks
-   * The type of the VPC. Valid values:
+   * The VPC type. Valid values:
    * 
-   * - `STANDARD`: standard VPC
+   * - STANDARD: standard VPC.
    * 
-   * - `EDS`: Elastic Desktop Service (EDS) VPC
+   * - EDS: Wuying Workspace VPC.
    * 
    * @example
    * STANDARD
@@ -69,15 +69,13 @@ export class DescribePvtzStatisticsZoneOverviewRequestNetworkParams extends $dar
 export class DescribePvtzStatisticsZoneOverviewRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The supported language. Valid values:
    * 
-   * - `zh-CN`: Chinese
+   * - zh-CN: Chinese
+   * - en-US: English
    * 
-   * - `en-US`: English
-   * 
-   * Default value: `en-US`.
-   * 
-   * > This parameter takes precedence over the `Lang` parameter.
+   * Default value: en-US.
+   * >This parameter takes precedence over Lang.
    * 
    * @example
    * zh-CN
@@ -85,7 +83,7 @@ export class DescribePvtzStatisticsZoneOverviewRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * A client token to ensure request idempotence. Your client must generate a unique token for each request. The token can contain only ASCII characters.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
    * 
    * @example
    * 234534535432323...
@@ -93,7 +91,7 @@ export class DescribePvtzStatisticsZoneOverviewRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The statistical module.
+   * The statistics module.
    * 
    * @example
    * AUTHORITY
@@ -110,11 +108,12 @@ export class DescribePvtzStatisticsZoneOverviewRequest extends $dara.Model {
    * 
    * @example
    * DAY
+   * The statistical period (DAY, WEEK, MONTH)
    */
   overviewPeriod?: string;
   /**
    * @remarks
-   * The region ID.
+   * The service region.
    * 
    * @example
    * cn-hangzhou

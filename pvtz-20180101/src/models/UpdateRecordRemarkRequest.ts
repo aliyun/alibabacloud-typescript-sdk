@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateRecordRemarkRequest extends $dara.Model {
   /**
    * @remarks
-   * A client token used to ensure the idempotence of a request. The client generates this value, which must be unique across different requests. The token can be up to 64 ASCII characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can be up to 64 ASCII characters in length.
    * 
    * @example
    * 6447728c8578e66aacf062d2df4446dc
@@ -27,7 +27,7 @@ export class UpdateRecordRemarkRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The ID of the DNS record.
+   * The DNS record ID.
    * 
    * This parameter is required.
    * 
@@ -37,7 +37,7 @@ export class UpdateRecordRemarkRequest extends $dara.Model {
   recordId?: number;
   /**
    * @remarks
-   * The remarks.
+   * The remark. The value can be up to 50 characters in length.
    * 
    * @example
    * test record

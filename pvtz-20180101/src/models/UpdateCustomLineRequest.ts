@@ -3,17 +3,24 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class UpdateCustomLineRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The network category. Valid values: INTERNET (public network) and INTRANET (internal network).
+   * 
+   * @example
+   * INTRANET
+   */
   dnsCategory?: string;
   /**
    * @remarks
-   * An array of IPv4 address ranges for the custom line. Specify each range in the `StartIP-EndIP` format.
+   * The list of IPv4 CIDR blocks.
    * 
    * This parameter is required.
    */
   ipv4s?: string[];
   /**
    * @remarks
-   * The language of the response. Valid values: `en` and `zh`. Default value: `en`.
+   * The language.
    * 
    * @example
    * en

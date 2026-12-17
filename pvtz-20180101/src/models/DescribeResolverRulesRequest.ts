@@ -13,7 +13,7 @@ export class DescribeResolverRulesRequest extends $dara.Model {
   endpointId?: string;
   /**
    * @remarks
-   * The keyword for the name of the forwarding rule. The search is case-insensitive and supports fuzzy match.
+   * The keyword for the forwarding rule name. Fuzzy match is supported and the search is case-insensitive.
    * 
    * @example
    * test
@@ -27,7 +27,7 @@ export class DescribeResolverRulesRequest extends $dara.Model {
    * 
    * - en: English.
    * 
-   * Default value: en
+   * Default value: en.
    * 
    * @example
    * en
@@ -35,11 +35,10 @@ export class DescribeResolverRulesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Specifies whether to return the list of virtual private clouds (VPCs) that are associated with the forwarding rule. Valid values:
+   * Specifies whether to return additional information, such as the list of VPCs associated with the forwarding rule. Valid values:
    * 
-   * - true: returns the list.
-   * 
-   * - false: does not return the list.
+   * - true: Yes.
+   * - false: No.
    * 
    * Default value: false.
    * 
@@ -49,7 +48,7 @@ export class DescribeResolverRulesRequest extends $dara.Model {
   needDetailAttributes?: boolean;
   /**
    * @remarks
-   * The number of the page to return. The start value is 1. Default value: 1.
+   * The paging settings for the page number in the paged query. The starting value is 1. Default value: 1.
    * 
    * @example
    * 1
@@ -57,7 +56,7 @@ export class DescribeResolverRulesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Maximum value: 100. Default value: 20.
+   * The paging settings for the data volume per page in the paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20

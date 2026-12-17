@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SetZoneLbaStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+   * Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length. For more information, see How to ensure idempotence.
    * 
    * @example
    * 210bc45716943908285687176dcf0a
@@ -21,7 +21,7 @@ export class SetZoneLbaStatusRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The resolution line.
+   * The DNS line.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class SetZoneLbaStatusRequest extends $dara.Model {
   line?: string;
   /**
    * @remarks
-   * Specifies whether to enable the weight configuration. Valid values:
+   * Specifies whether to enable weight configuration. Valid values:
    * 
    * - **true**: Enabled.
    * - **false**: Disabled.
@@ -54,7 +54,7 @@ export class SetZoneLbaStatusRequest extends $dara.Model {
   rr?: string;
   /**
    * @remarks
-   * The DNS record type. Currently, only **A** and **AAAA** record types support the weight toggle.
+   * The DNS record type. Only **A** and **AAAA** records support the weight switch.
    * 
    * This parameter is required.
    * 
@@ -64,7 +64,7 @@ export class SetZoneLbaStatusRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The IP address of the user.
+   * The user IP address.
    * 
    * @example
    * 127.0.0.1
@@ -72,7 +72,7 @@ export class SetZoneLbaStatusRequest extends $dara.Model {
   userClientIp?: string;
   /**
    * @remarks
-   * Zone ID。
+   * The zone ID.
    * 
    * This parameter is required.
    * 

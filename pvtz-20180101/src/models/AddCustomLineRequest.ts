@@ -13,7 +13,7 @@ export class AddCustomLineRequest extends $dara.Model {
   dnsCategory?: string;
   /**
    * @remarks
-   * The list of IPv4 address segments.
+   * The list of IPv4 CIDR blocks.
    * 
    * This parameter is required.
    */
@@ -33,7 +33,7 @@ export class AddCustomLineRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Custom Route-test
+   * CustomLine-test
    */
   name?: string;
   /**

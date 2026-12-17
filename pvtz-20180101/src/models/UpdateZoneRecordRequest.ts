@@ -55,7 +55,7 @@ export class UpdateZoneRecordRequest extends $dara.Model {
   recordId?: number;
   /**
    * @remarks
-   * The host record. This is the prefix of a domain name. Common examples include www, @, \\* (for wildcard DNS), and mail (for mailboxes).
+   * The host record. This is the prefix of a domain name. Common examples include www, @, \* (for wildcard DNS), and mail (for mailboxes).
    * 
    * For example, to resolve @.example.com, set the host record to "@", not an empty string.
    * 

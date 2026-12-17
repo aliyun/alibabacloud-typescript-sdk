@@ -16,7 +16,7 @@ export class AddCustomLineResponseBody extends $dara.Model {
    * The name of the custom line.
    * 
    * @example
-   * Custom Route-test
+   * CustomLine-test
    */
   name?: string;
   /**

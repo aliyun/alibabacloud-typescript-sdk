@@ -13,7 +13,7 @@ export class UpdateSyncEcsHostTaskRequestRegion extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the user who owns the region. This parameter is used for cross-account synchronization.
+   * The ID of the user that owns the region. This parameter is used in cross-account synchronization scenarios.
    * 
    * @example
    * 141339776561****
@@ -51,7 +51,7 @@ export class UpdateSyncEcsHostTaskRequest extends $dara.Model {
    * 
    * - en: English.
    * 
-   * Default value: en
+   * Default value: en.
    * 
    * @example
    * en
@@ -59,18 +59,17 @@ export class UpdateSyncEcsHostTaskRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The regions for synchronization.
+   * The list of regions to synchronize.
    * 
    * This parameter is required.
    */
   region?: UpdateSyncEcsHostTaskRequestRegion[];
   /**
    * @remarks
-   * The status of the ECS hostname sync task. Valid values:
+   * The status of the hostname synchronization task. Valid values:
    * 
-   * - ON: enables the task.
-   * 
-   * - OFF: disables the task.
+   * - ON: Enabled.
+   * - OFF: Disabled.
    * 
    * This parameter is required.
    * 
@@ -80,7 +79,7 @@ export class UpdateSyncEcsHostTaskRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The unique ID of the zone.
+   * The zone ID.
    * 
    * This parameter is required.
    * 

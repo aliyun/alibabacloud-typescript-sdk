@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeResolverEndpointsRequest extends $dara.Model {
   /**
    * @remarks
-   * The keyword for the endpoint name. A fuzzy search is performed.
+   * The keyword of the endpoint name. Fuzzy match is supported.
    * 
    * @example
    * Endpoint-test
@@ -19,7 +19,7 @@ export class DescribeResolverEndpointsRequest extends $dara.Model {
    * 
    * - en: English.
    * 
-   * Default value: en
+   * Default value: en.
    * 
    * @example
    * en
@@ -27,7 +27,7 @@ export class DescribeResolverEndpointsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The page number for a paged query. The value starts from 1. The default value is 1.
+   * The paging settings for the page number in a paged query. The starting value is 1. Default value: 1.
    * 
    * @example
    * 1
@@ -35,7 +35,7 @@ export class DescribeResolverEndpointsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. The maximum value is 100. The default value is 20.
+   * The paging settings for the data volume per page in a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20
@@ -45,19 +45,14 @@ export class DescribeResolverEndpointsRequest extends $dara.Model {
    * @remarks
    * The status of the endpoint. Valid values:
    * 
-   * - SUCCESS: The endpoint is working as expected.
+   * - SUCCESS: Normal.
+   * - INIT: Creating.
+   * - FAILED: Creation failed.
+   * - CHANGE_INIT: Updating.
+   * - CHANGE_FAILED: Update failed.
+   * - EXCEPTION: Abnormal.
    * 
-   * - INIT: The endpoint is being created.
-   * 
-   * - FAILED: The endpoint failed to be created.
-   * 
-   * - CHANGE_INIT: The endpoint is being modified.
-   * 
-   * - CHANGE_FAILED: The endpoint failed to be modified.
-   * 
-   * - EXCEPTION: The endpoint is not working as expected.
-   * 
-   * > If you do not specify this parameter, endpoints in all states are returned. If you specify this parameter, only endpoints in the specified state are returned.
+   * >If this parameter is not specified, all endpoints are queried. If this parameter is specified, only endpoints in the specified status are queried.
    * 
    * @example
    * SUCCESS
@@ -65,7 +60,7 @@ export class DescribeResolverEndpointsRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the region where the outbound virtual private cloud (VPC) is located.
+   * The region ID of the outbound VPC.
    * 
    * @example
    * cn-zhangjiakou

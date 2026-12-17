@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeResolverEndpointResponseBodyIpConfigs extends $dara.Model {
   /**
    * @remarks
-   * The ID of the zone where the vSwitch is located.
+   * The ID of the zone to which the vSwitch belongs.
    * 
    * @example
    * cn-hangzhou-a
@@ -13,7 +13,7 @@ export class DescribeResolverEndpointResponseBodyIpConfigs extends $dara.Model {
   azId?: string;
   /**
    * @remarks
-   * The IPv4 CIDR block of the vSwitch.
+   * The subnet mask, which is the IPv4 CIDR block of the vSwitch.
    * 
    * @example
    * 172.16.XX.XX/24
@@ -21,7 +21,7 @@ export class DescribeResolverEndpointResponseBodyIpConfigs extends $dara.Model {
   cidrBlock?: string;
   /**
    * @remarks
-   * An IP address within the specified CIDR block. If you leave this parameter empty, the system automatically assigns an IP address.
+   * The IP address within the range specified by the subnet mask. If this parameter is left empty, the system automatically assigns an IP address.
    * 
    * @example
    * 172.16.XX.XX
@@ -29,7 +29,7 @@ export class DescribeResolverEndpointResponseBodyIpConfigs extends $dara.Model {
   ip?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-0jlgeyq4oazkh5xue****
@@ -65,7 +65,7 @@ export class DescribeResolverEndpointResponseBodyIpConfigs extends $dara.Model {
 export class DescribeResolverEndpointResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the endpoint was created.
+   * The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2020-07-13 10:45:56
@@ -73,7 +73,7 @@ export class DescribeResolverEndpointResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The time when the endpoint was created. This is a UNIX timestamp.
+   * The creation timestamp.
    * 
    * @example
    * 1594608356000
@@ -89,7 +89,7 @@ export class DescribeResolverEndpointResponseBody extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * A list of IP address configurations for the outbound traffic source.
+   * The list of source IP configurations for outbound traffic.
    */
   ipConfigs?: DescribeResolverEndpointResponseBodyIpConfigs[];
   /**
@@ -102,7 +102,7 @@ export class DescribeResolverEndpointResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 45020ED9-6319-4CA7-9475-6E8D6446E84F
@@ -110,7 +110,7 @@ export class DescribeResolverEndpointResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the security group. The rules in the security group are applied to the outbound VPC.
+   * The ID of the security group whose rules are applied to the outbound VPC.
    * 
    * @example
    * sg-8vb3sigz86xc-group-****
@@ -120,17 +120,12 @@ export class DescribeResolverEndpointResponseBody extends $dara.Model {
    * @remarks
    * The status of the endpoint. Valid values:
    * 
-   * - SUCCESS: The endpoint works as expected.
-   * 
+   * - SUCCESS: The endpoint is working properly.
    * - INIT: The endpoint is being created.
-   * 
    * - FAILED: The endpoint failed to be created.
-   * 
    * - CHANGE_INIT: The endpoint is being modified.
-   * 
    * - CHANGE_FAILED: The endpoint failed to be modified.
-   * 
-   * - EXCEPTION: An exception occurred on the endpoint.
+   * - EXCEPTION: The endpoint is working abnormally.
    * 
    * @example
    * SUCCESS
@@ -138,7 +133,7 @@ export class DescribeResolverEndpointResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the endpoint was last updated.
+   * The update time. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2020-07-13 10:48:39
@@ -146,7 +141,7 @@ export class DescribeResolverEndpointResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The time when the endpoint was last updated. This is a UNIX timestamp.
+   * The update timestamp.
    * 
    * @example
    * 1594608519000

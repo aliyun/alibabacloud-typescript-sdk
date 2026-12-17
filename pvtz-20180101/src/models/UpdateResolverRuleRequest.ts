@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateResolverRuleRequestForwardIp extends $dara.Model {
   /**
    * @remarks
-   * The IP address of the destination server.
-   * 
-   * > The IP addresses in the following ranges are reserved by the system and cannot be used for external DNS servers:
-   * > 100.100.2.136-100.100.2.138
-   * > 100.100.2.116-100.100.2.118
+   * The destination IP address for forwarding.
+   * > IP addresses in the following ranges are reserved for the system and cannot be configured as IP addresses of the external DNS system:
+   *  100.100.2.136-100.100.2.138
+   *  100.100.2.116-100.100.2.118
    * 
    * @example
    * 172.16.XX.XX
@@ -17,7 +16,7 @@ export class UpdateResolverRuleRequestForwardIp extends $dara.Model {
   ip?: string;
   /**
    * @remarks
-   * The port number of the destination server.
+   * The port number of the destination IP address for forwarding.
    * 
    * @example
    * 8080
@@ -47,10 +46,41 @@ export class UpdateResolverRuleRequestForwardIp extends $dara.Model {
 }
 
 export class UpdateResolverRuleRequestPriorityForwardConfigs extends $dara.Model {
+  /**
+   * @remarks
+   * The list of DNS over HTTPS (DoH) service addresses provided by Alibaba Cloud DNS.
+   */
   alidnsServiceAddresses?: string[];
+  /**
+   * @remarks
+   * The list of custom DoH service addresses.
+   */
   customAddresses?: string[];
+  /**
+   * @remarks
+   * The enabling status of the priority forwarding configuration. Valid values:
+   * - enable: Enabled.
+   * - disable: Disabled.
+   * 
+   * @example
+   * enable
+   */
   enableStatus?: string;
+  /**
+   * @remarks
+   * The priority of the priority forwarding configuration.
+   * 
+   * @example
+   * 1
+   */
   priority?: number;
+  /**
+   * @remarks
+   * The protocol used for priority forwarding.
+   * 
+   * @example
+   * doh
+   */
   protocol?: string;
   static names(): { [key: string]: string } {
     return {
@@ -98,20 +128,16 @@ export class UpdateResolverRuleRequest extends $dara.Model {
   endpointId?: string;
   /**
    * @remarks
-   * The IP addresses and ports of external DNS servers. DNS queries are forwarded to these servers. You can specify up to six servers. Both private and public IP addresses are supported.
-   * 
-   * > If you specify a public IP address for an external DNS server, and the Elastic Compute Service (ECS) instances in the virtual private cloud (VPC) for the outbound endpoint do not have public IP addresses, enable a NAT Gateway and configure Source Network Address Translation (SNAT) entries for it.
+   * The list of IP addresses and ports of external DNS servers. These are the IP addresses and ports of the destination servers to which DNS query traffic is forwarded. You can specify up to six destination servers. Both private and public IP addresses are supported.
+   * >If the specified external DNS server uses a public IP address and the ECS instances in the VPC of your outbound endpoint are not assigned public IP addresses, activate NAT Gateway and create and manage SNAT entries for the VPC NAT gateway.
    */
   forwardIp?: UpdateResolverRuleRequestForwardIp[];
   /**
    * @remarks
    * The language of the response. Valid values:
-   * 
    * - zh: Chinese.
-   * 
    * - en: English.
-   * 
-   * Default value: en
+   * Default value: en.
    * 
    * @example
    * en
@@ -122,9 +148,13 @@ export class UpdateResolverRuleRequest extends $dara.Model {
    * The name of the forwarding rule.
    * 
    * @example
-   * Forwarding rule-test
+   * ForwardingRule-test
    */
   name?: string;
+  /**
+   * @remarks
+   * The list of priority forwarding configurations.
+   */
   priorityForwardConfigs?: UpdateResolverRuleRequestPriorityForwardConfigs[];
   /**
    * @remarks

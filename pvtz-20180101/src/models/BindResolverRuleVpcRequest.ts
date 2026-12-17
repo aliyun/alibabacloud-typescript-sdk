@@ -73,7 +73,7 @@ export class BindResolverRuleVpcRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The forwarding rule ID.
+   * The ID of the forwarding rule.
    * 
    * This parameter is required.
    * 
@@ -83,7 +83,7 @@ export class BindResolverRuleVpcRequest extends $dara.Model {
   ruleId?: string;
   /**
    * @remarks
-   * The VPCs to associate.
+   * The list of VPCs to associate.
    */
   vpc?: BindResolverRuleVpcRequestVpc[];
   static names(): { [key: string]: string } {

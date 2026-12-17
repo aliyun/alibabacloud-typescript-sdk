@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeZoneRecordsRequest extends $dara.Model {
   /**
    * @remarks
-   * The keyword for the hostname. The search is not case-sensitive. Use the SearchMode parameter to switch between a fuzzy search and an exact search. The default is an exact search.
+   * The keyword for the hostname record. The keyword is case-insensitive. You can set SearchMode to switch between fuzzy match and exact match. The default search mode is exact match.
    * 
    * @example
    * test
@@ -15,9 +15,9 @@ export class DescribeZoneRecordsRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * - zh: Chinese.
+   * - zh: Chinese
    * 
-   * - en: English.
+   * - en: English
    * 
    * Default value: en.
    * 
@@ -27,7 +27,7 @@ export class DescribeZoneRecordsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1. The default value is 1.
+   * Settings for paging in a paged query: the page number. The starting value is 1. Default value: 1.
    * 
    * @example
    * 1
@@ -35,7 +35,7 @@ export class DescribeZoneRecordsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. The maximum value is 100. The default value is 20.
+   * Settings for paging in a paged query: the data volume per page. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20
@@ -45,11 +45,10 @@ export class DescribeZoneRecordsRequest extends $dara.Model {
    * @remarks
    * The search mode. Valid values:
    * 
-   * - **LIKE**: fuzzy search
+   * - **LIKE**: fuzzy match
+   * - **EXACT**: exact match (default)
    * 
-   * - **EXACT**: exact search (default)
-   * 
-   * This parameter is used with the Keyword parameter.
+   * This parameter takes effect only on the Keyword field.
    * 
    * @example
    * EXACT
@@ -59,9 +58,8 @@ export class DescribeZoneRecordsRequest extends $dara.Model {
    * @remarks
    * The tag. Valid values:
    * 
-   * - ecs: Queries the hostnames that are synchronized from ECS instances to the zone.
-   * 
-   * - If you do not specify this parameter, all DNS records in the zone are queried.
+   * - ecs: Queries the ECS hostname records synchronized to the current zone.
+   * - Empty: Queries the DNS records of the current zone.
    * 
    * @example
    * ecs
@@ -69,7 +67,7 @@ export class DescribeZoneRecordsRequest extends $dara.Model {
   tag?: string;
   /**
    * @remarks
-   * The client IP address of the user.
+   * The IP address of the client.
    * 
    * @example
    * 127.0.XX.XX
@@ -77,7 +75,7 @@ export class DescribeZoneRecordsRequest extends $dara.Model {
   userClientIp?: string;
   /**
    * @remarks
-   * The unique ID of the zone.
+   * The zone ID, which is the unique identifier of the zone.
    * 
    * This parameter is required.
    * 

@@ -3,8 +3,29 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeResolverRulesResponseBodyRulesBindEdgeDnsClusters extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the self-managed DNS cluster.
+   * 
+   * @example
+   * 1344387
+   */
   clusterId?: string;
+  /**
+   * @remarks
+   * The name of the self-managed DNS cluster.
+   * 
+   * @example
+   * Test1
+   */
   clusterName?: string;
+  /**
+   * @remarks
+   * The user ID of the owner of the self-managed DNS cluster.
+   * 
+   * @example
+   * 52352345
+   */
   clusterUserId?: number;
   static names(): { [key: string]: string } {
     return {
@@ -34,7 +55,7 @@ export class DescribeResolverRulesResponseBodyRulesBindEdgeDnsClusters extends $
 export class DescribeResolverRulesResponseBodyRulesBindVpcs extends $dara.Model {
   /**
    * @remarks
-   * The ID of the region where the VPC resides.
+   * The ID of the region to which the VPC belongs.
    * 
    * @example
    * cn-wulanchabu
@@ -42,7 +63,7 @@ export class DescribeResolverRulesResponseBodyRulesBindVpcs extends $dara.Model 
   regionId?: string;
   /**
    * @remarks
-   * The name of the region where the VPC resides.
+   * The name of the region to which the VPC belongs.
    * 
    * @example
    * China (Ulanqab)
@@ -50,7 +71,7 @@ export class DescribeResolverRulesResponseBodyRulesBindVpcs extends $dara.Model 
   regionName?: string;
   /**
    * @remarks
-   * The unique ID of the VPC.
+   * The ID of the VPC, which is the unique identifier of the VPC.
    * 
    * @example
    * vpc-0jl96awrjt75ezglc****
@@ -68,9 +89,9 @@ export class DescribeResolverRulesResponseBodyRulesBindVpcs extends $dara.Model 
    * @remarks
    * The type of the VPC. Valid values:
    * 
-   * - STANDARD: a standard VPC.
+   * - STANDARD: Standard VPC.
    * 
-   * - EDS: a workspace VPC of Elastic Desktop Service (EDS).
+   * - EDS: EDS workspace VPC.
    * 
    * @example
    * STANDARD
@@ -78,7 +99,7 @@ export class DescribeResolverRulesResponseBodyRulesBindVpcs extends $dara.Model 
   vpcType?: string;
   /**
    * @remarks
-   * The user ID (UID) of the account to which the VPC belongs.
+   * The UID of the Alibaba Cloud account to which the VPC actually belongs.
    * 
    * @example
    * 141339776561****
@@ -118,7 +139,7 @@ export class DescribeResolverRulesResponseBodyRulesBindVpcs extends $dara.Model 
 export class DescribeResolverRulesResponseBodyRulesForwardIps extends $dara.Model {
   /**
    * @remarks
-   * The destination IP address.
+   * The destination IP address for forwarding.
    * 
    * @example
    * 172.16.XX.XX
@@ -126,7 +147,7 @@ export class DescribeResolverRulesResponseBodyRulesForwardIps extends $dara.Mode
   ip?: string;
   /**
    * @remarks
-   * The port of the destination IP address.
+   * The port number of the destination IP address for forwarding.
    * 
    * @example
    * 80
@@ -156,10 +177,39 @@ export class DescribeResolverRulesResponseBodyRulesForwardIps extends $dara.Mode
 }
 
 export class DescribeResolverRulesResponseBodyRulesPriorityForwardConfigs extends $dara.Model {
+  /**
+   * @remarks
+   * The list of DoH service addresses provided by Alibaba Cloud DNS.
+   */
   alidnsServiceAddresses?: string[];
+  /**
+   * @remarks
+   * The list of custom DoH service addresses.
+   */
   customAddresses?: string[];
+  /**
+   * @remarks
+   * The enabling status of the priority forwarding configuration.
+   * 
+   * @example
+   * enable
+   */
   enableStatus?: string;
+  /**
+   * @remarks
+   * The priority of the priority forwarding configuration.
+   * 
+   * @example
+   * 0
+   */
   priority?: number;
+  /**
+   * @remarks
+   * The protocol used for priority forwarding.
+   * 
+   * @example
+   * doh
+   */
   protocol?: string;
   static names(): { [key: string]: string } {
     return {
@@ -197,6 +247,10 @@ export class DescribeResolverRulesResponseBodyRulesPriorityForwardConfigs extend
 }
 
 export class DescribeResolverRulesResponseBodyRules extends $dara.Model {
+  /**
+   * @remarks
+   * The list of associated self-managed DNS clusters.
+   */
   bindEdgeDnsClusters?: DescribeResolverRulesResponseBodyRulesBindEdgeDnsClusters[];
   /**
    * @remarks
@@ -205,7 +259,7 @@ export class DescribeResolverRulesResponseBodyRules extends $dara.Model {
   bindVpcs?: DescribeResolverRulesResponseBodyRulesBindVpcs[];
   /**
    * @remarks
-   * The time when the rule was created.
+   * The creation time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2020-07-13 10:51:44
@@ -213,7 +267,7 @@ export class DescribeResolverRulesResponseBodyRules extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The UNIX timestamp when the rule was created.
+   * The creation timestamp.
    * 
    * @example
    * 1594608704000
@@ -237,7 +291,7 @@ export class DescribeResolverRulesResponseBodyRules extends $dara.Model {
   endpointName?: string;
   /**
    * @remarks
-   * The IP addresses and ports of the destination servers in an external DNS system. DNS query traffic is forwarded to these servers.
+   * The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded.
    */
   forwardIps?: DescribeResolverRulesResponseBodyRulesForwardIps[];
   /**
@@ -253,15 +307,19 @@ export class DescribeResolverRulesResponseBodyRules extends $dara.Model {
    * The name of the forwarding rule.
    * 
    * @example
-   * Forwarding rule-test
+   * ForwardingRule-test
    */
   name?: string;
+  /**
+   * @remarks
+   * The list of priority forwarding configurations.
+   */
   priorityForwardConfigs?: DescribeResolverRulesResponseBodyRulesPriorityForwardConfigs[];
   /**
    * @remarks
-   * The type of the forwarding rule. Currently, only forwarding to an external IP address is supported. Valid value:
+   * The type of the forwarding rule. Currently, only forwarding to external IP addresses is supported. Valid values:
    * 
-   * OUTBOUND: Forwards DNS requests to an external IP address.
+   * OUTBOUND: Forward to external IP addresses.
    * 
    * @example
    * OUTBOUND
@@ -269,7 +327,7 @@ export class DescribeResolverRulesResponseBodyRules extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The time when the rule was last updated.
+   * The update time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2020-07-13 10:51:44
@@ -277,7 +335,7 @@ export class DescribeResolverRulesResponseBodyRules extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The UNIX timestamp when the rule was last updated.
+   * The update timestamp.
    * 
    * @example
    * 1594608704000
@@ -285,7 +343,7 @@ export class DescribeResolverRulesResponseBodyRules extends $dara.Model {
   updateTimestamp?: number;
   /**
    * @remarks
-   * The domain name (zone) for which DNS requests are forwarded.
+   * The domain name (zone) for which resolution requests need to be forwarded.
    * 
    * @example
    * example.com
@@ -353,7 +411,7 @@ export class DescribeResolverRulesResponseBodyRules extends $dara.Model {
 export class DescribeResolverRulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number of the returned data.
    * 
    * @example
    * 1
@@ -361,7 +419,7 @@ export class DescribeResolverRulesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page.
+   * The number of entries returned per page.
    * 
    * @example
    * 10

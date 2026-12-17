@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeResolverEndpointsResponseBodyEndpointsIpConfigs extends $dara.Model {
   /**
    * @remarks
-   * The ID of the zone where the vSwitch is located.
+   * The zone ID of the vSwitch.
    * 
    * @example
    * cn-zhangjiakou-a
@@ -13,7 +13,7 @@ export class DescribeResolverEndpointsResponseBodyEndpointsIpConfigs extends $da
   azId?: string;
   /**
    * @remarks
-   * The subnet mask, which is the IPv4 CIDR block of the vSwitch.
+   * The subnet mask and IPv4 CIDR block of the vSwitch.
    * 
    * @example
    * 172.16.XX.XX/24
@@ -21,7 +21,7 @@ export class DescribeResolverEndpointsResponseBodyEndpointsIpConfigs extends $da
   cidrBlock?: string;
   /**
    * @remarks
-   * The IP address within the CIDR block.
+   * The IP address within the subnet mask range.
    * 
    * @example
    * 172.16.XX.XX
@@ -29,7 +29,7 @@ export class DescribeResolverEndpointsResponseBodyEndpointsIpConfigs extends $da
   ip?: string;
   /**
    * @remarks
-   * The ID of the vSwitch.
+   * The vSwitch ID.
    * 
    * @example
    * vsw-0jlgeyq4oazkh5xue****
@@ -65,7 +65,7 @@ export class DescribeResolverEndpointsResponseBodyEndpointsIpConfigs extends $da
 export class DescribeResolverEndpointsResponseBodyEndpoints extends $dara.Model {
   /**
    * @remarks
-   * The time when the endpoint was created.
+   * The creation time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2020-07-13 10:36:26
@@ -73,7 +73,7 @@ export class DescribeResolverEndpointsResponseBodyEndpoints extends $dara.Model 
   createTime?: string;
   /**
    * @remarks
-   * The time when the endpoint was created. This is a UNIX timestamp.
+   * The creation timestamp.
    * 
    * @example
    * 1594607786000
@@ -110,19 +110,14 @@ export class DescribeResolverEndpointsResponseBodyEndpoints extends $dara.Model 
   securityGroupId?: string;
   /**
    * @remarks
-   * The status of the endpoint. Description:
+   * The status of the endpoint. Valid values:
    * 
-   * - SUCCESS: The endpoint is working as expected.
-   * 
-   * - INIT: The endpoint is being created.
-   * 
-   * - FAILED: The endpoint failed to be created.
-   * 
-   * - CHANGE_INIT: The endpoint is being modified.
-   * 
-   * - CHANGE_FAILED: The endpoint failed to be modified.
-   * 
-   * - EXCEPTION: The endpoint is not working as expected.
+   * - SUCCESS: Normal.
+   * - INIT: Creating.
+   * - FAILED: Creation failed.
+   * - CHANGE_INIT: Updating.
+   * - CHANGE_FAILED: Update failed.
+   * - EXCEPTION: Abnormal.
    * 
    * @example
    * SUCCESS
@@ -130,7 +125,7 @@ export class DescribeResolverEndpointsResponseBodyEndpoints extends $dara.Model 
   status?: string;
   /**
    * @remarks
-   * The time when the endpoint was last updated.
+   * The update time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2020-07-13 10:38:24
@@ -138,7 +133,7 @@ export class DescribeResolverEndpointsResponseBodyEndpoints extends $dara.Model 
   updateTime?: string;
   /**
    * @remarks
-   * The time when the endpoint was last updated. This is a UNIX timestamp.
+   * The update timestamp.
    * 
    * @example
    * 1594607904000
@@ -146,7 +141,7 @@ export class DescribeResolverEndpointsResponseBodyEndpoints extends $dara.Model 
   updateTimestamp?: number;
   /**
    * @remarks
-   * The ID of the outbound VPC. All outbound DNS query traffic from the Resolver is forwarded through this VPC.
+   * The ID of the outbound VPC. All outbound DNS query traffic of the Resolver is forwarded through this VPC.
    * 
    * @example
    * vpc-0jlxhpfnj5bfu0bsd****
@@ -162,7 +157,7 @@ export class DescribeResolverEndpointsResponseBodyEndpoints extends $dara.Model 
   vpcName?: string;
   /**
    * @remarks
-   * The ID of the region where the outbound VPC is located.
+   * The region ID of the outbound VPC.
    * 
    * @example
    * cn-zhangjiakou
@@ -170,7 +165,7 @@ export class DescribeResolverEndpointsResponseBodyEndpoints extends $dara.Model 
   vpcRegionId?: string;
   /**
    * @remarks
-   * The name of the region where the outbound VPC is located.
+   * The region name of the outbound VPC.
    * 
    * @example
    * Hangzhou VPC test
@@ -232,7 +227,7 @@ export class DescribeResolverEndpointsResponseBody extends $dara.Model {
   endpoints?: DescribeResolverEndpointsResponseBodyEndpoints[];
   /**
    * @remarks
-   * The page number of the returned data.
+   * The current page number.
    * 
    * @example
    * 1
@@ -248,7 +243,7 @@ export class DescribeResolverEndpointsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The request ID.
    * 
    * @example
    * 83D1682B-B69A-4060-9FA8-2907C2A35600
@@ -264,7 +259,7 @@ export class DescribeResolverEndpointsResponseBody extends $dara.Model {
   totalItems?: number;
   /**
    * @remarks
-   * The total number of pages returned.
+   * The total number of pages.
    * 
    * @example
    * 1

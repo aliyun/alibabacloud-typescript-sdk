@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteResolverEndpointRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the endpoint.
+   * The endpoint ID, which is the unique identifier of the endpoint.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteResolverEndpointRequest extends $dara.Model {
   endpointId?: string;
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * Specifies the language of the response. Valid values:
    * 
    * - zh: Chinese.
    * 

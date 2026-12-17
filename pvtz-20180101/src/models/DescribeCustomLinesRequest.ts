@@ -13,7 +13,7 @@ export class DescribeCustomLinesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The page number. The default value is 1.
+   * The page number. Default value: 1.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeCustomLinesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. The maximum value is **100**. The default value is **10**.
+   * The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **10**.
    * 
    * @example
    * 10
