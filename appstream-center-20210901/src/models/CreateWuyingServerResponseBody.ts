@@ -13,9 +13,9 @@ export class CreateWuyingServerResponseBodyData extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The list of WUYING server IDs.
+   * The list of workspace IDs.
    * 
-   * **When AutoPay is set to false and the order is unpaid, these IDs are pre-allocated for the order. The actual WUYING servers are not yet created, and you cannot perform deletion or other resource operations based on these IDs.** Pay the order corresponding to the returned OrderId first, and then call [ListWuyingServer](~~ListWuyingServer~~) to confirm that the WUYING servers are created and check their current status.
+   * **If `AutoPay` is set to `false` and the order is unpaid, these IDs are pre-allocated for the order. The actual workspaces are not yet created, and you cannot perform deletion or other resource operations based on these IDs.** Pay the order corresponding to the returned `OrderId` first, and then call [ListWuyingServer](~~ListWuyingServer~~) to confirm that the workspaces are created and check their current status.
    */
   wuyingServerIdList?: string[];
   static names(): { [key: string]: string } {

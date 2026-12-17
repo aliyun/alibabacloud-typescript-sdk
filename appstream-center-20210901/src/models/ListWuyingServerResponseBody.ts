@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWuyingServerResponseBodyWuyingServerListDataDisk extends $dara.Model {
   /**
    * @remarks
-   * The data cloud disk type.
+   * The data cloud disk category.
    * 
    * @example
    * cloud_auto
@@ -83,7 +83,7 @@ export class ListWuyingServerResponseBodyWuyingServerListInstanceInfoList extend
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the elastic network interface.
+   * The ID of the elastic network interface (ENI).
    * 
    * @example
    * eni-uf65b****dfnt3wb
@@ -115,7 +115,7 @@ export class ListWuyingServerResponseBodyWuyingServerListInstanceInfoList extend
 export class ListWuyingServerResponseBodyWuyingServerListPrivateIpSets extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.
+   * Indicates whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.
    * 
    * @example
    * true
@@ -179,7 +179,7 @@ export class ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo 
   gpuMemory?: number;
   /**
    * @remarks
-   * The GPU specification description.
+   * The GPU specifications.
    * 
    * @example
    * NVIDIA T4
@@ -195,7 +195,7 @@ export class ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo 
   memory?: number;
   /**
    * @remarks
-   * The workstation specifications.
+   * The workstation specification.
    * 
    * @example
    * eds.proworkstation_flagship_elite_ne.96c384g.192g4x
@@ -251,7 +251,7 @@ export class ListWuyingServerResponseBodyWuyingServerListServerModelInfo extends
   inputModalities?: string[];
   /**
    * @remarks
-   * The maximum context length in the runtime configuration, in tokens.
+   * The maximum context length in the runtime configuration, measured in tokens.
    * 
    * @example
    * 16384
@@ -267,7 +267,7 @@ export class ListWuyingServerResponseBodyWuyingServerListServerModelInfo extends
   maxNumSeqs?: number;
   /**
    * @remarks
-   * The model access method. A value of Normal indicates standard access, and a value of Lan indicates local area network (LAN) access.
+   * The model access method. Valid values: Normal for standard access and Lan for LAN access.
    * 
    * @example
    * Lan
@@ -291,7 +291,7 @@ export class ListWuyingServerResponseBodyWuyingServerListServerModelInfo extends
   modelName?: string;
   /**
    * @remarks
-   * The model service inference status reported by the unique persistent session of the workstation. This field is omitted when no available status is present.
+   * The model service inference status reported by the unique persistent session of the workspace. This field is omitted when no status is available.
    * 
    * @example
    * Running
@@ -305,6 +305,14 @@ export class ListWuyingServerResponseBodyWuyingServerListServerModelInfo extends
    * ["text"]
    */
   outputModalities?: string[];
+  /**
+   * @remarks
+   * The model runtime parameters saved during workspace creation. The key names and JSON value types are returned based on the purchased specifications.
+   * 
+   * @example
+   * {"serviceType":"ref2va","steps":20}
+   */
+  runConfig?: { [key: string]: any };
   /**
    * @remarks
    * The custom model ID used when accessing the model service.
@@ -324,6 +332,7 @@ export class ListWuyingServerResponseBodyWuyingServerListServerModelInfo extends
       modelName: 'ModelName',
       modelServiceInferenceStatus: 'ModelServiceInferenceStatus',
       outputModalities: 'OutputModalities',
+      runConfig: 'RunConfig',
       servedModelName: 'ServedModelName',
     };
   }
@@ -339,6 +348,7 @@ export class ListWuyingServerResponseBodyWuyingServerListServerModelInfo extends
       modelName: 'string',
       modelServiceInferenceStatus: 'string',
       outputModalities: { 'type': 'array', 'itemType': 'string' },
+      runConfig: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       servedModelName: 'string',
     };
   }
@@ -349,6 +359,9 @@ export class ListWuyingServerResponseBodyWuyingServerListServerModelInfo extends
     }
     if(Array.isArray(this.outputModalities)) {
       $dara.Model.validateArray(this.outputModalities);
+    }
+    if(this.runConfig) {
+      $dara.Model.validateMap(this.runConfig);
     }
     super.validate();
   }
@@ -369,7 +382,7 @@ export class ListWuyingServerResponseBodyWuyingServerListSessions extends $dara.
   resourceSessionStartTime?: string;
   /**
    * @remarks
-   * The ID of the user.
+   * The user ID.
    * 
    * @example
    * user1
@@ -401,7 +414,7 @@ export class ListWuyingServerResponseBodyWuyingServerListSessions extends $dara.
 export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   /**
    * @remarks
-   * The status of joining a virtual node pool.
+   * The status of adding the instance to a virtual node pool.
    * 
    * @example
    * Added
@@ -417,7 +430,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   aliUid?: number;
   /**
    * @remarks
-   * The bandwidth in Mbit/s.
+   * The bandwidth in Mbps.
    * 
    * @example
    * 10
@@ -425,7 +438,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   bandwidth?: number;
   /**
    * @remarks
-   * The region.
+   * The region ID.
    * 
    * @example
    * cn-hangzhou
@@ -502,12 +515,12 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   imageName?: string;
   /**
    * @remarks
-   * The list of workspace instance information.
+   * The list of workspace instances.
    */
   instanceInfoList?: ListWuyingServerResponseBodyWuyingServerListInstanceInfoList[];
   /**
    * @remarks
-   * The maximum price of a spot instance.
+   * The maximum price for a spot instance.
    * 
    * @example
    * 0.5
@@ -578,7 +591,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   securityGroupIds?: string[];
   /**
    * @remarks
-   * The instance type information.
+   * The instance specifications.
    */
   serverInstanceTypeInfo?: ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo;
   /**
@@ -601,7 +614,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The sub-payment type.
+   * The sub-payment method.
    * 
    * @example
    * spot
@@ -617,7 +630,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   supportASP?: boolean;
   /**
    * @remarks
-   * The system cloud disk type.
+   * The system cloud disk category.
    * 
    * @example
    * cloud_auto
@@ -678,7 +691,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   virtualNodePoolId?: string;
   /**
    * @remarks
-   * Specifies whether a Virtual Kubelet upgrade is required.
+   * Indicates whether a Virtual Kubelet upgrade is required.
    */
   vkUpgradeNeeded?: boolean;
   /**

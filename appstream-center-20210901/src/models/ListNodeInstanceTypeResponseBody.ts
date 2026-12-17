@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo extends $dara.Model {
   /**
    * @remarks
-   * The default inference engine of the model for the current specification. This parameter is empty if it is not configured.
+   * The default inference engine for the model under the current specification. This parameter is empty if not configured.
    * 
    * @example
    * vLLM
@@ -13,7 +13,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   defaultInferenceEngine?: string;
   /**
    * @remarks
-   * The model description returned in the requested language. If the corresponding text is missing, the description falls back to zh-CN.
+   * The model description returned in the requested language. If the corresponding text is missing, it falls back to zh-CN.
    * 
    * @example
    * Supports text generation
@@ -21,7 +21,15 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   description?: string;
   /**
    * @remarks
-   * The reference first token latency, in seconds. This parameter is empty if it is not evaluated.
+   * The model display properties for the current specification, such as the output resolution and the reference time consumed for video generation.
+   * 
+   * @example
+   * {"outputResolution":"768P","evaluationTimes":"65–70"}
+   */
+  displayProperties?: { [key: string]: any };
+  /**
+   * @remarks
+   * The reference first token latency, in seconds. This parameter is empty if not evaluated.
    * 
    * @example
    * 0.5
@@ -45,7 +53,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   inputModalities?: string[];
   /**
    * @remarks
-   * The reference machine input processing speed, in tokens/s. This parameter is empty if it is not configured.
+   * The reference input processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
    * 
    * @example
    * 500
@@ -53,7 +61,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   machineInputTokensPerSecond?: number;
   /**
    * @remarks
-   * The reference machine output processing speed, in tokens/s. This parameter is empty if it is not configured.
+   * The reference output processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
    * 
    * @example
    * 70
@@ -69,7 +77,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   maxModelLen?: number;
   /**
    * @remarks
-   * The upper limit of the configurable maximum contextual length, in tokens, including the border.
+   * The upper limit of the configurable maximum contextual length, in tokens. The boundary value is included.
    * 
    * @example
    * 65536
@@ -77,7 +85,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   maxModelLenMax?: number;
   /**
    * @remarks
-   * The lower limit of the configurable maximum contextual length, in tokens, including the border.
+   * The lower limit of the configurable maximum contextual length, in tokens. The boundary value is included.
    * 
    * @example
    * 1024
@@ -125,7 +133,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   outputModalities?: string[];
   /**
    * @remarks
-   * Specifies whether the model is recommended to use the current specification. If this parameter is not configured, the value is false.
+   * Specifies whether the current specification is recommended for the model. The default value is false if not configured.
    * 
    * @example
    * true
@@ -139,10 +147,27 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
    * 8
    */
   recommendedMaxNumSeqs?: number;
+  /**
+   * @remarks
+   * The model runtime parameters and their default values for the current specification.
+   * 
+   * @example
+   * {"serviceType":"fl2va","steps":4}
+   */
+  runConfigDefaults?: { [key: string]: any };
+  /**
+   * @remarks
+   * The list of available values for each runtime parameter. Only parameters configured with enumerations are returned, and the JSON value types of the options are preserved.
+   * 
+   * @example
+   * {"serviceType":["fl2va","ref2va"],"steps":[4,20,50]}
+   */
+  runConfigOptions?: { [key: string]: any[] };
   static names(): { [key: string]: string } {
     return {
       defaultInferenceEngine: 'DefaultInferenceEngine',
       description: 'Description',
+      displayProperties: 'DisplayProperties',
       firstTokenLatencySeconds: 'FirstTokenLatencySeconds',
       imageId: 'ImageId',
       inputModalities: 'InputModalities',
@@ -158,6 +183,8 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
       outputModalities: 'OutputModalities',
       recommended: 'Recommended',
       recommendedMaxNumSeqs: 'RecommendedMaxNumSeqs',
+      runConfigDefaults: 'RunConfigDefaults',
+      runConfigOptions: 'RunConfigOptions',
     };
   }
 
@@ -165,6 +192,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
     return {
       defaultInferenceEngine: 'string',
       description: 'string',
+      displayProperties: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       firstTokenLatencySeconds: 'number',
       imageId: 'string',
       inputModalities: { 'type': 'array', 'itemType': 'string' },
@@ -180,15 +208,26 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
       outputModalities: { 'type': 'array', 'itemType': 'string' },
       recommended: 'boolean',
       recommendedMaxNumSeqs: 'number',
+      runConfigDefaults: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      runConfigOptions: { 'type': 'map', 'keyType': 'string', 'valueType': { 'type': 'array', 'itemType': 'any' } },
     };
   }
 
   validate() {
+    if(this.displayProperties) {
+      $dara.Model.validateMap(this.displayProperties);
+    }
     if(Array.isArray(this.inputModalities)) {
       $dara.Model.validateArray(this.inputModalities);
     }
     if(Array.isArray(this.outputModalities)) {
       $dara.Model.validateArray(this.outputModalities);
+    }
+    if(this.runConfigDefaults) {
+      $dara.Model.validateMap(this.runConfigDefaults);
+    }
+    if(this.runConfigOptions) {
+      $dara.Model.validateMap(this.runConfigOptions);
     }
     super.validate();
   }
@@ -209,7 +248,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
   cpu?: string;
   /**
    * @remarks
-   * The GPU memory capacity of a single full card, in MB. This parameter is empty if it is not configured.
+   * The GPU memory capacity of a single physical card, in MB. This parameter is empty if not configured.
    * 
    * @example
    * 49152
@@ -233,7 +272,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
   gpuMemory?: number;
   /**
    * @remarks
-   * The GPU model for model configuration specifications.
+   * The GPU model for specifications with optional models.
    * 
    * @example
    * RTX 5880
@@ -241,7 +280,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
   gpuSpec?: string;
   /**
    * @remarks
-   * The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
+   * The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource simultaneously. If too many sessions are connected simultaneously, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
    * 
    * - appstreaming.general.2c4g: 1.
    * - appstreaming.general.4c8g: 1 to 2.
@@ -306,7 +345,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
   requestId?: string;
   /**
    * @remarks
-   * The deployment parameters of the selected model for the current specification. This parameter is returned when a model is configured.
+   * The deployment parameters of the selected model for the current specification. This parameter is returned when a model is selected.
    */
   wuyingServerModelMetaInfo?: ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo;
   static names(): { [key: string]: string } {
@@ -363,7 +402,7 @@ export class ListNodeInstanceTypeResponseBody extends $dara.Model {
   nodeInstanceTypeModels?: ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels[];
   /**
    * @remarks
-   * The page number of the current query results.
+   * The current page number of the query results.
    * 
    * @example
    * 1

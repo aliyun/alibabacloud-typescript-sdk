@@ -13,7 +13,7 @@ export class ListModelProvidersForRoutingResponseBodyDataProviderList extends $d
   name?: string;
   /**
    * @remarks
-   * The provider code used to query candidate models.
+   * The provider code, which is used to query candidate models.
    * 
    * @example
    * seedance
@@ -88,7 +88,7 @@ export class ListModelProvidersForRoutingResponseBodyData extends $dara.Model {
 export class ListModelProvidersForRoutingResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The candidate results of the current query.
+   * The candidate results for this query.
    * 
    * @example
    * {"ProviderList":[{"ProviderName":"seedance","Name":"Seedance","ProviderType":"Managed"}]}
@@ -96,7 +96,7 @@ export class ListModelProvidersForRoutingResponseBody extends $dara.Model {
   data?: ListModelProvidersForRoutingResponseBodyData;
   /**
    * @remarks
-   * The request ID, which uniquely identifies the request.
+   * The unique ID that identifies the request.
    * 
    * @example
    * XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX

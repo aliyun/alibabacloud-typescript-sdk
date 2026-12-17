@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TestModelProviderConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID of the connection test.
+   * The request ID for this connection test.
    * 
    * @example
    * XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX

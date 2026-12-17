@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWuyingServerResponseBodyDataPrivateIpSets extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.
+   * Indicates whether the IP address is the primary private IP address. Valid values:
+   * - true: The IP address is the primary private IP address.
+   * - false: The IP address is a secondary private IP address.
    * 
    * @example
    * true
@@ -61,7 +63,7 @@ export class DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo extends 
   gpu?: string;
   /**
    * @remarks
-   * The GPU memory size of the instance type, in MB.
+   * The GPU memory size in MB.
    * 
    * @example
    * 16384
@@ -77,7 +79,7 @@ export class DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo extends 
   gpuSpec?: string;
   /**
    * @remarks
-   * The memory size. Unit: MB.
+   * The memory size in MB.
    * 
    * @example
    * 8192
@@ -157,7 +159,9 @@ export class DescribeWuyingServerResponseBodyDataServerModelInfo extends $dara.M
   maxNumSeqs?: number;
   /**
    * @remarks
-   * The model access method. Valid values: Normal (standard access) and Lan (LAN access).
+   * The model access method. Valid values:
+   * - Normal: Standard access.
+   * - Lan: Local area network (LAN) access.
    * 
    * @example
    * Lan
@@ -197,7 +201,15 @@ export class DescribeWuyingServerResponseBodyDataServerModelInfo extends $dara.M
   outputModalities?: string[];
   /**
    * @remarks
-   * The custom model ID used when integrating with the model service.
+   * The model runtime parameters saved when the workstation is created. The key names and JSON value types are returned based on the purchased specifications.
+   * 
+   * @example
+   * {"serviceType":"ref2va","steps":20}
+   */
+  runConfig?: { [key: string]: any };
+  /**
+   * @remarks
+   * The custom model ID used when connecting to the model service.
    * 
    * @example
    * demo-model
@@ -214,6 +226,7 @@ export class DescribeWuyingServerResponseBodyDataServerModelInfo extends $dara.M
       modelName: 'ModelName',
       modelServiceInferenceStatus: 'ModelServiceInferenceStatus',
       outputModalities: 'OutputModalities',
+      runConfig: 'RunConfig',
       servedModelName: 'ServedModelName',
     };
   }
@@ -229,6 +242,7 @@ export class DescribeWuyingServerResponseBodyDataServerModelInfo extends $dara.M
       modelName: 'string',
       modelServiceInferenceStatus: 'string',
       outputModalities: { 'type': 'array', 'itemType': 'string' },
+      runConfig: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       servedModelName: 'string',
     };
   }
@@ -239,6 +253,9 @@ export class DescribeWuyingServerResponseBodyDataServerModelInfo extends $dara.M
     }
     if(Array.isArray(this.outputModalities)) {
       $dara.Model.validateArray(this.outputModalities);
+    }
+    if(this.runConfig) {
+      $dara.Model.validateMap(this.runConfig);
     }
     super.validate();
   }
@@ -275,7 +292,7 @@ export class DescribeWuyingServerResponseBodyData extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The creation time in the US English date and time format, using the 12-hour clock.
+   * The creation time, in the 12-hour US English date and time format.
    * 
    * @example
    * Sep 2, 2026 1:46:41 PM
@@ -291,7 +308,7 @@ export class DescribeWuyingServerResponseBodyData extends $dara.Model {
   eniPrivateIpAddressQuantity?: number;
   /**
    * @remarks
-   * The expiration time in the US English date and time format, using the 12-hour clock.
+   * The expiration time, in the 12-hour US English date and time format.
    * 
    * @example
    * Oct 3, 2026 12:00:00 AM
