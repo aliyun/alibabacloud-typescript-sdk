@@ -14,7 +14,7 @@ export class PreviewPipelineRequestPipelineNodes extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The parameters of the node. This is a key-value structure that varies based on the node type.
+   * The parameters of the node. This is a key-value structure and varies based on the node type.
    * 
    * @example
    * {"ID":"ID"}
@@ -59,7 +59,7 @@ export class PreviewPipelineRequestPipelineNodes extends $dara.Model {
 export class PreviewPipelineRequestPipeline extends $dara.Model {
   /**
    * @remarks
-   * The list of nodes. For non-OSS sources, you must pass a non-empty array. For LeRobot sources, you can pass an empty array to preview directly. For MCAP sources, you must pass an empty array.
+   * The list of processing nodes. For non-OSS sources, you must pass a non-empty array. For OSS sources, you can pass `[]` to preview directly. Audio, video (`media`), and MCAP (`mcap`) support only the `where`, `extend`, and `project` row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.
    * 
    * @example
    * [{"id":"select-fields","type":"project","parameters":{}}]
@@ -100,7 +100,7 @@ export class PreviewPipelineRequestSourceDataset extends $dara.Model {
   dataset?: string;
   /**
    * @remarks
-   * The data filter condition for the dataset.
+   * The data filtering condition for the dataset.
    * 
    * @example
    * status = \"pending\"
@@ -150,7 +150,7 @@ export class PreviewPipelineRequestSourceInputFields extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The type of the field. Valid values: text, long, double, and json.
+   * The field type. Valid values: text, long, double, and json.
    * 
    * @example
    * text
@@ -232,7 +232,7 @@ export class PreviewPipelineRequestSourceLogstore extends $dara.Model {
 export class PreviewPipelineRequestSourceTrajectoryEnrich extends $dara.Model {
   /**
    * @remarks
-   * The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column agent_trajectory, and this parameter no longer affects the output.
+   * The enrichment column list. This parameter is retained for compatibility. The current implementation outputs a fixed single column agent_trajectory, and this parameter no longer affects the output.
    * 
    * @example
    * ["input","output","session_id"]
@@ -275,7 +275,7 @@ export class PreviewPipelineRequestSourceTrajectoryEnrich extends $dara.Model {
 export class PreviewPipelineRequestSourceTrajectory extends $dara.Model {
   /**
    * @remarks
-   * The trajectory enrichment configuration. It mounts trajectory data into the cleaning result by trace_id. When writing to a dataset, it uses the fixed column agent_trajectory to store the trajectory JSON content.
+   * The trajectory enrichment. Mounts trajectory data into the cleansing result by trace_id. When writing to a dataset, it uses the fixed column agent_trajectory to carry the data, where the column value is the trajectory JSON content.
    * 
    * @example
    * {"enabled":true,"columns":["input","output"]}
@@ -308,7 +308,7 @@ export class PreviewPipelineRequestSourceTrajectory extends $dara.Model {
 export class PreviewPipelineRequestSource extends $dara.Model {
   /**
    * @remarks
-   * The Dataset datasource config in the current AgentSpace.
+   * The datasource config for the dataset in the current AgentSpace.
    * 
    * @example
    * {"dataset":"my-dataset","filter":"status = \"pending\""}
@@ -316,7 +316,7 @@ export class PreviewPipelineRequestSource extends $dara.Model {
   dataset?: PreviewPipelineRequestSourceDataset;
   /**
    * @remarks
-   * The input fields and field types. For OSS sources, the server derives the input fields from the metadata. Omit source.inputFields.
+   * The input fields and field types. For OSS sources, the server infers the input fields from the metadata. Omit source.inputFields.
    * 
    * @example
    * [{"name":"question","type":"text"}]
@@ -324,7 +324,7 @@ export class PreviewPipelineRequestSource extends $dara.Model {
   inputFields?: PreviewPipelineRequestSourceInputFields[];
   /**
    * @remarks
-   * The SLS Logstore datasource config.
+   * The datasource config for Simple Log Service (SLS) Logstore.
    * 
    * @example
    * {"project":"my-sls-project","logstore":"agent-logs"}
@@ -332,7 +332,7 @@ export class PreviewPipelineRequestSource extends $dara.Model {
   logstore?: PreviewPipelineRequestSourceLogstore;
   /**
    * @remarks
-   * The OSS data source configuration. When source.type is set to oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
+   * When source.type is `oss`, format, region, roleArn, and uri in source.oss are all required. formatOptions can be omitted or passed as an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
    * 
    * @example
    * {"format":"lerobot","region":"cn-beijing","roleArn":"acs:ram::1234567890123456:role/oss-reader","uri":"oss://example-bucket/robot-datasets/example/"}
@@ -340,7 +340,7 @@ export class PreviewPipelineRequestSource extends $dara.Model {
   oss?: PipelineOssSource;
   /**
    * @remarks
-   * The trajectory data configuration. This parameter is optional and takes effect only when type is set to trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
+   * The trajectory data configuration. This parameter is optional and takes effect when type is `trace`. It obtains ATIF standard trajectory data from the trajectory cleansing service and extends it by feature.
    * 
    * @example
    * {"enrich":{"enabled":true,"columns":["input","output"]}}
@@ -348,7 +348,7 @@ export class PreviewPipelineRequestSource extends $dara.Model {
   trajectory?: PreviewPipelineRequestSourceTrajectory;
   /**
    * @remarks
-   * The type of the data source. Valid values: logstore, dataset, trace, and oss. trace indicates the trajectory signal-driven processing mode. If you select oss, specify source.oss.
+   * The data source type. Valid values: `logstore`, `dataset`, `trace`, and `oss`. `trace` indicates the trajectory signal-driven processing mode. If you select `oss`, specify source.oss.
    * 
    * @example
    * oss
@@ -403,7 +403,7 @@ export class PreviewPipelineRequestSource extends $dara.Model {
 export class PreviewPipelineRequest extends $dara.Model {
   /**
    * @remarks
-   * The start time of the preview data window, in UNIX seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.
+   * The start time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.
    * 
    * @example
    * 1735660800
@@ -427,7 +427,7 @@ export class PreviewPipelineRequest extends $dara.Model {
   source?: PreviewPipelineRequestSource;
   /**
    * @remarks
-   * The end time of the preview data window, in UNIX seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.
+   * The end time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.
    * 
    * @example
    * 1735747200

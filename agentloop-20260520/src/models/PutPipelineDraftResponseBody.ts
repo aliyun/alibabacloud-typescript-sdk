@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PutPipelineDraftResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the draft, in UTC RFC 3339 format.
+   * The creation time of the draft in UTC RFC 3339 format.
    * 
    * @example
    * 2026-12-10T02:00:00Z
@@ -29,7 +29,7 @@ export class PutPipelineDraftResponseBody extends $dara.Model {
   draftType?: string;
   /**
    * @remarks
-   * The full JSON content of the draft after saving, used to restore the edit state.
+   * The full JSON content of the draft after saving, used to restore the editing state.
    * 
    * @example
    * {"version":1,"taskId":"task-uuid-1","scope":{"regionId":"cn-hangzhou","agentSpaceName":"my-agent-space","sourceProject":"demo-project","sourceLogstore":"demo-logstore","modeKey":"create"},"rowModel":"trace","fieldRecords":{},"createdAt":1796868000000,"updatedAt":1796868300000}
@@ -61,7 +61,7 @@ export class PutPipelineDraftResponseBody extends $dara.Model {
   summary?: any;
   /**
    * @remarks
-   * The time when the draft was last saved, in UTC RFC 3339 format.
+   * The time when the draft was last saved in UTC RFC 3339 format.
    * 
    * @example
    * 2026-12-10T02:05:00Z

@@ -6,7 +6,7 @@ import { Gym } from "./Gym";
 export class InvokeGymActionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The name of the accepted gym action.
+   * Accepted gym action name
    * 
    * @example
    * smoke
@@ -14,12 +14,12 @@ export class InvokeGymActionResponseBody extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * The snapshot of the gym resource after the action is accepted. The assets are omitted.
+   * Gym resource snapshot after accepting the action (assets omitted)
    */
   gym?: Gym;
   /**
    * @remarks
-   * The request ID.
+   * Request ID
    * 
    * @example
    * 9ACFB10A-1B2C-4D4E-8F6A-7B8C9D0E1F2A
@@ -27,7 +27,7 @@ export class InvokeGymActionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The trigger ID of the current action. You can use this ID to query the execution result in the gym.actions list of the GetGym response.
+   * Trigger ID for this action, used to correlate and query execution results in gym.actions of the GetGym response
    * 
    * @example
    * smoke-001

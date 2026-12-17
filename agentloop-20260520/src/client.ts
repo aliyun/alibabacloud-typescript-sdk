@@ -1067,6 +1067,75 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates an optimization project.
+   * 
+   * @remarks
+   * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+   * 
+   * @param request - CreateOptimizationProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateOptimizationProjectResponse
+   */
+  async createOptimizationProjectWithOptions(agentSpace: string, request: $_model.CreateOptimizationProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateOptimizationProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["clientToken"] = request.clientToken;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.config)) {
+      body["config"] = request.config;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      body["projectName"] = request.projectName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateOptimizationProject",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/agentspace/${$dara.URL.percentEncode(agentSpace)}/optimizationprojects`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateOptimizationProjectResponse>(await this.callApi(params, req, runtime), new $_model.CreateOptimizationProjectResponse({}));
+  }
+
+  /**
+   * Creates an optimization project.
+   * 
+   * @remarks
+   * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+   * 
+   * @param request - CreateOptimizationProjectRequest
+   * @returns CreateOptimizationProjectResponse
+   */
+  async createOptimizationProject(agentSpace: string, request: $_model.CreateOptimizationProjectRequest): Promise<$_model.CreateOptimizationProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createOptimizationProjectWithOptions(agentSpace, request, headers, runtime);
+  }
+
+  /**
    * Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent preview run is executed to generate candidate results and evidence. The preview run does not publish candidate artifacts or advance the formal run history.
    * 
    * @param request - CreateOptimizeRunRequest
@@ -1185,14 +1254,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a pipeline.
+   * Creates a pipeline. When an OSS data source is used, an import task is asynchronously executed after the pipeline is created.
    * 
    * @remarks
    * ## OSS import
-   * - When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.
-   * - sink.type must be dataset, and sink.dataset must point to an existing dataset.
-   * - executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.
-   * - A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
+   * - Set `source.type` to `oss`, and specify `format`, `region`, `roleArn`, and `uri` in `source.oss`. Omit `source.inputFields`. For `formatOptions`, you can only omit it or pass an empty object `{}`.
+   * - Valid values for `format`: `media` (audio and video), `mcap` (MCAP), and `lerobot` (LeRobot). To import data directly, set `pipeline.nodes` to `[]`. Audio and video (`media`) and MCAP (`mcap`) only support the `where`, `extend`, and `project` row-by-row processing nodes. The `id` of each node must be non-empty and unique within the same pipeline.
+   * - Set `sink.type` to `dataset`, and specify an existing dataset in the same agent space by using `sink.dataset`. The destination dataset must contain all output fields, and the field types must be compatible. You can call `PreviewPipeline` to view the output fields first.
+   * - Set `executePolicy.mode` to `RunOnce`. You can omit `runOnce`. OSS import ignores time windows. If a time field is passed, the value must be an integer.
+   * - The import scope is re-determined upon submission. During formal execution, the service first checks whether the audio, video, and MCAP files exist, are non-empty, and are readable, and then processes each record. A successful preview does not guarantee that the files can be imported.
+   * - A successful creation indicates that the asynchronous task has been accepted. Use the pipeline name to call `ListPipelineRuns` to query the import progress and results.
    * ### Sample OSS creation request
    * ```json
    * {
@@ -1265,14 +1336,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a pipeline.
+   * Creates a pipeline. When an OSS data source is used, an import task is asynchronously executed after the pipeline is created.
    * 
    * @remarks
    * ## OSS import
-   * - When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.
-   * - sink.type must be dataset, and sink.dataset must point to an existing dataset.
-   * - executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.
-   * - A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
+   * - Set `source.type` to `oss`, and specify `format`, `region`, `roleArn`, and `uri` in `source.oss`. Omit `source.inputFields`. For `formatOptions`, you can only omit it or pass an empty object `{}`.
+   * - Valid values for `format`: `media` (audio and video), `mcap` (MCAP), and `lerobot` (LeRobot). To import data directly, set `pipeline.nodes` to `[]`. Audio and video (`media`) and MCAP (`mcap`) only support the `where`, `extend`, and `project` row-by-row processing nodes. The `id` of each node must be non-empty and unique within the same pipeline.
+   * - Set `sink.type` to `dataset`, and specify an existing dataset in the same agent space by using `sink.dataset`. The destination dataset must contain all output fields, and the field types must be compatible. You can call `PreviewPipeline` to view the output fields first.
+   * - Set `executePolicy.mode` to `RunOnce`. You can omit `runOnce`. OSS import ignores time windows. If a time field is passed, the value must be an integer.
+   * - The import scope is re-determined upon submission. During formal execution, the service first checks whether the audio, video, and MCAP files exist, are non-empty, and are readable, and then processes each record. A successful preview does not guarantee that the files can be imported.
+   * - A successful creation indicates that the asynchronous task has been accepted. Use the pipeline name to call `ListPipelineRuns` to query the import progress and results.
    * ### Sample OSS creation request
    * ```json
    * {
@@ -1816,6 +1889,57 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes an optimization project.
+   * 
+   * @remarks
+   * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.
+   * 
+   * @param request - DeleteOptimizationProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteOptimizationProjectResponse
+   */
+  async deleteOptimizationProjectWithOptions(agentSpace: string, projectName: string, request: $_model.DeleteOptimizationProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteOptimizationProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.retainData)) {
+      query["retainData"] = request.retainData;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteOptimizationProject",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/agentspace/${$dara.URL.percentEncode(agentSpace)}/optimizationprojects/${$dara.URL.percentEncode(projectName)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteOptimizationProjectResponse>(await this.callApi(params, req, runtime), new $_model.DeleteOptimizationProjectResponse({}));
+  }
+
+  /**
+   * Deletes an optimization project.
+   * 
+   * @remarks
+   * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.
+   * 
+   * @param request - DeleteOptimizationProjectRequest
+   * @returns DeleteOptimizationProjectResponse
+   */
+  async deleteOptimizationProject(agentSpace: string, projectName: string, request: $_model.DeleteOptimizationProjectRequest): Promise<$_model.DeleteOptimizationProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteOptimizationProjectWithOptions(agentSpace, projectName, request, headers, runtime);
+  }
+
+  /**
    * Deletes an optimization task in a specified AgentSpace.
    * 
    * @param request - DeleteOptimizeTaskRequest
@@ -1903,7 +2027,7 @@ export default class Client extends OpenApi {
    * Deletes a historical user pipeline draft.
    * 
    * @remarks
-   * Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.
+   * Deletes a single draft or published snapshot of a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response, and the deleted field indicates whether a record was actually deleted.
    * 
    * @param request - DeletePipelineDraftRequest
    * @param headers - map
@@ -1933,7 +2057,7 @@ export default class Client extends OpenApi {
    * Deletes a historical user pipeline draft.
    * 
    * @remarks
-   * Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.
+   * Deletes a single draft or published snapshot of a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response, and the deleted field indicates whether a record was actually deleted.
    * 
    * @param request - DeletePipelineDraftRequest
    * @returns DeletePipelineDraftResponse
@@ -2617,6 +2741,51 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries an optimization project.
+   * 
+   * @remarks
+   * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.
+   * 
+   * @param request - GetOptimizationProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetOptimizationProjectResponse
+   */
+  async getOptimizationProjectWithOptions(agentSpace: string, projectName: string, request: $_model.GetOptimizationProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetOptimizationProjectResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetOptimizationProject",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/agentspace/${$dara.URL.percentEncode(agentSpace)}/optimizationprojects/${$dara.URL.percentEncode(projectName)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetOptimizationProjectResponse>(await this.callApi(params, req, runtime), new $_model.GetOptimizationProjectResponse({}));
+  }
+
+  /**
+   * Queries an optimization project.
+   * 
+   * @remarks
+   * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.
+   * 
+   * @param request - GetOptimizationProjectRequest
+   * @returns GetOptimizationProjectResponse
+   */
+  async getOptimizationProject(agentSpace: string, projectName: string, request: $_model.GetOptimizationProjectRequest): Promise<$_model.GetOptimizationProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getOptimizationProjectWithOptions(agentSpace, projectName, request, headers, runtime);
+  }
+
+  /**
    * Queries the status, errors, execution progress, type-related results, and artifact references of a specified run.
    * 
    * @param request - GetOptimizeRunRequest
@@ -2737,7 +2906,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a single pipeline draft, including the full payload.
    * 
    * @remarks
-   * Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
+   * Queries a single draft or published snapshot in a specified AgentSpace by draft ID, and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
    * 
    * @param request - GetPipelineDraftRequest
    * @param headers - map
@@ -2767,7 +2936,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a single pipeline draft, including the full payload.
    * 
    * @remarks
-   * Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
+   * Queries a single draft or published snapshot in a specified AgentSpace by draft ID, and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
    * 
    * @param request - GetPipelineDraftRequest
    * @returns GetPipelineDraftResponse
@@ -2881,7 +3050,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Triggers a gym action.
+   * Invoke a gym action
    * 
    * @param request - InvokeGymActionRequest
    * @param headers - map
@@ -2928,7 +3097,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Triggers a gym action.
+   * Invoke a gym action
    * 
    * @param request - InvokeGymActionRequest
    * @returns InvokeGymActionResponse
@@ -3708,16 +3877,81 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.
+   * Lists optimization projects.
    * 
-   * @param request - ListOptimizeRunsRequest
+   * @remarks
+   * Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.
+   * 
+   * @param request - ListOptimizationProjectsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListOptimizationProjectsResponse
+   */
+  async listOptimizationProjectsWithOptions(agentSpace: string, request: $_model.ListOptimizationProjectsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListOptimizationProjectsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListOptimizationProjects",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/agentspace/${$dara.URL.percentEncode(agentSpace)}/optimizationprojects`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListOptimizationProjectsResponse>(await this.callApi(params, req, runtime), new $_model.ListOptimizationProjectsResponse({}));
+  }
+
+  /**
+   * Lists optimization projects.
+   * 
+   * @remarks
+   * Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.
+   * 
+   * @param request - ListOptimizationProjectsRequest
+   * @returns ListOptimizationProjectsResponse
+   */
+  async listOptimizationProjects(agentSpace: string, request: $_model.ListOptimizationProjectsRequest): Promise<$_model.ListOptimizationProjectsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listOptimizationProjectsWithOptions(agentSpace, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query on the run records of a specified optimization task. Full result references and frozen outputs are queried by calling GetOptimizeRun.
+   * 
+   * @param tmpReq - ListOptimizeRunsRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListOptimizeRunsResponse
    */
-  async listOptimizeRunsWithOptions(agentSpace: string, optimizeTaskName: string, request: $_model.ListOptimizeRunsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListOptimizeRunsResponse> {
-    request.validate();
+  async listOptimizeRunsWithOptions(agentSpace: string, optimizeTaskName: string, tmpReq: $_model.ListOptimizeRunsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListOptimizeRunsResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListOptimizeRunsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.filters)) {
+      request.filtersShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.filters, "filters", "json");
+    }
+
     let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.filtersShrink)) {
+      query["filters"] = request.filtersShrink;
+    }
+
     if (!$dara.isNull(request.maxResults)) {
       query["maxResults"] = request.maxResults;
     }
@@ -3757,7 +3991,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.
+   * Performs a paging query on the run records of a specified optimization task. Full result references and frozen outputs are queried by calling GetOptimizeRun.
    * 
    * @param request - ListOptimizeRunsRequest
    * @returns ListOptimizeRunsResponse
@@ -3769,7 +4003,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.
+   * Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configuration, and scheduling checkpoints.
    * 
    * @param request - ListOptimizeTasksRequest
    * @param headers - map
@@ -3779,8 +4013,16 @@ export default class Client extends OpenApi {
   async listOptimizeTasksWithOptions(agentSpace: string, request: $_model.ListOptimizeTasksRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListOptimizeTasksResponse> {
     request.validate();
     let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.hasActiveRun)) {
+      query["hasActiveRun"] = request.hasActiveRun;
+    }
+
     if (!$dara.isNull(request.maxResults)) {
       query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.namePrefix)) {
+      query["namePrefix"] = request.namePrefix;
     }
 
     if (!$dara.isNull(request.nextToken)) {
@@ -3814,7 +4056,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.
+   * Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configuration, and scheduling checkpoints.
    * 
    * @param request - ListOptimizeTasksRequest
    * @returns ListOptimizeTasksResponse
@@ -3826,7 +4068,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.
+   * Queries a list of pipeline draft summaries. Supports filtering by associated pipeline name and draft type.
    * 
    * @remarks
    * Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.
@@ -3874,7 +4116,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.
+   * Queries a list of pipeline draft summaries. Supports filtering by associated pipeline name and draft type.
    * 
    * @remarks
    * Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.
@@ -4152,10 +4394,11 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - agentSpace must be an AgentSpace created under the current account.
-   * - source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
-   * - If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.
-   * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.
-   * - A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.
+   * - source.type supports `logstore`, `dataset`, `trace`, and `oss`. If you select `logstore`, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
+   * - If you select `oss`, specify source.oss and omit source.inputFields. The server infers the input fields and ignores fromTime and toTime. To preview directly, set pipeline.nodes to `[]`. Audio, video (`media`), and MCAP (`mcap`) support only the `where`, `extend`, and `project` row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.
+   * - When previewing audio, video, and MCAP, the directory still lists objects, but no HEAD requests are sent to candidate files. A successful preview does not guarantee that the files can be imported. During formal execution, the service checks whether the files exist, are non-empty, and are readable before processing records.
+   * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in Unix seconds. fromTime must be less than toTime.
+   * - The preview returns up to 5 samples and filters out internal fields of the data source. OSS tries up to 5 candidate records per batch. Records that fail to be processed or are filtered out also count towards the limit, and no additional samples are provided. If the sample is empty but the schema can be inferred, meta.schema is still returned.
    * 
    * @param request - PreviewPipelineRequest
    * @param headers - map
@@ -4205,10 +4448,11 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - agentSpace must be an AgentSpace created under the current account.
-   * - source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
-   * - If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.
-   * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.
-   * - A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.
+   * - source.type supports `logstore`, `dataset`, `trace`, and `oss`. If you select `logstore`, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
+   * - If you select `oss`, specify source.oss and omit source.inputFields. The server infers the input fields and ignores fromTime and toTime. To preview directly, set pipeline.nodes to `[]`. Audio, video (`media`), and MCAP (`mcap`) support only the `where`, `extend`, and `project` row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.
+   * - When previewing audio, video, and MCAP, the directory still lists objects, but no HEAD requests are sent to candidate files. A successful preview does not guarantee that the files can be imported. During formal execution, the service checks whether the files exist, are non-empty, and are readable before processing records.
+   * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in Unix seconds. fromTime must be less than toTime.
+   * - The preview returns up to 5 samples and filters out internal fields of the data source. OSS tries up to 5 candidate records per batch. Records that fail to be processed or are filtered out also count towards the limit, and no additional samples are provided. If the sample is empty but the schema can be inferred, meta.schema is still returned.
    * 
    * @param request - PreviewPipelineRequest
    * @returns PreviewPipelineResponse
@@ -5447,6 +5691,71 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates an optimization project.
+   * 
+   * @remarks
+   * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+   * 
+   * @param request - UpdateOptimizationProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateOptimizationProjectResponse
+   */
+  async updateOptimizationProjectWithOptions(agentSpace: string, projectName: string, request: $_model.UpdateOptimizationProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateOptimizationProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["clientToken"] = request.clientToken;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.config)) {
+      body["config"] = request.config;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateOptimizationProject",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/agentspace/${$dara.URL.percentEncode(agentSpace)}/optimizationprojects/${$dara.URL.percentEncode(projectName)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateOptimizationProjectResponse>(await this.callApi(params, req, runtime), new $_model.UpdateOptimizationProjectResponse({}));
+  }
+
+  /**
+   * Updates an optimization project.
+   * 
+   * @remarks
+   * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+   * 
+   * @param request - UpdateOptimizationProjectRequest
+   * @returns UpdateOptimizationProjectResponse
+   */
+  async updateOptimizationProject(agentSpace: string, projectName: string, request: $_model.UpdateOptimizationProjectRequest): Promise<$_model.UpdateOptimizationProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateOptimizationProjectWithOptions(agentSpace, projectName, request, headers, runtime);
+  }
+
+  /**
    * Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.
    * 
    * @param request - UpdateOptimizeRunRequest
@@ -5502,7 +5811,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the status and type-related configurations of a specified optimization task.
+   * Updates the status and type-specific configurations of a specified optimization task.
    * 
    * @param request - UpdateOptimizeTaskRequest
    * @param headers - map
@@ -5519,6 +5828,10 @@ export default class Client extends OpenApi {
     let body : {[key: string ]: any} = { };
     if (!$dara.isNull(request.config)) {
       body["config"] = request.config;
+    }
+
+    if (!$dara.isNull(request.expectedUpdateTime)) {
+      body["expectedUpdateTime"] = request.expectedUpdateTime;
     }
 
     if (!$dara.isNull(request.status)) {
@@ -5545,7 +5858,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the status and type-related configurations of a specified optimization task.
+   * Updates the status and type-specific configurations of a specified optimization task.
    * 
    * @param request - UpdateOptimizeTaskRequest
    * @returns UpdateOptimizeTaskResponse

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateOptimizeTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The type-related configurations. For ExperienceMining or SkillOptimize, optional prompts support only inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.
+   * The type-specific configurations. Optional prompts for ExperienceMining or SkillOptimize support only inline Markdown. The content is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
    * 
    * @example
    * {"ioVersion":2,"inputs":{"experienceLibrary":{"type":"dataset","dataset":"experiences"},"trajectory":{"type":"sls","project":"my-project","logstore":"agent-trajectory","format":"atif"},"prompt":{"type":"inline","format":"markdown","content":"# Guidance\\nExtract evidence-backed tool contracts."}},"outputs":{"changePlan":{"type":"dataset","dataset":"experience-plans"}},"operators":["tool_contract"],"application":{"mode":"manual"}}
@@ -13,7 +13,15 @@ export class UpdateOptimizeTaskRequest extends $dara.Model {
   config?: { [key: string]: any };
   /**
    * @remarks
-   * The task status. Valid values: Enabled, Disabled.
+   * The original updateTime value returned by the most recent task query. If the version has changed, a 409 OptimizeTaskUpdateConflict error is returned.
+   * 
+   * @example
+   * 2026-12-14T06:00:00.123456Z
+   */
+  expectedUpdateTime?: string;
+  /**
+   * @remarks
+   * Valid values: Enabled, Disabled, and Draft. When a task transitions from Draft to another status, it must pass executable configuration validation. An RSIOptimize task can return to the draft state by submitting Draft and replacing the configuration simultaneously.
    * 
    * @example
    * Disabled
@@ -30,6 +38,7 @@ export class UpdateOptimizeTaskRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       config: 'config',
+      expectedUpdateTime: 'expectedUpdateTime',
       status: 'status',
       clientToken: 'clientToken',
     };
@@ -38,6 +47,7 @@ export class UpdateOptimizeTaskRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       config: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      expectedUpdateTime: 'string',
       status: 'string',
       clientToken: 'string',
     };

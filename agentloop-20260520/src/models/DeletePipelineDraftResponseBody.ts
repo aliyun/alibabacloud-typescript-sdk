@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeletePipelineDraftResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether a record was actually deleted. A value of true indicates that the record was deleted. A value of false indicates that the draft did not exist.
+   * Indicates whether a record was actually deleted. A value of true indicates that the record was deleted. A value of false indicates that the draft did not originally exist.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class DeletePipelineDraftResponseBody extends $dara.Model {
   deleted?: boolean;
   /**
    * @remarks
-   * The request ID used to trace this call.
+   * The request ID used to trace the call.
    * 
    * @example
    * 9ACFB10A-1B2C-4D4E-8F60-0123456789AB

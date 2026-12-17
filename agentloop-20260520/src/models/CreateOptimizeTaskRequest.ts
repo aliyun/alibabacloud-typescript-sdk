@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOptimizeTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The type-specific configurations. For ExperienceMining and SkillOptimize, optional prompts only support inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.
+   * The type-specific configurations. The example shows a draft configuration for RSIOptimize. Optional prompts for SkillOptimize use inline Markdown. The body is saved to inputs.prompt.content and must be non-empty UTF-8 text with a maximum size of 16 KiB.
    * 
    * @example
-   * {"ioVersion":2,"inputs":{"experienceLibrary":{"type":"dataset","dataset":"experiences"},"trajectory":{"type":"sls","project":"my-project","logstore":"agent-trajectory","format":"atif"},"prompt":{"type":"inline","format":"markdown","content":"# Guidance\\nExtract evidence-backed tool contracts."}},"outputs":{"changePlan":{"type":"dataset","dataset":"experience-plans"}},"operators":["tool_contract"],"application":{"mode":"manual"}}
+   * {"ioVersion":2}
    */
   config?: { [key: string]: any };
   /**
@@ -21,7 +21,7 @@ export class CreateOptimizeTaskRequest extends $dara.Model {
   optimizeTaskName?: string;
   /**
    * @remarks
-   * The status of the task. Valid values: Enabled and Disabled.
+   * The initial status of the task. Valid values for persistent status are Enabled, Disabled, and Draft. Default value: Enabled. DryRun performs creation validation as Enabled and skips persistence if the validation succeeds.
    * 
    * @example
    * Enabled
@@ -29,7 +29,7 @@ export class CreateOptimizeTaskRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The type of the optimization task. Valid values: ExperienceMining, SkillOptimize, EfficiencyAnalysis, SOPGeneration, EvalMining, PolicyMining, and AssetMining. The memory store uses the current ContextStore and original Worker, and is not integrated with Mining.
+   * The types of tasks that can be created depend on the task capabilities enabled on the server. Valid types include SkillOptimize, EfficiencyAnalysis, SOPGeneration, EvalMining, PolicyMining, AssetMining, ToolReport, EnvironmentReport, PatternReport, RSIOptimize, IssueGeneration, FixIssue, and PackageRolloutScan. Historical ExperienceMining tasks can still be queried. Memory stores are managed through ContextStore.
    * 
    * @example
    * EfficiencyAnalysis

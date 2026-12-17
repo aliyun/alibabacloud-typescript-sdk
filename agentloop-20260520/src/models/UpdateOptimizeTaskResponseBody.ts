@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateOptimizeTaskResponseBody extends $dara.Model {
   /**
    * @remarks
+   * The version number and update time returned when saving managed backtesting configurations. Idempotent replays return the original receipt from the first save.
+   * 
+   * @example
+   * {"revision":19,"updateTime":"2026-12-15T06:00:00.123456Z"}
+   */
+  extra?: { [key: string]: any };
+  /**
+   * @remarks
    * The request ID.
    * 
    * @example
@@ -13,17 +21,22 @@ export class UpdateOptimizeTaskResponseBody extends $dara.Model {
   requestId?: string;
   static names(): { [key: string]: string } {
     return {
+      extra: 'extra',
       requestId: 'requestId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      extra: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       requestId: 'string',
     };
   }
 
   validate() {
+    if(this.extra) {
+      $dara.Model.validateMap(this.extra);
+    }
     super.validate();
   }
 

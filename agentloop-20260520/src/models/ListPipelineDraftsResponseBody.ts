@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPipelineDraftsResponseBodyDrafts extends $dara.Model {
   /**
    * @remarks
-   * The time when the draft was created. The time is in the UTC RFC 3339 format.
+   * The time when the draft was created. The time is in UTC RFC 3339 format.
    * 
    * @example
    * 2026-12-10T02:00:00Z
@@ -13,7 +13,7 @@ export class ListPipelineDraftsResponseBodyDrafts extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The unique identifier of the draft. For published snapshots, the value is in the published:<pipelineName> format.
+   * The unique identifier of the draft. For published snapshots, the format is published:<pipelineName>.
    * 
    * @example
    * published:my-pipeline
@@ -45,7 +45,7 @@ export class ListPipelineDraftsResponseBodyDrafts extends $dara.Model {
   summary?: any;
   /**
    * @remarks
-   * The time when the draft was last saved. The time is in the UTC RFC 3339 format.
+   * The time when the draft was last saved. The time is in UTC RFC 3339 format.
    * 
    * @example
    * 2026-12-10T02:05:00Z

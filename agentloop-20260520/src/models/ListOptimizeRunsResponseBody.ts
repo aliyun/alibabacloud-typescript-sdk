@@ -21,7 +21,7 @@ export class ListOptimizeRunsResponseBodyOptimizeRuns extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The current execution stage.
+   * The current run stage.
    * 
    * @example
    * attribution
@@ -45,7 +45,7 @@ export class ListOptimizeRunsResponseBodyOptimizeRuns extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.
+   * The run overview and finite state information. Full result references, frozen outputs, and publish receipts are read by calling GetOptimizeRun.
    * 
    * @example
    * {
@@ -91,7 +91,7 @@ export class ListOptimizeRunsResponseBodyOptimizeRuns extends $dara.Model {
   optimizeTaskName?: string;
   /**
    * @remarks
-   * The current execution progress. The fields are defined by the task type.
+   * The current run progress. The fields are defined by the task type.
    * 
    * @example
    * {
@@ -112,7 +112,7 @@ export class ListOptimizeRunsResponseBodyOptimizeRuns extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The execution status.
+   * The run status.
    * 
    * @example
    * Succeeded
@@ -120,7 +120,7 @@ export class ListOptimizeRunsResponseBodyOptimizeRuns extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The number of analyzed trajectories.
+   * The number of analysis trajectories.
    * 
    * @example
    * 100
@@ -222,6 +222,14 @@ export class ListOptimizeRunsResponseBodyOptimizeRuns extends $dara.Model {
 export class ListOptimizeRunsResponseBody extends $dara.Model {
   /**
    * @remarks
+   * The summary content is determined by the task type and is not affected by the filter conditions on the current page. For example, BenchmarkRegression can return the run ID and summary of the most recent valid full backtest.
+   * 
+   * @example
+   * {"latestFullRunId":"or-20261215-0001"}
+   */
+  extra?: { [key: string]: any };
+  /**
+   * @remarks
    * The maximum number of entries per page.
    * 
    * @example
@@ -259,6 +267,7 @@ export class ListOptimizeRunsResponseBody extends $dara.Model {
   totalCount?: number;
   static names(): { [key: string]: string } {
     return {
+      extra: 'extra',
       maxResults: 'maxResults',
       nextToken: 'nextToken',
       optimizeRuns: 'optimizeRuns',
@@ -269,6 +278,7 @@ export class ListOptimizeRunsResponseBody extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      extra: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       maxResults: 'number',
       nextToken: 'string',
       optimizeRuns: { 'type': 'array', 'itemType': ListOptimizeRunsResponseBodyOptimizeRuns },
@@ -278,6 +288,9 @@ export class ListOptimizeRunsResponseBody extends $dara.Model {
   }
 
   validate() {
+    if(this.extra) {
+      $dara.Model.validateMap(this.extra);
+    }
     if(Array.isArray(this.optimizeRuns)) {
       $dara.Model.validateArray(this.optimizeRuns);
     }

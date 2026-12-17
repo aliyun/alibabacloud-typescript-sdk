@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ListOptimizeRunsRequest extends $dara.Model {
   /**
    * @remarks
+   * The available filter keys are determined by the task type. For example, BenchmarkRegression supports runScope, businessStatus, and triggerSource.
+   * 
+   * @example
+   * {"runScope":"full"}
+   */
+  filters?: { [key: string]: string };
+  /**
+   * @remarks
    * The maximum number of entries to return. Default value: 20. Maximum value: 100.
    * 
    * @example
@@ -21,7 +29,7 @@ export class ListOptimizeRunsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The status used to filter results.
+   * Filters the results by status.
    * 
    * @example
    * Succeeded
@@ -45,6 +53,7 @@ export class ListOptimizeRunsRequest extends $dara.Model {
   windowStartTimeEnd?: number;
   static names(): { [key: string]: string } {
     return {
+      filters: 'filters',
       maxResults: 'maxResults',
       nextToken: 'nextToken',
       status: 'status',
@@ -55,6 +64,7 @@ export class ListOptimizeRunsRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      filters: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       maxResults: 'number',
       nextToken: 'string',
       status: 'string',
@@ -64,6 +74,9 @@ export class ListOptimizeRunsRequest extends $dara.Model {
   }
 
   validate() {
+    if(this.filters) {
+      $dara.Model.validateMap(this.filters);
+    }
     super.validate();
   }
 
