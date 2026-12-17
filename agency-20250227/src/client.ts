@@ -212,7 +212,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the customer note list by using paging.
+   * Queries the list of customer notes by using paging.
    * 
    * @param request - CustomerNoteListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -251,7 +251,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the customer note list by using paging.
+   * Queries the list of customer notes by using paging.
    * 
    * @param request - CustomerNoteListRequest
    * @returns CustomerNoteListResponse
@@ -852,7 +852,539 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 外呼-分页查询外呼记录列表
+   * Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.
+   * 
+   * @param request - IntelligenceDetailRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns IntelligenceDetailResponse
+   */
+  async intelligenceDetailWithOptions(request: $_model.IntelligenceDetailRequest, runtime: $dara.RuntimeOptions): Promise<$_model.IntelligenceDetailResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.groupId)) {
+      body["GroupId"] = request.groupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "IntelligenceDetail",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.IntelligenceDetailResponse>(await this.callApi(params, req, runtime), new $_model.IntelligenceDetailResponse({}));
+  }
+
+  /**
+   * Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.
+   * 
+   * @param request - IntelligenceDetailRequest
+   * @returns IntelligenceDetailResponse
+   */
+  async intelligenceDetail(request: $_model.IntelligenceDetailRequest): Promise<$_model.IntelligenceDetailResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.intelligenceDetailWithOptions(request, runtime);
+  }
+
+  /**
+   * Submits batch feedback for intelligence groups.
+   * 
+   * @param request - IntelligenceFeedbackRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns IntelligenceFeedbackResponse
+   */
+  async intelligenceFeedbackWithOptions(request: $_model.IntelligenceFeedbackRequest, runtime: $dara.RuntimeOptions): Promise<$_model.IntelligenceFeedbackResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.feedbackInfo)) {
+      body["FeedbackInfo"] = request.feedbackInfo;
+    }
+
+    if (!$dara.isNull(request.feedbackJson)) {
+      body["FeedbackJson"] = request.feedbackJson;
+    }
+
+    if (!$dara.isNull(request.groupId)) {
+      body["GroupId"] = request.groupId;
+    }
+
+    if (!$dara.isNull(request.opportunityId)) {
+      body["OpportunityId"] = request.opportunityId;
+    }
+
+    if (!$dara.isNull(request.opportunityName)) {
+      body["OpportunityName"] = request.opportunityName;
+    }
+
+    if (!$dara.isNull(request.targetStatus)) {
+      body["TargetStatus"] = request.targetStatus;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "IntelligenceFeedback",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.IntelligenceFeedbackResponse>(await this.callApi(params, req, runtime), new $_model.IntelligenceFeedbackResponse({}));
+  }
+
+  /**
+   * Submits batch feedback for intelligence groups.
+   * 
+   * @param request - IntelligenceFeedbackRequest
+   * @returns IntelligenceFeedbackResponse
+   */
+  async intelligenceFeedback(request: $_model.IntelligenceFeedbackRequest): Promise<$_model.IntelligenceFeedbackResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.intelligenceFeedbackWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the intelligence records grouped by customer.
+   * 
+   * @param tmpReq - IntelligenceListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns IntelligenceListResponse
+   */
+  async intelligenceListWithOptions(tmpReq: $_model.IntelligenceListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.IntelligenceListResponse> {
+    tmpReq.validate();
+    let request = new $_model.IntelligenceListShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.intelligenceStatusList)) {
+      request.intelligenceStatusListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.intelligenceStatusList, "IntelligenceStatusList", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accountName)) {
+      body["AccountName"] = request.accountName;
+    }
+
+    if (!$dara.isNull(request.businessRelationType)) {
+      body["BusinessRelationType"] = request.businessRelationType;
+    }
+
+    if (!$dara.isNull(request.customerName)) {
+      body["CustomerName"] = request.customerName;
+    }
+
+    if (!$dara.isNull(request.employeeAccountName)) {
+      body["EmployeeAccountName"] = request.employeeAccountName;
+    }
+
+    if (!$dara.isNull(request.followDaysMax)) {
+      body["FollowDaysMax"] = request.followDaysMax;
+    }
+
+    if (!$dara.isNull(request.followDaysMin)) {
+      body["FollowDaysMin"] = request.followDaysMin;
+    }
+
+    if (!$dara.isNull(request.gmtCreateEnd)) {
+      body["GmtCreateEnd"] = request.gmtCreateEnd;
+    }
+
+    if (!$dara.isNull(request.gmtCreateStart)) {
+      body["GmtCreateStart"] = request.gmtCreateStart;
+    }
+
+    if (!$dara.isNull(request.intelligenceName)) {
+      body["IntelligenceName"] = request.intelligenceName;
+    }
+
+    if (!$dara.isNull(request.intelligenceStatusListShrink)) {
+      body["IntelligenceStatusList"] = request.intelligenceStatusListShrink;
+    }
+
+    if (!$dara.isNull(request.orderDirection)) {
+      body["OrderDirection"] = request.orderDirection;
+    }
+
+    if (!$dara.isNull(request.orderField)) {
+      body["OrderField"] = request.orderField;
+    }
+
+    if (!$dara.isNull(request.pageNo)) {
+      body["PageNo"] = request.pageNo;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "IntelligenceList",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.IntelligenceListResponse>(await this.callApi(params, req, runtime), new $_model.IntelligenceListResponse({}));
+  }
+
+  /**
+   * Queries the intelligence records grouped by customer.
+   * 
+   * @param request - IntelligenceListRequest
+   * @returns IntelligenceListResponse
+   */
+  async intelligenceList(request: $_model.IntelligenceListRequest): Promise<$_model.IntelligenceListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.intelligenceListWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.
+   * 
+   * @param request - IntelligenceProcessRecordsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns IntelligenceProcessRecordsResponse
+   */
+  async intelligenceProcessRecordsWithOptions(request: $_model.IntelligenceProcessRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.IntelligenceProcessRecordsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.groupId)) {
+      body["GroupId"] = request.groupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "IntelligenceProcessRecords",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.IntelligenceProcessRecordsResponse>(await this.callApi(params, req, runtime), new $_model.IntelligenceProcessRecordsResponse({}));
+  }
+
+  /**
+   * Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.
+   * 
+   * @param request - IntelligenceProcessRecordsRequest
+   * @returns IntelligenceProcessRecordsResponse
+   */
+  async intelligenceProcessRecords(request: $_model.IntelligenceProcessRecordsRequest): Promise<$_model.IntelligenceProcessRecordsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.intelligenceProcessRecordsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the details of a lead based on the lead ID.
+   * 
+   * @param request - LeadsDetailRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns LeadsDetailResponse
+   */
+  async leadsDetailWithOptions(request: $_model.LeadsDetailRequest, runtime: $dara.RuntimeOptions): Promise<$_model.LeadsDetailResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.leadsId)) {
+      body["LeadsId"] = request.leadsId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "LeadsDetail",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.LeadsDetailResponse>(await this.callApi(params, req, runtime), new $_model.LeadsDetailResponse({}));
+  }
+
+  /**
+   * Queries the details of a lead based on the lead ID.
+   * 
+   * @param request - LeadsDetailRequest
+   * @returns LeadsDetailResponse
+   */
+  async leadsDetail(request: $_model.LeadsDetailRequest): Promise<$_model.LeadsDetailResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.leadsDetailWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.
+   * 
+   * @param request - LeadsListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns LeadsListResponse
+   */
+  async leadsListWithOptions(request: $_model.LeadsListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.LeadsListResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.assignedEmpId)) {
+      body["AssignedEmpId"] = request.assignedEmpId;
+    }
+
+    if (!$dara.isNull(request.businessRelationType)) {
+      body["BusinessRelationType"] = request.businessRelationType;
+    }
+
+    if (!$dara.isNull(request.customerName)) {
+      body["CustomerName"] = request.customerName;
+    }
+
+    if (!$dara.isNull(request.gmtCreateEnd)) {
+      body["GmtCreateEnd"] = request.gmtCreateEnd;
+    }
+
+    if (!$dara.isNull(request.gmtCreateStart)) {
+      body["GmtCreateStart"] = request.gmtCreateStart;
+    }
+
+    if (!$dara.isNull(request.gmtProtectionEndEnd)) {
+      body["GmtProtectionEndEnd"] = request.gmtProtectionEndEnd;
+    }
+
+    if (!$dara.isNull(request.gmtProtectionEndStart)) {
+      body["GmtProtectionEndStart"] = request.gmtProtectionEndStart;
+    }
+
+    if (!$dara.isNull(request.leadsName)) {
+      body["LeadsName"] = request.leadsName;
+    }
+
+    if (!$dara.isNull(request.leadsStatus)) {
+      body["LeadsStatus"] = request.leadsStatus;
+    }
+
+    if (!$dara.isNull(request.leadsTag)) {
+      body["LeadsTag"] = request.leadsTag;
+    }
+
+    if (!$dara.isNull(request.orderDirection)) {
+      body["OrderDirection"] = request.orderDirection;
+    }
+
+    if (!$dara.isNull(request.orderField)) {
+      body["OrderField"] = request.orderField;
+    }
+
+    if (!$dara.isNull(request.pageNo)) {
+      body["PageNo"] = request.pageNo;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "LeadsList",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.LeadsListResponse>(await this.callApi(params, req, runtime), new $_model.LeadsListResponse({}));
+  }
+
+  /**
+   * Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.
+   * 
+   * @param request - LeadsListRequest
+   * @returns LeadsListResponse
+   */
+  async leadsList(request: $_model.LeadsListRequest): Promise<$_model.LeadsListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.leadsListWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the feedback records for a lead by lead ID, sorted in descending order by time.
+   * 
+   * @param request - LeadsProcessRecordsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns LeadsProcessRecordsResponse
+   */
+  async leadsProcessRecordsWithOptions(request: $_model.LeadsProcessRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.LeadsProcessRecordsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.leadsId)) {
+      body["LeadsId"] = request.leadsId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "LeadsProcessRecords",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.LeadsProcessRecordsResponse>(await this.callApi(params, req, runtime), new $_model.LeadsProcessRecordsResponse({}));
+  }
+
+  /**
+   * Queries the feedback records for a lead by lead ID, sorted in descending order by time.
+   * 
+   * @param request - LeadsProcessRecordsRequest
+   * @returns LeadsProcessRecordsResponse
+   */
+  async leadsProcessRecords(request: $_model.LeadsProcessRecordsRequest): Promise<$_model.LeadsProcessRecordsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.leadsProcessRecordsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the registration records of a lead customer based on the lead ID.
+   * 
+   * @param request - LeadsReportRecordsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns LeadsReportRecordsResponse
+   */
+  async leadsReportRecordsWithOptions(request: $_model.LeadsReportRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.LeadsReportRecordsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.leadsId)) {
+      body["LeadsId"] = request.leadsId;
+    }
+
+    if (!$dara.isNull(request.pageNo)) {
+      body["PageNo"] = request.pageNo;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "LeadsReportRecords",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.LeadsReportRecordsResponse>(await this.callApi(params, req, runtime), new $_model.LeadsReportRecordsResponse({}));
+  }
+
+  /**
+   * Queries the registration records of a lead customer based on the lead ID.
+   * 
+   * @param request - LeadsReportRecordsRequest
+   * @returns LeadsReportRecordsResponse
+   */
+  async leadsReportRecords(request: $_model.LeadsReportRecordsRequest): Promise<$_model.LeadsReportRecordsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.leadsReportRecordsWithOptions(request, runtime);
+  }
+
+  /**
+   * Submits lead feedback information.
+   * 
+   * @param request - LeadsSubmitFeedbackRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns LeadsSubmitFeedbackResponse
+   */
+  async leadsSubmitFeedbackWithOptions(request: $_model.LeadsSubmitFeedbackRequest, runtime: $dara.RuntimeOptions): Promise<$_model.LeadsSubmitFeedbackResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.feedbackInfo)) {
+      body["FeedbackInfo"] = request.feedbackInfo;
+    }
+
+    if (!$dara.isNull(request.feedbackJson)) {
+      body["FeedbackJson"] = request.feedbackJson;
+    }
+
+    if (!$dara.isNull(request.leadsId)) {
+      body["LeadsId"] = request.leadsId;
+    }
+
+    if (!$dara.isNull(request.leadsStatus)) {
+      body["LeadsStatus"] = request.leadsStatus;
+    }
+
+    if (!$dara.isNull(request.noIntentionReason)) {
+      body["NoIntentionReason"] = request.noIntentionReason;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "LeadsSubmitFeedback",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.LeadsSubmitFeedbackResponse>(await this.callApi(params, req, runtime), new $_model.LeadsSubmitFeedbackResponse({}));
+  }
+
+  /**
+   * Submits lead feedback information.
+   * 
+   * @param request - LeadsSubmitFeedbackRequest
+   * @returns LeadsSubmitFeedbackResponse
+   */
+  async leadsSubmitFeedback(request: $_model.LeadsSubmitFeedbackRequest): Promise<$_model.LeadsSubmitFeedbackResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.leadsSubmitFeedbackWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.
    * 
    * @param request - OutboundQueryRecordListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -937,7 +1469,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 外呼-分页查询外呼记录列表
+   * Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.
    * 
    * @param request - OutboundQueryRecordListRequest
    * @returns OutboundQueryRecordListResponse

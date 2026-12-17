@@ -31,7 +31,7 @@ export class CustomerNoteListResponseBodyDataData extends $dara.Model {
   creatorName?: string;
   /**
    * @remarks
-   * The creation time. Format: yyyy-MM-dd HH:mm:ss.
+   * The time when the note was created. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2026-07-17 12:18:23
@@ -55,7 +55,7 @@ export class CustomerNoteListResponseBodyDataData extends $dara.Model {
   noteId?: number;
   /**
    * @remarks
-   * The note type. Valid value: CUSTOMER.
+   * The note type.
    * 
    * @example
    * CUSTOMER
@@ -167,7 +167,7 @@ export class CustomerNoteListResponseBodyDataPageInfo extends $dara.Model {
 export class CustomerNoteListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial returned by the POP API when the RAM user lacks the required permissions.
+   * The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.
    * 
    * @example
    * {}
@@ -212,7 +212,7 @@ export class CustomerNoteListResponseBodyData extends $dara.Model {
   msg?: string;
   /**
    * @remarks
-   * **[Deprecated]** The pagination information compatible with the legacy fenxiao-service API.
+   * **[Deprecated]** The pagination information compatible with the legacy API.
    */
   pageInfo?: CustomerNoteListResponseBodyDataPageInfo;
   /**
@@ -297,7 +297,7 @@ export class CustomerNoteListResponseBodyData extends $dara.Model {
 export class CustomerNoteListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial returned by the POP API when the RAM user lacks the required permissions.
+   * The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.
    * 
    * @example
    * {}

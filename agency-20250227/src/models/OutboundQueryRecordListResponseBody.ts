@@ -4,95 +4,164 @@ import * as $dara from '@darabonba/typescript';
 
 export class OutboundQueryRecordListResponseBodyDataData extends $dara.Model {
   /**
+   * @remarks
+   * The content of the ASR transcript.
+   * 
    * @example
-   * 客户表示近期有采购意向……
+   * The customer expressed a purchase intention recently..
    */
   asrText?: string;
   /**
+   * @remarks
+   * The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as ["Partner: xxx", "Customer: yyy"].
+   * 
    * @example
-   * ["伙伴：您好，请问是示例科技有限公司吗？","客户：是的，请讲。"]
+   * ["Partner: Hello, is this Example Technology Co., Ltd.?", "Customer: Yes, please go ahead."]
    */
   asrTextShow?: string;
   /**
+   * @remarks
+   * The duration of the call, in seconds.
+   * 
    * @example
    * 340
    */
   callDuration?: number;
   /**
+   * @remarks
+   * The end time of the call. Format: yyyy-MM-dd HH:mm:ss.
+   * 
    * @example
    * 2026-11-18 10:26:10
    */
   callEndTime?: string;
   /**
+   * @remarks
+   * The start time of the call. Format: yyyy-MM-dd HH:mm:ss.
+   * 
    * @example
    * 2026-11-18 10:20:30
    */
   callStartTime?: string;
   /**
+   * @remarks
+   * The call status. Valid values:
+   * - 1: Waiting for answer.
+   * - 2: Connecting.
+   * - 3: Call completed.
+   * - 4: No answer.
+   * - 5: Rejected.
+   * - 6: Call failed.
+   * - 7: Canceled by agent.
+   * 
    * @example
    * 3
    */
   callStatus?: number;
   /**
+   * @remarks
+   * The Chinese name of the call status.
+   * 
    * @example
    * 通话完成
    */
   callStatusName?: string;
   /**
+   * @remarks
+   * The name of the caller.
+   * 
    * @example
-   * 李四
+   * Li Si
    */
   callerName?: string;
   /**
+   * @remarks
+   * The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).
+   * 
    * @example
-   * 张*
+   * Z*
    */
   contactName?: string;
   /**
+   * @remarks
+   * The contact phone number. The phone number is masked by retaining only the last four digits.
+   * 
    * @example
    * ****8000
    */
   contactPhone?: string;
   /**
+   * @remarks
+   * The unique identifier of the CTI call.
+   * 
    * @example
    * cti-20261118-0001
    */
   ctiId?: string;
   /**
+   * @remarks
+   * The name of the customer account. The name is masked by retaining only the last four characters.
+   * 
    * @example
-   * ****有限公司
+   * **** Co., Ltd
    */
   customerAccountName?: string;
   /**
+   * @remarks
+   * The name of the customer.
+   * 
    * @example
-   * 示例科技有限公司
+   * Example Technology Co., Ltd
    */
   customerName?: string;
   /**
+   * @remarks
+   * The UID of the customer. The UID is masked by retaining only the last four digits.
+   * 
    * @example
    * ****7890
    */
   customerUid?: string;
   /**
+   * @remarks
+   * The time when the record was created. Format: yyyy-MM-dd HH:mm:ss.
+   * 
    * @example
    * 2026-11-18 10:20:30
    */
   gmtCreate?: string;
+  /**
+   * @remarks
+   * Indicates whether an ASR transcript is available.
+   */
   hasAsrText?: boolean;
+  /**
+   * @remarks
+   * Indicates whether a recording is available.
+   */
   hasRecording?: boolean;
   /**
+   * @remarks
+   * The name of the lead.
+   * 
    * @example
-   * 云服务器采购意向，数据库升级需求
+   * Cloud server purchase intention, database upgrade requirement
    */
   leadName?: string;
   /**
+   * @remarks
+   * The signed URL for recording playback. The URL is valid for 2 hours.
+   * 
    * @example
    * https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx
    */
   recordingUrl?: string;
   /**
+   * @remarks
+   * The summary of the call.
+   * 
    * @example
-   * 客户有云服务器采购意向，约定下周进一步沟通。
+   * The customer has an intention to purchase cloud servers and agreed to further communicate next week
    */
   summary?: string;
   static names(): { [key: string]: string } {
@@ -156,16 +225,25 @@ export class OutboundQueryRecordListResponseBodyDataData extends $dara.Model {
 
 export class OutboundQueryRecordListResponseBodyDataPageInfo extends $dara.Model {
   /**
+   * @remarks
+   * The current page number.
+   * 
    * @example
    * 1
    */
   page?: number;
   /**
+   * @remarks
+   * The number of entries per page.
+   * 
    * @example
    * 50
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The total number of entries.
+   * 
    * @example
    * 1
    */
@@ -197,48 +275,83 @@ export class OutboundQueryRecordListResponseBodyDataPageInfo extends $dara.Model
 
 export class OutboundQueryRecordListResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+   * 
    * @example
    * {}
    */
   accessDeniedDetail?: string;
   /**
+   * @remarks
+   * The return code. A value of 200 indicates success.
+   * 
    * @example
    * 200
    */
   code?: string;
+  /**
+   * @remarks
+   * The list of outbound call records.
+   */
   data?: OutboundQueryRecordListResponseBodyDataData[];
   /**
+   * @remarks
+   * The HTTP status code used in the response of the POP API.
+   * 
    * @example
    * 200
    */
   httpStatusCode?: number;
   /**
+   * @remarks
+   * The message. This is a compatibility field.
+   * 
    * @example
    * SUCCESS
    */
   message?: string;
   /**
+   * @remarks
+   * The message.
+   * 
    * @example
    * SUCCESS
    */
   msg?: string;
+  /**
+   * @remarks
+   * The pagination information compatible with the legacy fenxiao-service API.
+   */
   pageInfo?: OutboundQueryRecordListResponseBodyDataPageInfo;
   /**
+   * @remarks
+   * The current page number.
+   * 
    * @example
    * 1
    */
   pageNo?: number;
   /**
+   * @remarks
+   * The number of entries per page.
+   * 
    * @example
    * 50
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * A1B2C3D4-0006
    */
   requestId?: string;
   /**
+   * @remarks
+   * The total number of records.
+   * 
    * @example
    * 1
    */
@@ -292,32 +405,54 @@ export class OutboundQueryRecordListResponseBodyData extends $dara.Model {
 
 export class OutboundQueryRecordListResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+   * 
    * @example
    * {}
    */
   accessDeniedDetail?: string;
   /**
+   * @remarks
+   * The return code. A value of 200 indicates success.
+   * 
    * @example
    * 200
    */
   code?: string;
+  /**
+   * @remarks
+   * The paginated result of outbound call records.
+   */
   data?: OutboundQueryRecordListResponseBodyData;
   /**
+   * @remarks
+   * The HTTP status code used in the response of the POP API.
+   * 
    * @example
    * 200
    */
   httpStatusCode?: number;
   /**
+   * @remarks
+   * The message. This is a compatibility field.
+   * 
    * @example
    * SUCCESS
    */
   message?: string;
   /**
+   * @remarks
+   * The message.
+   * 
    * @example
    * SUCCESS
    */
   msg?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * A1B2C3D4-0006
    */
