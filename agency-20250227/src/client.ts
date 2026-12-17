@@ -450,6 +450,226 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the basic details of a customer (basic information block).
+   * 
+   * @param request - GetCustomerBasicDetailRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetCustomerBasicDetailResponse
+   */
+  async getCustomerBasicDetailWithOptions(request: $_model.GetCustomerBasicDetailRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetCustomerBasicDetailResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessRelationType)) {
+      query["BusinessRelationType"] = request.businessRelationType;
+    }
+
+    if (!$dara.isNull(request.customerPk)) {
+      query["CustomerPk"] = request.customerPk;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetCustomerBasicDetail",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetCustomerBasicDetailResponse>(await this.callApi(params, req, runtime), new $_model.GetCustomerBasicDetailResponse({}));
+  }
+
+  /**
+   * Queries the basic details of a customer (basic information block).
+   * 
+   * @param request - GetCustomerBasicDetailRequest
+   * @returns GetCustomerBasicDetailResponse
+   */
+  async getCustomerBasicDetail(request: $_model.GetCustomerBasicDetailRequest): Promise<$_model.GetCustomerBasicDetailResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getCustomerBasicDetailWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the customer invitations for a registration record.
+   * 
+   * @param request - GetCustomerInvitationListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetCustomerInvitationListResponse
+   */
+  async getCustomerInvitationListWithOptions(request: $_model.GetCustomerInvitationListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetCustomerInvitationListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.recordId)) {
+      query["RecordId"] = request.recordId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetCustomerInvitationList",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetCustomerInvitationListResponse>(await this.callApi(params, req, runtime), new $_model.GetCustomerInvitationListResponse({}));
+  }
+
+  /**
+   * Queries the customer invitations for a registration record.
+   * 
+   * @param request - GetCustomerInvitationListRequest
+   * @returns GetCustomerInvitationListResponse
+   */
+  async getCustomerInvitationList(request: $_model.GetCustomerInvitationListRequest): Promise<$_model.GetCustomerInvitationListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getCustomerInvitationListWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paging query to retrieve the customers associated with a partner.
+   * 
+   * @param tmpReq - GetCustomerListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetCustomerListResponse
+   */
+  async getCustomerListWithOptions(tmpReq: $_model.GetCustomerListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetCustomerListResponse> {
+    tmpReq.validate();
+    let request = new $_model.GetCustomerListShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.globalConsumptionTag)) {
+      request.globalConsumptionTagShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.globalConsumptionTag, "GlobalConsumptionTag", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.maasConsumptionTag)) {
+      request.maasConsumptionTagShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.maasConsumptionTag, "MaasConsumptionTag", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.businessRelationType)) {
+      query["BusinessRelationType"] = request.businessRelationType;
+    }
+
+    if (!$dara.isNull(request.cashBalanceMax)) {
+      query["CashBalanceMax"] = request.cashBalanceMax;
+    }
+
+    if (!$dara.isNull(request.cashBalanceMin)) {
+      query["CashBalanceMin"] = request.cashBalanceMin;
+    }
+
+    if (!$dara.isNull(request.customerAccount)) {
+      query["CustomerAccount"] = request.customerAccount;
+    }
+
+    if (!$dara.isNull(request.customerClassification)) {
+      query["CustomerClassification"] = request.customerClassification;
+    }
+
+    if (!$dara.isNull(request.customerPk)) {
+      query["CustomerPk"] = request.customerPk;
+    }
+
+    if (!$dara.isNull(request.customerRebateType)) {
+      query["CustomerRebateType"] = request.customerRebateType;
+    }
+
+    if (!$dara.isNull(request.globalConsumptionTagShrink)) {
+      query["GlobalConsumptionTag"] = request.globalConsumptionTagShrink;
+    }
+
+    if (!$dara.isNull(request.isNewCustomer)) {
+      query["IsNewCustomer"] = request.isNewCustomer;
+    }
+
+    if (!$dara.isNull(request.maasConsumptionTagShrink)) {
+      query["MaasConsumptionTag"] = request.maasConsumptionTagShrink;
+    }
+
+    if (!$dara.isNull(request.maasLibraryType)) {
+      query["MaasLibraryType"] = request.maasLibraryType;
+    }
+
+    if (!$dara.isNull(request.pageNum)) {
+      query["PageNum"] = request.pageNum;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.paymentNotificationStatus)) {
+      query["PaymentNotificationStatus"] = request.paymentNotificationStatus;
+    }
+
+    if (!$dara.isNull(request.pendingInvoiceAmountMax)) {
+      query["PendingInvoiceAmountMax"] = request.pendingInvoiceAmountMax;
+    }
+
+    if (!$dara.isNull(request.pendingInvoiceAmountMin)) {
+      query["PendingInvoiceAmountMin"] = request.pendingInvoiceAmountMin;
+    }
+
+    if (!$dara.isNull(request.planReleaseDateEnd)) {
+      query["PlanReleaseDateEnd"] = request.planReleaseDateEnd;
+    }
+
+    if (!$dara.isNull(request.planReleaseDateStart)) {
+      query["PlanReleaseDateStart"] = request.planReleaseDateStart;
+    }
+
+    if (!$dara.isNull(request.planReleaseReason)) {
+      query["PlanReleaseReason"] = request.planReleaseReason;
+    }
+
+    if (!$dara.isNull(request.realName)) {
+      query["RealName"] = request.realName;
+    }
+
+    if (!$dara.isNull(request.reportType)) {
+      query["ReportType"] = request.reportType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetCustomerList",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetCustomerListResponse>(await this.callApi(params, req, runtime), new $_model.GetCustomerListResponse({}));
+  }
+
+  /**
+   * Performs a paging query to retrieve the customers associated with a partner.
+   * 
+   * @param request - GetCustomerListRequest
+   * @returns GetCustomerListResponse
+   */
+  async getCustomerList(request: $_model.GetCustomerListRequest): Promise<$_model.GetCustomerListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getCustomerListWithOptions(request, runtime);
+  }
+
+  /**
    * Queries partner customer acquisition orders.
    * 
    * @param tmpReq - GetCustomerOrderListRequest
@@ -570,6 +790,104 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries a list of customer registration records by using paging.
+   * 
+   * @param request - GetCustomerReportListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetCustomerReportListResponse
+   */
+  async getCustomerReportListWithOptions(request: $_model.GetCustomerReportListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetCustomerReportListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.applyType)) {
+      query["ApplyType"] = request.applyType;
+    }
+
+    if (!$dara.isNull(request.businessRelationType)) {
+      query["BusinessRelationType"] = request.businessRelationType;
+    }
+
+    if (!$dara.isNull(request.customerAccount)) {
+      query["CustomerAccount"] = request.customerAccount;
+    }
+
+    if (!$dara.isNull(request.customerPk)) {
+      query["CustomerPk"] = request.customerPk;
+    }
+
+    if (!$dara.isNull(request.pageNum)) {
+      query["PageNum"] = request.pageNum;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.reportInvalidTimeEnd)) {
+      query["ReportInvalidTimeEnd"] = request.reportInvalidTimeEnd;
+    }
+
+    if (!$dara.isNull(request.reportInvalidTimeStart)) {
+      query["ReportInvalidTimeStart"] = request.reportInvalidTimeStart;
+    }
+
+    if (!$dara.isNull(request.reportName)) {
+      query["ReportName"] = request.reportName;
+    }
+
+    if (!$dara.isNull(request.reportStatus)) {
+      query["ReportStatus"] = request.reportStatus;
+    }
+
+    if (!$dara.isNull(request.reportTimeEnd)) {
+      query["ReportTimeEnd"] = request.reportTimeEnd;
+    }
+
+    if (!$dara.isNull(request.reportTimeStart)) {
+      query["ReportTimeStart"] = request.reportTimeStart;
+    }
+
+    if (!$dara.isNull(request.sceneType)) {
+      query["SceneType"] = request.sceneType;
+    }
+
+    if (!$dara.isNull(request.submittedByAccount)) {
+      query["SubmittedByAccount"] = request.submittedByAccount;
+    }
+
+    if (!$dara.isNull(request.submittedByName)) {
+      query["SubmittedByName"] = request.submittedByName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetCustomerReportList",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetCustomerReportListResponse>(await this.callApi(params, req, runtime), new $_model.GetCustomerReportListResponse({}));
+  }
+
+  /**
+   * Queries a list of customer registration records by using paging.
+   * 
+   * @param request - GetCustomerReportListRequest
+   * @returns GetCustomerReportListResponse
+   */
+  async getCustomerReportList(request: $_model.GetCustomerReportListRequest): Promise<$_model.GetCustomerReportListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getCustomerReportListWithOptions(request, runtime);
+  }
+
+  /**
    * Downloads the commission details of international partners.
    * 
    * @remarks
@@ -641,6 +959,112 @@ export default class Client extends OpenApi {
   async getIntlCommissionDetailFileList(request: $_model.GetIntlCommissionDetailFileListRequest): Promise<$_model.GetIntlCommissionDetailFileListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getIntlCommissionDetailFileListWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paging query to retrieve the list of released customers for a partner.
+   * 
+   * @param request - GetReleasedCustomerListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetReleasedCustomerListResponse
+   */
+  async getReleasedCustomerListWithOptions(request: $_model.GetReleasedCustomerListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetReleasedCustomerListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.actualReleaseDateEnd)) {
+      query["ActualReleaseDateEnd"] = request.actualReleaseDateEnd;
+    }
+
+    if (!$dara.isNull(request.actualReleaseDateStart)) {
+      query["ActualReleaseDateStart"] = request.actualReleaseDateStart;
+    }
+
+    if (!$dara.isNull(request.actualReleaseReason)) {
+      query["ActualReleaseReason"] = request.actualReleaseReason;
+    }
+
+    if (!$dara.isNull(request.businessRelationType)) {
+      query["BusinessRelationType"] = request.businessRelationType;
+    }
+
+    if (!$dara.isNull(request.cashBalanceMax)) {
+      query["CashBalanceMax"] = request.cashBalanceMax;
+    }
+
+    if (!$dara.isNull(request.cashBalanceMin)) {
+      query["CashBalanceMin"] = request.cashBalanceMin;
+    }
+
+    if (!$dara.isNull(request.customerAccount)) {
+      query["CustomerAccount"] = request.customerAccount;
+    }
+
+    if (!$dara.isNull(request.customerClassification)) {
+      query["CustomerClassification"] = request.customerClassification;
+    }
+
+    if (!$dara.isNull(request.customerPk)) {
+      query["CustomerPk"] = request.customerPk;
+    }
+
+    if (!$dara.isNull(request.customerRebateType)) {
+      query["CustomerRebateType"] = request.customerRebateType;
+    }
+
+    if (!$dara.isNull(request.pageNum)) {
+      query["PageNum"] = request.pageNum;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.paymentNotificationStatus)) {
+      query["PaymentNotificationStatus"] = request.paymentNotificationStatus;
+    }
+
+    if (!$dara.isNull(request.pendingInvoiceAmountMax)) {
+      query["PendingInvoiceAmountMax"] = request.pendingInvoiceAmountMax;
+    }
+
+    if (!$dara.isNull(request.pendingInvoiceAmountMin)) {
+      query["PendingInvoiceAmountMin"] = request.pendingInvoiceAmountMin;
+    }
+
+    if (!$dara.isNull(request.realName)) {
+      query["RealName"] = request.realName;
+    }
+
+    if (!$dara.isNull(request.reportType)) {
+      query["ReportType"] = request.reportType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetReleasedCustomerList",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetReleasedCustomerListResponse>(await this.callApi(params, req, runtime), new $_model.GetReleasedCustomerListResponse({}));
+  }
+
+  /**
+   * Performs a paging query to retrieve the list of released customers for a partner.
+   * 
+   * @param request - GetReleasedCustomerListRequest
+   * @returns GetReleasedCustomerListResponse
+   */
+  async getReleasedCustomerList(request: $_model.GetReleasedCustomerListRequest): Promise<$_model.GetReleasedCustomerListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getReleasedCustomerListWithOptions(request, runtime);
   }
 
   /**
