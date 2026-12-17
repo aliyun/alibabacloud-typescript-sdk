@@ -9,7 +9,7 @@ export class QueryTemplateListRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The response parameters.
+   * The IDs of the templates to query. You can specify up to 10 template IDs at a time. Separate multiple IDs with commas (,).
    * 
    * This parameter is required.
    * 

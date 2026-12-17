@@ -97,7 +97,7 @@ export class QueryMediaWorkflowListResponseBody extends $dara.Model {
   nonExistMediaWorkflowIds?: QueryMediaWorkflowListResponseBodyNonExistMediaWorkflowIds;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 16CD0CDD-457E-420D-1234-8385075A618B

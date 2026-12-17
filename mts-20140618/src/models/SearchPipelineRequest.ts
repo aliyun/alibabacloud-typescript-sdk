@@ -7,7 +7,7 @@ export class SearchPipelineRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * The page number. Default value: **1**.
    * 
    * @example
    * 1
@@ -15,10 +15,11 @@ export class SearchPipelineRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The page size Settings for paging in a paged query.
    * 
-   * *   A maximum of **100** entries can be returned on each page.
-   * *   Default value: **10**.
+   * - Maximum value: **100**.
+   * 
+   * - Default value: **10**.
    * 
    * @example
    * 10
@@ -28,12 +29,15 @@ export class SearchPipelineRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The status of the MPS queues that you want to query. If you leave this parameter empty, all MPS queues are queried.
+   * The status of the MPS queues to search for. If this parameter is left empty, all MPS queues are searched by default. Valid values:
    * 
-   * *   **All**: queries all MPS queues.
-   * *   **Active**: queries the MPS queues that are active.
-   * *   **Paused**: queues the MPS queues that are paused.
-   * *   Default value: **All**.
+   * - **All**: all MPS queues.
+   * 
+   * - **Active**: the MPS queue is enabled.
+   * 
+   * - **Paused**: the MPS queue is paused.
+   * 
+   * - Default value: **All**.
    * 
    * @example
    * Paused

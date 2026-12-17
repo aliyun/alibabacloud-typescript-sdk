@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class QueryTraceExtractJobResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The tracing watermark information.
+   * 
    * @example
    * example water mark
    */
@@ -30,8 +33,15 @@ export class QueryTraceExtractJobResponseBodyData extends $dara.Model {
 }
 
 export class QueryTraceExtractJobResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The returned data.
+   */
   data?: QueryTraceExtractJobResponseBodyData;
   /**
+   * @remarks
+   * The returned message.
+   * 
    * @example
    * ok
    */
@@ -45,6 +55,9 @@ export class QueryTraceExtractJobResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * The status code.
+   * 
    * @example
    * 200
    */

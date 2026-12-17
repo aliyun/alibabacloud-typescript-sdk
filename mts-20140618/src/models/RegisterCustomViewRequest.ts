@@ -5,6 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class RegisterCustomViewRequest extends $dara.Model {
   /**
    * @remarks
+   * The custom type. Valid values:
+   * - landmark: custom landmark.
+   * - object: custom object.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +17,8 @@ export class RegisterCustomViewRequest extends $dara.Model {
   algorithm?: string;
   /**
    * @remarks
+   * The ID of the custom entity.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -21,6 +27,8 @@ export class RegisterCustomViewRequest extends $dara.Model {
   customEntityId?: string;
   /**
    * @remarks
+   * The ID of the custom library.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -28,10 +36,17 @@ export class RegisterCustomViewRequest extends $dara.Model {
    */
   customGroupId?: string;
   /**
-   * @example
-   * http://``127.66.**.**``/image.jpeg
+   * @remarks
+   * The URL of the image.
    */
   imageUrl?: string;
+  /**
+   * @remarks
+   * The custom label text prompt.
+   * 
+   * @example
+   * Little sister to the mobile phone live
+   */
   labelPrompt?: string;
   ownerAccount?: string;
   ownerId?: number;

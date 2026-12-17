@@ -657,12 +657,7 @@ export class QueryAnalysisJobListResponseBody extends $dara.Model {
   nonExistAnalysisJobIds?: QueryAnalysisJobListResponseBodyNonExistAnalysisJobIds;
   /**
    * @remarks
-   * The status of the job. Valid values:
-   * 
-   * *   **Submitted**: The job has been submitted.
-   * *   **Analyzing**: The job is being run.
-   * *   **Success**: The job is successful.
-   * *   **Fail**: The job fails.
+   * The ID of the request.
    * 
    * @example
    * 5CA6E020-4102-4FFF-AA56-5ED7ECD811A1

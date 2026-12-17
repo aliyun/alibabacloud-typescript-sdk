@@ -94,7 +94,7 @@ export class ListFpShotDBResponseBody extends $dara.Model {
   nonExistIds?: ListFpShotDBResponseBodyNonExistIds;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 25818875-5F78-4A13-BEF6-D7393642CA58

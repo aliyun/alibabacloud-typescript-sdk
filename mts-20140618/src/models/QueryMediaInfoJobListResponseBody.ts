@@ -124,6 +124,11 @@ export class QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobProper
   index?: string;
   lang?: string;
   numFrames?: string;
+  /**
+   * @example
+   * aac_he
+   */
+  profile?: string;
   sampleFmt?: string;
   samplerate?: string;
   startTime?: string;
@@ -143,6 +148,7 @@ export class QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobProper
       index: 'Index',
       lang: 'Lang',
       numFrames: 'NumFrames',
+      profile: 'Profile',
       sampleFmt: 'SampleFmt',
       samplerate: 'Samplerate',
       startTime: 'StartTime',
@@ -165,6 +171,7 @@ export class QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobProper
       index: 'string',
       lang: 'string',
       numFrames: 'string',
+      profile: 'string',
       sampleFmt: 'string',
       samplerate: 'string',
       startTime: 'string',
@@ -690,7 +697,7 @@ export class QueryMediaInfoJobListResponseBody extends $dara.Model {
   nonExistMediaInfoJobIds?: QueryMediaInfoJobListResponseBodyNonExistMediaInfoJobIds;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 46A04AA5-B119-41BB-B750-7C5327AC3E7A

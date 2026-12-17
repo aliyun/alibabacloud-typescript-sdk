@@ -4,61 +4,97 @@ import * as $dara from '@darabonba/typescript';
 
 export class QueryCopyrightJobResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The callback URL.
+   * 
    * @example
    * http://callbacktest.com/callback
    */
   callback?: string;
   /**
+   * @remarks
+   * The creation time.
+   * 
    * @example
    * 1627357322
    */
   gmtCreate?: number;
   /**
+   * @remarks
+   * The update time.
+   * 
    * @example
    * 1627357328
    */
   gmtModified?: number;
   /**
+   * @remarks
+   * The input video for watermarking.
+   * 
    * @example
    * {"Bucket":"ivison-test","Location":"oss-cn-shanghai","Object":"gambling.mp4"}
    */
   input?: string;
   /**
+   * @remarks
+   * The job ID.
+   * 
    * @example
    * bfb786c639894f4d80648792021e****
    */
   jobId?: string;
   /**
+   * @remarks
+   * The watermark level.
+   * 
    * @example
    * 2
    */
   level?: number;
   /**
+   * @remarks
+   * The watermark information.
+   * 
    * @example
-   * 平头哥半导体(上海)
+   * T-Head Semiconductor(Shanghai)
    */
   message?: string;
   /**
+   * @remarks
+   * The output video with the watermark.
+   * 
    * @example
    * {"Bucket":"ivison-test","Location":"oss-cn-shanghai","Object":"out.mp4"}
    */
   output?: string;
   /**
+   * @remarks
+   * The task result.
+   * 
    * @example
    * {"Code":"success","Message":"ok"}
    */
   result?: string;
   /**
+   * @remarks
+   * The status.
+   * 
    * @example
    * success
    */
   status?: string;
   /**
+   * @remarks
+   * The user data.
+   * 
    * @example
    * 123
    */
   userData?: string;
   /**
+   * @remarks
+   * The user ID.
+   * 
    * @example
    * 1346693***
    */
@@ -107,8 +143,15 @@ export class QueryCopyrightJobResponseBodyData extends $dara.Model {
 }
 
 export class QueryCopyrightJobResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The response data.
+   */
   data?: QueryCopyrightJobResponseBodyData[];
   /**
+   * @remarks
+   * The response message.
+   * 
    * @example
    * ok
    */
@@ -122,6 +165,9 @@ export class QueryCopyrightJobResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * The status code.
+   * 
    * @example
    * 200
    */

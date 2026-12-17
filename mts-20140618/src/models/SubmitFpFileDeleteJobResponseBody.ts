@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitFpFileDeleteJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The job ID.
+   * The ID of the DNA file deletion job.
    * 
    * @example
    * 39f8e0bc005e4f309379701645f4****
@@ -13,7 +13,7 @@ export class SubmitFpFileDeleteJobResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * D127C68E-F1A1-4CE5-A874-8FF724881A12

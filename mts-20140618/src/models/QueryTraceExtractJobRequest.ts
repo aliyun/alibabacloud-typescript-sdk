@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTraceExtractJobRequest extends $dara.Model {
   /**
    * @remarks
+   * The job ID. You can obtain this ID from the response parameters of the API operation that submits a tracing watermark extraction job.
+   * 
    * This parameter is required.
    * 
    * @example

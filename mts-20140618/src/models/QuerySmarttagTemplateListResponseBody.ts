@@ -93,7 +93,7 @@ export class QuerySmarttagTemplateListResponseBodyTemplates extends $dara.Model 
 export class QuerySmarttagTemplateListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 5210DBB0-E327-4D45-ADBC-0B83C8796E26

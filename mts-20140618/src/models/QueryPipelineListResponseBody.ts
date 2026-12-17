@@ -173,7 +173,7 @@ export class QueryPipelineListResponseBody extends $dara.Model {
   pipelineList?: QueryPipelineListResponseBodyPipelineList;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1C538EAA-ACAF-5AD8-B091-A72C63007149

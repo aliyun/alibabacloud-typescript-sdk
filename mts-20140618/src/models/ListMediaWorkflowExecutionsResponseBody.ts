@@ -245,7 +245,7 @@ export class ListMediaWorkflowExecutionsResponseBody extends $dara.Model {
   mediaWorkflowExecutionList?: ListMediaWorkflowExecutionsResponseBodyMediaWorkflowExecutionList;
   /**
    * @remarks
-   * The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.
+   * The token used to return the next page.
    * 
    * @example
    * 39f8e0bc005e4f309379701645f4****
@@ -253,7 +253,7 @@ export class ListMediaWorkflowExecutionsResponseBody extends $dara.Model {
   nextPageToken?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * D1D5C080-8E2F-5030-8AB4-13092F17631B

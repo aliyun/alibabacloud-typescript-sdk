@@ -948,7 +948,7 @@ export class QueryMediaListResponseBody extends $dara.Model {
   nonExistMediaIds?: QueryMediaListResponseBodyNonExistMediaIds;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 283DC68C-146F-4489-A2A1-2F88F1472A56

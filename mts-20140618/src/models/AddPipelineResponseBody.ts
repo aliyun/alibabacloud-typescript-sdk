@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddPipelineResponseBodyPipelineNotifyConfig extends $dara.Model {
   /**
    * @remarks
-   * The tag string.
+   * The MSMQ label.
    * 
    * @example
    * mts-test
@@ -13,7 +13,7 @@ export class AddPipelineResponseBodyPipelineNotifyConfig extends $dara.Model {
   mqTag?: string;
   /**
    * @remarks
-   * The queue of messages that are received.
+   * The MSMQ topic.
    * 
    * @example
    * example1
@@ -76,17 +76,17 @@ export class AddPipelineResponseBodyPipeline extends $dara.Model {
    * The name of the MPS queue.
    * 
    * @example
-   * Media Fingerprint
+   * Video DNA
    */
   name?: string;
   /**
    * @remarks
-   * The MNS configuration.
+   * The MNS notification configuration.
    */
   notifyConfig?: AddPipelineResponseBodyPipelineNotifyConfig;
   /**
    * @remarks
-   * The quota that is allocated to the MPS queue.
+   * The quota allocation of the MPS queue.
    * 
    * @example
    * 10
@@ -118,10 +118,10 @@ export class AddPipelineResponseBodyPipeline extends $dara.Model {
   speedLevel?: number;
   /**
    * @remarks
-   * The state of the MPS queue.
+   * The status of the MPS queue. Valid values:
    * 
-   * *   Active: The MPS queue is active. The jobs in the MPS queue are scheduled and transcoded by MPS.
-   * *   Paused: The MPS queue is paused. Jobs in the MPS queue are no longer scheduled for transcoding by MPS. All of the jobs in the MPS queue remain in the Submitted state. Jobs that are being transcoded are not affected.
+   * - Active: Jobs in the MPS queue are scheduled and executed by ApsaraVideo Media Processing.
+   * - Paused: The MPS queue is paused. Jobs are no longer scheduled and executed by ApsaraVideo Media Processing. All jobs in the MPS queue remain in the submitted state. Jobs that are already being transcoded continue to be transcoded and are not affected.
    * 
    * @example
    * Active
@@ -173,7 +173,7 @@ export class AddPipelineResponseBody extends $dara.Model {
   pipeline?: AddPipelineResponseBodyPipeline;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * CFEA608A-5A1C-4C83-A54B-6197BC250D23

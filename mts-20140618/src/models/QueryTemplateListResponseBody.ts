@@ -541,7 +541,7 @@ export class QueryTemplateListResponseBody extends $dara.Model {
   nonExistTids?: QueryTemplateListResponseBodyNonExistTids;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * BC860F04-778A-472F-AB39-E1BF329C1EA8

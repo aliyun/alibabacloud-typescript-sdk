@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class QueryFpShotJobListRequest extends $dara.Model {
   /**
    * @remarks
-   * The end of the time range within which the jobs to be queried were created. 
+   * The latest job creation time.
    * 
-   * *   Specify the time in the ISO 8601 standard in the
-   * *   YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.
+   * - The time must be in UTC and conform to the ISO 8601 standard.
+   * - Format: YYYY-MM-DDThh:mm:ssZ.
    * 
    * @example
    * 2022-02-14T02:16:07Z
@@ -16,7 +16,7 @@ export class QueryFpShotJobListRequest extends $dara.Model {
   endOfJobCreatedTimeRange?: string;
   /**
    * @remarks
-   * The ID of the media fingerprint analysis job that you want to query. To view the job ID, log on to the [ApsaraVideo Media Processing (MPS) console](https://mps.console.aliyun.com/overview), click **Tasks** in the left-side navigation pane, and then click the **Video DNA** tab on the Tasks page. You can query up to 10 media fingerprint analysis jobs at a time. Separate multiple job IDs with commas (,).
+   * The list of DNA job IDs to query. We recommend that you query up to 10 job IDs at a time. Separate multiple job IDs with commas (,).
    * 
    * @example
    * 88c6ca184c0e47098a5b665e2a12****
@@ -24,10 +24,10 @@ export class QueryFpShotJobListRequest extends $dara.Model {
   jobIds?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page. 
+   * The maximum number of entries to return per page.
    * 
-   * *   Default value: **10**.
-   * *   Valid values: **1 to 100**.
+   * - Default value: 10.
+   * - Valid values: 1 to 30.
    * 
    * @example
    * 10
@@ -35,7 +35,7 @@ export class QueryFpShotJobListRequest extends $dara.Model {
   maximumPageSize?: number;
   /**
    * @remarks
-   * The token that is used to retrieve the next page of the query results. You do not need to specify this parameter in the first request. The response to the first request contains this parameter, which you add to the next request.
+   * The token for the next page. You do not need to specify this parameter in the first request. The service returns this token, and you can use it in the second request.
    * 
    * @example
    * 16f01ad6175e4230ac42bb5182cd****
@@ -45,7 +45,7 @@ export class QueryFpShotJobListRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the MPS queue. To view the ID of the MPS queue, log on to the [MPS console](https://mps.console.aliyun.com/overview) and choose **Global Settings** > **Pipelines** in the left-side navigation pane.
+   * The ID of the MPS queue. You can obtain the ID by choosing **Global Settings** > **MPS Queues and Callbacks** in the [**ApsaraVideo Media Processing console**](https://mps.console.aliyun.com/overview).
    * 
    * @example
    * b11c171cced04565b1f38f1ecc39****
@@ -55,10 +55,10 @@ export class QueryFpShotJobListRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The beginning of the time range within which the jobs to be queried were created. 
+   * The earliest job creation time.
    * 
-   * *   Specify the time in the ISO 8601 standard in the
-   * *   YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.
+   * - The time must be in UTC and conform to the ISO 8601 standard.
+   * - Format: YYYY-MM-DDThh:mm:ssZ.
    * 
    * @example
    * 2021-12-22T03:48:05Z
@@ -66,13 +66,12 @@ export class QueryFpShotJobListRequest extends $dara.Model {
   startOfJobCreatedTimeRange?: string;
   /**
    * @remarks
-   * The status of the jobs to be queried. Valid values:
-   * 
-   * *   **All**: all jobs.
-   * *   **Queuing**: the jobs that are being queued.
-   * *   **Analysing**: the jobs that are in progress.
-   * *   **Fail**: failed jobs.
-   * *   **Success**: successful jobs.
+   * The status of the jobs to query. Valid values:
+   * - All: all jobs
+   * - Queuing: queuing
+   * - Analysing: analyzing
+   * - Fail: failed
+   * - Success: successful
    * 
    * @example
    * All

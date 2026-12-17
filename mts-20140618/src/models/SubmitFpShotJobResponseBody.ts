@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitFpShotJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the media fingerprint analysis job. We recommend that you keep this ID for subsequent operation calls.
+   * The ID of the video fingerprinting job. Save this ID for subsequent calls to other related operations.
    * 
    * @example
    * 2a0697e35a7342859f733a9190c4****
@@ -13,7 +13,7 @@ export class SubmitFpShotJobResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 25818875-5F78-4A13-BEF6-D7393642CA58

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddMediaWorkflowResponseBodyMediaWorkflow extends $dara.Model {
   /**
    * @remarks
-   * The time when the media workflow was created.
+   * The creation time. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 016-04-01T05:29:37Z
@@ -13,7 +13,7 @@ export class AddMediaWorkflowResponseBodyMediaWorkflow extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * The ID of the media workflow. We recommend that you keep this ID for later operations on this workflow.
+   * The ID of the media workflow. We recommend that you save this ID for subsequent operations on the workflow.
    * 
    * @example
    * e00732b977da427d9177a4deb1aa****
@@ -29,7 +29,7 @@ export class AddMediaWorkflowResponseBodyMediaWorkflow extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The state of the media workflow. By default, the created workflow is in the **Active** state.
+   * The state of the media workflow. A newly created workflow is in the **Active** state by default.
    * 
    * @example
    * Active
@@ -37,18 +37,16 @@ export class AddMediaWorkflowResponseBodyMediaWorkflow extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The topology of the media workflow. The value is a JSON object that contains the activities and activity dependencies.
-   * 
-   * @example
-   * {mediaworkflow","State":"Active","Topology":"{\\"Activities\\":{\\"Act-Start\\":{\\"Parameters\\":{\\"PipelineId\\":\\"130266f58161436a80bf07cb12c8****\\",\\"InputFile\\":\\"{\\\\\\"Bucket\\\\\\": \\\\\\"example-bucket-****\\\\\\",\\\\\\"Location\\\\\\": \\\\\\"cn-shanghai\\\\\\"}\\"},\\"Type\\":\\"Start\\"},\\"Act-Report\\":{\\"Parameters\\":{},\\"Type\\":\\"Report\\"},\\"Act-Transcode-M3U8\\":{\\"Parameters\\":{\\"Outputs\\":\\"[{\\\\\\"Object\\\\\\":\\\\\\"transcode/{ObjectPrefix}{FileName}\\\\\\",\\\\\\"TemplateId\\\\\\": \\\\\\"957d1719ee85ed6527b90cf62726****\\\\\\"}]\\",\\"OutputBucket\\":\\"example-bucket-****\\",\\"OutputLocation\\":\\"cn-shanghai\\"},\\"Type\\":\\"Transcode\\"}},\\"Dependencies\\":{\\"Act-Start\\":[\\"Act-Transcode-M3U8\\"],\\"Act-Report\\":[],\\"Act-Transcode-M3U8\\":[\\"Act-Report\\"]}}","MediaWorkflowId":"93ab850b4f6f44eab54b6e91d24d****"}]},"RequestId":"16CD0CDD-457E-420D-9755-8385075A1234"}
+   * The topology of the media workflow. The value is a JSON object that includes the activity list and activity dependencies.
    */
   topology?: string;
   /**
    * @remarks
-   * The triggering mode of the media workflow. Valid values:
+   * The trigger mode. Valid values:
    * 
-   * *   **OssAutoTrigger**: The media workflow is automatically triggered.
-   * *   **NotInAuto**: The media workflow is not automatically triggered.
+   * - **OssAutoTrigger**: automatically triggered.
+   * 
+   * - **NotInAuto**: not automatically triggered.
    * 
    * @example
    * OssAutoTrigger
@@ -88,7 +86,7 @@ export class AddMediaWorkflowResponseBodyMediaWorkflow extends $dara.Model {
 export class AddMediaWorkflowResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the media workflow.
+   * The detailed information of the media workflow.
    */
   mediaWorkflow?: AddMediaWorkflowResponseBodyMediaWorkflow;
   /**

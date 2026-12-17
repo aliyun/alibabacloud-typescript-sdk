@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class QueryMediaCensorJobListRequest extends $dara.Model {
   /**
    * @remarks
-   * The end of the time range within which the jobs to be queried were created.
+   * The latest time when the job was created.
    * 
-   * *   Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
-   * *   The time must be in UTC.
+   * - Specify the time in the ISO 8601 standard. The time must be in UTC.
+   * - Format: YYYY-MM-DDThh:mm:ssZ.
    * 
    * @example
    * 2022-02-14T02:16:07Z
@@ -16,7 +16,7 @@ export class QueryMediaCensorJobListRequest extends $dara.Model {
   endOfJobCreatedTimeRange?: string;
   /**
    * @remarks
-   * The ID of the content moderation job. You can call the [SubmitMediaCensorJob](https://help.aliyun.com/document_detail/91779.html) operation to query the ID of the content moderation job. Separate multiple IDs with commas (,).
+   * The IDs of the content moderation jobs. You can obtain the IDs from the response parameters of the [Submit content moderation jobs](https://help.aliyun.com/document_detail/91779.html) operation. Separate multiple IDs with commas (,).
    * 
    * @example
    * fa9c34be3bcf42919ac4d1775239****,78dc866518b843259669df58ed30****
@@ -24,10 +24,10 @@ export class QueryMediaCensorJobListRequest extends $dara.Model {
   jobIds?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page.
+   * The maximum number of entries to return per page.
    * 
-   * *   Default value: **30**.
-   * *   Valid values: **1 to 300**.
+   * - Default value: **30**.
+   * - Valid values: **1 to 300**.
    * 
    * @example
    * 20
@@ -35,7 +35,7 @@ export class QueryMediaCensorJobListRequest extends $dara.Model {
   maximumPageSize?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.
+   * The token used to retrieve the next page. Leave this parameter empty for the first request. The token is returned after the first query.
    * 
    * @example
    * 79aff3eee82242e092899db5f669****
@@ -45,7 +45,7 @@ export class QueryMediaCensorJobListRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the ApsaraVideo Media Processing (MPS) queue that is used to run the job. To obtain the ID of the MPS queue, perform the following steps: Log on to the [**MPS console**](https://mps.console.aliyun.com/overview). In the left-side navigation pane, choose **Global Settings** > **Pipelines**.
+   * The ID of the MPS queue. You can obtain the ID by choosing **Global Settings** > **MPS Queues and Callbacks** in the [**ApsaraVideo Media Processing console**](https://mps.console.aliyun.com/overview).
    * 
    * @example
    * c5b30b7c0d0e4a0abde1d5f9e751****
@@ -55,10 +55,10 @@ export class QueryMediaCensorJobListRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The beginning of the time range within which the jobs to be queried were created.
+   * The earliest time when the job was created.
    * 
-   * *   Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
-   * *   The time must be in UTC.
+   * - Specify the time in the ISO 8601 standard. The time must be in UTC.
+   * - Format: YYYY-MM-DDThh:mm:ssZ.
    * 
    * @example
    * 2021-12-22T03:48:05Z
@@ -66,13 +66,17 @@ export class QueryMediaCensorJobListRequest extends $dara.Model {
   startOfJobCreatedTimeRange?: string;
   /**
    * @remarks
-   * The status of the jobs to be queried. Valid values:
+   * The status of the jobs to query. Valid values:
    * 
-   * *   **All**: all jobs.
-   * *   **Queuing**: the jobs that are being queued.
-   * *   **Analysing**: the jobs that are in progress.
-   * *   **Fail**: failed jobs.
-   * *   **Success**: successful jobs.
+   * - **All**: All statuses.
+   * 
+   * - **Queuing**: Queuing.
+   * 
+   * - **Analysing**: Analyzing.
+   * 
+   * - **Fail**: Failed.
+   * 
+   * - **Success**: Succeeded.
    * 
    * @example
    * All

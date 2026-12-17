@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySmarttagJobRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the smart tag job to query. You can obtain the ID from the response parameters of the [Submit a smart tag job](https://help.aliyun.com/document_detail/163486.html) operation.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -14,6 +16,13 @@ export class QuerySmarttagJobRequest extends $dara.Model {
   ownerAccount?: string;
   ownerId?: number;
   /**
+   * @remarks
+   * The additional request parameters, represented as a JSON string. Example: `{"labelResultType":"auto"}`. The labelResultType parameter is of the String type. Valid values:
+   * 
+   * - **auto**: machine tagging results.
+   * 
+   * - **hmi**: human-machine collaboration results.
+   * 
    * @example
    * {"labelResultType":"auto"}
    */

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMediaWorkflowTriggerModeResponseBodyMediaWorkflow extends $dara.Model {
   /**
    * @remarks
-   * The time when the media workflow was created.
+   * The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2016-04-01T05:29:37Z
@@ -31,8 +31,9 @@ export class UpdateMediaWorkflowTriggerModeResponseBodyMediaWorkflow extends $da
    * @remarks
    * The status of the media workflow. Valid values:
    * 
-   * *   **Inactive**: The media workflow is disabled.
-   * *   **Active**: The media workflow is enabled.
+   * - **Inactive**: Disabled.
+   * 
+   * - **Active**: Enabled.
    * 
    * @example
    * Inactive
@@ -43,15 +44,16 @@ export class UpdateMediaWorkflowTriggerModeResponseBodyMediaWorkflow extends $da
    * The topology of the media workflow.
    * 
    * @example
-   * {mediaworkflow","State":"Active","Topology":"{\\"Activities\\":{\\"Act-Start\\":{\\"Parameters\\":{\\"PipelineId\\":\\"130266f58161436a80bf07cb12c8****\\",\\"InputFile\\":\\"{\\\\\\"Bucket\\\\\\": \\\\\\"example-bucket-****\\\\\\",\\\\\\"Location\\\\\\": \\\\\\"cn-shanghai\\\\\\"}\\"},\\"Type\\":\\"Start\\"},\\"Act-Report\\":{\\"Parameters\\":{},\\"Type\\":\\"Report\\"},\\"Act-Transcode-M3U8\\":{\\"Parameters\\":{\\"Outputs\\":\\"[{\\\\\\"Object\\\\\\":\\\\\\"transcode/{ObjectPrefix}{FileName}\\\\\\",\\\\\\"TemplateId\\\\\\": \\\\\\"957d1719ee85ed6527b90cf62726****\\\\\\"}]\\",\\"OutputBucket\\":\\"example-bucket-****\\",\\"OutputLocation\\":\\"cn-shanghai\\"},\\"Type\\":\\"Transcode\\"}},\\"Dependencies\\":{\\"Act-Start\\":[\\"Act-Transcode-M3U8\\"],\\"Act-Report\\":[],\\"Act-Transcode-M3U8\\":[\\"Act-Report\\"]}}","MediaWorkflowId":"93ab850b4f6f44eab54b6e91d24d****"}]},"RequestId":"16CD0CDD-457E-420D-9755-8385075A1234"}
+   * {mediaworkflow","State":"Active","Topology":"{\"Activities\":{\"Act-Start\":{\"Parameters\":{\"PipelineId\":\"130266f58161436a80bf07cb12c8****\",\"InputFile\":\"{\\\"Bucket\\\": \\\"example-bucket-****\\\",\\\"Location\\\": \\\"cn-shanghai\\\"}\"},\"Type\":\"Start\"},\"Act-Report\":{\"Parameters\":{},\"Type\":\"Report\"},\"Act-Transcode-M3U8\":{\"Parameters\":{\"Outputs\":\"[{\\\"Object\\\":\\\"transcode/{ObjectPrefix}{FileName}\\\",\\\"TemplateId\\\": \\\"957d1719ee85ed6527b90cf62726****\\\"}]\",\"OutputBucket\":\"example-bucket-****\",\"OutputLocation\":\"cn-shanghai\"},\"Type\":\"Transcode\"}},\"Dependencies\":{\"Act-Start\":[\"Act-Transcode-M3U8\"],\"Act-Report\":[],\"Act-Transcode-M3U8\":[\"Act-Report\"]}}","MediaWorkflowId":"93ab850b4f6f44eab54b6e91d24d****"}]},"RequestId":"16CD0CDD-457E-420D-9755-8385075A1234"}
    */
   topology?: string;
   /**
    * @remarks
-   * The trigger mode of the media workflow. Valid values:
+   * The trigger mode. Valid values:
    * 
-   * *   **OssAutoTrigger**: The media workflow is automatically triggered.
-   * *   **NotInAuto**: The media workflow is not automatically triggered.
+   * - **OssAutoTrigger**: Automatically triggered.
+   * 
+   * - **NotInAuto**: Not automatically triggered.
    * 
    * @example
    * NotInAuto
@@ -91,12 +93,12 @@ export class UpdateMediaWorkflowTriggerModeResponseBodyMediaWorkflow extends $da
 export class UpdateMediaWorkflowTriggerModeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the media workflow.
+   * The detailed information about the media workflow.
    */
   mediaWorkflow?: UpdateMediaWorkflowTriggerModeResponseBodyMediaWorkflow;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 16CD0CDD-457E-420D-9755-8385075A1234

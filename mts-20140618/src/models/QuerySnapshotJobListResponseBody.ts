@@ -382,7 +382,7 @@ export class QuerySnapshotJobListResponseBodySnapshotJobList extends $dara.Model
 export class QuerySnapshotJobListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The OSS object that is used as the input file.
+   * The token for the next page, which is a 32-character UUID. This parameter is returned and updated for each query when the query results exceed one page.
    * 
    * @example
    * b11c171cced04565b1f38f1ecc39****
@@ -391,7 +391,7 @@ export class QuerySnapshotJobListResponseBody extends $dara.Model {
   nonExistSnapshotJobIds?: QuerySnapshotJobListResponseBodyNonExistSnapshotJobIds;
   /**
    * @remarks
-   * The ID of the snapshot job.
+   * The request ID.
    * 
    * @example
    * 34BCAB31-2833-43A7-9FBD-B34302AB23EQ

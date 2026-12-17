@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class QueryCopyrightExtractJobResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The copyright watermark information.
+   * 
    * @example
    * example water mark
    */
@@ -30,8 +33,15 @@ export class QueryCopyrightExtractJobResponseBodyData extends $dara.Model {
 }
 
 export class QueryCopyrightExtractJobResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The response data.
+   */
   data?: QueryCopyrightExtractJobResponseBodyData;
   /**
+   * @remarks
+   * The response message.
+   * 
    * @example
    * ok
    */
@@ -45,6 +55,9 @@ export class QueryCopyrightExtractJobResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * The status code.
+   * 
    * @example
    * 200
    */

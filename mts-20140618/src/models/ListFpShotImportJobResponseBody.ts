@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Model {
   /**
    * @remarks
-   * The error code returned when the job fails.
+   * The error code of the import job.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Mo
   code?: string;
   /**
    * @remarks
-   * The time when the job was created.
+   * The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2020-06-30T00:33:18Z
@@ -21,7 +21,7 @@ export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Mo
   createTime?: string;
   /**
    * @remarks
-   * The time when the job was completed.
+   * The time when the job was completed. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2020-06-30T00:34:02Z
@@ -29,7 +29,7 @@ export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Mo
   finishTime?: string;
   /**
    * @remarks
-   * The ID of the text fingerprint library.
+   * The ID of the fingerprint library.
    * 
    * @example
    * 2288c6ca184c0e47098a5b665e2a12****
@@ -37,7 +37,7 @@ export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Mo
   fpDBId?: string;
   /**
    * @remarks
-   * The import configuration.
+   * The import configurations.
    * 
    * @example
    * ""
@@ -45,7 +45,7 @@ export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Mo
   fpImportConfig?: string;
   /**
    * @remarks
-   * The job ID.
+   * The ID of the import job.
    * 
    * @example
    * 25bacf2824614bcf9273dc0744db****
@@ -56,12 +56,12 @@ export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Mo
    * The input file.
    * 
    * @example
-   * {\\"Bucket\\":\\"mts-example****\\",\\"Location\\":\\"oss-cn-shanghai\\",\\"Object\\":\\"test-0828/video/test.mp4\\"}
+   * {\"Bucket\":\"mts-example****\",\"Location\":\"oss-cn-shanghai\",\"Object\":\"test-0828/video/test.mp4\"}
    */
   input?: string;
   /**
    * @remarks
-   * The error message returned when the job fails.
+   * The error message of the import job.
    * 
    * @example
    * Success
@@ -69,7 +69,7 @@ export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Mo
   message?: string;
   /**
    * @remarks
-   * The ID of the ApsaraVideo Media Processing (MPS) queue to which the job is submitted.
+   * The ID of the MPS queue.
    * 
    * @example
    * ebb51ee30f0b49aba959823fa991****
@@ -77,7 +77,7 @@ export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Mo
   pipelineId?: string;
   /**
    * @remarks
-   * The processing information of the job.
+   * The processing message of the import job.
    * 
    * @example
    * http://testbucket.oss-cn-shanghai.aliyuncs.com/932ajjw***32ssoj_importResult.txt
@@ -85,11 +85,13 @@ export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Mo
   processMessage?: string;
   /**
    * @remarks
-   * The status of the job. Valid values:
+   * The status of the import job. Valid values:
    * 
-   * *   Processing: The job is in progress.
-   * *   Fail: The job fails.
-   * *   Success: The job is successful.
+   * - Processing: The job is being processed.
+   * 
+   * - Fail: The job failed.
+   * 
+   * - Success: The job succeeded.
    * 
    * @example
    * Success
@@ -97,7 +99,7 @@ export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Mo
   status?: string;
   /**
    * @remarks
-   * The user-defined data.
+   * The custom user data.
    * 
    * @example
    * 001
@@ -149,17 +151,17 @@ export class ListFpShotImportJobResponseBodyFpShotImportJobList extends $dara.Mo
 export class ListFpShotImportJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The jobs of importing text files to a text fingerprint library.
+   * The text fingerprint import jobs.
    */
   fpShotImportJobList?: ListFpShotImportJobResponseBodyFpShotImportJobList[];
   /**
    * @remarks
-   * The job IDs that do not exist. This parameter is not returned if all specified job IDs exist.
+   * The list of non-existent job IDs. This parameter is not returned if no data is found.
    */
   nonExistIds?: string[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 25818875-5F78-4A13-BEF6-D7393642CA58

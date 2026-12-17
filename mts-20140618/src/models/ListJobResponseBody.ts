@@ -1834,7 +1834,7 @@ export class ListJobResponseBody extends $dara.Model {
   jobList?: ListJobResponseBodyJobList;
   /**
    * @remarks
-   * The pagination token. It can be used in the next request to retrieve a new page of results.
+   * The token for the next page. Record this token and pass it in the next request.
    * 
    * @example
    * 16f01ad6175e4230ac42bb5182cd****

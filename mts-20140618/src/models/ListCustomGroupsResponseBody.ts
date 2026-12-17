@@ -60,21 +60,33 @@ export class ListCustomGroupsResponseBodyCustomGroups extends $dara.Model {
 export class ListCustomGroupsResponseBody extends $dara.Model {
   customGroups?: ListCustomGroupsResponseBodyCustomGroups;
   /**
+   * @remarks
+   * The page number.
+   * 
    * @example
    * 1
    */
   pageNumber?: number;
   /**
+   * @remarks
+   * The number of entries per page.
+   * 
    * @example
    * 10
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The unique request ID.
+   * 
    * @example
    * 580e8ce3-3b80-44c5-9f3f-36ac3cc5bdd5
    */
   requestId?: string;
   /**
+   * @remarks
+   * The total number of entries.
+   * 
    * @example
    * 1
    */

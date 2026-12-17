@@ -5,6 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListCustomEntitiesRequest extends $dara.Model {
   /**
    * @remarks
+   * The custom type. Valid values:
+   * 
+   * - landmark: Custom landmark.
+   * 
+   * - object: Custom object.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +19,8 @@ export class ListCustomEntitiesRequest extends $dara.Model {
   algorithm?: string;
   /**
    * @remarks
+   * The ID of the custom library.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -23,6 +31,8 @@ export class ListCustomEntitiesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
+   * The page number.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -31,6 +41,8 @@ export class ListCustomEntitiesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
+   * The number of entries per page. Maximum value: 50.
+   * 
    * This parameter is required.
    * 
    * @example

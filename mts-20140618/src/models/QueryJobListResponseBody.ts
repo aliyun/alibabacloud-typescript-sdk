@@ -1988,7 +1988,7 @@ export class QueryJobListResponseBody extends $dara.Model {
   nonExistJobIds?: QueryJobListResponseBodyNonExistJobIds;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 197ADF44-104C-514C-9F92-D8924CB34E2A

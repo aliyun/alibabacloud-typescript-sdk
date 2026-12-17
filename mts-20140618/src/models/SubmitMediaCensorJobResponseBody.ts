@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitMediaCensorJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the content moderation job. We recommend that you keep this ID for subsequent operation calls.
+   * The content moderation job ID. Save this ID for use when calling other operations.
    * 
    * @example
    * 88c6ca184c0e47098a5b665e2****
@@ -13,7 +13,7 @@ export class SubmitMediaCensorJobResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 25818875-5F78-4A13-BEF6-D7393642CA58

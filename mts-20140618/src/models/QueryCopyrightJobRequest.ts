@@ -4,31 +4,49 @@ import * as $dara from '@darabonba/typescript';
 
 export class QueryCopyrightJobRequest extends $dara.Model {
   /**
+   * @remarks
+   * The end creation time, in the UNIX timestamp format.
+   * 
    * @example
    * 1627357325
    */
   createTimeEnd?: number;
   /**
+   * @remarks
+   * The start creation time, in the UNIX timestamp format.
+   * 
    * @example
    * 1627357322
    */
   createTimeStart?: number;
   /**
+   * @remarks
+   * The job ID.
+   * 
    * @example
    * 2a0697e35a7342859f733a9190c4****
    */
   jobId?: string;
   /**
+   * @remarks
+   * The watermark level, which indicates the embedding channel. Valid values: 0 (u channel), 1 (uv channels), and 2 (yuv channels).
+   * 
    * @example
    * 2
    */
   level?: number;
   /**
+   * @remarks
+   * The page number.
+   * 
    * @example
    * 0
    */
   pageNumber?: number;
   /**
+   * @remarks
+   * The number of entries per page.
+   * 
    * @example
    * 1
    */

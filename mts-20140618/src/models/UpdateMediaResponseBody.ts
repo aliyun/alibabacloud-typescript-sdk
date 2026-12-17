@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMediaResponseBodyMediaFile extends $dara.Model {
   /**
    * @remarks
-   * The state of the input file. Valid values:
+   * The status of the file. Valid values:
    * 
-   * *   **Normal**: The input file is normal.
-   * *   **Deleted**: The input file is deleted.
+   * - **Normal**: normal.
+   * 
+   * - **Deleted**: deleted.
    * 
    * @example
    * Normal
@@ -16,7 +17,7 @@ export class UpdateMediaResponseBodyMediaFile extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The name of the OSS bucket in which the input media file is stored.
+   * The OSS bucket of the input file.
    * 
    * @example
    * http://example-bucket-****.oss-cn-hangzhou.aliyuncs.com//example-****.mp4
@@ -100,7 +101,7 @@ export class UpdateMediaResponseBodyMediaTags extends $dara.Model {
 export class UpdateMediaResponseBodyMedia extends $dara.Model {
   /**
    * @remarks
-   * The bitrate of the media file.
+   * The bitrate.
    * 
    * @example
    * 2659.326
@@ -108,7 +109,7 @@ export class UpdateMediaResponseBodyMedia extends $dara.Model {
   bitrate?: string;
   /**
    * @remarks
-   * The ID of the category to which the media file belongs.
+   * The category ID.
    * 
    * @example
    * 1
@@ -116,10 +117,11 @@ export class UpdateMediaResponseBodyMedia extends $dara.Model {
   cateId?: number;
   /**
    * @remarks
-   * The review state of the media file. Valid values:
+   * The content moderation status of the video. Valid values:
    * 
-   * *   **Initiated**: The media file is uploaded but not reviewed.
-   * *   **Pass**: The media file is uploaded and passes the review.
+   * - **Initiated**: The video is uploaded, but moderation is not completed.
+   * 
+   * - **Pass**: The video is uploaded and has passed moderation.
    * 
    * @example
    * Initiated
@@ -127,7 +129,7 @@ export class UpdateMediaResponseBodyMedia extends $dara.Model {
   censorState?: string;
   /**
    * @remarks
-   * The URL of the thumbnail.
+   * The URL of the cover image.
    * 
    * @example
    * http://example-bucket-****.oss-cn-shanghai.aliyuncs.com/example-****.jpg
@@ -135,7 +137,7 @@ export class UpdateMediaResponseBodyMedia extends $dara.Model {
   coverURL?: string;
   /**
    * @remarks
-   * The time when the media file was created.
+   * The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2016-09-14T08:30:33Z
@@ -151,7 +153,7 @@ export class UpdateMediaResponseBodyMedia extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The duration of the media file.
+   * The duration.
    * 
    * @example
    * 7.965000
@@ -159,12 +161,12 @@ export class UpdateMediaResponseBodyMedia extends $dara.Model {
   duration?: string;
   /**
    * @remarks
-   * The information about the input file.
+   * The source file.
    */
   file?: UpdateMediaResponseBodyMediaFile;
   /**
    * @remarks
-   * The format of the media file. Valid values: mov, mp4, m4a, 3gp, 3g2, and mj2.
+   * The format. Supported formats: mov, mp4, m4a, 3gp, 3g2, and mj2.
    * 
    * @example
    * mov
@@ -172,7 +174,7 @@ export class UpdateMediaResponseBodyMedia extends $dara.Model {
   format?: string;
   /**
    * @remarks
-   * The frame rate of the media file.
+   * The frame rate.
    * 
    * @example
    * 25.0
@@ -196,12 +198,12 @@ export class UpdateMediaResponseBodyMedia extends $dara.Model {
   mediaId?: string;
   /**
    * @remarks
-   * The publishing state of the media file. Valid values:
+   * The publish status of the media file, which indicates whether the media file is published. Valid values:
    * 
-   * *   **Initiated**: The media file is in the initial state.
-   * *   **UnPublish**: The media file has not been published, and the playback permission on the OSS object is Private.
-   * *   **Published**: The media file has been published, and the playback permission on the OSS object is Default.
-   * *   **Deleted**: The media file is deleted.
+   * - **Initiated**: initial state.
+   * - **UnPublish**: unpublished. The playback permission of the OSS file is Private.
+   * - **Published**: published. The playback permission of the OSS file is Default.
+   * - **Deleted**: deleted.
    * 
    * @example
    * Published
@@ -219,7 +221,7 @@ export class UpdateMediaResponseBodyMedia extends $dara.Model {
   tags?: UpdateMediaResponseBodyMediaTags;
   /**
    * @remarks
-   * The title of the media file.
+   * The title.
    * 
    * @example
    * hello
@@ -300,7 +302,7 @@ export class UpdateMediaResponseBodyMedia extends $dara.Model {
 export class UpdateMediaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the media file.
+   * The media information.
    */
   media?: UpdateMediaResponseBodyMedia;
   /**

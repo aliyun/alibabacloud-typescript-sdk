@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControlCrop extends $dara.Model {
   /**
    * @remarks
-   * The height of the video after the margins were cropped out.
-   * 
-   * > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+   * The height after cropping.
+   * > If **Mode** is set to Auto or None, this value does not take effect.
    * 
    * @example
    * 8
@@ -15,9 +14,8 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesCon
   height?: string;
   /**
    * @remarks
-   * The left margin that was cropped out.
-   * 
-   * > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+   * The left margin for cropping.
+   * > If **Mode** is set to Auto or None, this value does not take effect.
    * 
    * @example
    * 8
@@ -25,11 +23,10 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesCon
   left?: string;
   /**
    * @remarks
-   * The cropping mode. Valid values:
-   * 
-   * *   **Auto**: Cropping was automatically run. This is the default value.
-   * *   **Force**: Cropping was forced to run.
-   * *   **None**: Cropping was forced not to run.
+   * The cropping method. Valid values:
+   * - **Auto**: Automatic. This is the default value.
+   * - **Force**: Forced.
+   * - **None**: No forced cropping.
    * 
    * @example
    * Auto
@@ -37,9 +34,8 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesCon
   mode?: string;
   /**
    * @remarks
-   * The top margin that was cropped out.
-   * 
-   * > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+   * The top margin for cropping.
+   * > If **Mode** is set to Auto or None, this value does not take effect.
    * 
    * @example
    * 8
@@ -47,9 +43,8 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesCon
   top?: string;
   /**
    * @remarks
-   * The width of the video after the margins were cropped out.
-   * 
-   * > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+   * The width after cropping.
+   * > If **Mode** is set to Auto or None, this value does not take effect.
    * 
    * @example
    * 8
@@ -87,16 +82,15 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesCon
 export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl extends $dara.Model {
   /**
    * @remarks
-   * The cropping configurations of video images.
+   * The video cropping configuration.
    */
   crop?: SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControlCrop;
   /**
    * @remarks
-   * Indicates whether deinterlacing was forced to run. Valid values:
-   * 
-   * *   **Auto**: Deinterlacing was automatically run.
-   * *   **Force**: Deinterlacing was forced to run.
-   * *   **None**: Deinterlacing was forced not to run.
+   * The forced scan mode determination. Valid values:
+   * - **Auto**: Automatic.
+   * - **Force**: Forced deinterlacing.
+   * - **None**: No forced deinterlacing.
    * 
    * @example
    * Force
@@ -131,11 +125,10 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesCon
 export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityControl extends $dara.Model {
   /**
    * @remarks
-   * The playback mode. Valid values:
-   * 
-   * *   **network**: online playback
-   * *   **local**: playback on local devices
-   * *   Default value: **network**.
+   * The playback method. Valid values:
+   * - **network**: Online.
+   * - **local**: Local.
+   * Default value: **network**.
    * 
    * @example
    * network
@@ -143,7 +136,7 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityContro
   methodStreaming?: string;
   /**
    * @remarks
-   * The quality level of the output file.
+   * The output quality level.
    * 
    * @example
    * 50
@@ -175,12 +168,12 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityContro
 export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfig extends $dara.Model {
   /**
    * @remarks
-   * The control on the attributes of the job output.
+   * The property control.
    */
   propertiesControl?: SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl;
   /**
    * @remarks
-   * The quality control on the job output.
+   * The output quality control.
    */
   qualityControl?: SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityControl;
   static names(): { [key: string]: string } {
@@ -215,7 +208,7 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfig extends $dar
 export class SubmitAnalysisJobResponseBodyAnalysisJobInputFile extends $dara.Model {
   /**
    * @remarks
-   * The name of the OSS bucket.
+   * The OSS bucket.
    * 
    * @example
    * example-bucket
@@ -223,7 +216,7 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobInputFile extends $dara.Mod
   bucket?: string;
   /**
    * @remarks
-   * The ID of the OSS region.
+   * The OSS region.
    * 
    * @example
    * oss-cn-hangzhou
@@ -231,7 +224,7 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobInputFile extends $dara.Mod
   location?: string;
   /**
    * @remarks
-   * The name of the OSS object that is used as the input file.
+   * The OSS object.
    * 
    * @example
    * example.flv
@@ -265,7 +258,7 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobInputFile extends $dara.Mod
 export class SubmitAnalysisJobResponseBodyAnalysisJobMNSMessageResult extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the job failed. This parameter is not returned if the job was successful.
+   * The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.
    * 
    * @example
    * InvalidParameter.ResourceNotFound
@@ -273,15 +266,15 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobMNSMessageResult extends $d
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the job failed. This parameter is not returned if the job was successful.
+   * The error message returned when the analysis fails. This parameter is not returned when the analysis is successful.
    * 
    * @example
-   * The resource operated \\"PipelineId\\" cannot be found
+   * The resource operated \"PipelineId\" cannot be found
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the message returned if the job was successful. This parameter is not returned if the job failed.
+   * The message ID returned when the analysis is successful. This parameter is not returned when the analysis fails.
    * 
    * @example
    * 3ca84a39a9024f19853b21be9cf9****
@@ -662,12 +655,12 @@ export class SubmitAnalysisJobResponseBodyAnalysisJobTemplateList extends $dara.
 export class SubmitAnalysisJobResponseBodyAnalysisJob extends $dara.Model {
   /**
    * @remarks
-   * The job configurations.
+   * The job configuration.
    */
   analysisConfig?: SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfig;
   /**
    * @remarks
-   * The error code returned if the job failed. This parameter is not returned if the job was successful.
+   * The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.
    * 
    * @example
    * InvalidParameter.ResourceNotFound
@@ -675,7 +668,7 @@ export class SubmitAnalysisJobResponseBodyAnalysisJob extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The time when the job was created.
+   * The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2014-01-10T12:00:00Z
@@ -683,7 +676,7 @@ export class SubmitAnalysisJobResponseBodyAnalysisJob extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * The ID of the template analysis job.
+   * The template analysis job ID.
    * 
    * @example
    * 57f6aa3f84824309bcba67231b40****
@@ -691,20 +684,20 @@ export class SubmitAnalysisJobResponseBodyAnalysisJob extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The information about the job input.
+   * The job input.
    */
   inputFile?: SubmitAnalysisJobResponseBodyAnalysisJobInputFile;
   /**
    * @remarks
-   * The message sent by MNS to notify users of the job result.
+   * The result of the MNS notification sent to the user when the job is completed.
    */
   MNSMessageResult?: SubmitAnalysisJobResponseBodyAnalysisJobMNSMessageResult;
   /**
    * @remarks
-   * The error message returned if the job failed.
+   * The error message returned when the analysis fails.
    * 
    * @example
-   * The resource operated \\"PipelineId\\" cannot be found
+   * The resource operated \"PipelineId\" cannot be found
    */
   message?: string;
   /**
@@ -717,7 +710,7 @@ export class SubmitAnalysisJobResponseBodyAnalysisJob extends $dara.Model {
   percent?: number;
   /**
    * @remarks
-   * The ID of the MPS queue to which the analysis job was submitted.
+   * The MPS queue ID.
    * 
    * @example
    * bb558c1cc25b45309aab5be44d19****
@@ -725,10 +718,9 @@ export class SubmitAnalysisJobResponseBodyAnalysisJob extends $dara.Model {
   pipelineId?: string;
   /**
    * @remarks
-   * The priority of the job in the MPS queue to which the job was submitted.
-   * 
-   * *   Valid values: **1 to 10**. A value of 10 indicates the highest priority.
-   * *   Default value: **10**.
+   * The priority of the job in the corresponding MPS queue.
+   * - Valid values: **[1,10\]**. A value of 10 indicates the highest priority.
+   * - Default value: **10**.
    * 
    * @example
    * 10
@@ -736,12 +728,11 @@ export class SubmitAnalysisJobResponseBodyAnalysisJob extends $dara.Model {
   priority?: string;
   /**
    * @remarks
-   * The status of the job. Valid values:
-   * 
-   * *   **Submitted**: The job is submitted.
-   * *   **Analyzing**: The job is being run.
-   * *   **Success**: The job is successful.
-   * *   **Fail**: The job fails.
+   * The job status. Valid values:
+   * - **Submitted**: The job is submitted.
+   * - **Analyzing**: The job is being analyzed.
+   * - **Success**: The analysis succeeded.
+   * - **Fail**: The analysis failed.
    * 
    * @example
    * Success
@@ -750,7 +741,7 @@ export class SubmitAnalysisJobResponseBodyAnalysisJob extends $dara.Model {
   templateList?: SubmitAnalysisJobResponseBodyAnalysisJobTemplateList;
   /**
    * @remarks
-   * The custom data.
+   * The user-defined data.
    * 
    * @example
    * testid-001
@@ -816,12 +807,12 @@ export class SubmitAnalysisJobResponseBodyAnalysisJob extends $dara.Model {
 export class SubmitAnalysisJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the preset template analysis job that was submitted.
+   * The template analysis job for system preset templates.
    */
   analysisJob?: SubmitAnalysisJobResponseBodyAnalysisJob;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * B52658D4-07AB-43CD-82B0-210958A65E23

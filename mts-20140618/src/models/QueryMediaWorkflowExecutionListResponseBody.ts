@@ -272,7 +272,7 @@ export class QueryMediaWorkflowExecutionListResponseBody extends $dara.Model {
   nonExistRunIds?: QueryMediaWorkflowExecutionListResponseBodyNonExistRunIds;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * D1D5C080-8E2F-5030-8AB4-13092F17631B

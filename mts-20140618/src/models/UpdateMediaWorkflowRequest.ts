@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMediaWorkflowRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the media workflow that you want to update. To obtain the ID of the media workflow, you can log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Workflow Settings** in the left-side navigation pane.
+   * The ID of the media workflow to be updated. You can obtain the ID by choosing **MPS console** > **Workflow management** > **Workflow settings**.
    * 
    * This parameter is required.
    * 
@@ -13,6 +13,18 @@ export class UpdateMediaWorkflowRequest extends $dara.Model {
    * 6307eb0d3f85477882d205aa040f****
    */
   mediaWorkflowId?: string;
+  /**
+   * @remarks
+   * The name of the media workflow.
+   * 
+   * - The name cannot be an empty string.
+   * - The name must be unique within the same account.
+   * - The name can be up to 64 characters in length.
+   * - The name must be encoded in UTF-8.
+   * 
+   * @example
+   * mediaworkflow-example
+   */
   name?: string;
   ownerAccount?: string;
   ownerId?: number;
@@ -20,9 +32,9 @@ export class UpdateMediaWorkflowRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The new topology of the media workflow. The value is a JSON object that contains the activity list and activity dependencies.
+   * The updated topology of the media workflow. The value is a JSON object that includes the list of activities and activity dependencies. 
    * 
-   * > The Object Storage Service (OSS) bucket must reside in the same region as your MPS service.
+   * > The region of the OSS bucket must be the same as the region where MPS is deployed.
    * 
    * This parameter is required.
    * 
@@ -32,7 +44,7 @@ export class UpdateMediaWorkflowRequest extends $dara.Model {
    *             "Act-Start": {
    *                   "Parameters": {
    *                         "PipelineId": "130266f58161436a80bf07cb12c8****",
-   *                         "InputFile": "{\\"Bucket\\": \\"example-bucket-****\\",\\"Location\\": \\"cn-shanghai\\"}"
+   *                         "InputFile": "{\"Bucket\": \"example-bucket-****\",\"Location\": \"cn-shanghai\"}"
    *                   },
    *                   "Type": "Start"
    *             },
@@ -42,7 +54,7 @@ export class UpdateMediaWorkflowRequest extends $dara.Model {
    *             },
    *             "Act-Transcode-M3U8": {
    *                   "Parameters": {
-   *                         "Outputs": "[{\\"Object\\":\\"transcode/{ObjectPrefix}{FileName}\\",\\"TemplateId\\": \\"957d1719ee85ed6527b90cf62726****\\"}]",
+   *                         "Outputs": "[{\"Object\":\"transcode/{ObjectPrefix}{FileName}\",\"TemplateId\": \"957d1719ee85ed6527b90cf62726****\"}]",
    *                         "OutputBucket": "example-bucket-****",
    *                         "OutputLocation": "cn-shanghai"
    *                   },
@@ -61,6 +73,15 @@ export class UpdateMediaWorkflowRequest extends $dara.Model {
    * }
    */
   topology?: string;
+  /**
+   * @remarks
+   * The trigger mode. Valid values:
+   * - OssAutoTrigger: Automatically triggers the workflow.
+   * - NotInAuto: Does not automatically trigger the workflow.
+   * 
+   * @example
+   * OssAutoTrigger
+   */
   triggerMode?: string;
   static names(): { [key: string]: string } {
     return {

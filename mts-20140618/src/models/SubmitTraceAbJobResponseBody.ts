@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class SubmitTraceAbJobResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The job ID.
+   * 
    * @example
    * bfb786c639894f4d80648792021e****
    */
   jobId?: string;
   /**
+   * @remarks
+   * The media file ID.
+   * 
    * @example
    * 437bd2b516ffda105d07b12a9a82****
    */
@@ -37,21 +43,31 @@ export class SubmitTraceAbJobResponseBodyData extends $dara.Model {
 }
 
 export class SubmitTraceAbJobResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The returned data.
+   */
   data?: SubmitTraceAbJobResponseBodyData;
   /**
+   * @remarks
+   * The response message.
+   * 
    * @example
    * ok
    */
   message?: string;
   /**
    * @remarks
-   * Id of the request
+   * The ID of the request.
    * 
    * @example
    * 030E2671-806A-52AF-A93C-DA8E308603A6
    */
   requestId?: string;
   /**
+   * @remarks
+   * The status code.
+   * 
    * @example
    * 200
    */

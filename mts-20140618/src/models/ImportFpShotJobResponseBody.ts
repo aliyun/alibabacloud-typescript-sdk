@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ImportFpShotJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the import job. We recommend that you save this ID for subsequent operations.
+   * The ID of the batch import job. Save this ID for use in subsequent API calls.
    * 
    * @example
    * c074b118ace44395a02063a5ab94****

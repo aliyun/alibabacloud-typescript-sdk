@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMediaWorkflowExecutionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The Object Storage Service (OSS) URL of the input file of the media workflow. The URL complies with RFC 3986 and is encoded in UTF-8, with reserved characters being percent-encoded. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
+   * The OSS bucket of the input file specified for the media workflow. The URL must follow RFC 3986 (UTF-8 encoded and URL-encoded for reserved characters). For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
    * 
    * @example
    * http://example-****.cn-hangzhou.aliyuncs.com/test****.flv
@@ -21,7 +21,7 @@ export class ListMediaWorkflowExecutionsRequest extends $dara.Model {
   maximumPageSize?: number;
   /**
    * @remarks
-   * The ID of the media workflow whose execution instances you want to query. To obtain the workflow ID, you can log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Workflow Settings**.
+   * The ID of the media workflow for which you want to query execution instances. You can obtain the ID from the **MPS console** > **Workflow Management** > **Workflow Settings**.
    * 
    * @example
    * 43b7335a4b1d4fe883670036affb****
@@ -29,7 +29,7 @@ export class ListMediaWorkflowExecutionsRequest extends $dara.Model {
   mediaWorkflowId?: string;
   /**
    * @remarks
-   * The name of the media workflow. To obtain the workflow name, you can log on to the **MPS console** and choose **Workflows** > **Workflow Settings**.
+   * The name of the media workflow. You can obtain the name from the **MPS console** > **Workflow Management** > **Workflow Settings**.
    * 
    * @example
    * example-mediaworkflow-****
@@ -37,7 +37,7 @@ export class ListMediaWorkflowExecutionsRequest extends $dara.Model {
   mediaWorkflowName?: string;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. The value is a UUID that contains 32 characters. When you request the first page of query results, leave the NextPageToken parameter empty. When you request more query results, specify the value of the NextPageToken parameter returned in the query results on the previous page.
+   * The token used to return the next page. The token is a 32-bit UUID. When you request the first page, leave NextPageToken empty. When you request subsequent pages, pass the NextPageToken value returned from the previous page.
    * 
    * @example
    * 39f8e0bc005e4f309379701645f4****

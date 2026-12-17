@@ -4,61 +4,97 @@ import * as $dara from '@darabonba/typescript';
 
 export class QueryTraceAbJobResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The callback URL.
+   * 
    * @example
    * http://callbacktest.com/callback
    */
   callback?: string;
   /**
+   * @remarks
+   * The creation time.
+   * 
    * @example
    * 1627357322
    */
   gmtCreate?: number;
   /**
+   * @remarks
+   * The update time.
+   * 
    * @example
    * 1627357325
    */
   gmtModified?: number;
   /**
+   * @remarks
+   * The watermarked video input.
+   * 
    * @example
    * {"Bucket":"ivison-test","Location":"oss-cn-shanghai","Object":"test.mp4"}
    */
   input?: string;
   /**
+   * @remarks
+   * The job ID.
+   * 
    * @example
    * bfb786c639894f4d80648792021e****
    */
   jobId?: string;
   /**
+   * @remarks
+   * The watermark strength.
+   * 
    * @example
    * 2
    */
   level?: number;
   /**
+   * @remarks
+   * The media ID.
+   * 
    * @example
    * 437bd2b516ffda105d07b12a9a82****
    */
   mediaId?: string;
   /**
+   * @remarks
+   * The watermarked video output.
+   * 
    * @example
    * {"Bucket":"ivison-test","Location":"oss-cn-shanghai","Object":"out.mp4"}
    */
   output?: string;
   /**
+   * @remarks
+   * The node result.
+   * 
    * @example
    * {"Code":"success","Message":"ok"}
    */
   result?: string;
   /**
+   * @remarks
+   * The status.
+   * 
    * @example
    * success
    */
   status?: string;
   /**
+   * @remarks
+   * The user data.
+   * 
    * @example
    * 123
    */
   userData?: string;
   /**
+   * @remarks
+   * The user ID.
+   * 
    * @example
    * 13466****
    */
@@ -107,8 +143,15 @@ export class QueryTraceAbJobResponseBodyData extends $dara.Model {
 }
 
 export class QueryTraceAbJobResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The returned data.
+   */
   data?: QueryTraceAbJobResponseBodyData[];
   /**
+   * @remarks
+   * The response message.
+   * 
    * @example
    * ok
    */
@@ -122,6 +165,9 @@ export class QueryTraceAbJobResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * The status code.
+   * 
    * @example
    * 200
    */

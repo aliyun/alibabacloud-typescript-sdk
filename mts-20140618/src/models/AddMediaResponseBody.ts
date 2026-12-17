@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddMediaResponseBodyMediaFile extends $dara.Model {
   /**
    * @remarks
-   * The status of the file. The default value is **Normal**.
+   * The file status. Default value: **Normal**.
    * 
    * @example
    * Normal
@@ -13,7 +13,7 @@ export class AddMediaResponseBodyMediaFile extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The URL of the media file.
+   * The file URL.
    * 
    * @example
    * http://bucket.oss-cn-hangzhou.aliyuncs.com/A/B/C/test.mp4
@@ -105,7 +105,7 @@ export class AddMediaResponseBodyMedia extends $dara.Model {
   bitrate?: string;
   /**
    * @remarks
-   * The ID of the category to which the media file belongs.
+   * The category ID.
    * 
    * @example
    * 1
@@ -113,10 +113,11 @@ export class AddMediaResponseBodyMedia extends $dara.Model {
   cateId?: number;
   /**
    * @remarks
-   * The review status of the media file. Valid values:
+   * The content moderation status of the video. Valid values:
    * 
-   * *   **Initiated**: The media file is uploaded but not reviewed.
-   * *   **Pass**: The media file is uploaded and passes the review.
+   * - **Initiated**: The video is uploaded but the moderation is not completed.
+   * 
+   * - **Pass**: The video is uploaded and passed the moderation.
    * 
    * @example
    * Initiated
@@ -124,7 +125,7 @@ export class AddMediaResponseBodyMedia extends $dara.Model {
   censorState?: string;
   /**
    * @remarks
-   * The URL of the thumbnail.
+   * The URL of the cover image.
    * 
    * @example
    * http://bucket.oss-cn-hangzhou.aliyuncs.com/example/1.png
@@ -132,7 +133,7 @@ export class AddMediaResponseBodyMedia extends $dara.Model {
   coverURL?: string;
   /**
    * @remarks
-   * The time when the media file was created.
+   * The time when the media file was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 2016-09-20T03:02:40Z
@@ -140,7 +141,7 @@ export class AddMediaResponseBodyMedia extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * The description of the media file. The description can be up to 1,024 bytes in length.
+   * The description. The description cannot exceed 1,024 bytes in length.
    * 
    * @example
    * A test video
@@ -156,12 +157,12 @@ export class AddMediaResponseBodyMedia extends $dara.Model {
   duration?: string;
   /**
    * @remarks
-   * The information about the input file.
+   * The original file.
    */
   file?: AddMediaResponseBodyMediaFile;
   /**
    * @remarks
-   * The format of the media file. Valid values: mov, mp4, m4a, 3gp, 3g2, and mj2.
+   * The format. Valid values: mov, mp4, m4a, 3gp, 3g2, and mj2.
    * 
    * @example
    * mp4
@@ -185,7 +186,7 @@ export class AddMediaResponseBodyMedia extends $dara.Model {
   height?: string;
   /**
    * @remarks
-   * The ID of the media file.
+   * The media ID.
    * 
    * @example
    * 3e6149d5a8c944c09b1a8d2dc3e4****
@@ -193,11 +194,11 @@ export class AddMediaResponseBodyMedia extends $dara.Model {
   mediaId?: string;
   /**
    * @remarks
-   * The publishing status of the media file. Valid values:
+   * The publish status of the media file, which indicates whether the media file is published. Valid values:
    * 
-   * *   **Initiated**: The media file is in the initial state.
-   * *   **UnPublish**: The media file has not been published, and the playback permission on the OSS object is Private.
-   * *   **Published**: The media file has been published, and the playback permission on the OSS object is Default.
+   * - **Initiated**: The media file is in the initial state.
+   * - **UnPublish**: The media file is not published. The playback permission of the OSS file is Private.
+   * - **Published**: The media file is published. The playback permission of the OSS file is Default.
    * 
    * @example
    * Published
@@ -215,7 +216,7 @@ export class AddMediaResponseBodyMedia extends $dara.Model {
   tags?: AddMediaResponseBodyMediaTags;
   /**
    * @remarks
-   * The title of the media file. The title can be up to 128 bytes in length.
+   * The title of the media file. The title cannot exceed 128 bytes in length.
    * 
    * @example
    * mytest.mp4
@@ -296,12 +297,12 @@ export class AddMediaResponseBodyMedia extends $dara.Model {
 export class AddMediaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed information about the media file.
+   * The media information.
    */
   media?: AddMediaResponseBodyMedia;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 05F8B913-E9F3-4A6F-9922-48CADA0FFAAD

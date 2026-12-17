@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class UpdatePipelineRequest extends $dara.Model {
+  /**
+   * @remarks
+   * Extension configuration
+   * 
+   * @example
+   * {\"IsBoostNew\":true,\"MultiSpeedDowngradePolicy\":\"NormalSpeed\",\"MaxMultiSpeed\":20}
+   */
   extendConfig?: string;
   /**
    * @remarks

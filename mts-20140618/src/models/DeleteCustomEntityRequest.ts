@@ -5,6 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCustomEntityRequest extends $dara.Model {
   /**
    * @remarks
+   * The custom type. Valid values:
+   * 
+   * - landmark: custom landmark.
+   * 
+   * - object: custom object.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +19,8 @@ export class DeleteCustomEntityRequest extends $dara.Model {
   algorithm?: string;
   /**
    * @remarks
+   * The ID of the custom library entity.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -21,6 +29,8 @@ export class DeleteCustomEntityRequest extends $dara.Model {
   customEntityId?: string;
   /**
    * @remarks
+   * The ID of the custom library.
+   * 
    * This parameter is required.
    * 
    * @example

@@ -2003,7 +2003,7 @@ export class SubmitJobsResponseBody extends $dara.Model {
   jobResultList?: SubmitJobsResponseBodyJobResultList;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 25818875-5F78-4A45S71F6-D73936451234

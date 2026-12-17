@@ -113,7 +113,7 @@ export class SearchPipelineResponseBodyPipelineList extends $dara.Model {
 export class SearchPipelineResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number.
    * 
    * @example
    * 1
@@ -121,7 +121,7 @@ export class SearchPipelineResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries returned on each page.
    * 
    * @example
    * 10
@@ -130,7 +130,7 @@ export class SearchPipelineResponseBody extends $dara.Model {
   pipelineList?: SearchPipelineResponseBodyPipelineList;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 338CA33A-AE83-5DF4-B6F2-C6D3ED8143F5
@@ -138,7 +138,7 @@ export class SearchPipelineResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

@@ -21,7 +21,9 @@ export class AddMediaTagRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The tag that you want to add to the medial file. The value is encoded in UTF-8 and can be up to 32 bytes in length.
+   * The tag that you want to add to the media file. The value is encoded in UTF-8 and can be up to 32 bytes in length.
+   * 
+   * > Only one tag can be added at a time. To add multiple tags at a time, you can call the [Update media basic information](https://help.aliyun.com/document_detail/44464.html) operation.
    * 
    * @example
    * tag1

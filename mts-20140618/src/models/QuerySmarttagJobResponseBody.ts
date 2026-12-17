@@ -56,18 +56,42 @@ export class QuerySmarttagJobResponseBodyResults extends $dara.Model {
 
 export class QuerySmarttagJobResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The status of the job. Valid values:
+   * 
+   * - **Success**: The job succeeded.
+   * 
+   * - **Fail**: The job failed.
+   * 
+   * - **Processing**: The job is being processed.
+   * 
+   * - **Submitted**: The job is submitted and pending processing.
+   * 
    * @example
    * Success
    */
   jobStatus?: string;
+  /**
+   * @remarks
+   * The message about job processing.
+   * 
+   * @example
+   * Job Success!
+   */
   message?: string;
   /**
+   * @remarks
+   * The ID of the request.
+   * 
    * @example
    * 7B117AF5-2A16-412C-B127-FA6175ED1AD0
    */
   requestId?: string;
   results?: QuerySmarttagJobResponseBodyResults;
   /**
+   * @remarks
+   * The information passed through when a callback is triggered by Message Service (MNS). For the message format, see the **Callback message format definition** section below.
+   * 
    * @example
    * example UserData ****
    */

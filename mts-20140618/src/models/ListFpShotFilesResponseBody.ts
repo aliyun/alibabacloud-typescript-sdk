@@ -96,7 +96,7 @@ export class ListFpShotFilesResponseBody extends $dara.Model {
   fpShotFileList?: ListFpShotFilesResponseBodyFpShotFileList;
   /**
    * @remarks
-   * The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.
+   * The token for the next page.
    * 
    * @example
    * ae0fd49c0840e14daf0d66a75b83****
@@ -104,7 +104,7 @@ export class ListFpShotFilesResponseBody extends $dara.Model {
   nextPageToken?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 25818875-5F78-4A13-BEF6-D7393642CA58

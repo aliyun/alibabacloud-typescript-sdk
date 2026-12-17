@@ -180,7 +180,7 @@ export class ListCustomPersonsResponseBody extends $dara.Model {
   categories?: ListCustomPersonsResponseBodyCategories;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * FD4DED6B-0C26-5A8B-A6BE-4FA542AE4D57

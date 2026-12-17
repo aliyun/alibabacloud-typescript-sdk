@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitMediaInfoJobResponseBodyMediaInfoJobInput extends $dara.Model {
   /**
    * @remarks
-   * The name of the OSS bucket in which the input media file is stored.
+   * The OSS bucket of the input file.
    * 
    * @example
    * example-bucket
@@ -13,7 +13,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobInput extends $dara.Model
   bucket?: string;
   /**
    * @remarks
-   * The region in which the OSS bucket that stores the input media file resides.
+   * The OSS region of the input file.
    * 
    * @example
    * example-location
@@ -21,7 +21,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobInput extends $dara.Model
   location?: string;
   /**
    * @remarks
-   * The name of the OSS object that is used as the input media file.
+   * The OSS object of the input file.
    * 
    * @example
    * example.flv
@@ -55,15 +55,15 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobInput extends $dara.Model
 export class SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned if the job fails. This parameter is not returned if the job is successful.
+   * The error code returned when the job fails. This parameter is not returned if the job succeeds.
    * 
    * @example
-   * The parameter \\"Input\\" does not conform to the JSON Object specification
+   * The parameter \"Input\" does not conform to the JSON Object specification
    */
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the job fails. This parameter is not returned if the job is successful.
+   * The error message returned when the job fails. This parameter is not returned if the job succeeds.
    * 
    * @example
    * InvalidParameter.JsonObjectFormatInvalid
@@ -71,7 +71,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult extends 
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the message that is returned if the job is successful. This parameter is not returned if the job fails.
+   * The message ID returned when the job succeeds. This parameter is not returned if the job fails.
    * 
    * @example
    * 16f01ad6175e4230ac42bb5182cd****
@@ -105,7 +105,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult extends 
 export class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat extends $dara.Model {
   /**
    * @remarks
-   * The total bitrate. Unit: Kbit/s.
+   * The total bitrate, in Kbps.
    * 
    * @example
    * 1630.045
@@ -113,7 +113,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat extends 
   bitrate?: string;
   /**
    * @remarks
-   * The duration of the input media file. Unit: seconds.
+   * The total duration, in seconds.
    * 
    * @example
    * 17.226000
@@ -121,7 +121,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat extends 
   duration?: string;
   /**
    * @remarks
-   * The full name of the container format.
+   * The long name of the container or wrapper format.
    * 
    * @example
    * QuickTime/MOV
@@ -129,7 +129,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat extends 
   formatLongName?: string;
   /**
    * @remarks
-   * The short name of the container format. For more information about the parameters, see [Parameter details](https://help.aliyun.com/document_detail/29253.html).
+   * The short name of the container or wrapper format. For more information, see [Parameter details](https://help.aliyun.com/document_detail/29253.html).
    * 
    * @example
    * mov
@@ -153,7 +153,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat extends 
   numStreams?: string;
   /**
    * @remarks
-   * The size of the file. Unit: bytes.
+   * The size of the file, in bytes.
    * 
    * @example
    * 3509895
@@ -161,12 +161,19 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat extends 
   size?: string;
   /**
    * @remarks
-   * The start time.
+   * The start time, in seconds.
    * 
    * @example
    * 0.000000
    */
   startTime?: string;
+  /**
+   * @remarks
+   * The tag information of the media file format.
+   * 
+   * @example
+   * {"majorBrand":"isom","minorVersion":"512","compatibleBrands":"isomiso2avc1mp41","encoder":"Lavf58.76.100"}
+   */
   tags?: { [key: string]: any };
   static names(): { [key: string]: string } {
     return {
@@ -222,6 +229,11 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStr
   index?: string;
   lang?: string;
   numFrames?: string;
+  /**
+   * @example
+   * aac_he
+   */
+  profile?: string;
   sampleFmt?: string;
   samplerate?: string;
   startTime?: string;
@@ -241,6 +253,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStr
       index: 'Index',
       lang: 'Lang',
       numFrames: 'NumFrames',
+      profile: 'Profile',
       sampleFmt: 'SampleFmt',
       samplerate: 'Samplerate',
       startTime: 'StartTime',
@@ -263,6 +276,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStr
       index: 'string',
       lang: 'string',
       numFrames: 'string',
+      profile: 'string',
       sampleFmt: 'string',
       samplerate: 'string',
       startTime: 'string',
@@ -616,7 +630,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreams extends
 export class SubmitMediaInfoJobResponseBodyMediaInfoJobProperties extends $dara.Model {
   /**
    * @remarks
-   * The bitrate. Unit: Kbit/s.
+   * The bitrate, in Kbps.
    * 
    * @example
    * 1630.045
@@ -624,7 +638,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobProperties extends $dara.
   bitrate?: string;
   /**
    * @remarks
-   * The duration of the input media file. Unit: seconds.
+   * The total duration, in seconds.
    * 
    * @example
    * 17.226000
@@ -632,7 +646,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobProperties extends $dara.
   duration?: string;
   /**
    * @remarks
-   * The format of the input media file.
+   * The file format.
    * 
    * @example
    * QuickTime/MOV
@@ -640,7 +654,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobProperties extends $dara.
   fileFormat?: string;
   /**
    * @remarks
-   * The size of the file. Unit: bytes.
+   * The size of the file, in bytes.
    * 
    * @example
    * 3509895
@@ -661,21 +675,28 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobProperties extends $dara.
   fps?: string;
   /**
    * @remarks
-   * The height of the video. Unit: pixel.
+   * The height of the video, in pixels.
    * 
    * @example
    * 1080
    */
   height?: string;
+  /**
+   * @remarks
+   * The MD5 checksum of the media file.
+   * 
+   * @example
+   * ad195fd1317a761d4425232867759d1e
+   */
   MD5?: string;
   /**
    * @remarks
-   * The media streams that are contained in the input media file.
+   * The stream information.
    */
   streams?: SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreams;
   /**
    * @remarks
-   * The width of the video. Unit: pixel.
+   * The width of the video, in pixels.
    * 
    * @example
    * 1920
@@ -729,7 +750,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJobProperties extends $dara.
 export class SubmitMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the job is run in asynchronous mode.
+   * Specifies whether the job is asynchronous.
    * 
    * @example
    * true
@@ -737,7 +758,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
   async?: boolean;
   /**
    * @remarks
-   * The error code returned if the job fails.
+   * The error code returned when the media information analysis fails.
    * 
    * @example
    * InvalidParameter.JsonObjectFormatInvalid
@@ -745,7 +766,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The time when the job was created.
+   * The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2014-01-10T12:00:00Z
@@ -753,12 +774,12 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * The information about the input media file.
+   * The job input.
    */
   input?: SubmitMediaInfoJobResponseBodyMediaInfoJobInput;
   /**
    * @remarks
-   * The ID of the job.
+   * The ID of the media information analysis job.
    * 
    * @example
    * 23ca1d184c0e4341e5b665e2a12****
@@ -766,12 +787,12 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The message sent by Message Service (MNS) to notify users of the job result.
+   * The result of the MNS notification sent upon job completion.
    */
   MNSMessageResult?: SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult;
   /**
    * @remarks
-   * The error message returned if the job fails.
+   * The error message returned when the media information analysis fails.
    * 
    * @example
    * The parameter ”*” does not conform to the JSON Object specification
@@ -779,7 +800,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the MPS queue to which the analysis job is submitted.
+   * The ID of the MPS queue.
    * 
    * @example
    * 88c6ca184c0e432bbf5b665e2a15****
@@ -787,16 +808,16 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
   pipelineId?: string;
   /**
    * @remarks
-   * The properties of the input media file.
+   * The properties of the media file.
    */
   properties?: SubmitMediaInfoJobResponseBodyMediaInfoJobProperties;
   /**
    * @remarks
    * The status of the job. Valid values:
    * 
-   * *   **Success**: The job is successful.
-   * *   **Fail**: The job fails.
-   * *   **Analyzing**: The job is being run.
+   * - **Success**: The job succeeded.
+   * - **Fail**: The job failed.
+   * - **Analyzing**: The job is being analyzed.
    * 
    * @example
    * Analyzing
@@ -804,7 +825,7 @@ export class SubmitMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The custom data.
+   * The custom user data.
    * 
    * @example
    * testid-001
@@ -868,7 +889,7 @@ export class SubmitMediaInfoJobResponseBody extends $dara.Model {
   mediaInfoJob?: SubmitMediaInfoJobResponseBodyMediaInfoJob;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 62D9BE16-B7D5-550C-A482-7A0F60E09877

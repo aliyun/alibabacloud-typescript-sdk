@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddPipelineRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the MPS queue. The name can be up to 128 bytes in size.
+   * The name of the MPS queue. The maximum length is 128 bytes.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AddPipelineRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The Message Service (MNS) configuration.
+   * The MNS notification configuration.
    * 
    * @example
    * {"Topic":"mts-topic-1"}
@@ -37,11 +37,11 @@ export class AddPipelineRequest extends $dara.Model {
    * @remarks
    * The type of the MPS queue. Valid values:
    * 
-   * *   **Boost**: MPS queue with transcoding speed boosted.
-   * *   **Standard**: standard MPS queue.
-   * *   **NarrowBandHDV2**: MPS queue that supports Narrowband HD 2.0.
-   * *   **AIVideoCover**: MPS queue for intelligent snapshot capture.
-   * *   **AIVideoTag**: MPS queue for video tagging. The supported regions are China (Shanghai), China (Beijing), and China (Hangzhou).
+   * - **Boost**: Boost transcoding.
+   * - **Standard**: Standard MPS queue.
+   * - **NarrowBandHDV2**: Narrowband HD 2.0.
+   * - **AIVideoCover**: Intelligent snapshot.
+   * - **AIVideoTag**: Video tagging (supported in the China (Shanghai), China (Beijing), and China (Hangzhou) regions).
    * 
    * Default value: **Standard**.
    * 
@@ -51,7 +51,7 @@ export class AddPipelineRequest extends $dara.Model {
   speed?: string;
   /**
    * @remarks
-   * The level of the MPS queue. Valid values: **1 to 3**.
+   * The level of the MPS queue. Valid values: **[1,3\]**.
    * 
    * @example
    * 1

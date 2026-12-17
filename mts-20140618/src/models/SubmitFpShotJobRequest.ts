@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitFpShotJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The configurations of the media fingerprint analysis job. The value is a JSON object. For more information, see the "FpShotConfig" section of the [Parameter details](https://help.aliyun.com/document_detail/93568.html) topic.
+   * The video fingerprinting configuration. It is a JSON object. For more information, see [FpShotConfig details](https://help.aliyun.com/document_detail/93568.html).
    * 
    * This parameter is required.
    * 
@@ -19,9 +19,18 @@ export class SubmitFpShotJobRequest extends $dara.Model {
   fpShotConfig?: string;
   /**
    * @remarks
-   * The OSS URL of the job input. The value is a JSON object. You can query the OSS URL in the OSS or MPS console.
+   * The job input file URL. OSS URLs, HTTP URLs, and ApsaraVideo VOD media asset URLs are supported.
    * 
-   * > The OSS bucket must reside in the same region as your MPS service.
+   * - OSS URL: an OSS triplet in JSON string format. Example: {"Bucket":"test-bucket","Location":"oss-cn-shanghai","Object":"test.mp4"}.
+   * 
+   * - HTTP URL: a publicly downloadable URL. Example: http://example-test-****.mp4.
+   * 
+   * - ApsaraVideo VOD media asset URL: a media asset ID in JSON string format. Example: {"MediaId":"99238***321"}.
+   * 
+   * 
+   * 
+   * 
+   * > The region of the OSS bucket and the storage region of the media asset must be the same as the region of ApsaraVideo Media Processing (MPS).
    * 
    * This parameter is required.
    * 
@@ -33,7 +42,7 @@ export class SubmitFpShotJobRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the MPS queue. This ID can be used to associate the job with a notification method. To view the ID of the MPS queue, perform the following steps: Log on to the **MPS console**. In the left-side navigation pane, choose **Global Settings** > **Pipelines**.
+   * The ID of the MPS queue. It is used to bind message notifications. You can obtain the ID by choosing **ApsaraVideo Media Processing console** > **Global Settings** > **MPS Queues**.
    * 
    * @example
    * 88c6ca184c0e47098a5b665e2a12****
@@ -43,7 +52,7 @@ export class SubmitFpShotJobRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The custom data. The value can be up to 128 bytes in length and cannot start with a special character.
+   * The custom user data. The maximum length is 128 bytes. It cannot start with a special character.
    * 
    * @example
    * testid-****

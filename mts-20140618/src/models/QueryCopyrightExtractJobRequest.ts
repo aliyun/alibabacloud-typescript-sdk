@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class QueryCopyrightExtractJobRequest extends $dara.Model {
   /**
    * @remarks
+   * The job ID. You can obtain the ID from the response parameters of the operation that submits a copyright watermark extraction job.
+   * 
    * This parameter is required.
    * 
    * @example

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMediaWorkflowTriggerModeRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the media workflow that you want to update. To obtain the ID of the media workflow, you can log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Workflow Settings** in the left-side navigation pane.
+   * The ID of the media workflow to be updated. You can obtain the ID by choosing **MPS Console** > **Workflow Management** > **Workflow Settings**.
    * 
    * This parameter is required.
    * 
@@ -19,10 +19,11 @@ export class UpdateMediaWorkflowTriggerModeRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The trigger mode of the media workflow. Valid values:
+   * The trigger mode. Valid values:
    * 
-   * *   **OssAutoTrigger**: automatically triggers the media workflow.
-   * *   **NotInAuto**: does not automatically trigger the media workflow.
+   * - **OssAutoTrigger**: Automatically triggered.
+   * 
+   * - **NotInAuto**: Not automatically triggered.
    * 
    * This parameter is required.
    * 

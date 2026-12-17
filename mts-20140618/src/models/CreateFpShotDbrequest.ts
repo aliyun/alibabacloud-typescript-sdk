@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateFpShotDBRequest extends $dara.Model {
   /**
    * @remarks
-   * The configurations of the media fingerprint library. By default, this parameter is left empty. You can customize the configurations based on your business requirements. The value must be a string in the JSON format.
+   * The configuration of the fingerprint library. Default value: empty. You can customize the configuration. The value is a JSON string.
    * 
    * @example
    * null
@@ -13,23 +13,31 @@ export class CreateFpShotDBRequest extends $dara.Model {
   config?: string;
   /**
    * @remarks
-   * The description of the media fingerprint library.
+   * The description of the DNA library.
    * 
    * @example
-   * The library is a text fingerprint library.
+   * This is a text DNA library
    */
   description?: string;
   /**
    * @remarks
-   * The model ID of the media fingerprint library. To create a text fingerprint library, set the parameter to **11**. To create a video fingerprint library, set the parameter to **12**. To create an audio fingerprint library, set the parameter to **13**. To create an image fingerprint library, set the parameter to **14**.
+   * The model ID of the DNA library.
+   * 
+   * - The model ID for text DNA is **11** (deprecated).
+   * 
+   * - The model ID for video DNA is **12**.
+   * 
+   * - The model ID for audio DNA is **13**.
+   * 
+   * - The model ID for image DNA is **14** (deprecated).
    * 
    * @example
-   * 11
+   * 12
    */
   modelId?: number;
   /**
    * @remarks
-   * The name of the media fingerprint library.
+   * The name of the DNA library.
    * 
    * This parameter is required.
    * 

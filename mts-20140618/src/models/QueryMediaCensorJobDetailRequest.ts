@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryMediaCensorJobDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the content moderation job. You can obtain the job ID from the response parameters of the [SubmitMediaCensorJob](https://help.aliyun.com/document_detail/91774.html) operation.
+   * The ID of the content moderation job. You can obtain the ID from the response parameters of [Submit a content moderation job](https://help.aliyun.com/document_detail/91774.html).
    * 
    * This parameter is required.
    * 
@@ -17,8 +17,8 @@ export class QueryMediaCensorJobDetailRequest extends $dara.Model {
    * @remarks
    * The maximum number of entries to return on each page.
    * 
-   * *   Default value: **30**.
-   * *   Valid values: **1 to 300**.
+   * - Default value: **30**.
+   * - Valid values: **1** to **300**.
    * 
    * @example
    * 30
@@ -26,7 +26,7 @@ export class QueryMediaCensorJobDetailRequest extends $dara.Model {
   maximumPageSize?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. The token of the next page is returned after you call this operation to query the results of a content moderation job for the first time.
+   * The next page token. Leave this parameter empty for the first request. The next page token is returned after the first query.
    * 
    * @example
    * ae0fd49c0840e14daf0d66a75b83****

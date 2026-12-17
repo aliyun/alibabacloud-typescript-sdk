@@ -62,7 +62,37 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailAudioCenso
 
 export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailAudioCensorResult extends $dara.Model {
   audioDetailResultList?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailAudioCensorResultAudioDetailResultList;
+  /**
+   * @remarks
+   * The category of the detection result. Valid values:
+   * 
+   * - **normal**: Normal text.
+   * - **spam**: Spam.
+   * - **ad**: Advertisement.
+   * - **politics**: Political content.
+   * - **terrorism**: Terrorism.
+   * - **abuse**: Abuse.
+   * - **porn**: Pornography.
+   * - **flood**: Flooding.
+   * - **contraband**: Contraband.
+   * - **meaningless**: Meaningless.
+   * - **harmful**: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.
+   * 
+   * @example
+   * normal
+   */
   label?: string;
+  /**
+   * @remarks
+   * The moderation suggestion. Valid values:
+   * 
+   * - **pass**: The content passes the moderation.
+   * - **review**: The content requires manual review.
+   * - **block**: The content is blocked.
+   * 
+   * @example
+   * pass
+   */
   suggestion?: string;
   static names(): { [key: string]: string } {
     return {
@@ -95,15 +125,19 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailAudioCenso
 export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCensorResult extends $dara.Model {
   /**
    * @remarks
-   * The labels of the moderation result. Multiple labels are separated with commas (,). Valid values:
+   * The category of the moderation result. Multiple categories are separated by commas (,). Valid values:
    * 
-   * *   **spam**: spam
-   * *   **ad**: ads
-   * *   **abuse**: abuse
-   * *   **flood**: excessive junk content
-   * *   **contraband**: prohibited content
-   * *   **meaningless**: meaningless content
-   * *   **normal**: normal content
+   * - **normal**: Normal.
+   * - **spam**: Spam.
+   * - **ad**: Advertisement.
+   * - **politics**: Political content.
+   * - **terrorism**: Terrorism.
+   * - **abuse**: Abuse.
+   * - **porn**: Pornography.
+   * - **flood**: Flooding.
+   * - **contraband**: Contraband.
+   * - **meaningless**: Meaningless.
+   * - **harmful**: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.
    * 
    * @example
    * normal
@@ -111,7 +145,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCen
   label?: string;
   /**
    * @remarks
-   * The score.
+   * The confidence score.
    * 
    * @example
    * 99.91
@@ -119,7 +153,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCen
   rate?: string;
   /**
    * @remarks
-   * The moderation scenario. Valid values: The value is **antispam**.
+   * The moderation scenario. Set the value to **antispam**, which indicates text anti-spam.
    * 
    * @example
    * antispam
@@ -127,11 +161,11 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCen
   scene?: string;
   /**
    * @remarks
-   * The recommended subsequent operation. Valid values:
+   * The moderation suggestion. Valid values:
    * 
-   * *   **pass**: The content passes the moderation.
-   * *   **review**: The content needs to be manually reviewed again.
-   * *   **block**: The content needs to be blocked.
+   * - **pass**: The content passes the moderation.
+   * - **review**: The content requires manual review.
+   * - **block**: The content is blocked.
    * 
    * @example
    * pass
@@ -286,15 +320,19 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailCoverImage
 export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensorResult extends $dara.Model {
   /**
    * @remarks
-   * The labels of the moderation result. Valid values:
+   * The category of the moderation result. Valid values:
    * 
-   * *   **spam**: spam
-   * *   **ad**: ads
-   * *   **abuse**: abuse
-   * *   **flood**: excessive junk content
-   * *   **contraband**: prohibited content
-   * *   **meaningless**: meaningless content
-   * *   **normal**: normal content
+   * - **normal**: Normal.
+   * - **spam**: Spam.
+   * - **ad**: Advertisement.
+   * - **politics**: Political content.
+   * - **terrorism**: Terrorism.
+   * - **abuse**: Abuse.
+   * - **porn**: Pornography.
+   * - **flood**: Flooding.
+   * - **contraband**: Contraband.
+   * - **meaningless**: Meaningless.
+   * - **harmful**: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.
    * 
    * @example
    * normal
@@ -302,7 +340,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensor
   label?: string;
   /**
    * @remarks
-   * The score.
+   * The confidence score.
    * 
    * @example
    * 100
@@ -310,7 +348,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensor
   rate?: string;
   /**
    * @remarks
-   * The moderation scenario. Valid values: The value is **antispam**.
+   * The moderation scenario. Set the value to **antispam**, which indicates text anti-spam.
    * 
    * @example
    * antispam
@@ -318,11 +356,11 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensor
   scene?: string;
   /**
    * @remarks
-   * The recommended subsequent operation. Valid values:
+   * The moderation suggestion. Valid values:
    * 
-   * *   **pass**: The content passes the moderation.
-   * *   **review**: The content needs to be manually reviewed again.
-   * *   **block**: The content needs to be blocked.
+   * - **pass**: The content passes the moderation.
+   * - **review**: The content requires manual review.
+   * - **block**: The content is blocked.
    * 
    * @example
    * review
@@ -358,7 +396,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensor
 export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailInput extends $dara.Model {
   /**
    * @remarks
-   * The name of the OSS bucket in which the input media file is stored.
+   * The OSS bucket of the input file.
    * 
    * @example
    * bucket-test-in-****
@@ -366,7 +404,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailInput exte
   bucket?: string;
   /**
    * @remarks
-   * The OSS region in which the input media file resides.
+   * The OSS location of the input file.
    * 
    * @example
    * oss-cn-shanghai
@@ -374,7 +412,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailInput exte
   location?: string;
   /**
    * @remarks
-   * The name of the OSS object that is used as the input media file.
+   * The OSS object of the input file.
    * 
    * @example
    * test/ai/censor/test-****.mp4
@@ -408,15 +446,19 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailInput exte
 export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCensorResult extends $dara.Model {
   /**
    * @remarks
-   * The labels of the moderation result. Valid values:
+   * The label of the moderation result. Valid values:
    * 
-   * *   **normal**: normal content
-   * *   **spam**: spam
-   * *   **ad**: ads
-   * *   **abuse**: abuse
-   * *   **flood**: excessive junk content
-   * *   **contraband**: prohibited content
-   * *   **meaningless**: meaningless content
+   * - **normal**: Normal.
+   * - **spam**: Spam.
+   * - **ad**: Advertisement.
+   * - **politics**: Political content.
+   * - **terrorism**: Terrorism.
+   * - **abuse**: Abuse.
+   * - **porn**: Pornography.
+   * - **flood**: Flooding.
+   * - **contraband**: Contraband.
+   * - **meaningless**: Meaningless.
+   * - **harmful**: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.
    * 
    * @example
    * meaningless
@@ -424,7 +466,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCenso
   label?: string;
   /**
    * @remarks
-   * The score.
+   * The confidence score.
    * 
    * @example
    * 99.91
@@ -432,7 +474,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCenso
   rate?: string;
   /**
    * @remarks
-   * The moderation scenario. Valid values: The value is **antispam**.
+   * The moderation scenario. Set the value to **antispam**, which indicates text anti-spam.
    * 
    * @example
    * antispam
@@ -440,11 +482,11 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCenso
   scene?: string;
   /**
    * @remarks
-   * The recommended subsequent operation. Valid values:
+   * The moderation suggestion. Valid values:
    * 
-   * *   **pass**: The content passes the moderation.
-   * *   **review**: The content needs to be manually reviewed again.
-   * *   **block**: The content needs to be blocked.
+   * - **pass**: The content passes the moderation.
+   * - **review**: The content requires manual review.
+   * - **block**: The content is blocked.
    * 
    * @example
    * block
@@ -655,7 +697,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVensorCens
   censorResults?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVensorCensorResultCensorResults;
   /**
    * @remarks
-   * The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results.
+   * The token for the next page.
    * 
    * @example
    * ea04afcca7cd4e80b9ece8fbb251****
@@ -696,7 +738,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVensorCens
 export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfigOutputFile extends $dara.Model {
   /**
    * @remarks
-   * The OSS bucket that stores the output snapshots.
+   * The OSS bucket where the snapshot output file is stored.
    * 
    * @example
    * test-bucket-****
@@ -704,7 +746,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCenso
   bucket?: string;
   /**
    * @remarks
-   * The region in which the OSS bucket that stores the output snapshot resides.
+   * The OSS location of the data center where the snapshot output OSS bucket resides.
    * 
    * @example
    * oss-cn-shanghai
@@ -712,9 +754,9 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCenso
   location?: string;
   /**
    * @remarks
-   * The one or more OSS objects that are generated as the output snapshots.
+   * The OSS object of the snapshot output file.
    * 
-   * > In the example, {Count} is a placeholder. The OSS objects that are generated as output snapshots are named `output00001-****.jpg`, `output00002-****.jpg`, and so on.
+   * > In the example, {Count} is a placeholder. The image objects are named in the format of `output00001-****.jpg`, `output00002-****.jpg`, and so on.
    * 
    * @example
    * output{Count}.jpg
@@ -756,15 +798,15 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCenso
   bizType?: string;
   /**
    * @remarks
-   * The information about output snapshots.
+   * The storage path of the video snapshot results.
    */
   outputFile?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfigOutputFile;
   /**
    * @remarks
-   * Indicates whether the video content needs to be moderated. Default value: **true** Valid values:
+   * Specifies whether to moderate the video content. Default value: **true**. Valid values:
    * 
-   * *   **true**: The video content needs to be moderated.
-   * *   **false**: The video content does not need to be moderated.
+   * - **true**: Moderate the video content.
+   * - **false**: Do not moderate the video content.
    * 
    * @example
    * true
@@ -799,15 +841,19 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCenso
 }
 
 export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail extends $dara.Model {
+  /**
+   * @remarks
+   * The audio moderation result.
+   */
   audioCensorResult?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailAudioCensorResult;
   /**
    * @remarks
-   * The moderation result of live comments.
+   * The live comment moderation result.
    */
   barrageCensorResult?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCensorResult;
   /**
    * @remarks
-   * The error code returned if the job fails. This parameter is not returned if the job is successful.
+   * The error code returned when the job fails. This parameter is not returned when the job is successful.
    * 
    * @example
    * InvalidParameter.ResourceNotFound
@@ -816,7 +862,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail extends $
   coverImageCensorResults?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailCoverImageCensorResults;
   /**
    * @remarks
-   * The time when the job was created.
+   * The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2018-09-13T16:32:24Z
@@ -824,12 +870,12 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail extends $
   creationTime?: string;
   /**
    * @remarks
-   * The moderation result of the description.
+   * The description moderation result.
    */
   descCensorResult?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensorResult;
   /**
    * @remarks
-   * The time when the job was complete.
+   * The completion time in the YYYY-MM-DD format.
    * 
    * @example
    * 2018-09-21
@@ -837,7 +883,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail extends $
   finishTime?: string;
   /**
    * @remarks
-   * The information about the job input.
+   * The job input.
    */
   input?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailInput;
   /**
@@ -850,7 +896,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail extends $
   jobId?: string;
   /**
    * @remarks
-   * The error message returned if the job fails. This parameter is not returned if the job is successful.
+   * The error message returned when the job fails. This parameter is not returned when the job is successful.
    * 
    * @example
    * The resource operated cannot be found
@@ -858,7 +904,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail extends $
   message?: string;
   /**
    * @remarks
-   * The ID of the ApsaraVideo Media Processing (MPS) queue to which the content moderation job is submitted.
+   * The ID of the MPS queue.
    * 
    * @example
    * c5b30b7c0d0e4a0abde1d5f9e751****
@@ -866,7 +912,7 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail extends $
   pipelineId?: string;
   /**
    * @remarks
-   * The status of the job. Valid values:
+   * The job status.
    * 
    * @example
    * Success
@@ -874,13 +920,13 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail extends $
   state?: string;
   /**
    * @remarks
-   * The overall result of the job. Valid values:
+   * The overall moderation result of the job. Valid values:
    * 
-   * *   **pass**: The content passes the moderation.
-   * *   **review**: The content needs to be manually reviewed again.
-   * *   **block**: The content needs to be blocked.
+   * - **pass**: The content passes the moderation.
+   * - **review**: The content requires manual review.
+   * - **block**: The content is blocked.
    * 
-   * If the moderation result of one type of the moderated content is review, the overall result is review. If the moderation result of one type of the moderated content is block, the overall result is block.
+   * If the moderation result of any category is review, the overall result is review. If the moderation result of any category is block, the overall result is block.
    * 
    * @example
    * block
@@ -888,12 +934,12 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail extends $
   suggestion?: string;
   /**
    * @remarks
-   * The moderation result of the title.
+   * The title moderation result.
    */
   titleCensorResult?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCensorResult;
   /**
    * @remarks
-   * The custom data.
+   * The custom user data.
    * 
    * @example
    * example userdata ****
@@ -901,12 +947,12 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail extends $
   userData?: string;
   /**
    * @remarks
-   * The moderation results of the video.
+   * The video moderation result.
    */
   vensorCensorResult?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVensorCensorResult;
   /**
    * @remarks
-   * The video moderation configurations.
+   * The video moderation configuration.
    */
   videoCensorConfig?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfig;
   static names(): { [key: string]: string } {
@@ -989,12 +1035,12 @@ export class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail extends $
 export class QueryMediaCensorJobDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The results of the content moderation job.
+   * The list of content moderation job results.
    */
   mediaCensorJobDetail?: QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * B42299E6-F71F-465F-8FE9-4FC2E3D3C2CA

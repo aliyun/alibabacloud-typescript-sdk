@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitSnapshotJobResponseBodySnapshotJobInput extends $dara.Model {
   /**
    * @remarks
-   * The OSS bucket that stores the object.
+   * The OSS bucket where the input file is stored.
    * 
    * @example
    * example
@@ -13,15 +13,15 @@ export class SubmitSnapshotJobResponseBodySnapshotJobInput extends $dara.Model {
   bucket?: string;
   /**
    * @remarks
-   * The region in which the OSS bucket resides.
+   * The data center where the input OSS bucket resides (OSS location).
    * 
    * @example
-   * example-location\\"
+   * example-location\"
    */
   location?: string;
   /**
    * @remarks
-   * The OSS object that is used as the input file.
+   * The input file (OSS object).
    * 
    * @example
    * example.flv
@@ -29,7 +29,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobInput extends $dara.Model {
   object?: string;
   /**
    * @remarks
-   * The ARN of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.
+   * The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.
    * 
    * @example
    * acs:ram::1:role/testrole
@@ -65,7 +65,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobInput extends $dara.Model {
 export class SubmitSnapshotJobResponseBodySnapshotJobMNSMessageResult extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the job fails. This parameter is not returned if the job is successful.
+   * The error code returned when the notification fails. This parameter is not returned if the notification is successful.
    * 
    * @example
    * InvalidParameter
@@ -73,7 +73,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobMNSMessageResult extends $d
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the job fails. This parameter is not returned if the job is successful.
+   * The error message returned when the notification fails. This parameter is not returned if the notification is successful.
    * 
    * @example
    * The resource operated InputFile is bad
@@ -81,7 +81,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobMNSMessageResult extends $d
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the message. This parameter is not returned if the job fails.
+   * The message ID returned when the notification is successful. This parameter is not returned if the notification fails.
    * 
    * @example
    * 799454621135656C7F815F198A76****
@@ -115,7 +115,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobMNSMessageResult extends $d
 export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigOutputFile extends $dara.Model {
   /**
    * @remarks
-   * The OSS bucket that stores the output snapshot.
+   * The OSS bucket where the output file is stored.
    * 
    * @example
    * example
@@ -123,7 +123,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigOutputFile ex
   bucket?: string;
   /**
    * @remarks
-   * The OSS region in which the OSS bucket for storing the output snapshot resides.
+   * The data center where the output OSS bucket resides (OSS location).
    * 
    * @example
    * example-location
@@ -131,7 +131,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigOutputFile ex
   location?: string;
   /**
    * @remarks
-   * The OSS object that is generated as the output file of the snapshot job.
+   * The output file (OSS object).
    * 
    * @example
    * test.png
@@ -139,7 +139,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigOutputFile ex
   object?: string;
   /**
    * @remarks
-   * The Alibaba Cloud Resource Name (ARN) of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.
+   * The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.
    * 
    * @example
    * acs:ram::1:role/testrole
@@ -175,7 +175,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigOutputFile ex
 export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut extends $dara.Model {
   /**
    * @remarks
-   * The height of a single image. The default value is the height of the output snapshot.
+   * The height of a single image. Default value: the height of the snapshot output resolution.
    * 
    * @example
    * 100
@@ -183,7 +183,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut exten
   cellHeight?: string;
   /**
    * @remarks
-   * The step for selecting a single image.
+   * The step size for selecting a single image.
    * 
    * @example
    * 3
@@ -191,7 +191,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut exten
   cellSelStep?: string;
   /**
    * @remarks
-   * The width of a single image. The default value is the width of the output snapshot.
+   * The width of a single image. Default value: the width of the snapshot output resolution.
    * 
    * @example
    * 100
@@ -200,11 +200,10 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut exten
   /**
    * @remarks
    * The background color.
+   * - Default value: **black**.
+   * - Valid values: **color keyword** and **random**.
    * 
-   * *   Default value: **black**.
-   * *   You can set the Color parameter to a **color keyword** or **random** in the request.
-   * 
-   * > If you want to set the background color to black, you can specify the color keyword in one of the following three formats: Black, black, and #000000.
+   * > A color keyword supports three formats. For example, black can be specified as Black, black, or #000000.
    * 
    * @example
    * black
@@ -212,7 +211,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut exten
   color?: string;
   /**
    * @remarks
-   * The number of columns that the tiled image contains. Default value: **10**.
+   * The number of columns in the image sprite. Default value: **10**.
    * 
    * @example
    * 10
@@ -220,11 +219,13 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut exten
   columns?: string;
   /**
    * @remarks
-   * Indicates whether the single images are retained. Valid values:
+   * Specifies whether to retain the single images. Valid values:
    * 
-   * *   **true**: The single images are retained.
-   * *   **false**: The single images are not retained.
-   * *   Default value: **true**.
+   * - **true**: Retains the single images.
+   * 
+   * - **false**: Does not retain the single images.
+   * 
+   * - Default value: **true**.
    * 
    * @example
    * false
@@ -232,7 +233,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut exten
   isKeepCellPic?: string;
   /**
    * @remarks
-   * The number of rows that the tiled image contains. Default value: **10**.
+   * The number of rows in the image sprite. Default value: **10**.
    * 
    * @example
    * 10
@@ -240,10 +241,11 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut exten
   lines?: string;
   /**
    * @remarks
-   * The margin width of the tiled image.
+   * The width of the outer frame.
    * 
-   * *   Default value: **0**.
-   * *   Unit: pixel.
+   * - Default value: **0**.
+   * 
+   * - Unit: pixels.
    * 
    * @example
    * 5
@@ -251,10 +253,11 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut exten
   margin?: string;
   /**
    * @remarks
-   * The distance between two consecutive single images in the tiled image.
+   * The spacing between images.
    * 
-   * *   Default value: **0**.
-   * *   Unit: pixel.
+   * - Default value: **0**.
+   * 
+   * - Unit: pixels.
    * 
    * @example
    * 0
@@ -300,7 +303,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut exten
 export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOutputFile extends $dara.Model {
   /**
    * @remarks
-   * The OSS bucket that stores the object.
+   * The OSS bucket where the output file is stored.
    * 
    * @example
    * example
@@ -308,7 +311,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOutputFil
   bucket?: string;
   /**
    * @remarks
-   * The ID of the region in which the OSS bucket that stores the object is located.
+   * The data center where the output OSS bucket resides (OSS location).
    * 
    * @example
    * example-location
@@ -316,7 +319,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOutputFil
   location?: string;
   /**
    * @remarks
-   * The OSS object that is generated as the output file of the tiling job.
+   * The output file (OSS object).
    * 
    * @example
    * example.png
@@ -324,7 +327,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOutputFil
   object?: string;
   /**
    * @remarks
-   * The ARN of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.
+   * The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.
    * 
    * @example
    * acs:ram::1:role/testrole
@@ -386,12 +389,11 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTimeArray ext
 export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfig extends $dara.Model {
   /**
    * @remarks
-   * The type of the snapshot. Default value: **Normal**. Valid values:
+   * The snapshot type. Default value: **normal**. Valid values:
+   * - **normal**: normal frame.
+   * - **intra**: I-frame (keyframe).
    * 
-   * *   **normal**: normal frames.
-   * *   **intra**: I-frames (keyframes).
-   * 
-   * > If the FrameType parameter is set to intra in the request, only keyframes are captured. If no keyframe is found at the specified point in time, the keyframe closest to the specified point in time is captured. Keyframes are captured faster than normal frames if the same snapshot rules are applied.
+   * > If the FrameType parameter Settings in the request parameter is I-frame (keyframe), only keyframes are captured. If the specified time point is not a keyframe, the nearest keyframe is captured. Under the same snapshot rules, capturing keyframes is faster than capturing normal frames.
    * 
    * @example
    * intra
@@ -399,7 +401,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfig extends $dar
   frameType?: string;
   /**
    * @remarks
-   * The height of the output snapshot.
+   * The height of the output snapshot image.
    * 
    * @example
    * 8
@@ -407,11 +409,11 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfig extends $dar
   height?: string;
   /**
    * @remarks
-   * The interval for capturing snapshots.
+   * The time interval between snapshots.
    * 
-   * *   If this parameter is specified in the request, snapshots are captured at intervals. The value must be greater than 0 in the request.
-   * *   Unit: seconds.
-   * *   Default value: **10**.
+   * - If this parameter is specified, sequential snapshots are taken, and the value must be greater than 0.
+   * - Unit: seconds.
+   * - Default value: **10**.
    * 
    * @example
    * 20
@@ -419,7 +421,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfig extends $dar
   interval?: string;
   /**
    * @remarks
-   * The number of snapshots. If the Num parameter is set in the request, snapshots are captured at intervals.
+   * The number of snapshots. If this parameter is specified, sequential snapshots are taken.
    * 
    * @example
    * 10
@@ -427,31 +429,35 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfig extends $dar
   num?: string;
   /**
    * @remarks
-   * The information about the output file of the snapshot job.
+   * The OSS configuration for the snapshot output.
    */
   outputFile?: SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigOutputFile;
   /**
    * @remarks
-   * The tiling configurations.
+   * The image sprite configuration.
    */
   tileOut?: SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut;
   /**
    * @remarks
-   * The information about the output file of the tiling job.
+   * The OSS configuration for the output image sprite.
    */
   tileOutputFile?: SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOutputFile;
   /**
    * @remarks
-   * The start time for capturing snapshots. Unit: milliseconds.
+   * The start time of the snapshot. Unit: milliseconds.
    * 
    * @example
    * 5
    */
   time?: string;
+  /**
+   * @example
+   * [10050, 50000, 110000, 1000500, 1100500]
+   */
   timeArray?: SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTimeArray;
   /**
    * @remarks
-   * The width of the output snapshot.
+   * The width of the output snapshot image.
    * 
    * @example
    * 8
@@ -511,7 +517,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfig extends $dar
 export class SubmitSnapshotJobResponseBodySnapshotJob extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the job fails. This parameter is not returned if the job is successful.
+   * The error code returned when the snapshot job fails. This parameter is not returned if the job is successful.
    * 
    * @example
    * ResourceContentBad
@@ -519,7 +525,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJob extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The number of snapshots that are captured.
+   * The number of captured snapshots.
    * 
    * @example
    * 1
@@ -527,7 +533,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJob extends $dara.Model {
   count?: string;
   /**
    * @remarks
-   * The time when the job was created.
+   * The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2021-05-19T03:11:48Z
@@ -535,7 +541,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJob extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * The ID of the snapshot job.
+   * The snapshot job ID.
    * 
    * @example
    * f4e3b9ba9f3840c39d6e288056f0****
@@ -543,17 +549,17 @@ export class SubmitSnapshotJobResponseBodySnapshotJob extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The information about the job input.
+   * The job input.
    */
   input?: SubmitSnapshotJobResponseBodySnapshotJobInput;
   /**
    * @remarks
-   * The message sent by MNS to notify the user of the job result.
+   * The result of the MNS notification for job completion.
    */
   MNSMessageResult?: SubmitSnapshotJobResponseBodySnapshotJobMNSMessageResult;
   /**
    * @remarks
-   * The error message returned if the job fails. This parameter is not returned if the job is successful.
+   * The error message returned when the snapshot job fails. This parameter is not returned if the job is successful.
    * 
    * @example
    * The resource operated InputFile is bad
@@ -561,7 +567,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJob extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the MPS queue to which the snapshot job is submitted.
+   * The MPS queue ID.
    * 
    * @example
    * dd3dae411e704030b921e52698e5****
@@ -569,17 +575,18 @@ export class SubmitSnapshotJobResponseBodySnapshotJob extends $dara.Model {
   pipelineId?: string;
   /**
    * @remarks
-   * The snapshot configurations.
+   * The snapshot configuration.
    */
   snapshotConfig?: SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfig;
   /**
    * @remarks
-   * The status of the snapshot job. Valid values:
+   * The snapshot status. Valid values:
+   * - **Submitted**: The job is submitted.
+   * - **Snapshoting**: The snapshot is being taken.
    * 
-   * *   **Submitted**: The job is submitted.
-   * *   **Snapshoting**: The job is being processed.
-   * *   **Success**: The job is successful.
-   * *   **Fail**: The job fails.
+   * - **Success**: The snapshot job is successful.
+   * 
+   * - **Fail**: The snapshot job fails.
    * 
    * @example
    * Snapshoting
@@ -587,7 +594,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJob extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The number of single images that are contained in the tiled image.
+   * The number of images in the image sprite.
    * 
    * @example
    * 5
@@ -595,7 +602,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJob extends $dara.Model {
   tileCount?: string;
   /**
    * @remarks
-   * The custom data.
+   * The custom user data.
    * 
    * @example
    * testid-001
@@ -656,7 +663,7 @@ export class SubmitSnapshotJobResponseBodySnapshotJob extends $dara.Model {
 export class SubmitSnapshotJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 19B6D8C5-A5DD-467A-B435-29D393C71E2D
@@ -664,7 +671,7 @@ export class SubmitSnapshotJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information about the snapshot job.
+   * The snapshot job.
    */
   snapshotJob?: SubmitSnapshotJobResponseBodySnapshotJob;
   static names(): { [key: string]: string } {

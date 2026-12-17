@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UnbindOutputBucketResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The operation that you want to perform. Set the value to **UnbindOutputBucket**.
+   * The request ID.
    * 
    * @example
    * 4AEA0480-32F4-1656-92B3-F4D4CDE6BBB3

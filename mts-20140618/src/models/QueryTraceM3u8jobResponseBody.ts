@@ -4,46 +4,73 @@ import * as $dara from '@darabonba/typescript';
 
 export class QueryTraceM3u8JobResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The creation time.
+   * 
    * @example
    * 1627357322
    */
   gmtCreate?: number;
   /**
+   * @remarks
+   * The update time.
+   * 
    * @example
    * 1627357327
    */
   gmtModified?: number;
   /**
+   * @remarks
+   * The job ID.
+   * 
    * @example
    * 88c6ca184c0e47098a5b665e2a12****
    */
   jobId?: string;
   /**
+   * @remarks
+   * The media ID.
+   * 
    * @example
    * 437bd2b516ffda105d07b12a9a82****
    */
   mediaId?: string;
   /**
+   * @remarks
+   * The watermarked video output.
+   * 
    * @example
    * {"Bucket":"ivison-test","Location":"oss-cn-shanghai","Object":"out.mp4"}
    */
   output?: string;
   /**
+   * @remarks
+   * The status.
+   * 
    * @example
    * success
    */
   status?: string;
   /**
+   * @remarks
+   * The watermark information.
+   * 
    * @example
-   * 平头哥半导体(上海)
+   * T-Head Semiconductor(Shanghai)
    */
   trace?: string;
   /**
+   * @remarks
+   * The user data.
+   * 
    * @example
    * 123
    */
   userData?: string;
   /**
+   * @remarks
+   * The user ID.
+   * 
    * @example
    * 13466****
    */
@@ -86,8 +113,15 @@ export class QueryTraceM3u8JobResponseBodyData extends $dara.Model {
 }
 
 export class QueryTraceM3u8JobResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The returned data.
+   */
   data?: QueryTraceM3u8JobResponseBodyData[];
   /**
+   * @remarks
+   * The returned message.
+   * 
    * @example
    * ok
    */
@@ -101,6 +135,9 @@ export class QueryTraceM3u8JobResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * The status code.
+   * 
    * @example
    * 200
    */

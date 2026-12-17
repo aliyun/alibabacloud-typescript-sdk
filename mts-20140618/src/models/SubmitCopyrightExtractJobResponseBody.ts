@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class SubmitCopyrightExtractJobResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The job ID.
+   * 
    * @example
    * ebbfe90c63b54ed4b61acb2f6c44****
    */
@@ -30,8 +33,15 @@ export class SubmitCopyrightExtractJobResponseBodyData extends $dara.Model {
 }
 
 export class SubmitCopyrightExtractJobResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The returned data.
+   */
   data?: SubmitCopyrightExtractJobResponseBodyData;
   /**
+   * @remarks
+   * The returned message.
+   * 
    * @example
    * ok
    */
@@ -45,6 +55,9 @@ export class SubmitCopyrightExtractJobResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * The status code.
+   * 
    * @example
    * 200
    */

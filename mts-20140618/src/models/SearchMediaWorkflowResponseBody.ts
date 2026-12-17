@@ -70,7 +70,7 @@ export class SearchMediaWorkflowResponseBody extends $dara.Model {
   mediaWorkflowList?: SearchMediaWorkflowResponseBodyMediaWorkflowList;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number.
    * 
    * @example
    * 1
@@ -78,7 +78,7 @@ export class SearchMediaWorkflowResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page.
+   * The number of entries to return on each page.
    * 
    * @example
    * 10
@@ -94,7 +94,7 @@ export class SearchMediaWorkflowResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

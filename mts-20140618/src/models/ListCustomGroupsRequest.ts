@@ -5,6 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListCustomGroupsRequest extends $dara.Model {
   /**
    * @remarks
+   * The custom type. Valid values:
+   * 
+   * - landmark: custom landmark.
+   * 
+   * - object: custom object.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -15,6 +21,8 @@ export class ListCustomGroupsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
+   * The page number.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -23,6 +31,8 @@ export class ListCustomGroupsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
+   * The number of entries per page. Maximum value: 50.
+   * 
    * This parameter is required.
    * 
    * @example

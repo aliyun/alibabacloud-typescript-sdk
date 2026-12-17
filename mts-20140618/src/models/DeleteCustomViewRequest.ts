@@ -5,6 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCustomViewRequest extends $dara.Model {
   /**
    * @remarks
+   * The custom type. Valid values:
+   * - landmark: custom landmark.
+   * - object: custom object.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +17,8 @@ export class DeleteCustomViewRequest extends $dara.Model {
   algorithm?: string;
   /**
    * @remarks
+   * The ID of the entity in the custom library.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -21,6 +27,8 @@ export class DeleteCustomViewRequest extends $dara.Model {
   customEntityId?: string;
   /**
    * @remarks
+   * The ID of the custom library.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -29,6 +37,8 @@ export class DeleteCustomViewRequest extends $dara.Model {
   customGroupId?: string;
   /**
    * @remarks
+   * The ID of the view image for the entity in the custom library.
+   * 
    * This parameter is required.
    * 
    * @example

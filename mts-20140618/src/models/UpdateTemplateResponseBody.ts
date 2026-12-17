@@ -5,12 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateTemplateResponseBodyTemplateAudioVolume extends $dara.Model {
   /**
    * @remarks
-   * The expected volume.
-   * 
-   * *   This parameter takes effect only if the value of Method is dynamic.
-   * *   Unit: decibel.
-   * *   Valid values: [-70,-5].
-   * *   Default value: -6.
+   * The target integrated loudness.
+   * - This parameter takes effect only when Method is set to dynamic.
+   * - Unit: dB.
+   * - Valid values: [-70,-5].
+   * - Default value: -6.
    * 
    * @example
    * -6
@@ -18,12 +17,11 @@ export class UpdateTemplateResponseBodyTemplateAudioVolume extends $dara.Model {
   integratedLoudnessTarget?: string;
   /**
    * @remarks
-   * The increased volume relative to the volume of the input audio.
-   * 
-   * *   This parameter takes effect only if the value of Method is linear.
-   * *   Unit: decibel.
-   * *   Valid values: less than or equal to 20.
-   * *   Default value: -20.
+   * The volume increase relative to the input audio.
+   * - This parameter takes effect only when Method is set to linear.
+   * - Unit: dB.
+   * - Valid values: up to 20 dB.
+   * - Default value: -20 dB.
    * 
    * @example
    * -20
@@ -31,12 +29,11 @@ export class UpdateTemplateResponseBodyTemplateAudioVolume extends $dara.Model {
   level?: string;
   /**
    * @remarks
-   * The range of the volume relative to the expected volume.
-   * 
-   * *   This parameter takes effect only if the value of Method is dynamic.
-   * *   Unit: decibel.
-   * *   Valid values: [1,20].
-   * *   Default value: 8.
+   * The loudness range relative to the target volume.
+   * - This parameter takes effect only when Method is set to dynamic.
+   * - Unit: dB.
+   * - Valid values: [1,20].
+   * - Default value: 8.
    * 
    * @example
    * 8
@@ -46,9 +43,10 @@ export class UpdateTemplateResponseBodyTemplateAudioVolume extends $dara.Model {
    * @remarks
    * The volume adjustment method. Valid values:
    * 
-   * *   **auto**
-   * *   **dynamic**
-   * *   **linear**
+   * - **auto**: automatic adjustment.
+   * - **dynamic**: dynamic adjustment.
+   * 
+   * - **linear**: linear adjustment.
    * 
    * @example
    * auto
@@ -58,7 +56,7 @@ export class UpdateTemplateResponseBodyTemplateAudioVolume extends $dara.Model {
    * @remarks
    * The volume adjustment coefficient.
    * 
-   * This parameter takes effect only if the value of Method is adaptive.
+   * This parameter takes effect only when Method is set to adaptive.
    * 
    * Valid values: [0,1].
    * 
@@ -71,11 +69,10 @@ export class UpdateTemplateResponseBodyTemplateAudioVolume extends $dara.Model {
   /**
    * @remarks
    * The peak volume.
-   * 
-   * *   This parameter takes effect only if the value of Method is dynamic.
-   * *   Unit: decibel.
-   * *   Valid values: [-9,0].
-   * *   Default value: -1.
+   * - This parameter takes effect only when Method is set to dynamic.
+   * - Unit: dB.
+   * - Valid values: [-9,0].
+   * - Default value: -1.
    * 
    * @example
    * -1
@@ -115,7 +112,11 @@ export class UpdateTemplateResponseBodyTemplateAudioVolume extends $dara.Model {
 export class UpdateTemplateResponseBodyTemplateAudio extends $dara.Model {
   /**
    * @remarks
-   * The ID of the transcoding template.
+   * The audio bitrate of the output file.
+   * 
+   * - Valid values: **[8,1000\]**.
+   * - Unit: Kbps.
+   * - Default value: **128**.
    * 
    * @example
    * 500
@@ -123,11 +124,7 @@ export class UpdateTemplateResponseBodyTemplateAudio extends $dara.Model {
   bitrate?: string;
   /**
    * @remarks
-   * The audio bitrate of the output file.
-   * 
-   * *   Valid values: 8 to 1000.****
-   * *   Unit: Kbit/s.
-   * *   Default value: **128**.
+   * The number of audio channels. Default value: **2**.
    * 
    * @example
    * 2
@@ -135,10 +132,15 @@ export class UpdateTemplateResponseBodyTemplateAudio extends $dara.Model {
   channels?: string;
   /**
    * @remarks
-   * The sampling rate.
+   * The audio codec format. Default value: **aac**. Valid values:
    * 
-   * *   Unit: Hz.
-   * *   Default value: **44100**.
+   * - **aac**
+   * 
+   * - **mp3**
+   * 
+   * - **vorbis**
+   * 
+   * - **flac**
    * 
    * @example
    * aac
@@ -146,11 +148,17 @@ export class UpdateTemplateResponseBodyTemplateAudio extends $dara.Model {
   codec?: string;
   /**
    * @remarks
-   * Indicates whether the audio stream is deleted.
+   * The audio encoding preset. Valid values when **Codec** is set to **aac**:
    * 
-   * *   **true**: The audio stream is deleted.
-   * *   **false**: The audio stream is retained.
-   * *   Default value: **false**.
+   * - **aac_low**
+   * 
+   * - **aac_he**
+   * 
+   * - **aac_he_v2**
+   * 
+   * - **aac_ld**
+   * 
+   * - **aac_eld**
    * 
    * @example
    * aac_low
@@ -158,7 +166,7 @@ export class UpdateTemplateResponseBodyTemplateAudio extends $dara.Model {
   profile?: string;
   /**
    * @remarks
-   * The number of sound channels. Default value: **2**.
+   * The intensity of the independent denoising algorithm.
    * 
    * @example
    * 1
@@ -166,12 +174,11 @@ export class UpdateTemplateResponseBodyTemplateAudio extends $dara.Model {
   qscale?: string;
   /**
    * @remarks
-   * The audio codec format. Default value: **aac**. Valid values:
+   * Specifies whether to delete the audio stream.
    * 
-   * *   **aac**
-   * *   **mp3**
-   * *   **vorbis**
-   * *   **flac**
+   * - **true**: Deletes the audio stream.
+   * - **false**: Retains the audio stream.
+   * - Default value: **false**.
    * 
    * @example
    * false
@@ -179,7 +186,10 @@ export class UpdateTemplateResponseBodyTemplateAudio extends $dara.Model {
   remove?: string;
   /**
    * @remarks
-   * The level of the independent denoising algorithm.
+   * The sampling rate.
+   * 
+   * - Unit: Hz.
+   * - Default value: **44100**.
    * 
    * @example
    * 44100
@@ -187,7 +197,7 @@ export class UpdateTemplateResponseBodyTemplateAudio extends $dara.Model {
   samplerate?: string;
   /**
    * @remarks
-   * The volume control configurations.
+   * The volume control settings.
    */
   volume?: UpdateTemplateResponseBodyTemplateAudioVolume;
   static names(): { [key: string]: string } {
@@ -261,7 +271,7 @@ export class UpdateTemplateResponseBodyTemplateContainer extends $dara.Model {
 export class UpdateTemplateResponseBodyTemplateMuxConfigGif extends $dara.Model {
   /**
    * @remarks
-   * The loop count.
+   * The palette color dithering method. Valid values for the dithering algorithm: sierra and bayer.
    * 
    * @example
    * bayer
@@ -269,7 +279,7 @@ export class UpdateTemplateResponseBodyTemplateMuxConfigGif extends $dara.Model 
   ditherMode?: string;
   /**
    * @remarks
-   * The color dithering algorithm of the palette. Valid values: sierra and bayer.
+   * The pause duration of the last frame. Unit: milliseconds.
    * 
    * @example
    * false
@@ -277,7 +287,7 @@ export class UpdateTemplateResponseBodyTemplateMuxConfigGif extends $dara.Model 
   finalDelay?: string;
   /**
    * @remarks
-   * The segment configurations.
+   * The custom palette feature.
    * 
    * @example
    * 0
@@ -285,7 +295,7 @@ export class UpdateTemplateResponseBodyTemplateMuxConfigGif extends $dara.Model 
   isCustomPalette?: string;
   /**
    * @remarks
-   * Indicates whether the custom palette is used.
+   * The number of loops.
    * 
    * @example
    * 0
@@ -321,7 +331,7 @@ export class UpdateTemplateResponseBodyTemplateMuxConfigGif extends $dara.Model 
 export class UpdateTemplateResponseBodyTemplateMuxConfigSegment extends $dara.Model {
   /**
    * @remarks
-   * The name of the template.
+   * The segment duration. Unit: seconds.
    * 
    * @example
    * 10
@@ -351,7 +361,7 @@ export class UpdateTemplateResponseBodyTemplateMuxConfigSegment extends $dara.Mo
 export class UpdateTemplateResponseBodyTemplateMuxConfigWebp extends $dara.Model {
   /**
    * @remarks
-   * The transmuxing configurations for GIF.
+   * The number of loops.
    * 
    * @example
    * 0
@@ -381,17 +391,17 @@ export class UpdateTemplateResponseBodyTemplateMuxConfigWebp extends $dara.Model
 export class UpdateTemplateResponseBodyTemplateMuxConfig extends $dara.Model {
   /**
    * @remarks
-   * The duration for which the final frame is paused. Unit: milliseconds.
+   * The muxing configuration for GIF.
    */
   gif?: UpdateTemplateResponseBodyTemplateMuxConfigGif;
   /**
    * @remarks
-   * The length of the segment. Unit: seconds.
+   * The segment configuration.
    */
   segment?: UpdateTemplateResponseBodyTemplateMuxConfigSegment;
   /**
    * @remarks
-   * The loop count.
+   * The muxing configuration for WebP.
    */
   webp?: UpdateTemplateResponseBodyTemplateMuxConfigWebp;
   static names(): { [key: string]: string } {
@@ -431,11 +441,13 @@ export class UpdateTemplateResponseBodyTemplateMuxConfig extends $dara.Model {
 export class UpdateTemplateResponseBodyTemplateTransConfig extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the video bitrate is checked. If this parameter is set to true and the system detects that the video bitrate of the output file is greater than that of the input file, the video bitrate of the input file is retained after transcoding. Valid values:
+   * The resolution rewriting method. Default value: **none**. Valid values:
    * 
-   * *   **true**: The video bitrate is checked.
-   * *   **false**: The video bitrate is not checked.
-   * *   Default value: **false**.
+   * - rescale: range stretching
+   * 
+   * - crop: batch cropping
+   * 
+   * - none: no change.
    * 
    * @example
    * none
@@ -443,11 +455,12 @@ export class UpdateTemplateResponseBodyTemplateTransConfig extends $dara.Model {
   adjDarMethod?: string;
   /**
    * @remarks
-   * The transcoding mode. Default value: **onepass**. Valid values:
-   * 
-   * *   **onepass**
-   * *   **twopass**
-   * *   **CBR**
+   * Specifies whether to check the audio bitrate. If the output audio bitrate is greater than the source audio bitrate, the output audio bitrate is considered equal to the source audio bitrate, and the specified audio bitrate parameter does not take effect. The priority of this parameter is lower than that of IsCheckAudioBitrateFail.
+   * - **true**: Checks the audio bitrate.
+   * - **false**: Does not check the audio bitrate.
+   * - Default value:
+   *     - If the parameter is empty and the codec is different from that of the input source: false.
+   *     - If the parameter is empty and the codec is the same as that of the input source: true.
    * 
    * @example
    * false
@@ -455,10 +468,11 @@ export class UpdateTemplateResponseBodyTemplateTransConfig extends $dara.Model {
   isCheckAudioBitrate?: string;
   /**
    * @remarks
-   * The status of the template. Valid values:
+   * Specifies whether to check the audio bitrate. The priority of this parameter is higher than that of IsCheckAudioBitrate.
    * 
-   * *   **Normal**: The template is normal.
-   * *   **Deleted**: The template is deleted.
+   * - **true**: Checks the audio bitrate.
+   * - **false**: Does not check the audio bitrate.
+   * - Default value: **false**.
    * 
    * @example
    * false
@@ -466,11 +480,10 @@ export class UpdateTemplateResponseBodyTemplateTransConfig extends $dara.Model {
   isCheckAudioBitrateFail?: string;
   /**
    * @remarks
-   * Indicates whether the video bitrate is checked. This parameter has a higher priority than the IsCheckVideoBitrate parameter. Valid values:
-   * 
-   * *   **true**: The video bitrate is checked
-   * *   **false**: The video bitrate is not checked.
-   * *   Default value: **false**.
+   * Specifies whether to check the resolution. If the output resolution is greater than the input resolution (based on width or height), the output resolution is set to the input resolution.
+   * - **true**: Checks the resolution.
+   * - **false**: Does not check the resolution.
+   * - Default value: **false**.
    * 
    * @example
    * false
@@ -478,11 +491,10 @@ export class UpdateTemplateResponseBodyTemplateTransConfig extends $dara.Model {
   isCheckReso?: string;
   /**
    * @remarks
-   * Indicates whether the audio bitrate is checked. This parameter has a higher priority than the IsCheckAudioBitrate parameter. Valid values:
-   * 
-   * *   **true**: The audio bitrate is checked.
-   * *   **false**: The audio bitrate is not checked.
-   * *   Default value: **false**.
+   * Specifies whether to check the resolution. If the output resolution is greater than the input resolution (based on width or height), a transcoding failure is returned.
+   * - **true**: Checks the resolution.
+   * - **false**: Does not check the resolution.
+   * - Default value: **false**.
    * 
    * @example
    * false
@@ -490,11 +502,10 @@ export class UpdateTemplateResponseBodyTemplateTransConfig extends $dara.Model {
   isCheckResoFail?: string;
   /**
    * @remarks
-   * Indicates whether the resolution is checked. If this parameter is set to true and the system detects that the resolution of the output file is higher than that of the input file based on the width or height, an error that indicates a transcoding failure is returned. Valid values:
-   * 
-   * *   **true**: The resolution is checked.
-   * *   **false**: The resolution is not checked.
-   * *   Default value: **false**.
+   * Specifies whether to check the video bitrate. If the output video bitrate is greater than the input video bitrate, the output video bitrate is set to the input video bitrate.
+   * - **true**: Checks the video bitrate.
+   * - **false**: Does not check the video bitrate.
+   * - Default value: **false**.
    * 
    * @example
    * false
@@ -502,11 +513,11 @@ export class UpdateTemplateResponseBodyTemplateTransConfig extends $dara.Model {
   isCheckVideoBitrate?: string;
   /**
    * @remarks
-   * The method of resolution adjustment. Default value: **none**. Valid values:
+   * Specifies whether to check the video bitrate. The priority of this parameter is higher than that of IsCheckVideoBitrate.
    * 
-   * *   rescale: The input video is rescaled.
-   * *   crop: The input video is cropped.
-   * *   none: No change is made.
+   * - **true**: Checks the video bitrate.
+   * - **false**: Does not check the video bitrate.
+   * - Default value: **false**.
    * 
    * @example
    * false
@@ -514,11 +525,13 @@ export class UpdateTemplateResponseBodyTemplateTransConfig extends $dara.Model {
   isCheckVideoBitrateFail?: string;
   /**
    * @remarks
-   * Indicates whether the resolution is checked. If the output resolution is higher than the input resolution based on the width or height, the input resolution is retained after transcoding. Valid values:
+   * The transcoding mode. Default value: **onepass**. Valid values:
    * 
-   * *   **true**: The resolution is checked.
-   * *   **false**: The resolution is not checked.
-   * *   Default value: **false**.
+   * - **onepass**
+   * 
+   * - **twopass**
+   * 
+   * - **CBR**
    * 
    * @example
    * onepass
@@ -562,7 +575,7 @@ export class UpdateTemplateResponseBodyTemplateTransConfig extends $dara.Model {
 export class UpdateTemplateResponseBodyTemplateVideoBitrateBnd extends $dara.Model {
   /**
    * @remarks
-   * The lower limit of the total bitrate. Unit: Kbit/s.
+   * The maximum total bitrate. Unit: Kbps.
    * 
    * @example
    * 500
@@ -570,7 +583,7 @@ export class UpdateTemplateResponseBodyTemplateVideoBitrateBnd extends $dara.Mod
   max?: string;
   /**
    * @remarks
-   * The pixel format. Valid values: standard pixel formats such as yuv420p and yuvj420p.
+   * The minimum total bitrate. Unit: Kbps.
    * 
    * @example
    * 100
@@ -602,7 +615,7 @@ export class UpdateTemplateResponseBodyTemplateVideoBitrateBnd extends $dara.Mod
 export class UpdateTemplateResponseBodyTemplateVideoNarrowBand extends $dara.Model {
   /**
    * @remarks
-   * The upper limit of the dynamic bitrate. If this parameter is set, the average bitrate is in the range of (0, 1000000].
+   * The maximum dynamic bitrate. After this parameter is specified, the average bitrate ranges within (0, 1000000].
    * 
    * @example
    * 3000
@@ -610,7 +623,7 @@ export class UpdateTemplateResponseBodyTemplateVideoNarrowBand extends $dara.Mod
   abrmax?: number;
   /**
    * @remarks
-   * The maximum ratio of the upper limit of dynamic bitrate. If this parameter is set, the value of Abrmax does not exceed x times of the source video bitrate. Valid values: (0,1.0].
+   * The maximum multiplier for the upper bitrate limit. After this parameter is specified, the abrmax value does not exceed X times the bitrate of the source video. Valid values: (0, 1.0].
    * 
    * @example
    * 1.0
@@ -618,7 +631,7 @@ export class UpdateTemplateResponseBodyTemplateVideoNarrowBand extends $dara.Mod
   maxAbrRatio?: number;
   /**
    * @remarks
-   * The Narrowband HD version. Only 1.0 may be returned.
+   * The Narrowband HD version. Valid values: 1.0.
    * 
    * @example
    * 1.0
@@ -652,7 +665,7 @@ export class UpdateTemplateResponseBodyTemplateVideoNarrowBand extends $dara.Mod
 export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   /**
    * @remarks
-   * The maximum bitrate of the video. Unit: Kbit/s.
+   * The average video bitrate. Unit: Kbps.
    * 
    * @example
    * 200
@@ -660,12 +673,15 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   bitrate?: string;
   /**
    * @remarks
-   * The upper limit of the total bitrate. Unit: Kbit/s.
+   * The average video bitrate range.
    */
   bitrateBnd?: UpdateTemplateResponseBodyTemplateVideoBitrateBnd;
   /**
    * @remarks
-   * The level of quality control on the video.
+   * The buffer size.
+   * 
+   * - Unit: Kb.
+   * - Default value: **6000**.
    * 
    * @example
    * 6000
@@ -673,10 +689,7 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   bufsize?: string;
   /**
    * @remarks
-   * The height of the output video.
-   * 
-   * *   Unit: pixel.
-   * *   Default value: the height of the input video.
+   * The codec format. Default value: **H.264**.
    * 
    * @example
    * H.264
@@ -684,11 +697,10 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   codec?: string;
   /**
    * @remarks
-   * Indicates whether the video stream is deleted. Valid values:
+   * The constant rate factor (CRF) for bitrate and quality control.
    * 
-   * *   **true**: The video stream is deleted.
-   * *   **false**: The video stream is retained.
-   * *   Default value: **false**.
+   * - Default value: If the encoding format is H.264, the default value is **23**. If the encoding format is H.265, the default value is **26**.
+   * - If Crf is specified, the Bitrate parameter becomes invalid.
    * 
    * @example
    * 15
@@ -696,7 +708,9 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   crf?: string;
   /**
    * @remarks
-   * The average bitrate of the video. Unit: Kbit/s.
+   * The video cropping mode. Two modes are supported:
+   * - **Automatic black border detection and cropping**: Set the value to "border".
+   * - **Custom cropping**: Crop the video by using a custom format. Parameter format: width:height:left:top. Example: 1280:800:0:140.
    * 
    * @example
    * border
@@ -704,7 +718,7 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   crop?: string;
   /**
    * @remarks
-   * The average bitrate range of the video.
+   * The video quality control level.
    * 
    * @example
    * 10
@@ -712,13 +726,10 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   degrain?: string;
   /**
    * @remarks
-   * The preset video algorithm. Default value: **medium**. Valid values:
+   * The frame rate.
    * 
-   * *   **veryfast**
-   * *   **fast**
-   * *   **medium**
-   * *   **slow**
-   * *   **slower**
+   * - If the frame rate of the input file exceeds 60, the value 60 is used.
+   * - Default value: **the frame rate of the input file**.
    * 
    * @example
    * 25
@@ -726,10 +737,7 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   fps?: string;
   /**
    * @remarks
-   * The width of the video.
-   * 
-   * *   Unit: pixel.
-   * *   Default value: **the width of the input video**.
+   * The maximum number of frames between keyframes. Default value: **250**.
    * 
    * @example
    * 10
@@ -737,7 +745,7 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   gop?: string;
   /**
    * @remarks
-   * Indicates whether the HDR2SDR conversion feature is enabled. If this feature is enabled, high dynamic range (HDR) videos are transcoded to standard dynamic range (SDR) videos.
+   * Specifies whether to enable the HDR to SDR conversion feature. When enabled, HDR videos are converted to SDR videos.
    * 
    * @example
    * true
@@ -745,7 +753,10 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   hdr2sdr?: string;
   /**
    * @remarks
-   * The level of the independent denoising algorithm.
+   * The height.
+   * 
+   * - Unit: px.
+   * - Default value: **the original height of the video**.
    * 
    * @example
    * 800
@@ -753,10 +764,12 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   height?: string;
   /**
    * @remarks
-   * The size of the buffer.
+   * Specifies whether to enable the adaptive landscape and portrait mode (long and short edge mode).
    * 
-   * *   Unit: KB.
-   * *   Default value: **6000**.
+   * - The width of the transcoded output corresponds to the long edge of the input video (the height for portrait videos), and the height corresponds to the short edge (the width for portrait videos).
+   * - **true**: Enabled.
+   * - **false**: Disabled.
+   * - Default value: **false**.
    * 
    * @example
    * false
@@ -764,12 +777,7 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   longShortMode?: string;
   /**
    * @remarks
-   * The encoding profile. Valid values:
-   * 
-   * *   **baseline**: applicable to mobile devices.
-   * *   **main**: applicable to standard-definition devices.
-   * *   **high**: applicable to high-definition devices.
-   * *   Default value: **high**.
+   * The maximum frame rate.
    * 
    * @example
    * 60
@@ -777,7 +785,7 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   maxFps?: string;
   /**
    * @remarks
-   * The maximum frame rate.
+   * The peak video bitrate. Unit: Kbps.
    * 
    * @example
    * 500
@@ -790,7 +798,11 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   narrowBand?: UpdateTemplateResponseBodyTemplateVideoNarrowBand;
   /**
    * @remarks
-   * The video codec. Default value: **H.264**.
+   * The black border padding for the video.  
+   * 
+   * - Parameter format: width:height:left:top.
+   * 
+   * - Example: 1280:800:0:140.
    * 
    * @example
    * 1280:800:0:140
@@ -798,10 +810,7 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   pad?: string;
   /**
    * @remarks
-   * The black borders added to the video.
-   * 
-   * *   Format: width:height:left:top.
-   * *   Example: 1280:800:0:140.
+   * The video color format. Valid values: standard color formats such as yuv420p and yuvj420p.
    * 
    * @example
    * yuv420p
@@ -809,10 +818,17 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   pixFmt?: string;
   /**
    * @remarks
-   * The scan mode. Valid values:
+   * The video algorithm preset. Default value: **medium**. Valid values:
    * 
-   * *   **interlaced**: An interlaced scan is performed.
-   * *   **progressive**: A progressive scan is performed.
+   * - **veryfast**: ultra fast.
+   * 
+   * - **fast**: fast.
+   * 
+   * - **medium**: medium.
+   * 
+   * - **slow**: slow.
+   * 
+   * - **slower**: ultra slow.
    * 
    * @example
    * medium
@@ -820,10 +836,12 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   preset?: string;
   /**
    * @remarks
-   * The bitrate quality control factor.
+   * The encoding profile.
    * 
-   * *   Default value if the Codec parameter is set to H.264: **23**. Default value if the Codec parameter is set to H.265: **26**.
-   * *   If this parameter is returned, the setting of the Bitrate parameter is invalid.
+   * - **baseline**: For mobile devices.
+   * - **main**: For standard-resolution devices.
+   * - **high**: For high-resolution devices.
+   * - Default value: **high**.
    * 
    * @example
    * high
@@ -831,10 +849,7 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   profile?: string;
   /**
    * @remarks
-   * The method used to crop the video.
-   * 
-   * *   **border**: automatically detects and removes borders.
-   * *   Value in the width:height:left:top format: crops the video based on custom settings.**** Example: 1280:800:0:140.
+   * The intensity of the independent denoising algorithm.
    * 
    * @example
    * 1
@@ -842,7 +857,11 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   qscale?: string;
   /**
    * @remarks
-   * The maximum number of frames between two keyframes. Default value: **250**.
+   * Specifies whether to delete the video stream.	
+   * 
+   * - **true**: Deletes the video stream.
+   * - **false**: Retains the video stream.
+   * - Default value: **false**.
    * 
    * @example
    * false
@@ -850,7 +869,7 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   remove?: string;
   /**
    * @remarks
-   * The general transcoding configurations.
+   * The resolution adjustment priority.
    * 
    * @example
    * 1
@@ -858,7 +877,11 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   resoPriority?: string;
   /**
    * @remarks
-   * The policy of resolution adjustment.
+   * The scan mode. Valid values:
+   * 
+   * - **interlaced**: interlaced scan.
+   * 
+   * - **progressive**: progressive scan.
    * 
    * @example
    * interlaced
@@ -866,10 +889,10 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
   scanMode?: string;
   /**
    * @remarks
-   * The frame rate.
+   * The video width.
    * 
-   * *   A value of 60 is returned if the frame rate of the input video exceeds 60.
-   * *   Default value: the frame rate of the input video.
+   * - Unit: px.
+   * - Default value: **the original width of the video**.
    * 
    * @example
    * 256
@@ -951,17 +974,17 @@ export class UpdateTemplateResponseBodyTemplateVideo extends $dara.Model {
 export class UpdateTemplateResponseBodyTemplate extends $dara.Model {
   /**
    * @remarks
-   * The audio codec settings.
+   * The audio codec configuration.
    */
   audio?: UpdateTemplateResponseBodyTemplateAudio;
   /**
    * @remarks
-   * The container format.
+   * The container.
    */
   container?: UpdateTemplateResponseBodyTemplateContainer;
   /**
    * @remarks
-   * The container configurations.
+   * The transcoding template ID.
    * 
    * @example
    * 16f01ad6175e4230ac42bb5182cd****
@@ -969,12 +992,12 @@ export class UpdateTemplateResponseBodyTemplate extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The transmuxing configurations for WebP.
+   * The transcoding muxing configuration.
    */
   muxConfig?: UpdateTemplateResponseBodyTemplateMuxConfig;
   /**
    * @remarks
-   * The audio codec configurations.
+   * The template name.
    * 
    * @example
    * MPS-example
@@ -982,7 +1005,11 @@ export class UpdateTemplateResponseBodyTemplate extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The transmuxing configurations.
+   * The status of the template.
+   * 
+   * - **Normal**: Normal.
+   * 
+   * - **Deleted**: Deleted.
    * 
    * @example
    * Normal
@@ -990,21 +1017,12 @@ export class UpdateTemplateResponseBodyTemplate extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * Indicates whether the audio bitrate is checked. If the bitrate of the output audio is greater than the bitrate of the input audio, the bitrate of the input audio is retained after transcoding. In this case, the specified audio bitrate does not take effect. This parameter has a lower priority than the IsCheckAudioBitrateFail parameter. Valid values:
-   * 
-   * *   **true**: The audio bitrate is checked.
-   * 
-   * *   **false**: The audio bitrate is not checked.
-   * 
-   * *   Default value:
-   * 
-   *     *   If the parameter is left empty and the codec of the output audio is different from that of the input audio, the default value is false.
-   *     *   If the parameter is left empty and the codec of the output audio is the same as that of the input audio, the default value is true.
+   * The general transcoding configuration.
    */
   transConfig?: UpdateTemplateResponseBodyTemplateTransConfig;
   /**
    * @remarks
-   * The video codec configurations.
+   * The video codec configuration.
    */
   video?: UpdateTemplateResponseBodyTemplateVideo;
   static names(): { [key: string]: string } {
@@ -1060,7 +1078,7 @@ export class UpdateTemplateResponseBodyTemplate extends $dara.Model {
 export class UpdateTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The type of the transcoding template.
+   * The request ID.
    * 
    * @example
    * 5E4FB22E-B9EA-4E24-8FFC-B407EA71QW21
@@ -1068,7 +1086,7 @@ export class UpdateTemplateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The type of the transcoding template.
+   * The transcoding template type.
    */
   template?: UpdateTemplateResponseBodyTemplate;
   static names(): { [key: string]: string } {
