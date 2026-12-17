@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class CreateApplicationRequest extends $dara.Model {
   /**
    * @remarks
-   * The edge application template in JSON format. It contains the following information:
+   * The edge application template. It is a JSON-formatted string that includes:
    * 
    * - Basic information such as the application name.
    * - Resource specifications and network security configurations.
    * - Business configurations.
-   * - Resource requirements.
+   * - Required resource amounts.
    * 
    * This parameter is required.
    * 
    * @example
-   * {\\"appMetaData\\":{        \\"appName\\":\\"nginx\\",        \\"clusterName\\":\\"poc\\",        \\"appType\\":\\"Common\\",        \\"description\\":\\" test service\\"    },    \\"resourceAttribute\\":{        \\"resourceType\\":\\"\\",        \\"instanceSpec\\":\\"ens.sn1.tiny\\",        \\"systemDiskSize\\":20,        \\"dataDiskSize\\":0,        \\"bandwithOut\\":10,        \\"areaLevel\\":\\"National\\",        \\"netSecurityStrategy\\":null,        \\"initConfig\\":null    },    \\"resourceSelector\\":[        {            \\"count\\":1        }    ],    \\"workload\\":[        {            \\"podCount\\":1,            \\"serviceConfig\\":null,            \\"name\\":\\"nginx\\",            \\"podSpec\\":{                \\"containers\\":[                    {                        \\"name\\":\\"android\\",                        \\"image\\":\\"edge-registry.alicdn.com/test/nginx\\"                    }                ]            },            \\"count\\":1        }    ]}
+   * {\"appMetaData\":{        \"appName\":\"nginx\",        \"clusterName\":\"poc\",        \"appType\":\"Common\",        \"description\":\" test service\"    },    \"resourceAttribute\":{        \"resourceType\":\"\",        \"instanceSpec\":\"ens.sn1.tiny\",        \"systemDiskSize\":20,        \"dataDiskSize\":0,        \"bandwithOut\":10,        \"areaLevel\":\"National\",        \"netSecurityStrategy\":null,        \"initConfig\":null    },    \"resourceSelector\":[        {            \"count\":1        }    ],    \"workload\":[        {            \"podCount\":1,            \"serviceConfig\":null,            \"name\":\"nginx\",            \"podSpec\":{                \"containers\":[                    {                        \"name\":\"android\",                        \"image\":\"edge-registry.alicdn.com/test/nginx\"                    }                ]            },            \"count\":1        }    ]}
    */
   template?: string;
   /**

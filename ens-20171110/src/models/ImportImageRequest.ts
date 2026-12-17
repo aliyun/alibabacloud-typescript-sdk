@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ImportImageRequestDiskDeviceMapping extends $dara.Model {
   /**
    * @remarks
-   * The OSS bucket that stores the image.
+   * The OSS bucket where the image is stored.
    * 
    * @example
    * www-cn
@@ -13,7 +13,7 @@ export class ImportImageRequestDiskDeviceMapping extends $dara.Model {
   OSSBucket?: string;
   /**
    * @remarks
-   * The file name (key) of the image file stored in the OSS bucket after the image is uploaded.
+   * The name (key) of the image file saved in the OSS bucket after the image is uploaded.
    * 
    * @example
    * image-bucket
@@ -21,7 +21,7 @@ export class ImportImageRequestDiskDeviceMapping extends $dara.Model {
   OSSObject?: string;
   /**
    * @remarks
-   * The region where the image resides.
+   * The region where the image is located.
    * 
    * @example
    * cn-beijing
@@ -55,11 +55,11 @@ export class ImportImageRequestDiskDeviceMapping extends $dara.Model {
 export class ImportImageRequest extends $dara.Model {
   /**
    * @remarks
-   * The system architecture. Valid values:</br>
+   * The system architecture. Valid values:<br>
    * 
    * - x86_64
    * 
-   * Currently, only x86_64 is supported.
+   * Only x86_64 is supported.
    * 
    * This parameter is required.
    * 
@@ -69,8 +69,7 @@ export class ImportImageRequest extends $dara.Model {
   architecture?: string;
   /**
    * @remarks
-   * The image type. Valid values:
-   * 
+   * `Image type`
    * ens_vm: ENS virtual machine image (default).
    * 
    * This parameter is required.
@@ -86,9 +85,12 @@ export class ImportImageRequest extends $dara.Model {
   diskDeviceMapping?: ImportImageRequestDiskDeviceMapping[];
   /**
    * @remarks
-   * The image format. Valid values:</br>
-   * qcow2.</br>
-   * Currently, only qcow2 is supported.
+   * The supported image formats. <notice>(QCOW2 is not supported)</notice> Valid values:
+   * - raw
+   * - vdi
+   * - vmdk
+   * - vhd
+   * - tar.gz
    * 
    * This parameter is required.
    * 
@@ -98,17 +100,17 @@ export class ImportImageRequest extends $dara.Model {
   imageFormat?: string;
   /**
    * @remarks
-   * The image name. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.
+   * The image name. The name must be 2 to 128 characters in length and can contain letters, digits, half-width colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with http:// or https://.
    * 
    * This parameter is required.
    * 
    * @example
-   * ImageName
+   * Image name
    */
   imageName?: string;
   /**
    * @remarks
-   * The image license type. Valid values: Aliyun (Alibaba Cloud license) and BYOL (Bring Your Own Key).
+   * The image license type. Valid values: Aliyun (Alibaba Cloud license) and BYOL (Bring Your Own License).
    * 
    * @example
    * Aliyun
@@ -116,7 +118,7 @@ export class ImportImageRequest extends $dara.Model {
   licenseType?: string;
   /**
    * @remarks
-   * The OSS bucket that stores the image file.
+   * The OSS bucket where the image file is stored.
    * 
    * @example
    * tmp-hybrid
@@ -132,7 +134,7 @@ export class ImportImageRequest extends $dara.Model {
   OSSObject?: string;
   /**
    * @remarks
-   * The region where the image resides. Currently, only cn-beijing is supported.
+   * The region where the image is located. Only cn-beijing is supported.
    * 
    * @example
    * cn-beijing
@@ -140,12 +142,12 @@ export class ImportImageRequest extends $dara.Model {
   OSSRegion?: string;
   /**
    * @remarks
-   * The type of the operating system platform. Valid values:
+   * The operating system platform type. Valid values:
    * 
    * - windows
    * - linux
    * 
-   * Currently, only linux is supported.
+   * Only linux is supported.
    * 
    * This parameter is required.
    * 
@@ -164,8 +166,8 @@ export class ImportImageRequest extends $dara.Model {
   /**
    * @remarks
    * The operating system distribution. Valid values:
-   * * centos
-   * * ubuntu
+   * - centos
+   * - ubuntu
    * 
    * @example
    * centos
@@ -173,9 +175,9 @@ export class ImportImageRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The region of the destination OSS bucket where the image is stored.</br>
+   * The destination OSS region where the image is to be stored.<br>
    * 
-   * > Currently, only cn-beijing and ap-southeast-1 are supported.
+   * > Only cn-beijing and ap-southeast-1 are supported.
    * 
    * @example
    * cn-beijing

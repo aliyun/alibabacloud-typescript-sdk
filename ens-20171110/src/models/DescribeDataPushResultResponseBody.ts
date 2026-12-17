@@ -179,7 +179,7 @@ export class DescribeDataPushResultResponseBodyPushResults extends $dara.Model {
 export class DescribeDataPushResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number for paging during a paged query.
+   * The page number of the paged query.
    * 
    * @example
    * 1
@@ -187,7 +187,7 @@ export class DescribeDataPushResultResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page set in Settings for paging during a paged query.
+   * The number of entries per page for the paged query.
    * 
    * @example
    * 10

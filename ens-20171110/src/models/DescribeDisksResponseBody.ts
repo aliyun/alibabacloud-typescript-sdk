@@ -163,7 +163,7 @@ export class DescribeDisksResponseBodyDisks extends $dara.Model {
 export class DescribeDisksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned business code. A value of 0 indicates success.
+   * The business code returned. A value of 0 indicates success.
    * 
    * @example
    * 0
@@ -180,7 +180,7 @@ export class DescribeDisksResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: **50**. Default value: **10**.
+   * The number of entries per page in a paged query. Maximum value: **50**. Default value: **10**.
    * 
    * @example
    * 50
@@ -188,7 +188,7 @@ export class DescribeDisksResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * CEF72CEB-54B6-4AE8-B225-F876FF7BA984
@@ -196,7 +196,7 @@ export class DescribeDisksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of pages.
+   * The total number of pages in a paged query.
    * 
    * @example
    * 13

@@ -102,6 +102,9 @@ export class CreateEipInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * The instance ID of the EIP.
+   * 
+   * @example
+   * eip-25877c70gddh****
    */
   instanceId?: string;
   /**
@@ -117,6 +120,9 @@ export class CreateEipInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * The IP address.
+   * 
+   * @example
+   * 120.24.243.91
    */
   ipAddress?: string;
   /**

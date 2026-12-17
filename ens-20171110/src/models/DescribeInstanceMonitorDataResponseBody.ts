@@ -69,7 +69,7 @@ export class DescribeInstanceMonitorDataResponseBody extends $dara.Model {
   monitorData?: DescribeInstanceMonitorDataResponseBodyMonitorData;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * C8B26B44-0189-443E-9816-D951F59623A9

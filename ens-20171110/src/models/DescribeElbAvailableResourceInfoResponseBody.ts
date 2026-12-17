@@ -3,6 +3,10 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The product capabilities of the edge zone.
+   */
   ability?: string[];
   /**
    * @remarks
@@ -14,7 +18,7 @@ export class DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInf
   area?: string;
   /**
    * @remarks
-   * The Quantity available for purchase.
+   * The purchasable quantity.
    * 
    * @example
    * 1
@@ -30,7 +34,7 @@ export class DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInf
   enName?: string;
   /**
    * @remarks
-   * The edge zone ID.
+   * The ID of the Edge Node Service (ENS) edge zone.
    * 
    * @example
    * cn-guangdong-10
@@ -106,7 +110,7 @@ export class DescribeElbAvailableResourceInfoResponseBody extends $dara.Model {
   elbAvailableResourceInfo?: DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInfo[];
   /**
    * @remarks
-   * The common parameter. The ID of each request is unique and active for troubleshooting and locating issues.
+   * The ID of the request. This is a common parameter. Each request has a unique ID that can be used for troubleshooting and issue tracking.
    * 
    * @example
    * 25AAD194-4A37-51CF-B1CA-1E86FDAC23A6

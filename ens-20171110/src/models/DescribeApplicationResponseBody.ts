@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeApplicationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned application information.
+   * The application information.
    * 
    * @example
    * {
@@ -20,7 +20,7 @@ export class DescribeApplicationResponseBody extends $dara.Model {
    *     },
    *     "AppStatus":{
    *         "Phase":"RUNNING",
-   *         "StatusDescrip":"{\\"status\\":\\"UPDATE_SUCCESS\\",\\"step\\":\\"DONE\\",\\"descrip\\":\\"delVersion success\\",\\"start_time\\":\\"2021-08-18 14:46:45\\"}",
+   *         "StatusDescrip":"{\"status\":\"UPDATE_SUCCESS\",\"step\":\"DONE\",\"descrip\":\"delVersion success\",\"start_time\":\"2021-08-18 14:46:45\"}",
    *         "UpdateTime":"2021-08-18 14:46:45"
    *     },
    *     "ResourceAttribute":{
@@ -217,7 +217,7 @@ export class DescribeApplicationResponseBody extends $dara.Model {
   application?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

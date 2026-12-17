@@ -15,7 +15,7 @@ export class AttachNetworkInterfaceRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the elastic network interfaces (ENIs).
+   * The ID of the elastic network interfaces (ENIs), which identifies the network interface controller (NIC).
    * 
    * This parameter is required.
    * 

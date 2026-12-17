@@ -8,7 +8,7 @@ export class ModifyImageSharePermissionRequest extends $dara.Model {
    * The ID of the Alibaba Cloud account with which you want to share the image. You can specify multiple Alibaba Cloud IDs. Separate multiple IDs with commas (,).
    * 
    * @example
-   * 1122334455**
+   * 112233445566
    */
   addAccounts?: string;
   /**
@@ -18,7 +18,7 @@ export class ModifyImageSharePermissionRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * m-5s7qotzavwbrnzaqh4unm****
+   * m-5s7qotzavwbrnzaqh4unm7lt7
    */
   imageId?: string;
   /**
@@ -26,7 +26,7 @@ export class ModifyImageSharePermissionRequest extends $dara.Model {
    * The ID of the Alibaba Cloud account from which you want to unshare the image. You can specify only one Alibaba Cloud account ID.
    * 
    * @example
-   * 113355**
+   * 11335577
    */
   removeAccounts?: string;
   static names(): { [key: string]: string } {

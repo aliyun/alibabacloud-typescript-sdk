@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchEventRedeployInstanceRequestEventInfos extends $dara.Model {
   /**
    * @remarks
-   * The system event ID.
+   * The ID of the system event.
    * 
    * @example
    * e-d71ff150945b9c02eb6ebc0016328468
@@ -13,10 +13,10 @@ export class BatchEventRedeployInstanceRequestEventInfos extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The O&M task type. Valid values:
+   * The type of the O&M task. Valid values:
    * 
-   * - immediate: Immediate execution.
-   * - scheduled: Scheduled execution.
+   * - immediate: Executes the task immediately.
+   * - scheduled: Executes the task on a schedule.
    * 
    * @example
    * 1742452232000
@@ -24,16 +24,23 @@ export class BatchEventRedeployInstanceRequestEventInfos extends $dara.Model {
   opsType?: string;
   /**
    * @remarks
-   * The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.
+   * The scheduled execution time, which is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated. Use PlanUtcTime instead.
    * 
    * @example
-   * immediate
+   * 1796083200000
    */
   planTime?: number;
+  /**
+   * @remarks
+   * The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. This parameter is required when OpsType is set to scheduled. If both PlanUtcTime and PlanTime are specified, PlanUtcTime takes precedence.
+   * 
+   * @example
+   * 2026-03-20T15:42:09Z
+   */
   planUtcTime?: string;
   /**
    * @remarks
-   * The resource ID.
+   * The ID of the resource.
    * 
    * @example
    * i-55qi8m11rr53c4i964md8a00l

@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSDGsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of AIC instance IDs to query.
+   * The instance ID of the AIC instances to query.
    */
   instanceIdsShrink?: string;
   /**
    * @remarks
-   * The list of SDG IDs to query.
+   * The IDs of the SDGs to query.
    */
   SDGIdsShrink?: string;
   static names(): { [key: string]: string } {

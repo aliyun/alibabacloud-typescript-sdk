@@ -21,7 +21,7 @@ export class BatchEventMigrateInstanceResponseBodyResults extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The error message returned when Code is not 200.
+   * The specific error message returned when Code is not 200.
    * 
    * @example
    * success
@@ -73,7 +73,7 @@ export class BatchEventMigrateInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of results.
+   * The result list.
    */
   results?: BatchEventMigrateInstanceResponseBodyResults[];
   static names(): { [key: string]: string } {

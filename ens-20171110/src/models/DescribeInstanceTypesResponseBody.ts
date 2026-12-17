@@ -6,19 +6,31 @@ export class DescribeInstanceTypesResponseBodyInstanceTypesInstanceType extends 
   cpuCoreCount?: number;
   instanceBandwidthRx?: number;
   instanceBandwidthTx?: number;
+  /**
+   * @example
+   * 30000
+   */
+  instancePpsRx?: number;
   instanceType?: string;
   instanceTypeId?: string;
   instanceTypeName?: string;
   memorySize?: number;
+  /**
+   * @example
+   * 4
+   */
+  queueNumber?: number;
   static names(): { [key: string]: string } {
     return {
       cpuCoreCount: 'CpuCoreCount',
       instanceBandwidthRx: 'InstanceBandwidthRx',
       instanceBandwidthTx: 'InstanceBandwidthTx',
+      instancePpsRx: 'InstancePpsRx',
       instanceType: 'InstanceType',
       instanceTypeId: 'InstanceTypeId',
       instanceTypeName: 'InstanceTypeName',
       memorySize: 'MemorySize',
+      queueNumber: 'QueueNumber',
     };
   }
 
@@ -27,10 +39,12 @@ export class DescribeInstanceTypesResponseBodyInstanceTypesInstanceType extends 
       cpuCoreCount: 'number',
       instanceBandwidthRx: 'number',
       instanceBandwidthTx: 'number',
+      instancePpsRx: 'number',
       instanceType: 'string',
       instanceTypeId: 'string',
       instanceTypeName: 'string',
       memorySize: 'number',
+      queueNumber: 'number',
     };
   }
 
@@ -72,7 +86,7 @@ export class DescribeInstanceTypesResponseBodyInstanceTypes extends $dara.Model 
 export class DescribeInstanceTypesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business code. A value of 0 indicates success. An error code is returned upon failure.
+   * The business code. Returns 0 for a successful call and an error code for a failed call.
    * 
    * @example
    * 0

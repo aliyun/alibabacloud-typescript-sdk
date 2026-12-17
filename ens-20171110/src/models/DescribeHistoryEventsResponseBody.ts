@@ -13,7 +13,7 @@ export class DescribeHistoryEventsResponseBodyEvents extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The event level. Valid values:
+   * The specific event level. Valid values:
    * - CRITICAL: Critical.
    * - WARN: Warning.
    * - INFO: Information.
@@ -40,15 +40,15 @@ export class DescribeHistoryEventsResponseBodyEvents extends $dara.Model {
   /**
    * @remarks
    * The event type. Valid values:
-   * - Instance:SystemFailure.Redeploy: The instance deployment due to a system fault.
+   * - Instance:SystemFailure.Redeploy: The instance undergoes a new deployment due to a system failure.
    * - Instance:SystemFailure.Reboot: The instance is restarted due to a system fault.
-   * - Instance:RegionNetworkDown: The edge zone network break.
-   * - Disk:Stalled: The disk performance is degraded.
+   * - Instance:RegionNetworkDown: Edge zone network break.
+   * - Disk:Stalled: The cloud disk performance is impaired.
    * - EnsRegion:NetworkMigration: Instance migration due to a system fault.
-   * - IP:SafeRisk: IP alerting.
+   * - IP:SafeRisk: IP address alerting.
    * - IP:SafeBan: The IP address is blocked.
-   * - Instance:SystemUpgrade.Migrate: The instance needs to be migrated due to an underlying upgrade.
-   * - Instance:SystemMaintenance.Redeploy: The instance deployment due to system maintenance.
+   * - Instance:SystemUpgrade.Migrate: Instance migration due to an underlying upgrade.
+   * - Instance:SystemMaintenance.Redeploy: The instance undergoes a new deployment due to system maintenance.
    * 
    * @example
    * Instance:SystemFailure.Reboot
@@ -56,7 +56,7 @@ export class DescribeHistoryEventsResponseBodyEvents extends $dara.Model {
   eventType?: string;
   /**
    * @remarks
-   * The extended attribute.
+   * The extended attributes.
    * 
    * @example
    * {}
@@ -70,19 +70,33 @@ export class DescribeHistoryEventsResponseBodyEvents extends $dara.Model {
    * 1715578245000
    */
   notBefore?: number;
+  /**
+   * @remarks
+   * The scheduled execution time of the event in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.
+   * 
+   * @example
+   * 2026-03-25T15:42:09Z
+   */
   notBeforeUtcTime?: string;
   /**
    * @remarks
-   * The publish time, in milliseconds.
+   * The time when the event was published, in milliseconds.
    * 
    * @example
    * 1715578245000
    */
   publishTime?: number;
+  /**
+   * @remarks
+   * The time when the event was published in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.
+   * 
+   * @example
+   * 2026-03-20T15:42:09Z
+   */
   publishUtcTime?: string;
   /**
    * @remarks
-   * The reason for the event.
+   * The cause of the event.
    * 
    * @example
    * The current system policy quota is insufficient
@@ -140,7 +154,7 @@ export class DescribeHistoryEventsResponseBodyEvents extends $dara.Model {
 export class DescribeHistoryEventsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of events.
+   * The events.
    */
   events?: DescribeHistoryEventsResponseBodyEvents[];
   /**
@@ -153,7 +167,7 @@ export class DescribeHistoryEventsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query.
+   * The number of entries per page for paging in a paged query.
    * 
    * @example
    * 10

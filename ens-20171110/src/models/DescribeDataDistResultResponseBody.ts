@@ -180,7 +180,7 @@ export class DescribeDataDistResultResponseBody extends $dara.Model {
   distResults?: DescribeDataDistResultResponseBodyDistResults;
   /**
    * @remarks
-   * The page number for the paged query.
+   * The page number for a paging query.
    * 
    * @example
    * 1
@@ -188,7 +188,7 @@ export class DescribeDataDistResultResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for the paged query.
+   * The number of entries returned per page in a paging query.
    * 
    * @example
    * 10
@@ -204,7 +204,7 @@ export class DescribeDataDistResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries in the dataset.
+   * The total number of entries.
    * 
    * @example
    * 49

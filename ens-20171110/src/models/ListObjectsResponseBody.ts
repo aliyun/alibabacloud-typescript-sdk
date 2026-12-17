@@ -5,13 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class ListObjectsResponseBodyContents extends $dara.Model {
   /**
    * @remarks
-   * The entity tag (ETag). When an object is created, an ETag is created to identify the content of the object.
+   * The ETag that is generated when the object is created to identify the object content.
    * 
-   * - For an object that is created by calling the PutObject operation, the ETag value of the object is the MD5 hash of the object content.
+   * - For an object created by a PutObject request, the ETag value is the MD5 hash of the object content.
    * 
-   * - For an object that is not created by calling the PutObject operation, the ETag value of the object is the UUID of the object content.
+   * - For an object created by other methods, the ETag value is the UUID of the object content.
    * 
-   * - The ETag of an object can be used to check whether the object content is modified. However, we recommend that you use the MD5 hash of an object rather than the ETag value of the object to verify data integrity.
+   * - You can use the ETag value to check whether the object content has changed. Do not use the ETag value as the MD5 hash to verify data integrity.
    * 
    * @example
    * 5B3C1A2E053D763E1B002CC607C5****
@@ -35,7 +35,7 @@ export class ListObjectsResponseBodyContents extends $dara.Model {
   lastModified?: string;
   /**
    * @remarks
-   * The size of the returned object. Unit: bytes.
+   * The size of the object in bytes.
    * 
    * @example
    * 15
@@ -79,10 +79,7 @@ export class ListObjectsResponseBody extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * If the delimiter parameter is specified in the request, the response contains CommonPrefixes. Objects whose names contain the same string from the prefix to the next occurrence of the delimiter are grouped as a single result element in CommonPrefixes.
-   * 
-   * @example
-   * Not applicable
+   * The common prefixes. If the Delimiter parameter is specified in the request, the response contains the CommonPrefixes element. This element indicates a collection of object names that share the same prefix up to the delimiter.
    */
   commonPrefixes?: string[];
   /**
@@ -92,7 +89,7 @@ export class ListObjectsResponseBody extends $dara.Model {
   contents?: ListObjectsResponseBodyContents[];
   /**
    * @remarks
-   * The token used in this list operation.
+   * The continuation token used for the current listing operation.
    * 
    * @example
    * test1.txt
@@ -100,7 +97,7 @@ export class ListObjectsResponseBody extends $dara.Model {
   continuationToken?: string;
   /**
    * @remarks
-   * The character used to group objects by name.
+   * The character used to group object names.
    * 
    * @example
    * /
@@ -108,19 +105,19 @@ export class ListObjectsResponseBody extends $dara.Model {
   delimiter?: string;
   /**
    * @remarks
-   * The encoding type of the object names in the response.
+   * The encoding type used in the response.
    * 
    * @example
-   * Not applicable
+   * N/A
    */
   encodingType?: string;
   /**
    * @remarks
-   * Indicates whether the listed objects are truncated. Valid values:
+   * Indicates whether the listing is truncated.
    * 
-   * - **false**
+   * - **false**: The listing is not truncated.
    * 
-   * - **true**
+   * - **true**: The listing is truncated.
    * 
    * @example
    * true
@@ -128,7 +125,7 @@ export class ListObjectsResponseBody extends $dara.Model {
   isTruncated?: boolean;
   /**
    * @remarks
-   * The number of keys returned for this request.
+   * The number of keys returned in the current request.
    * 
    * @example
    * 10
@@ -136,7 +133,7 @@ export class ListObjectsResponseBody extends $dara.Model {
   keyCount?: number;
   /**
    * @remarks
-   * The position from which the list operation starts.
+   * The starting point for the current listing.
    * 
    * @example
    * ceshi.txt1617853707991
@@ -144,7 +141,7 @@ export class ListObjectsResponseBody extends $dara.Model {
   marker?: string;
   /**
    * @remarks
-   * The maximum number of objects returned.
+   * The maximum number of objects to list.
    * 
    * @example
    * 10
@@ -152,7 +149,7 @@ export class ListObjectsResponseBody extends $dara.Model {
   maxKeys?: number;
   /**
    * @remarks
-   * The token used in the next list operation.
+   * The continuation token for the next listing.
    * 
    * @example
    * CgJiYw--
@@ -160,7 +157,7 @@ export class ListObjectsResponseBody extends $dara.Model {
   nextContinuationToken?: string;
   /**
    * @remarks
-   * The position from which the next list operation starts.
+   * The starting point for the next listing.
    * 
    * @example
    * ceshi.txt1617853707991
@@ -168,7 +165,7 @@ export class ListObjectsResponseBody extends $dara.Model {
   nextMarker?: string;
   /**
    * @remarks
-   * The prefix contained in the names of returned objects.
+   * The prefix of the current query result.
    * 
    * @example
    * b
@@ -176,7 +173,7 @@ export class ListObjectsResponseBody extends $dara.Model {
   prefix?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 4833C4AC-9396-458C-8F25-1D701334E560

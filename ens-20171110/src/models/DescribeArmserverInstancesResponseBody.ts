@@ -55,7 +55,7 @@ export class DescribeARMServerInstancesResponseBodyServersAICInstancesNetworkAtt
 export class DescribeARMServerInstancesResponseBodyServersAICInstancesSdgDeployInfo extends $dara.Model {
   /**
    * @remarks
-   * The ID of the SDG.
+   * The SDG ID.
    * 
    * @example
    * sdg-xxxxx
@@ -63,13 +63,13 @@ export class DescribeARMServerInstancesResponseBodyServersAICInstancesSdgDeployI
   SDGId?: string;
   /**
    * @remarks
-   * The deployment status of the SDG. Valid values:
+   * The deployment state of the SDG. Valid values:
    * 
-   * - **sdg_deploying**: Being deployed.
+   * - **sdg_deploying**: The SDG is being deployed.
    * 
-   * - **failed**: Deployment failed.
+   * - **failed**: The deployment failed.
    * 
-   * - **success**: Deployment succeeded.
+   * - **success**: The deployment succeeded.
    * 
    * @example
    * success
@@ -101,7 +101,7 @@ export class DescribeARMServerInstancesResponseBodyServersAICInstancesSdgDeployI
 export class DescribeARMServerInstancesResponseBodyServersAICInstances extends $dara.Model {
   /**
    * @remarks
-   * The refresh rate of the AIC instance. Unit: Hz.
+   * The refresh rate of the AIC instance, in Hz.
    * 
    * @example
    * 120
@@ -125,7 +125,7 @@ export class DescribeARMServerInstancesResponseBodyServersAICInstances extends $
   instanceId?: string;
   /**
    * @remarks
-   * The most recent operation.
+   * The latest operation.
    * 
    * @example
    * ServerCreate
@@ -154,7 +154,7 @@ export class DescribeARMServerInstancesResponseBodyServersAICInstances extends $
   resolution?: string;
   /**
    * @remarks
-   * The shared data group (SDG) information deployed on the instance.
+   * The information about the shared dataset (SDG) deployed on the instance.
    */
   sdgDeployInfo?: DescribeARMServerInstancesResponseBodyServersAICInstancesSdgDeployInfo;
   /**
@@ -168,12 +168,12 @@ export class DescribeARMServerInstancesResponseBodyServersAICInstances extends $
   /**
    * @remarks
    * The operation state of the AIC instance. Valid values:
-   * - **success**: Succeeded.
-   * - **failed**: Failed.
-   * - **creating**: Being created.
-   * - **releasing**: Being released.
-   * - **rebooting**: Being restarted.
-   * - **reseting**: Being reset.
+   * - **success**: The operation succeeded.
+   * - **failed**: The operation failed.
+   * - **creating**: The instance is being created.
+   * - **releasing**: The instance is being released.
+   * - **rebooting**: The instance is being restarted.
+   * - **reseting**: The instance is being reset.
    * 
    * @example
    * success
@@ -181,10 +181,10 @@ export class DescribeARMServerInstancesResponseBodyServersAICInstances extends $
   state?: string;
   /**
    * @remarks
-   * The running status of the AIC instance. Valid values:
-   * - **running**: Running.
-   * - **pending**: Pending.
-   * - **terminating**: Being terminated.
+   * The running state of the AIC instance. Valid values:
+   * - **running**: The instance is running.
+   * - **pending**: The instance is pending.
+   * - **terminating**: The instance is being terminated.
    * 
    * @example
    * running
@@ -285,7 +285,7 @@ export class DescribeARMServerInstancesResponseBodyServers extends $dara.Model {
   AICInstances?: DescribeARMServerInstancesResponseBodyServersAICInstances[];
   /**
    * @remarks
-   * The time when the instance was created.
+   * The creation time of the instance. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2022-05-07 11:59:09
@@ -301,7 +301,7 @@ export class DescribeARMServerInstancesResponseBodyServers extends $dara.Model {
   ensRegionId?: string;
   /**
    * @remarks
-   * The time when the instance expires.
+   * The expiration time of the instance. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2027-05-07 11:59:09
@@ -309,7 +309,7 @@ export class DescribeARMServerInstancesResponseBodyServers extends $dara.Model {
   expiredTime?: string;
   /**
    * @remarks
-   * The most recent operation.
+   * The latest operation.
    * 
    * @example
    * ServerCreate
@@ -325,7 +325,7 @@ export class DescribeARMServerInstancesResponseBodyServers extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The namespace of the cluster to which the card belongs.
+   * The name of the namespace of the cluster to which the board belongs.
    * 
    * @example
    * default
@@ -358,12 +358,12 @@ export class DescribeARMServerInstancesResponseBodyServers extends $dara.Model {
   /**
    * @remarks
    * The operation state of the server. Valid values:
-   * - **success**: Succeeded.
-   * - **failed**: Failed.
-   * - **creating**: Being created.
-   * - **releasing**: Being released.
-   * - **rebooting**: Being restarted.
-   * - **upgrading**: Being upgraded.
+   * - **success**: The operation succeeded.
+   * - **failed**: The operation failed.
+   * - **creating**: The server is being created.
+   * - **releasing**: The server is being released.
+   * - **rebooting**: The server is being restarted.
+   * - **upgrading**: The server is being upgraded.
    * 
    * @example
    * success
@@ -371,11 +371,11 @@ export class DescribeARMServerInstancesResponseBodyServers extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The running status of the server. Valid values:
-   * - **running**: Running.
-   * - **stopping**: Being stopped.
-   * - **down**: Shut down.
-   * - **starting**: Being started.
+   * The running state of the server. Valid values:
+   * - **running**: The server is running.
+   * - **stopping**: The server is being stopped.
+   * - **down**: The server is shut down.
+   * - **starting**: The server is being started.
    * 
    * @example
    * running
@@ -383,7 +383,7 @@ export class DescribeARMServerInstancesResponseBodyServers extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The collection of tags.
+   * The tag set.
    */
   tags?: DescribeARMServerInstancesResponseBodyServersTags[];
   static names(): { [key: string]: string } {
@@ -448,7 +448,7 @@ export class DescribeARMServerInstancesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page that was specified in the request.
+   * The number of entries returned per page.
    * 
    * @example
    * 10
@@ -464,12 +464,12 @@ export class DescribeARMServerInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The array of ARM server and AIC instance information.
+   * The array of server and AIC instance information.
    */
   servers?: DescribeARMServerInstancesResponseBodyServers[];
   /**
    * @remarks
-   * The total number of instances returned.
+   * The total number of queried instances.
    * 
    * @example
    * 2

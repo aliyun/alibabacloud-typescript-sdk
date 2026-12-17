@@ -25,10 +25,10 @@ export class RunServiceScheduleRequest extends $dara.Model {
   clientIp?: string;
   /**
    * @remarks
-   * The list of directories of user data files to be mounted. The directories must be absolute paths, and the \\"/../\\" format is not supported. Example: ["/data/app01", "/data/user"]. Note: The input directory path is relative to the /data directory of the virtual device. The actual path on the virtual device is /data/{input path}.
+   * The list of directories of user data files to be mounted. The directories must be absolute paths, and the \"/../\" format is not supported. Example: ["/data/app01", "/data/user"]. Note: The input directory path is relative to the /data directory of the virtual device. The actual path on the virtual device is /data/{input path}.
    * 
    * @example
-   * [\\"/data/app01\\", \\"/data/user\\"]
+   * [\"/data/app01\", \"/data/user\"]
    */
   directorys?: string;
   /**
@@ -52,7 +52,7 @@ export class RunServiceScheduleRequest extends $dara.Model {
    * The device scheduling policy. The value is a string in JSON format.
    * 
    * @example
-   * {\\"selectLevel\\": \\"RegionId\\", \\"values\\": [\\"cn-chengdu-telecom-2\\"]  }
+   * {\"selectLevel\": \"RegionId\", \"values\": [\"cn-chengdu-telecom-2\"]  }
    */
   scheduleStrategy?: string;
   /**
@@ -83,7 +83,7 @@ export class RunServiceScheduleRequest extends $dara.Model {
    * The list of container service commands. The value is a string in JSON array format.
    * 
    * @example
-   * [{\\"containerName\\": \\"android\\",       \\"commands\\":[\\"cat /tmp/token.json\\"]    },    {      \\"commands\\":[\\"ls -l /data/data\\"]    }]
+   * [{\"containerName\": \"android\",       \"commands\":[\"cat /tmp/token.json\"]    },    {      \"commands\":[\"ls -l /data/data\"]    }]
    */
   serviceCommands?: string;
   /**

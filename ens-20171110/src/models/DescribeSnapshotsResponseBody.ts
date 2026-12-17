@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   /**
    * @remarks
-   * The creation time. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ss format. The time is displayed in UTC.
+   * The time when the snapshot was created. The time is displayed in UTC and follows the [ISO8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ss format.
    * 
    * @example
    * 2020-08-20 14:52:28
@@ -13,7 +13,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * The description.
+   * The description of the snapshot.
    * 
    * @example
    * testDescription
@@ -29,7 +29,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   ensRegionId?: string;
   /**
    * @remarks
-   * The disk capacity. Unit: MiB.
+   * The size of the cloud disk. Unit: MiB.
    * 
    * @example
    * 40
@@ -45,7 +45,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   snapshotId?: string;
   /**
    * @remarks
-   * The display name of the snapshot. This field is returned if a display name was specified when the snapshot was created.
+   * The display name of the snapshot. This parameter is returned only if a display name was specified when the snapshot was created.
    * 
    * @example
    * testSnapshotName
@@ -61,12 +61,12 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   snapshotType?: string;
   /**
    * @remarks
-   * The disk type. Valid values:
+   * The cloud disk type. Valid values:
    * 
-   * - cloud_efficiency: ultra cloud disk.
-   * - cloud_ssd: all-flash cloud disk.
-   * - local_hdd: local HDD.
-   * - local_ssd: local SSD.
+   * - cloud_efficiency: ultra disk
+   * - cloud_ssd: all-flash cloud disk
+   * - local_hdd: local HDD
+   * - local_ssd: local SSD
    * 
    * @example
    * cloud_efficiency
@@ -82,10 +82,10 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   sourceDiskId?: string;
   /**
    * @remarks
-   * The disk property. Valid values:
+   * The type of the cloud disk. Valid values:
    * 
-   * - 1: system cloud disk.
-   * - 2: data cloud disk.
+   * - 1: system cloud disk
+   * - 2: data cloud disk
    * 
    * @example
    * 1
@@ -111,10 +111,10 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
    * @remarks
    * The snapshot status. Valid values:
    * 
-   * - creating: The snapshot is being created.
-   * - available: The snapshot is available.
-   * - deleting: The snapshot is being deleted.
-   * - error: An error occurred.
+   * - creating: creating
+   * - available: available
+   * - deleting: deleting
+   * - error: error
    * 
    * @example
    * available
@@ -168,7 +168,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
 export class DescribeSnapshotsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current query.
+   * The number of the page to return.
    * 
    * @example
    * 1
@@ -176,7 +176,7 @@ export class DescribeSnapshotsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query.
+   * The number of entries to return on each page for paging in a paged query.
    * 
    * @example
    * 10
@@ -192,7 +192,7 @@ export class DescribeSnapshotsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The collection of snapshot details.
+   * The snapshot details.
    */
   snapshots?: DescribeSnapshotsResponseBodySnapshots[];
   /**

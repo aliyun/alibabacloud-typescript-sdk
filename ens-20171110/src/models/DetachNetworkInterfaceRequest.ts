@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DetachNetworkInterfaceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ENI.
+   * The ID of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC).
    * 
    * This parameter is required.
    * 

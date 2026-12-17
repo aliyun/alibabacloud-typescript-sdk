@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DetachKeyPairShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * An array of instance IDs from which to detach the key pair.
+   * The IDs of the instances.
    * 
    * This parameter is required.
    * 

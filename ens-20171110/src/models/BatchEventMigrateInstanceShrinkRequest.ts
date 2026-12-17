@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchEventMigrateInstanceShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of events.
+   * The event list.
    */
   eventInfosShrink?: string;
   static names(): { [key: string]: string } {

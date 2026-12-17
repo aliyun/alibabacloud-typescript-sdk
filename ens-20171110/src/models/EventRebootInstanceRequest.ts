@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EventRebootInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The system event ID.
+   * The ID of the system event.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class EventRebootInstanceRequest extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The O&M task type. Valid values:
+   * The type of the O&M task. Valid values:
    * 
    * - immediate: Executes the task immediately.
    * 
@@ -29,16 +29,24 @@ export class EventRebootInstanceRequest extends $dara.Model {
   opsType?: string;
   /**
    * @remarks
-   * The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.
+   * The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. **[Deprecated]** Use PlanUtcTime instead.
    * 
    * @example
    * 1742452232000
    */
   planTime?: number;
+  /**
+   * @remarks
+   * The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ.
+   * If both this parameter and PlanTime are specified, PlanUtcTime takes precedence.
+   * 
+   * @example
+   * 2026-03-20T15:42:09Z
+   */
   planUtcTime?: string;
   /**
    * @remarks
-   * The resource ID.
+   * The ID of the resource.
    * 
    * This parameter is required.
    * 

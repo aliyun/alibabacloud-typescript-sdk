@@ -58,7 +58,7 @@ export class RescaleDeviceServiceRequest extends $dara.Model {
    * The resource specification template information. The value is a string in JSON format.
    * 
    * @example
-   * {\\"imageId\\":\\"m-5s4z4c10avgwvwtn33gl2vgob\\",\\"ipType\\":2,\\"specName\\":\\"ens.pfb-c3m7.medium\\"}
+   * {\"imageId\":\"m-5s4z4c10avgwvwtn33gl2vgob\",\"ipType\":2,\"specName\":\"ens.pfb-c3m7.medium\"}
    */
   resourceInfo?: string;
   /**
@@ -68,7 +68,7 @@ export class RescaleDeviceServiceRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * [{\\"regionCode\\": \\"cn-wuxi-telecom_unicom_cmcc-3\\",    \\"ispCode\\": \\"telecom\\",    \\"count\\": 2	},{    \\"regionCode\\": \\"cn-shanghai-cmcc\\",    \\"count\\": 4	}]
+   * [{\"regionCode\": \"cn-wuxi-telecom_unicom_cmcc-3\",    \"ispCode\": \"telecom\",    \"count\": 2	},{    \"regionCode\": \"cn-shanghai-cmcc\",    \"count\": 4	}]
    */
   resourceSelector?: string;
   /**

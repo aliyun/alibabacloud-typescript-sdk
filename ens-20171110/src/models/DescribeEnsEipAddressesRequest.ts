@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEnsEipAddressesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the EIP instance. You can specify up to 50 EIP instance IDs. Separate multiple instance IDs with commas (,).
+   * The instance IDs of the EIP instances to query. You can specify up to 50 EIP instance IDs, separated by commas (,).
    * 
    * @example
    * eip-5q9uwkd9bznjpxz8hr6cirnjk
@@ -23,7 +23,7 @@ export class DescribeEnsEipAddressesRequest extends $dara.Model {
    * @remarks
    * The type of the cloud service instance to attach. Valid values: 
    * 
-   * - **EnsInstance**: ENS instance in a VPC.
+   * - **EnsInstance**: VPC-connected ENS instance.
    * 
    * - **SlbInstance**: load balancing instance.
    * 
@@ -33,7 +33,7 @@ export class DescribeEnsEipAddressesRequest extends $dara.Model {
   associatedInstanceType?: string;
   /**
    * @remarks
-   * The IP address of the EIP. You can specify up to 50 IP addresses. Separate multiple IP addresses with commas (,).
+   * The IP addresses of the EIPs to query. You can specify up to 50 IP addresses, separated by commas (,).
    * 
    * @example
    * 120.XXX.XXX.4
@@ -57,15 +57,16 @@ export class DescribeEnsEipAddressesRequest extends $dara.Model {
   ensRegionId?: string;
   /**
    * @remarks
-   * The array of ENS edge zone IDs. The array must contain 1 to 100 IDs.
+   * The array of ENS edge zone IDs. Array length: 1 to 100.
    */
   ensRegionIds?: string[];
   /**
    * @remarks
    * Specifies whether to enable ICMP echo reply. Valid values:
    * 
-   * - **true**: ICMP echo reply is enabled. This is the default value.
-   * - **false**: ICMP echo reply is disabled.
+   * - **true** (default): Enabled.
+   * 
+   * - **false**: Disabled.
    * 
    * @example
    * false
@@ -74,7 +75,8 @@ export class DescribeEnsEipAddressesRequest extends $dara.Model {
   /**
    * @remarks
    * The lock reason. Valid values:
-   * - **financial**: The EIP is locked due to an overdue payment.
+   * 
+   * - financial: The instance is locked due to overdue payments.
    * 
    * @example
    * financial
@@ -90,7 +92,7 @@ export class DescribeEnsEipAddressesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paging query. Maximum value: 100. Default value: 10.
+   * The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.
    * 
    * @example
    * 50
@@ -112,10 +114,13 @@ export class DescribeEnsEipAddressesRequest extends $dara.Model {
    * @remarks
    * The status of the EIP. Valid values:
    * 
-   * - **Associating**: The EIP is being associated.
-   * - **Unassociating**: The EIP is being disassociated.
-   * - **InUse**: The EIP is allocated.
-   * - **Available**: The EIP is available.
+   * - **Associating**: Being associated.
+   * 
+   * - **Unassociating**: Being disassociated.
+   * 
+   * - **InUse**: Allocated.
+   * 
+   * - **Available**: Available.
    * 
    * @example
    * InUse

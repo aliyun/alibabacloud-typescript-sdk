@@ -7,8 +7,8 @@ export class BatchEventMigrateInstanceRequestEventInfos extends $dara.Model {
    * @remarks
    * The data migration policy. Valid values:
    * - abandon: Does not migrate data. This is the default value.
-   * - force_transfer: Performs forcible migration of EPS resource data.
-   * - try_transfer: Migrates data on a best-effort basis.
+   * - force_transfer: Performs forcible migration of EPS resource.
+   * - try_transfer: Attempts to migrate data.
    * 
    * @example
    * abandon
@@ -16,7 +16,7 @@ export class BatchEventMigrateInstanceRequestEventInfos extends $dara.Model {
   dataPolicy?: string;
   /**
    * @remarks
-   * The event ID, in the format of e-*.
+   * The event ID.
    * 
    * This parameter is required.
    * 
@@ -27,9 +27,8 @@ export class BatchEventMigrateInstanceRequestEventInfos extends $dara.Model {
   /**
    * @remarks
    * The O&M task type. Valid values:
-   * 
-   * - immediate: immediate execution.
-   * - scheduled: scheduled execution.
+   * - immediate: Executes the task immediately.
+   * - scheduled: Executes the task at a scheduled time.
    * 
    * This parameter is required.
    * 
@@ -39,11 +38,7 @@ export class BatchEventMigrateInstanceRequestEventInfos extends $dara.Model {
   opsType?: string;
   /**
    * @remarks
-   * The instance password. This parameter is optional. If you do not specify this parameter, a random password is used.
-   * 
-   * The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits.
-   * 
-   * Note: Password specification is not supported for scheduled execution.
+   * The instance password. This parameter is optional. If you do not specify this parameter, a random password is used. The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits. Note: You cannot specify a password for scheduled execution.
    * 
    * @example
    * AAaa1234
@@ -51,17 +46,23 @@ export class BatchEventMigrateInstanceRequestEventInfos extends $dara.Model {
   password?: string;
   /**
    * @remarks
-   * The scheduled execution time. The value is a timestamp in milliseconds.
-   * This parameter is required when OpsType is set to scheduled.
+   * The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated. Use PlanUtcTime instead.
    * 
    * @example
    * 1742452232000
    */
   planTime?: number;
+  /**
+   * @remarks
+   * The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. This parameter is required when OpsType is set to scheduled. If both PlanUtcTime and PlanTime are specified, PlanUtcTime takes precedence.
+   * 
+   * @example
+   * 2026-03-20T15:42:09Z
+   */
   planUtcTime?: string;
   /**
    * @remarks
-   * The resource ID, in the format of i-*.
+   * The resource ID.
    * 
    * This parameter is required.
    * 
@@ -105,7 +106,7 @@ export class BatchEventMigrateInstanceRequestEventInfos extends $dara.Model {
 export class BatchEventMigrateInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of events.
+   * The event list.
    */
   eventInfos?: BatchEventMigrateInstanceRequestEventInfos[];
   static names(): { [key: string]: string } {

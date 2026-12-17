@@ -17,7 +17,7 @@ export class CreateNetworkAclEntryRequest extends $dara.Model {
    * @remarks
    * The description of the network ACL.
    * 
-   * The description must be 1 to 256 characters in length and cannot start with http\\:// or https\\://.
+   * The description must be 1 to 256 characters in length and cannot start with http\:// or https\://.
    * 
    * @example
    * This is my NetworkAcl.
@@ -49,7 +49,7 @@ export class CreateNetworkAclEntryRequest extends $dara.Model {
    * @remarks
    * The name of the rule.
    * 
-   * The name must be 1 to 128 characters in length and cannot start with http\\:// or https\\://.
+   * The name must be 1 to 128 characters in length and cannot start with http\:// or https\://.
    * 
    * @example
    * acl-1

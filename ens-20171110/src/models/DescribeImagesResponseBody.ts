@@ -142,7 +142,7 @@ export class DescribeImagesResponseBodyImages extends $dara.Model {
 export class DescribeImagesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned service code. 0 indicates that the request was successful.
+   * The business status code. A value of 0 indicates success.
    * 
    * @example
    * 0
@@ -151,7 +151,7 @@ export class DescribeImagesResponseBody extends $dara.Model {
   images?: DescribeImagesResponseBodyImages;
   /**
    * @remarks
-   * The page number.
+   * The current page number.
    * 
    * @example
    * 1
@@ -159,7 +159,7 @@ export class DescribeImagesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries returned per page.
    * 
    * @example
    * 10
@@ -167,7 +167,7 @@ export class DescribeImagesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 8331AA01-C16D-5481-BB47-D19CEBAA811E

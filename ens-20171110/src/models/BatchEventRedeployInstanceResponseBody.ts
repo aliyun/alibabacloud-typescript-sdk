@@ -13,7 +13,7 @@ export class BatchEventRedeployInstanceResponseBodyResults extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The system event ID.
+   * The ID of the system event.
    * 
    * @example
    * e-d71ff150945b9c02eb6ebc0016328468
@@ -21,7 +21,7 @@ export class BatchEventRedeployInstanceResponseBodyResults extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The operation message. When code is 200, the message is successful.
+   * The operation message. If Code is 200, the message is successful.
    * 
    * @example
    * success
@@ -29,7 +29,7 @@ export class BatchEventRedeployInstanceResponseBodyResults extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The resource ID.
+   * The ID of the resource.
    * 
    * @example
    * i-55qi8m11rr53c4i964md8a00l
@@ -65,7 +65,7 @@ export class BatchEventRedeployInstanceResponseBodyResults extends $dara.Model {
 export class BatchEventRedeployInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 125B04C7-3D0D-4245-AF96-14E3758E3F06

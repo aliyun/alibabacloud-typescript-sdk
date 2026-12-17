@@ -13,7 +13,7 @@ export class DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorLis
   actConns?: string;
   /**
    * @remarks
-   * The business time.
+   * The service time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2024-01-15 16:03:00
@@ -85,7 +85,7 @@ export class DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorLis
   inPkts?: string;
   /**
    * @remarks
-   * The number of unavailable backend servers associated with the listener.
+   * The number of unavailable backend servers attached to the listener.
    * 
    * @example
    * 0
@@ -93,7 +93,7 @@ export class DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorLis
   inValidRsNum?: string;
   /**
    * @remarks
-   * The load balancing instance.
+   * The load balancer instance.
    * 
    * @example
    * lb-5q73cv04zeyh43lh74lp4****
@@ -149,7 +149,7 @@ export class DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorLis
   VPort?: string;
   /**
    * @remarks
-   * The number of available backend servers associated with the listener.
+   * The number of available backend servers attached to the listener.
    * 
    * @example
    * 2
@@ -235,7 +235,7 @@ export class DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorLis
 export class DescribeLoadBalancerListenMonitorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The array of Layer 4 monitoring data for the load balancer.
+   * The array of Layer 4 monitoring data for ELB.
    */
   loadBalancerMonitorListenData?: DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorListenData[];
   /**

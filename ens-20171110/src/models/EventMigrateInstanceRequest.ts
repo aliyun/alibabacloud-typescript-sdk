@@ -7,8 +7,8 @@ export class EventMigrateInstanceRequest extends $dara.Model {
    * @remarks
    * The data migration policy. Valid values:
    * - abandon: Does not migrate data. This is the default value.
-   * - force_transfer: forcible migration of EPS resource.
-   * - try_transfer: Tries to migrate data.
+   * - force_transfer: Performs forcible migration of EPS resource data.
+   * - try_transfer: Attempts to migrate data.
    * 
    * @example
    * abandon
@@ -28,8 +28,8 @@ export class EventMigrateInstanceRequest extends $dara.Model {
    * @remarks
    * The type of the O&M task. Valid values:
    * 
-   * - immediate: Immediate execution.
-   * - scheduled: Scheduled execution.
+   * - immediate: Executes the task immediately.
+   * - scheduled: Executes the task at a scheduled time.
    * 
    * This parameter is required.
    * 
@@ -39,11 +39,11 @@ export class EventMigrateInstanceRequest extends $dara.Model {
   opsType?: string;
   /**
    * @remarks
-   * The instance password. This parameter is optional. If you do not specify this parameter, a random password is used.
+   * The password of the instance. This parameter is optional. If you do not specify this parameter, a random password is used.
    * 
    * The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits.
    * 
-   * Note: You cannot specify a password for scheduled execution.
+   * Note: You cannot specify a password when you schedule the execution time.
    * 
    * @example
    * AAaa1234
@@ -60,6 +60,9 @@ export class EventMigrateInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * The scheduled UTC time.
+   * 
+   * @example
+   * 2026-03-20T15:42:09Z
    */
   planUtcTime?: string;
   /**

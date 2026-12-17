@@ -52,9 +52,9 @@ export class DescribeARMServerInstancesRequest extends $dara.Model {
    * @remarks
    * Specifies whether the query results include container information. Valid values:
    * 
-   * - **true**: Included.
+   * - **true**: The query results include container information.
    * 
-   * - **false**: Not included.
+   * - **false**: The query results do not include container information.
    * 
    * @example
    * true
@@ -67,7 +67,7 @@ export class DescribeARMServerInstancesRequest extends $dara.Model {
   ensRegionIds?: string[];
   /**
    * @remarks
-   * The end time of the query. Format: "2006-01-02". By default, no time limit is applied.
+   * The end time of the query. Format: yyyy-MM-dd. By default, no time limit is specified.
    * 
    * @example
    * 2006-01-03
@@ -75,7 +75,7 @@ export class DescribeARMServerInstancesRequest extends $dara.Model {
   maxDate?: string;
   /**
    * @remarks
-   * The start time of the query. Format: "2006-01-02". By default, no time limit is applied.
+   * The start time of the query. Format: yyyy-MM-dd. By default, no time limit is specified.
    * 
    * @example
    * 2006-01-02
@@ -99,9 +99,9 @@ export class DescribeARMServerInstancesRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The sorting method for query results. You can sort results by one or more of the following fields: ServerIdSort (server ID), ServerNameSort (server name), ExpireTimeSort (expiration time), CreationTimeSort (creation time), and EnsRegionIdSort (edge zone ID).
+   * The sorting method for query results. You can sort the results by one or more of the following fields: ServerIdSort (server ID), ServerNameSort (server name), ExpireTimeSort (expiration time), CreationTimeSort (creation time), and EnsRegionIdSort (edge zone ID).
    * 
-   * Valid values: asc (ascending order) and desc (descending order).
+   * Valid values for the sort order: asc for ascending order, and desc for descending order.
    * 
    * @example
    * {"ServerIdSort":"desc","ServerNameSort":"desc","ExpireTimeSort":"asc"}
@@ -109,7 +109,7 @@ export class DescribeARMServerInstancesRequest extends $dara.Model {
   orderByParams?: string;
   /**
    * @remarks
-   * The page number of the query list. Minimum value: **1**.
+   * The page number of the list to query. The minimum value is **1**.
    * 
    * Default value: **1**.
    * 
@@ -119,7 +119,7 @@ export class DescribeARMServerInstancesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for a paged query. Maximum value: **100**.
+   * The paging Settings for the number of entries per page in a paged query. Maximum value: **100**.
    * 
    * Default value: **10**.
    * 

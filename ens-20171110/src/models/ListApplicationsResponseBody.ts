@@ -113,7 +113,7 @@ export class ListApplicationsResponseBody extends $dara.Model {
   applications?: ListApplicationsResponseBodyApplications;
   /**
    * @remarks
-   * The page number.
+   * The page number of the paged query.
    * 
    * @example
    * 1
@@ -121,7 +121,7 @@ export class ListApplicationsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries per page for the paged query.
    * 
    * @example
    * 10
@@ -129,7 +129,7 @@ export class ListApplicationsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 50373E71-7710-4620-8AAB-133CCE49451C
@@ -137,7 +137,7 @@ export class ListApplicationsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 49

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeLoadBalancerListenMonitorRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time.
+   * The end time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeLoadBalancerListenMonitorRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The load balancer instance ID.
+   * The instance ID of the load balancer.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class DescribeLoadBalancerListenMonitorRequest extends $dara.Model {
   proto?: string;
   /**
    * @remarks
-   * The start time.
+   * The start time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class DescribeLoadBalancerListenMonitorRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The VIP port of the load balancer instance.
+   * The virtual IP (VIP) port of the load balancer instance.
    * 
    * This parameter is required.
    * 

@@ -13,7 +13,7 @@ export class DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMoni
   acc?: number;
   /**
    * @remarks
-   * The log business time. The log collection granularity is 1 minute.
+   * The business time of the log. The log collection granularity is 1 minute. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2024-09-15 16:00:00
@@ -37,7 +37,7 @@ export class DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMoni
   loadBalancerId?: string;
   /**
    * @remarks
-   * The load balancing instance name.
+   * The name of the load balancing instance.
    * 
    * @example
    * esk-edge-service-lb-a34****
@@ -45,7 +45,7 @@ export class DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMoni
   loadBalancerName?: string;
   /**
    * @remarks
-   * The load balancing instance specification.
+   * The specification of the load balancing instance.
    * 
    * @example
    * elb.s2.medium
@@ -85,7 +85,7 @@ export class DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMoni
   reqs5xx?: number;
   /**
    * @remarks
-   * The average request latency. Unit: milliseconds.
+   * The average request duration, in milliseconds.
    * 
    * @example
    * 1404
@@ -101,7 +101,7 @@ export class DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMoni
   vip?: string;
   /**
    * @remarks
-   * The tunnel ID.
+   * The tunnel identifier.
    * 
    * @example
    * 3018
@@ -155,7 +155,7 @@ export class DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMoni
 export class DescribeServerLoadBalancerMonitorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Id of the request。
+   * The ID of the request.
    * 
    * @example
    * AAE90880-4970-4D81-A534-A6C0F3631F74
@@ -163,7 +163,7 @@ export class DescribeServerLoadBalancerMonitorResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The array of objects.
+   * The array object.
    */
   serverLoadBalancerMonitorData?: DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMonitorData[];
   static names(): { [key: string]: string } {

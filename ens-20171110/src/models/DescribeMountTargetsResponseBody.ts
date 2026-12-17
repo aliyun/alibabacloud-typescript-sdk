@@ -94,6 +94,9 @@ export class DescribeMountTargetsResponseBody extends $dara.Model {
    */
   mountTargets?: DescribeMountTargetsResponseBodyMountTargets[];
   /**
+   * @remarks
+   * The page number.
+   * 
    * @example
    * 1
    */

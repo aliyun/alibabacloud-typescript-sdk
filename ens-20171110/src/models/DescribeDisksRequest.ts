@@ -6,11 +6,10 @@ export class DescribeDisksRequest extends $dara.Model {
   /**
    * @remarks
    * The category of the cloud disk. Valid values:
-   * 
-   * - cloud_efficiency: Ultra cloud disk.
-   * - cloud_ssd: All-flash cloud disk.
-   * - local_hdd: Local HDD.
-   * - local_ssd: Local SSD.
+   * - cloud_efficiency: ultra disk
+   * - cloud_ssd: standard SSD
+   * - local_hdd: local HDD
+   * - local_ssd: local SSD
    * 
    * @example
    * local_ssd
@@ -19,9 +18,8 @@ export class DescribeDisksRequest extends $dara.Model {
   /**
    * @remarks
    * The billing method. Valid values:
-   * 
-   * - prepay: Subscription.
-   * - postpay: Pay-as-you-go.
+   * - prepay: subscription
+   * - postpay: pay-as-you-go
    * 
    * @example
    * prepay
@@ -29,7 +27,7 @@ export class DescribeDisksRequest extends $dara.Model {
   diskChargeType?: string;
   /**
    * @remarks
-   * The cloud disk ID.
+   * The ID of the cloud disk.
    * 
    * @example
    * d-5soak1gqa507lyfzvz0xo****
@@ -40,7 +38,7 @@ export class DescribeDisksRequest extends $dara.Model {
    * The IDs of the cloud disks.
    * 
    * @example
-   * [\\"d-wz99njena32z90ki****\\"]
+   * [\"d-wz99njena32z90ki****\"]
    */
   diskIds?: string;
   /**
@@ -54,10 +52,9 @@ export class DescribeDisksRequest extends $dara.Model {
   /**
    * @remarks
    * The purchase method of the cloud disk. Valid values:
-   * 
-   * - ServiceDisk: Created by Edge Node Service.
-   * - ResoureDisk: Purchased with an instance.
-   * - PostPayDisk: Purchased separately.
+   * - ServiceDisk: created by Edge Node Service
+   * - ResoureDisk: purchased with an instance
+   * - PostPayDisk: purchased separately
    * 
    * @example
    * PostPayDisk
@@ -73,7 +70,7 @@ export class DescribeDisksRequest extends $dara.Model {
   ensRegionId?: string;
   /**
    * @remarks
-   * The list of edge zone IDs.
+   * The list of edge zones.
    * 
    * @example
    * ["cn-suzhou-telecom","cn-chengdu-telecom"]
@@ -81,7 +78,7 @@ export class DescribeDisksRequest extends $dara.Model {
   ensRegionIds?: string;
   /**
    * @remarks
-   * The ID of the instance to which the cloud disk is attached.
+   * The ID of the instance to which the cloud disk is mounted.
    * 
    * @example
    * i-5t77rb0yoz79m28ku60sx****
@@ -89,7 +86,7 @@ export class DescribeDisksRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The sorting parameter. Format example: {"EnsRegionId":"desc"}. By default, the results are sorted in descending order of edge zone ID.
+   * The sorting parameter. Example format: {"EnsRegionId":"desc"}. By default, the results are sorted in descending order of edge zone ID.
    * 
    * @example
    * { "DiskNameSort":"desc","EnsRegionIdSort":"asc" }
@@ -97,7 +94,7 @@ export class DescribeDisksRequest extends $dara.Model {
   orderByParams?: string;
   /**
    * @remarks
-   * The page number of the query list. The minimum value is **1**.
+   * The page number of the query list. Pages start from **1**.
    * 
    * Default value: **1**.
    * 
@@ -107,7 +104,7 @@ export class DescribeDisksRequest extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: **50**.
+   * The number of entries per page in a paged query. Maximum value: **50**.
    * 
    * Default value: **10**.
    * 
@@ -117,7 +114,7 @@ export class DescribeDisksRequest extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The snapshot ID.
+   * The ID of the snapshot.
    * 
    * @example
    * s-897654321****
@@ -126,16 +123,15 @@ export class DescribeDisksRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the cloud disk. Valid values:
-   * 
-   * - In-use: In use.
-   * - Available: Unattached.
-   * - Attaching: Attaching.
-   * - Detaching: Detaching.
-   * - Creating: Creating.
-   * - ReIniting: Reinitializing.
-   * - Deleting: Releasing.
-   * - Deleted: Released.
-   * - Expiring: Expiring.
+   * - In-use: in use
+   * - Available: available for mounting
+   * - Attaching: being mounted
+   * - Detaching: being unmounted
+   * - Creating: being created
+   * - ReIniting: being reset
+   * - Deleting: being released
+   * - Deleted: released
+   * - Expiring: expiring
    * 
    * @example
    * Available
@@ -144,9 +140,8 @@ export class DescribeDisksRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the cloud disk. Valid values:
-   * 
-   * - system: System cloud disk.
-   * - data: Data cloud disk.
+   * - system: system cloud disk
+   * - data: data cloud disk
    * 
    * @example
    * system

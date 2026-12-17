@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeServerLoadBalancerListenMonitorRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time. The maximum interval between StartTime and EndTime cannot exceed 24 hours.
+   * The end time in yyyy-MM-dd HH:mm:ss format. The maximum interval between StartTime and EndTime is 24 hours.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class DescribeServerLoadBalancerListenMonitorRequest extends $dara.Model 
   loadBalancerId?: string;
   /**
    * @remarks
-   * The request protocol, such as http, https, and tcp.
+   * The request protocol, such as http, https, or tcp.
    * 
    * @example
    * tcp
@@ -33,7 +33,7 @@ export class DescribeServerLoadBalancerListenMonitorRequest extends $dara.Model 
   proto?: string;
   /**
    * @remarks
-   * The start time in the format of yyyy-MM-dd HH:mm:ss.
+   * The start time in yyyy-MM-dd HH:mm:ss format.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class DescribeServerLoadBalancerListenMonitorRequest extends $dara.Model 
   startTime?: string;
   /**
    * @remarks
-   * The VIP port, such as 80, 8080, and 443.
+   * The VIP port, such as 80, 8080, or 443.
    * 
    * @example
    * 80

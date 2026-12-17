@@ -31,7 +31,7 @@ export class DescribeDataPushResultRequest extends $dara.Model {
   dataVersions?: string;
   /**
    * @remarks
-   * The end time of the query. Format: YYYY-MM-DD. By default, there is no time limit.
+   * The end time of the query, in the 2006-01-02 format. By default, no time limit is applied.
    * 
    * @example
    * 2022-02-20
@@ -39,7 +39,7 @@ export class DescribeDataPushResultRequest extends $dara.Model {
   maxDate?: string;
   /**
    * @remarks
-   * The start time of the query. Format: YYYY-MM-DD. By default, there is no time limit.
+   * The start time of the query, in the 2006-01-02 format. By default, no time limit is applied.
    * 
    * @example
    * 2022-02-15
@@ -55,7 +55,7 @@ export class DescribeDataPushResultRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page set in Settings for paging during a paged query. This parameter is not required when you export all entries.
+   * The number of entries per page in a paging query. This parameter is not required when you export all entries.
    * 
    * @example
    * 10

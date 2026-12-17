@@ -13,7 +13,7 @@ export class DescribeFileSystemsRequest extends $dara.Model {
   ensRegionId?: string;
   /**
    * @remarks
-   * The NAS file system ID.
+   * The ID of the NAS file system.
    * 
    * @example
    * c50f8*****
@@ -21,7 +21,7 @@ export class DescribeFileSystemsRequest extends $dara.Model {
   fileSystemId?: string;
   /**
    * @remarks
-   * The NAS file system name.
+   * The name of the NAS file system.
    * 
    * @example
    * FileSystem1
@@ -29,7 +29,7 @@ export class DescribeFileSystemsRequest extends $dara.Model {
   fileSystemName?: string;
   /**
    * @remarks
-   * The page number. Starting value: **1**. Default value: **1**.
+   * The page number. The starting value is **1**. Default value: **1**.
    * 
    * @example
    * 1

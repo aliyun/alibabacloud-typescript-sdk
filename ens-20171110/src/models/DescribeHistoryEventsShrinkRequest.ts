@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHistoryEventsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of event levels.
+   * The event levels.
    */
   eventLevelsShrink?: string;
   /**
    * @remarks
-   * The list of event statuses.
+   * The event statuses.
    */
   eventStatusShrink?: string;
   /**
    * @remarks
-   * The list of event types.
+   * The event types.
    * 
    * This parameter is required.
    */
@@ -30,7 +30,7 @@ export class DescribeHistoryEventsShrinkRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query.
+   * The number of entries per page for paging in a paged query.
    * 
    * @example
    * 10
@@ -38,7 +38,7 @@ export class DescribeHistoryEventsShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The list of resource IDs.
+   * The resource IDs.
    */
   resourceIdsShrink?: string;
   static names(): { [key: string]: string } {

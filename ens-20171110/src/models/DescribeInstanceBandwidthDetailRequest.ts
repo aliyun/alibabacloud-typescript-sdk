@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstanceBandwidthDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time. The maximum difference from the start time is 86400 seconds. The query range is left-closed and right-open. Format: yyyy-MM-dd HH:mm:ss.
+   * The end time. The maximum time difference between the start time and the end time is 86,400 seconds. The query range is inclusive of the start time and exclusive of the end time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class DescribeInstanceBandwidthDetailRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The instance type, such as vm, eip, single_tenant, or nc. You can leave this parameter empty if no special query is required.
+   * The instance type, such as vm, eip, single_tenant, and nc. You can leave this parameter empty for general queries.
    * 
    * @example
    * vm
@@ -55,7 +55,7 @@ export class DescribeInstanceBandwidthDetailRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The service type, such as vm, eip, esk, or meta.
+   * The service type, such as vm, eip, esk, and meta.
    * 
    * @example
    * vm
@@ -63,7 +63,7 @@ export class DescribeInstanceBandwidthDetailRequest extends $dara.Model {
   serviceType?: string;
   /**
    * @remarks
-   * The start time in the yyyy-MM-dd HH:mm:ss format.
+   * The start time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * This parameter is required.
    * 

@@ -28,7 +28,7 @@ export class DescribeClusterAttachScriptsRequest extends $dara.Model {
    * The optional parameters.
    * 
    * @example
-   * {\\"key1\\":\\"val1\\"}
+   * {\"key1\":\"val1\"}
    */
   options?: string;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSecurityGroupRequestPermissions extends $dara.Model {
   /**
    * @remarks
-   * The description of the security group rule. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+   * The description of the security group rule. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
    * 
    * @example
    * testDescription
@@ -13,7 +13,7 @@ export class CreateSecurityGroupRequestPermissions extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The destination IPv4 CIDR block. CIDR blocks and IPv4 addresses are supported.
+   * The destination IPv4 CIDR block. You can specify an IP address range in CIDR format or IPv4 format.
    * 
    * @example
    * 0.0.0.0/0
@@ -21,11 +21,9 @@ export class CreateSecurityGroupRequestPermissions extends $dara.Model {
   destCidrIp?: string;
   /**
    * @remarks
-   * The direction of the security group rule. Valid values:
-   * 
-   * - egress: outbound
-   * 
-   * - ingress: inbound
+   * The authorization direction. Valid values:
+   * - egress: outbound.
+   * - ingress: inbound.
    * 
    * This parameter is required.
    * 
@@ -35,15 +33,11 @@ export class CreateSecurityGroupRequestPermissions extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * The transport layer protocol. Valid values:
-   * 
-   * - TCP
-   * 
-   * - UDP
-   * 
-   * - ICMP
-   * 
-   * - ALL
+   * The protocol type. Valid values:
+   * - TCP: TCP.
+   * - UDP: UDP.
+   * - ICMP: ICMP.
+   * - ALL: all protocols.
    * 
    * This parameter is required.
    * 
@@ -51,15 +45,27 @@ export class CreateSecurityGroupRequestPermissions extends $dara.Model {
    * TCP
    */
   ipProtocol?: string;
+  /**
+   * @remarks
+   * The destination IPv6 address or CIDR block.
+   * 
+   * @example
+   * 2001:db8:1234:1a00::/56
+   */
   ipv6DestCidrIp?: string;
+  /**
+   * @remarks
+   * The source IPv6 address or CIDR block.
+   * 
+   * @example
+   * 2001:db8:1234:1a00::/56
+   */
   ipv6SourceCidrIp?: string;
   /**
    * @remarks
-   * The policy of the security group rule. Valid values:
-   * 
-   * - Accept: allows access.
-   * 
-   * - Drop: denies access.
+   * The access permissions. Valid values:
+   * - Accept: allow access.
+   * - Drop: deny access.
    * 
    * This parameter is required.
    * 
@@ -69,13 +75,10 @@ export class CreateSecurityGroupRequestPermissions extends $dara.Model {
   policy?: string;
   /**
    * @remarks
-   * The range of the destination ports for the security group rule. Valid values:
-   * 
-   * - If you set the IpProtocol to TCP or UDP, the port range is 1 to 65535. You must use a forward slash (/) to separate the start port and the end port, for example, 1/200.
-   * 
-   * - If you set the IpProtocol to ICMP, the port range is -1/-1.
-   * 
-   * - If you set the IpProtocol to ALL, the port range is -1/-1.
+   * The destination port range for the protocol specified in the security group rule. Valid values:
+   * - For TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
+   * - For ICMP: -1/-1.
+   * - For ALL: -1/-1.
    * 
    * This parameter is required.
    * 
@@ -95,7 +98,7 @@ export class CreateSecurityGroupRequestPermissions extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The source IPv4 CIDR block. CIDR blocks and IPv4 addresses are supported.
+   * The source IPv4 CIDR block. You can specify an IP address range in CIDR format or IPv4 format.
    * 
    * @example
    * 0.0.0.0/0
@@ -103,13 +106,10 @@ export class CreateSecurityGroupRequestPermissions extends $dara.Model {
   sourceCidrIp?: string;
   /**
    * @remarks
-   * The range of the source ports for the security group rule. Valid values:
-   * 
-   * - If you set the IpProtocol to TCP or UDP, the port range is 1 to 65535. You must use a forward slash (/) to separate the start port and the end port, for example, 1/200.
-   * 
-   * - If you set the IpProtocol to ICMP, the port range is -1/-1.
-   * 
-   * - If you set the IpProtocol to ALL, the port range is -1/-1.
+   * The source port range for the protocol specified in the security group rule. Valid values:
+   * - For TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
+   * - For ICMP: -1/-1.
+   * - For ALL: -1/-1.
    * 
    * @example
    * 22/22
@@ -159,7 +159,7 @@ export class CreateSecurityGroupRequestPermissions extends $dara.Model {
 export class CreateSecurityGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the security group. The description must be 2 to 256 characters in length. It must start with a letter and cannot start with `http://` or `https://`.
+   * The description of the security group. The description must be 2 to 256 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://.
    * 
    * @example
    * testDescription
@@ -167,12 +167,12 @@ export class CreateSecurityGroupRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The rules of the security group. Valid values of N: 0 to 200.
+   * The security group rules. Array length: 0 to 200.
    */
   permissions?: CreateSecurityGroupRequestPermissions[];
   /**
    * @remarks
-   * The name of the security group. The name must be 2 to 128 characters in length, and can contain digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`. By default, this parameter is empty.
+   * The name of the security group. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with http:// or https://. Default value: empty.
    * 
    * @example
    * Dcdn1:2_3-4

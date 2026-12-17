@@ -13,7 +13,7 @@ export class DescribeClusterAttachScriptsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The cluster onboarding script.
+   * The cluster access script.
    * 
    * @example
    * Y2QgWnhiU0o=

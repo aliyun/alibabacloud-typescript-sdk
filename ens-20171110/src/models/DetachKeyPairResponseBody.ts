@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DetachKeyPairResponseBodyResults extends $dara.Model {
   /**
    * @remarks
-   * The status code for the operation on a specific instance. A value of `200` indicates a successful operation.
+   * The status code returned for the operation. A value of 200 indicates that the operation was successful.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class DetachKeyPairResponseBodyResults extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The response message for the operation. If the `Code` is `200`, the message is `successful`.
+   * The operation message. If the code is 200, the message is "successful".
    * 
    * @example
    * successful
@@ -29,7 +29,7 @@ export class DetachKeyPairResponseBodyResults extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Indicates whether the operation on the instance succeeded. Valid values: `true` and `false`.
+   * Indicates whether the operation was successful.
    * 
    * @example
    * true
@@ -65,7 +65,7 @@ export class DetachKeyPairResponseBodyResults extends $dara.Model {
 export class DetachKeyPairResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of instances for which the detach operation failed.
+   * The number of instances from which the key pair failed to be detached.
    * 
    * @example
    * 1
@@ -97,12 +97,12 @@ export class DetachKeyPairResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The results of the operation for each instance.
+   * The result set that indicates whether the key pair was successfully detached from the instances.
    */
   results?: DetachKeyPairResponseBodyResults[];
   /**
    * @remarks
-   * The total number of instances specified in the request.
+   * The total number of instances from which the key pair was detached.
    * 
    * @example
    * 3

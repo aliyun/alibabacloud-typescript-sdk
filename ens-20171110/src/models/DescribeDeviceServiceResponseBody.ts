@@ -30,9 +30,8 @@ export class DescribeDeviceServiceResponseBodyAppMetaData extends $dara.Model {
   /**
    * @remarks
    * The application type. Valid values:
-   * 
-   * - Common: common.
-   * - Scheduler: schedule resource.
+   * - Common: Common application.
+   * - Scheduler: Scheduling unit.
    * 
    * @example
    * Common
@@ -40,7 +39,7 @@ export class DescribeDeviceServiceResponseBodyAppMetaData extends $dara.Model {
   appType?: string;
   /**
    * @remarks
-   * The application cluster name.
+   * The name of the application cluster.
    * 
    * @example
    * poc
@@ -48,7 +47,7 @@ export class DescribeDeviceServiceResponseBodyAppMetaData extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The time when the application was created.
+   * The time when the application was created. The time is in the yyyy-MM-ddTHH:mm:ss format.
    * 
    * @example
    * 2022-03-03T03:42:11
@@ -101,16 +100,15 @@ export class DescribeDeviceServiceResponseBodyAppStatus extends $dara.Model {
    * The application status. Valid values:
    * 
    * Three intermediate states:
-   * -   CREATING
-   * -   UPDATING
-   * -   DELETING
+   * - CREATING
+   * - UPDATING
+   * - DELETING
    * 
    * Four final states:
-   *   
    * - CREATE_FAILED
-   * -   UPDATE_FAILED
-   * -   DELETE_FAILED
-   * -   RUNNING
+   * - UPDATE_FAILED
+   * - DELETE_FAILED
+   * - RUNNING
    * 
    * @example
    * CREATING
@@ -126,7 +124,7 @@ export class DescribeDeviceServiceResponseBodyAppStatus extends $dara.Model {
   statusDescrip?: string;
   /**
    * @remarks
-   * The most recent status update time.
+   * The latest status update time. The time is in the yyyy-MM-ddTHH:mmZ format (UTC).
    * 
    * @example
    * 2021-01-26T05:04Z
@@ -184,7 +182,7 @@ export class DescribeDeviceServiceResponseBodyResourceDetailInfos extends $dara.
   IP?: string;
   /**
    * @remarks
-   * The Internet service provider (ISP) information.
+   * The ISP information.
    * 
    * @example
    * cmcc
@@ -208,7 +206,7 @@ export class DescribeDeviceServiceResponseBodyResourceDetailInfos extends $dara.
   mac?: string;
   /**
    * @remarks
-   * The ID of the ENS edge node.
+   * The Edge Node Service (ENS) edge node ID.
    * 
    * @example
    * cn-jiaozuo-2
@@ -216,7 +214,7 @@ export class DescribeDeviceServiceResponseBodyResourceDetailInfos extends $dara.
   regionID?: string;
   /**
    * @remarks
-   * The server NC name of the ENS edge node.
+   * The name of the server NC in the ENS edge node.
    * 
    * @example
    * ens-nc2
@@ -305,7 +303,6 @@ export class DescribeDeviceServiceResponseBodyResourceInfosDeviceInfosNetwork ex
   /**
    * @remarks
    * The gateway protocol. Valid values:
-   * 
    * - TCP
    * - UDP
    * 
@@ -477,7 +474,7 @@ export class DescribeDeviceServiceResponseBodyResourceInfos extends $dara.Model 
   areaName?: string;
   /**
    * @remarks
-   * The time when the resource was created.
+   * The creation time. The time is in the yyyy-MM-ddTHH:mmZ format (UTC).
    * 
    * @example
    * 2019-10-02T08:26Z
@@ -511,7 +508,7 @@ export class DescribeDeviceServiceResponseBodyResourceInfos extends $dara.Model 
   internalIps?: DescribeDeviceServiceResponseBodyResourceInfosInternalIps[];
   /**
    * @remarks
-   * The public IP addresses.
+   * The public IP address.
    */
   publicIps?: DescribeDeviceServiceResponseBodyResourceInfosPublicIps[];
   /**
@@ -524,7 +521,7 @@ export class DescribeDeviceServiceResponseBodyResourceInfos extends $dara.Model 
   regionCode?: string;
   /**
    * @remarks
-   * The ID of the ENS edge node.
+   * The Edge Node Service (ENS) edge node ID.
    * 
    * @example
    * cn-jiaozuo-2
@@ -593,7 +590,7 @@ export class DescribeDeviceServiceResponseBodyResourceInfos extends $dara.Model 
 export class DescribeDeviceServiceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The basic properties of the application.
+   * The basic attributes of the application.
    */
   appMetaData?: DescribeDeviceServiceResponseBodyAppMetaData;
   /**
@@ -611,7 +608,7 @@ export class DescribeDeviceServiceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The device list.
+   * The list of devices.
    */
   resourceDetailInfos?: DescribeDeviceServiceResponseBodyResourceDetailInfos[];
   /**

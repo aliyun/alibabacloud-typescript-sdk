@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSDGResponseBodySDGsAvaliableRegionIds extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the SDG in the edge zone.
+   * The time when the SDG was created in the edge zone. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2023-02-27 15:13:26
@@ -31,9 +31,9 @@ export class DescribeSDGResponseBodySDGsAvaliableRegionIds extends $dara.Model {
    * @remarks
    * The status of the SDG in the edge zone. Valid values:
    * 
-   * - **sdg_making**: Being created.
-   * - **sdg_saving**: Being saved.
-   * - **sdg_copying**: Being synchronized across edge zones.
+   * - **sdg_making**: Creating.
+   * - **sdg_saving**: Saving.
+   * - **sdg_copying**: Synchronizing across edge zones.
    * - **failed**: Creation failed.
    * - **success**: Creation succeeded.
    * 
@@ -71,7 +71,7 @@ export class DescribeSDGResponseBodySDGsAvaliableRegionIds extends $dara.Model {
 export class DescribeSDGResponseBodySDGsPreloadInfos extends $dara.Model {
   /**
    * @remarks
-   * The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+   * The creation time. The time follows the ISO 8601 standard and is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
    * 
    * @example
    * 2023-02-16T06:18:40Z
@@ -79,7 +79,7 @@ export class DescribeSDGResponseBodySDGsPreloadInfos extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * The disk type of the redundant shared disks.
+   * The disk type of the redundant shared disk.
    * 
    * @example
    * standard
@@ -95,7 +95,7 @@ export class DescribeSDGResponseBodySDGsPreloadInfos extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The number of redundant copies for fast shared mounting response.
+   * The number of redundant copies for fast response to shared disk mounting.
    * 
    * @example
    * 2
@@ -111,7 +111,7 @@ export class DescribeSDGResponseBodySDGsPreloadInfos extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The most recent status update time.
+   * The time of the latest status update. Format: yyyy-MM-ddTHH:mmZ (UTC).
    * 
    * @example
    * 2021-01-22T08:17Z
@@ -151,7 +151,7 @@ export class DescribeSDGResponseBodySDGsPreloadInfos extends $dara.Model {
 export class DescribeSDGResponseBodySDGs extends $dara.Model {
   /**
    * @remarks
-   * The list of edge zones where SDG snapshots exist.
+   * The list of edge zones where the SDG has snapshots.
    */
   avaliableRegionIds?: DescribeSDGResponseBodySDGsAvaliableRegionIds[];
   /**
@@ -164,7 +164,7 @@ export class DescribeSDGResponseBodySDGs extends $dara.Model {
   billingCycle?: string;
   /**
    * @remarks
-   * The billing type.
+   * The billing method.
    * 
    * @example
    * Open
@@ -172,7 +172,7 @@ export class DescribeSDGResponseBodySDGs extends $dara.Model {
   billingType?: string;
   /**
    * @remarks
-   * The disk type of the source disk used to create the SDG.
+   * The disk type of the base disk used to create the SDG.
    * 
    * @example
    * standard
@@ -180,7 +180,7 @@ export class DescribeSDGResponseBodySDGs extends $dara.Model {
   creationDiskType?: string;
   /**
    * @remarks
-   * The instance ID of the instance from which the SDG was created.
+   * The instance ID used to create the SDG.
    * 
    * @example
    * aic-5x20dyeos****
@@ -196,7 +196,7 @@ export class DescribeSDGResponseBodySDGs extends $dara.Model {
   creationRegionId?: string;
   /**
    * @remarks
-   * The time when the SDG was first created.
+   * The time when the SDG was first created. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2023-02-27 15:07:21
@@ -212,7 +212,7 @@ export class DescribeSDGResponseBodySDGs extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the source SDG for incremental creation. This is the FromSDGId parameter specified when you called [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
+   * The ID of the source SDG for incremental creation, which is the **FromSDGId** passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
    * 
    * @example
    * sdg-xxxxx
@@ -251,8 +251,8 @@ export class DescribeSDGResponseBodySDGs extends $dara.Model {
    * @remarks
    * The creation status of the SDG. Valid values:
    * 
-   * - **sdg_making**: Being created.
-   * - **sdg_saving**: Being saved.
+   * - **sdg_making**: Creating.
+   * - **sdg_saving**: Saving.
    * - **failed**: Creation failed.
    * - **success**: Creation succeeded.
    * 
@@ -262,7 +262,7 @@ export class DescribeSDGResponseBodySDGs extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the SDG was last updated.
+   * The time when the SDG was last updated. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2023-02-27 16:04:39
@@ -334,7 +334,7 @@ export class DescribeSDGResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for the current query.
+   * The number of entries per page in the current query.
    * 
    * @example
    * 10

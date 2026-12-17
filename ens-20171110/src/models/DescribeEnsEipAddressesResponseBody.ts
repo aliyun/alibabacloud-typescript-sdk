@@ -251,7 +251,7 @@ export class DescribeEnsEipAddressesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paging query. Default value: 10. Valid values: **10** to **100**.
+   * The paging Settings for the number of entries per page in a paged query. Default value: 10. Valid values: **10** to **100**.
    * 
    * @example
    * 50

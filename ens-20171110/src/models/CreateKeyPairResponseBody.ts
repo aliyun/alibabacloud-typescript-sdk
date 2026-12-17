@@ -32,7 +32,7 @@ export class CreateKeyPairResponseBody extends $dara.Model {
    * The private key of the key pair. The private key is encoded with PEM in the PKCS#8 format.
    * 
    * @example
-   * -----BEGIN RSA PRIVATE KEY-----\\nMIIEogIBAAKCAQE****
+   * -----BEGIN RSA PRIVATE KEY-----\nMIIEogIBAAKCAQE****
    */
   privateKeyBody?: string;
   /**

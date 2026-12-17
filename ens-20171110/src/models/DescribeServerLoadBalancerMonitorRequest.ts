@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeServerLoadBalancerMonitorRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time. The maximum interval between StartTime and EndTime cannot exceed 24 hours.
+   * The end time. The maximum time interval between StartTime and EndTime cannot exceed 24 hours. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class DescribeServerLoadBalancerMonitorRequest extends $dara.Model {
   loadBalancerId?: string;
   /**
    * @remarks
-   * The start time in the format of yyyy-MM-dd HH:mm:ss.
+   * The start time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * This parameter is required.
    * 

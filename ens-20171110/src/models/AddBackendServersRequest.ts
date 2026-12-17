@@ -16,7 +16,7 @@ export class AddBackendServersRequestBackendServers extends $dara.Model {
    * The backend port used by the load balancing instance.
    * 
    * @example
-   * 3309
+   * 0
    */
   port?: number;
   /**
@@ -33,7 +33,7 @@ export class AddBackendServersRequestBackendServers extends $dara.Model {
    * @remarks
    * The backend server type. Valid values:
    * - **ens**: ENS instance.
-   * - **eni**: network interface controller (NIC) instance.
+   * - **eni**: network interface controller (NIC).
    * 
    * @example
    * ens
@@ -43,7 +43,7 @@ export class AddBackendServersRequestBackendServers extends $dara.Model {
    * @remarks
    * The weight of the backend server. Default value: 100. Valid values: **0** to **100**.
    * 
-   * > A value of 0 indicates that no requests are forwarded to the backend server.
+   * > A value of 0 indicates that requests are not forwarded to the backend server.
    * 
    * @example
    * 100
@@ -81,9 +81,9 @@ export class AddBackendServersRequestBackendServers extends $dara.Model {
 export class AddBackendServersRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of backend servers to add. You can add up to 20 backend servers per invoke.
+   * The list of backend servers to be added. You can add up to 20 backend servers each time you invoke the API.
    * 
-   * > Backend servers (ENS instances) must be in the Running state before they can be added to a load balancing instance.
+   * > A backend server (ENS instance) must be in the running state before it can be added to the load balancing instance.
    * 
    * This parameter is required.
    */

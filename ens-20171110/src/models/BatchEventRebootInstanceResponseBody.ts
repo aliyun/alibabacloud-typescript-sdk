@@ -13,7 +13,7 @@ export class BatchEventRebootInstanceResponseBodyResults extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The system event ID.
+   * The ID of the system event.
    * 
    * @example
    * e-d71ff150945b9c02eb6ebc0016328468
@@ -21,7 +21,7 @@ export class BatchEventRebootInstanceResponseBodyResults extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The operation message. When code is 200, the message is successful.
+   * The operation message. When the status code is 200, the message is successful.
    * 
    * @example
    * success
@@ -29,7 +29,7 @@ export class BatchEventRebootInstanceResponseBodyResults extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The resource ID.
+   * The ID of the resource.
    * 
    * @example
    * i-55qi8m11rr53c4i964md8a00l
@@ -65,7 +65,7 @@ export class BatchEventRebootInstanceResponseBodyResults extends $dara.Model {
 export class BatchEventRebootInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Id of the request。
+   * The ID of the request.
    * 
    * @example
    * C0003E8B-B930-4F59-ADC0-0E209A9012A8

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSDGsResponseBodySDGsAvaliableRegionIds extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the SDG in the edge zone.
+   * The time when the SDG was created in the edge zone. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2023-02-27 15:13:26
@@ -71,7 +71,7 @@ export class DescribeSDGsResponseBodySDGsAvaliableRegionIds extends $dara.Model 
 export class DescribeSDGsResponseBodySDGsDeployedInstanceIds extends $dara.Model {
   /**
    * @remarks
-   * The time when the SDG was deployed on the instance.
+   * The time when the SDG was deployed on the instance. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2023-02-27 16:48:43
@@ -81,8 +81,8 @@ export class DescribeSDGsResponseBodySDGsDeployedInstanceIds extends $dara.Model
    * @remarks
    * The SDG deployment type. Valid values:
    * 
-   * - common: standard deployment
-   * - overlay: read/write splitting deployment
+   * - common: Common deployment.
+   * - overlay: Read/write splitting deployment.
    * 
    * @example
    * overlay
@@ -167,7 +167,7 @@ export class DescribeSDGsResponseBodySDGs extends $dara.Model {
   creationDiskType?: string;
   /**
    * @remarks
-   * The instance ID of the instance used to create the SDG.
+   * The instance ID used to create the SDG.
    * 
    * @example
    * aic-5x20dyeos****
@@ -175,7 +175,7 @@ export class DescribeSDGsResponseBodySDGs extends $dara.Model {
   creationInstanceId?: string;
   /**
    * @remarks
-   * The edge zone ID where the SDG was created.
+   * The ID of the edge zone where the SDG was created.
    * 
    * @example
    * cn-hangzhou-26
@@ -183,7 +183,7 @@ export class DescribeSDGsResponseBodySDGs extends $dara.Model {
   creationRegionId?: string;
   /**
    * @remarks
-   * The time when the SDG was first created.
+   * The time when the SDG was first created. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2023-02-27 15:07:21
@@ -204,7 +204,7 @@ export class DescribeSDGsResponseBodySDGs extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the source SDG used for incremental creation. This is the **FromSDGId** parameter passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
+   * The ID of the source SDG for incremental creation, which is the **FromSDGId** passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
    * 
    * @example
    * sdg-xxxxx
@@ -249,7 +249,7 @@ export class DescribeSDGsResponseBodySDGs extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the SDG was last updated.
+   * The last update time of the SDG. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2023-02-27 16:04:39

@@ -89,11 +89,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds backend servers.
+   * Adds one or more backend servers.
    * 
    * @remarks
    * - API call rate limit: 100 calls per second.
-   * - Per-user call rate limit: 10 calls per second.
+   * - Rate limit per user: 10 calls per second.
    * 
    * @param tmpReq - AddBackendServersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -134,11 +134,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds backend servers.
+   * Adds one or more backend servers.
    * 
    * @remarks
    * - API call rate limit: 100 calls per second.
-   * - Per-user call rate limit: 10 calls per second.
+   * - Rate limit per user: 10 calls per second.
    * 
    * @param request - AddBackendServersRequest
    * @returns AddBackendServersResponse
@@ -789,15 +789,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Attaches elastic network interfaces (ENIs) to an ENS instance.
+   * Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.
    * 
    * @remarks
-   * Note the following when you call this operation:
-   * - The elastic network interfaces (ENIs) must be in the Available state.
-   * - Each ENI can be attached to only one instance in the same zone and VPC at a time.
+   * When you invoke this operation, note the following:
+   * - The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.
+   * - Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.
    * - The instance must be in the Stopped state.
-   * - You can attach up to 10 elastic network interfaces (ENIs) to an instance.
-   * - This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.
+   * - Up to 10 elastic network interfaces (ENIs) can be attached to an instance.
+   * - This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
    * 
    * @param request - AttachNetworkInterfaceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -832,15 +832,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Attaches elastic network interfaces (ENIs) to an ENS instance.
+   * Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.
    * 
    * @remarks
-   * Note the following when you call this operation:
-   * - The elastic network interfaces (ENIs) must be in the Available state.
-   * - Each ENI can be attached to only one instance in the same zone and VPC at a time.
+   * When you invoke this operation, note the following:
+   * - The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.
+   * - Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.
    * - The instance must be in the Stopped state.
-   * - You can attach up to 10 elastic network interfaces (ENIs) to an instance.
-   * - This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.
+   * - Up to 10 elastic network interfaces (ENIs) can be attached to an instance.
+   * - This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
    * 
    * @param request - AttachNetworkInterfaceRequest
    * @returns AttachNetworkInterfaceResponse
@@ -989,11 +989,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Batch migrates instances under a specified event. Supports immediate or scheduled execution.
+   * Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.
    * 
    * @remarks
-   * ## Operation description
-   * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).
+   * ## Request description
+   * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
    * 
    * @param tmpReq - BatchEventMigrateInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1030,11 +1030,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Batch migrates instances under a specified event. Supports immediate or scheduled execution.
+   * Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.
    * 
    * @remarks
-   * ## Operation description
-   * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).
+   * ## Request description
+   * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
    * 
    * @param request - BatchEventMigrateInstanceRequest
    * @returns BatchEventMigrateInstanceResponse
@@ -1045,7 +1045,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Batch restarts specified resources immediately or at a scheduled time.
+   * Restarts events for specified resources immediately or on a schedule in batches.
    * 
    * @remarks
    * - This O&M operation currently supports only the following event type: Instance:SystemMaintenance.Reboot (instance restart due to system maintenance).
@@ -1085,7 +1085,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Batch restarts specified resources immediately or at a scheduled time.
+   * Restarts events for specified resources immediately or on a schedule in batches.
    * 
    * @remarks
    * - This O&M operation currently supports only the following event type: Instance:SystemMaintenance.Reboot (instance restart due to system maintenance).
@@ -1099,7 +1099,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Batch redeploys specified resources immediately or at a scheduled time.
+   * Redeploys the specified resources immediately or on a schedule in batches.
    * 
    * @remarks
    * - This O&M operation currently supports only the following event types: Instance:SystemFailure.Redeploy (instance redeployment due to system failures) and Instance:SystemMaintenance.Redeploy (instance redeployment due to system maintenance).
@@ -1139,7 +1139,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Batch redeploys specified resources immediately or at a scheduled time.
+   * Redeploys the specified resources immediately or on a schedule in batches.
    * 
    * @remarks
    * - This O&M operation currently supports only the following event types: Instance:SystemFailure.Redeploy (instance redeployment due to system failures) and Instance:SystemMaintenance.Redeploy (instance redeployment due to system maintenance).
@@ -3897,6 +3897,13 @@ export default class Client extends OpenApi {
   /**
    * Creates a storage volume.
    * 
+   * @remarks
+   * ## 前提条件
+   * 1. 先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。
+   * 2. 通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。
+   * 3. 通过 DescribeNetworks 获取网络。
+   * 4. 存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。
+   * 
    * @param request - CreateStorageVolumeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateStorageVolumeResponse
@@ -3963,6 +3970,13 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a storage volume.
+   * 
+   * @remarks
+   * ## 前提条件
+   * 1. 先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。
+   * 2. 通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。
+   * 3. 通过 DescribeNetworks 获取网络。
+   * 4. 存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。
    * 
    * @param request - CreateStorageVolumeRequest
    * @returns CreateStorageVolumeResponse
@@ -5259,7 +5273,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a network peer connection.
+   * Releases a network peering connection.
    * 
    * @param request - DeleteNetworkPeerConnectionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5290,7 +5304,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a network peer connection.
+   * Releases a network peering connection.
    * 
    * @param request - DeleteNetworkPeerConnectionRequest
    * @returns DeleteNetworkPeerConnectionResponse
@@ -5945,7 +5959,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about ARM servers and AIC instances.
+   * Queries the information about ARM servers and AIC instances.
    * 
    * @param tmpReq - DescribeARMServerInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5998,7 +6012,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about ARM servers and AIC instances.
+   * Queries the information about ARM servers and AIC instances.
    * 
    * @param request - DescribeARMServerInstancesRequest
    * @returns DescribeARMServerInstancesResponse
@@ -6395,7 +6409,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.
+   * Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.
    * 
    * @param request - DescribeClusterAttachScriptsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6434,7 +6448,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.
+   * Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.
    * 
    * @param request - DescribeClusterAttachScriptsRequest
    * @returns DescribeClusterAttachScriptsResponse
@@ -6809,7 +6823,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.
+   * Queries the distribution status of data files on application edge resource instances.
    * 
    * @param tmpReq - DescribeDataDistResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6878,7 +6892,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.
+   * Queries the distribution status of data files on application edge resource instances.
    * 
    * @param request - DescribeDataDistResultRequest
    * @returns DescribeDataDistResultResponse
@@ -6889,7 +6903,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.
+   * Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.
    * 
    * @param request - DescribeDataDownloadURLRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6916,7 +6930,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.
+   * Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.
    * 
    * @param request - DescribeDataDownloadURLRequest
    * @returns DescribeDataDownloadURLResponse
@@ -6930,7 +6944,7 @@ export default class Client extends OpenApi {
    * Queries the pre-push status of data files for an application on edge nodes.
    * 
    * @remarks
-   * Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.
+   * Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.
    * 
    * @param request - DescribeDataPushResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6992,7 +7006,7 @@ export default class Client extends OpenApi {
    * Queries the pre-push status of data files for an application on edge nodes.
    * 
    * @remarks
-   * Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.
+   * Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.
    * 
    * @param request - DescribeDataPushResultRequest
    * @returns DescribeDataPushResultResponse
@@ -7003,7 +7017,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of basic property information such as instances and virtual device network status under an edge application.
+   * Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.
    * 
    * @param request - DescribeDeviceServiceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7030,7 +7044,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of basic property information such as instances and virtual device network status under an edge application.
+   * Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.
    * 
    * @param request - DescribeDeviceServiceRequest
    * @returns DescribeDeviceServiceResponse
@@ -7177,7 +7191,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the specifications of available resources for creating an instance.
+   * Queries the specifications of available resources for purchase when creating an instance.
    * 
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeElbAvailableResourceInfoResponse
@@ -7199,7 +7213,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the specifications of available resources for creating an instance.
+   * Queries the specifications of available resources for purchase when creating an instance.
    * @returns DescribeElbAvailableResourceInfoResponse
    */
   async describeElbAvailableResourceInfo(): Promise<$_model.DescribeElbAvailableResourceInfoResponse> {
@@ -8399,7 +8413,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes DescribeFileSystems to query NAS file system info.
+   * Invokes DescribeFileSystems to query the system info of NAS file systems.
    * 
    * @param request - DescribeFileSystemsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8426,7 +8440,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes DescribeFileSystems to query NAS file system info.
+   * Invokes DescribeFileSystems to query the system info of NAS file systems.
    * 
    * @param request - DescribeFileSystemsRequest
    * @returns DescribeFileSystemsResponse
@@ -8590,7 +8604,7 @@ export default class Client extends OpenApi {
    * Queries system event information.
    * 
    * @remarks
-   * - EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.
+   * - You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.
    * 
    * @param tmpReq - DescribeHistoryEventsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8662,7 +8676,7 @@ export default class Client extends OpenApi {
    * Queries system event information.
    * 
    * @remarks
-   * - EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.
+   * - You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.
    * 
    * @param request - DescribeHistoryEventsRequest
    * @returns DescribeHistoryEventsResponse
@@ -8769,7 +8783,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries available images.
+   * Queries the image resources that you can use.
    * 
    * @param request - DescribeImagesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8824,7 +8838,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries available images.
+   * Queries the image resources that you can use.
    * 
    * @param request - DescribeImagesRequest
    * @returns DescribeImagesResponse
@@ -8884,7 +8898,7 @@ export default class Client extends OpenApi {
    * Queries the bandwidth details of an instance at a 5-minute granularity.
    * 
    * @remarks
-   * - Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.
+   * - Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.
    * 
    * @param request - DescribeInstanceBandwidthDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8914,7 +8928,7 @@ export default class Client extends OpenApi {
    * Queries the bandwidth details of an instance at a 5-minute granularity.
    * 
    * @remarks
-   * - Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.
+   * - Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.
    * 
    * @param request - DescribeInstanceBandwidthDetailRequest
    * @returns DescribeInstanceBandwidthDetailResponse
@@ -9114,7 +9128,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of instance types by calling DescribeInstanceTypes.
+   * Queries the list of instance types.
    * 
    * @param request - DescribeInstanceTypesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9145,7 +9159,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of instance types by calling DescribeInstanceTypes.
+   * Queries the list of instance types.
    * 
    * @param request - DescribeInstanceTypesRequest
    * @returns DescribeInstanceTypesResponse
@@ -9564,11 +9578,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries Layer 4 listener-level monitoring data for a load balancer.
+   * Queries Layer 4 listener monitoring data for a load balancer.
    * 
    * @remarks
-   * - API call rate: 100 calls per second.
-   * - Call rate per user: 10 calls per second.
+   * - API call rate limit: 100 calls per second.
+   * - Call rate limit per user: 10 calls per second.
    * 
    * @param request - DescribeLoadBalancerListenMonitorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9595,11 +9609,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries Layer 4 listener-level monitoring data for a load balancer.
+   * Queries Layer 4 listener monitoring data for a load balancer.
    * 
    * @remarks
-   * - API call rate: 100 calls per second.
-   * - Call rate per user: 10 calls per second.
+   * - API call rate limit: 100 calls per second.
+   * - Call rate limit per user: 10 calls per second.
    * 
    * @param request - DescribeLoadBalancerListenMonitorRequest
    * @returns DescribeLoadBalancerListenMonitorResponse
@@ -10277,7 +10291,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Call `DescribeNetworkPeerConnections` to query network peer connections.
+   * Queries network peer connections.
    * 
    * @param request - DescribeNetworkPeerConnectionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10328,7 +10342,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Call `DescribeNetworkPeerConnections` to query network peer connections.
+   * Queries network peer connections.
    * 
    * @param request - DescribeNetworkPeerConnectionsRequest
    * @returns DescribeNetworkPeerConnectionsResponse
@@ -10692,7 +10706,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries basic SDG information, including node preload information.
+   * Queries the basic information of SDGs, including edge zone preload information.
    * 
    * @param tmpReq - DescribeSDGRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10741,7 +10755,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries basic SDG information, including node preload information.
+   * Queries the basic information of SDGs, including edge zone preload information.
    * 
    * @param request - DescribeSDGRequest
    * @returns DescribeSDGResponse
@@ -10894,7 +10908,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about created shared data groups (SDGs).
+   * Queries the details of created shared data groups.
    * 
    * @param tmpReq - DescribeSDGsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10939,7 +10953,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about created shared data groups (SDGs).
+   * Queries the details of created shared data groups.
    * 
    * @param request - DescribeSDGsRequest
    * @returns DescribeSDGsResponse
@@ -11223,8 +11237,8 @@ export default class Client extends OpenApi {
    * Queries listener-level monitoring data for an ESLB instance.
    * 
    * @remarks
-   * - API call rate: 100 calls per second.
-   * - Per-user call rate: 10 calls per second.
+   * - API call rate limit: 100 calls per second.
+   * - Call rate limit per user: 10 calls per second.
    * 
    * @param request - DescribeServerLoadBalancerListenMonitorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11254,8 +11268,8 @@ export default class Client extends OpenApi {
    * Queries listener-level monitoring data for an ESLB instance.
    * 
    * @remarks
-   * - API call rate: 100 calls per second.
-   * - Per-user call rate: 10 calls per second.
+   * - API call rate limit: 100 calls per second.
+   * - Call rate limit per user: 10 calls per second.
    * 
    * @param request - DescribeServerLoadBalancerListenMonitorRequest
    * @returns DescribeServerLoadBalancerListenMonitorResponse
@@ -11266,11 +11280,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries request monitoring data of an ESLB instance.
+   * Queries the request monitoring data of an ESLB instance.
    * 
    * @remarks
-   * - API call frequency: 100 calls per second.
-   * - Per-user call frequency: 10 calls per second.
+   * - API call rate: 100 calls per second.
+   * - Call rate per user: 10 calls per second.
    * 
    * @param request - DescribeServerLoadBalancerMonitorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11297,11 +11311,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries request monitoring data of an ESLB instance.
+   * Queries the request monitoring data of an ESLB instance.
    * 
    * @remarks
-   * - API call frequency: 100 calls per second.
-   * - Per-user call frequency: 10 calls per second.
+   * - API call rate: 100 calls per second.
+   * - Call rate per user: 10 calls per second.
    * 
    * @param request - DescribeServerLoadBalancerMonitorRequest
    * @returns DescribeServerLoadBalancerMonitorResponse
@@ -11400,7 +11414,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries snapshot information by calling DescribeSnapshots.
+   * Queries snapshot information.
    * 
    * @param request - DescribeSnapshotsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11459,7 +11473,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries snapshot information by calling DescribeSnapshots.
+   * Queries snapshot information.
    * 
    * @param request - DescribeSnapshotsRequest
    * @returns DescribeSnapshotsResponse
@@ -11954,15 +11968,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.
+   * Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.
    * 
    * @remarks
-   * ## Usage notes
-   * This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.
-   * - You can detach a key pair from a maximum of 30 instances in a single request.
-   * - The operation returns an error if you specify the `KeyPairName` parameter and any of the specified instances are not associated with that key pair name.
-   * - You must specify either the `KeyPairName` or `KeyPairId` parameter.
-   * - We recommend using the `KeyPairId` parameter. The `KeyPairName` parameter will be deprecated in a future release.
+   * ## Request description
+   * This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.
+   * - You can detach the key pair from up to 30 instances in a single request.
+   * - If the key pair name of an instance does not match the specified KeyPairName, an error is returned.
+   * - You must specify at least one of KeyPairName and KeyPairId.
+   * - Pass KeyPairId when you call this operation. KeyPairName will be deprecated.
    * 
    * @param tmpReq - DetachKeyPairRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12007,15 +12021,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.
+   * Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.
    * 
    * @remarks
-   * ## Usage notes
-   * This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.
-   * - You can detach a key pair from a maximum of 30 instances in a single request.
-   * - The operation returns an error if you specify the `KeyPairName` parameter and any of the specified instances are not associated with that key pair name.
-   * - You must specify either the `KeyPairName` or `KeyPairId` parameter.
-   * - We recommend using the `KeyPairId` parameter. The `KeyPairName` parameter will be deprecated in a future release.
+   * ## Request description
+   * This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.
+   * - You can detach the key pair from up to 30 instances in a single request.
+   * - If the key pair name of an instance does not match the specified KeyPairName, an error is returned.
+   * - You must specify at least one of KeyPairName and KeyPairId.
+   * - Pass KeyPairId when you call this operation. KeyPairName will be deprecated.
    * 
    * @param request - DetachKeyPairRequest
    * @returns DetachKeyPairResponse
@@ -12026,14 +12040,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Detach an elastic network interface (ENI) from an instance.
+   * Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.
    * 
    * @remarks
-   * Before you call this operation, take note of the following items:
-   * - You cannot detach a primary ENI from an instance.
-   * - The ENI must be in the InUse state.
-   * - The instances are in the Stopped state.
-   * - This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.
+   * When you invoke this operation, take note of the following items:
+   * - You cannot uninstall the primary network interface controller (NIC) from an instance.
+   * - The elastic network interfaces (ENIs) must be in the InUse state.
+   * - The instance must be in the Stopped state.
+   * - This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
    * 
    * @param request - DetachNetworkInterfaceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12064,14 +12078,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Detach an elastic network interface (ENI) from an instance.
+   * Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.
    * 
    * @remarks
-   * Before you call this operation, take note of the following items:
-   * - You cannot detach a primary ENI from an instance.
-   * - The ENI must be in the InUse state.
-   * - The instances are in the Stopped state.
-   * - This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.
+   * When you invoke this operation, take note of the following items:
+   * - You cannot uninstall the primary network interface controller (NIC) from an instance.
+   * - The elastic network interfaces (ENIs) must be in the InUse state.
+   * - The instance must be in the Stopped state.
+   * - This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
    * 
    * @param request - DetachNetworkInterfaceRequest
    * @returns DetachNetworkInterfaceResponse
@@ -12132,10 +12146,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Migrates an instance across nodes after an O&M event occurs.
+   * Migrates an instance across nodes after an O&M event occurs on the instance.
    * 
    * @remarks
-   * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).
+   * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
    * 
    * @param request - EventMigrateInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12190,10 +12204,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Migrates an instance across nodes after an O&M event occurs.
+   * Migrates an instance across nodes after an O&M event occurs on the instance.
    * 
    * @remarks
-   * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).
+   * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
    * 
    * @param request - EventMigrateInstanceRequest
    * @returns EventMigrateInstanceResponse
@@ -12748,6 +12762,11 @@ export default class Client extends OpenApi {
   /**
    * Imports image information.
    * 
+   * @remarks
+   * ## Before you begin
+   * Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+   * For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.
+   * 
    * @param tmpReq - ImportImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ImportImageResponse
@@ -12832,6 +12851,11 @@ export default class Client extends OpenApi {
 
   /**
    * Imports image information.
+   * 
+   * @remarks
+   * ## Before you begin
+   * Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+   * For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.
    * 
    * @param request - ImportImageRequest
    * @returns ImportImageResponse
@@ -13348,7 +13372,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the created applications.
+   * Lists the created applications.
    * 
    * @param request - ListApplicationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13407,7 +13431,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the created applications.
+   * Lists the created applications.
    * 
    * @param request - ListApplicationsRequest
    * @returns ListApplicationsResponse
@@ -13510,7 +13534,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about all objects in a bucket.
+   * Queries the information of all objects in a bucket.
    * 
    * @param request - ListObjectsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13565,7 +13589,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about all objects in a bucket.
+   * Queries the information of all objects in a bucket.
    * 
    * @param request - ListObjectsRequest
    * @returns ListObjectsResponse
@@ -14338,9 +14362,9 @@ export default class Client extends OpenApi {
    * Modifies the attributes of an instance, including the instance password and name.
    * 
    * @remarks
-   * - You cannot reset the password of an instance when the instance status is Starting.
-   * - You cannot modify the password of an instance when the instance status is Running.
-   * - After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.
+   * - You cannot reset the instance password when the instance status is Starting.
+   * - You cannot modify the instance password when the instance status is Running.
+   * - After you reset the password, the instance automatically starts and the new password takes effect.
    * 
    * @param request - ModifyInstanceAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14394,9 +14418,9 @@ export default class Client extends OpenApi {
    * Modifies the attributes of an instance, including the instance password and name.
    * 
    * @remarks
-   * - You cannot reset the password of an instance when the instance status is Starting.
-   * - You cannot modify the password of an instance when the instance status is Running.
-   * - After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.
+   * - You cannot reset the instance password when the instance status is Starting.
+   * - You cannot modify the instance password when the instance status is Running.
+   * - After you reset the password, the instance automatically starts and the new password takes effect.
    * 
    * @param request - ModifyInstanceAttributeRequest
    * @returns ModifyInstanceAttributeResponse
@@ -16931,7 +16955,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Rolls back the container version of edge resources under an application to a historical version.
+   * Rolls back the container version of edge resources for an application to a historical version.
    * 
    * @param request - RollbackApplicationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16974,7 +16998,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Rolls back the container version of edge resources under an application to a historical version.
+   * Rolls back the container version of edge resources for an application to a historical version.
    * 
    * @param request - RollbackApplicationRequest
    * @returns RollbackApplicationResponse
@@ -19029,7 +19053,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - Rate limit per user: 10 calls per second.
-   * - Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
+   * - Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
    * 
    * @param request - UpdateClusterCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19064,7 +19088,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - Rate limit per user: 10 calls per second.
-   * - Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
+   * - Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
    * 
    * @param request - UpdateClusterCertificateRequest
    * @returns UpdateClusterCertificateResponse
@@ -19179,7 +19203,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the container in an asynchronous manner. You can configure multiple canary release policies.
+   * Upgrades the container version of an application asynchronously and supports multiple canary release strategies.
    * 
    * @param request - UpgradeApplicationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19218,7 +19242,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the container in an asynchronous manner. You can configure multiple canary release policies.
+   * Upgrades the container version of an application asynchronously and supports multiple canary release strategies.
    * 
    * @param request - UpgradeApplicationRequest
    * @returns UpgradeApplicationResponse

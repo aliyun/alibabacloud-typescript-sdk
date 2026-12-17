@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ModifyInstanceAttributeRequest extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to enable release protection for the instance. Valid values:
+   * 
+   * - true: Enables release protection for the instance.
+   * - false: Disables release protection for the instance.
+   */
   deletionProtection?: boolean;
   /**
    * @remarks
@@ -14,7 +21,7 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   hostName?: string;
   /**
    * @remarks
-   * The ID of the instance to modify. Only a single instance ID is supported.
+   * The ID of the instance. You can specify only one instance ID.
    * 
    * This parameter is required.
    * 
@@ -24,7 +31,7 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the instance.
+   * The name of the instance. 
    * 
    * The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
    * 
@@ -42,9 +49,9 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   password?: string;
   /**
    * @remarks
-   * The instance user data. The user data must be encoded in Base64.
+   * The instance user data, which must be Base64-encoded. 
    * 
-   * Before encoding, the raw data cannot exceed 16 KB in size. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the information before you encode it in Base64, and then decrypt the information in the same way within the instance.
+   * The size of the raw data cannot exceed 16 KB before encoding. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the data, encode the encrypted data in Base64, and then perform decryption in the same way within the instance.
    * 
    * @example
    * /9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgK****

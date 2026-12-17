@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeApplicationRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the application. You can obtain the ID by calling the ListApplications operation.
+   * The ID of the application. You can call the ListApplications operation to obtain the ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeApplicationRequest extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * The business service version numbers of the application. Multiple values are supported and separated by commas (,). If you enter All, data of all versions is returned. By default, only data associated with the stable version number is returned.
+   * The business service version numbers of the application. Multiple values are supported and separated by commas (,). If you enter All, data of all versions is returned. By default, only data associated with stable version numbers is returned.
    * 
    * @example
    * v1,v2
@@ -23,7 +23,7 @@ export class DescribeApplicationRequest extends $dara.Model {
   appVersions?: string;
   /**
    * @remarks
-   * The regional statistical level of the application edge resources. Valid values:
+   * The regional statistical level of the edge resources for the application. Valid values:
    * 
    * - National: nationwide
    * - Big: region
@@ -39,10 +39,10 @@ export class DescribeApplicationRequest extends $dara.Model {
   level?: string;
   /**
    * @remarks
-   * Specifies whether to return information about statistical resource instances and container pods. The value is a JSON string. By default, all information is returned.
+   * Specifies whether to output information in dimensions such as statistical resource instances and container pods. The value is a JSON string. By default, all information is returned.
    * 
    * @example
-   * {\\"appInfo\\":true,\\"detailStat\\": true, \\"appVersionStat\\": true, \\"districtStat\\":true ,\\"instanceStat\\": true, \\"podCountStat\\": true}
+   * {\"appInfo\":true,\"detailStat\": true, \"appVersionStat\": true, \"districtStat\":true ,\"instanceStat\": true, \"podCountStat\": true}
    */
   outDetailStatParams?: string;
   /**
@@ -50,7 +50,7 @@ export class DescribeApplicationRequest extends $dara.Model {
    * The resource filter conditions.
    * 
    * @example
-   * [{\\"regionCode\\": \\"cn-wuxi-telecom_unicom_cmcc-3\\",    \\"ispCode\\": \\"telecom\\",    \\"count\\": 2	},{    \\"regionCode\\": \\"cn-shanghai-cmcc\\",    \\"count\\": 4	}]
+   * [{\"regionCode\": \"cn-wuxi-telecom_unicom_cmcc-3\",    \"ispCode\": \"telecom\",    \"count\": 2	},{    \"regionCode\": \"cn-shanghai-cmcc\",    \"count\": 4	}]
    */
   resourceSelector?: string;
   static names(): { [key: string]: string } {

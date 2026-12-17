@@ -13,7 +13,7 @@ export class DescribeInstanceBandwidthDetailResponseBodyBandwidths extends $dara
   aliUid?: number;
   /**
    * @remarks
-   * The bandwidth business time. The bandwidth calculation granularity is 5 minutes.
+   * The time when the bandwidth is used. The bandwidth calculation granularity is 5 minutes. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2024-01-11 00:00:00
@@ -29,9 +29,7 @@ export class DescribeInstanceBandwidthDetailResponseBodyBandwidths extends $dara
   ensRegionId?: string;
   /**
    * @remarks
-   * The bandwidth type. Valid values:
-   * - 1: public network.
-   * - 2: internal network.
+   * The bandwidth type. Valid values: 1: Internet. 2: Internal network.
    * 
    * @example
    * 1
@@ -47,7 +45,7 @@ export class DescribeInstanceBandwidthDetailResponseBodyBandwidths extends $dara
   instanceId?: string;
   /**
    * @remarks
-   * The instance type, such as vm, eip, single_tenant, or nc.
+   * The instance type, such as vm, eip, single_tenant, and nc.
    * 
    * @example
    * vm
@@ -63,7 +61,7 @@ export class DescribeInstanceBandwidthDetailResponseBodyBandwidths extends $dara
   ip?: string;
   /**
    * @remarks
-   * The Internet service provider (ISP) of the IP address.
+   * The ISP of the IP address.
    * 
    * @example
    * cmcc
@@ -79,7 +77,7 @@ export class DescribeInstanceBandwidthDetailResponseBodyBandwidths extends $dara
   rxBw?: number;
   /**
    * @remarks
-   * The service type, such as vm, eip, esk, or meta.
+   * The service type, such as vm, eip, esk, and meta.
    * 
    * @example
    * vm
@@ -137,12 +135,12 @@ export class DescribeInstanceBandwidthDetailResponseBodyBandwidths extends $dara
 export class DescribeInstanceBandwidthDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The collection of Internet bandwidth cap information.
+   * The Internet bandwidth limit information.
    */
   bandwidths?: DescribeInstanceBandwidthDetailResponseBodyBandwidths[];
   /**
    * @remarks
-   * The page number.
+   * The current page number.
    * 
    * @example
    * 1
@@ -166,7 +164,7 @@ export class DescribeInstanceBandwidthDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 1

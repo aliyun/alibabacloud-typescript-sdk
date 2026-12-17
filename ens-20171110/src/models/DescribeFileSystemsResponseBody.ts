@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeFileSystemsResponseBodyFileSystemsMountTargets extends $dara.Model {
   /**
    * @remarks
-   * The mount target path.
+   * The path of the mount target.
    * 
    * @example
    * *.*.*.*:/${FileSystemName}/{MountTargetName}
@@ -13,7 +13,7 @@ export class DescribeFileSystemsResponseBodyFileSystemsMountTargets extends $dar
   mountTargetDomain?: string;
   /**
    * @remarks
-   * The mount target name.
+   * The name of the mount target.
    * 
    * @example
    * target1
@@ -21,7 +21,7 @@ export class DescribeFileSystemsResponseBodyFileSystemsMountTargets extends $dar
   mountTargetName?: string;
   /**
    * @remarks
-   * The network ID.
+   * The ID of the network.
    * 
    * @example
    * n-****
@@ -29,12 +29,12 @@ export class DescribeFileSystemsResponseBodyFileSystemsMountTargets extends $dar
   netWorkId?: string;
   /**
    * @remarks
-   * The mount target status. Valid values:
+   * The status of the mount target. Valid values:
    * 
    * - active: Available.
    * - inactive: Unavailable.
-   * - pending: Processing a task.
-   * - deleting: Being deleted.
+   * - pending: The task is being processed.
+   * - deleting: The mount target is being deleted.
    * 
    * @example
    * active
@@ -78,7 +78,7 @@ export class DescribeFileSystemsResponseBodyFileSystems extends $dara.Model {
   capacity?: number;
   /**
    * @remarks
-   * The time when the file system was created.
+   * The time when the file system was created. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2022-08-31 12:00:00
@@ -94,7 +94,7 @@ export class DescribeFileSystemsResponseBodyFileSystems extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The region ID.
+   * The edge zone ID.
    * 
    * @example
    * cn-beijing-cmcc
@@ -102,7 +102,7 @@ export class DescribeFileSystemsResponseBodyFileSystems extends $dara.Model {
   ensRegionId?: string;
   /**
    * @remarks
-   * The file system ID.
+   * The ID of the file system.
    * 
    * @example
    * c50f8*****
@@ -110,7 +110,7 @@ export class DescribeFileSystemsResponseBodyFileSystems extends $dara.Model {
   fileSystemId?: string;
   /**
    * @remarks
-   * The file system name.
+   * The name of the file system.
    * 
    * @example
    * FileSystem1
@@ -118,8 +118,7 @@ export class DescribeFileSystemsResponseBodyFileSystems extends $dara.Model {
   fileSystemName?: string;
   /**
    * @remarks
-   * The file system usage.
-   * Non-real-time usage. It indicates the maximum usage in the previous hour. Unit: bytes.
+   * The usage of the file system. This is not real-time usage. It indicates the maximum usage in the previous hour. Unit: Byte.
    * 
    * @example
    * 102400
@@ -132,7 +131,7 @@ export class DescribeFileSystemsResponseBodyFileSystems extends $dara.Model {
   mountTargets?: DescribeFileSystemsResponseBodyFileSystemsMountTargets[];
   /**
    * @remarks
-   * The billing method. Valid values: PostPaid (pay-as-you-go).
+   * The billing method. Valid value: PostPaid (pay-as-you-go).
    * 
    * @example
    * PostPaid
@@ -140,7 +139,7 @@ export class DescribeFileSystemsResponseBodyFileSystems extends $dara.Model {
   payType?: string;
   /**
    * @remarks
-   * The file system protocol type. Valid values:
+   * The protocol type of the file system. Valid values:
    * 
    * - NFS: NFS protocol.
    * - SMB: SMB protocol.
@@ -151,12 +150,12 @@ export class DescribeFileSystemsResponseBodyFileSystems extends $dara.Model {
   protocolType?: string;
   /**
    * @remarks
-   * The file system status. Valid values:
+   * The status of the file system. Valid values:
    * 
    * - pending: The file system is processing a node.
-   * - running: The file system is active. You can perform What to do next, such as creating a mount target, only when the status is running.
+   * - running: The file system is active. You can perform What to do next, such as creating a mount target, only when the file system is in the running state.
    * - stopped: The file system is unavailable.
-   * - extending: The file system is being expanded.
+   * - extending: The file system is being scaled out.
    * - stopping: The file system is being stopped.
    * - deleting: The file system is being deleted.
    * 
@@ -168,7 +167,7 @@ export class DescribeFileSystemsResponseBodyFileSystems extends $dara.Model {
    * @remarks
    * The storage type. Valid values:
    * 
-   * - capacity: Storage-optimized.
+   * - capacity: Capacity.
    * - performance: Extreme.
    * 
    * @example
@@ -245,7 +244,7 @@ export class DescribeFileSystemsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 762DD527-358B-1E48-8005-CCE3ED4EB9E0
@@ -253,7 +252,7 @@ export class DescribeFileSystemsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total count.
+   * The total number of entries.
    * 
    * @example
    * 1

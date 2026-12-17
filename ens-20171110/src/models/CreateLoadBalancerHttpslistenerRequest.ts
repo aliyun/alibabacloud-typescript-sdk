@@ -46,7 +46,7 @@ export class CreateLoadBalancerHTTPSListenerRequest extends $dara.Model {
    * The listener port that is used to redirect HTTP requests to HTTPS.
    * 
    * @example
-   * 0
+   * 443
    */
   forwardPort?: number;
   /**

@@ -13,7 +13,7 @@ export class DescribeDeviceServiceRequest extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * Invalid parameter.
+   * This parameter is invalid.
    * 
    * @example
    * cn-chongqing-10
@@ -37,7 +37,7 @@ export class DescribeDeviceServiceRequest extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The ID of the ENS edge node.
+   * The Edge Node Service (ENS) edge node ID.
    * 
    * @example
    * cn-chongqing-11

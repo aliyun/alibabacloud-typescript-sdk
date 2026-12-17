@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsAcceptingNetwork extends $dara.Model {
   /**
    * @remarks
-   * The CIDR blocks of the accepter network.
+   * The CIDR block information of the acceptor.
    */
   ipv4Cidrs?: string[];
   /**
    * @remarks
-   * The network ID of the accepter.
+   * The network ID of the acceptor.
    * 
    * @example
    * n-5q28114****
@@ -45,12 +45,12 @@ export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsAccept
 export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsNetwork extends $dara.Model {
   /**
    * @remarks
-   * The CIDR blocks of the requester network.
+   * The IPv4 CIDR block information of the initiator.
    */
   ipv4Cidrs?: string[];
   /**
    * @remarks
-   * The network ID of the requester.
+   * The network ID of the initiator.
    * 
    * @example
    * n-5q73bm****
@@ -85,12 +85,12 @@ export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsNetwor
 export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects extends $dara.Model {
   /**
    * @remarks
-   * Details of the accepter network.
+   * The CIDR block information of the acceptor.
    */
   acceptingNetwork?: DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsAcceptingNetwork;
   /**
    * @remarks
-   * The network ID of the accepter.
+   * The network ID of the acceptor end of the network peer connection.
    * 
    * @example
    * n-5q28114****
@@ -106,7 +106,7 @@ export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects exten
   creationTime?: string;
   /**
    * @remarks
-   * The description of the network peering connection.
+   * The description.
    * 
    * @example
    * desc
@@ -114,7 +114,7 @@ export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects exten
   description?: string;
   /**
    * @remarks
-   * The ID of the ENS node.
+   * The ENS edge zone ID.
    * 
    * @example
    * cn-dongguan-9
@@ -122,7 +122,7 @@ export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects exten
   ensRegionId?: string;
   /**
    * @remarks
-   * The ID of the network peering connection.
+   * The instance ID of the network peer connection.
    * 
    * @example
    * pcc-521pzxdg****
@@ -130,7 +130,7 @@ export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects exten
   instanceId?: string;
   /**
    * @remarks
-   * The name of the network peering connection.
+   * The name of the network peer connection instance.
    * 
    * @example
    * test
@@ -138,12 +138,12 @@ export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects exten
   name?: string;
   /**
    * @remarks
-   * Details of the requester network.
+   * The details of the initiator network instance.
    */
   network?: DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsNetwork;
   /**
    * @remarks
-   * The network ID of the requester.
+   * The network ID of the initiator end of the network peer connection.
    * 
    * @example
    * n-5q73bm****
@@ -151,13 +151,10 @@ export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects exten
   networkId?: string;
   /**
    * @remarks
-   * The status of the network peering connection. Valid values:
-   * 
-   * - `Creating`: The connection is being created.
-   * 
-   * - `Activated`: The connection is active.
-   * 
-   * - `Deleting`: The connection is being deleted.
+   * The status of the network peer connection instance. Valid values:
+   * - Creating: The network peer connection is being created.
+   * - Activated: The network peer connection is activated.
+   * - Deleting: The network peer connection is being deleted.
    * 
    * @example
    * Activated
@@ -211,7 +208,7 @@ export class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects exten
 export class DescribeNetworkPeerConnectionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A list of the network peering connections.
+   * The details of the queried network peer connections.
    */
   networkPeerConnects?: DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects[];
   /**
@@ -224,7 +221,7 @@ export class DescribeNetworkPeerConnectionsResponseBody extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries per page during paging for a paged query.
    * 
    * @example
    * 30

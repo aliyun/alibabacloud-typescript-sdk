@@ -13,7 +13,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   diskId?: string;
   /**
    * @remarks
-   * The ID of the ENS edge zone. You can call [DescribeEnsRegions](https://help.aliyun.com/document_detail/2637662.html) to query edge zone IDs.
+   * The ID of the ENS edge zone. You can call the [DescribeEnsRegions](https://help.aliyun.com/document_detail/2637662.html) operation to query edge zone IDs.
    * 
    * @example
    * cn-hangzhou
@@ -21,7 +21,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   ensRegionId?: string;
   /**
    * @remarks
-   * The array of ENS edge zone IDs. Array length: 1 to 100.
+   * The array of ENS edge zone IDs. The array length ranges from 1 to 100.
    * 
    * @example
    * ["cn-suzhou-telecom","cn-chengdu-telecom"]
@@ -29,7 +29,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   ensRegionIds?: string;
   /**
    * @remarks
-   * The instance ID.
+   * The specified instance ID.
    * 
    * @example
    * i-bp67acfmxazb4p****
@@ -37,7 +37,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The page number of the current query.
+   * The number of the page to return.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query.
+   * The number of entries to return on each page for paging in a paged query.
    * 
    * @example
    * 10
@@ -61,7 +61,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   snapshotId?: string;
   /**
    * @remarks
-   * The display name of the snapshot. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), or hyphens (-).
+   * The display name of the snapshot. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with `http://` or `https://`.
    * 
    * @example
    * testSnapshotName

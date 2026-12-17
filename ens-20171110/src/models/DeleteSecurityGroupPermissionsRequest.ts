@@ -83,7 +83,7 @@ export class DeleteSecurityGroupPermissionsRequestPermissions extends $dara.Mode
    * @remarks
    * The destination port range of the security group rule. Valid values:
    * 
-   * - If you set IpProtocol to TCP or UDP, the valid values of this parameter are 1 to 65535. Specify a port range in the format of \\<Start port number>/\\<End port number>. Example: 1/200.
+   * - If you set IpProtocol to TCP or UDP, the valid values of this parameter are 1 to 65535. Specify a port range in the format of \<Start port number>/\<End port number>. Example: 1/200.
    * 
    * - If you set IpProtocol to ICMP, the port range is -1/-1.
    * 
@@ -117,7 +117,7 @@ export class DeleteSecurityGroupPermissionsRequestPermissions extends $dara.Mode
    * @remarks
    * The range of source port numbers for the protocols specified in the security group rule. Valid values:
    * 
-   * - If you set IpProtocol to TCP or UDP, the valid values of this parameter are 1 to 65535. Specify a port range in the format of \\<Start port number>/\\<End port number>. Example: 1/200.
+   * - If you set IpProtocol to TCP or UDP, the valid values of this parameter are 1 to 65535. Specify a port range in the format of \<Start port number>/\<End port number>. Example: 1/200.
    * 
    * - If you set IpProtocol to ICMP, the port range is -1/-1.
    * 

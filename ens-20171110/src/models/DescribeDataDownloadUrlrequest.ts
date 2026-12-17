@@ -7,7 +7,7 @@ export class DescribeDataDownloadURLRequest extends $dara.Model {
    * @remarks
    * The application ID.
    * 
-   * You can call ListApplications to obtain the AppId. The call chain is as follows: call CreateApplication to create an application, call PushApplicationData or DistApplicationData to upload data, and then call this operation to query the download URL.
+   * You can call the ListApplications operation to obtain the AppId. The call chain is as follows: call CreateApplication to create an application, call PushApplicationData or DistApplicationData to upload data, and then call this operation to query the download URLs.
    * 
    * This parameter is required.
    * 
@@ -27,7 +27,7 @@ export class DescribeDataDownloadURLRequest extends $dara.Model {
   dataName?: string;
   /**
    * @remarks
-   * The version number of the data.
+   * The data version number.
    * 
    * This parameter is required.
    * 
@@ -37,7 +37,7 @@ export class DescribeDataDownloadURLRequest extends $dara.Model {
   dataVersion?: string;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
    * 
    * @example
    * 600
@@ -45,10 +45,10 @@ export class DescribeDataDownloadURLRequest extends $dara.Model {
   expireTimeout?: number;
   /**
    * @remarks
-   * The filter condition for file servers. Multiple canary release strategies are supported. By default, all file servers are queried.
+   * The filter conditions for file servers. Multiple canary release policies are supported. By default, all file servers are queried.
    * 
    * @example
-   * {\\"name\\": \\"ScheduleToRegionId\\",\\"parameters\\":{\\"operator\\": \\"In\\",\\"values\\": [\\"cn-shijiazhuang-telecom_unicom_cmcc\\"]}}
+   * {\"name\": \"ScheduleToRegionId\",\"parameters\":{\"operator\": \"In\",\"values\": [\"cn-shijiazhuang-telecom_unicom_cmcc\"]}}
    */
   serverFilterStrategy?: string;
   static names(): { [key: string]: string } {

@@ -30,7 +30,7 @@ export class ReinitInstanceRequest extends $dara.Model {
    * @remarks
    * The password of the instance.
    * 
-   * It must be 8 to 30 characters in length. It must include at least three of the following characters types: uppercase letters, lowercase letters, digits, and special characters. The following special character are supported: `()\\"~! @#$%^&*-_+={}[]:;\\"<>,.?/`
+   * It must be 8 to 30 characters in length. It must include at least three of the following characters types: uppercase letters, lowercase letters, digits, and special characters. The following special character are supported: `()\"~! @#$%^&*-_+={}[]:;\"<>,.?/`
    * 
    * @example
    * Example123@

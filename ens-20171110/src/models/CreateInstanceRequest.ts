@@ -177,7 +177,7 @@ export class CreateInstanceRequest extends $dara.Model {
    * @remarks
    * The password of the instance.
    * 
-   * The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported: ```()`~!@#$%^&*-_+=|{}[]:;\\"<>,.?/```
+   * The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported: ```()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/```
    * 
    * @example
    * yourPassword:1
