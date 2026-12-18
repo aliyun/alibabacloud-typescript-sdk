@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReprotectDiskReplicaGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, refer to [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 123e4567-e89b-12d3-a456-42665544****
@@ -13,7 +13,7 @@ export class ReprotectDiskReplicaGroupRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The ID of the replication pair-consistent group. You can call the [DescribeDiskReplicaGroups](https://help.aliyun.com/document_detail/426614.html) operation to query the IDs of replication pair-consistent groups.
+   * The region ID of the disaster recovery site in the consistent replication group.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ReprotectDiskReplicaGroupRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the replication pair-consistent group. You can call the [DescribeDiskReplicaGroups](https://help.aliyun.com/document_detail/426614.html) operation to query the IDs of replication pair-consistent groups.
+   * The ID of the consistent replication group. You can call the [DescribeDiskReplicaGroups](https://help.aliyun.com/document_detail/426614.html) operation to query the ID of the consistent replication group.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,10 @@ export class ReprotectDiskReplicaGroupRequest extends $dara.Model {
   replicaGroupId?: string;
   /**
    * @remarks
-   * Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+   * Specifies whether to enable reverse replication. Valid values:
+   * - true: Enables reverse replication.
+   * - false: Restores the original replication direction.
+   * Default value: true.
    * 
    * @example
    * true

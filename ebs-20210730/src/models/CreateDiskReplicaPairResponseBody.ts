@@ -13,7 +13,7 @@ export class CreateDiskReplicaPairResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The ID of the replication pair.
+   * The ID of the asynchronous replication relationship.
    * 
    * @example
    * pair-cn-dsa****

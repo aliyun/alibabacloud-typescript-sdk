@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEnterpriseSnapshotPolicyRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource.
+   * The key of the tag.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeEnterpriseSnapshotPolicyRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the resource.
+   * The value of the tag.
    * 
    * This parameter is required.
    * 
@@ -49,7 +49,7 @@ export class DescribeEnterpriseSnapshotPolicyRequestTag extends $dara.Model {
 export class DescribeEnterpriseSnapshotPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * Ensures the idempotence of the request. The value is generated from your client and must be unique among different requests. ClientToken can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 0c593ea1-3bea-11e9-b96b-88e9fe63****
@@ -57,12 +57,12 @@ export class DescribeEnterpriseSnapshotPolicyRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The list of cloud disk IDs.
+   * The IDs of the disks.
    */
   diskIds?: string[];
   /**
    * @remarks
-   * The maximum number of entries to return in this call. You can use this parameter together with NextToken.
+   * The maximum number of entries to return in a single call. This parameter is used together with the NextToken parameter.
    * 
    * Valid values: 1 to 500.
    * 
@@ -74,7 +74,7 @@ export class DescribeEnterpriseSnapshotPolicyRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token (Token). Set this parameter to the NextToken value returned in the previous call. You do not need to set this parameter for the first request. If NextToken is specified, the PageSize and PageNumber request parameters do not take effect, and the TotalCount value in the response is invalid.
+   * The query token. Set this parameter to the NextToken value returned from the previous call to this operation. You do not need to specify this parameter for the first call. If you specify NextToken, the PageSize and PageNumber request parameters are ignored, and the TotalCount value in the response is invalid.
    * 
    * @example
    * AAAAAdDWBF2****
@@ -82,7 +82,7 @@ export class DescribeEnterpriseSnapshotPolicyRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The page number in a paging query.
+   * The page number for paging in a paged query.
    * 
    * @example
    * 1
@@ -90,7 +90,7 @@ export class DescribeEnterpriseSnapshotPolicyRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paging query. Valid values: 1 to 100.
+   * The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100.
    * 
    * @example
    * 10
@@ -98,12 +98,12 @@ export class DescribeEnterpriseSnapshotPolicyRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The list of snapshot policy IDs.
+   * The IDs of the snapshot policies.
    */
   policyIds?: string[];
   /**
    * @remarks
-   * The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 
@@ -113,7 +113,7 @@ export class DescribeEnterpriseSnapshotPolicyRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmvs****

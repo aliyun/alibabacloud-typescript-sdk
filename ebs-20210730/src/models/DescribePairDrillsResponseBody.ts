@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePairDrillsResponseBodyDrills extends $dara.Model {
   /**
    * @remarks
-   * The ID of the drill disk.
+   * The drill disk ID.
    * 
    * @example
    * d-xxx
@@ -13,14 +13,13 @@ export class DescribePairDrillsResponseBodyDrills extends $dara.Model {
   drillDiskId?: string;
   /**
    * @remarks
-   * The status of the drill disk. Valid values:
+   * The drill disk status. Valid values:
+   * - created: The disk was created.
+   * - deleted: The disk was deleted.
+   * - creating: The disk is being created.
+   * - deleting: The disk is being deleted.
    * 
-   * *   created
-   * *   deleted
-   * *   creating
-   * *   deleting
-   * 
-   * >  This parameter can also display error code details if your drill disk fails to be created or deleted.
+   * > In addition to the drill disk status, the error code details for disk creation or deletion failures can also be displayed.
    * 
    * @example
    * created
@@ -28,7 +27,7 @@ export class DescribePairDrillsResponseBodyDrills extends $dara.Model {
   drillDiskStatus?: string;
   /**
    * @remarks
-   * The ID of the drill.
+   * The drill ID.
    * 
    * @example
    * drill-xxx
@@ -36,7 +35,7 @@ export class DescribePairDrillsResponseBodyDrills extends $dara.Model {
   drillId?: string;
   /**
    * @remarks
-   * The recovery point of the drill. The value of this parameter is a timestamp. Unit: seconds.
+   * The recovery point for the drill. The value of this parameter is a timestamp. Unit: seconds.
    * 
    * @example
    * 1690855931
@@ -44,7 +43,7 @@ export class DescribePairDrillsResponseBodyDrills extends $dara.Model {
   recoverPoint?: number;
   /**
    * @remarks
-   * The beginning time of the drill. The value of this parameter is a timestamp. Unit: seconds.
+   * The start time of the drill. The value of this parameter is a timestamp. Unit: seconds.
    * 
    * @example
    * 1690855888
@@ -52,13 +51,12 @@ export class DescribePairDrillsResponseBodyDrills extends $dara.Model {
   startAt?: number;
   /**
    * @remarks
-   * The status of the drill. Valid values:
-   * 
-   * *   execute_failed
-   * *   executed
-   * *   executing
-   * *   clear_failed
-   * *   clearing
+   * The drill status. Valid values:
+   * - execute_failed: The execution failed.
+   * - executed: The drill was executed.
+   * - executing: The drill is being executed.
+   * - clear_failed: The cleanup failed.
+   * - clearing: The cleanup is in progress.
    * 
    * @example
    * executing
@@ -66,7 +64,7 @@ export class DescribePairDrillsResponseBodyDrills extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The error message that was displayed if the drill failed to be executed.
+   * The error message for a task execution failure.
    * 
    * @example
    * PAIR_SYNCPOINT_NOT_FOUND
@@ -108,12 +106,12 @@ export class DescribePairDrillsResponseBodyDrills extends $dara.Model {
 export class DescribePairDrillsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information of disaster recovery drills that were performed on the replication pair.
+   * The collection of information about disaster recovery drills for the replication pair.
    */
   drills?: DescribePairDrillsResponseBodyDrills[];
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results.
+   * The query token returned by the current call.
    * 
    * @example
    * AAAAAdDWBF2****
@@ -121,7 +119,7 @@ export class DescribePairDrillsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The page number.
+   * The page number for paged queries.
    * 
    * @example
    * 1
@@ -129,7 +127,7 @@ export class DescribePairDrillsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of records per page for paged queries.
    * 
    * @example
    * 10
@@ -145,7 +143,7 @@ export class DescribePairDrillsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries returned for a paged query.
    * 
    * @example
    * 1

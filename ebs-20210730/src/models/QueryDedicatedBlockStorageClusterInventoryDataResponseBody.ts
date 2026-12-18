@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryDedicatedBlockStorageClusterInventoryDataResponseBodyDataMonitorItems extends $dara.Model {
   /**
    * @remarks
-   * Available capacity size of the dedicated block storage cluster.
+   * The available capacity of the dedicated block storage cluster. Unit: GiB.
    * 
    * @example
    * 61360
@@ -13,7 +13,7 @@ export class QueryDedicatedBlockStorageClusterInventoryDataResponseBodyDataMonit
   availableSize?: number;
   /**
    * @remarks
-   * Total capacity size of the dedicated block storage cluster.
+   * The total capacity of the dedicated block storage cluster. Unit: GiB.
    * 
    * @example
    * 61440
@@ -45,12 +45,12 @@ export class QueryDedicatedBlockStorageClusterInventoryDataResponseBodyDataMonit
 export class QueryDedicatedBlockStorageClusterInventoryDataResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The returned metrics.
+   * The collection of monitoring metric values.
    */
   monitorItems?: QueryDedicatedBlockStorageClusterInventoryDataResponseBodyDataMonitorItems;
   /**
    * @remarks
-   * The ID list of the resource.
+   * The ID of the resource.
    * 
    * @example
    * dbsc-xxx
@@ -58,7 +58,7 @@ export class QueryDedicatedBlockStorageClusterInventoryDataResponseBodyData exte
   resourceId?: string;
   /**
    * @remarks
-   * The timestamp when the data is collected.
+   * The timestamp of the queried monitoring information.
    * 
    * @example
    * 1606403800
@@ -95,7 +95,7 @@ export class QueryDedicatedBlockStorageClusterInventoryDataResponseBodyData exte
 export class QueryDedicatedBlockStorageClusterInventoryDataResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The monitoring data of cloud disks.
    */
   data?: QueryDedicatedBlockStorageClusterInventoryDataResponseBodyData[];
   /**
@@ -116,9 +116,7 @@ export class QueryDedicatedBlockStorageClusterInventoryDataResponseBody extends 
   dbscName?: string;
   /**
    * @remarks
-   * The type of the disk. Valid values:
-   * 
-   * *   cloud_essd: enhanced SSD (ESSD).
+   * The disk category.
    * 
    * @example
    * cloud_essd
@@ -134,7 +132,7 @@ export class QueryDedicatedBlockStorageClusterInventoryDataResponseBody extends 
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of queried data entries.
    * 
    * @example
    * 60

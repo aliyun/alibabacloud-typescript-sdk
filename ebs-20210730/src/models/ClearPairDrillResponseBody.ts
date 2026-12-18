@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ClearPairDrillResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 20758A-585D-4A41-A9B2-28DA8F4F****

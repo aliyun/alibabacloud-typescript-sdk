@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAppResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed reason why access was denied.
+   * The detailed reasons for access denial.
    * 
    * @example
    * None
@@ -45,10 +45,10 @@ export class CreateAppResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic message. This parameter is not in use. Ignore this parameter.
+   * The dynamic message. This parameter is not used. Ignore it.
    * 
    * @example
-   * -
+   * Custom error occurred
    */
   dynamicMessage?: string;
   /**
@@ -61,7 +61,7 @@ export class CreateAppResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The additional information. If the request is successful, "success" is returned. If the request fails, a specific error code is returned.
+   * The additional information. If the request is successful, success is returned. If the request fails, a specific error code is returned.
    * 
    * @example
    * successful
@@ -77,7 +77,9 @@ export class CreateAppResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the app was created successfully. Valid values: true: The app was created successfully. false: The app failed to be created.
+   * Indicates whether the app was created. Valid values:
+   * - true: The app was created.
+   * - false: The app failed to be created.
    * 
    * @example
    * True

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDiagnoseReportResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The report ID.
+   * The diagnostic report ID, which is the unique identifier of the resource diagnostic report.
    * 
    * @example
    * report-qe2s****

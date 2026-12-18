@@ -8,12 +8,12 @@ export class DescribeEventsResponseBodyResourceEvents extends $dara.Model {
    * The event description.
    * 
    * @example
-   * You can purchase 4296 provisioned IOPS for cost optimization. Based on your usage over the past 7 days, costs are estimated to decrease by 16%
+   * You can purchase 4296 provisioned IOPS for cost optimization. Based on your usage over the past 7 days, the estimated cost can be reduced by 16%
    */
   description?: string;
   /**
    * @remarks
-   * The end time of the event. This value is a timestamp in milliseconds.
+   * The end timestamp of the event, in milliseconds.
    * 
    * @example
    * 1679538083000
@@ -22,7 +22,6 @@ export class DescribeEventsResponseBodyResourceEvents extends $dara.Model {
   /**
    * @remarks
    * The event level. Valid values:
-   * 
    * 1. INFO
    * 2. WARN
    * 3. CRITICAL
@@ -34,13 +33,12 @@ export class DescribeEventsResponseBodyResourceEvents extends $dara.Model {
   /**
    * @remarks
    * The event name. Valid values:
-   * 
    * - NoSnapshot: data protection
-   * - BurstIOTriggered: burst I/O
+   * - BurstIOTriggered: I/O burst
    * - CostOptimizationNeeded: cost optimization
-   * - DiskSpecNotMatchedWithInstance: instance and disk specification mismatch
-   * - DiskIONo4kAligned: non-4K aligned read/write
-   * - DiskIOHang: disk IOHang occurred
+   * - DiskSpecNotMatchedWithInstance: mismatched instance and disk specifications
+   * - DiskIONo4kAligned: non-4K aligned read and write operations
+   * - DiskIOHang: disk I/O hang
    * - InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit
    * - InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit
    * - DiskIOPSExceedInstanceMaxLimit: disk IOPS reached the instance upper limit
@@ -65,22 +63,21 @@ export class DescribeEventsResponseBodyResourceEvents extends $dara.Model {
   eventType?: string;
   /**
    * @remarks
-   * The additional properties. Possible fields:
+   * The additional property. Possible fields:
    * 
-   * - EcsInstanceId: the ID of the ECS instance to which the cloud disk is attached.
+   * - EcsInstanceId: the ECS instance ID to which the cloud disk is mounted.
    * - Adapter: the mount point of the cloud disk.
    * 
    * @example
-   * {\\"EcsInstanceId\\":\\"i-uf6dkn9qpcw6y94g7ag7\\",\\"Adapter\\":\\"hda\\"}
+   * {\"EcsInstanceId\":\"i-uf6dkn9qpcw6y94g7ag7\",\"Adapter\":\"hda\"}
    */
   extraAttributes?: string;
   /**
    * @remarks
    * The recommended action after the event occurs. Valid values:
-   * 
-   * - ModifyDiskSpec: change disk specifications
+   * - ModifyDiskSpec: change specifications
    * - CreateSnapshot: create a snapshot
-   * - ResizeDisk: expand disk capacity
+   * - ResizeDisk: expand the capacity
    * - AdjustProvision: adjust provisioned performance
    * - ModifyInstanceSpec: change instance specifications
    * 
@@ -114,7 +111,7 @@ export class DescribeEventsResponseBodyResourceEvents extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The start time of the event. This value is a timestamp in milliseconds.
+   * The start timestamp of the event, in milliseconds.
    * 
    * @example
    * 1684204822000
@@ -180,7 +177,7 @@ export class DescribeEventsResponseBodyResourceEvents extends $dara.Model {
 export class DescribeEventsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token for the next query. If NextToken is empty, no more results exist.
+   * The pagination token for the next query. If the NextToken parameter is empty, no more results are available.
    * 
    * @example
    * AAAAAdDWBF2****

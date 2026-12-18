@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfoRegions extends $dara.Model {
   /**
    * @remarks
-   * The snapshot copy destination region.
+   * The destination region for the snapshot copy.
    * 
    * @example
    * cn-hangzhou
@@ -13,7 +13,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopy
   regionId?: string;
   /**
    * @remarks
-   * The number of days to retain snapshots at the destination region.
+   * The number of days to retain snapshots in the destination region.
    * 
    * @example
    * 7
@@ -45,7 +45,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopy
 export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfo extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether cross-region copy is enabled.
+   * Indicates whether cross-region replication is enabled.
    * 
    * @example
    * true
@@ -101,7 +101,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesRetainRule exte
   timeInterval?: number;
   /**
    * @remarks
-   * The retention time unit.
+   * The unit of the retention time.
    * 
    * @example
    * DAYS
@@ -135,7 +135,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesRetainRule exte
 export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSchedule extends $dara.Model {
   /**
    * @remarks
-   * The cron expression.
+   * The crontab expression.
    */
   cronExpression?: string;
   static names(): { [key: string]: string } {
@@ -162,7 +162,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSchedule extend
 export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRulesRules extends $dara.Model {
   /**
    * @remarks
-   * The special period unit.
+   * The unit of the special period.
    * 
    * @example
    * WEEKS
@@ -178,7 +178,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRu
   timeInterval?: number;
   /**
    * @remarks
-   * The retention time unit.
+   * The unit of the retention time.
    * 
    * @example
    * WEEKS
@@ -212,7 +212,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRu
 export class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRules extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether special retention is enabled.
+   * Indicates whether the special retention time is enabled.
    * 
    * @example
    * true
@@ -330,25 +330,25 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPolicies extends $dara.
   createTime?: string;
   /**
    * @remarks
-   * The snapshot cross-region copy information.
+   * The cross-region snapshot copy information.
    */
   crossRegionCopyInfo?: DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfo;
   /**
    * @remarks
-   * The snapshot policy description.
+   * The description of the snapshot policy.
    * 
    * @example
-   * xxx
+   * A snapshot policy for demonstration
    */
   desc?: string;
   /**
    * @remarks
-   * The list of bound cloud disk IDs.
+   * The list of bound cloud disks.
    */
   diskIds?: string[];
   /**
    * @remarks
-   * The snapshot managed status.
+   * The snapshot hosting status.
    * 
    * @example
    * false
@@ -359,12 +359,12 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPolicies extends $dara.
    * The snapshot policy name.
    * 
    * @example
-   * xxx
+   * demo-snapshot-policy
    */
   name?: string;
   /**
    * @remarks
-   * The snapshot policy ID.
+   * The ID of the snapshot policy.
    * 
    * @example
    * esp-xxx
@@ -380,17 +380,17 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPolicies extends $dara.
   resourceGroupId?: string;
   /**
    * @remarks
-   * The snapshot policy retention rule.
+   * The retention rule of the snapshot policy.
    */
   retainRule?: DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesRetainRule;
   /**
    * @remarks
-   * The snapshot policy schedule rule.
+   * The scheduling rule of the snapshot policy.
    */
   schedule?: DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSchedule;
   /**
    * @remarks
-   * The special retention rules for the snapshot policy.
+   * The special retention rules of the snapshot policy.
    */
   specialRetainRules?: DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRules;
   /**
@@ -406,7 +406,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPolicies extends $dara.
   state?: string;
   /**
    * @remarks
-   * The snapshot policy storage rule.
+   * The storage rule of the snapshot policy.
    */
   storageRule?: DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesStorageRule;
   /**
@@ -424,7 +424,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPolicies extends $dara.
   targetCount?: number;
   /**
    * @remarks
-   * The type. Valid values:
+   * The target type. Valid values:
    * 
    * - DISK
    * 
@@ -507,7 +507,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBodyPolicies extends $dara.
 export class DescribeEnterpriseSnapshotPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token (Token) returned for the next query.
+   * The query token. The value is the NextToken parameter value returned from the previous API call.
    * 
    * @example
    * AAAAAdDWBF2****
@@ -523,7 +523,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for paged queries.
+   * The number of records per page for paged queries.
    * 
    * @example
    * 10
@@ -531,7 +531,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The list of policies.
+   * The policy list.
    */
   policies?: DescribeEnterpriseSnapshotPolicyResponseBodyPolicies[];
   /**
@@ -544,7 +544,7 @@ export class DescribeEnterpriseSnapshotPolicyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total count.
    * 
    * @example
    * 10

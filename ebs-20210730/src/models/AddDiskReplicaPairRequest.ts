@@ -13,7 +13,7 @@ export class AddDiskReplicaPairRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The region ID of the replication pair-consistent group.
+   * The region ID of the consistency replication group.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class AddDiskReplicaPairRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the replication pair-consistent group.
+   * The ID of the consistency replication group.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class AddDiskReplicaPairRequest extends $dara.Model {
   replicaGroupId?: string;
   /**
    * @remarks
-   * The ID of the replication pair. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the IDs of existing replication pairs.
+   * The ID of the replication pair. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the IDs of created replication pairs.
    * 
    * This parameter is required.
    * 

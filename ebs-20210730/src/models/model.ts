@@ -1,5 +1,6 @@
 export { CreateAppRequestAppTags } from './CreateAppRequest';
 export { CreateDedicatedBlockStorageClusterRequestTag } from './CreateDedicatedBlockStorageClusterRequest';
+export { CreateDiskPoolRequestTag } from './CreateDiskPoolRequest';
 export { CreateDiskReplicaGroupRequestTag } from './CreateDiskReplicaGroupRequest';
 export { CreateDiskReplicaPairRequestTag } from './CreateDiskReplicaPairRequest';
 export { CreateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions } from './CreateEnterpriseSnapshotPolicyRequest';
@@ -49,8 +50,11 @@ export { DescribeRegionsResponseBodyRegions } from './DescribeRegionsResponseBod
 export { DescribeReplicaGroupDrillsResponseBodyDrillsPairsInfo } from './DescribeReplicaGroupDrillsResponseBody';
 export { DescribeReplicaGroupDrillsResponseBodyDrills } from './DescribeReplicaGroupDrillsResponseBody';
 export { DescribeSolutionInstanceConfigurationRequestParameters } from './DescribeSolutionInstanceConfigurationRequest';
+export { GetDiskPoolResponseBodyDiskPoolTag } from './GetDiskPoolResponseBody';
+export { GetDiskPoolResponseBodyDiskPool } from './GetDiskPoolResponseBody';
 export { GetReportResponseBodyDatasData } from './GetReportResponseBody';
 export { GetReportResponseBodyDatas } from './GetReportResponseBody';
+export { ListDiskPoolsResponseBodyDiskPools } from './ListDiskPoolsResponseBody';
 export { ListReplicaEdgeSupportedResponseBodySupportedRegionsZones } from './ListReplicaEdgeSupportedResponseBody';
 export { ListReplicaEdgeSupportedResponseBodySupportedRegions } from './ListReplicaEdgeSupportedResponseBody';
 export { ListReportsResponseBodyHistoryReports } from './ListReportsResponseBody';
@@ -95,6 +99,9 @@ export { CreateDedicatedBlockStorageClusterResponse } from './CreateDedicatedBlo
 export { CreateDiagnoseReportRequest } from './CreateDiagnoseReportRequest';
 export { CreateDiagnoseReportResponseBody } from './CreateDiagnoseReportResponseBody';
 export { CreateDiagnoseReportResponse } from './CreateDiagnoseReportResponse';
+export { CreateDiskPoolRequest } from './CreateDiskPoolRequest';
+export { CreateDiskPoolResponseBody } from './CreateDiskPoolResponseBody';
+export { CreateDiskPoolResponse } from './CreateDiskPoolResponse';
 export { CreateDiskReplicaGroupRequest } from './CreateDiskReplicaGroupRequest';
 export { CreateDiskReplicaGroupResponseBody } from './CreateDiskReplicaGroupResponseBody';
 export { CreateDiskReplicaGroupResponse } from './CreateDiskReplicaGroupResponse';
@@ -108,6 +115,9 @@ export { CreateEnterpriseSnapshotPolicyResponse } from './CreateEnterpriseSnapsh
 export { DeleteAppRequest } from './DeleteAppRequest';
 export { DeleteAppResponseBody } from './DeleteAppResponseBody';
 export { DeleteAppResponse } from './DeleteAppResponse';
+export { DeleteDiskPoolRequest } from './DeleteDiskPoolRequest';
+export { DeleteDiskPoolResponseBody } from './DeleteDiskPoolResponseBody';
+export { DeleteDiskPoolResponse } from './DeleteDiskPoolResponse';
 export { DeleteDiskReplicaGroupRequest } from './DeleteDiskReplicaGroupRequest';
 export { DeleteDiskReplicaGroupResponseBody } from './DeleteDiskReplicaGroupResponseBody';
 export { DeleteDiskReplicaGroupResponse } from './DeleteDiskReplicaGroupResponse';
@@ -180,9 +190,15 @@ export { FailoverDiskReplicaGroupResponse } from './FailoverDiskReplicaGroupResp
 export { FailoverDiskReplicaPairRequest } from './FailoverDiskReplicaPairRequest';
 export { FailoverDiskReplicaPairResponseBody } from './FailoverDiskReplicaPairResponseBody';
 export { FailoverDiskReplicaPairResponse } from './FailoverDiskReplicaPairResponse';
+export { GetDiskPoolRequest } from './GetDiskPoolRequest';
+export { GetDiskPoolResponseBody } from './GetDiskPoolResponseBody';
+export { GetDiskPoolResponse } from './GetDiskPoolResponse';
 export { GetReportRequest } from './GetReportRequest';
 export { GetReportResponseBody } from './GetReportResponseBody';
 export { GetReportResponse } from './GetReportResponse';
+export { ListDiskPoolsRequest } from './ListDiskPoolsRequest';
+export { ListDiskPoolsResponseBody } from './ListDiskPoolsResponseBody';
+export { ListDiskPoolsResponse } from './ListDiskPoolsResponse';
 export { ListReplicaEdgeSupportedRequest } from './ListReplicaEdgeSupportedRequest';
 export { ListReplicaEdgeSupportedResponseBody } from './ListReplicaEdgeSupportedResponseBody';
 export { ListReplicaEdgeSupportedResponse } from './ListReplicaEdgeSupportedResponse';
@@ -249,6 +265,9 @@ export { UnbindEnterpriseSnapshotPolicyResponse } from './UnbindEnterpriseSnapsh
 export { UntagResourcesRequest } from './UntagResourcesRequest';
 export { UntagResourcesResponseBody } from './UntagResourcesResponseBody';
 export { UntagResourcesResponse } from './UntagResourcesResponse';
+export { UpdateDiskPoolRequest } from './UpdateDiskPoolRequest';
+export { UpdateDiskPoolResponseBody } from './UpdateDiskPoolResponseBody';
+export { UpdateDiskPoolResponse } from './UpdateDiskPoolResponse';
 export { UpdateEnterpriseSnapshotPolicyRequest } from './UpdateEnterpriseSnapshotPolicyRequest';
 export { UpdateEnterpriseSnapshotPolicyShrinkRequest } from './UpdateEnterpriseSnapshotPolicyShrinkRequest';
 export { UpdateEnterpriseSnapshotPolicyResponseBody } from './UpdateEnterpriseSnapshotPolicyResponseBody';

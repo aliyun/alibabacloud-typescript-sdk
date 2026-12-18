@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDiskReplicaPairResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * A37597A6-BB99-19B3-85EA-4C2B91F0****

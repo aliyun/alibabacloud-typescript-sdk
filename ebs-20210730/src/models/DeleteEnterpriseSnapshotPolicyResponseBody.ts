@@ -8,7 +8,7 @@ export class DeleteEnterpriseSnapshotPolicyResponseBody extends $dara.Model {
    * The ID of the request.
    * 
    * @example
-   * B9F716DF-FAFD-50FD-B962-BCE0C837639A
+   * 4E0B2B4F-895E-4AD8-9278-9B55A21C3B70
    */
   requestId?: string;
   static names(): { [key: string]: string } {

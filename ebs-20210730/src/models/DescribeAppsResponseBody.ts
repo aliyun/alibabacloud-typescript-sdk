@@ -53,7 +53,7 @@ export class DescribeAppsResponseBodyAppInfos extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * The application name. This parameter takes effect only when ReportType is set to present.
+   * The application name. This parameter is optional and takes effect only when ReportType is set to present.
    * 
    * @example
    * app1
@@ -61,7 +61,7 @@ export class DescribeAppsResponseBodyAppInfos extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The tags contained in the user application.
+   * The tags associated with the application.
    * 
    * @example
    * default
@@ -80,12 +80,12 @@ export class DescribeAppsResponseBodyAppInfos extends $dara.Model {
    * The event description.
    * 
    * @example
-   * This app is used to collect cloud disk usage statistics across the network
+   * This application is used to collect statistics on the overall cloud disk usage
    */
   description?: string;
   /**
    * @remarks
-   * Indicates whether delivery to EventBridge is enabled.
+   * Specifies whether to deliver events to EventBridge.
    */
   eventBridgeSendEnabled?: boolean;
   /**
@@ -93,17 +93,17 @@ export class DescribeAppsResponseBodyAppInfos extends $dara.Model {
    * The modification time in UTC.
    * 
    * @example
-   * 2025-11-14T02:11:32Z
+   * 1796028600290
    */
   modifyTime?: number;
   /**
    * @remarks
-   * Indicates whether delivery to CloudMonitor is enabled.
+   * Specifies whether to deliver metrics to CloudMonitor.
    */
   monitorSendEnabled?: boolean;
   /**
    * @remarks
-   * Indicates whether report sending is enabled.
+   * Specifies whether to send reports.
    * 
    * @example
    * true
@@ -111,7 +111,7 @@ export class DescribeAppsResponseBodyAppInfos extends $dara.Model {
   reportSendEnabled?: boolean;
   /**
    * @remarks
-   * Indicates whether delivery to Simple Log Service (SLS) is enabled.
+   * Specifies whether to deliver logs to Simple Log Service.
    */
   slsSendEnabled?: boolean;
   /**
@@ -125,9 +125,8 @@ export class DescribeAppsResponseBodyAppInfos extends $dara.Model {
   /**
    * @remarks
    * The subscription status. Valid values:
-   * 
-   * - Subscribe: subscribed.
-   * - UnSubscribe: not subscribed.
+   * - Subscribe: Subscribed.
+   * - UnSubscribe: Unsubscribed.
    * 
    * @example
    * Subscribe
@@ -182,7 +181,7 @@ export class DescribeAppsResponseBodyAppInfos extends $dara.Model {
 export class DescribeAppsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial.
+   * The detailed reasons for access denial.
    * 
    * @example
    * None
@@ -211,10 +210,10 @@ export class DescribeAppsResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace the %s variable in the ErrMessage error message.
+   * The dynamic error message, which is used to replace the %s placeholder in the ErrMessage response parameter.
    * 
    * @example
-   * -
+   * Custom error occurred
    */
   dynamicMessage?: string;
   /**
@@ -243,7 +242,7 @@ export class DescribeAppsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

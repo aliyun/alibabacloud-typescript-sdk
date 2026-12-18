@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model {
   /**
    * @remarks
-   * The percentage of BPS.
+   * The bandwidth usage percentage of the cloud disk. Unit: %.
    * 
    * @example
-   * 80(%)
+   * 80
    */
   BPSPercent?: number;
   /**
    * @remarks
-   * The number of burst I/O operations.
+   * The number of burst I/O operations for the cloud disk.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model 
   burstIOCount?: number;
   /**
    * @remarks
-   * The ID of the disk.
+   * The cloud disk ID.
    * 
    * @example
    * d-bp1bq5g3dxxo1x4o****
@@ -29,15 +29,15 @@ export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model 
   diskId?: string;
   /**
    * @remarks
-   * The percentage of IOPS.
+   * The IOPS usage percentage of the cloud disk. Unit: %.
    * 
    * @example
-   * 80(%)
+   * 80
    */
   IOPSPercent?: number;
   /**
    * @remarks
-   * The read bandwidth of the disk. Unit: MByte/s.
+   * The read bandwidth of the cloud disk. Unit: MBps.
    * 
    * @example
    * 10
@@ -45,7 +45,7 @@ export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model 
   readBPS?: number;
   /**
    * @remarks
-   * Read IO block size. Unit: Bytes
+   * The read I/O block size. Unit: bytes.
    * 
    * @example
    * 4096
@@ -53,7 +53,7 @@ export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model 
   readBlockSize?: number;
   /**
    * @remarks
-   * The maximum number of read IOPS.
+   * The maximum number of read operations per second. Unit: operations/s.
    * 
    * @example
    * 2000
@@ -61,7 +61,7 @@ export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model 
   readIOPS?: number;
   /**
    * @remarks
-   * Read IO latency. Unit:  microsecond
+   * The read latency. Unit: microseconds.
    * 
    * @example
    * 100
@@ -69,7 +69,8 @@ export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model 
   readLatency?: number;
   /**
    * @remarks
-   * The timestamp that is used to query the near real-time monitoring data of the disk. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+   * The timestamp of the second-level monitoring data for the cloud disk. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+   * [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
    * 
    * @example
    * 2022-06-01T08:00:00Z
@@ -77,7 +78,7 @@ export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model 
   timestamp?: string;
   /**
    * @remarks
-   * The write bandwidth of the disk. Unit: MByte/s.
+   * The write bandwidth of the cloud disk. Unit: MBps.
    * 
    * @example
    * 204
@@ -85,7 +86,7 @@ export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model 
   writeBPS?: number;
   /**
    * @remarks
-   * Write IO block size. Unit: Bytes
+   * The write I/O block size. Unit: bytes.
    * 
    * @example
    * 4096
@@ -93,7 +94,7 @@ export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model 
   writeBlockSize?: number;
   /**
    * @remarks
-   * The maximum number of write IOPS.
+   * The maximum number of write operations per second. Unit: operations/s.
    * 
    * @example
    * 2000
@@ -101,7 +102,7 @@ export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model 
   writeIOPS?: number;
   /**
    * @remarks
-   * Write IO latency. Unit: microsecond
+   * The write latency. Unit: microseconds.
    * 
    * @example
    * 100
@@ -155,7 +156,7 @@ export class DescribeDiskMonitorDataResponseBodyMonitorData extends $dara.Model 
 export class DescribeDiskMonitorDataResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The near real-time monitoring data of the disk.
+   * The collection of second-level monitoring data for the cloud disk.
    */
   monitorData?: DescribeDiskMonitorDataResponseBodyMonitorData[];
   /**

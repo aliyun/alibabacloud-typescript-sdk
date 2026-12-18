@@ -15,18 +15,18 @@ export class DescribeDiagnoseReportResponseBodyReportsEvents extends $dara.Model
    * @remarks
    * The issue name. Valid values:
    * 
-   * - NoSnapshot: data protection
-   * - BurstIOTriggered: I/O burst
-   * - CostOptimizationNeeded: cost optimization
-   * - DiskSpecNotMatchedWithInstance: instance and cloud disk specification mismatch
-   * - DiskIONo4kAligned: non-4K-aligned read/write
-   * - DiskIOHang: IOHang occurred on the cloud disk
-   * - InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit
-   * - InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit
-   * - DiskIOPSExceedInstanceMaxLimit: cloud disk IOPS reached the instance upper limit
-   * - DiskBPSExceedInstanceMaxLimit: cloud disk BPS reached the instance upper limit
-   * - DiskIOPSExceedDiskMaxLimit: cloud disk IOPS reached the cloud disk upper limit
-   * - DiskBPSExceedDiskMaxLimit: cloud disk BPS reached the cloud disk upper limit
+   * - NoSnapshot: Data protection.
+   * - BurstIOTriggered: I/O burst.
+   * - CostOptimizationNeeded: Cost optimization.
+   * - DiskSpecNotMatchedWithInstance: Instance and disk specifications mismatch.
+   * - DiskIONo4kAligned: Non-4K aligned read and write.
+   * - DiskIOHang: Disk I/O hang.
+   * - InstanceIOPSExceedInstanceMaxLimit: Instance IOPS reaches the upper limit.
+   * - InstanceBPSExceedInstanceMaxLimit: Instance BPS reaches the upper limit.
+   * - DiskIOPSExceedInstanceMaxLimit: Disk IOPS reaches the instance upper limit.
+   * - DiskBPSExceedInstanceMaxLimit: Disk BPS reaches the instance upper limit.
+   * - DiskIOPSExceedDiskMaxLimit: Disk IOPS reaches the disk upper limit.
+   * - DiskBPSExceedDiskMaxLimit: Disk BPS reaches the disk upper limit.
    * 
    * @example
    * DiskIOPSExceedDiskMaxLimit
@@ -36,11 +36,11 @@ export class DescribeDiagnoseReportResponseBodyReportsEvents extends $dara.Model
    * @remarks
    * The recommended action after the event occurs. Valid values:
    * 
-   * - ModifyDiskSpec: change cloud disk specifications
-   * - CreateSnapshot: create a snapshot
-   * - ResizeDisk: expand the cloud disk
-   * - AdjustProvision: adjust provisioned performance
-   * - ModifyInstanceSpec: change instance specifications
+   * - ModifyDiskSpec: Change specifications.
+   * - CreateSnapshot: Create a snapshot.
+   * - ResizeDisk: Expand the capacity.
+   * - AdjustProvision: Adjust provisioned performance.
+   * - ModifyInstanceSpec: Change instance specifications.
    * 
    * @example
    * ResizeDisk
@@ -58,9 +58,9 @@ export class DescribeDiagnoseReportResponseBodyReportsEvents extends $dara.Model
    * @remarks
    * The severity level of the diagnosed issue. The severity levels in ascending order are:
    * 
-   * - Info: Associated information that may be related to an anomaly.
-   * - Warn: Associated information that may cause an anomaly.
-   * - Critical: A critical anomaly exists.
+   * - Info: Associated information that may be related to an exception.
+   * - Warn: Associated information that may cause an exception.
+   * - Critical: A critical exception.
    * 
    * @example
    * Warn
@@ -68,7 +68,7 @@ export class DescribeDiagnoseReportResponseBodyReportsEvents extends $dara.Model
   severity?: string;
   /**
    * @remarks
-   * The start timestamp of the event, in milliseconds.
+   * The start timestamp of the event in milliseconds.
    * 
    * @example
    * 1755756214000
@@ -116,7 +116,7 @@ export class DescribeDiagnoseReportResponseBodyReports extends $dara.Model {
   aliUid?: number;
   /**
    * @remarks
-   * The time when the diagnostic report was created, in Unix/POSIX timestamp (seconds).
+   * The creation time of the diagnostic report. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1727239294
@@ -140,7 +140,7 @@ export class DescribeDiagnoseReportResponseBodyReports extends $dara.Model {
   diagnoseStartTime?: number;
   /**
    * @remarks
-   * The type of diagnosis.
+   * The diagnosis type.
    * 
    * @example
    * Performance
@@ -153,7 +153,7 @@ export class DescribeDiagnoseReportResponseBodyReports extends $dara.Model {
   events?: DescribeDiagnoseReportResponseBodyReportsEvents[];
   /**
    * @remarks
-   * The time when the diagnostic report was completed, in Unix/POSIX timestamp (seconds).
+   * The end time of the diagnostic report. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1727239295
@@ -169,7 +169,7 @@ export class DescribeDiagnoseReportResponseBodyReports extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The diagnostic report ID.
+   * The diagnostic report IDs.
    * 
    * @example
    * report-sag8d****
@@ -177,7 +177,7 @@ export class DescribeDiagnoseReportResponseBodyReports extends $dara.Model {
   reportId?: string;
   /**
    * @remarks
-   * The resource ID.
+   * The resource IDs.
    * 
    * @example
    * d-wz95ycu****
@@ -197,9 +197,9 @@ export class DescribeDiagnoseReportResponseBodyReports extends $dara.Model {
    * @remarks
    * The severity level of the diagnosis. The severity levels in ascending order are:
    * 
-   * - Info: Associated information that may be related to an anomaly.
-   * - Warn: Associated information that may cause an anomaly.
-   * - Critical: A critical anomaly exists.
+   * - Info: Associated information that may be related to an exception.
+   * - Warn: Associated information that may cause an exception.
+   * - Critical: A critical exception.
    * 
    * @example
    * Warn
@@ -270,7 +270,7 @@ export class DescribeDiagnoseReportResponseBodyReports extends $dara.Model {
 export class DescribeDiagnoseReportResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token returned in this call.
+   * The pagination token returned by this call.
    * 
    * @example
    * f07b150eadfa1d7a
@@ -278,7 +278,7 @@ export class DescribeDiagnoseReportResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The list of diagnostic reports.
+   * The diagnostic report ID.
    */
   reports?: DescribeDiagnoseReportResponseBodyReports[];
   /**
@@ -291,7 +291,7 @@ export class DescribeDiagnoseReportResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned entries.
    * 
    * @example
    * 10

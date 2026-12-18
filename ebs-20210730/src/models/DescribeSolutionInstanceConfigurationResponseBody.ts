@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSolutionInstanceConfigurationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The result set.
    */
   data?: { [key: string]: any }[];
   /**

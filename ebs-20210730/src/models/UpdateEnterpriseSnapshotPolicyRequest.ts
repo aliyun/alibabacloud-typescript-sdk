@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions extends $dara.Model {
   /**
    * @remarks
-   * The destination region ID for snapshot replication. You can call [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) to query the region information of existing asynchronous replication relationships.
+   * The ID of the destination region for snapshot replication. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the region information of existing asynchronous replication relationships.
    * 
    * @example
    * cn-hangzhou
@@ -88,7 +88,7 @@ export class UpdateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfo extends $d
 export class UpdateEnterpriseSnapshotPolicyRequestRetainRule extends $dara.Model {
   /**
    * @remarks
-   * The number of snapshots to retain. Valid values: 1 to 256.
+   * The number of retained snapshots. Valid values: 1 to 256.
    * 
    * @example
    * 10
@@ -104,7 +104,7 @@ export class UpdateEnterpriseSnapshotPolicyRequestRetainRule extends $dara.Model
   timeInterval?: number;
   /**
    * @remarks
-   * The unit of the retention time. Valid values:
+   * The unit of the retention period. Valid values:
    * 
    * - DAYS
    * - WEEKS
@@ -141,9 +141,9 @@ export class UpdateEnterpriseSnapshotPolicyRequestRetainRule extends $dara.Model
 export class UpdateEnterpriseSnapshotPolicyRequestSchedule extends $dara.Model {
   /**
    * @remarks
-   * The execution cycle and time of the policy. A cron expression is used.
+   * The cycle and time for policy execution. A cron expression is used.
    * 
-   * For example, `0 0 4 1/1 * ?` specifies that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.
+   * For example, `0 0 4 1/1 * ?` indicates that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.
    * 
    * This parameter is required.
    */
@@ -172,7 +172,7 @@ export class UpdateEnterpriseSnapshotPolicyRequestSchedule extends $dara.Model {
 export class UpdateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules extends $dara.Model {
   /**
    * @remarks
-   * The period unit for special retention snapshots. For example, if this parameter is set to WEEKS, the first snapshot of each week is given special retention. The retention duration is determined by the TimeUnit and TimeInterval parameters. Valid values:
+   * The period unit for specially retained snapshots. If this parameter is set to WEEKS, special retention is provided for the first snapshot of each week. The retention period is determined by the TimeUnit and TimeInterval parameters. Valid values:
    * 
    * - WEEKS
    * - MONTHS
@@ -192,7 +192,7 @@ export class UpdateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules extend
   timeInterval?: number;
   /**
    * @remarks
-   * The unit of the retention time for special snapshots. Valid values:
+   * The unit of the retention period for special snapshots. Valid values:
    * 
    * - DAYS
    * - WEEKS
@@ -272,7 +272,7 @@ export class UpdateEnterpriseSnapshotPolicyRequestSpecialRetainRules extends $da
 export class UpdateEnterpriseSnapshotPolicyRequestStorageRule extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable instant access for snapshots. Valid values:
+   * Specifies whether to enable instant access to snapshots. Valid values:
    * 
    * - true
    * - false
@@ -305,7 +305,7 @@ export class UpdateEnterpriseSnapshotPolicyRequestStorageRule extends $dara.Mode
 export class UpdateEnterpriseSnapshotPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken value supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 123e4567-e89b-12d3-a456-42665544****
@@ -321,20 +321,20 @@ export class UpdateEnterpriseSnapshotPolicyRequest extends $dara.Model {
    * The description of the snapshot policy.
    * 
    * @example
-   * xxx
+   * Snapshot policy for demonstration
    */
   desc?: string;
   /**
    * @remarks
-   * The ID of the policy to modify.
+   * The Policy Name of the snapshot policy to be modified.
    * 
    * @example
-   * xxx
+   * demoAbc
    */
   name?: string;
   /**
    * @remarks
-   * The snapshot policy ID.
+   * The ID of the snapshot policy.
    * 
    * This parameter is required.
    * 
@@ -344,7 +344,7 @@ export class UpdateEnterpriseSnapshotPolicyRequest extends $dara.Model {
   policyId?: string;
   /**
    * @remarks
-   * The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 
@@ -359,7 +359,7 @@ export class UpdateEnterpriseSnapshotPolicyRequest extends $dara.Model {
   retainRule?: UpdateEnterpriseSnapshotPolicyRequestRetainRule;
   /**
    * @remarks
-   * The schedule rule.
+   * The scheduling rule.
    */
   schedule?: UpdateEnterpriseSnapshotPolicyRequestSchedule;
   /**
@@ -380,7 +380,7 @@ export class UpdateEnterpriseSnapshotPolicyRequest extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The advanced snapshot feature.
+   * The advanced snapshot features.
    */
   storageRule?: UpdateEnterpriseSnapshotPolicyRequestStorageRule;
   static names(): { [key: string]: string } {

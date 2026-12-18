@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateEnterpriseSnapshotPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The snapshot policy ID.
+   * The ID of the snapshot policy.
    * 
    * @example
    * esp-xxx

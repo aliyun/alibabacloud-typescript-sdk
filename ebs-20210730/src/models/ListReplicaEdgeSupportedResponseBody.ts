@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListReplicaEdgeSupportedResponseBodySupportedRegionsZones extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether replication time control is supported.
+   * Specifies whether replication time control (RTC) is supported.
    * 
    * @example
    * false
@@ -53,7 +53,7 @@ export class ListReplicaEdgeSupportedResponseBodySupportedRegions extends $dara.
   regionId?: string;
   /**
    * @remarks
-   * The set of zone information.
+   * The collection of zone information.
    */
   zones?: ListReplicaEdgeSupportedResponseBodySupportedRegionsZones[];
   static names(): { [key: string]: string } {
@@ -85,7 +85,7 @@ export class ListReplicaEdgeSupportedResponseBodySupportedRegions extends $dara.
 export class ListReplicaEdgeSupportedResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries to return on each page.
+   * The maximum number of entries per page for a paged query.
    * 
    * Valid values: 1 to 500.
    * 
@@ -97,7 +97,7 @@ export class ListReplicaEdgeSupportedResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to start the next query. If NextToken is empty, no more results are available.
+   * The token for the next query. An empty NextToken indicates that no more results are available.
    * 
    * @example
    * e71d8a535bd9c****
@@ -113,7 +113,7 @@ export class ListReplicaEdgeSupportedResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The set of region information.
+   * The collection of region information.
    */
   supportedRegions?: ListReplicaEdgeSupportedResponseBodySupportedRegions[];
   static names(): { [key: string]: string } {

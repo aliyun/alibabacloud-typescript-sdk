@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMetricDataResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * A list of monitoring data. The list contains a series of consecutive second-level timestamps and the corresponding metric values.
+   * The list of monitoring data, which consists of a series of consecutive second-level timestamps and the corresponding metric values at the queried time.
    * 
    * @example
    * {"1699258861": 1,"1699259461": 0}
@@ -45,7 +45,7 @@ export class DescribeMetricDataResponseBodyDataList extends $dara.Model {
 export class DescribeMetricDataResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A collection of monitoring data for the disk.
+   * The collection of monitoring data for cloud disks.
    */
   dataList?: DescribeMetricDataResponseBodyDataList[];
   /**
@@ -58,7 +58,7 @@ export class DescribeMetricDataResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of data entries returned.
+   * The total number of queried data records.
    * 
    * @example
    * 1
@@ -66,7 +66,7 @@ export class DescribeMetricDataResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * A list of warning messages.
+   * The list of warning messages.
    */
   warnings?: string[];
   static names(): { [key: string]: string } {

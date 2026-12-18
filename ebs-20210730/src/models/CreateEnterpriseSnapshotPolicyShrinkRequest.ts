@@ -49,7 +49,7 @@ export class CreateEnterpriseSnapshotPolicyShrinkRequestTag extends $dara.Model 
 export class CreateEnterpriseSnapshotPolicyShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Ensures the idempotence of the request. Generate a parameter value from your client that is unique across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 123e4567-e89b-12d3-a456-42665544****
@@ -65,22 +65,22 @@ export class CreateEnterpriseSnapshotPolicyShrinkRequest extends $dara.Model {
    * The description.
    * 
    * @example
-   * xxx
+   * A snapshot policy for demonstration
    */
   desc?: string;
   /**
    * @remarks
-   * The Policy Name.
+   * The policy name.
    * 
    * This parameter is required.
    * 
    * @example
-   * xx
+   * demo-snapshot-policy
    */
   name?: string;
   /**
    * @remarks
-   * The region ID. You can call DescribeRegions to query the regions that support asynchronous replication.
+   * The region ID. You can call the DescribeRegions operation to query the regions that support asynchronous replication.
    * 
    * This parameter is required.
    * 
@@ -90,10 +90,10 @@ export class CreateEnterpriseSnapshotPolicyShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
-   * xxx
+   * rg-abcdefg1hijklmn
    */
   resourceGroupId?: string;
   /**
@@ -117,7 +117,7 @@ export class CreateEnterpriseSnapshotPolicyShrinkRequest extends $dara.Model {
   specialRetainRulesShrink?: string;
   /**
    * @remarks
-   * The status. Valid values:
+   * The state. Valid values:
    * 
    * - DISABLED
    * - ENABLED
@@ -133,7 +133,7 @@ export class CreateEnterpriseSnapshotPolicyShrinkRequest extends $dara.Model {
   storageRuleShrink?: string;
   /**
    * @remarks
-   * The tag key-value pairs. Valid values of n: 1 to 20.
+   * The tag key-value pairs. Valid values of N: 1 to 20.
    */
   tag?: CreateEnterpriseSnapshotPolicyShrinkRequestTag[];
   /**

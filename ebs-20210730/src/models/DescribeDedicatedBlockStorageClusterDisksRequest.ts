@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDedicatedBlockStorageClusterDisksRequest extends $dara.Model {
   /**
    * @remarks
-   * The dedicated block storage cluster ID.
+   * The ID of the dedicated block storage cluster.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeDedicatedBlockStorageClusterDisksRequest extends $dara.Mode
   dbscId?: string;
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query. Maximum value: 500.
+   * The maximum number of entries per page in a paged query. Maximum value: 500.
    * 
    * Default value: 10.
    * 
@@ -25,7 +25,7 @@ export class DescribeDedicatedBlockStorageClusterDisksRequest extends $dara.Mode
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Set this parameter to the NextToken value returned in the previous call. You do not need to set this parameter for the first request.
+   * The query token. The value is the NextToken parameter value returned from the previous call to this operation. You do not need to specify this parameter for the first call.
    * 
    * @example
    * AAAAAdDWBF2
@@ -33,7 +33,7 @@ export class DescribeDedicatedBlockStorageClusterDisksRequest extends $dara.Mode
   nextToken?: string;
   /**
    * @remarks
-   * The region ID of the dedicated block storage cluster. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+   * The region ID of the dedicated block storage cluster. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 

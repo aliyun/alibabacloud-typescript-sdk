@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
   /**
    * @remarks
-   * The ID of the resource.
+   * The resource ID.
    * 
    * @example
    * pair-cn-c4d2t7f****
@@ -13,11 +13,11 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The type of the resource. Valid values:
+   * The resource type. Valid values:
    * 
-   * *   dedicatedblockstoragecluster: dedicated block storage cluster
-   * *   diskreplicapair: replication pair
-   * *   diskreplicagroup: replication pair-consistent group
+   * - dedicatedblockstoragecluster: dedicated block storage cluster.
+   * - diskreplicapair: asynchronous replication relationship.
+   * - diskreplicagroup: consistency replication group.
    * 
    * @example
    * pair
@@ -77,7 +77,7 @@ export class ListTagResourcesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the request. The request ID is returned regardless of whether the call is successful.
+   * The request ID.
    * 
    * @example
    * 484256DA-D816-44D2-9D86-B6EE4D5B****
@@ -85,7 +85,7 @@ export class ListTagResourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Details about the resources and tags, including resource IDs, resource types, and tag key-value pairs.
+   * The collection of resources and their tags, which includes information such as the resource ID, resource type, and tag key-value pairs.
    */
   tagResources?: ListTagResourcesResponseBodyTagResources[];
   static names(): { [key: string]: string } {

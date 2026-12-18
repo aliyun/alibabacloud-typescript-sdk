@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateEnterpriseSnapshotPolicyShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken value supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 123e4567-e89b-12d3-a456-42665544****
@@ -21,20 +21,20 @@ export class UpdateEnterpriseSnapshotPolicyShrinkRequest extends $dara.Model {
    * The description of the snapshot policy.
    * 
    * @example
-   * xxx
+   * Snapshot policy for demonstration
    */
   desc?: string;
   /**
    * @remarks
-   * The ID of the policy to modify.
+   * The Policy Name of the snapshot policy to be modified.
    * 
    * @example
-   * xxx
+   * demoAbc
    */
   name?: string;
   /**
    * @remarks
-   * The snapshot policy ID.
+   * The ID of the snapshot policy.
    * 
    * This parameter is required.
    * 
@@ -44,7 +44,7 @@ export class UpdateEnterpriseSnapshotPolicyShrinkRequest extends $dara.Model {
   policyId?: string;
   /**
    * @remarks
-   * The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class UpdateEnterpriseSnapshotPolicyShrinkRequest extends $dara.Model {
   retainRuleShrink?: string;
   /**
    * @remarks
-   * The schedule rule.
+   * The scheduling rule.
    */
   scheduleShrink?: string;
   /**
@@ -80,7 +80,7 @@ export class UpdateEnterpriseSnapshotPolicyShrinkRequest extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The advanced snapshot feature.
+   * The advanced snapshot features.
    */
   storageRuleShrink?: string;
   static names(): { [key: string]: string } {

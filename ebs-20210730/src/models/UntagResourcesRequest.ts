@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class UntagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to remove all tags from the resource. This parameter is valid only when the TagKey.N parameter is not specified. Valid values:
-   * 
-   * *   true: removes all tags from the resource.
-   * *   false: does not remove all tags from the resource.
+   * Specifies whether to remove all tags from the resources. This parameter takes effect only when TagKey.N is not specified in the request. Valid values:
+   * - true
+   * - false
    * 
    * Default value: false.
    * 
@@ -18,7 +17,7 @@ export class UntagResourcesRequest extends $dara.Model {
   all?: boolean;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The **ClientToken** value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken** parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 0c593ea1-3bea-11e9-b96b-88e9fe63****
@@ -26,7 +25,7 @@ export class UntagResourcesRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+   * The region ID of the resources. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 
@@ -36,21 +35,21 @@ export class UntagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID list of the resource. You can specify up to 50 resource IDs in each call.
+   * The resource IDs. You can specify up to 50 resource IDs.
    * 
    * This parameter is required.
    * 
    * @example
-   * disk-123
+   * ["pair-cn-c4d2t7f****"]
    */
   resourceId?: string[];
   /**
    * @remarks
-   * The type of the resource. Valid values:
+   * The resource type. Valid values:
    * 
-   * *   dedicatedblockstoragecluster: dedicated block storage cluster
-   * *   diskreplicapair: the replication pair.
-   * *   diskreplicagroup: replication pair-consistent group
+   * - dedicatedblockstoragecluster: Dedicated Block Storage cluster.
+   * - diskreplicapair: asynchronous replication relationship.
+   * - diskreplicagroup: consistent replication group.
    * 
    * This parameter is required.
    * 
@@ -60,10 +59,10 @@ export class UntagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The list of tag keys. You can specify up to 20 tag keys in the list.
+   * The tag keys. You can specify up to 20 tag keys.
    * 
    * @example
-   * disk-123
+   * ["TestKey"]
    */
   tagKey?: string[];
   static names(): { [key: string]: string } {

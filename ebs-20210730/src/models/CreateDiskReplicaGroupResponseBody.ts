@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDiskReplicaGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the replication pair-consistent group.
+   * The ID of the consistent replication group.
    * 
    * @example
    * pg-xxxxxxx

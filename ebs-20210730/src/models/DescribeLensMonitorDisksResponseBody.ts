@@ -45,7 +45,7 @@ export class DescribeLensMonitorDisksResponseBodyDiskInfosTags extends $dara.Mod
 export class DescribeLensMonitorDisksResponseBodyDiskInfos extends $dara.Model {
   /**
    * @remarks
-   * The maximum data throughput for read/write (I/O) operations per second. Unit: MB/s.
+   * The maximum throughput for read and write operations. Unit: MB/s.
    * 
    * @example
    * 300
@@ -53,12 +53,12 @@ export class DescribeLensMonitorDisksResponseBodyDiskInfos extends $dara.Model {
   bps?: number;
   /**
    * @remarks
-   * Indicates whether burst (performance bursting) is enabled. Valid values:
+   * Specifies whether the burst feature is enabled. Valid values:
    * 
-   * - true: Enabled.
-   * - false: Disabled.
+   * - true: Yes.
+   * - false: No.
    * 
-   * This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/368372.html).
+   * This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
    * 
    * @example
    * true
@@ -66,14 +66,14 @@ export class DescribeLensMonitorDisksResponseBodyDiskInfos extends $dara.Model {
   burstingEnabled?: boolean;
   /**
    * @remarks
-   * The cloud disk type. Valid values:
+   * The cloud disk category. Valid values:
    * 
-   * - cloud: basic cloud disk.
-   * - cloud_efficiency: ultra cloud disk.
-   * - cloud_ssd: standard SSD.
-   * - cloud_essd: Enterprise SSD (ESSD).
-   * - cloud_auto: ESSD AutoPL cloud disk.
-   * - cloud_essd_entry: ESSD Entry disk.
+   * - cloud: Basic cloud disk.
+   * - cloud_efficiency: Ultra disk.
+   * - cloud_ssd: Standard SSD.
+   * - cloud_essd: ESSD.
+   * - cloud_auto: ESSD AutoPL.
+   * - cloud_essd_entry: ESSD Entry.
    * 
    * @example
    * cloud_essd
@@ -98,8 +98,8 @@ export class DescribeLensMonitorDisksResponseBodyDiskInfos extends $dara.Model {
   /**
    * @remarks
    * The cloud disk status. Valid values:
-   * - Available: in use.
-   * - Deleted: deleted.
+   * - Available: In use.
+   * - Deleted: Deleted.
    * 
    * @example
    * Available
@@ -109,8 +109,8 @@ export class DescribeLensMonitorDisksResponseBodyDiskInfos extends $dara.Model {
    * @remarks
    * The cloud disk type. Valid values:
    * 
-   * - system: system cloud disk.
-   * - data: data cloud disk.
+   * - system: System cloud disk.
+   * - data: Data cloud disk.
    * 
    * @example
    * system
@@ -118,7 +118,7 @@ export class DescribeLensMonitorDisksResponseBodyDiskInfos extends $dara.Model {
   diskType?: string;
   /**
    * @remarks
-   * The maximum number of read/write (I/O) operations per second. Unit: operations/s.
+   * The maximum number of input/output operations per second (IOPS). Unit: operations per second.
    * 
    * @example
    * 4000
@@ -126,17 +126,17 @@ export class DescribeLensMonitorDisksResponseBodyDiskInfos extends $dara.Model {
   iops?: number;
   /**
    * @remarks
-   * The collection of event tags for the cloud disk. Event tags display events that occurred on the cloud disk within the last 24 hours, with a delay of up to 1 hour compared to the actual events.
+   * The event tags of the cloud disk. Event tags display the events that occurred on the cloud disk within the last 24 hours, with a delay of up to 1 hour compared to the actual events.
    */
   lensTags?: string[];
   /**
    * @remarks
-   * The performance level (PL) of the ESSD cloud disk. Valid values:
+   * The performance level (PL) of the ESSD. Valid values:
    * 
-   * - PL0: maximum random read/write IOPS of 10,000 per standard SSD.
-   * - PL1: maximum random read/write IOPS of 50,000 per standard SSD.
-   * - PL2: maximum random read/write IOPS of 100,000 per standard SSD.
-   * - PL3: maximum random read/write IOPS of 1,000,000 per standard SSD.
+   * - PL0: A single cloud disk can deliver up to 10,000 random read/write IOPS.
+   * - PL1: A single cloud disk can deliver up to 50,000 random read/write IOPS.
+   * - PL2: A single cloud disk can deliver up to 100,000 random read/write IOPS.
+   * - PL3: A single cloud disk can deliver up to 1,000,000 random read/write IOPS.
    * 
    * @example
    * PL0
@@ -144,11 +144,11 @@ export class DescribeLensMonitorDisksResponseBodyDiskInfos extends $dara.Model {
   performanceLevel?: string;
   /**
    * @remarks
-   * The provisioned read/write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}.
+   * The provisioned read and write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50000, 1000 × Capacity - Baseline performance}.
    * 
    * Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
    * 
-   * This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/368372.html).
+   * This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
    * 
    * @example
    * 4000
@@ -164,7 +164,7 @@ export class DescribeLensMonitorDisksResponseBodyDiskInfos extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Indicates whether the cloud disk is a shared cloud disk.
+   * Specifies whether the cloud disk is shared.
    * 
    * @example
    * true
@@ -172,7 +172,7 @@ export class DescribeLensMonitorDisksResponseBodyDiskInfos extends $dara.Model {
   sharingEnabled?: string;
   /**
    * @remarks
-   * The cloud disk size. Unit: GiB.
+   * The size of the cloud disk. Unit: GiB.
    * 
    * @example
    * 64
@@ -180,7 +180,7 @@ export class DescribeLensMonitorDisksResponseBodyDiskInfos extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The collection of tags for the cloud disk.
+   * The tags of the cloud disk.
    */
   tags?: DescribeLensMonitorDisksResponseBodyDiskInfosTags[];
   /**
@@ -256,7 +256,7 @@ export class DescribeLensMonitorDisksResponseBody extends $dara.Model {
   diskInfos?: DescribeLensMonitorDisksResponseBodyDiskInfos[];
   /**
    * @remarks
-   * The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+   * The pagination token. Set the value to the NextToken value returned from the previous API call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****
@@ -264,7 +264,7 @@ export class DescribeLensMonitorDisksResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID. A request ID is returned regardless of whether the API call succeeds.
+   * The request ID. This ID is returned regardless of whether the API call is successful.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3****

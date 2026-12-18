@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClustersDedicatedBlockStorageClusterCapacity extends $dara.Model {
   /**
    * @remarks
-   * The available capacity of the dedicated block storage cluster. Unit: GiB.
+   * The available capacity of the dedicated block storage cluster, in GiB.
    * 
    * @example
    * 61440
@@ -13,7 +13,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   availableCapacity?: number;
   /**
    * @remarks
-   * The total capacity of the dedicated block storage cluster that was delivered in disk creation orders. Unit: GB.
+   * The total allowed cloud disk creation capacity of the current cluster, which is the delivered order capacity, in GB.
    * 
    * @example
    * 61440
@@ -21,7 +21,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   availableDeviceCapacity?: number;
   /**
    * @remarks
-   * This parameter is displayed only if Thin Provision is enabled.
+   * This parameter is displayed after thin provisioning is enabled.
    * 
    * @example
    * 40000.3
@@ -29,7 +29,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   availableSpaceCapacity?: number;
   /**
    * @remarks
-   * The capacity of the dedicated block storage cluster that was delivered in orders. Unit: GB.
+   * The delivered order capacity of the dedicated cluster, in GB.
    * 
    * @example
    * 61440
@@ -37,7 +37,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   clusterAvailableCapacity?: number;
   /**
    * @remarks
-   * The capacity of the dedicated block storage cluster that is to be delivered in orders. Unit: GB.
+   * The pending delivery order capacity of the dedicated cluster, in GB.
    * 
    * @example
    * 0
@@ -45,7 +45,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   clusterDeliveryCapacity?: number;
   /**
    * @remarks
-   * The capacity to be delivered for the dedicated block storage cluster. Unit: GiB.
+   * The pending delivery capacity, in GiB.
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   deliveryCapacity?: number;
   /**
    * @remarks
-   * The total capacity of the dedicated block storage cluster. Unit: GiB.
+   * The total capacity of the dedicated block storage cluster, in GiB.
    * 
    * @example
    * 61440
@@ -61,7 +61,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   totalCapacity?: number;
   /**
    * @remarks
-   * The total capacity of the dedicated block storage cluster that is to be delivered in disk creation orders. Unit: GB.
+   * The total cloud disk creation capacity of the current cluster, which is the ordered capacity, in GB.
    * 
    * @example
    * 61440
@@ -69,7 +69,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   totalDeviceCapacity?: number;
   /**
    * @remarks
-   * This parameter is displayed only if Thin Provision is enabled.
+   * This parameter is displayed after thin provisioning is enabled.
    * 
    * @example
    * 73728
@@ -77,7 +77,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   totalSpaceCapacity?: number;
   /**
    * @remarks
-   * The used capacity of the dedicated block storage cluster. Unit: GiB.
+   * The used capacity of the current cluster, in GiB.
    * 
    * @example
    * 1440
@@ -85,7 +85,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   usedCapacity?: number;
   /**
    * @remarks
-   * The capacity of the dedicated block storage cluster that was used to create disks. Unit: GB.
+   * The actual cloud disk creation capacity, in GB.
    * 
    * @example
    * 32000
@@ -93,7 +93,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   usedDeviceCapacity?: number;
   /**
    * @remarks
-   * This parameter is displayed only if Thin Provision is enabled.
+   * This parameter is displayed after thin provisioning is enabled.
    * 
    * @example
    * 33727.7
@@ -188,12 +188,12 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
    * The user ID.
    * 
    * @example
-   * 12345601234560***
+   * 1234560123456****
    */
   aliUid?: string;
   /**
    * @remarks
-   * The category of disks that can be created in the dedicated block storage cluster.
+   * The type of cloud disk that can be created in the dedicated block storage cluster.
    * 
    * @example
    * cloud_essd
@@ -201,7 +201,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   category?: string;
   /**
    * @remarks
-   * The time when the dedicated block storage cluster was created. The value is a UNIX timestamp. Unit: seconds.
+   * The time when the dedicated block storage cluster was created. The time is a UNIX timestamp in seconds.
    * 
    * @example
    * 1657113211
@@ -209,7 +209,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   createTime?: string;
   /**
    * @remarks
-   * Details about the storage capacity of the dedicated block storage cluster.
+   * The storage capacity information of the dedicated block storage cluster.
    */
   dedicatedBlockStorageClusterCapacity?: DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClustersDedicatedBlockStorageClusterCapacity;
   /**
@@ -238,7 +238,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   description?: string;
   /**
    * @remarks
-   * Indicates whether Thin Provision is enabled.
+   * Specifies whether thin provisioning is enabled.
    * 
    * @example
    * true
@@ -246,7 +246,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   enableThinProvision?: boolean;
   /**
    * @remarks
-   * The time when the dedicated block storage cluster expires. The value is a UNIX timestamp. Unit: seconds.
+   * The time when the dedicated block storage cluster expires. The time is a UNIX timestamp in seconds.
    * 
    * @example
    * 1673020800
@@ -254,14 +254,14 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   expiredTime?: string;
   /**
    * @remarks
-   * The performance level of disks. Valid values:
+   * The performance level of the cloud disk. Valid values:
    * 
-   * *   PL0
-   * *   PL1
-   * *   PL2
-   * *   PL3
+   * - PL0
+   * - PL1
+   * - PL2
+   * - PL3
    * 
-   * >  This parameter is valid only when the SupportedCategory value is cloud_essd.
+   * > This parameter is valid only when SupportedCategory is set to cloud_essd.
    * 
    * @example
    * PL0
@@ -277,7 +277,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the dedicated block storage cluster belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to obtain the ID of the resource group.
+   * The ID of the enterprise resource group to which the dedicated block storage cluster belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group IDs.
    * 
    * @example
    * rg-aekzsoux****
@@ -285,7 +285,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   resourceGroupId?: string;
   /**
    * @remarks
-   * The capacity oversold ratio.
+   * The capacity overselling ratio.
    * 
    * @example
    * 1.2
@@ -293,12 +293,12 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   sizeOverSoldRatio?: number;
   /**
    * @remarks
-   * The state of the dedicated block storage cluster. Valid values:
+   * The status of the dedicated block storage cluster. Valid values:
    * 
-   * *   Preparing
-   * *   Running
-   * *   Expired
-   * *   Offline
+   * - Preparing: Pending delivery.
+   * - Running: Running.
+   * - Expired: Expired.
+   * - Offline: Offline.
    * 
    * @example
    * Running
@@ -322,15 +322,15 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
   supportedCategory?: string;
   /**
    * @remarks
-   * The tags of the dedicated block storage cluster.
+   * The tags of the dedicated cluster.
    */
   tags?: DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClustersTags[];
   /**
    * @remarks
-   * The type of the dedicated block storage cluster. Valid values:
+   * The performance type of the dedicated block storage cluster. Valid values:
    * 
-   * *   Standard: basic dedicated block storage cluster. ESSDs at performance level 0 (PL0 ESSDs) can be created in basic dedicated block storage clusters.
-   * *   Premium: performance dedicated block storage cluster. ESSDs at performance level 1 (PL1 ESSDs) can be created in performance dedicated block storage clusters.
+   * - Standard: Basic. You can create PL0 ESSDs in this type of dedicated block storage cluster.
+   * - Premium: Performance. You can create PL1 ESSDs in this type of dedicated block storage cluster.
    * 
    * @example
    * Standard
@@ -410,12 +410,12 @@ export class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStor
 export class DescribeDedicatedBlockStorageClustersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Details about the dedicated block storage clusters.
+   * The array of dedicated block storage clusters.
    */
   dedicatedBlockStorageClusters?: DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClusters[];
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results.
+   * The query token returned by this call.
    * 
    * @example
    * AAAAAdDWBF2
@@ -447,7 +447,7 @@ export class DescribeDedicatedBlockStorageClustersResponseBody extends $dara.Mod
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries returned in a paged query.
    * 
    * @example
    * 20
