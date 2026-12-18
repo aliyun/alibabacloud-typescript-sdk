@@ -7,7 +7,7 @@ export class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs extends 
    * @remarks
    * The time when the task was created.
    * 
-   * The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+   * The time is displayed in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
    * 
    * @example
    * 2021-02-30T10:08:08Z
@@ -23,7 +23,7 @@ export class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs extends 
   discoveredFileCount?: number;
   /**
    * @remarks
-   * The ID of the file system.
+   * The file system ID.
    * 
    * @example
    * 31a8e4****
@@ -76,7 +76,7 @@ export class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs extends 
    * @remarks
    * The time when the task was updated.
    * 
-   * The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+   * The time is displayed in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
    * 
    * @example
    * 2021-02-30T11:08:08Z
@@ -125,7 +125,7 @@ export class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs extends 
 export class ListLifecycleRetrieveJobsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The collection of data retrieval task information.
+   * The collection of data retrieval tasks.
    */
   lifecycleRetrieveJobs?: ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs[];
   /**

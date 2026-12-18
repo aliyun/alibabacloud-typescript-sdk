@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListLifecycleRetrieveJobsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the file system.
+   * The file system ID.
    * 
    * @example
    * 31a8e4****
@@ -50,7 +50,6 @@ export class ListLifecycleRetrieveJobsRequest extends $dara.Model {
    * The tiered storage type. Valid values:
    * - InfrequentAccess: IA storage class.
    * - Archive: Archive storage class.
-   * 
    * > If StorageType is not specified, data retrieval tasks of all storage types are returned.
    * 
    * @example

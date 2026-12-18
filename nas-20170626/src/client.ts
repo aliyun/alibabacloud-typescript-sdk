@@ -814,7 +814,7 @@ export default class Client extends OpenApi {
    * Cancels a data retrieval task that is in the active state.
    * 
    * @remarks
-   * Only general-purpose NAS file systems support this feature.
+   * Only General-purpose NAS file systems support this feature.
    * 
    * @param request - CancelLifecycleRetrieveJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -852,7 +852,7 @@ export default class Client extends OpenApi {
    * Cancels a data retrieval task that is in the active state.
    * 
    * @remarks
-   * Only general-purpose NAS file systems support this feature.
+   * Only General-purpose NAS file systems support this feature.
    * 
    * @param request - CancelLifecycleRetrieveJobRequest
    * @returns CancelLifecycleRetrieveJobResponse
@@ -3714,6 +3714,52 @@ export default class Client extends OpenApi {
   async deleteLifecyclePolicy(request: $_model.DeleteLifecyclePolicyRequest): Promise<$_model.DeleteLifecyclePolicyResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteLifecyclePolicyWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a data retrieval task.
+   * 
+   * @param request - DeleteLifecycleRetrieveJobRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteLifecycleRetrieveJobResponse
+   */
+  async deleteLifecycleRetrieveJobWithOptions(request: $_model.DeleteLifecycleRetrieveJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteLifecycleRetrieveJobResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.fileSystemId)) {
+      query["FileSystemId"] = request.fileSystemId;
+    }
+
+    if (!$dara.isNull(request.jobId)) {
+      query["JobId"] = request.jobId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteLifecycleRetrieveJob",
+      version: "2017-06-26",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteLifecycleRetrieveJobResponse>(await this.callApi(params, req, runtime), new $_model.DeleteLifecycleRetrieveJobResponse({}));
+  }
+
+  /**
+   * Deletes a data retrieval task.
+   * 
+   * @param request - DeleteLifecycleRetrieveJobRequest
+   * @returns DeleteLifecycleRetrieveJobResponse
+   */
+  async deleteLifecycleRetrieveJob(request: $_model.DeleteLifecycleRetrieveJobRequest): Promise<$_model.DeleteLifecycleRetrieveJobResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteLifecycleRetrieveJobWithOptions(request, runtime);
   }
 
   /**
@@ -7118,7 +7164,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of created data retrieval tasks.
+   * Queries a list of created data retrieval tasks.
    * 
    * @remarks
    * Only General-purpose NAS file systems support this feature.
@@ -7168,7 +7214,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of created data retrieval tasks.
+   * Queries a list of created data retrieval tasks.
    * 
    * @remarks
    * Only General-purpose NAS file systems support this feature.
@@ -9297,7 +9343,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the specified resource tags.
+   * Deletes the tags of a specified resource.
    * 
    * @param request - UntagResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9340,7 +9386,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the specified resource tags.
+   * Deletes the tags of a specified resource.
    * 
    * @param request - UntagResourcesRequest
    * @returns UntagResourcesResponse
