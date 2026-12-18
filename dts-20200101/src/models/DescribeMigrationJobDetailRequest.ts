@@ -7,8 +7,8 @@ export class DescribeMigrationJobDetailRequestMigrationMode extends $dara.Model 
    * @remarks
    * Specifies whether to query the details of full data migration. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * > Default value: **false**.
    * 
    * @example
@@ -19,8 +19,8 @@ export class DescribeMigrationJobDetailRequestMigrationMode extends $dara.Model 
    * @remarks
    * Specifies whether to query the details of incremental data migration. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * > Default value: **false**.
    * 
    * @example
@@ -31,8 +31,8 @@ export class DescribeMigrationJobDetailRequestMigrationMode extends $dara.Model 
    * @remarks
    * Specifies whether to query the details of schema migration. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * > Default value: **false**.
    * 
    * @example
@@ -68,7 +68,7 @@ export class DescribeMigrationJobDetailRequest extends $dara.Model {
   migrationMode?: DescribeMigrationJobDetailRequestMigrationMode;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.
+   * The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
    * 
    * @example
    * 12323344****
@@ -76,7 +76,7 @@ export class DescribeMigrationJobDetailRequest extends $dara.Model {
   accountId?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken** parameter can only contain ASCII characters and cannot exceed 64 characters in length.
+   * Ensures the idempotence of the request. You can generate the value from your client to ensure that the value is unique across different requests. The **ClientToken** parameter supports only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * 0c593ea1-3bea-11e9-b96b-88e9fe63****
@@ -84,7 +84,7 @@ export class DescribeMigrationJobDetailRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query the instance ID.
+   * Instance ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query instance ID.
    * 
    * This parameter is required.
    * 

@@ -19,8 +19,31 @@ export class PreCheckCreateGadOrderRequest extends $dara.Model {
    * demo1
    */
   masterDatabaseName?: string;
+  /**
+   * @remarks
+   * The architecture type of the primary database. Valid values:
+   * - 1: replica set
+   * - 2: sharded cluster
+   * 
+   * @example
+   * 1
+   */
   masterEngineArchType?: string;
+  /**
+   * @remarks
+   * The shard account of the primary database.
+   * 
+   * @example
+   * dts_shard_user
+   */
   masterShardAccountName?: string;
+  /**
+   * @remarks
+   * The password of the shard account for the primary database.
+   * 
+   * @example
+   * DtsShard****2026
+   */
   masterShardAccountPassword?: string;
   ownerId?: string;
   /**
@@ -33,7 +56,7 @@ export class PreCheckCreateGadOrderRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-acfntftbiobqyky

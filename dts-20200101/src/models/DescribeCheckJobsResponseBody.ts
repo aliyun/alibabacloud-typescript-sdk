@@ -6,9 +6,8 @@ export class DescribeCheckJobsResponseBodyCheckJobs extends $dara.Model {
   /**
    * @remarks
    * The billing method. Valid values:
-   * 
-   * - **POSTPAY**: pay-as-you-go.
-   * - **PREPAY**: subscription.
+   * - **POSTPAY**: pay-as-you-go
+   * - **PREPAY**: subscription
    * 
    * @example
    * POSTPAY
@@ -26,8 +25,8 @@ export class DescribeCheckJobsResponseBodyCheckJobs extends $dara.Model {
    * @remarks
    * The data validation method. Valid values:
    * 
-   * - **1**: Full data validation.
-   * - **2**: Incremental data validation.
+   * - **1**: full validation
+   * - **2**: incremental validation
    * 
    * @example
    * 1
@@ -51,7 +50,7 @@ export class DescribeCheckJobsResponseBodyCheckJobs extends $dara.Model {
   diffSum?: number;
   /**
    * @remarks
-   * The ID of the data migration, synchronization, or change tracking instance.
+   * The ID of the migration, synchronization, or change tracking instance.
    * 
    * @example
    * dtsz8tc99sy2158b36
@@ -59,7 +58,7 @@ export class DescribeCheckJobsResponseBodyCheckJobs extends $dara.Model {
   dtsInstanceID?: string;
   /**
    * @remarks
-   * The ID of the data migration, synchronization, or change tracking task.
+   * The ID of the migration, synchronization, or change tracking task.
    * 
    * @example
    * n08o6si4q338b1x
@@ -84,7 +83,7 @@ export class DescribeCheckJobsResponseBodyCheckJobs extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The instance specifications.
+   * The instance type.
    * 
    * @example
    * SMALL
@@ -100,7 +99,7 @@ export class DescribeCheckJobsResponseBodyCheckJobs extends $dara.Model {
   jobName?: string;
   /**
    * @remarks
-   * The ID of the task.
+   * The ID of the task step.
    * 
    * @example
    * as0e1ks426bq3z0
@@ -108,10 +107,10 @@ export class DescribeCheckJobsResponseBodyCheckJobs extends $dara.Model {
   jobStepId?: string;
   /**
    * @remarks
-   * This parameter will be deprecated.
+   * This parameter will be deprecated soon.
    * 
    * @example
-   * ****
+   * migrate
    */
   parentJobType?: string;
   /**
@@ -125,9 +124,8 @@ export class DescribeCheckJobsResponseBodyCheckJobs extends $dara.Model {
   /**
    * @remarks
    * The verification result. Valid values:
-   * 
-   * - **0**: Passed.
-   * - **1**: Failed.
+   * - **0**: The verification passed.
+   * - **1**: The verification failed.
    * 
    * @example
    * 0
@@ -195,12 +193,12 @@ export class DescribeCheckJobsResponseBodyCheckJobs extends $dara.Model {
 export class DescribeCheckJobsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the verification tasks.
+   * The verification task information.
    */
   checkJobs?: DescribeCheckJobsResponseBodyCheckJobs[];
   /**
    * @remarks
-   * The dynamic error code. This parameter will be deprecated.
+   * The dynamic error code. This parameter will be deprecated soon.
    * 
    * @example
    * 403
@@ -208,7 +206,7 @@ export class DescribeCheckJobsResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace **%s** in the error message of the **ErrMessage** parameter. > If **ErrMessage** returns **The value of input parameter %s is not valid** and **DynamicMessage** returns **[1,2,3]**, it indicates that the **DtsJobId** request parameter is invalid.
+   * The dynamic error message, which is used to replace **%s** in the error message of the **ErrMessage** parameter. > If **ErrMessage** returns **thevalueofinputparameter%sisnotvalid** and **DynamicMessage** returns **[1,2,3]**, it indicates that the **DtsJobId** request parameter is invalid.
    * 
    * @example
    * present environment is not support,so skip.

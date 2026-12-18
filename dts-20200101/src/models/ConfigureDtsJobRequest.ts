@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ConfigureDtsJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The start offset for incremental data migration or the synchronization checkpoint, in UNIX timestamp format. Unit: seconds.
+   * The start offset for incremental data migration or the synchronization checkpoint. The value is a UNIX timestamp in seconds.
    * 
-   * > If you specify the **Checkpoint** parameter, you must ensure that no other running DTS instances use the same source database as the destination DTS instance.
+   * > If you specify the **Checkpoint** parameter, make sure that no other running DTS instances use the same source database as the target DTS instance.
    * 
    * @example
    * 1610540493
@@ -15,7 +15,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   checkpoint?: string;
   /**
    * @remarks
-   * The parameters for the data validation task, in JSON character string format, such as parameter limits and alert configuration. For more information, see [DataCheckConfigure metric description](https://help.aliyun.com/document_detail/459023.html).
+   * The parameters for the data validation node, in JSON character string format, such as parameter limits and alert configuration. For more information, see [DataCheckConfigure metric description](https://help.aliyun.com/document_detail/459023.html).
    * 
    * @example
    * {"fullCheckModel":1,"fullCheckRatio":20,"checkMaximumHourEnable":1,"checkMaximumHour":1,"fullCheckErrorNotice":true,"fullCheckValidFailNotice":true,"fullCheckNoticeValue":8,"incrementalCheckErrorNotice":true,"incrementalCheckValidFailNotice":true,"incrementalCheckValidFailNoticeTimes":2,"incrementalCheckValidFailNoticePeriod":1,"incrementalCheckValidFailNoticeValue":1,"incrementalCheckDelayNotice":true,"incrementalCheckDelayNoticeTimes":2,"incrementalCheckDelayNoticePeriod":1,"incrementalCheckDelayNoticeValue":60,"fullDataCheck":true,"incrementalDataCheck":true,"dataCheckNoticePhone":"13126800****","dataCheckDbList":{"dts":{"name":"dts","all":true}}}
@@ -53,11 +53,11 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   dataSynchronization?: boolean;
   /**
    * @remarks
-   * The objects to be migrated or synchronized, in JSON format. For more information, see [Object definitions for migration, synchronization, and change tracking](https://help.aliyun.com/document_detail/209545.html).
+   * The objects to be migrated or synchronized, in JSON format. For more information, see [Objects for migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
    * 
    * - The DbList parameter supports up to 1 MB of data.
-   * - If DbList contains filter conditions, the total length of DbList including the filter conditions can be up to 1 MB.
-   * - For distributed tasks such as migration or synchronization tasks where the source is PolarDB-X 1.0, DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports up to 1 MB of data.
+   * - If DbList contains filter conditions, the total length of DbList, including the filter conditions, cannot exceed 1 MB.
+   * - For distributed tasks, such as migration or synchronization tasks where the source is PolarDB-X 1.0, DbList is split based on physical table shards to generate multiple subtasks. The DbList for each subtask supports up to 1 MB of data.
    * 
    * @example
    * {"dtstest":{"name":"dtstest","all":true}}
@@ -65,9 +65,9 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   dbList?: string;
   /**
    * @remarks
-   * The ID of the dedicated DTS cluster.
+   * The ID of the DTS dedicated cluster.
    * 
-   * > When the ID of a dedicated cluster is specified, the task is scheduled to the corresponding cluster.
+   * > When you specify the ID of a dedicated cluster, the task is scheduled to the corresponding cluster.
    * 
    * @example
    * dtscluster_atyl3b5214uk***
@@ -88,7 +88,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * @remarks
    * The mobile phone numbers of the contacts to receive latency alerts. Separate multiple mobile phone numbers with commas (,).
    * > - This parameter is supported only on the China site and supports only mobile phone numbers in the Chinese mainland. You can specify up to 10 mobile phone numbers.
-   * - The international site does not support mobile phone alerts. You can only [set alert rules for DTS tasks through CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+   * - The international site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks through CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
    * 
    * @example
    * 1361234****,1371234****
@@ -96,7 +96,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   delayPhone?: string;
   /**
    * @remarks
-   * The threshold for triggering latency alerts. Unit: seconds. The value must be an integer. You can set the threshold based on your business requirements. We recommend that you set the threshold to more than 10 seconds to avoid latency fluctuations caused by network or database loads.
+   * The threshold for triggering a latency alert, in seconds. The value must be an integer. Set the threshold based on your business requirements. We recommend that you set the threshold to 10 seconds or more to avoid latency fluctuations caused by network or database loads.
    * > This parameter is required when **DelayNotice** is set to **true**.
    * 
    * @example
@@ -110,7 +110,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/ca-cert.pem
    */
   destCaCertificateOssUrl?: string;
   /**
@@ -120,7 +120,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * DtsCert****2026
    */
   destCaCertificatePassword?: string;
   /**
@@ -130,7 +130,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-cert.pem
    */
   destClientCertOssUrl?: string;
   /**
@@ -140,7 +140,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-key.pem
    */
   destClientKeyOssUrl?: string;
   /**
@@ -150,7 +150,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * DtsCert****2026
    */
   destClientPassword?: string;
   /**
@@ -158,7 +158,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * The primary vSwitch at the destination end of the VPC NAT gateway.
    * 
    * @example
-   * ****
+   * vsw-example1234567890
    */
   destPrimaryVswId?: string;
   /**
@@ -166,14 +166,14 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * The secondary vSwitch at the destination end of the VPC NAT gateway.
    * 
    * @example
-   * ****
+   * vsw-example1234567890
    */
   destSecondaryVswId?: string;
   /**
    * @remarks
    * The name of the database to which the migration objects belong in the destination instance.
    * > - This parameter is available and required only when the destination instance or the database engine of the destination instance is PolarDB for PostgreSQL (Compatible with Oracle), AnalyticDB for PostgreSQL, PostgreSQL, MaxCompute, or MongoDB.
-   * - If the destination database is MaxCompute, you must specify the name of the MaxCompute project.
+   * - If the destination database is MaxCompute, specify the name of the MaxCompute project.
    * 
    * @example
    * dtstestdata
@@ -181,33 +181,33 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   destinationEndpointDataBaseName?: string;
   /**
    * @remarks
-   * The database type of the destination instance. Valid values:
-   * - **MYSQL**: MySQL database, including ApsaraDB RDS for MySQL and self-managed MySQL.
+   * The database engine of the destination instance. Valid values:
+   * - **MYSQL**: MySQL, including ApsaraDB RDS for MySQL and self-managed MySQL databases.
    * - **MARIADB**: ApsaraDB RDS for MariaDB.
    * - **PolarDB**: PolarDB for MySQL.
    * - **POLARDB_O**: PolarDB for PostgreSQL (Compatible with Oracle).
    * - **POLARDBX10**: PolarDB-X 1.0 (formerly DRDS).
    * - **POLARDBX20**: cloud-native distributed database PolarDB-X 2.0.
-   * - **ORACLE**: Self-managed Oracle database.
-   * - **PostgreSQL**: PostgreSQL database, including ApsaraDB RDS for PostgreSQL and self-managed PostgreSQL.
-   * - **MSSQL**: SQL Server database, including ApsaraDB RDS for SQL Server and self-managed SQL Server.
+   * - **ORACLE**: A self-managed Oracle database.
+   * - **PostgreSQL**: PostgreSQL, including ApsaraDB RDS for PostgreSQL and self-managed PostgreSQL databases.
+   * - **MSSQL**: SQL Server, including ApsaraDB RDS for SQL Server and self-managed SQL Server databases.
    * - **ADS**: AnalyticDB for MySQL V2.0.
    * - **ADB30**: AnalyticDB for MySQL V3.0.
-   * - **MONGODB**: MongoDB database, including self-managed MongoDB and ApsaraDB for MongoDB.
-   * - **ROCKETMQ**: MSMQ RocketMQ.
+   * - **MONGODB**: MongoDB, including self-managed MongoDB databases and ApsaraDB for MongoDB.
+   * - **ROCKETMQ**: Cloud MSMQ RocketMQ.
    * - **GREENPLUM**: AnalyticDB for PostgreSQL.
-   * - **KAFKA**: Kafka database, including MSMQ for Kafka and self-managed Kafka.
+   * - **KAFKA**: Kafka, including Message Queue for Apache Kafka and self-managed Kafka clusters.
    * - **DATAHUB**: DataHub.
-   * - **DB2**: Self-managed Db2 for LUW database.
-   * - **AS400**: Self-managed Db2 for i database.
+   * - **DB2**: A self-managed Db2 for LUW database.
+   * - **AS400**: A self-managed Db2 for i database.
    * - **ODPS**: MaxCompute.
    * - **Tablestore**: Tablestore.
    * - **ELK**: Alibaba Cloud retrieve and analysis service Elasticsearch.
-   * - **REDIS**: Redis database, including self-managed Redis and Tair (Redis OSS-Compatible).
+   * - **REDIS**: Redis, including self-managed Redis databases and Tair (Redis OSS-compatible).
    * - **LINDORM**: cloud-native multi-model database Lindorm.
    * 
    * > - Default value: **MYSQL**.
-   * - If the database type of the destination instance is set to **KAFKA**, **MONGODB**, or **PolarDB**, you must also specify some information in the reserved parameter Reserve. For more information about the configuration method, see [Reserve metric description](https://help.aliyun.com/document_detail/273111.html).
+   * - If the database engine of the destination instance is **KAFKA**, **MONGODB**, or **PolarDB**, you must also specify some information in the reserved parameter Reserve. For more information, see [Reserve metric description](https://help.aliyun.com/document_detail/273111.html).
    * 
    * @example
    * MYSQL
@@ -219,7 +219,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This parameter is available and required only when **DestinationEndpointInstanceType** is set to **OTHER**, **EXPRESS**, **DG**, or **CEN**.
    * 
    * @example
-   * ``172.16.**.**``*
+   * `172.16.**.**`*
    */
   destinationEndpointIP?: string;
   /**
@@ -234,7 +234,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * - If **DestinationEndpointInstanceType** is set to **DG**, specify the instance ID of the database gateway.
    * - If **DestinationEndpointInstanceType** is set to **EXPRESS** or **CEN**, specify the instance ID of the VPC that is connected to the source database.
    * 
-   * > If the value is **CEN**, you must also specify the instance ID of the CEN instance in the reserved parameter Reserve. For more information about the configuration method, see [Reserve metric description](https://help.aliyun.com/document_detail/273111.html).
+   * > If the value is **CEN**, you must also specify the instance ID of the CEN instance in the reserved parameter Reserve. For more information, see [Reserve metric description](https://help.aliyun.com/document_detail/273111.html).
    * 
    * @example
    * vpc-bp1opxu1zkhn00gzv****
@@ -244,33 +244,33 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * @remarks
    * The target instance type. Valid values:
    * 
-   * **Alibaba Cloud databases**
+   * **ApsaraDB databases**
    * - **RDS**: ApsaraDB RDS for MySQL, ApsaraDB RDS for SQL Server, ApsaraDB RDS for PostgreSQL, or ApsaraDB RDS for MariaDB.
    * - **PolarDB**: PolarDB for MySQL.
    * - **DISTRIBUTED_POLARDBX10**: PolarDB-X 1.0 (formerly DRDS).
    * - **POLARDBX20**: PolarDB-X 2.0.
-   * - **REDIS**: Tair (Redis OSS-Compatible).
+   * - **REDIS**: Tair (Redis OSS-compatible).
    * - **ADS**: AnalyticDB for MySQL V2.0 or V3.0.
    * - **MONGODB**: ApsaraDB for MongoDB.
-   * - **ROCKETMQ**: ApsaraDB for RocketMQ.
+   * - **ROCKETMQ**: Cloud MSMQ RocketMQ.
    * - **GREENPLUM**: AnalyticDB for PostgreSQL.
-   * - **DATAHUB**: DataHub, the Alibaba Cloud streaming data processing platform.
+   * - **DATAHUB**: Alibaba Cloud streaming data processing platform DataHub.
    * - **ELK**: Alibaba Cloud retrieve and analysis service Elasticsearch.
    * - **Tablestore**: Tablestore.
    * - **ODPS**: MaxCompute.
    * - **LINDORM**: cloud-native multi-model database Lindorm.
    * 
    * **Self-managed databases**
-   * - **OTHER**: Self-managed database with a public IP address.
-   * - **ECS**: Self-managed database hosted on ECS.
-   * - **EXPRESS**: Self-managed database connected over Express Connect.
-   * - **CEN**: Self-managed database connected over CEN.
-   * - **DG**: Self-managed database connected over Database Gateway.
+   * - **OTHER**: A self-managed database with a public IP address.
+   * - **ECS**: A self-managed database hosted on an ECS instance.
+   * - **EXPRESS**: A self-managed database connected over an Express Connect circuit.
+   * - **CEN**: A self-managed database connected over a CEN instance.
+   * - **DG**: A self-managed database connected over a database gateway.
    * 
-   * > - If the destination instance is a PolarDB for PostgreSQL (Compatible with Oracle) cluster, you must set this parameter to **OTHER** or **EXPRESS** to treat it as a self-managed database and connect it over a public IP address or Express Connect.
-   * - If the destination instance is MSMQ for Kafka, you must set this parameter to **ECS** or **EXPRESS** to treat it as a self-managed database and connect it over ECS or Express Connect.
+   * > - If the destination instance is a PolarDB for PostgreSQL (Compatible with Oracle) cluster, you must set this parameter to **OTHER** or **EXPRESS** to treat it as a self-managed database and connect it over a public IP address or an Express Connect circuit.
+   * - If the destination instance is Message Queue for Apache Kafka, you must set this parameter to **ECS** or **EXPRESS** to treat it as a self-managed database and connect it over an ECS instance or an Express Connect circuit.
    * - For more information about the supported source and destination databases, see <props="china">[Supported databases](https://help.aliyun.com/document_detail/131497.html)<props="intl">[Supported source and destination databases](https://help.aliyun.com/document_detail/176064.html).
-   * - If the destination instance is a self-managed database, you must execute the corresponding preparations. For more information, see [Preparations overview](https://help.aliyun.com/document_detail/146958.html).
+   * - If the destination instance is a self-managed database, you must also execute the corresponding preparations. For more information, see [Preparations overview](https://help.aliyun.com/document_detail/146958.html).
    * 
    * This parameter is required.
    * 
@@ -281,7 +281,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   /**
    * @remarks
    * The SID of the Oracle database.
-   * > This parameter is available and required only when **DestinationEndpointEngineName** is set to **Oracle** and the **Oracle** database is a non-RAC instance.
+   * > This parameter is available and required only when **DestinationEndpointEngineName** is set to **Oracle** and the Oracle database is a non-RAC instance.
    * 
    * @example
    * testsid
@@ -291,7 +291,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * @remarks
    * The Alibaba Cloud account ID to which the destination ApsaraDB RDS for MySQL instance belongs.
    * > - This parameter can be configured only when the destination instance is ApsaraDB RDS for MySQL.
-   * - Specifying this parameter indicates that you execute cross-Alibaba Cloud account data migration or synchronization. You must also specify the **DestinationEndpointRole** parameter.
+   * - Specifying this parameter indicates that you want to execute data migration or synchronization across Alibaba Cloud accounts. You must also specify the **DestinationEndpointRole** parameter.
    * 
    * @example
    * 140692647406****
@@ -299,8 +299,8 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   destinationEndpointOwnerID?: string;
   /**
    * @remarks
-   * The password of the database account of the destination database.
-   * > If the destination database is MaxCompute, you must specify the AccessKey secret of the Alibaba Cloud account. For more information about how to obtain an AccessKey secret, see [Create an AccessKey pair](https://help.aliyun.com/document_detail/116401.html).
+   * The password of the database account for the destination database.
+   * > If the destination database is MaxCompute, specify the AccessKey secret of your Alibaba Cloud account. For more information, see [Create an AccessKey pair](https://help.aliyun.com/document_detail/116401.html).
    * 
    * @example
    * Test123456
@@ -309,7 +309,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   /**
    * @remarks
    * The database service port of the destination instance.
-   * > This parameter is available and required only when the destination instance is a self-managed database.
+   * > This parameter is active and required only when the destination instance is a self-managed database.
    * 
    * @example
    * 3306
@@ -326,8 +326,8 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   destinationEndpointRegion?: string;
   /**
    * @remarks
-   * The name of the role configured for the Alibaba Cloud account to which the destination instance belongs.
-   * > This parameter is required when you migrate or synchronize data across Alibaba Cloud accounts. For more information about the permissions required for the role and the authorization method, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
+   * The name of the RAM role configured for the Alibaba Cloud account to which the destination instance belongs.
+   * > This parameter is required when you migrate or synchronize data across Alibaba Cloud accounts. For more information about the required permissions and authorization method for this role, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
    * 
    * @example
    * ram-for-dts
@@ -337,8 +337,8 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * @remarks
    * The database account of the destination database.
    * > - In most cases, you must specify the database account of the destination database.
-   * - The permissions required for migrating or synchronizing data vary based on the database. For more information about the permission requirements, see [Prepare database accounts for data migration](https://help.aliyun.com/document_detail/175878.html) and [Prepare database accounts for data synchronization](https://help.aliyun.com/document_detail/213152.html).
-   * - If the destination database is MaxCompute, you must specify the AccessKey ID of the Alibaba Cloud account. For more information about how to obtain an AccessKey ID, see [Create an AccessKey pair](https://help.aliyun.com/document_detail/116401.html).
+   * - The permissions required for migrating or synchronizing data vary based on the database engine. For more information, see [Prepare database accounts for data migration](https://help.aliyun.com/document_detail/175878.html) and [Prepare database accounts for data synchronization](https://help.aliyun.com/document_detail/213152.html).
+   * - If the destination database is MaxCompute, specify the AccessKey ID of your Alibaba Cloud account. For more information, see [Create an AccessKey pair](https://help.aliyun.com/document_detail/116401.html).
    * 
    * @example
    * dtstest
@@ -368,7 +368,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   dtsBisLabel?: string;
   /**
    * @remarks
-   * The ID of the data migration or synchronization instance.
+   * The ID of the migration or synchronization instance.
    * > You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the instance ID.
    * 
    * @example
@@ -377,7 +377,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   dtsInstanceId?: string;
   /**
    * @remarks
-   * The ID of the data migration or synchronization task.
+   * The ID of the migration or synchronization task.
    * > You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the task ID.
    * 
    * @example
@@ -409,7 +409,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * @remarks
    * The mobile phone numbers of the contacts to receive exception alerts. Separate multiple mobile phone numbers with commas (,).
    * > - This parameter is supported only on the China site and supports only mobile phone numbers in the Chinese mainland. You can specify up to 10 mobile phone numbers.
-   * - The international site does not support mobile phone alerts. You can only [set alert rules for DTS tasks through CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+   * - The international site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks through CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
    * 
    * @example
    * 1361234****,1371234****
@@ -427,9 +427,9 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * @remarks
    * The node type. Valid values:
    * 
-   * - **MIGRATION**: data migration.
-   * - **SYNC**: data synchronization.
-   * - **CHECK**: data validation (purchased separately).
+   * - **MIGRATION**: Data migration.
+   * - **SYNC**: Data synchronization.
+   * - **CHECK**: Data validation (purchased separately).
    * 
    * > - If the value is **MIGRATION** or **SYNC**, you can also configure a data validation node in the migration or synchronization instance.
    * - To configure a data validation node, you must also configure the **DataCheckConfigure** parameter.
@@ -471,7 +471,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The reserved parameter of DTS, in JSON character string format. You can specify this parameter to supplement the information about the source and destination databases, such as the data storage format of the destination Kafka database, the instance ID of the CEN instance, and the ETL feature configuration. For more information, see [Reserve metric description](https://help.aliyun.com/document_detail/273111.html).
+   * The reserved parameter of DTS, in JSON character string format. You can use this parameter to supplement the source and destination database information, such as the data storage format of the destination Kafka database, the instance ID of the CEN instance, and configure the ETL feature. For more information, see [Reserve metric description](https://help.aliyun.com/document_detail/273111.html).
    * 
    * @example
    * {      "srcInstanceId": "cen-9kqshqum*******"  }
@@ -496,30 +496,30 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   sourceEndpointDatabaseName?: string;
   /**
    * @remarks
-   * The database type of the source instance. Valid values:
-   * - **MYSQL**: MySQL database, including ApsaraDB RDS for MySQL and self-managed MySQL.
+   * The database engine of the source instance. Valid values:
+   * - **MYSQL**: MySQL, including ApsaraDB RDS for MySQL and self-managed MySQL databases.
    * - **MARIADB**: ApsaraDB RDS for MariaDB.
    * - **PolarDB**: PolarDB for MySQL.
    * - **POLARDB_O**: PolarDB for PostgreSQL (Compatible with Oracle).
    * - **POLARDBX10**: PolarDB-X 1.0 (formerly DRDS).
    * - **POLARDBX20**: cloud-native distributed database PolarDB-X 2.0.
    * - **ADB30**: AnalyticDB for MySQL V3.0.
-   * - **ORACLE**: Self-managed Oracle database.
-   * - **POSTGRESQL**: PostgreSQL database, including ApsaraDB RDS for PostgreSQL and self-managed PostgreSQL.
-   * - **MSSQL**: SQL Server database, including ApsaraDB RDS for SQL Server and self-managed SQL Server.
-   * - **MONGODB**: MongoDB database, including self-managed MongoDB and ApsaraDB for MongoDB.
-   * - **DB2**: Self-managed Db2 for LUW database.
-   * - **AS400**: Self-managed Db2 for i database.
-   * - **DMSPOLARDB**: DMS logical database.
-   * - **HBASE**: Self-managed HBase database.
-   * - **TERADATA**: Teradata database.
-   * - **TiDB**: TiDB database.
-   * - **REDIS**: Redis database, including self-managed Redis and Tair (Redis OSS-Compatible).
+   * - **ORACLE**: A self-managed Oracle database.
+   * - **POSTGRESQL**: PostgreSQL, including ApsaraDB RDS for PostgreSQL and self-managed PostgreSQL databases.
+   * - **MSSQL**: SQL Server, including ApsaraDB RDS for SQL Server and self-managed SQL Server databases.
+   * - **MONGODB**: MongoDB, including self-managed MongoDB databases and ApsaraDB for MongoDB.
+   * - **DB2**: A self-managed Db2 for LUW database.
+   * - **AS400**: A self-managed Db2 for i database.
+   * - **DMSPOLARDB**: A DMS logical database.
+   * - **HBASE**: A self-managed HBase database.
+   * - **TERADATA**: A Teradata database.
+   * - **TiDB**: A TiDB database.
+   * - **REDIS**: Redis, including self-managed Redis databases and Tair (Redis OSS-compatible).
    * - **LINDORM**: cloud-native multi-model database Lindorm.
    * 
    * 
    * > - Default value: **MYSQL**.
-   * - If the database type of the source instance is set to **MONGODB**, you must also specify some information in the reserved parameter Reserve. For more information about the configuration method, see [Reserve metric description](https://help.aliyun.com/document_detail/273111.html).
+   * - If the database engine of the source instance is **MONGODB**, you must also specify some information in the reserved parameter Reserve. For more information, see [Reserve metric description](https://help.aliyun.com/document_detail/273111.html).
    * 
    * @example
    * MYSQL
@@ -531,7 +531,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This parameter is available and required only when **SourceEndpointInstanceType** is set to **OTHER**, **EXPRESS**, **DG**, or **CEN**.
    * 
    * @example
-   * ``172.16.**.**``*
+   * `172.16.**.**`*
    */
   sourceEndpointIP?: string;
   /**
@@ -561,7 +561,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * - **RDS**: ApsaraDB RDS for MySQL, ApsaraDB RDS for SQL Server, ApsaraDB RDS for PostgreSQL, or ApsaraDB RDS for MariaDB.
    * - **PolarDB**: PolarDB for MySQL.
    * - **ADS**: AnalyticDB for MySQL.
-   * - **REDIS**: Tair (Redis® OSS-Compatible).
+   * - **REDIS**: Tair (Redis OSS-compatible).
    * - **DISTRIBUTED_POLARDBX10**: PolarDB-X 1.0 (formerly DRDS).
    * - **POLARDBX20**: PolarDB-X 2.0.
    * - **MONGODB**: ApsaraDB for MongoDB.
@@ -576,7 +576,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * - **DG**: A self-managed database connected over a database gateway.
    * 
    * 
-   * > - If the source instance is a PolarDB for PostgreSQL (Oracle-Compatible) cluster, set this parameter to **OTHER** or **EXPRESS**. The cluster is treated as a self-managed database and is connected by using a public IP address or an Express Connect circuit.
+   * > - If the source instance is a PolarDB for PostgreSQL (Compatible with Oracle) cluster, you must set this parameter to **OTHER** or **EXPRESS** to treat it as a self-managed database and connect it over a public IP address or an Express Connect circuit.
    * - For more information about the supported source and destination databases, see [Supported databases](https://help.aliyun.com/document_detail/131497.html).
    * - If the source instance is a self-managed database, you must also complete the corresponding preparations. For more information, see [Preparations overview](https://help.aliyun.com/document_detail/130607.html).
    * 
@@ -589,7 +589,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   /**
    * @remarks
    * The system ID (SID) of the Oracle database.
-   * > This parameter is available and required only when **SourceEndpointEngineName** is set to **Oracle** and the **Oracle** database is a non-RAC instance.
+   * > This parameter is available and required only when **SourceEndpointEngineName** is set to **Oracle** and the Oracle database is a non-RAC instance.
    * 
    * @example
    * testsid
@@ -598,7 +598,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   /**
    * @remarks
    * The Alibaba Cloud account ID to which the source instance belongs.
-   * > Specifying this parameter indicates that you execute cross-Alibaba Cloud account data migration or synchronization. You must also specify the **SourceEndpointRole** parameter.
+   * > Specifying this parameter indicates that you want to execute data migration or synchronization across Alibaba Cloud accounts. You must also specify the **SourceEndpointRole** parameter.
    * 
    * @example
    * 140692647406****
@@ -606,7 +606,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   sourceEndpointOwnerID?: string;
   /**
    * @remarks
-   * The password of the database account of the source database.
+   * The password of the database account for the source database.
    * 
    * @example
    * Test123456
@@ -615,7 +615,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   /**
    * @remarks
    * The database service port of the source instance.
-   * > This parameter is available and required only when the source instance is a self-managed database.
+   * > This parameter is active and required only when the source instance is a self-managed database.
    * 
    * @example
    * 3306
@@ -632,8 +632,8 @@ export class ConfigureDtsJobRequest extends $dara.Model {
   sourceEndpointRegion?: string;
   /**
    * @remarks
-   * The name of the role configured for the Alibaba Cloud account to which the source instance belongs.
-   * > This parameter is required when you migrate or synchronize data across Alibaba Cloud accounts. For more information about the permissions required for the role and the authorization method, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
+   * The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
+   * > This parameter is required when you migrate or synchronize data across Alibaba Cloud accounts. For more information about the required permissions and authorization method for this role, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
    * 
    * @example
    * ram-for-dts
@@ -643,7 +643,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * @remarks
    * The database account of the source database.
    * > - In most cases, you must specify the database account of the source database.
-   * - The permissions required for migrating or synchronizing data vary based on the database. For more information about the permission requirements, see [Prepare database accounts for data migration](https://help.aliyun.com/document_detail/175878.html) and [Prepare database accounts for data synchronization](https://help.aliyun.com/document_detail/213152.html).
+   * - The permissions required for migrating or synchronizing data vary based on the database engine. For more information, see [Prepare database accounts for data migration](https://help.aliyun.com/document_detail/175878.html) and [Prepare database accounts for data synchronization](https://help.aliyun.com/document_detail/213152.html).
    * 
    * @example
    * dtstest
@@ -664,7 +664,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/ca-cert.pem
    */
   srcCaCertificateOssUrl?: string;
   /**
@@ -674,7 +674,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * DtsCert****2026
    */
   srcCaCertificatePassword?: string;
   /**
@@ -684,7 +684,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-cert.pem
    */
   srcClientCertOssUrl?: string;
   /**
@@ -694,7 +694,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-key.pem
    */
   srcClientKeyOssUrl?: string;
   /**
@@ -704,7 +704,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * DtsCert****2026
    */
   srcClientPassword?: string;
   /**
@@ -712,7 +712,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * The primary vSwitch at the source end of the VPC NAT gateway.
    * 
    * @example
-   * ****
+   * vsw-example1234567890
    */
   srcPrimaryVswId?: string;
   /**
@@ -720,7 +720,7 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * The secondary vSwitch at the source end of the VPC NAT gateway.
    * 
    * @example
-   * ****
+   * vsw-example1234567890
    */
   srcSecondaryVswId?: string;
   /**
@@ -742,11 +742,11 @@ export class ConfigureDtsJobRequest extends $dara.Model {
    * @remarks
    * The synchronization direction. Valid values:
    * 
-   * - **Forward**: Forward.
-   * - **Reverse**: Reverse.
+   * - **Forward**: Forward synchronization.
+   * - **Reverse**: Reverse synchronization.
    * 
    * > - Default value: **Forward**.
-   * - This parameter takes effect only when the synchronization topology of the synchronization task is two-way and this parameter is set to **Reverse**.
+   * - This parameter takes effect only when the synchronization topology of the synchronization task is two-way and the value is set to **Reverse**.
    * 
    * @example
    * Forward

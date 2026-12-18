@@ -17,7 +17,7 @@ export class DescribeSubscriptionMetaResponseBodySubscriptionMetaList extends $d
    * The change tracking objects of the subtask. For more information, see [Objects for data migration, synchronization, and change tracking](https://help.aliyun.com/document_detail/209545.html).
    * 
    * @example
-   * {\\"dtstestdata\\":{\\"name\\":\\"dtstestdata\\",\\"all\\":false,\\"Table\\":{\\"order\\":{\\"name\\":\\"order\\",\\"all\\":true}}}}
+   * {\"dtstestdata\":{\"name\":\"dtstestdata\",\"all\":false,\"Table\":{\"order\":{\"name\":\"order\",\"all\":true}}}}
    */
   DBList?: string;
   /**

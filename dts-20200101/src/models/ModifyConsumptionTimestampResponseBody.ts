@@ -21,7 +21,7 @@ export class ModifyConsumptionTimestampResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * ABBACEFC-CBA9-4F80-A337-42F202F5****

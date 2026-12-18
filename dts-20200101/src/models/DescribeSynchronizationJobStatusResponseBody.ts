@@ -288,7 +288,7 @@ export class DescribeSynchronizationJobStatusResponseBodyPrecheckStatusDetail ex
    * > This parameter is returned only when the **CheckStatus** parameter is set to **Failed**.
    * 
    * @example
-   * Original error: Access denied for user \\"dtstest\\"@\\"100.104.***.**\\" (using password: YES)
+   * Original error: Access denied for user \"dtstest\"@\"100.104.***.**\" (using password: YES)
    */
   errorMessage?: string;
   /**
@@ -725,7 +725,7 @@ export class DescribeSynchronizationJobStatusResponseBody extends $dara.Model {
    * The error message returned when data synchronization fails.
    * 
    * @example
-   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
    */
   errorMessage?: string;
   /**

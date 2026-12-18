@@ -15,9 +15,9 @@ export class DescribeCheckJobsRequest extends $dara.Model {
    * @remarks
    * The data validation method. Valid values:
    * 
-   * - **1**: Full data validation.
-   * - **2**: Incremental data validation.
-   * - **3**: All.
+   * - **1**: full validation
+   * - **2**: incremental validation
+   * - **3**: all
    * 
    * @example
    * 1
@@ -25,7 +25,7 @@ export class DescribeCheckJobsRequest extends $dara.Model {
   checkType?: number;
   /**
    * @remarks
-   * The ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query the instance ID.
+   * The ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query the ID.
    * 
    * @example
    * dtsz9p104ib23e972e

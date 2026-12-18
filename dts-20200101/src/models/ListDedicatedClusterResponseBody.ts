@@ -112,7 +112,7 @@ export class ListDedicatedClusterResponseBody extends $dara.Model {
   dedicatedClusterStatusList?: ListDedicatedClusterResponseBodyDedicatedClusterStatusList;
   /**
    * @remarks
-   * The error code returned if the request fails.
+   * The error code returned when the call fails.
    * 
    * @example
    * InternalError
@@ -120,7 +120,7 @@ export class ListDedicatedClusterResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned if the request fails.
+   * The error message returned when the call fails.
    * 
    * @example
    * The Value of Input Parameter %s is not valid.
@@ -136,7 +136,7 @@ export class ListDedicatedClusterResponseBody extends $dara.Model {
   httpStatusCode?: string;
   /**
    * @remarks
-   * The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
+   * The page number. The value must be greater than 0 and not exceed the maximum value of the Integer data type. Default value: 1.
    * 
    * @example
    * 1
@@ -144,7 +144,7 @@ export class ListDedicatedClusterResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of entries that can be displayed on the current page.
+   * The maximum number of records that can be displayed on the current page.
    * 
    * @example
    * 20
@@ -160,7 +160,7 @@ export class ListDedicatedClusterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

@@ -90,7 +90,7 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   dbListMode?: number;
   /**
    * @remarks
-   * The dynamic error code. This parameter will be deprecated soon.
+   * The dynamic error code. This parameter will be deprecated.
    * 
    * @example
    * 403
@@ -106,7 +106,7 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The error code returned when an error occurs during the call.
+   * The error code returned if the call fails.
    * 
    * @example
    * InternalError
@@ -114,7 +114,7 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned when an error occurs during the call.
+   * The error message returned if the call fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.
@@ -130,7 +130,7 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   httpStatusCode?: string;
   /**
    * @remarks
-   * The ID of the global active instance group.
+   * The ID of the GAD instance group.
    * 
    * @example
    * rm-bp162d4tp0500****
@@ -138,7 +138,7 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the global active instance group.
+   * The name of the GAD instance group.
    * 
    * @example
    * test
@@ -146,7 +146,7 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The GAD instance type.
+   * The type of the GAD instance.
    * 
    * @example
    * RDS
@@ -178,9 +178,9 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   masterDblnstanceZoneld?: string;
   /**
    * @remarks
-   * The architecture type of the primary MongoDB instance. This parameter is specific to MongoDB. Valid values:
-   * - 1: replica set
-   * - 2: sharded cluster
+   * The architecture type of the primary MongoDB database. This parameter is specific to MongoDB. Valid values:
+   * - 1: Replica set.
+   * - 2: Sharded cluster.
    * 
    * @example
    * 1
@@ -188,7 +188,7 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   masterEngineArchType?: number;
   /**
    * @remarks
-   * The region ID. You can specify this parameter to indicate the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+   * The region ID of the instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
    * 
    * @example
    * cn-hangzhou
@@ -196,7 +196,7 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * C166D79D-436B-45F0-B5A5-25E1959F****
@@ -204,7 +204,7 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmzawhxxc****
@@ -213,7 +213,7 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   slaveDbInstances?: DescribeGadInstanceDetailResponseBodySlaveDbInstances;
   /**
    * @remarks
-   * The status of the global active instance group.
+   * The status of the GAD instance group.
    * 
    * @example
    * Finished
@@ -221,7 +221,7 @@ export class DescribeGadInstanceDetailResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

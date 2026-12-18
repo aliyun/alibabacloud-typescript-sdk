@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class SwitchSynchronizationEndpointRequestEndpoint extends $dara.Model {
   /**
    * @remarks
-   * 新数据库的IP地址。
-   * > 当**Endpoint.InstanceType**取值为**Express**时，本参数才可用且必须传入。
+   * The IP address of the new database.
+   * > This parameter is required and available only when **Endpoint.InstanceType** is set to **Express**.
    * 
    * @example
    * 172.15.185.***
@@ -14,9 +14,9 @@ export class SwitchSynchronizationEndpointRequestEndpoint extends $dara.Model {
   IP?: string;
   /**
    * @remarks
-   * ECS或专有网络的实例ID。
-   * > - 当**Endpoint.InstanceType**取值为**ECS**时，本参数需传入ECS实例的ID。
-   * - 当**Endpoint.InstanceType**取值为**Express**时，本参数需传入专有网络ID。
+   * The ID of the ECS instance or virtual private cloud (VPC).
+   * > - If **Endpoint.InstanceType** is set to **ECS**, specify the ID of the ECS instance.
+   * - If **Endpoint.InstanceType** is set to **Express**, specify the ID of the VPC.
    * 
    * This parameter is required.
    * 
@@ -26,11 +26,11 @@ export class SwitchSynchronizationEndpointRequestEndpoint extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * 新数据库所属的实例类型，取值：
+   * The type of the instance on which the new database is deployed. Valid values:
    * 
-   * - **LocalInstance**：有公网IP的自建数据库；
-   * - **ECS**：ECS上的自建数据库。
-   * - **Express**：通过专线接入的自建数据库。
+   * - **LocalInstance**: a self-managed database with a public IP address.
+   * - **ECS**: a self-managed database hosted on an ECS instance.
+   * - **Express**: a self-managed database connected over an Express Connect circuit.
    * 
    * This parameter is required.
    * 
@@ -40,7 +40,7 @@ export class SwitchSynchronizationEndpointRequestEndpoint extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * 新的数据库服务端口。
+   * The port that is used to access the new database.
    * 
    * This parameter is required.
    * 
@@ -50,10 +50,10 @@ export class SwitchSynchronizationEndpointRequestEndpoint extends $dara.Model {
   port?: string;
   /**
    * @remarks
-   * 待调整连接信息的实例，取值：
+   * The instance whose connection information is to be changed. Valid values:
    * 
-   * - **Source**：源实例。
-   * - **Destination**：目标实例。
+   * - **Source**: the source instance.
+   * - **Destination**: the destination instance.
    * 
    * This parameter is required.
    * 
@@ -93,7 +93,7 @@ export class SwitchSynchronizationEndpointRequestEndpoint extends $dara.Model {
 export class SwitchSynchronizationEndpointRequestSourceEndpoint extends $dara.Model {
   /**
    * @remarks
-   * 当源实例与目标实例所属阿里云账号不同时，您需要传入该参数指定源实例的所属阿里云账号的ID。
+   * If the source and destination instances belong to different Alibaba Cloud accounts, you must specify this parameter to indicate the ID of the Alibaba Cloud account to which the source instance belongs.
    * 
    * @example
    * 14069264****
@@ -101,8 +101,8 @@ export class SwitchSynchronizationEndpointRequestSourceEndpoint extends $dara.Mo
   ownerID?: string;
   /**
    * @remarks
-   * 当源实例与目标实例所属阿里云账号不同时，需传入该参数，来指定源实例的授权角色，以允许目标实例阿里云账号访问源实例的实例信息。
-   * > 角色所需的权限及授权方式，请参见[跨阿里云账号数据迁移或同步时如何配置RAM授权](https://help.aliyun.com/document_detail/48468.html)。
+   * If the source and destination instances belong to different Alibaba Cloud accounts, you must specify this parameter to specify the authorization role of the source instance. This way, the Alibaba Cloud account to which the destination instance belongs can access the information about the source instance.
+   * > For more information about the permissions required by the role and how to grant the permissions, see [How to configure RAM authorization for data migration or synchronization across Alibaba Cloud accounts](https://help.aliyun.com/document_detail/48468.html).
    * 
    * @example
    * ram-for-dts

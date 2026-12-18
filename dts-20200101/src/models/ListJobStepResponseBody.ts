@@ -2,6 +2,36 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class ListJobStepResponseBodyJobStepsDestConnForUser extends $dara.Model {
+  /**
+   * @remarks
+   * The IP address of the elastic network interface controller (NIC) used for the destination connection.
+   * 
+   * @example
+   * 192.168.5.20
+   */
+  eniIp?: string;
+  static names(): { [key: string]: string } {
+    return {
+      eniIp: 'EniIp',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      eniIp: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListJobStepResponseBodyJobStepsErrorDetails extends $dara.Model {
   /**
    * @remarks
@@ -16,7 +46,7 @@ export class ListJobStepResponseBodyJobStepsErrorDetails extends $dara.Model {
    * The URL of the help document.
    * 
    * @example
-   * ****
+   * https://www.alibabacloud.com/help/en/dts/
    */
   helpUrl?: string;
   static names(): { [key: string]: string } {
@@ -30,6 +60,36 @@ export class ListJobStepResponseBodyJobStepsErrorDetails extends $dara.Model {
     return {
       errorCode: 'string',
       helpUrl: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListJobStepResponseBodyJobStepsSrcConnForUser extends $dara.Model {
+  /**
+   * @remarks
+   * The IP address of the elastic network interface controller (NIC) used for the source connection.
+   * 
+   * @example
+   * 192.168.5.10
+   */
+  eniIp?: string;
+  static names(): { [key: string]: string } {
+    return {
+      eniIp: 'EniIp',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      eniIp: 'string',
     };
   }
 
@@ -56,7 +116,7 @@ export class ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails extends $dar
    * The URL of the help document.
    * 
    * @example
-   * ****
+   * https://www.alibabacloud.com/help/en/dts/
    */
   helpUrl?: string;
   static names(): { [key: string]: string } {
@@ -85,7 +145,7 @@ export class ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails extends $dar
 export class ListJobStepResponseBodyJobStepsSubJobSteps extends $dara.Model {
   /**
    * @remarks
-   * The time when the subtask was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The time when the subtask was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
    * 
    * @example
    * 2025-01-02T02:00:21Z
@@ -101,7 +161,7 @@ export class ListJobStepResponseBodyJobStepsSubJobSteps extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The time when the subtask was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The time when the subtask was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
    * 
    * @example
    * 2024-09-20T02:13:12Z
@@ -122,7 +182,7 @@ export class ListJobStepResponseBodyJobStepsSubJobSteps extends $dara.Model {
   errorDetails?: ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails[];
   /**
    * @remarks
-   * The time when the subtask was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The time when the subtask was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
    * 
    * @example
    * 2024-03-15T02:15:14Z
@@ -130,7 +190,7 @@ export class ListJobStepResponseBodyJobStepsSubJobSteps extends $dara.Model {
   finishTime?: string;
   /**
    * @remarks
-   * The incremental data latency, in milliseconds.
+   * The latency of incremental data, in milliseconds.
    * 
    * @example
    * 1
@@ -138,7 +198,7 @@ export class ListJobStepResponseBodyJobStepsSubJobSteps extends $dara.Model {
   incLatencyMilliseconds?: string;
   /**
    * @remarks
-   * The incremental data latency, in seconds.
+   * The latency of incremental data, in seconds.
    * 
    * @example
    * 1
@@ -146,7 +206,7 @@ export class ListJobStepResponseBodyJobStepsSubJobSteps extends $dara.Model {
   incLatencySeconds?: number;
   /**
    * @remarks
-   * The ID of the job step.
+   * The ID of the task.
    * 
    * @example
    * mj3z9w9s10am68o_0004_0000
@@ -154,15 +214,15 @@ export class ListJobStepResponseBodyJobStepsSubJobSteps extends $dara.Model {
   jobStepId?: string;
   /**
    * @remarks
-   * The subtask step information. Valid values:
+   * The name of the subtask step. Valid values:
    * 
-   * - Precheck: The precheck phase.
-   * - Incremental data service: The incremental data collection phase.
-   * - dts.step.struct.load: The schema migration phase.
-   * - dts.step.data.load: The full data migration phase.
-   * - etl-check: The ETL phase.
-   * - Consistency check: The data validation phase.
-   * - Synchronization: The incremental synchronization phase.
+   * - Precheck: the precheck phase.
+   * - Incremental data service: the incremental data collection phase.
+   * - dts.step.struct.load: the schema migration phase.
+   * - dts.step.data.load: the full data migration phase.
+   * - etl-check: the ETL phase.
+   * - Consistency check: the data validation phase.
+   * - Synchronization: the incremental data synchronization phase.
    * 
    * @example
    * test
@@ -170,7 +230,7 @@ export class ListJobStepResponseBodyJobStepsSubJobSteps extends $dara.Model {
   jobStepName?: string;
   /**
    * @remarks
-   * The time when the subtask was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The time when the subtask was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
    * 
    * @example
    * 2024-08-22T02:04:35Z
@@ -203,13 +263,13 @@ export class ListJobStepResponseBodyJobStepsSubJobSteps extends $dara.Model {
   /**
    * @remarks
    * The status of the subtask step. Valid values:
-   * - Failed: Failed.
-   * - Pause: Paused.
-   * - Schedule: Scheduled.
-   * - Init: Initialized.
-   * - Running: Synchronizing.
-   * - Catched: Waiting for synchronization.
-   * - Finished: Finished.
+   * - Failed: The subtask failed.
+   * - Pause: The subtask is paused.
+   * - Schedule: The subtask is scheduled.
+   * - Init: The subtask is initialized.
+   * - Running: The subtask is running.
+   * - Catched: The subtask is waiting for synchronization.
+   * - Finished: The subtask is finished.
    * 
    * @example
    * running
@@ -270,7 +330,7 @@ export class ListJobStepResponseBodyJobStepsSubJobSteps extends $dara.Model {
 export class ListJobStepResponseBodyJobSteps extends $dara.Model {
   /**
    * @remarks
-   * The time when the task was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The time when the task was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
    * 
    * @example
    * 2024-04-11T09:33:23Z
@@ -286,12 +346,17 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
    * 
    * @example
    * 2023-11-28T17:13:51Z
    */
   createTime?: string;
+  /**
+   * @remarks
+   * The destination connection information.
+   */
+  destConnForUser?: ListJobStepResponseBodyJobStepsDestConnForUser[];
   /**
    * @remarks
    * The error message.
@@ -307,7 +372,7 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
   errorDetails?: ListJobStepResponseBodyJobStepsErrorDetails[];
   /**
    * @remarks
-   * The time when the task was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The time when the task was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
    * 
    * @example
    * 2024-03-15T02:15:14Z
@@ -315,7 +380,7 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
   finishTime?: string;
   /**
    * @remarks
-   * The incremental data latency, in milliseconds.
+   * The latency of incremental data, in milliseconds.
    * 
    * @example
    * 1
@@ -323,7 +388,7 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
   incLatencyMilliseconds?: number;
   /**
    * @remarks
-   * The incremental data latency, in seconds.
+   * The latency of incremental data, in seconds.
    * 
    * @example
    * -1
@@ -339,15 +404,15 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
   jobStepId?: string;
   /**
    * @remarks
-   * The task step information. Valid values:
+   * The name of the task step. Valid values:
    * 
-   * - Precheck: The precheck phase.
-   * - Incremental data service: The incremental data collection phase.
-   * - dts.step.struct.load: The schema migration phase.
-   * - dts.step.data.load: The full data migration phase.
-   * - etl-check: The ETL phase.
-   * - Consistency check: The data validation phase.
-   * - Synchronization: The incremental synchronization phase.
+   * - Precheck: the precheck phase.
+   * - Incremental data service: the incremental data collection phase.
+   * - dts.step.struct.load: the schema migration phase.
+   * - dts.step.data.load: the full data migration phase.
+   * - etl-check: the ETL phase.
+   * - Consistency check: the data validation phase.
+   * - Synchronization: the incremental data synchronization phase.
    * 
    * @example
    * Precheck
@@ -355,7 +420,7 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
   jobStepName?: string;
   /**
    * @remarks
-   * The time when the task was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The time when the task was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
    * 
    * @example
    * 2025-01-03T02:26:14Z
@@ -387,6 +452,11 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
   serial?: number;
   /**
    * @remarks
+   * The source connection information.
+   */
+  srcConnForUser?: ListJobStepResponseBodyJobStepsSrcConnForUser[];
+  /**
+   * @remarks
    * The status of the task step.
    * 
    * @example
@@ -409,8 +479,8 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
   /**
    * @remarks
    * The phase type used to distinguish between the full data and incremental data phases for Redis. Valid values:
-   * - full: The full data phase.
-   * - inc: The incremental data phase.
+   * - full: the full data phase.
+   * - inc: the incremental data phase.
    * 
    * @example
    * full
@@ -421,6 +491,7 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
       bootTime: 'BootTime',
       code: 'Code',
       createTime: 'CreateTime',
+      destConnForUser: 'DestConnForUser',
       errMsg: 'ErrMsg',
       errorDetails: 'ErrorDetails',
       finishTime: 'FinishTime',
@@ -432,6 +503,7 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
       needAcceleration: 'NeedAcceleration',
       progress: 'Progress',
       serial: 'Serial',
+      srcConnForUser: 'SrcConnForUser',
       state: 'State',
       subJobCount: 'SubJobCount',
       subJobSteps: 'SubJobSteps',
@@ -444,6 +516,7 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
       bootTime: 'string',
       code: 'string',
       createTime: 'string',
+      destConnForUser: { 'type': 'array', 'itemType': ListJobStepResponseBodyJobStepsDestConnForUser },
       errMsg: 'string',
       errorDetails: { 'type': 'array', 'itemType': ListJobStepResponseBodyJobStepsErrorDetails },
       finishTime: 'string',
@@ -455,6 +528,7 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
       needAcceleration: 'boolean',
       progress: 'number',
       serial: 'number',
+      srcConnForUser: { 'type': 'array', 'itemType': ListJobStepResponseBodyJobStepsSrcConnForUser },
       state: 'string',
       subJobCount: 'number',
       subJobSteps: { 'type': 'array', 'itemType': ListJobStepResponseBodyJobStepsSubJobSteps },
@@ -463,8 +537,14 @@ export class ListJobStepResponseBodyJobSteps extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.destConnForUser)) {
+      $dara.Model.validateArray(this.destConnForUser);
+    }
     if(Array.isArray(this.errorDetails)) {
       $dara.Model.validateArray(this.errorDetails);
+    }
+    if(Array.isArray(this.srcConnForUser)) {
+      $dara.Model.validateArray(this.srcConnForUser);
     }
     if(Array.isArray(this.subJobSteps)) {
       $dara.Model.validateArray(this.subJobSteps);

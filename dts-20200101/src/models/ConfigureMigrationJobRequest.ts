@@ -7,9 +7,9 @@ import * as $dara from '@darabonba/typescript';
 export class ConfigureMigrationJobRequestDestinationEndpoint extends $dara.Model {
   /**
    * @remarks
-   * The name of the destination database or the authentication database. 
+   * The name of the destination database or the name of the authentication database. 
    * > - This parameter is available and required only when **DestinationEndpoint.EngineName** is set to **PostgreSQL**, **DRDS**, or **MongoDB**.
-   * - When **DestinationEndpoint.EngineName** is set to **PostgreSQL** or **DRDS**, specify the name of the database to be migrated. When it is set to **MongoDB**, specify the name of the authentication database for the database account.
+   * - If **DestinationEndpoint.EngineName** is set to **PostgreSQL** or **DRDS**, specify the name of the database to be migrated. If the value is **MongoDB**, specify the name of the authentication database for the database account.
    * 
    * @example
    * dtstestdatabase
@@ -35,7 +35,7 @@ export class ConfigureMigrationJobRequestDestinationEndpoint extends $dara.Model
   IP?: string;
   /**
    * @remarks
-   * The ID of the destination instance.
+   * The destination instance ID.
    * > This parameter is available and required only when **DestinationEndpoint.InstanceType** is set to **RDS**, **ECS**, **MongoDB**, **Redis**, **DRDS**, **PetaData**, **OceanBase**, **POLARDB**, **PolarDB_o**, **AnalyticDB**, or **Greenplum**. You must specify the corresponding instance ID. For example, if the value is **ECS**, specify the ID of the ECS instance.
    * 
    * @example
@@ -45,8 +45,8 @@ export class ConfigureMigrationJobRequestDestinationEndpoint extends $dara.Model
   /**
    * @remarks
    * The instance type of the destination database. Valid values:
-   * - **ECS**: Self-managed database hosted on ECS.
-   * - **LocalInstance**: Self-managed database with a public IP address.
+   * - **ECS**: self-managed database hosted on ECS.
+   * - **LocalInstance**: self-managed database with a public IP address.
    * - **RDS**: ApsaraDB RDS instance.
    * - **DRDS**: PolarDB-X instance.
    * - **MongoDB**: ApsaraDB for MongoDB instance.
@@ -54,8 +54,8 @@ export class ConfigureMigrationJobRequestDestinationEndpoint extends $dara.Model
    * - **PetaData**: HybridDB for MySQL instance.
    * - **POLARDB**: PolarDB for MySQL or PolarDB for PostgreSQL cluster.
    * - **PolarDB_o**: PolarDB for Oracle cluster.
-   * - **AnalyticDB**: AnalyticDB for MySQL 3.0 or 2.0 cluster.
-   * - **Greenplum**: AnalyticDB for PostgreSQL cluster.
+   * - **AnalyticDB**: AnalyticDB for MySQL V3.0 or V2.0 cluster.
+   * - **Greenplum**: AnalyticDB for PostgreSQL instance.
    * 
    * This parameter is required.
    * 
@@ -65,8 +65,8 @@ export class ConfigureMigrationJobRequestDestinationEndpoint extends $dara.Model
   instanceType?: string;
   /**
    * @remarks
-   * The SID of the Oracle database.
-   * > This parameter is available and required only when **DestinationEndpoint.EngineName** is set to **Oracle** and the Oracle database is a non-Real Application Cluster instance.
+   * The system ID (SID) of the Oracle database.
+   * > This parameter is available and required only when **DestinationEndpoint.EngineName** is set to **Oracle** and the Oracle database is a non-RAC instance.
    * 
    * @example
    * testsid
@@ -74,7 +74,7 @@ export class ConfigureMigrationJobRequestDestinationEndpoint extends $dara.Model
   oracleSID?: string;
   /**
    * @remarks
-   * The password of the destination database account.
+   * The password of the database account of the destination database.
    * 
    * @example
    * Test123456
@@ -91,8 +91,8 @@ export class ConfigureMigrationJobRequestDestinationEndpoint extends $dara.Model
   port?: string;
   /**
    * @remarks
-   * The ID of the region where the destination database resides.
-   * > When **DestinationEndpoint.InstanceType** is set to **LocalInstance**, you can specify **cn-hangzhou** or the ID of the region that is closest to your self-managed database. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+   * The region ID of the destination database.
+   * > If **DestinationEndpoint.InstanceType** is set to **LocalInstance**, you can set this parameter to **cn-hangzhou** or the region ID that is geographically closest to the self-managed database. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
    * 
    * @example
    * cn-hangzhou
@@ -102,7 +102,7 @@ export class ConfigureMigrationJobRequestDestinationEndpoint extends $dara.Model
    * @remarks
    * The database account of the destination database.
    * 
-   * Note: The required permissions vary based on the database engine. For more information, see the corresponding configuration examples in the migration overview.
+   * Note: The required permissions vary based on the database to be migrated. For more information, see the corresponding configuration examples in the overview of data migration scenarios.
    * 
    * @example
    * dtstestaccount
@@ -151,8 +151,8 @@ export class ConfigureMigrationJobRequestMigrationMode extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to perform full data migration. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * > The support for full data migration varies based on the database engine. For more information, see [Supported databases and migration types](https://help.aliyun.com/document_detail/26618.html).
    * 
@@ -165,8 +165,8 @@ export class ConfigureMigrationJobRequestMigrationMode extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to perform incremental data migration. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * > The support for incremental data migration varies based on the database engine. For more information, see [Supported databases and migration types](https://help.aliyun.com/document_detail/26618.html).
    * 
@@ -179,8 +179,8 @@ export class ConfigureMigrationJobRequestMigrationMode extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to perform schema migration. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * > The support for schema migration varies based on the database engine. For more information, see [Supported databases and migration types](https://help.aliyun.com/document_detail/26618.html).
    * 
@@ -218,9 +218,9 @@ export class ConfigureMigrationJobRequestMigrationMode extends $dara.Model {
 export class ConfigureMigrationJobRequestSourceEndpoint extends $dara.Model {
   /**
    * @remarks
-   * The name of the database to be migrated or the authentication database.
+   * The name of the database to be migrated or the name of the authentication database.
    * > - This parameter is available and required only when **SourceEndpoint.EngineName** is set to **PostgreSQL** or **MongoDB**.
-   * - When **SourceEndpoint.EngineName** is set to **PostgreSQL**, specify the name of the database to be migrated. When it is set to **MongoDB**, specify the name of the authentication database for the database account.
+   * - If **SourceEndpoint.EngineName** is set to **PostgreSQL**, specify the name of the database to be migrated. If the value is **MongoDB**, specify the name of the authentication database for the database account.
    * 
    * @example
    * dtstestdatabase
@@ -246,9 +246,9 @@ export class ConfigureMigrationJobRequestSourceEndpoint extends $dara.Model {
   IP?: string;
   /**
    * @remarks
-   * The ID of the source instance.
+   * The instance ID of the source database.
    * > - This parameter is available and required only when **SourceEndpoint.InstanceType** is set to **RDS**, **ECS**, **Express**, **MongoDB**, **POLARDB**, or **PolarDB_o**. You must specify the corresponding instance ID. For example, if the value is **ECS**, specify the ID of the ECS instance.
-   * - When **SourceEndpoint.InstanceType** is set to **Express**, specify the VPC ID.
+   * - If **SourceEndpoint.InstanceType** is set to **Express**, specify the VPC ID.
    * 
    * @example
    * bp-rmxxxxxxxx
@@ -258,11 +258,11 @@ export class ConfigureMigrationJobRequestSourceEndpoint extends $dara.Model {
    * @remarks
    * The instance type of the source database. Valid values:
    * - **RDS**: ApsaraDB RDS instance.
-   * - **ECS**: Self-managed database hosted on Elastic Compute Service (ECS).
-   * - **LocalInstance**: Self-managed database with a public IP address.
-   * - **Express**: Self-managed database connected over Express Connect, VPN Gateway, or Smart Access Gateway.
-   * - **dg**: Self-managed database connected over Database Gateway.
-   * - **cen**: Self-managed database connected over Cloud Enterprise Network (CEN).
+   * - **ECS**: self-managed database hosted on ECS.
+   * - **LocalInstance**: self-managed database with a public IP address.
+   * - **Express**: self-managed database connected over Express Connect, VPN Gateway, or Smart Access Gateway.
+   * - **dg**: self-managed database connected over Database Gateway.
+   * - **cen**: self-managed database connected over Cloud Enterprise Network (CEN).
    * - **MongoDB**: ApsaraDB for MongoDB instance.
    * - **POLARDB**: PolarDB for MySQL or PolarDB for PostgreSQL cluster.
    * - **PolarDB_o**: PolarDB for Oracle cluster.
@@ -276,7 +276,7 @@ export class ConfigureMigrationJobRequestSourceEndpoint extends $dara.Model {
   /**
    * @remarks
    * The system ID (SID) of the Oracle database.
-   * > This parameter is available and required only when **SourceEndpoint.EngineName** is set to **Oracle** and the Oracle database is a non-Real Application Cluster instance.
+   * > This parameter is available and required only when **SourceEndpoint.EngineName** is set to **Oracle** and the Oracle database is a non-Real Application Cluster (non-RAC) instance.
    * 
    * @example
    * testsid
@@ -284,8 +284,8 @@ export class ConfigureMigrationJobRequestSourceEndpoint extends $dara.Model {
   oracleSID?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID to which the source instance belongs.
-   * > This parameter is active and required only when you configure a cross-account data migration task.
+   * The Alibaba Cloud account ID of the source instance.
+   * > This parameter is available and required only when you configure a cross-account data migration task.
    * 
    * @example
    * 140692647406****
@@ -293,7 +293,7 @@ export class ConfigureMigrationJobRequestSourceEndpoint extends $dara.Model {
   ownerID?: string;
   /**
    * @remarks
-   * The password of the source database account.
+   * The password of the database account of the source database.
    * 
    * @example
    * Test123456
@@ -310,8 +310,8 @@ export class ConfigureMigrationJobRequestSourceEndpoint extends $dara.Model {
   port?: string;
   /**
    * @remarks
-   * The ID of the region where the source database resides.
-   * > When **SourceEndpoint.InstanceType** is set to **LocalInstance**, you can specify **cn-hangzhou** or the ID of the region that is closest to your self-managed database. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+   * The region ID of the source database.
+   * > If **SourceEndpoint.InstanceType** is set to **LocalInstance**, you can set this parameter to **cn-hangzhou** or the region ID that is geographically closest to the self-managed database. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
    * 
    * @example
    * cn-hangzhou
@@ -320,7 +320,7 @@ export class ConfigureMigrationJobRequestSourceEndpoint extends $dara.Model {
   /**
    * @remarks
    * The RAM role that is authorized to the destination Alibaba Cloud account to access the source instance. This parameter is required when the source and destination instances belong to different Alibaba Cloud accounts.
-   * > For more information about the required permissions and authorization method, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
+   * > For more information about the required permissions and authorization methods for the RAM role, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
    * 
    * @example
    * ram-for-dts
@@ -330,7 +330,7 @@ export class ConfigureMigrationJobRequestSourceEndpoint extends $dara.Model {
    * @remarks
    * The database account of the source database.
    * 
-   * Note: The required permissions vary based on the database engine. For more information, see the corresponding configuration examples in the migration overview.
+   * Note: The required permissions vary based on the database to be migrated. For more information, see the corresponding configuration examples in the overview of data migration scenarios.
    * 
    * @example
    * dtstestaccount
@@ -385,7 +385,7 @@ export class ConfigureMigrationJobRequest extends $dara.Model {
   sourceEndpoint?: ConfigureMigrationJobRequestSourceEndpoint;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is pending deprecation.
+   * The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
    * 
    * @example
    * 12323344****
@@ -401,7 +401,7 @@ export class ConfigureMigrationJobRequest extends $dara.Model {
   checkpoint?: string;
   /**
    * @remarks
-   * The ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query the instance ID.
+   * Instance ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query instance ID.
    * 
    * This parameter is required.
    * 
@@ -411,7 +411,7 @@ export class ConfigureMigrationJobRequest extends $dara.Model {
   migrationJobId?: string;
   /**
    * @remarks
-   * The name of the migration task. The name can be up to 32 characters in length. Specify a descriptive name for easy identification. The name does not need to be unique.
+   * The name of the migration task. The name can be up to 32 characters in length. Specify a descriptive name that is easy to identify. Uniqueness is not required.
    * 
    * This parameter is required.
    * 
@@ -421,7 +421,7 @@ export class ConfigureMigrationJobRequest extends $dara.Model {
   migrationJobName?: string;
   /**
    * @remarks
-   * The objects to be migrated. The value is a JSON string and supports specific regular expressions. For more information, see [Configure migration objects](~141901~).
+   * The objects to be migrated. The value is a JSON string and supports regular expressions. For more information, see [Migration object configuration](https://www.alibabacloud.com/help/en/dts/developer-reference/migrationobject).
    * 
    * This parameter is required.
    * 
@@ -431,7 +431,7 @@ export class ConfigureMigrationJobRequest extends $dara.Model {
   migrationObject?: string;
   /**
    * @remarks
-   * The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as specifying whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
+   * The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
    * 
    * @example
    * {     "autoStartModulesAfterConfig": "none",     "targetTableMode": 2 }
@@ -440,8 +440,8 @@ export class ConfigureMigrationJobRequest extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * The ID of the region where the data migration instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
-   * > The region ID must be the same as the region ID of the destination database.
+   * The region ID of the data migration instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+   * > The value must be the same as the region ID of the destination database.
    * 
    * @example
    * cn-hangzhou

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInitializationStatusResponseBodyDataInitializationDetails extends $dara.Model {
   /**
    * @remarks
-   * The name of the database to which the object to be synchronized belongs in the destination instance.
+   * The name of the database to which the synchronized object in the destination instance belongs.
    * 
    * @example
    * dtstestdata
@@ -13,7 +13,7 @@ export class DescribeInitializationStatusResponseBodyDataInitializationDetails e
   destinationOwnerDBName?: string;
   /**
    * @remarks
-   * The error message returned if the initial full data synchronization fails.
+   * The error message returned if initial full data synchronization fails.
    * 
    * @example
    * java.lang.NumberFormatException: For input string: ""
@@ -22,7 +22,7 @@ export class DescribeInitializationStatusResponseBodyDataInitializationDetails e
   /**
    * @remarks
    * The number of rows that have been synchronized.
-   * > This parameter indicates the actual total number of synchronized rows. The value of the **TotalRowNum** parameter is obtained from the system tables of the source database before the synchronization starts. Due to the time difference during synchronization, the values of the two parameters may differ.
+   * > This parameter indicates the actual total number of synchronized rows. The value of the **TotalRowNum** parameter is obtained from the system tables of the source database before synchronization starts. Due to the time difference during synchronization, the values of the two parameters may differ.
    * 
    * @example
    * 9993
@@ -30,7 +30,7 @@ export class DescribeInitializationStatusResponseBodyDataInitializationDetails e
   finishRowNum?: string;
   /**
    * @remarks
-   * The name of the database to which the object to be synchronized belongs in the source instance.
+   * The name of the database to which the synchronized object in the source instance belongs.
    * 
    * @example
    * dtstestdata
@@ -39,10 +39,10 @@ export class DescribeInitializationStatusResponseBodyDataInitializationDetails e
   /**
    * @remarks
    * The status of initial full data synchronization. Valid values:
-   * - **NotStarted**: The initialization is not started.
-   * - **Migrating**: The initialization is in progress.
-   * - **Failed**: The initialization failed.
-   * - **Finished**: The initialization is complete.
+   * - **NotStarted**: Not started.
+   * - **Migrating**: Initializing.
+   * - **Failed**: Initialization failed.
+   * - **Finished**: Initialization completed.
    * 
    * @example
    * Finished
@@ -50,7 +50,7 @@ export class DescribeInitializationStatusResponseBodyDataInitializationDetails e
   status?: string;
   /**
    * @remarks
-   * The name of the table to be synchronized.
+   * The table name of the synchronized object.
    * 
    * @example
    * customer
@@ -59,7 +59,7 @@ export class DescribeInitializationStatusResponseBodyDataInitializationDetails e
   /**
    * @remarks
    * The total number of rows to be synchronized.
-   * > The value of this parameter is obtained from the system tables of the source database before the synchronization starts. The **FinishRowNum** parameter indicates the actual total number of synchronized rows. Due to the time difference during synchronization, the values of the two parameters may differ.
+   * > The value of this parameter is obtained from the system tables of the source database before synchronization starts. The **FinishRowNum** parameter indicates the actual total number of synchronized rows. Due to the time difference during synchronization, the values of the two parameters may differ.
    * 
    * @example
    * 9981
@@ -67,7 +67,7 @@ export class DescribeInitializationStatusResponseBodyDataInitializationDetails e
   totalRowNum?: string;
   /**
    * @remarks
-   * The duration of the full data initialization.
+   * The time consumed for the full data initialization.
    * 
    * @example
    * 0.0
@@ -111,7 +111,7 @@ export class DescribeInitializationStatusResponseBodyDataInitializationDetails e
 export class DescribeInitializationStatusResponseBodyDataSynchronizationDetails extends $dara.Model {
   /**
    * @remarks
-   * The name of the database to which the object to be synchronized belongs in the destination instance.
+   * The name of the database to which the synchronized object in the destination instance belongs.
    * 
    * @example
    * dtstestdata
@@ -119,15 +119,15 @@ export class DescribeInitializationStatusResponseBodyDataSynchronizationDetails 
   destinationOwnerDBName?: string;
   /**
    * @remarks
-   * The error message returned if the incremental data synchronization fails.
+   * The error message returned if incremental data synchronization fails.
    * 
    * @example
-   * The task has failed for too long to be recovered
+   * The task has failed for too long and cannot be recovered
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The name of the database to which the object to be synchronized belongs in the source instance.
+   * The name of the database to which the synchronized object in the source instance belongs.
    * 
    * @example
    * dtstestdata
@@ -136,10 +136,10 @@ export class DescribeInitializationStatusResponseBodyDataSynchronizationDetails 
   /**
    * @remarks
    * The status of incremental data synchronization. Valid values:
-   * - **NotStarted**: The synchronization is not started.
-   * - **Migrating**: The synchronization is in progress.
-   * - **Failed**: The synchronization failed.
-   * - **Finished**: The synchronization is complete.
+   * - **NotStarted**: Not started.
+   * - **Migrating**: Synchronizing.
+   * - **Failed**: Synchronization failed.
+   * - **Finished**: Synchronization completed.
    * 
    * @example
    * Migrating
@@ -147,7 +147,7 @@ export class DescribeInitializationStatusResponseBodyDataSynchronizationDetails 
   status?: string;
   /**
    * @remarks
-   * The name of the table to be synchronized.
+   * The table name of the synchronized object.
    * 
    * @example
    * customer
@@ -185,7 +185,7 @@ export class DescribeInitializationStatusResponseBodyDataSynchronizationDetails 
 export class DescribeInitializationStatusResponseBodyStructureInitializationDetailsConstraints extends $dara.Model {
   /**
    * @remarks
-   * The name of the database to which the object to be synchronized belongs in the destination instance.
+   * The name of the database to which the synchronized object in the destination instance belongs.
    * 
    * @example
    * dtstestdata
@@ -209,7 +209,7 @@ export class DescribeInitializationStatusResponseBodyStructureInitializationDeta
   objectDefinition?: string;
   /**
    * @remarks
-   * The name of the object to be synchronized.
+   * The name of the synchronized object.
    * 
    * @example
    * customer
@@ -217,7 +217,7 @@ export class DescribeInitializationStatusResponseBodyStructureInitializationDeta
   objectName?: string;
   /**
    * @remarks
-   * The type of the object to be synchronized. The value is fixed as **Table**.
+   * The type of the synchronized object. The value is fixed as **Table**.
    * 
    * @example
    * Table
@@ -225,7 +225,7 @@ export class DescribeInitializationStatusResponseBodyStructureInitializationDeta
   objectType?: string;
   /**
    * @remarks
-   * The name of the database to which the object to be synchronized belongs in the source instance.
+   * The name of the database to which the synchronized object in the source instance belongs.
    * 
    * @example
    * dtstestdata
@@ -234,10 +234,10 @@ export class DescribeInitializationStatusResponseBodyStructureInitializationDeta
   /**
    * @remarks
    * The creation status of the constraint. Valid values:
-   * - **NotStarted**: The creation is not started.
-   * - **Migrating**: The creation is in progress.
-   * - **Failed**: The creation failed.
-   * - **Finished**: The creation is complete.
+   * - **NotStarted**: Not started.
+   * - **Migrating**: Creating.
+   * - **Failed**: Creation failed.
+   * - **Finished**: Creation completed.
    * 
    * @example
    * Finished
@@ -279,13 +279,13 @@ export class DescribeInitializationStatusResponseBodyStructureInitializationDeta
 export class DescribeInitializationStatusResponseBodyStructureInitializationDetails extends $dara.Model {
   /**
    * @remarks
-   * The constraints corresponding to the object to be synchronized, such as indexes and foreign keys.
-   * > This parameter is returned only when **ObjectType** is **Table** and the object to be synchronized has constraints.
+   * The constraints corresponding to the synchronized object, such as indexes and foreign keys.
+   * > This parameter is returned only when **ObjectType** is set to **Table** and the synchronized object has constraints.
    */
   constraints?: DescribeInitializationStatusResponseBodyStructureInitializationDetailsConstraints[];
   /**
    * @remarks
-   * The name of the database to which the object to be synchronized belongs in the destination instance.
+   * The name of the database to which the synchronized object in the destination instance belongs.
    * 
    * @example
    * dtstestdata
@@ -293,23 +293,23 @@ export class DescribeInitializationStatusResponseBodyStructureInitializationDeta
   destinationOwnerDBName?: string;
   /**
    * @remarks
-   * The error message returned if the initial schema synchronization fails.
+   * The error message returned if initial schema synchronization fails.
    * 
    * @example
-   * DTS-1020042 Execute sql error sql: Table \\"customer\\" already exists
+   * DTS-1020042 Execute sql error sql: Table \"customer\" already exists
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The schema syntax definition of the object to be synchronized.
+   * The schema syntax definition of the synchronized object.
    * 
    * @example
-   * CREATE TABLE `dtstestdata`.`customer` (\\n`customer_id`  int(10) unsigned   auto_increment  COMMENT \\"\\"   NOT NULL   , \\n`customer_title`  varchar(100)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \\"\\"   NOT NULL   , \\n`customer_company1216`  varchar(40)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \\"\\"   NOT NULL   , \\n`submission_date1216`  date     COMMENT \\"\\"   NULL   \\n, PRIMARY KEY (`customer_id`)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=`utf8` DEFAULT COLLATE `utf8_general_ci` ROW_FORMAT= Dynamic comment = \\"\\" ;\\n
+   * CREATE TABLE `dtstestdata`.`customer` (\n`customer_id`  int(10) unsigned   auto_increment  COMMENT \"\"   NOT NULL   , \n`customer_title`  varchar(100)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \"\"   NOT NULL   , \n`customer_company1216`  varchar(40)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \"\"   NOT NULL   , \n`submission_date1216`  date     COMMENT \"\"   NULL   \n, PRIMARY KEY (`customer_id`)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=`utf8` DEFAULT COLLATE `utf8_general_ci` ROW_FORMAT= Dynamic comment = \"\" ;\n
    */
   objectDefinition?: string;
   /**
    * @remarks
-   * The name of the object to be synchronized.
+   * The name of the synchronized object.
    * 
    * @example
    * customer
@@ -317,7 +317,7 @@ export class DescribeInitializationStatusResponseBodyStructureInitializationDeta
   objectName?: string;
   /**
    * @remarks
-   * The type of the object to be synchronized. Valid values:
+   * The type of the synchronized object. Valid values:
    * **Table** (table), **Constraint** (constraint), **Index** (index), **View** (view), **Materialize View** (materialized view), **Type** (custom type), **Synonym** (synonym), **Trigger** (trigger), **Function** (function), **Procedure** (stored procedure), **Package** (package), **Default** (default value), **Rule** (rule), **PlanGuide** (execution plan), and **Sequence** (sequence).
    * 
    * @example
@@ -326,7 +326,7 @@ export class DescribeInitializationStatusResponseBodyStructureInitializationDeta
   objectType?: string;
   /**
    * @remarks
-   * The name of the database to which the object to be synchronized belongs in the source instance.
+   * The name of the database to which the synchronized object in the source instance belongs.
    * 
    * @example
    * dtstestdata
@@ -335,10 +335,10 @@ export class DescribeInitializationStatusResponseBodyStructureInitializationDeta
   /**
    * @remarks
    * The status of initial schema synchronization. Valid values:
-   * - **NotStarted**: The initialization is not started.
-   * - **Migrating**: The initialization is in progress.
-   * - **Failed**: The initialization failed.
-   * - **Finished**: The initialization is complete.
+   * - **NotStarted**: Not started.
+   * - **Migrating**: Initializing.
+   * - **Failed**: Initialization failed.
+   * - **Finished**: Initialization completed.
    * 
    * @example
    * Finished
@@ -391,7 +391,7 @@ export class DescribeInitializationStatusResponseBody extends $dara.Model {
   /**
    * @remarks
    * The details of incremental data synchronization.
-   * > This parameter collection and its contained response parameters will be deprecated soon.
+   * > This parameter collection and its included response parameters will be deprecated soon.
    */
   dataSynchronizationDetails?: DescribeInitializationStatusResponseBodyDataSynchronizationDetails[];
   /**

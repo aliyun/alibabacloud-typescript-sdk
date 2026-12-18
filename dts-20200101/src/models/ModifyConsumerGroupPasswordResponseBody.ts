@@ -21,7 +21,7 @@ export class ModifyConsumerGroupPasswordResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * A06B5CFF-9576-4BC1-BE62-A3D43E1F****
@@ -29,7 +29,7 @@ export class ModifyConsumerGroupPasswordResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

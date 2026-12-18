@@ -29,9 +29,9 @@ export class CreateGadInstanceResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace the %s placeholder in the error message of the ErrMessage response parameter.
+   * The dynamic error message, which is used to replace the %s placeholder in the error message returned in the ErrMessage parameter.
    * 
-   * > If ErrMessage returns The Value of Input Parameter %s is not valid and DynamicMessage returns JobId, the JobId request parameter is invalid.
+   * > If the ErrMessage parameter returns "The Value of Input Parameter %s is not valid" and the DynamicMessage parameter returns "JobId", the JobId request parameter is invalid.
    * 
    * @example
    * Type
@@ -39,7 +39,7 @@ export class CreateGadInstanceResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The error code returned when the call fails.
+   * The error code returned if the call fails.
    * 
    * @example
    * InternalError
@@ -47,7 +47,7 @@ export class CreateGadInstanceResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned when the call fails.
+   * The error message returned if the call fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.
@@ -111,7 +111,7 @@ export class CreateGadInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-aek3d****4mxya
@@ -127,10 +127,10 @@ export class CreateGadInstanceResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: The request was successful.
-   * - **false**: The request failed.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

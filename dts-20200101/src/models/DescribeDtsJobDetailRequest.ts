@@ -13,7 +13,7 @@ export class DescribeDtsJobDetailRequest extends $dara.Model {
   dbObjectOutputType?: string;
   /**
    * @remarks
-   * The data migration, data synchronization, or subscribe instance ID.
+   * The migration, synchronization, or subscribe instance ID.
    * 
    * @example
    * dtsta7w132u12h****
@@ -21,7 +21,7 @@ export class DescribeDtsJobDetailRequest extends $dara.Model {
   dtsInstanceID?: string;
   /**
    * @remarks
-   * The ID of the data migration, data synchronization, or change tracking task.
+   * The ID of the migration, synchronization, or change tracking task.
    * 
    * @example
    * ta7w132u12h****
@@ -45,7 +45,7 @@ export class DescribeDtsJobDetailRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Specifies whether to return the information about all synchronization subtasks. Default value: **false**. If this parameter is set to false, only the information about the ongoing or most recently executed synchronization subtask is returned.
+   * Specifies whether to return the information about all synchronization subtasks. Default value: **false**. If this parameter is set to false, only the ongoing or most recently executed synchronization subtasks are returned.
    * 
    * @example
    * false
@@ -58,7 +58,7 @@ export class DescribeDtsJobDetailRequest extends $dara.Model {
    * - **Reverse**: reverse.
    * 
    * > - Default value: **Forward**.
-   * - This parameter takes effect only when you set it to **Reverse** and the synchronization topology of the data synchronization instance is two-way synchronization.
+   * - The value **Reverse** takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
    * 
    * @example
    * Forward
@@ -66,7 +66,7 @@ export class DescribeDtsJobDetailRequest extends $dara.Model {
   synchronizationDirection?: string;
   /**
    * @remarks
-   * Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:
+   * Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
    * - **true**: yes.
    * - **false**: no.
    * 

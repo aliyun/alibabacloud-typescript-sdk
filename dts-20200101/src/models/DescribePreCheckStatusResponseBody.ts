@@ -16,7 +16,7 @@ export class DescribePreCheckStatusResponseBodyAnalysisJobProgressLogs extends $
    * The DTS error message when the specific item fails.
    * 
    * @example
-   * DTS-1020042 Execute sql error sql: Table \\"customer\\" already exists
+   * DTS-1020042 Execute sql error sql: Table \"customer\" already exists
    */
   errMsg?: string;
   /**
@@ -65,7 +65,7 @@ export class DescribePreCheckStatusResponseBodyAnalysisJobProgressLogs extends $
 export class DescribePreCheckStatusResponseBodyAnalysisJobProgress extends $dara.Model {
   /**
    * @remarks
-   * The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+   * The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-16T08:01:31.000+00:00
@@ -73,7 +73,7 @@ export class DescribePreCheckStatusResponseBodyAnalysisJobProgress extends $dara
   bootTime?: string;
   /**
    * @remarks
-   * Indicates whether the sub-item can be skipped.
+   * Specifies whether skipping the sub-item is supported.
    * 
    * @example
    * true
@@ -97,7 +97,7 @@ export class DescribePreCheckStatusResponseBodyAnalysisJobProgress extends $dara
   ddlSql?: string;
   /**
    * @remarks
-   * The task latency.
+   * The latency of the task.
    * 
    * @example
    * 0
@@ -113,7 +113,7 @@ export class DescribePreCheckStatusResponseBodyAnalysisJobProgress extends $dara
   destSchema?: string;
   /**
    * @remarks
-   * This parameter will be deprecated soon.
+   * **[Deprecated]** This parameter will be deprecated soon.
    * 
    * @example
    * 1
@@ -137,7 +137,7 @@ export class DescribePreCheckStatusResponseBodyAnalysisJobProgress extends $dara
   errMsg?: string;
   /**
    * @remarks
-   * The end time of the evaluation task, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+   * The end time of the evaluation task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-16T08:01:31.000+00:00
@@ -153,7 +153,8 @@ export class DescribePreCheckStatusResponseBodyAnalysisJobProgress extends $dara
   id?: string;
   /**
    * @remarks
-   * Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+   * Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+   * 
    * - **N**: No.
    * - **Y**: Yes.
    * 
@@ -192,7 +193,7 @@ export class DescribePreCheckStatusResponseBodyAnalysisJobProgress extends $dara
   names?: string;
   /**
    * @remarks
-   * The number of the evaluation item.
+   * The serial number of the evaluation item.
    * 
    * @example
    * 10
@@ -200,7 +201,7 @@ export class DescribePreCheckStatusResponseBodyAnalysisJobProgress extends $dara
   orderNum?: number;
   /**
    * @remarks
-   * This parameter will be deprecated soon.
+   * **[Deprecated]** This parameter will be deprecated soon.
    * 
    * @example
    * demo
@@ -208,7 +209,7 @@ export class DescribePreCheckStatusResponseBodyAnalysisJobProgress extends $dara
   parentObj?: string;
   /**
    * @remarks
-   * The solution for the evaluation item.
+   * The repair method for the evaluation item.
    * 
    * @example
    * ANALYSIS_
@@ -216,9 +217,9 @@ export class DescribePreCheckStatusResponseBodyAnalysisJobProgress extends $dara
   repairMethod?: string;
   /**
    * @remarks
-   * Indicates whether the evaluation item is configured to be skipped after it fails. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * Specifies whether to skip the evaluation item after it fails. Valid values:
+   * * **true**: Yes.
+   * * **false**: No.
    * 
    * @example
    * false
@@ -402,7 +403,7 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgressL
 export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress extends $dara.Model {
   /**
    * @remarks
-   * The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+   * The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-30T03:36:11.000+00:00
@@ -411,8 +412,8 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress 
   /**
    * @remarks
    * Indicates whether DTS supports skipping the item after it fails. Valid values:
-   * * **true**: Yes.
-   * * **false**: No.
+   * * **true**: yes.
+   * * **false**: no.
    * 
    * @example
    * false
@@ -436,7 +437,7 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress 
   ddlSql?: string;
   /**
    * @remarks
-   * The task latency.
+   * The latency of the task.
    * 
    * @example
    * 0
@@ -452,7 +453,7 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress 
   destSchema?: string;
   /**
    * @remarks
-   * This parameter will be deprecated soon.
+   * **[Deprecated]** This parameter will be deprecated soon.
    * 
    * @example
    * 1
@@ -476,7 +477,7 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress 
   errMsg?: string;
   /**
    * @remarks
-   * The task completion time. The time follows the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+   * The completion time of the task. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
    * 
    * @example
    * 2022-03-31T03:36:11.000+00:00
@@ -492,7 +493,8 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress 
   id?: string;
   /**
    * @remarks
-   * Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+   * Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+   * 
    * - **N**: No.
    * - **Y**: Yes.
    * 
@@ -531,7 +533,7 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress 
   names?: string;
   /**
    * @remarks
-   * The item number.
+   * The serial number of the item.
    * 
    * @example
    * 1
@@ -539,7 +541,7 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress 
   orderNum?: number;
   /**
    * @remarks
-   * This parameter will be deprecated soon.
+   * **[Deprecated]** This parameter will be deprecated soon.
    * 
    * @example
    * demo
@@ -547,7 +549,7 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress 
   parentObj?: string;
   /**
    * @remarks
-   * The solution to a precheck failure.
+   * The repair method used when the precheck fails.
    * 
    * @example
    * CHECK__ERROR_SAME_OBJ_REPAIR
@@ -555,9 +557,9 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress 
   repairMethod?: string;
   /**
    * @remarks
-   * Indicates whether the specific item is configured to be skipped after it fails. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * Specifies whether to skip the specific item after it fails. Valid values:
+   * * **true**: Yes.
+   * * **false**: No.
    * 
    * @example
    * false
@@ -574,8 +576,8 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress 
   /**
    * @remarks
    * The check result. Valid values:
-   * - **Failed**: The check failed.
-   * - **Success**: The check succeeded.
+   * - **Failed**: failed.
+   * - **Success**: succeeded.
    * 
    * @example
    * Success
@@ -705,10 +707,10 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatus extends $da
   destRegionCidr?: string;
   /**
    * @remarks
-   * The connection method of the destination instance. Valid values:
+   * The connection type of the destination instance. Valid values:
    * - **ALIYUN**: Alibaba Cloud instance.
-   * - **OTHER**: Public IP address.
-   * - **ECS**: Self-managed database hosted on ECS.
+   * - **OTHER**: public IP address.
+   * - **ECS**: self-managed database hosted on ECS.
    * - **EXPRESS**: Express Connect circuit, VPN gateway, or Smart Access Gateway.
    * - **CEN**: Cloud Enterprise Network (CEN).
    * - **DG**: Database Gateway.
@@ -756,10 +758,10 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatus extends $da
   jobProgress?: DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress[];
   /**
    * @remarks
-   * The connection method of the source instance. Valid values:
+   * The connection type of the source instance. Valid values:
    * - **ALIYUN**: Alibaba Cloud instance.
-   * - **OTHER**: Public IP address.
-   * - **ECS**: Self-managed database hosted on ECS.
+   * - **OTHER**: public IP address.
+   * - **ECS**: self-managed database hosted on ECS.
    * - **EXPRESS**: Express Connect circuit, VPN gateway, or Smart Access Gateway.
    * - **CEN**: Cloud Enterprise Network (CEN).
    * - **DG**: Database Gateway.
@@ -787,8 +789,8 @@ export class DescribePreCheckStatusResponseBodyFullNetCheckJobStatus extends $da
   /**
    * @remarks
    * The check result. Valid values:
-   * - **Failed**: The check failed.
-   * - **Success**: The check succeeded.
+   * - **Failed**: failed.
+   * - **Success**: succeeded.
    * 
    * @example
    * Success
@@ -858,7 +860,7 @@ export class DescribePreCheckStatusResponseBodyJobProgressLogs extends $dara.Mod
    * The error message.
    * 
    * @example
-   * CREATE TABLE `dtstestdata`.`customer` (\\n`runoob_id`  int(10) unsigned   auto_increment  COMMENT \\"\\"   NOT NULL   , \\n`runoob_title`  varchar(100)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \\"\\"   NOT NULL   , \\n`runoob_author1216`  varchar(40)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \\"\\"   NOT NULL   , \\n`submission_date1216`  date     COMMENT \\"\\"   NULL   \\n, PRIMARY KEY (`runoob_id`)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=`utf8` DEFAULT COLLATE `utf8_general_ci` ROW_FORMAT= Dynamic comment = \\"\\" ;\\n
+   * CREATE TABLE `dtstestdata`.`customer` (\n`runoob_id`  int(10) unsigned   auto_increment  COMMENT \"\"   NOT NULL   , \n`runoob_title`  varchar(100)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \"\"   NOT NULL   , \n`runoob_author1216`  varchar(40)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \"\"   NOT NULL   , \n`submission_date1216`  date     COMMENT \"\"   NULL   \n, PRIMARY KEY (`runoob_id`)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=`utf8` DEFAULT COLLATE `utf8_general_ci` ROW_FORMAT= Dynamic comment = \"\" ;\n
    */
   errData?: string;
   /**
@@ -866,7 +868,7 @@ export class DescribePreCheckStatusResponseBodyJobProgressLogs extends $dara.Mod
    * The DTS error message when the specific item fails.
    * 
    * @example
-   * DTS-1020042 Execute sql error sql: Table \\"customer\\" already exists
+   * DTS-1020042 Execute sql error sql: Table \"customer\" already exists
    */
   errMsg?: string;
   /**
@@ -915,7 +917,7 @@ export class DescribePreCheckStatusResponseBodyJobProgressLogs extends $dara.Mod
 export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
   /**
    * @remarks
-   * The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+   * The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-16T08:01:31.000+00:00
@@ -923,7 +925,7 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
   bootTime?: string;
   /**
    * @remarks
-   * Indicates whether DTS supports skipping the specific item after it fails.
+   * Specifies whether DTS supports skipping the specific item after it fails.
    * 
    * @example
    * true
@@ -942,12 +944,12 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
    * The executed DDL operation.
    * 
    * @example
-   * CREATE TABLE `dtstestdata`.`order` (\\n`orderid`  int(11)     COMMENT \\"\\"   NOT NULL   , \\n`username`  char(32)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \\"\\"   NULL   , \\n`ordertime`  datetime     COMMENT \\"\\"   NULL   , \\n`commodity`  varchar(32)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \\"\\"   NULL   , \\n`phonenumber`  int(11)     COMMENT \\"\\"   NULL   , \\n`address`  text  CHARSET `utf8mb4` COLLATE `utf8mb4_general_ci`    COMMENT \\"\\"   NULL   \\n, PRIMARY KEY (`orderid`)) engine=InnoDB DEFAULT CHARSET=`gbk` DEFAULT COLLATE `gbk_chinese_ci` ROW_FORMAT= Dynamic comment = \\"\\" ;\\n
+   * CREATE TABLE `dtstestdata`.`order` (\n`orderid`  int(11)     COMMENT \"\"   NOT NULL   , \n`username`  char(32)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \"\"   NULL   , \n`ordertime`  datetime     COMMENT \"\"   NULL   , \n`commodity`  varchar(32)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \"\"   NULL   , \n`phonenumber`  int(11)     COMMENT \"\"   NULL   , \n`address`  text  CHARSET `utf8mb4` COLLATE `utf8mb4_general_ci`    COMMENT \"\"   NULL   \n, PRIMARY KEY (`orderid`)) engine=InnoDB DEFAULT CHARSET=`gbk` DEFAULT COLLATE `gbk_chinese_ci` ROW_FORMAT= Dynamic comment = \"\" ;\n
    */
   ddlSql?: string;
   /**
    * @remarks
-   * The incremental migration or synchronization latency.
+   * The incremental data migration or synchronization latency.
    * 
    * @example
    * 0
@@ -963,7 +965,7 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
   destSchema?: string;
   /**
    * @remarks
-   * This parameter will be deprecated soon.
+   * **[Deprecated]** This parameter will be deprecated soon.
    * 
    * @example
    * 1
@@ -987,7 +989,7 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
   errMsg?: string;
   /**
    * @remarks
-   * The completion time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>ZZ format (UTC).
+   * The time when the specific item was completed. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>ZZ format in UTC.
    * 
    * @example
    * 2022-03-16T08:01:34.000+00:00
@@ -995,7 +997,7 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
   finishTime?: string;
   /**
    * @remarks
-   * The ID recorded in the metadatabase.
+   * The ID of the record in the metadatabase.
    * 
    * @example
    * 5632
@@ -1003,7 +1005,8 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+   * Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+   * 
    * - **N**: No.
    * - **Y**: Yes.
    * 
@@ -1042,7 +1045,7 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
   names?: string;
   /**
    * @remarks
-   * The item number.
+   * The serial number of the item.
    * 
    * @example
    * 10
@@ -1050,7 +1053,7 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
   orderNum?: number;
   /**
    * @remarks
-   * This parameter will be deprecated soon.
+   * **[Deprecated]** This parameter will be deprecated soon.
    * 
    * @example
    * demo
@@ -1058,7 +1061,7 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
   parentObj?: string;
   /**
    * @remarks
-   * The solution if the specific item fails.
+   * The repair method corresponding to the failure of the specific item.
    * 
    * @example
    * CHECK__ERROR_SAME_OBJ_REPAIR
@@ -1066,9 +1069,9 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
   repairMethod?: string;
   /**
    * @remarks
-   * Indicates whether the specific item is configured to be skipped after it fails. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * Specifies whether to skip the specific item after it fails. Valid values:
+   * * **true**: Yes.
+   * * **false**: No.
    * 
    * @example
    * false
@@ -1085,6 +1088,7 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
   /**
    * @remarks
    * The execution progress status of the specific item. Valid values:
+   * 
    * - **NotStarted**: Not started.
    * - **Checking**: Checking.
    * - **Migrating**: Migrating.
@@ -1196,7 +1200,7 @@ export class DescribePreCheckStatusResponseBodyJobProgress extends $dara.Model {
 export class DescribePreCheckStatusResponseBodyNetworkDiagnosisResultDiagnosis extends $dara.Model {
   /**
    * @remarks
-   * The documentation URL for the China site.
+   * The documentation URL for China.
    * 
    * @example
    * https://***.ali***.com/document_detail/470447.html
@@ -1312,7 +1316,7 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
    * The error record.
    * 
    * @example
-   * CREATE TABLE `dtstestdata`.`customer` (\\n`runoob_id` int(10) unsigned auto_increment COMMENT \\"\\" NOT NULL , \\n`runoob_title` varchar(100) CHARSET `utf8` COLLATE `utf8_general_ci` COMMENT \\"\\" NOT NULL , \\n`runoob_author1216` varchar(40) CHARSET `utf8` COLLATE `utf8_general_ci` COMMENT \\"\\" NOT NULL , \\n`submission_date1216` date COMMENT \\"\\" NULL \\n, PRIMARY KEY (`runoob_id`)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=`utf8` DEFAULT COLLATE `utf8_general_ci` ROW_FORMAT= Dynamic comment = \\"\\" ;\\n
+   * CREATE TABLE `dtstestdata`.`customer` (\n`runoob_id` int(10) unsigned auto_increment COMMENT \"\" NOT NULL , \n`runoob_title` varchar(100) CHARSET `utf8` COLLATE `utf8_general_ci` COMMENT \"\" NOT NULL , \n`runoob_author1216` varchar(40) CHARSET `utf8` COLLATE `utf8_general_ci` COMMENT \"\" NOT NULL , \n`submission_date1216` date COMMENT \"\" NULL \n, PRIMARY KEY (`runoob_id`)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=`utf8` DEFAULT COLLATE `utf8_general_ci` ROW_FORMAT= Dynamic comment = \"\" ;\n
    */
   errData?: string;
   /**
@@ -1369,7 +1373,7 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
 export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress extends $dara.Model {
   /**
    * @remarks
-   * The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+   * The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-30T03:36:11.000+00:00
@@ -1378,8 +1382,8 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
   /**
    * @remarks
    * Indicates whether DTS supports skipping the item after it fails. Valid values:
-   * * **true**: Yes.
-   * * **false**: No.
+   * * **true**: yes.
+   * * **false**: no.
    * 
    * @example
    * false
@@ -1403,7 +1407,7 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
   ddlSql?: string;
   /**
    * @remarks
-   * The incremental data migration or synchronization latency.
+   * The incremental data migration latency or synchronization latency.
    * 
    * @example
    * 0
@@ -1419,10 +1423,10 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
   destSchema?: string;
   /**
    * @remarks
-   * This parameter will be deprecated soon.
+   * **[Deprecated]** This parameter will be deprecated soon.
    * 
    * @example
-   * None
+   * 1
    */
   diffRow?: number;
   /**
@@ -1443,7 +1447,7 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
   errMsg?: string;
   /**
    * @remarks
-   * The completion time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+   * The completion time. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-31T03:36:11.000+00:00
@@ -1459,7 +1463,8 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
   id?: string;
   /**
    * @remarks
-   * Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+   * Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+   * 
    * - **N**: No.
    * - **Y**: Yes.
    * 
@@ -1498,7 +1503,7 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
   names?: string;
   /**
    * @remarks
-   * The item number.
+   * The serial number of the item.
    * 
    * @example
    * 1
@@ -1506,7 +1511,7 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
   orderNum?: number;
   /**
    * @remarks
-   * This parameter will be deprecated soon.
+   * **[Deprecated]** This parameter will be deprecated soon.
    * 
    * @example
    * None
@@ -1514,7 +1519,7 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
   parentObj?: string;
   /**
    * @remarks
-   * The solution to a precheck failure.
+   * The repair method used when the precheck fails.
    * 
    * @example
    * CHECK__ERROR_SAME_OBJ_REPAIR
@@ -1523,8 +1528,8 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
   /**
    * @remarks
    * Indicates whether the task is skipped. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * @example
    * true
@@ -1541,12 +1546,13 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgres
   /**
    * @remarks
    * The execution status of the subtask. Valid values:
+   * 
    * - **NotStarted**: Not started.
    * - **Suspending**: Suspending.
    * - **Checking**: Checking.
    * - **Migrating**: Migrating.
    * - **Failed**: Failed.
-   * - **Catched**: Incremental migration or synchronization in progress.
+   * - **Catched**: Incremental data migration or synchronization in progress.
    * - **Finished**: Finished.
    * 
    * @example
@@ -1655,10 +1661,10 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatus extends $
    * @remarks
    * The task code, which indicates the type of the queried subtask. Valid values:
    * 
-   * - **01**: Precheck.
-   * - **02**: Schema migration or initial schema synchronization.
-   * - **03**: Full data migration or initial full data synchronization.
-   * - **04**: Incremental data migration or incremental data synchronization.
+   * - **01**: precheck.
+   * - **02**: schema migration or initial schema synchronization.
+   * - **03**: full data migration or initial full data synchronization.
+   * - **04**: incremental data migration or incremental data synchronization.
    * 
    * @example
    * 02
@@ -1696,12 +1702,13 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatus extends $
   /**
    * @remarks
    * The execution status of the subtask. Valid values:
+   * 
    * - **NotStarted**: Not started.
    * - **Suspending**: Suspending.
    * - **Checking**: Checking.
    * - **Migrating**: Migrating.
    * - **Failed**: Failed.
-   * - **Catched**: Incremental migration or synchronization in progress.
+   * - **Catched**: Incremental data migration or synchronization in progress.
    * - **Finished**: Finished.
    * 
    * @example
@@ -1755,16 +1762,17 @@ export class DescribePreCheckStatusResponseBodySubDistributedJobStatus extends $
 export class DescribePreCheckStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of evaluation tasks.
+   * The display list of the evaluation task.
    */
   analysisJobProgress?: DescribePreCheckStatusResponseBodyAnalysisJobProgress[];
   /**
    * @remarks
-   * The task code, which represents the queried subtask. Valid values:
+   * The task code that represents the queried subtask. Valid values:
+   * 
    * - **01**: Precheck.
-   * - **02**: Schema migration or initialization.
-   * - **03**: Full data migration or initialization.
-   * - **04**: Incremental migration or synchronization.
+   * - **02**: Schema migration or initial schema synchronization.
+   * - **03**: Full data migration or initial full data synchronization.
+   * - **04**: Incremental data migration or synchronization.
    * 
    * @example
    * 01
@@ -1852,12 +1860,13 @@ export class DescribePreCheckStatusResponseBody extends $dara.Model {
   /**
    * @remarks
    * The execution status of the subtask. Valid values:
+   * 
    * - **NotStarted**: Not started.
    * - **Suspending**: Suspending.
    * - **Checking**: Checking.
    * - **Migrating**: Migrating.
    * - **Failed**: Failed.
-   * - **Catched**: Incremental migration or synchronization in progress.
+   * - **Catched**: Incremental data migration or synchronization in progress.
    * - **Finished**: Finished.
    * 
    * @example

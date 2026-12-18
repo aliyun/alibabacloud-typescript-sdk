@@ -319,7 +319,7 @@ export class DescribeMigrationJobDetailResponseBody extends $dara.Model {
   structureInitializationDetailList?: DescribeMigrationJobDetailResponseBodyStructureInitializationDetailList;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

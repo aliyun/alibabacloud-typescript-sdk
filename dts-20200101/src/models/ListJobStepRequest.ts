@@ -15,7 +15,7 @@ export class ListJobStepRequest extends $dara.Model {
   dtsJobId?: string;
   /**
    * @remarks
-   * The region ID of the DTS instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+   * The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
    * 
    * @example
    * cn-hangzhou
@@ -31,7 +31,7 @@ export class ListJobStepRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
+   * Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 

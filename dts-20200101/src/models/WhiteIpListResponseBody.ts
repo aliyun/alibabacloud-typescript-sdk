@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class WhiteIpListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The IP address whitelist adapted for the destination VPC NAT gateway.
+   * The IP whitelist for the destination VPC NAT gateway.
    * 
    * @example
    * 127.0.0.1
@@ -69,7 +69,7 @@ export class WhiteIpListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The IP address whitelist adapted for the source VPC NAT gateway.
+   * The IP whitelist for the source VPC NAT gateway.
    * 
    * @example
    * 127.0.0.1
@@ -77,9 +77,9 @@ export class WhiteIpListResponseBody extends $dara.Model {
   srcIpList?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * - **true**: The request was successful.
-   * - **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

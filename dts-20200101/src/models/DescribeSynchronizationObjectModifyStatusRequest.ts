@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSynchronizationObjectModifyStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be discontinued.
+   * The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
    * 
    * @example
    * 12323344****
@@ -13,7 +13,7 @@ export class DescribeSynchronizationObjectModifyStatusRequest extends $dara.Mode
   accountId?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. **ClientToken** can contain only ASCII characters and cannot exceed 64 characters in length.
+   * Ensures the idempotence of the request. You can generate the value on your client. Make sure that the value is unique across different requests. **ClientToken** supports only ASCII characters and can be up to 64 characters in length.
    * 
    * @example
    * 0c593ea1-3bea-11e9-b96b-88e9fe63****
@@ -30,7 +30,7 @@ export class DescribeSynchronizationObjectModifyStatusRequest extends $dara.Mode
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmzawhxxc****
@@ -38,7 +38,7 @@ export class DescribeSynchronizationObjectModifyStatusRequest extends $dara.Mode
   resourceGroupId?: string;
   /**
    * @remarks
-   * The task ID, which is returned when you call the [ModifySynchronizationObject](https://help.aliyun.com/document_detail/49451.html) operation to modify synchronization objects.
+   * The task ID. This value is returned when you call the [ModifySynchronizationObject](https://help.aliyun.com/document_detail/49451.html) operation to modify synchronization objects.
    * 
    * This parameter is required.
    * 

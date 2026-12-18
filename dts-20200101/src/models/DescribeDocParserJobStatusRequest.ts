@@ -11,6 +11,13 @@ export class DescribeDocParserJobStatusRequest extends $dara.Model {
    * dts-20250729-l3m1213ye7l****
    */
   dtsJobId?: string;
+  /**
+   * @remarks
+   * The ID of the RAGFlow instance used to process the document.
+   * 
+   * @example
+   * dts-example-rag
+   */
   ragInstanceId?: string;
   /**
    * @remarks

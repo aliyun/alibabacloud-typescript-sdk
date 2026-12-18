@@ -28,7 +28,7 @@ export class StartReverseWriterRequest extends $dara.Model {
    * The resource group ID. This is a global parameter and does not need to be passed in for this operation.
    * 
    * @example
-   * 资源组ID，全局参数，当前API无需传入。
+   * The ID of the resource group. This is a global parameter and does not need to be specified for the current API.
    */
   resourceGroupId?: string;
   static names(): { [key: string]: string } {

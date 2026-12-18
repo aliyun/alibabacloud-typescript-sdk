@@ -28,7 +28,7 @@ export class ListDedicatedClusterRequest extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: **1**.
+   * The page number. The value must be greater than 0 and not exceed the maximum value of the Integer data type. Default value: **1**.
    * 
    * @example
    * 1
@@ -46,7 +46,7 @@ export class ListDedicatedClusterRequest extends $dara.Model {
    * @remarks
    * The specific content of the query condition.
    * 
-   * > You must specify **Type** to define the query key.
+   * > You must specify **Type** in advance to define the query condition.
    * 
    * @example
    * dtspk3f13r731m****
@@ -93,7 +93,7 @@ export class ListDedicatedClusterRequest extends $dara.Model {
    * - **INSTANCE**: The cluster instance ID.
    * - **DEDICATEDCLUSTERID**: The dedicated cluster ID.
    * 
-   * > You must specify **Params** to define the query condition.
+   * > You must specify **Params** to define the specific content of the query condition.
    * 
    * @example
    * NAME

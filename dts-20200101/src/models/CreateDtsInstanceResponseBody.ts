@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDtsInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the call fails.
+   * The error code returned when the call fails.
    * 
    * @example
    * InternalError
@@ -13,7 +13,7 @@ export class CreateDtsInstanceResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned if the call fails.
+   * The error message returned when the call fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.
@@ -29,7 +29,7 @@ export class CreateDtsInstanceResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * bi6e22ay243****
@@ -37,7 +37,7 @@ export class CreateDtsInstanceResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * C166D79D-436B-45F0-B5A5-25E1****
@@ -45,7 +45,7 @@ export class CreateDtsInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

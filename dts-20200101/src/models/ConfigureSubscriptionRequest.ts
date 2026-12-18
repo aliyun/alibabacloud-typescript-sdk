@@ -14,7 +14,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   checkpoint?: string;
   /**
    * @remarks
-   * The objects to be tracked. The value is a JSON string. For more information, see [Specify the objects to be migrated, synchronized, or tracked](https://help.aliyun.com/document_detail/209545.html).
+   * The objects to track, in JSON format. For more information, see [Objects for data migration, synchronization, and change tracking](https://help.aliyun.com/document_detail/209545.html).
    * 
    * This parameter is required.
    * 
@@ -24,7 +24,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   dbList?: string;
   /**
    * @remarks
-   * The ID of the dedicated DTS cluster. This parameter is used to schedule the change tracking task to a specified dedicated DTS cluster.
+   * The ID of the DTS dedicated cluster. This parameter is used to schedule the change tracking task to a specified DTS dedicated cluster.
    * 
    * @example
    * dtscluster_atyl3b5214uk***
@@ -44,8 +44,8 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   /**
    * @remarks
    * The mobile phone numbers of the contacts to receive latency alerts. Separate multiple mobile phone numbers with commas (,).
-   * > - This parameter is supported only on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
-   * - The international site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+   * > - This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+   * - The Alibaba Cloud International site does not support SMS alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
    * 
    * @example
    * 1361234****,1371234****
@@ -53,8 +53,8 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   delayPhone?: string;
   /**
    * @remarks
-   * The threshold for triggering a latency alert. The value must be an integer in seconds. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid latency fluctuations caused by network or database loads.
-   * > This parameter is required when **DelayNotice** is set to **true**.
+   * The threshold that triggers latency alerts. The value must be an integer in seconds. Set the threshold based on your business requirements. Set the threshold to 10 seconds or more to prevent false alerts caused by latency fluctuations due to network or database loads.
+   * > This parameter is required if the **DelayNotice** parameter is set to **true**.
    * 
    * @example
    * 10
@@ -64,8 +64,8 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
    * @remarks
    * The environment tag of the DTS instance. Valid values:
    * 
-   * - **normal**: **Normal**.
-   * - **online**: **Online**.
+   * - **normal**: Normal
+   * - **online**: Online
    * 
    * @example
    * normal
@@ -90,7 +90,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the change tracking task.
-   * > Specify a name that reflects the business purpose to facilitate subsequent identification. The name does not need to be unique.
+   * > Specify a descriptive name that reflects the business purpose for easier identification. The name does not need to be unique.
    * 
    * This parameter is required.
    * 
@@ -112,8 +112,8 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   /**
    * @remarks
    * The mobile phone numbers of the contacts to receive exception alerts. Separate multiple mobile phone numbers with commas (,).
-   * > - This parameter is supported only on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
-   * - The international site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+   * > - This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+   * - The Alibaba Cloud International site does not support SMS alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
    * 
    * @example
    * 1361234****,1371234****
@@ -151,7 +151,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to supplement the information about the source and destination databases, such as the data storage format of the destination Kafka database and the CEN instance ID. For more information, see the metric description in [Reserve metric description](https://help.aliyun.com/document_detail/176470.html).
+   * The reserved parameters of DTS, in JSON format. You can specify this parameter to supplement the information about the source and destination databases, such as the data storage format of the destination Kafka database and the CEN instance ID. For more information, see the [Reserve metric description](https://help.aliyun.com/document_detail/176470.html) metric description.
    * 
    * @example
    * {      "srcInstanceId": "cen-9kqshqum*******"  }
@@ -167,7 +167,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The name of the database to be tracked.
+   * The name of the database to track.
    * 
    * @example
    * dtstestdata
@@ -175,9 +175,9 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   sourceEndpointDatabaseName?: string;
   /**
    * @remarks
-   * The type of the source database. Valid values: **MySQL**, **PostgreSQL**, and **Oracle**.
+   * The engine type of the source database. Valid values: **MySQL**, **PostgreSQL**, and **Oracle**.
    * 
-   * > If the source database is a self-managed database, this parameter is required.
+   * > This parameter is required if the source database is a self-managed database.
    * 
    * @example
    * PostgreSQL
@@ -186,7 +186,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   /**
    * @remarks
    * The endpoint of the source database.
-   * > This parameter is available and required only when the source database is a self-managed database.
+   * > This parameter is available and required only if the source database is a self-managed database.
    * 
    * @example
    * 172.16.8*.***
@@ -195,7 +195,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   /**
    * @remarks
    * The source instance ID.
-   * > This parameter is active and required only when the instance type of the source database is ApsaraDB RDS for MySQL, PolarDB-X 1.0, or PolarDB for MySQL.
+   * > This parameter is active and required only if the instance type of the source database is ApsaraDB RDS for MySQL, PolarDB-X 1.0, or PolarDB for MySQL.
    * 
    * @example
    * rm-bp1zc3iyqe3qw****
@@ -209,7 +209,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
    * - **PolarDB**: PolarDB for MySQL.
    * - **DRDS**: PolarDB-X 1.0.
    * - **LocalInstance**: A self-managed database with a public IP address.
-   * - **ECS**: A self-managed database hosted on Elastic Compute Service (ECS).
+   * - **ECS**: A self-managed database hosted on an ECS instance.
    * - **Express**: A self-managed database connected over an Express Connect circuit.
    * - **CEN**: A self-managed database connected over a Cloud Enterprise Network (CEN) instance.
    * - **dg**: A self-managed database connected over a database gateway.
@@ -221,7 +221,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   /**
    * @remarks
    * The system ID (SID) of the Oracle database.
-   * > This parameter is available and required only when the source database is a self-managed Oracle database and the Oracle database is not a Real Application Cluster (RAC) instance.
+   * > This parameter is available and required only if the source database is a self-managed Oracle database and the Oracle database is not a Real Application Cluster (RAC) instance.
    * 
    * @example
    * testsid
@@ -230,7 +230,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   /**
    * @remarks
    * The Alibaba Cloud account ID to which the source instance belongs.
-   * > This parameter is available and required only when you configure a change tracking task across Alibaba Cloud accounts.
+   * > This parameter is available and required only when you configure change tracking across Alibaba Cloud accounts.
    * 
    * @example
    * 140692647406****
@@ -238,7 +238,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   sourceEndpointOwnerID?: string;
   /**
    * @remarks
-   * The password of the database account of the source instance.
+   * The password of the database account for the source instance.
    * 
    * @example
    * Test123456
@@ -247,7 +247,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   /**
    * @remarks
    * The service port number of the source database.
-   * > This parameter is available and required only when the source database is a self-managed database.
+   * > This parameter is available and required only if the source database is a self-managed database.
    * 
    * @example
    * 3306
@@ -264,7 +264,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   sourceEndpointRegion?: string;
   /**
    * @remarks
-   * The RAM role that is authorized to access the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.
+   * The authorized RAM role of the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.
    * > For more information about the required permissions and authorization methods, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
    * 
    * @example
@@ -274,7 +274,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   /**
    * @remarks
    * The database account of the source instance.
-   * > The required permissions vary based on the database to be tracked. For more information, see the permissions required for the database account in [Prepare the database accounts for change tracking](https://help.aliyun.com/document_detail/212653.html).
+   * > The required permissions vary based on the database to track. For more information, see the "Permissions" section in [Prepare the database accounts for change tracking](https://help.aliyun.com/document_detail/212653.html).
    * 
    * @example
    * dtstest
@@ -287,7 +287,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/ca-cert.pem
    */
   srcCaCertificateOssUrl?: string;
   /**
@@ -297,7 +297,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * DtsCert****2026
    */
   srcCaCertificatePassword?: string;
   /**
@@ -307,7 +307,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-cert.pem
    */
   srcClientCertOssUrl?: string;
   /**
@@ -317,7 +317,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-key.pem
    */
   srcClientKeyOssUrl?: string;
   /**
@@ -327,12 +327,12 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
    * > This feature is not supported. Do not specify this parameter.
    * 
    * @example
-   * ****
+   * DtsCert****2026
    */
   srcClientPassword?: string;
   /**
    * @remarks
-   * Specifies whether to track DDL statements. Valid values:
+   * Specifies whether to track data definition language (DDL) operations. Valid values:
    * 
    * - **true**: Yes. This is the default value.
    * - **false**: No.
@@ -343,7 +343,7 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   subscriptionDataTypeDDL?: boolean;
   /**
    * @remarks
-   * Specifies whether to track DML statements. Valid values:
+   * Specifies whether to track data manipulation language (DML) operations. Valid values:
    * - **true**: Yes. This is the default value.
    * - **false**: No.
    * 
@@ -355,8 +355,8 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
    * @remarks
    * The network type of the change tracking task. Set the value to **vpc**, which specifies a virtual private cloud (VPC).
    * 
-   * > - If you specify this parameter, the change tracking task is defined as a new version. You must also correctly set the **SubscriptionInstanceVPCId** and **SubscriptionInstanceVSwitchID** parameters. If you do not specify this parameter, the change tracking task is defined as a legacy version.
-   * - Legacy change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, and PolarDB-X 1.0 instances. New change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, PolarDB for MySQL clusters, and Oracle databases.
+   * > - If you specify this parameter, the change tracking task is defined as a new-version task. You must also correctly set the **SubscriptionInstanceVPCId** and **SubscriptionInstanceVSwitchID** parameters. If you do not specify this parameter, the change tracking task is defined as a legacy task.
+   * - Legacy change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, and PolarDB-X 1.0 instances. New-version change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, PolarDB for MySQL clusters, and Oracle databases.
    * 
    * This parameter is required.
    * 
@@ -366,8 +366,8 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   subscriptionInstanceNetworkType?: string;
   /**
    * @remarks
-   * The VPC ID of the change tracking instance.
-   * > This parameter is available and required only when **SubscriptionInstanceNetworkType** is set to **vpc**.
+   * The ID of the VPC where the change tracking instance resides.
+   * > This parameter is available and required only if the **SubscriptionInstanceNetworkType** parameter is set to **vpc**.
    * 
    * @example
    * vpc-bp1vwnn14rqpyiczj****
@@ -375,8 +375,8 @@ export class ConfigureSubscriptionRequest extends $dara.Model {
   subscriptionInstanceVPCId?: string;
   /**
    * @remarks
-   * The vSwitch ID of the change tracking instance.
-   * > This parameter is available and required only when **SubscriptionInstanceNetworkType** is set to **vpc**.
+   * The ID of the vSwitch where the change tracking instance resides.
+   * > This parameter is available and required only if the **SubscriptionInstanceNetworkType** parameter is set to **vpc**.
    * 
    * @example
    * vsw-bp10df3mxae6lpmku****

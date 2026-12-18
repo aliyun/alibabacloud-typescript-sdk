@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSynchronizationObjectModifyStatusResponseBodyDataInitializationStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned when initial full data synchronization failed.
+   * The error message returned if initial full data synchronization fails.
    * 
    * @example
-   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The progress of initial full data synchronization, in percentage.
+   * The progress of initial full data synchronization. Unit: %.
    * 
    * @example
    * 100
@@ -29,7 +29,11 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyDataInitializa
   progress?: string;
   /**
    * @remarks
-   * The status of the synchronization object change. Valid values: -**notstarted**: not started. -**migrating**: synchronizing. -**failed**: synchronization failed. -**finaciallocked**: financial lock.
+   * The status of the synchronization object modification. Valid values:
+   * - **notstarted**: The task is not started.
+   * - **migrating**: The synchronization is in progress.
+   * - **failed**: The synchronization failed.
+   * - **finaciallocked**: Financial lock due to overdue payment.
    * 
    * @example
    * Finished
@@ -65,7 +69,7 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyDataInitializa
 export class DescribeSynchronizationObjectModifyStatusResponseBodyDataSynchronizationStatus extends $dara.Model {
   /**
    * @remarks
-   * The synchronization latency of incremental data synchronization, in seconds.
+   * The latency of incremental data synchronization. Unit: seconds.
    * 
    * @example
    * 0
@@ -73,15 +77,15 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyDataSynchroniz
   delay?: string;
   /**
    * @remarks
-   * The error message returned when incremental data synchronization failed.
+   * The error message returned if incremental data synchronization fails.
    * 
    * @example
-   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The progress of incremental data synchronization, in percentage.
+   * The progress of incremental data synchronization. Unit: %.
    * 
    * @example
    * 100
@@ -89,14 +93,14 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyDataSynchroniz
   percent?: string;
   /**
    * @remarks
-   * The status of the synchronization object change. Valid values:
+   * The status of the synchronization object modification. Valid values:
    * 
-   * - **NotStarted**: not started.
-   * - **Prechecking**: running the precheck.
-   * - **PrecheckFailed**: the precheck failed.
-   * - **Migrating**: synchronizing.
-   * - **Failed**: synchronization failed.
-   * - **Finished**: synchronization completed.
+   * - **NotStarted**: The task is not started.
+   * - **Prechecking**: The precheck is in progress.
+   * - **PrecheckFailed**: The precheck failed.
+   * - **Migrating**: The synchronization is in progress.
+   * - **Failed**: The synchronization failed.
+   * - **Finished**: The synchronization is completed.
    * 
    * @example
    * Finished
@@ -134,8 +138,8 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus
    * @remarks
    * The check result. Valid values:
    * 
-   * - Success: The precheck item was passed.
-   * - Failed: The precheck item was not passed.
+   * - Success: The item passed the check.
+   * - Failed: The item failed the check.
    * 
    * @example
    * Success
@@ -143,10 +147,10 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus
   checkStatus?: string;
   /**
    * @remarks
-   * The error message returned when the precheck item was not passed.
+   * The error message returned if the precheck fails.
    * 
    * @example
-   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
    */
   errorMessage?: string;
   /**
@@ -159,8 +163,8 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus
   itemName?: string;
   /**
    * @remarks
-   * The method to fix the precheck failure.
-   * > This parameter is returned only when the value of the **CheckStatus** parameter is Failed.
+   * The troubleshooting method for a failed precheck.
+   * > This parameter is returned only when the **CheckStatus** parameter is set to Failed.
    * 
    * @example
    * CHECK_ERROR_DEST_CONN_REPAIR2
@@ -196,12 +200,12 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus
 export class DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus extends $dara.Model {
   /**
    * @remarks
-   * The execution details of each precheck item.
+   * The execution status of each precheck item.
    */
   detail?: DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatusDetail[];
   /**
    * @remarks
-   * The precheck progress, in percentage.
+   * The precheck progress. Unit: %.
    * 
    * @example
    * 100
@@ -246,15 +250,15 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus
 export class DescribeSynchronizationObjectModifyStatusResponseBodyStructureInitializationStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned when initial schema synchronization failed.
+   * The error message returned if initial schema synchronization fails.
    * 
    * @example
-   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The progress of initial schema synchronization, in percentage.
+   * The progress of initial schema synchronization. Unit: %.
    * 
    * @example
    * 100
@@ -262,7 +266,7 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyStructureIniti
   percent?: string;
   /**
    * @remarks
-   * The number of tables for which initial schema synchronization has been completed.
+   * The number of tables for which initial schema synchronization is completed.
    * 
    * @example
    * 1
@@ -270,7 +274,11 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyStructureIniti
   progress?: string;
   /**
    * @remarks
-   * The initial schema synchronization status. Valid values: NotStarted: not started. Migrating: initializing. Failed: initialization failed. Finished: initialization completed.
+   * The status of initial schema synchronization. Valid values:
+   * - NotStarted: The task is not started.
+   * - Migrating: The initial schema synchronization is in progress.
+   * - Failed: The initial schema synchronization failed.
+   * - Finished: The initial schema synchronization is completed.
    * 
    * @example
    * Finished
@@ -306,18 +314,18 @@ export class DescribeSynchronizationObjectModifyStatusResponseBodyStructureIniti
 export class DescribeSynchronizationObjectModifyStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The initial full data synchronization status.
+   * The status of initial full data synchronization.
    */
   dataInitializationStatus?: DescribeSynchronizationObjectModifyStatusResponseBodyDataInitializationStatus;
   /**
    * @remarks
-   * The incremental data synchronization status.
-   * > This parameter set and its response parameters will be discontinued.
+   * The status of incremental data synchronization.
+   * > This parameter collection and its included response parameters will be deprecated soon.
    */
   dataSynchronizationStatus?: DescribeSynchronizationObjectModifyStatusResponseBodyDataSynchronizationStatus;
   /**
    * @remarks
-   * The error code returned when the call failed.
+   * The error code returned if the call fails.
    * 
    * @example
    * InternalError
@@ -325,7 +333,7 @@ export class DescribeSynchronizationObjectModifyStatusResponseBody extends $dara
   errCode?: string;
   /**
    * @remarks
-   * The error message returned when the call failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.
@@ -333,10 +341,10 @@ export class DescribeSynchronizationObjectModifyStatusResponseBody extends $dara
   errMessage?: string;
   /**
    * @remarks
-   * The error message returned when the task to modify synchronization objects failed.
+   * The error message returned if the task that modifies synchronization objects fails.
    * 
    * @example
-   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
    */
   errorMessage?: string;
   /**
@@ -346,7 +354,7 @@ export class DescribeSynchronizationObjectModifyStatusResponseBody extends $dara
   precheckStatus?: DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * B38C644B-4395-4F6F-86E3-592F26BE****
@@ -354,14 +362,14 @@ export class DescribeSynchronizationObjectModifyStatusResponseBody extends $dara
   requestId?: string;
   /**
    * @remarks
-   * The status of the synchronization object change. Valid values:
+   * The status of the synchronization object modification. Valid values:
    * 
-   * - **NotStarted**: not started.
-   * - **Prechecking**: running the precheck.
-   * - **PrecheckFailed**: the precheck failed.
-   * - **Migrating**: synchronizing.
-   * - **Failed**: synchronization failed.
-   * - **Finished**: synchronization completed.
+   * - **NotStarted**: The task is not started.
+   * - **Prechecking**: The precheck is in progress.
+   * - **PrecheckFailed**: The precheck failed.
+   * - **Migrating**: The synchronization is in progress.
+   * - **Failed**: The synchronization failed.
+   * - **Finished**: The synchronization is completed.
    * 
    * @example
    * Finished
@@ -369,12 +377,12 @@ export class DescribeSynchronizationObjectModifyStatusResponseBody extends $dara
   status?: string;
   /**
    * @remarks
-   * The initial schema synchronization status.
+   * The status of initial schema synchronization.
    */
   structureInitializationStatus?: DescribeSynchronizationObjectModifyStatusResponseBodyStructureInitializationStatus;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

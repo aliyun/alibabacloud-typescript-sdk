@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateConsumerGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.
+   * The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
    * 
    * @example
    * 12323344****
@@ -18,7 +18,7 @@ export class CreateConsumerGroupRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Test consumer group
+   * Test subscription group
    */
   consumerGroupName?: string;
   /**
@@ -38,7 +38,7 @@ export class CreateConsumerGroupRequest extends $dara.Model {
    * @remarks
    * The username of the consumer group.
    * 
-   * The username can contain uppercase letters, lowercase letters, digits, and underscores (_).
+   * The username can contain uppercase letters, lowercase letters, digits, and underscores.
    * The username can be up to 16 characters in length.
    * 
    * This parameter is required.

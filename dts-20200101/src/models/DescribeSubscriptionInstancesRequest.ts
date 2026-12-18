@@ -59,7 +59,7 @@ export class DescribeSubscriptionInstancesRequest extends $dara.Model {
   accountId?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. **ClientToken** supports only ASCII characters and can be up to 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
    * 
    * @example
    * 0c593ea1-3bea-11e9-b96b-88e9fe63****
@@ -101,7 +101,7 @@ export class DescribeSubscriptionInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the change tracking instance.
-   * > If you specify this parameter, DTS returns the change tracking instances whose names contain the specified value.
+   * > If you specify this parameter, DTS returns the change tracking instances whose names contain the specified value in the response.
    * 
    * @example
    * MySQL change tracking
@@ -109,7 +109,7 @@ export class DescribeSubscriptionInstancesRequest extends $dara.Model {
   subscriptionInstanceName?: string;
   /**
    * @remarks
-   * The tags of the data migration instances. This parameter is used as a filter. If this parameter is specified, only instances that have the specified tags are returned.
+   * The tags of the data migration instance. These tags are used as filter conditions. If you specify this parameter, only instances that have the specified tags are returned.
    */
   tag?: DescribeSubscriptionInstancesRequestTag[];
   static names(): { [key: string]: string } {

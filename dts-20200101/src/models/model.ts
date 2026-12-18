@@ -292,7 +292,9 @@ export { DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus } f
 export { DescribeSynchronizationObjectModifyStatusResponseBodyStructureInitializationStatus } from './DescribeSynchronizationObjectModifyStatusResponseBody';
 export { ListDedicatedClusterResponseBodyDedicatedClusterStatusListDedicatedClusterStatus } from './ListDedicatedClusterResponseBody';
 export { ListDedicatedClusterResponseBodyDedicatedClusterStatusList } from './ListDedicatedClusterResponseBody';
+export { ListJobStepResponseBodyJobStepsDestConnForUser } from './ListJobStepResponseBody';
 export { ListJobStepResponseBodyJobStepsErrorDetails } from './ListJobStepResponseBody';
+export { ListJobStepResponseBodyJobStepsSrcConnForUser } from './ListJobStepResponseBody';
 export { ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails } from './ListJobStepResponseBody';
 export { ListJobStepResponseBodyJobStepsSubJobSteps } from './ListJobStepResponseBody';
 export { ListJobStepResponseBodyJobSteps } from './ListJobStepResponseBody';
@@ -486,6 +488,9 @@ export { DescribeInitializationStatusResponse } from './DescribeInitializationSt
 export { DescribeJobMonitorRuleRequest } from './DescribeJobMonitorRuleRequest';
 export { DescribeJobMonitorRuleResponseBody } from './DescribeJobMonitorRuleResponseBody';
 export { DescribeJobMonitorRuleResponse } from './DescribeJobMonitorRuleResponse';
+export { DescribeJobPerformanceRequest } from './DescribeJobPerformanceRequest';
+export { DescribeJobPerformanceResponseBody } from './DescribeJobPerformanceResponseBody';
+export { DescribeJobPerformanceResponse } from './DescribeJobPerformanceResponse';
 export { DescribeMetricListRequest } from './DescribeMetricListRequest';
 export { DescribeMetricListResponseBody } from './DescribeMetricListResponseBody';
 export { DescribeMetricListResponse } from './DescribeMetricListResponse';

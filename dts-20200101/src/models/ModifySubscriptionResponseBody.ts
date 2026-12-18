@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifySubscriptionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned when the request fails.
+   * The error code returned when the call fails.
    * 
    * @example
    * InternalError
@@ -13,7 +13,7 @@ export class ModifySubscriptionResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned when the request fails.
+   * The error message returned when the call fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.

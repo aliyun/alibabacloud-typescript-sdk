@@ -7,7 +7,7 @@ export class CreateDocParserJobRequest extends $dara.Model {
    * @remarks
    * The name of the document to be parsed.
    * 
-   * > The name must include the file name extension. Only .pdf is supported.
+   * > The name must include the file name extension. Only the .pdf extension is supported.
    * 
    * @example
    * 2.pdf
@@ -17,16 +17,23 @@ export class CreateDocParserJobRequest extends $dara.Model {
    * @remarks
    * The OSS URL of the document to be parsed.
    * 
-   * > This parameter is automatically populated when you use an SDK to call this operation.
+   * > This parameter is automatically populated when you use an SDK to call the operation.
    * 
    * @example
    * https://oss-cn-hangzhou.aliyuncs.com/storage/pdf/40184458-fbb0-44cf-a391-350628ceccdd17375122****
    */
   fileUrl?: string;
+  /**
+   * @remarks
+   * The instance ID of DTS RagFlow.
+   * 
+   * @example
+   * dts-example-rag
+   */
   ragInstanceId?: string;
   /**
    * @remarks
-   * The region ID of the document parsing task. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+   * The ID of the region where the document parsing task resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
    * 
    * @example
    * cn-hangzhou
@@ -34,7 +41,7 @@ export class CreateDocParserJobRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmzawhxxc****

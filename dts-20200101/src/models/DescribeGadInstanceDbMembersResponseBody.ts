@@ -87,8 +87,8 @@ export class DescribeGadInstanceDbMembersResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace the **%s** placeholder in the **ErrMessage** error message.
-   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, it indicates that the **Type** request parameter is invalid.
+   * The dynamic error message, which is used to replace **%s** in the **ErrMessage** response parameter.
+   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, the **Type** request parameter is invalid.
    * 
    * @example
    * DtsJobId
@@ -177,9 +177,10 @@ export class DescribeGadInstanceDbMembersResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * - **true**: The request was successful.
-   * - **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * 
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * True

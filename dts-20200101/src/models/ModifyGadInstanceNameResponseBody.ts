@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyGadInstanceNameResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2021-06-28 17:34:53.0
+   * 1609459200000
    */
   createTime?: number;
   /**
    * @remarks
-   * The dynamic error code. This parameter will be deprecated.
+   * The dynamic error code. This parameter is deprecated and will be removed in a future release.
    * 
    * @example
    * 403
@@ -21,8 +21,8 @@ export class ModifyGadInstanceNameResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace **%s** in the **ErrMessage** parameter.
-   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified request parameter **DtsJobId** is invalid.
+   * The dynamic error message, which is used to replace **%s** in the error message of the **ErrMessage** parameter.
+   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
    * 
    * @example
    * present environment is not support,so skip.
@@ -30,7 +30,7 @@ export class ModifyGadInstanceNameResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The error code returned if the call fails.
+   * The error code returned if the request fails.
    * 
    * @example
    * InternalError
@@ -38,7 +38,7 @@ export class ModifyGadInstanceNameResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned if the call fails.
+   * The error message returned if the request fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.
@@ -54,7 +54,7 @@ export class ModifyGadInstanceNameResponseBody extends $dara.Model {
   httpStatusCode?: string;
   /**
    * @remarks
-   * The ID of the active-active instance group.
+   * The ID of the active geo-redundancy instance group.
    * 
    * @example
    * rm-bp162d4tp0500****
@@ -70,7 +70,7 @@ export class ModifyGadInstanceNameResponseBody extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The ID of the region where the instance resides. For more information, see the supported regions.
+   * The ID of the region where the instance resides. For more information, see the list of supported regions.
    * 
    * @example
    * cn-hangzhou
@@ -94,7 +94,7 @@ export class ModifyGadInstanceNameResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

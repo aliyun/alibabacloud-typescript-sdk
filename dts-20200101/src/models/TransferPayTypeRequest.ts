@@ -3,10 +3,16 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class TransferPayTypeRequest extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to enable auto-renewal upon expiration. Valid values:
+   * - **false**: no. This is the default value.
+   * - **true**: yes.
+   */
   autoPay?: boolean;
   /**
    * @remarks
-   * The subscription duration.
+   * The subscription duration of the instance.
    * - If **Period** is set to **Year**, valid values are **1** to **5**.
    * - If **Period** is set to **Month**, valid values are **1** to **60**.
    * 
@@ -40,6 +46,15 @@ export class TransferPayTypeRequest extends $dara.Model {
    * o4nh3g7jg56****
    */
   dtsJobId?: string;
+  /**
+   * @remarks
+   * The instance type. Valid values: **large**, **medium**, **micro**, and **small**.
+   * 
+   * > For more information about the performance of different instance types, see [Specifications of data synchronization links](https://help.aliyun.com/document_detail/26605.html).
+   * 
+   * @example
+   * large
+   */
   instanceClass?: string;
   /**
    * @remarks
@@ -80,7 +95,7 @@ export class TransferPayTypeRequest extends $dara.Model {
   period?: string;
   /**
    * @remarks
-   * The region ID of the instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+   * The region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
    * 
    * @example
    * cn-hangzhou

@@ -13,7 +13,7 @@ export class DeleteGadInstanceResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message. It is used to replace **%s** in the error message returned in the **ErrMessage** response parameter.
+   * The dynamic error message, which is used to replace **%s** in the error message returned in the **ErrMessage** parameter.
    * 
    * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, it indicates that the **Type** request parameter is invalid.
    * 
@@ -23,7 +23,7 @@ export class DeleteGadInstanceResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The error code returned when an error occurs during the call.
+   * The error code returned if the call fails.
    * 
    * @example
    * InternalError

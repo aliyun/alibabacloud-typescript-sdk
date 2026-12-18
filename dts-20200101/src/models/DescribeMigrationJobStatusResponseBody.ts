@@ -666,7 +666,7 @@ export class DescribeMigrationJobStatusResponseBody extends $dara.Model {
    * The migration objects.
    * 
    * @example
-   * [{\\"DBName\\":\\"dtstestdata\\",\\"TableIncludes\\":[{\\"TableName\\":\\"customer\\"}]}]
+   * [{\"DBName\":\"dtstestdata\",\"TableIncludes\":[{\"TableName\":\"customer\"}]}]
    */
   migrationObject?: string;
   /**

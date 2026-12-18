@@ -13,10 +13,10 @@ export class DescribeMigrationJobAlertResponseBody extends $dara.Model {
   delayAlertPhone?: string;
   /**
    * @remarks
-   * Indicates whether latency status monitoring is enabled. Valid values:
+   * Indicates whether the latency status is monitored. Valid values:
    * 
-   * - **enable**: Enabled.
-   * - **disable**: Disabled.
+   * - **enable**: Yes.
+   * - **disable**: No.
    * 
    * @example
    * enable
@@ -24,7 +24,7 @@ export class DescribeMigrationJobAlertResponseBody extends $dara.Model {
   delayAlertStatus?: string;
   /**
    * @remarks
-   * The threshold that triggers a latency alert. Unit: seconds.
+   * The threshold for triggering a latency alert. Unit: seconds.
    * 
    * @example
    * 0
@@ -32,7 +32,7 @@ export class DescribeMigrationJobAlertResponseBody extends $dara.Model {
   delayOverSeconds?: string;
   /**
    * @remarks
-   * The error code returned when the call fails.
+   * The error code returned if the call fails.
    * 
    * @example
    * InternalError
@@ -40,7 +40,7 @@ export class DescribeMigrationJobAlertResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned when the call fails.
+   * The error message returned if the call fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.
@@ -56,10 +56,10 @@ export class DescribeMigrationJobAlertResponseBody extends $dara.Model {
   errorAlertPhone?: string;
   /**
    * @remarks
-   * Indicates whether error status monitoring is enabled. Valid values:
+   * Indicates whether the abnormal status is monitored. Valid values:
    * 
-   * - **enable**: Enabled.
-   * - **disable**: Disabled.
+   * - **enable**: Yes.
+   * - **disable**: No.
    * 
    * @example
    * enable
@@ -83,7 +83,7 @@ export class DescribeMigrationJobAlertResponseBody extends $dara.Model {
   migrationJobName?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * CFB89C51-6F03-519C-A921-AAE28D50AEFB
@@ -91,7 +91,7 @@ export class DescribeMigrationJobAlertResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

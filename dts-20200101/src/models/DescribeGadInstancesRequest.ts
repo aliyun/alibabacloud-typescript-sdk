@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGadInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of database engine types. Separate multiple types with commas (,).
+   * The database engine types. Separate multiple types with commas (,).
    * 
    * @example
    * MySQL,PostgreSQL,SQLServer
@@ -19,6 +19,13 @@ export class DescribeGadInstancesRequest extends $dara.Model {
    * test
    */
   instanceName?: string;
+  /**
+   * @remarks
+   * The ID of the primary database instance. This parameter is used to filter global active instances by the primary instance.
+   * 
+   * @example
+   * rm-example1234567890
+   */
   masterDbInstanceId?: string;
   ownerId?: string;
   /**

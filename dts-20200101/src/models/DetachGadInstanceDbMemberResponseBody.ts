@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DetachGadInstanceDbMemberResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the task was created, in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2021-06-28 17:34:53.0
+   * 1609459200000
    */
   createTime?: number;
   /**
    * @remarks
-   * The dynamic error code associated with this request.
+   * The dynamic error code associated with the request.
    * 
    * @example
    * 403
@@ -21,16 +21,16 @@ export class DetachGadInstanceDbMemberResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message used to replace the **%s** placeholder in the **ErrMessage** response parameter.
-   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the request parameter **DtsJobId** is invalid.
+   * The dynamic error message, which is used to replace **%s** in the **ErrMessage** response parameter.
+   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
    * 
    * @example
-   * ****
+   * DtsJobId
    */
   dynamicMessage?: string;
   /**
    * @remarks
-   * The error code returned if the call failed.
+   * The error code returned if the call fails.
    * 
    * @example
    * InternalError
@@ -38,7 +38,7 @@ export class DetachGadInstanceDbMemberResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned if the call failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.
@@ -54,7 +54,7 @@ export class DetachGadInstanceDbMemberResponseBody extends $dara.Model {
   httpStatusCode?: string;
   /**
    * @remarks
-   * The instance ID of the active geo-redundancy instance group.
+   * The instance ID of the global active geo-redundancy instance group.
    * 
    * @example
    * gad-bp1i99e8l7913****
@@ -62,7 +62,7 @@ export class DetachGadInstanceDbMemberResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the active geo-redundancy instance group.
+   * The name of the global active geo-redundancy instance group.
    * 
    * @example
    * test
@@ -94,7 +94,7 @@ export class DetachGadInstanceDbMemberResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The instance ID of the secondary role.
+   * The instance ID of the secondary instance.
    * 
    * @example
    * rm-bp1i99e8l7913****
@@ -102,8 +102,8 @@ export class DetachGadInstanceDbMemberResponseBody extends $dara.Model {
   slaveDbInstanceId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * - **true**: The request was successful.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
    * - **false**: The request failed.
    * 
    * @example

@@ -15,7 +15,7 @@ export class TransferPayTypeResponseBody extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The error code. This parameter will be deprecated.
+   * The error code. This parameter is about to be deprecated.
    * 
    * @example
    * 200
@@ -23,7 +23,7 @@ export class TransferPayTypeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * o4nh3g7jg56****
@@ -31,8 +31,8 @@ export class TransferPayTypeResponseBody extends $dara.Model {
   dtsJobId?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace **%s** in the error message returned in the **ErrMessage** parameter.
-   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified request parameter **DtsJobId** is invalid.
+   * The dynamic error message. This parameter is used to replace **%s** in the **ErrMessage** parameter.
+   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
    * 
    * @example
    * DtsJobId
@@ -40,9 +40,9 @@ export class TransferPayTypeResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The time when the subscription instance expires. The value is a UNIX timestamp.
-   * > - If the modified instance is a pay-as-you-go instance, this value is null.
-   * - You can obtain a UNIX timestamp conversion tool by using a search engine.
+   * The expiration time of the subscription instance. The value is a UNIX timestamp.
+   * > - If the modified instance is a pay-as-you-go instance, this value is empty.
+   * - You can use a search engine to obtain a UNIX timestamp conversion tool.
    * 
    * @example
    * 1614916318
@@ -82,7 +82,7 @@ export class TransferPayTypeResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 601B6F25-21E7-4484-99D5-3EF2625C****

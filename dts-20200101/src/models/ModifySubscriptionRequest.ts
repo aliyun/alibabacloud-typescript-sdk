@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ModifySubscriptionRequest extends $dara.Model {
   /**
    * @remarks
-   * The modified objects for change tracking, in the format of a JSON string. For detailed definitions, see [Description of migration, synchronization, or change tracking objects](https://help.aliyun.com/document_detail/209545.html).
-   * > - The original DbList is overwritten by the newly passed DbList. Make sure that the newly passed DbList contains all the objects that you want to track. Otherwise, tracked objects may be lost. Proceed with caution.
-   * - To query the original objects for change tracking, call the [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) operation.
+   * The modified subscription objects. The value is a JSON string. For more information, see [Objects to migrate, synchronize, or track](https://help.aliyun.com/document_detail/209545.html).
+   * > - The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects that you want to track. Otherwise, subscription objects may be lost. Proceed with caution.
+   * - To query the original subscription objects, you can call the [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) operation.
    * 
    * @example
    * {"dtstest":{"name":"dtstest","all":true}}
@@ -29,6 +29,13 @@ export class ModifySubscriptionRequest extends $dara.Model {
    * boss6pn1w******
    */
   dtsJobId?: string;
+  /**
+   * @remarks
+   * The modification type. A value of update_dbList indicates that the subscription objects are modified. A value of update_reserved indicates that the extended configuration of the change tracking task is updated.
+   * 
+   * @example
+   * update_dbList
+   */
   modifyType?: string;
   /**
    * @remarks
@@ -38,6 +45,13 @@ export class ModifySubscriptionRequest extends $dara.Model {
    * cn-hangzhou
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The extended configuration of the change tracking task. The value is a JSON object string. This parameter is used to update the extended configuration when ModifyType is set to update_reserved.
+   * 
+   * @example
+   * {"publicSbeSwitch":"off"}
+   */
   reserved?: string;
   /**
    * @remarks
@@ -49,10 +63,9 @@ export class ModifySubscriptionRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Specifies whether the modified task tracks DDL data. Valid values:
-   * 
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the modified task tracks DDL statements. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -60,9 +73,9 @@ export class ModifySubscriptionRequest extends $dara.Model {
   subscriptionDataTypeDDL?: boolean;
   /**
    * @remarks
-   * Specifies whether the modified task tracks DML data. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the modified task tracks DML statements. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true

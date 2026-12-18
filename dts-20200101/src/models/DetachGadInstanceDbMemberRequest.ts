@@ -30,7 +30,7 @@ export class DetachGadInstanceDbMemberRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The instance ID of the secondary role.
+   * The instance ID of the secondary instance.
    * 
    * @example
    * rm-sdfghjk****

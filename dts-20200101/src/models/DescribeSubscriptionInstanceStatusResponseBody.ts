@@ -277,7 +277,7 @@ export class DescribeSubscriptionInstanceStatusResponseBody extends $dara.Model 
    * The error message returned when a change tracking exception occurs.
    * 
    * @example
-   * Original error: Access denied for user \\"dtstest\\"@\\"100.104.***.**\\" (using password:                              YES)
+   * Original error: Access denied for user \"dtstest\"@\"100.104.***.**\" (using password:                              YES)
    */
   errorMessage?: string;
   /**

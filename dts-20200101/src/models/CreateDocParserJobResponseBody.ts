@@ -13,7 +13,7 @@ export class CreateDocParserJobResponseBody extends $dara.Model {
   dtsJobId?: string;
   /**
    * @remarks
-   * The dynamic error code. This parameter will be deprecated soon.
+   * The dynamic error code. This parameter will be deprecated.
    * 
    * @example
    * 403
@@ -21,7 +21,7 @@ export class CreateDocParserJobResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace %s in the **ErrMessage** response parameter.
+   * The dynamic error message, which is used to replace %s in the error message of the **ErrMessage** response parameter.
    * 
    * @example
    * present environment is not support, so skip
@@ -29,7 +29,7 @@ export class CreateDocParserJobResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The error code returned when the call fails.
+   * The error code returned if the call fails.
    * 
    * @example
    * InternalError
@@ -37,7 +37,7 @@ export class CreateDocParserJobResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned when the call fails.
+   * The error message returned if the call fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.
@@ -53,7 +53,7 @@ export class CreateDocParserJobResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * FDC111B1-ACBF-457D-9656-247FDEE9****
@@ -61,7 +61,7 @@ export class CreateDocParserJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

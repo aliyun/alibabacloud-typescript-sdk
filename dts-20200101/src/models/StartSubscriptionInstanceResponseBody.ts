@@ -21,7 +21,7 @@ export class StartSubscriptionInstanceResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * B083F9AB-BE9B-4716-8AD3-CFA04391****
@@ -29,7 +29,7 @@ export class StartSubscriptionInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class StartSubscriptionInstanceResponseBody extends $dara.Model {
   success?: string;
   /**
    * @remarks
-   * The ID of the task. This parameter will be deprecated soon.
+   * The ID of the task. This parameter will be deprecated.
    * 
    * @example
    * 11****

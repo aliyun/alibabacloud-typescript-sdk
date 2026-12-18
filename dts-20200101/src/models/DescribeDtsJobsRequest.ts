@@ -13,7 +13,7 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   dedicatedClusterId?: string;
   /**
    * @remarks
-   * The type of the source database instance.
+   * The type of the destination database instance.
    * 
    * @example
    * RDS
@@ -21,9 +21,9 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   destProductType?: string;
   /**
    * @remarks
-   * The environment label of the DTS instance. Valid values:
-   * - **normal**: normal
-   * - **online**: online
+   * The environment tag of the DTS instance. Valid values:
+   * - **normal**: Normal.
+   * - **online**: Online.
    * 
    * @example
    * normal
@@ -42,7 +42,8 @@ export class DescribeDtsJobsRequest extends $dara.Model {
    * @remarks
    * The ID of the data migration, data synchronization, or change tracking task.
    * 
-   * > Separate multiple task IDs with commas (,). Make sure that the **JobType** parameter is set as expected.
+   * >  - Separate multiple task IDs with commas (,). Make sure that the **JobType** parameter is set as expected.
+   * - This parameter does not fully support exact filtering by DtsJobId. To query the details of a single task by DtsJobId, call the [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) operation.
    * 
    * @example
    * qa110wq5r93hb49
@@ -50,8 +51,8 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   dtsJobId?: string;
   /**
    * @remarks
-   * The DTS task ID.
-   * > In most cases, you do not need to set this parameter.
+   * The ID of the DTS task.
+   * > Generally, you do not need to specify this parameter.
    * 
    * @example
    * pk13r731m****
@@ -59,7 +60,7 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The ID of the source or destination database instance that corresponds to the **InstanceType** request parameter.
+   * The ID of the source or destination database instance corresponding to the **InstanceType** request parameter.
    * 
    * @example
    * rm-bp1966yuut4w3****
@@ -76,9 +77,9 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   /**
    * @remarks
    * The task type of the DTS instance. Valid values:
-   * - **MIGRATION**: data migration (default).
-   * - **SYNC**: data synchronization.
-   * - **SUBSCRIBE**: change tracking.
+   * - **MIGRATION**: Data migration (default).
+   * - **SYNC**: Data synchronization.
+   * - **SUBSCRIBE**: Change tracking.
    * 
    * @example
    * MIGRATION
@@ -86,13 +87,13 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * The sort criterion when the response contains multiple DTS instances. Valid values:
+   * Specifies the sorting basis for the instances when the response contains multiple DTS instances. Valid values:
    * 
-   * - **CreateTime**: sorts by task creation time.
-   * - **FinishTime**: sorts by task completion time.
-   * - **duLimit** (dedicated cluster tasks): sorts by the upper limit of DU usage for DTS tasks. This value is supported only for dedicated clusters.
+   * - **CreateTime**: Sorts by the creation time of the tasks.
+   * - **FinishTime**: Sorts by the completion time of the tasks.
+   * - **duLimit** (dedicated cluster tasks): Sorts by the upper limit of DUs used by the DTS tasks. This value is supported only for dedicated clusters.
    * 
-   * > You can also specify **OrderDirection** to set the sort order to ascending or descending.
+   * > You can also specify the **OrderDirection** parameter to set the sort order to ascending or descending.
    * 
    * @example
    * CreateTime
@@ -100,10 +101,10 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   orderColumn?: string;
   /**
    * @remarks
-   * The sort order of instances. Valid values:
+   * Specifies the sort order of the instances. Valid values:
    * 
-   * - **ASC**: ascending order. This is the default value.
-   * - **DESC**: descending order.
+   * - **ASC**: Ascending order.
+   * - **DESC**: Descending order (default).
    * 
    * @example
    * ASC
@@ -112,7 +113,7 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
+   * The page number. The value must be greater than **0** and cannot exceed the maximum value of the Integer data type. Default value: **1**.
    * 
    * @example
    * 1
@@ -120,7 +121,7 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of records per page. Valid values: **10**, **20**, and **30**. Default value: **20**. Maximum value: **30**.
+   * The number of entries per page. Valid values: **10**, **20**, and **30**. Default value: **20**. Maximum value: **30**.
    * 
    * @example
    * 30
@@ -129,7 +130,7 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   /**
    * @remarks
    * The specific content of the query condition.
-   * > Specify **Type** in advance to define the query condition.
+   * > You must specify the **Type** parameter in advance to define the query condition.
    * 
    * @example
    * dtspk3f13r731m****
@@ -137,7 +138,7 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   params?: string;
   /**
    * @remarks
-   * The region in which the DTS instance resides. For more information, see [List of supported regions](https://help.aliyun.com/document_detail/141033.html).
+   * The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
    * 
    * @example
    * cn-hangzhou
@@ -145,15 +146,15 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * Deprecated parameter.
+   * **[Deprecated]** This parameter is deprecated.
    * 
    * @example
-   * 无
+   * None
    */
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmzawhxxc****
@@ -161,7 +162,7 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The type of the destination database instance.
+   * The type of the source database instance.
    * 
    * @example
    * RDS
@@ -169,54 +170,54 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   srcProductType?: string;
   /**
    * @remarks
-   * The instance status of the DTS instance. Valid values:
+   * The status of the DTS instance. Valid values:
    * 
-   * Data migration task statuses:
-   * - **NotStarted**: not started.
-   * - **Prechecking**: running a precheck.
-   * - **PrecheckFailed**: precheck failed.
-   * - **PreCheckPass**: precheck passed.
-   * - **NotConfigured**: not configured.
-   * - **Migrating**: migrating.
-   * - **Suspending**: paused.
-   * - **MigrationFailed**: migration failed.
-   * - **Finished**: completed.
-   * - **Retrying**: retrying.
-   * - **Upgrade**: upgrading.
-   * - **Locked**: locked.
-   * - **Downgrade**: downgrading.
+   * Status of a data migration task:
+   * - **NotStarted**: Not started.
+   * - **Prechecking**: Prechecking.
+   * - **PrecheckFailed**: Precheck failed.
+   * - **PreCheckPass**: Precheck passed.
+   * - **NotConfigured**: Not configured.
+   * - **Migrating**: Migrating.
+   * - **Suspending**: Suspending.
+   * - **MigrationFailed**: Migration failed.
+   * - **Finished**: Completed.
+   * - **Retrying**: Retrying.
+   * - **Upgrade**: Upgrading.
+   * - **Locked**: Locked.
+   * - **Downgrade**: Downgrading.
    * 
-   * Data synchronization task statuses:
-   * - **NotStarted**: not started.
-   * - **Prechecking**: running a precheck.
-   * - **PrecheckFailed**: precheck failed.
-   * - **PreCheckPass**: precheck passed.
-   * - **NotConfigured**: not configured.
-   * - **Initializing**: performing initial synchronization.
-   * - **InitializeFailed**: initial synchronization failed.
-   * - **Synchronizing**: synchronizing.
-   * - **Failed**: synchronization failed.
-   * - **Suspending**: paused.
-   * - **Modifying**: modifying synchronization objects.
-   * - **Finished**: completed.
-   * - **Retrying**: retrying.
-   * - **Upgrade**: upgrading.
-   * - **Locked**: locked.
-   * - **Downgrade**: downgrading.
+   * Status of a data synchronization task:
+   * - **NotStarted**: Not started.
+   * - **Prechecking**: Prechecking.
+   * - **PrecheckFailed**: Precheck failed.
+   * - **PreCheckPass**: Precheck passed.
+   * - **NotConfigured**: Not configured.
+   * - **Initializing**: Initial synchronization in progress.
+   * - **InitializeFailed**: Initial synchronization failed.
+   * - **Synchronizing**: Synchronizing.
+   * - **Failed**: Synchronization failed.
+   * - **Suspending**: Suspending.
+   * - **Modifying**: Modifying synchronization objects.
+   * - **Finished**: Completed.
+   * - **Retrying**: Retrying.
+   * - **Upgrade**: Upgrading.
+   * - **Locked**: Locked.
+   * - **Downgrade**: Downgrading.
    * 
-   * Change tracking task statuses:
-   * - **NotConfigured**: not configured.
-   * - **NotStarted**: not started.
-   * - **Prechecking**: running a precheck.
-   * - **PrecheckFailed**: precheck failed.
-   * - **PreCheckPass**: precheck passed.
-   * - **Starting**: starting.
-   * - **Normal**: normal.
-   * - **Retrying**: retrying.
-   * - **Abnormal**: abnormal.
-   * - **Upgrade**: upgrading.
-   * - **Locked**: locked.
-   * - **Downgrade**: downgrading.
+   * Status of a change tracking task:
+   * - **NotConfigured**: Not configured.
+   * - **NotStarted**: Not started.
+   * - **Prechecking**: Prechecking.
+   * - **PrecheckFailed**: Precheck failed.
+   * - **PreCheckPass**: Precheck passed.
+   * - **Starting**: Starting.
+   * - **Normal**: Normal.
+   * - **Retrying**: Retrying.
+   * - **Abnormal**: Abnormal.
+   * - **Upgrade**: Upgrading.
+   * - **Locked**: Locked.
+   * - **Downgrade**: Downgrading.
    * 
    * @example
    * Migrating
@@ -224,23 +225,23 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tag-based search condition in JSON format.
-   * > You can call the **ListTagResources** operation to query tag keys and values.
+   * The tag search condition in JSON format.
+   * > You can call the **ListTagResources** operation to query the keys and values of tags.
    * 
    * @example
-   * [     {         \\"key\\": \\"testK\\",         \\"value\\": \\"testV\\"     }  ]
+   * [     {         \"key\": \"testK\",         \"value\": \"testV\"     }  ]
    */
   tags?: string;
   /**
    * @remarks
-   * The conditional query parameter. Valid values:
+   * Specifies the query condition. Valid values:
    * 
    * - **instance**: queries by DTS instance ID.
    * - **name**: queries by DTS instance name. Fuzzy match is supported.
-   * - **srcRds**: queries by the ID of the source instance (ApsaraDB RDS).
-   * - **rds**: queries by the ID of the destination instance (ApsaraDB RDS).
+   * - **srcRds**: queries by the ID of the source RDS instance.
+   * - **rds**: queries by the ID of the destination RDS instance.
    * 
-   * > Specify the **Params** parameter to provide the specific content of the query condition.
+   * > You must specify the **Params** parameter to define the specific content of the query condition.
    * 
    * @example
    * instance
@@ -248,10 +249,10 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * Specifies whether to exclude task objects from the response (not return the **DbObject** parameter). Valid values:
+   * Specifies whether to exclude task objects from the response parameters (the **DbObject** parameter is not returned). Valid values:
    * 
-   * - **true**: excludes **DbObject** from the response.
-   * - **false**: includes **DbObject** in the response, which can improve the response speed.
+   * - **true**: Yes. The **DbObject** parameter is not included in the response.
+   * - **false**: No. The **DbObject** parameter is included in the response, which can improve the response speed of the operation.
    * 
    * @example
    * true
@@ -259,7 +260,7 @@ export class DescribeDtsJobsRequest extends $dara.Model {
   withoutDbList?: boolean;
   /**
    * @remarks
-   * Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:
+   * Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
    * 
    * - **false**: No.
    * - **true**: Yes.

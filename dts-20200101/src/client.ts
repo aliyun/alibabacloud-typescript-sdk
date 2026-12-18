@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi, * as $OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "Dts";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this._endpointMap = {
       'cn-qingdao': "dts.aliyuncs.com",
@@ -174,8 +178,8 @@ export default class Client extends OpenApi {
    * Configures a data migration or synchronization task.
    * 
    * @remarks
-   * - You can preconfigure the task in the console based on your requirements and then preview the OpenAPI parameters for the configuration to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
-   * - Tasks in dedicated clusters only support the configure-then-purchase mode and do not support cross-region tasks.
+   * - You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+   * - Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.
    * 
    * @param request - ConfigureDtsJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -467,8 +471,8 @@ export default class Client extends OpenApi {
    * Configures a data migration or synchronization task.
    * 
    * @remarks
-   * - You can preconfigure the task in the console based on your requirements and then preview the OpenAPI parameters for the configuration to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
-   * - Tasks in dedicated clusters only support the configure-then-purchase mode and do not support cross-region tasks.
+   * - You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+   * - Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.
    * 
    * @param request - ConfigureDtsJobRequest
    * @returns ConfigureDtsJobResponse
@@ -548,7 +552,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -556,7 +560,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       configureDtsJobReq.fileOssUrl = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -653,7 +657,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures monitoring alerts for the latency and abnormal status of a migration task.
+   * Configures alert rules to monitor the latency and abnormal status of a data migration task.
    * 
    * @param request - ConfigureMigrationJobAlertRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -720,7 +724,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures monitoring alerts for the latency and abnormal status of a migration task.
+   * Configures alert rules to monitor the latency and abnormal status of a data migration task.
    * 
    * @param request - ConfigureMigrationJobAlertRequest
    * @returns ConfigureMigrationJobAlertResponse
@@ -731,10 +735,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures a DTS change tracking task.
+   * Configures a Data Transmission Service (DTS) change tracking task.
    * 
    * @remarks
-   * > You can preconfigure settings in the console as needed and then preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+   * > You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
    * 
    * @param request - ConfigureSubscriptionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -917,10 +921,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures a DTS change tracking task.
+   * Configures a Data Transmission Service (DTS) change tracking task.
    * 
    * @remarks
-   * > You can preconfigure settings in the console as needed and then preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+   * > You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
    * 
    * @param request - ConfigureSubscriptionRequest
    * @returns ConfigureSubscriptionResponse
@@ -1023,7 +1027,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures monitoring alerts to monitor the latency and abnormal status of a change tracking channel.
+   * Configures alert rules to monitor the latency and abnormal states of a change tracking channel.
    * 
    * @param request - ConfigureSubscriptionInstanceAlertRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1090,7 +1094,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures monitoring alerts to monitor the latency and abnormal status of a change tracking channel.
+   * Configures alert rules to monitor the latency and abnormal states of a change tracking channel.
    * 
    * @param request - ConfigureSubscriptionInstanceAlertRequest
    * @returns ConfigureSubscriptionInstanceAlertResponse
@@ -1105,7 +1109,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Before you call this operation, you must call the [CreateSynchronizationJob](https://help.aliyun.com/document_detail/49446.html) operation to create a data synchronization instance.
-   * > - After this operation is called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
+   * > - After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
    * - If the data synchronization instance fails to start, the precheck may have failed. You can call the [DescribeSynchronizationJobStatus](https://help.aliyun.com/document_detail/49453.html) operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to restart the data synchronization instance.
    * 
    * @param request - ConfigureSynchronizationJobRequest
@@ -1199,7 +1203,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Before you call this operation, you must call the [CreateSynchronizationJob](https://help.aliyun.com/document_detail/49446.html) operation to create a data synchronization instance.
-   * > - After this operation is called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
+   * > - After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
    * - If the data synchronization instance fails to start, the precheck may have failed. You can call the [DescribeSynchronizationJobStatus](https://help.aliyun.com/document_detail/49453.html) operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to restart the data synchronization instance.
    * 
    * @param request - ConfigureSynchronizationJobRequest
@@ -1211,7 +1215,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures alert rules to monitor the latency and abnormal status of a data synchronization task.
+   * Configures monitoring alerts for the latency and abnormal status of a synchronization task.
    * 
    * @param request - ConfigureSynchronizationJobAlertRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1282,7 +1286,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures alert rules to monitor the latency and abnormal status of a data synchronization task.
+   * Configures monitoring alerts for the latency and abnormal status of a synchronization task.
    * 
    * @param request - ConfigureSynchronizationJobAlertRequest
    * @returns ConfigureSynchronizationJobAlertResponse
@@ -1724,7 +1728,7 @@ export default class Client extends OpenApi {
    * Creates a document parsing task.
    * 
    * @remarks
-   * Creates a document parsing task and returns a task ID (DtsJobId).
+   * Calling this operation creates a document parsing task and returns a task ID (DtsJobId).
    * > - This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.
    * > - After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task and call the DescribeDocParserJobResult operation to obtain the document parsing results.
    * 
@@ -1780,7 +1784,7 @@ export default class Client extends OpenApi {
    * Creates a document parsing task.
    * 
    * @remarks
-   * Creates a document parsing task and returns a task ID (DtsJobId).
+   * Calling this operation creates a document parsing task and returns a task ID (DtsJobId).
    * > - This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.
    * > - After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task and call the DescribeDocParserJobResult operation to obtain the document parsing results.
    * 
@@ -1862,7 +1866,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -1870,7 +1874,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       createDocParserJobReq.fileUrl = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -1883,9 +1887,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * <props="china">
-   * - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the cloud database DTS product.
+   * - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the Data Transmission Service (DTS) database.
    * <props="intl">
-   * - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the cloud database DTS product.
+   * - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the Data Transmission Service (DTS) database.
    * - For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the [ConfigureDtsJob](https://help.aliyun.com/document_detail/208399.html) operation to configure the node.
    * 
    * @param request - CreateDtsInstanceRequest
@@ -2013,9 +2017,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * <props="china">
-   * - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the cloud database DTS product.
+   * - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the Data Transmission Service (DTS) database.
    * <props="intl">
-   * - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the cloud database DTS product.
+   * - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the Data Transmission Service (DTS) database.
    * - For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the [ConfigureDtsJob](https://help.aliyun.com/document_detail/208399.html) operation to configure the node.
    * 
    * @param request - CreateDtsInstanceRequest
@@ -2101,7 +2105,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a globally active database (GAD) instance group for ApsaraDB RDS.
+   * Creates an ApsaraDB RDS globally active database (GAD) instance group.
    * 
    * @remarks
    * When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.
@@ -2461,7 +2465,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a globally active database (GAD) instance group for ApsaraDB RDS.
+   * Creates an ApsaraDB RDS globally active database (GAD) instance group.
    * 
    * @remarks
    * When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.
@@ -2475,13 +2479,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates or modifies an alert rule for a task.
+   * Creates or modifies an alert rule for a DTS task.
    * 
    * @remarks
-   * Data Transmission Service (DTS) currently supports the following monitoring metrics: **latency**, **migration status**, and **full run duration**:
-   * - **Latency**: Monitors the latency of incremental data migration. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds.
-   * - **Migration status**: Monitors the status of the task. An alert is triggered when the task status is **Abnormal** or **Recovered**.
-   * - **Full run duration**: Monitors the duration of the full run. An alert is triggered when the duration exceeds the specified threshold in hours.
+   * DTS currently supports the following monitoring metrics: **latency**, **migration status**, and **full migration duration**:
+   * - **Latency**: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.
+   * - **Migration status**: Monitors the status of the task. If the task status is **Abnormal** or **Recovered**, the alert rule is triggered.
+   * - **Full migration duration**: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.
    * 
    * @param request - CreateJobMonitorRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2548,13 +2552,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates or modifies an alert rule for a task.
+   * Creates or modifies an alert rule for a DTS task.
    * 
    * @remarks
-   * Data Transmission Service (DTS) currently supports the following monitoring metrics: **latency**, **migration status**, and **full run duration**:
-   * - **Latency**: Monitors the latency of incremental data migration. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds.
-   * - **Migration status**: Monitors the status of the task. An alert is triggered when the task status is **Abnormal** or **Recovered**.
-   * - **Full run duration**: Monitors the duration of the full run. An alert is triggered when the duration exceeds the specified threshold in hours.
+   * DTS currently supports the following monitoring metrics: **latency**, **migration status**, and **full migration duration**:
+   * - **Latency**: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.
+   * - **Migration status**: Monitors the status of the task. If the task status is **Abnormal** or **Recovered**, the alert rule is triggered.
+   * - **Full migration duration**: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.
    * 
    * @param request - CreateJobMonitorRuleRequest
    * @returns CreateJobMonitorRuleResponse
@@ -2931,7 +2935,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a consumer group from a change tracking channel.
+   * Deletes a consumer group in a change tracking channel.
    * 
    * @param request - DeleteConsumerGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2982,7 +2986,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a consumer group from a change tracking channel.
+   * Deletes a consumer group in a change tracking channel.
    * 
    * @param request - DeleteConsumerGroupRequest
    * @returns DeleteConsumerGroupResponse
@@ -3419,7 +3423,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the verification tasks associated with data migration tasks and data synchronization tasks.
+   * Queries the verification tasks associated with migration tasks and synchronization tasks.
    * 
    * @param request - DescribeCheckJobsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3474,7 +3478,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the verification tasks associated with data migration tasks and data synchronization tasks.
+   * Queries the verification tasks associated with migration tasks and synchronization tasks.
    * 
    * @param request - DescribeCheckJobsRequest
    * @returns DescribeCheckJobsResponse
@@ -3911,7 +3915,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the DTS IP addresses that must be added to the whitelists of both the source and destination databases.
+   * Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.
    * 
    * @param request - DescribeDTSIPRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3954,7 +3958,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the DTS IP addresses that must be added to the whitelists of both the source and destination databases.
+   * Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.
    * 
    * @param request - DescribeDTSIPRequest
    * @returns DescribeDTSIPResponse
@@ -4334,7 +4338,7 @@ export default class Client extends OpenApi {
    * Queries the execution status of a document parsing task.
    * 
    * @remarks
-   * This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
+   * This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.
    * - The cumulative call threshold for a single region is 200 calls per second.
    * - The call threshold for a single account in a single region is 20 calls per second.
    * 
@@ -4382,7 +4386,7 @@ export default class Client extends OpenApi {
    * Queries the execution status of a document parsing task.
    * 
    * @remarks
-   * This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
+   * This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.
    * - The cumulative call threshold for a single region is 200 calls per second.
    * - The call threshold for a single account in a single region is 20 calls per second.
    * 
@@ -4522,9 +4526,9 @@ export default class Client extends OpenApi {
    * Queries the details of a DTS task.
    * 
    * @remarks
-   * This operation has limits on the number of calls. Calls that exceed the limits are rejected.
-   * - The cumulative threshold for calls allowed in a single region is 160 calls per second.
-   * - The threshold for calls allowed per account in a single region is 40 calls per second.
+   * This operation is subject to rate limits. Calls that exceed the limits are rejected.
+   * - The overall rate limit for a single region is 160 calls per second.
+   * - The rate limit for a single account in a single region is 40 calls per second.
    * 
    * @param request - DescribeDtsJobDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4586,9 +4590,9 @@ export default class Client extends OpenApi {
    * Queries the details of a DTS task.
    * 
    * @remarks
-   * This operation has limits on the number of calls. Calls that exceed the limits are rejected.
-   * - The cumulative threshold for calls allowed in a single region is 160 calls per second.
-   * - The threshold for calls allowed per account in a single region is 40 calls per second.
+   * This operation is subject to rate limits. Calls that exceed the limits are rejected.
+   * - The overall rate limit for a single region is 160 calls per second.
+   * - The rate limit for a single account in a single region is 40 calls per second.
    * 
    * @param request - DescribeDtsJobDetailRequest
    * @returns DescribeDtsJobDetailResponse
@@ -4602,9 +4606,9 @@ export default class Client extends OpenApi {
    * Queries the list of DTS tasks and the execution details of each task.
    * 
    * @remarks
-   * This operation has rate limits. Calls that exceed the limits are rejected.
-   * - The cumulative threshold for calls in a single region is 200 calls per second.
-   * - The threshold for calls by a single account in a single region is 20 calls per second.
+   * This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
+   * - The cumulative threshold for a single region is 200 calls per second.
+   * - The threshold for a single account in a single region is 20 calls per second.
    * 
    * @param request - DescribeDtsJobsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4730,9 +4734,9 @@ export default class Client extends OpenApi {
    * Queries the list of DTS tasks and the execution details of each task.
    * 
    * @remarks
-   * This operation has rate limits. Calls that exceed the limits are rejected.
-   * - The cumulative threshold for calls in a single region is 200 calls per second.
-   * - The threshold for calls by a single account in a single region is 20 calls per second.
+   * This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
+   * - The cumulative threshold for a single region is 200 calls per second.
+   * - The threshold for a single account in a single region is 20 calls per second.
    * 
    * @param request - DescribeDtsJobsRequest
    * @returns DescribeDtsJobsResponse
@@ -4991,7 +4995,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the database instances of a GAD instance.
+   * Queries the list of database instances in a GAD instance.
    * 
    * @param request - DescribeGadInstanceDbMembersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5034,7 +5038,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the database instances of a GAD instance.
+   * Queries the list of database instances in a GAD instance.
    * 
    * @param request - DescribeGadInstanceDbMembersRequest
    * @returns DescribeGadInstanceDbMembersResponse
@@ -5099,7 +5103,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of DTS tasks for a GAD instance.
+   * Queries the DTS tasks for a GAD instance.
    * 
    * @param request - DescribeGadInstanceDtsMembersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5142,7 +5146,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of DTS tasks for a GAD instance.
+   * Queries the DTS tasks for a GAD instance.
    * 
    * @param request - DescribeGadInstanceDtsMembersRequest
    * @returns DescribeGadInstanceDtsMembersResponse
@@ -5153,7 +5157,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of GAD instances.
+   * Queries GAD instances.
    * 
    * @param request - DescribeGadInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5216,7 +5220,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of GAD instances.
+   * Queries GAD instances.
    * 
    * @param request - DescribeGadInstancesRequest
    * @returns DescribeGadInstancesResponse
@@ -5227,7 +5231,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the initialization status of the legacy version.
+   * Retrieves the initialization status of the legacy version.
    * 
    * @param request - DescribeInitializationStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5282,7 +5286,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the initialization status of the legacy version.
+   * Retrieves the initialization status of the legacy version.
    * 
    * @param request - DescribeInitializationStatusRequest
    * @returns DescribeInitializationStatusResponse
@@ -5340,6 +5344,76 @@ export default class Client extends OpenApi {
   async describeJobMonitorRule(request: $_model.DescribeJobMonitorRuleRequest): Promise<$_model.DescribeJobMonitorRuleResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeJobMonitorRuleWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the performance charts for full and incremental data.
+   * 
+   * @param request - DescribeJobPerformanceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeJobPerformanceResponse
+   */
+  async describeJobPerformanceWithOptions(request: $_model.DescribeJobPerformanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeJobPerformanceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.dtsJobId)) {
+      query["DtsJobId"] = request.dtsJobId;
+    }
+
+    if (!$dara.isNull(request.endTime)) {
+      query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.fields)) {
+      query["Fields"] = request.fields;
+    }
+
+    if (!$dara.isNull(request.jobId)) {
+      query["JobId"] = request.jobId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceGroupId)) {
+      query["ResourceGroupId"] = request.resourceGroupId;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.zeroEtlJob)) {
+      query["ZeroEtlJob"] = request.zeroEtlJob;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeJobPerformance",
+      version: "2020-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeJobPerformanceResponse>(await this.callApi(params, req, runtime), new $_model.DescribeJobPerformanceResponse({}));
+  }
+
+  /**
+   * Queries the performance charts for full and incremental data.
+   * 
+   * @param request - DescribeJobPerformanceRequest
+   * @returns DescribeJobPerformanceResponse
+   */
+  async describeJobPerformance(request: $_model.DescribeJobPerformanceRequest): Promise<$_model.DescribeJobPerformanceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeJobPerformanceWithOptions(request, runtime);
   }
 
   /**
@@ -5431,7 +5505,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the monitoring and alert settings of a data migration task.
+   * Queries the monitoring and alerting settings of a data migration task.
    * 
    * @param request - DescribeMigrationJobAlertRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5482,7 +5556,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the monitoring and alert settings of a data migration task.
+   * Queries the monitoring and alerting settings of a data migration task.
    * 
    * @param request - DescribeMigrationJobAlertRequest
    * @returns DescribeMigrationJobAlertResponse
@@ -5493,7 +5567,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution details of a legacy data migration task.
+   * Retrieves the execution details of a legacy data migration task.
    * 
    * @param request - DescribeMigrationJobDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5556,7 +5630,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution details of a legacy data migration task.
+   * Retrieves the execution details of a legacy data migration task.
    * 
    * @param request - DescribeMigrationJobDetailRequest
    * @returns DescribeMigrationJobDetailResponse
@@ -5757,7 +5831,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution details of subtasks for a DTS task, including the precheck, schema migration or initial schema synchronization, full data migration or initial full data synchronization, and incremental data migration or synchronization.
+   * Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.
    * 
    * @param request - DescribePreCheckStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5824,7 +5898,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution details of subtasks for a DTS task, including the precheck, schema migration or initial schema synchronization, full data migration or initial full data synchronization, and incremental data migration or synchronization.
+   * Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.
    * 
    * @param request - DescribePreCheckStatusRequest
    * @returns DescribePreCheckStatusResponse
@@ -6175,7 +6249,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the monitoring and alerting settings for a synchronization task.
+   * Queries the details of the monitoring and alerting settings for a data synchronization task.
    * 
    * @param request - DescribeSynchronizationJobAlertRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6230,7 +6304,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the monitoring and alerting settings for a synchronization task.
+   * Queries the details of the monitoring and alerting settings for a data synchronization task.
    * 
    * @param request - DescribeSynchronizationJobAlertRequest
    * @returns DescribeSynchronizationJobAlertResponse
@@ -6241,7 +6315,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the current image matching switch configuration. This is a legacy operation.
+   * Retrieves the current image matching switch configuration in the legacy version.
    * 
    * @param request - DescribeSynchronizationJobReplicatorCompareRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6296,7 +6370,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the current image matching switch configuration. This is a legacy operation.
+   * Retrieves the current image matching switch configuration in the legacy version.
    * 
    * @param request - DescribeSynchronizationJobReplicatorCompareRequest
    * @returns DescribeSynchronizationJobReplicatorCompareResponse
@@ -6509,7 +6583,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.
+   * Queries the execution status of a legacy task that modifies synchronization objects.
    * 
    * @param request - DescribeSynchronizationObjectModifyStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6560,7 +6634,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.
+   * Queries the execution status of a legacy task that modifies synchronization objects.
    * 
    * @param request - DescribeSynchronizationObjectModifyStatusRequest
    * @returns DescribeSynchronizationObjectModifyStatusResponse
@@ -6707,7 +6781,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes a secondary role.
+   * Removes the secondary role.
    * 
    * @param request - DetachGadInstanceDbMemberRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6754,7 +6828,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes a secondary role.
+   * Removes the secondary role.
    * 
    * @param request - DetachGadInstanceDbMemberRequest
    * @returns DetachGadInstanceDbMemberResponse
@@ -6839,7 +6913,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all clusters created by the current user, or filters specific clusters based on specified conditions.
+   * Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.
    * 
    * @param request - ListDedicatedClusterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6906,7 +6980,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all clusters created by the current user, or filters specific clusters based on specified conditions.
+   * Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.
    * 
    * @param request - ListDedicatedClusterRequest
    * @returns ListDedicatedClusterResponse
@@ -6917,7 +6991,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of job steps.
+   * Queries the list of task steps for a DTS migration or synchronization node.
    * 
    * @param request - ListJobStepRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6960,7 +7034,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of job steps.
+   * Queries the list of task steps for a DTS migration or synchronization node.
    * 
    * @param request - ListJobStepRequest
    * @returns ListJobStepResponse
@@ -7187,7 +7261,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the consumption checkpoint of a change tracking instance channel.
+   * Modifies the consumption checkpoint of a channel for a change tracking instance.
    * 
    * @param request - ModifyConsumptionTimestampRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7238,7 +7312,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the consumption checkpoint of a change tracking instance channel.
+   * Modifies the consumption checkpoint of a channel for a change tracking instance.
    * 
    * @param request - ModifyConsumptionTimestampRequest
    * @returns ModifyConsumptionTimestampResponse
@@ -7363,6 +7437,18 @@ export default class Client extends OpenApi {
       query["FileOssUrl"] = request.fileOssUrl;
     }
 
+    if (!$dara.isNull(request.needRestart)) {
+      query["NeedRestart"] = request.needRestart;
+    }
+
+    if (!$dara.isNull(request.onlineDdlShadowTableRule)) {
+      query["OnlineDdlShadowTableRule"] = request.onlineDdlShadowTableRule;
+    }
+
+    if (!$dara.isNull(request.onlineDdlTrashTableRule)) {
+      query["OnlineDdlTrashTableRule"] = request.onlineDdlTrashTableRule;
+    }
+
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
@@ -7371,12 +7457,28 @@ export default class Client extends OpenApi {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
+    if (!$dara.isNull(request.sqlparserDmsOriginalDdl)) {
+      query["SqlparserDmsOriginalDdl"] = request.sqlparserDmsOriginalDdl;
+    }
+
+    if (!$dara.isNull(request.sqlparserGhostOriginalDdl)) {
+      query["SqlparserGhostOriginalDdl"] = request.sqlparserGhostOriginalDdl;
+    }
+
     if (!$dara.isNull(request.structureInitialization)) {
       query["StructureInitialization"] = request.structureInitialization;
     }
 
     if (!$dara.isNull(request.synchronizationDirection)) {
       query["SynchronizationDirection"] = request.synchronizationDirection;
+    }
+
+    if (!$dara.isNull(request.whitelistDmsOnlineDdlEnable)) {
+      query["WhitelistDmsOnlineDdlEnable"] = request.whitelistDmsOnlineDdlEnable;
+    }
+
+    if (!$dara.isNull(request.whitelistGhostOnlineDdlEnable)) {
+      query["WhitelistGhostOnlineDdlEnable"] = request.whitelistGhostOnlineDdlEnable;
     }
 
     if (!$dara.isNull(request.zeroEtlJob)) {
@@ -7506,7 +7608,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -7514,7 +7616,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       modifyDtsJobReq.fileOssUrl = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -8161,10 +8263,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a change tracking task.
+   * Modifies the subscription objects and data types of a DTS change tracking task.
    * 
    * @remarks
-   * > You can preconfigure settings in the console as needed and preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+   * > You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
    * 
    * @param request - ModifySubscriptionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8227,10 +8329,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a change tracking task.
+   * Modifies the subscription objects and data types of a DTS change tracking task.
    * 
    * @remarks
-   * > You can preconfigure settings in the console as needed and preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+   * > You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
    * 
    * @param request - ModifySubscriptionRequest
    * @returns ModifySubscriptionResponse
@@ -8241,7 +8343,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the subscription objects of a legacy change tracking instance.
+   * Modifies the change tracking objects of a legacy change tracking task.
    * 
    * @param request - ModifySubscriptionObjectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8292,7 +8394,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the subscription objects of a legacy change tracking instance.
+   * Modifies the change tracking objects of a legacy change tracking task.
    * 
    * @param request - ModifySubscriptionObjectRequest
    * @returns ModifySubscriptionObjectResponse
@@ -8641,10 +8743,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Clears the configuration of a data synchronization task.
+   * Clears the configurations of a data synchronization task.
    * 
    * @remarks
-   * > After you clear the configuration of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
+   * > After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
    * 
    * @param request - ResetSynchronizationJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8695,10 +8797,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Clears the configuration of a data synchronization task.
+   * Clears the configurations of a data synchronization task.
    * 
    * @remarks
-   * > After you clear the configuration of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
+   * > After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
    * 
    * @param request - ResetSynchronizationJobRequest
    * @returns ResetSynchronizationJobResponse
@@ -8763,7 +8865,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Masks precheck items.
+   * Skips precheck items in the legacy version.
    * 
    * @param request - ShieldPrecheckRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8806,7 +8908,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Masks precheck items.
+   * Skips precheck items in the legacy version.
    * 
    * @param request - ShieldPrecheckRequest
    * @returns ShieldPrecheckResponse
@@ -9723,7 +9825,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Suspends a data migration task that is in progress.
+   * Pauses a data migration task that is in the migrating state.
    * 
    * @param request - SuspendMigrationJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9774,7 +9876,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Suspends a data migration task that is in progress.
+   * Pauses a data migration task that is in the migrating state.
    * 
    * @param request - SuspendMigrationJobRequest
    * @returns SuspendMigrationJobResponse
@@ -10059,11 +10161,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades or downgrades the specifications of a DTS instance.
+   * Upgrades the specifications of a DTS instance.
    * 
    * @remarks
    * > - Downgrading DTS instance specifications is no longer supported.
-   * - If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.
+   * - If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.
    * 
    * @param request - TransferInstanceClassRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10114,11 +10216,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades or downgrades the specifications of a DTS instance.
+   * Upgrades the specifications of a DTS instance.
    * 
    * @remarks
    * > - Downgrading DTS instance specifications is no longer supported.
-   * - If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.
+   * - If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.
    * 
    * @param request - TransferInstanceClassRequest
    * @returns TransferInstanceClassResponse
@@ -10129,15 +10231,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the billing method.
+   * Modifies the billing method of a Data Transmission Service (DTS) instance.
    * 
    * @remarks
-   * <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS).
-   * <props="intl">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS).
-   * - To prevent resource waste, confirm the billing method change before you proceed.
-   * - Data migration instances support only the pay-as-you-go billing method and do not require billing method changes.
+   * <props="china">Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS) before you call this operation.
+   * <props="intl">Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS) before you call this operation.
+   * - To avoid resource waste, confirm the operation before you change the billing method of an instance.
+   * - Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
    * <props="china">
-   * - Serverless instances do not support billing method changes.
+   * - You cannot change the billing method of serverless instances.
    * 
    * @param request - TransferPayTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10204,15 +10306,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the billing method.
+   * Modifies the billing method of a Data Transmission Service (DTS) instance.
    * 
    * @remarks
-   * <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS).
-   * <props="intl">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS).
-   * - To prevent resource waste, confirm the billing method change before you proceed.
-   * - Data migration instances support only the pay-as-you-go billing method and do not require billing method changes.
+   * <props="china">Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS) before you call this operation.
+   * <props="intl">Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS) before you call this operation.
+   * - To avoid resource waste, confirm the operation before you change the billing method of an instance.
+   * - Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
    * <props="china">
-   * - Serverless instances do not support billing method changes.
+   * - You cannot change the billing method of serverless instances.
    * 
    * @param request - TransferPayTypeRequest
    * @returns TransferPayTypeResponse
@@ -10366,8 +10468,8 @@ export default class Client extends OpenApi {
    * Queries the IP addresses of Data Transmission Service (DTS) servers.
    * 
    * @remarks
-   * <props="china">If the **source or destination instance** is a **self-managed database** or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [IP address whitelist required when you migrate, synchronize, or subscribe to a local database](https://help.aliyun.com/document_detail/84900.html).
-   * <props="intl">If the **source or destination instance** is a **self-managed database** or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [Add the CIDR blocks of DTS servers to the IP address whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
+   * <props="china">If the **source or destination instance** is a **self-managed database** or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database](https://help.aliyun.com/document_detail/84900.html).
+   * <props="intl">If the **source or destination instance** is a **self-managed database** or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
    * > If the **source or destination database** is an **Alibaba Cloud database instance** (such as ApsaraDB RDS or MongoDB) or a **self-managed database on an ECS instance**, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click **Authorize Whitelist and Proceed to Next Step**. You do not need to manually add the IP addresses.
    * 
    * @param request - WhiteIpListRequest
@@ -10462,8 +10564,8 @@ export default class Client extends OpenApi {
    * Queries the IP addresses of Data Transmission Service (DTS) servers.
    * 
    * @remarks
-   * <props="china">If the **source or destination instance** is a **self-managed database** or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [IP address whitelist required when you migrate, synchronize, or subscribe to a local database](https://help.aliyun.com/document_detail/84900.html).
-   * <props="intl">If the **source or destination instance** is a **self-managed database** or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [Add the CIDR blocks of DTS servers to the IP address whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
+   * <props="china">If the **source or destination instance** is a **self-managed database** or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database](https://help.aliyun.com/document_detail/84900.html).
+   * <props="intl">If the **source or destination instance** is a **self-managed database** or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
    * > If the **source or destination database** is an **Alibaba Cloud database instance** (such as ApsaraDB RDS or MongoDB) or a **self-managed database on an ECS instance**, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click **Authorize Whitelist and Proceed to Next Step**. You do not need to manually add the IP addresses.
    * 
    * @param request - WhiteIpListRequest
@@ -10472,6 +10574,16 @@ export default class Client extends OpenApi {
   async whiteIpList(request: $_model.WhiteIpListRequest): Promise<$_model.WhiteIpListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.whiteIpListWithOptions(request, runtime);
+  }
+
+  async _uploadOSSObject(bucketName: string, form: {[key: string]: any}, useAccelerate: boolean, runtime: $dara.RuntimeOptions): Promise<{[key: string]: any}> {
+    let ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+    if (!$dara.isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+      return await this.postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+    }
+
+    form["host"] = OpenApiUtil.getEndpoint(String(form["host"]), useAccelerate, this._endpointType);
+    return await this._postOSSObject(bucketName, form, runtime);
   }
 
 }

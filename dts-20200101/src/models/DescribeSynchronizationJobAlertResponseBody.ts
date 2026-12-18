@@ -15,8 +15,8 @@ export class DescribeSynchronizationJobAlertResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the latency status is monitored. Valid values:
    * 
-   * - **enable**: Yes.
-   * - **disable**: No.
+   * - **enable**: yes.
+   * - **disable**: no.
    * 
    * @example
    * enable
@@ -58,8 +58,8 @@ export class DescribeSynchronizationJobAlertResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the abnormal status is monitored. Valid values:
    * 
-   * - **enable**: Yes.
-   * - **disable**: No.
+   * - **enable**: yes.
+   * - **disable**: no.
    * 
    * @example
    * enable
@@ -85,8 +85,8 @@ export class DescribeSynchronizationJobAlertResponseBody extends $dara.Model {
    * @remarks
    * The synchronization direction. Valid values:
    * 
-   * - **Forward**: Forward.
-   * - **Reverse**: Reverse.
+   * - **Forward**: forward.
+   * - **Reverse**: reverse.
    * 
    * > Default value: **Forward**.
    * 

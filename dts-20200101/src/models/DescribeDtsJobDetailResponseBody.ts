@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDtsJobDetailResponseBodyDataDeliveryChannelInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of partitions in the destination topic.
+   * The number of partitions in the delivery topic.
    * 
    * @example
    * 3
@@ -29,7 +29,7 @@ export class DescribeDtsJobDetailResponseBodyDataDeliveryChannelInfo extends $da
   region?: string;
   /**
    * @remarks
-   * The destination topic.
+   * The destination topic for delivery.
    * 
    * @example
    * cn_hangzhou_******_data_delivery_version2
@@ -75,18 +75,18 @@ export class DescribeDtsJobDetailResponseBodyDataDeliveryChannelInfo extends $da
 export class DescribeDtsJobDetailResponseBodyDataSynchronizationStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message for incremental data migration or synchronization failures.
+   * The error message returned when incremental data migration or synchronization fails.
    * 
    * @example
-   * The task failed too long ago to be recovered
+   * The task has failed for too long to be recovered
    */
   errorMessage?: string;
   /**
    * @remarks
-   * Indicates whether the instance specifications need to be upgraded. Valid values:
+   * Indicates whether an instance type upgrade is required. Valid values:
    * 
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: Required.
+   * - **false**: Not required.
    * 
    * @example
    * true
@@ -102,7 +102,7 @@ export class DescribeDtsJobDetailResponseBodyDataSynchronizationStatus extends $
   percent?: string;
   /**
    * @remarks
-   * The number of rows and the volume of data that are incrementally migrated or synchronized to the destination table per second.
+   * The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.
    * 
    * @example
    * 0.00RPS/(0.000MB/s)
@@ -110,7 +110,7 @@ export class DescribeDtsJobDetailResponseBodyDataSynchronizationStatus extends $
   progress?: string;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization status. Valid values:
+   * The status of incremental data migration or incremental data synchronization. Valid values:
    * - **NotStarted**: The task is not started.
    * - **Migrating**: The task is in progress.
    * - **Suspending**: The task is being suspended.
@@ -163,9 +163,9 @@ export class DescribeDtsJobDetailResponseBodyDestinationEndpoint extends $dara.M
   aliyunUid?: string;
   /**
    * @remarks
-   * Indicates whether the password can be modified. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the password can be modified. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -189,7 +189,7 @@ export class DescribeDtsJobDetailResponseBodyDestinationEndpoint extends $dara.M
   engineName?: string;
   /**
    * @remarks
-   * The instance ID of the destination instance.
+   * The destination instance ID.
    * 
    * @example
    * rm-bp1imrtn6fq7h****
@@ -238,7 +238,7 @@ export class DescribeDtsJobDetailResponseBodyDestinationEndpoint extends $dara.M
   region?: string;
   /**
    * @remarks
-   * The name of the RAM role configured for the Alibaba Cloud account to which the destination instance belongs.
+   * The name of the role configured for the Alibaba Cloud account to which the destination instance belongs.
    * 
    * @example
    * dts-ram-role
@@ -246,11 +246,12 @@ export class DescribeDtsJobDetailResponseBodyDestinationEndpoint extends $dara.M
   roleName?: string;
   /**
    * @remarks
-   * Specifies whether to use an SSL-encrypted connection. Valid values:
-   * - **DISABLE**: SSL encryption is disabled.
-   * - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
-   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
-   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+   * Specifies whether to use an SSL secure connection. Valid values:
+   * 
+   * - **DISABLE**: Does not use an SSL secure connection.
+   * - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
+   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
+   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
    * 
    * @example
    * DISABLE
@@ -312,9 +313,9 @@ export class DescribeDtsJobDetailResponseBodyDestinationEndpoint extends $dara.M
 export class DescribeDtsJobDetailResponseBodyMigrationMode extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether data transformation is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform data transformation. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -322,9 +323,9 @@ export class DescribeDtsJobDetailResponseBodyMigrationMode extends $dara.Model {
   dataExtractTransformLoad?: boolean;
   /**
    * @remarks
-   * Indicates whether full data migration or initial full data synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform full data migration or initial full data synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -332,9 +333,9 @@ export class DescribeDtsJobDetailResponseBodyMigrationMode extends $dara.Model {
   dataInitialization?: boolean;
   /**
    * @remarks
-   * Indicates whether incremental data migration or synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform incremental data migration or synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -342,9 +343,9 @@ export class DescribeDtsJobDetailResponseBodyMigrationMode extends $dara.Model {
   dataSynchronization?: boolean;
   /**
    * @remarks
-   * Indicates whether schema migration or initial schema synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform schema migration or initial schema synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -380,7 +381,7 @@ export class DescribeDtsJobDetailResponseBodyMigrationMode extends $dara.Model {
 export class DescribeDtsJobDetailResponseBodyRetryState extends $dara.Model {
   /**
    * @remarks
-   * The error message for retry failures.
+   * The error message returned when a retry fails.
    * 
    * @example
    * Unexpected error
@@ -404,7 +405,7 @@ export class DescribeDtsJobDetailResponseBodyRetryState extends $dara.Model {
   maxRetryTime?: number;
   /**
    * @remarks
-   * The progress of the instance.
+   * The instance progress.
    * 
    * @example
    * 03
@@ -424,7 +425,7 @@ export class DescribeDtsJobDetailResponseBodyRetryState extends $dara.Model {
    * 
    * - **srcDB**: The source database.
    * - **destDB**: The destination database.
-   * - **inner_module**: The internal module of DTS.
+   * - **inner_module**: The internal DTS module.
    * 
    * @example
    * srcDB
@@ -442,8 +443,8 @@ export class DescribeDtsJobDetailResponseBodyRetryState extends $dara.Model {
    * @remarks
    * Indicates whether the task is being retried. Valid values:
    * 
-   * - **true**: yes
-   * - **false**: no
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -495,9 +496,9 @@ export class DescribeDtsJobDetailResponseBodySourceEndpoint extends $dara.Model 
   aliyunUid?: string;
   /**
    * @remarks
-   * Indicates whether the password can be modified. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the password can be modified. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -521,7 +522,7 @@ export class DescribeDtsJobDetailResponseBodySourceEndpoint extends $dara.Model 
   engineName?: string;
   /**
    * @remarks
-   * The instance ID of the source instance.
+   * The source instance ID.
    * 
    * @example
    * rm-bp1162kryivb8****
@@ -570,7 +571,7 @@ export class DescribeDtsJobDetailResponseBodySourceEndpoint extends $dara.Model 
   region?: string;
   /**
    * @remarks
-   * The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
+   * The name of the role configured for the Alibaba Cloud account to which the source instance belongs.
    * 
    * @example
    * ram-for-dts
@@ -578,11 +579,12 @@ export class DescribeDtsJobDetailResponseBodySourceEndpoint extends $dara.Model 
   roleName?: string;
   /**
    * @remarks
-   * Specifies whether to use an SSL-encrypted connection. Valid values:
-   * - **DISABLE**: SSL encryption is disabled.
-   * - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
-   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
-   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+   * Specifies whether to use an SSL secure connection. Valid values:
+   * 
+   * - **DISABLE**: Does not use an SSL secure connection.
+   * - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
+   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
+   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
    * 
    * @example
    * DISABLE
@@ -644,7 +646,7 @@ export class DescribeDtsJobDetailResponseBodySourceEndpoint extends $dara.Model 
 export class DescribeDtsJobDetailResponseBodySubDistributedJobDataEtlStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -652,7 +654,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDataEtlStatus exte
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -662,7 +664,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDataEtlStatus exte
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization progress, in percentage.
+   * The progress of full data migration or initial full data synchronization, in percentage.
    * 
    * @example
    * 100
@@ -729,7 +731,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDataInitialization
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -739,7 +741,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDataInitialization
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization progress, in percentage.
+   * The progress of full data migration or initial full data synchronization, in percentage.
    * 
    * @example
    * 100
@@ -755,7 +757,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDataInitialization
   progress?: string;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization status. Valid values:
+   * The status of full data migration or initial full data synchronization. Valid values:
    * - **NotStarted**: The task is not started.
    * - **Migrating**: The task is in progress.
    * - **Failed**: The task failed.
@@ -797,7 +799,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDataInitialization
 export class DescribeDtsJobDetailResponseBodySubDistributedJobDataSynchronizationStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -805,7 +807,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDataSynchronizatio
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -815,7 +817,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDataSynchronizatio
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization progress.
+   * The progress of incremental data migration or incremental data synchronization.
    * 
    * @example
    * 95
@@ -823,7 +825,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDataSynchronizatio
   percent?: string;
   /**
    * @remarks
-   * The number of rows and the volume of data that are incrementally migrated or synchronized to the destination table per second.
+   * The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.
    * 
    * @example
    * 0.00RPS/(0.000MB/s)
@@ -831,7 +833,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDataSynchronizatio
   progress?: string;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization status. Valid values:
+   * The status of incremental data migration or incremental data synchronization. Valid values:
    * - **NotStarted**: The task is not started.
    * - **Migrating**: The task is in progress.
    * - **Suspending**: The task is being suspended.
@@ -900,7 +902,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDestinationEndpoin
   engineName?: string;
   /**
    * @remarks
-   * The instance ID of the destination instance.
+   * The destination instance ID.
    * 
    * @example
    * rm-bp1f9guj5rhzq****
@@ -908,7 +910,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDestinationEndpoin
   instanceID?: string;
   /**
    * @remarks
-   * The type of the destination instance.
+   * The destination instance type.
    * 
    * @example
    * RDS
@@ -949,7 +951,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDestinationEndpoin
   region?: string;
   /**
    * @remarks
-   * The name of the RAM role configured for the Alibaba Cloud account to which the destination instance belongs.
+   * The name of the role configured for the Alibaba Cloud account to which the destination instance belongs.
    * 
    * @example
    * ram-for-dts
@@ -957,11 +959,12 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDestinationEndpoin
   roleName?: string;
   /**
    * @remarks
-   * Specifies whether to use an SSL-encrypted connection. Valid values:
-   * - **DISABLE**: SSL encryption is disabled.
-   * - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
-   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
-   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+   * Specifies whether to use an SSL secure connection. Valid values:
+   * 
+   * - **DISABLE**: Does not use an SSL secure connection.
+   * - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
+   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
+   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
    * 
    * @example
    * DISABLE
@@ -1021,9 +1024,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobDestinationEndpoin
 export class DescribeDtsJobDetailResponseBodySubDistributedJobMigrationMode extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether data transformation is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform data transformation. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -1031,9 +1034,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobMigrationMode exte
   dataExtractTransformLoad?: boolean;
   /**
    * @remarks
-   * Indicates whether full data migration or initial full data synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform full data migration or initial full data synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -1041,9 +1044,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobMigrationMode exte
   dataInitialization?: boolean;
   /**
    * @remarks
-   * Indicates whether incremental data migration or synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform incremental data migration or synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -1051,9 +1054,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobMigrationMode exte
   dataSynchronization?: boolean;
   /**
    * @remarks
-   * Indicates whether schema migration or initial schema synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform schema migration or initial schema synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -1160,12 +1163,12 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatusDeta
    * > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
    * 
    * @example
-   * Original error: Access denied for user \\"dtstest\\"@\\"100.104.***.**\\" (using password: YES)
+   * Original error: Access denied for user \"dtstest\"@\"100.104.***.**\" (using password: YES)
    */
   failedReason?: string;
   /**
    * @remarks
-   * The troubleshooting method for a failed precheck.
+   * The solution provided when the precheck fails.
    * > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
    * 
    * @example
@@ -1209,7 +1212,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatus ext
   detail?: DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatusDetail[];
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -1226,11 +1229,10 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatus ext
   /**
    * @remarks
    * The precheck status. Valid values:
-   * 
-   * - **NotStarted**: not started.
-   * - **Prechecking**: prechecking.
-   * - **PrecheckFailed**: precheck failed.
-   * - **Finished**: finished.
+   * - **NotStarted**: The precheck is not started.
+   * - **Prechecking**: The precheck is in progress.
+   * - **PrecheckFailed**: The precheck failed.
+   * - **Finished**: The precheck is completed.
    * 
    * @example
    * Finished
@@ -1293,7 +1295,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobRetryState extends
   maxRetryTime?: number;
   /**
    * @remarks
-   * The progress of the instance.
+   * The instance progress.
    * 
    * @example
    * 03
@@ -1313,7 +1315,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobRetryState extends
    * 
    * - **srcDB**: The source database.
    * - **destDB**: The destination database.
-   * - **inner_module**: The internal module of DTS.
+   * - **inner_module**: The internal DTS module.
    * 
    * @example
    * srcDB
@@ -1330,8 +1332,8 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobRetryState extends
   /**
    * @remarks
    * Indicates whether the task is being retried. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: The task is being retried.
+   * - **false**: The task is not being retried.
    * 
    * @example
    * true
@@ -1375,7 +1377,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobRetryState extends
 export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataEtlStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -1383,7 +1385,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataEtlS
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -1393,7 +1395,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataEtlS
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization progress, in percentage.
+   * The progress of full data migration or initial full data synchronization, in percentage.
    * 
    * @example
    * 100
@@ -1460,7 +1462,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInit
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -1470,7 +1472,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInit
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization progress, in percentage.
+   * The progress of full data migration or initial full data synchronization, in percentage.
    * 
    * @example
    * 100
@@ -1486,7 +1488,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInit
   progress?: string;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization status. Valid values:
+   * The status of full data migration or initial full data synchronization. Valid values:
    * - **NotStarted**: The task is not started.
    * - **Migrating**: The task is in progress.
    * - **Failed**: The task failed.
@@ -1528,7 +1530,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInit
 export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataSynchronizationStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -1536,7 +1538,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataSync
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -1546,7 +1548,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataSync
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization progress.
+   * The progress of incremental data migration or incremental data synchronization.
    * 
    * @example
    * 95
@@ -1554,7 +1556,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataSync
   percent?: string;
   /**
    * @remarks
-   * The number of rows and the volume of data that are incrementally migrated or synchronized to the destination table per second.
+   * The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.
    * 
    * @example
    * 0.00RPS/(0.000MB/s)
@@ -1562,7 +1564,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataSync
   progress?: string;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization status. Valid values:
+   * The status of incremental data migration or incremental data synchronization. Valid values:
    * - **NotStarted**: The task is not started.
    * - **Migrating**: The task is in progress.
    * - **Suspending**: The task is being suspended.
@@ -1688,11 +1690,12 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDestinat
   roleName?: string;
   /**
    * @remarks
-   * Specifies whether to use an SSL-encrypted connection. Valid values:
-   * - **DISABLE**: SSL encryption is disabled.
-   * - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
-   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
-   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+   * Specifies whether to use an SSL secure connection. Valid values:
+   * 
+   * - **DISABLE**: Does not use an SSL secure connection.
+   * - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
+   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
+   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
    * 
    * @example
    * DISABLE
@@ -1752,9 +1755,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDestinat
 export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobMigrationMode extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether data transformation is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform data transformation. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -1762,9 +1765,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobMigratio
   dataExtractTransformLoad?: boolean;
   /**
    * @remarks
-   * Indicates whether full data migration or initial full data synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform full data migration or initial full data synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -1772,9 +1775,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobMigratio
   dataInitialization?: boolean;
   /**
    * @remarks
-   * Indicates whether incremental data migration or synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform incremental data migration or synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -1782,9 +1785,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobMigratio
   dataSynchronization?: boolean;
   /**
    * @remarks
-   * Indicates whether schema migration or initial schema synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform schema migration or initial schema synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -1877,8 +1880,8 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheck
   /**
    * @remarks
    * The check result. Valid values:
-   * - **Success**: The check passed.
-   * - **Failed**: The check failed.
+   * - **Success**: The item passed the check.
+   * - **Failed**: The item failed the check.
    * 
    * @example
    * Success
@@ -1891,12 +1894,12 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheck
    * > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
    * 
    * @example
-   * Original error: Access denied for user \\"dtstest\\"@\\"100.104.***.**\\" (using password: YES)
+   * Original error: Access denied for user \"dtstest\"@\"100.104.***.**\" (using password: YES)
    */
   failedReason?: string;
   /**
    * @remarks
-   * The troubleshooting method for a failed precheck.
+   * The solution provided when the precheck fails.
    * > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
    * 
    * @example
@@ -1940,7 +1943,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheck
   detail?: DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheckStatusDetail[];
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -1957,11 +1960,10 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheck
   /**
    * @remarks
    * The precheck status. Valid values:
-   * 
-   * - **NotStarted**: not started.
-   * - **Prechecking**: prechecking.
-   * - **PrecheckFailed**: precheck failed.
-   * - **Finished**: finished.
+   * - **NotStarted**: The precheck is not started.
+   * - **Prechecking**: The precheck is in progress.
+   * - **PrecheckFailed**: The precheck failed.
+   * - **Finished**: The precheck is completed.
    * 
    * @example
    * Finished
@@ -2024,7 +2026,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobRetrySta
   maxRetryTime?: number;
   /**
    * @remarks
-   * The progress of the instance.
+   * The instance progress.
    * 
    * @example
    * 03
@@ -2044,7 +2046,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobRetrySta
    * 
    * - **srcDB**: The source database.
    * - **destDB**: The destination database.
-   * - **inner_module**: The internal module of DTS.
+   * - **inner_module**: The internal DTS module.
    * 
    * @example
    * srcDB
@@ -2061,8 +2063,8 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobRetrySta
   /**
    * @remarks
    * Indicates whether the task is being retried. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: The task is being retried.
+   * - **false**: The task is not being retried.
    * 
    * @example
    * true
@@ -2179,7 +2181,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSourceEn
   region?: string;
   /**
    * @remarks
-   * The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
+   * The name of the role configured for the Alibaba Cloud account to which the source instance belongs.
    * 
    * @example
    * ram-for-dts
@@ -2187,11 +2189,12 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSourceEn
   roleName?: string;
   /**
    * @remarks
-   * Specifies whether to use an SSL-encrypted connection. Valid values:
-   * - **DISABLE**: SSL encryption is disabled.
-   * - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
-   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
-   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+   * Specifies whether to use an SSL secure connection. Valid values:
+   * 
+   * - **DISABLE**: Does not use an SSL secure connection.
+   * - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
+   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
+   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
    * 
    * @example
    * DISABLE
@@ -2251,7 +2254,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSourceEn
 export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructureInitializationStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -2259,7 +2262,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructur
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -2269,7 +2272,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructur
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The initial schema synchronization progress, in percentage.
+   * The progress of the initial schema synchronization, in percentage.
    * 
    * @example
    * 100
@@ -2277,7 +2280,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructur
   percent?: string;
   /**
    * @remarks
-   * The number of tables for which initial schema synchronization is completed.
+   * The number of tables for which the initial schema synchronization is completed.
    * 
    * @example
    * 1
@@ -2286,10 +2289,10 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructur
   /**
    * @remarks
    * The initial schema synchronization status. Valid values:
-   * - **NotStarted**: The task is not started.
-   * - **Migrating**: The task is in progress.
-   * - **Failed**: The task failed.
-   * - **Finished**: The task is completed.
+   * - **NotStarted**: The initial schema synchronization is not started.
+   * - **Migrating**: The initial schema synchronization is in progress.
+   * - **Failed**: The initial schema synchronization failed.
+   * - **Finished**: The initial schema synchronization is completed.
    * 
    * @example
    * Finished
@@ -2327,9 +2330,10 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructur
 export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscriptionDataType extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the tracked data includes DDL statements. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the change tracking data includes DDL statements. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -2337,9 +2341,10 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscrip
   ddl?: boolean;
   /**
    * @remarks
-   * Indicates whether the tracked data includes DML statements. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the change tracking data includes DML statements. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -2371,7 +2376,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscrip
 export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscriptionHost extends $dara.Model {
   /**
    * @remarks
-   * The private endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+   * The private endpoint of the change tracking task, in the format of `Endpoint:Port number`.
    * 
    * @example
    * dts-cn-****-internal.aliyuncs.com:18002
@@ -2379,7 +2384,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscrip
   privateHost?: string;
   /**
    * @remarks
-   * The public network connection information of the subscribe node, in the format of `Address:Port number`.
+   * The public network connection information of the change tracking task, in the format of `Address:Port number`.
    * 
    * @example
    * dts-cn-****.aliyuncs.com:18001
@@ -2387,7 +2392,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscrip
   publicHost?: string;
   /**
    * @remarks
-   * The VPC endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+   * The VPC endpoint of the change tracking task, in the format of `Endpoint:Port number`.
    * 
    * @example
    * dts-cn-****.aliyuncs.com:18001
@@ -2469,7 +2474,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobTagList 
   regionId?: string;
   /**
    * @remarks
-   * The instance ID of the data migration, data synchronization, or change tracking task.
+   * The instance ID for data migration, data synchronization, or change tracking.
    * 
    * @example
    * dtsnjuc14kp12u****
@@ -2486,9 +2491,8 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobTagList 
   /**
    * @remarks
    * The visibility of the tag. Valid values:
-   * 
-   * - **0**: public.
-   * - **1**: private.
+   * - **0**: public
+   * - **1**: private
    * 
    * @example
    * 0
@@ -2581,9 +2585,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobTagList 
 export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the change tracking task is of the new version. Valid value: new (new version).
+   * Indicates whether the change tracking task uses the new version. A value of new indicates the new version.
    * 
-   * > This parameter is returned only for change tracking instances of the new version.
+   * > This parameter is returned only for new-version change tracking instances.
    * 
    * @example
    * new
@@ -2591,7 +2595,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   appName?: string;
   /**
    * @remarks
-   * The start of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-15T08:25:34Z
@@ -2599,7 +2603,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   beginTimestamp?: string;
   /**
    * @remarks
-   * The start offset of incremental data migration or the synchronization offset. The value is a UNIX timestamp in seconds.
+   * The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1616405159
@@ -2607,7 +2611,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   checkpoint?: string;
   /**
    * @remarks
-   * The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-23T07:30:31Z
@@ -2623,7 +2627,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   consumptionClient?: string;
   /**
    * @remarks
-   * The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2023-01-12T08:34:11Z
@@ -2638,12 +2642,12 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   dataEtlStatus?: DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataEtlStatus;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization status.
+   * The status of full data migration or initial full data synchronization.
    */
   dataInitializationStatus?: DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInitializationStatus;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization status.
+   * The status of incremental data migration or incremental data synchronization.
    */
   dataSynchronizationStatus?: DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataSynchronizationStatus;
   /**
@@ -2656,14 +2660,35 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   databaseCount?: number;
   /**
    * @remarks
-   * The objects for data migration, synchronization, or change tracking. For more information about the definition, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+   * The migration, synchronization, or change tracking objects. For more information, see [Objects for migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
    * 
    * @example
-   * {\\"dtstestdata\\":{\\"all\\":true,\\"name\\":\\"dtstestdata\\",\\"state\\":\\"normal\\"}}
+   * {\"dtstestdata\":{\"all\":true,\"name\":\"dtstestdata\",\"state\":\"normal\"}}
    */
   dbObject?: string;
+  /**
+   * @remarks
+   * The short-term signed download URL of the database object configuration file in a private OSS bucket.
+   * 
+   * @example
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22
+   */
   dbObjectOssUrl?: string;
+  /**
+   * @remarks
+   * The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
+   * 
+   * @example
+   * 2026-01-01T01:00:00Z
+   */
   dbObjectOssUrlExpireTime?: string;
+  /**
+   * @remarks
+   * The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.
+   * 
+   * @example
+   * 190
+   */
   dbObjectSize?: number;
   /**
    * @remarks
@@ -2675,8 +2700,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   delay?: number;
   /**
    * @remarks
-   * The network type of the downstream consumer client. Valid values:
-   * - **CLASSIC**: classic network.
+   * The network type of the consumer client. Valid values:
+   * 
+   * - **CLASSIC**: Classic network.
    * - **VPC**: VPC.
    * 
    * @example
@@ -2707,10 +2733,10 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   /**
    * @remarks
    * The synchronization direction. Valid values:
-   * - **Forward**: forward synchronization.
-   * - **Reverse**: reverse synchronization.
+   * - **Forward**: Forward.
+   * - **Reverse**: Reverse.
    * 
-   * > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
+   * > This parameter is returned only when the topology of the data synchronization instance is two-way.
    * 
    * @example
    * Forward
@@ -2718,7 +2744,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   dtsJobDirection?: string;
   /**
    * @remarks
-   * The ID of the DTS task.
+   * The DTS task ID.
    * 
    * @example
    * m06j1g92124****
@@ -2726,7 +2752,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   dtsJobId?: string;
   /**
    * @remarks
-   * The name of the DTS instance.
+   * The DTS instance name.
    * 
    * @example
    * dtstest****
@@ -2734,7 +2760,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   dtsJobName?: string;
   /**
    * @remarks
-   * The end of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-26T14:03:21Z
@@ -2742,7 +2768,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   endTimestamp?: string;
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -2755,12 +2781,12 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
    * > This parameter is returned only when the task is an ETL task.
    * 
    * @example
-   * { "cells ": [{\\"shape\\":\\"edge\\",\\"attrs\\":{\\"line\\":{\\"stroke\\":\\"#b1b1b1\\",\\"strokeWidth\\":1,\\"targetMarker\\":{\\"name\\":\\"block\\",\\"args\\":{\\"size\\":\\"8\\"}},\\"strokeDasharray\\":\\"\\"}},\\"id\\":\\"cd1ec473-f9b9-4e9b-a742-ac23f442****\\",\\"source\\":{\\"cell\\":\\"8b261182-bfab-4803-ad8e-6bb08e3e****\\",\\"port\\":\\"out1\\"},\\"target\\":{\\"cell\\":\\"b36770df-f48c-4d6b-9644-54c5e924****\\",\\"port\\":\\"in1\\"},\\"zIndex\\":7 }] }
+   * { "cells ": [{\"shape\":\"edge\",\"attrs\":{\"line\":{\"stroke\":\"#b1b1b1\",\"strokeWidth\":1,\"targetMarker\":{\"name\":\"block\",\"args\":{\"size\":\"8\"}},\"strokeDasharray\":\"\"}},\"id\":\"cd1ec473-f9b9-4e9b-a742-ac23f442****\",\"source\":{\"cell\":\"8b261182-bfab-4803-ad8e-6bb08e3e****\",\"port\":\"out1\"},\"target\":{\"cell\":\"b36770df-f48c-4d6b-9644-54c5e924****\",\"port\":\"in1\"},\"zIndex\":7 }] }
    */
   etlCalculator?: string;
   /**
    * @remarks
-   * The time when the instance expires. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * > This parameter is returned only when the **PayType** parameter is set to **PrePaid**.
    * 
    * @example
@@ -2769,7 +2795,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   expireTime?: string;
   /**
    * @remarks
-   * The time when the task ended. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2023-06-16T10:34:17Z
@@ -2786,8 +2812,8 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   /**
    * @remarks
    * Indicates whether the task is a subtask. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -2797,9 +2823,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
    * @remarks
    * The task type of the DTS instance. Valid values:
    * 
-   * - **online**: Migration.
-   * - **SYNC**: Synchronization.
-   * - **SUBSCRIBE**: Change tracking.
+   * - **online**: migration.
+   * - **SYNC**: synchronization.
+   * - **SUBSCRIBE**: change tracking.
    * 
    * @example
    * SYNC
@@ -2809,7 +2835,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
    * @remarks
    * The maximum number of DUs.
    * 
-   * > This parameter is supported only for serverless instances.
+   * > Supported only for serverless instances.
    * 
    * @example
    * 16
@@ -2824,7 +2850,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
    * @remarks
    * The minimum number of DUs.
    * 
-   * > This parameter is supported only for serverless instances.
+   * > Supported only for serverless instances.
    * 
    * @example
    * 1
@@ -2854,7 +2880,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   payType?: string;
   /**
    * @remarks
-   * The performance information of the migration or synchronization task.
+   * The performance metrics of the data migration or synchronization task.
    */
   performance?: DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPerformance;
   /**
@@ -2864,22 +2890,22 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   precheckStatus?: DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheckStatus;
   /**
    * @remarks
-   * The reserved parameter for DTS, in JSON format. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved metric description](https://help.aliyun.com/document_detail/176470.html).
+   * The reserved parameter for DTS, in JSON format. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
    * 
    * @example
-   * {\\"srcHostPorts\\":\\"\\",\\"whitelist.dms.online.ddl.enable\\":false,\\"filterDDL\\":false,\\"sqlparser.dms.original.ddl\\":true,\\"srcOracleType\\":\\"sid\\",\\"maxRetryTime\\":43200,\\"destSSL\\":\\"0\\",\\"destOracleType\\":\\"sid\\",\\"srcSSL\\":\\"0\\",\\"dbListCaseChangeMode\\":\\"default\\",\\"SourceEngineVersion\\":\\"8.0.18\\",\\"srcNetType\\":\\"VPC\\",\\"destNetType\\":\\"VPC\\",\\"srcVpcNetMappingInst\\":\\"172.16.1**.**:10803\\",\\"destVpcNetMappingInst\\":\\"172.16.1**.**:11077\\",\\"useJobTask\\":\\"1\\"}
+   * {\"srcHostPorts\":\"\",\"whitelist.dms.online.ddl.enable\":false,\"filterDDL\":false,\"sqlparser.dms.original.ddl\":true,\"srcOracleType\":\"sid\",\"maxRetryTime\":43200,\"destSSL\":\"0\",\"destOracleType\":\"sid\",\"srcSSL\":\"0\",\"dbListCaseChangeMode\":\"default\",\"SourceEngineVersion\":\"8.0.18\",\"srcNetType\":\"VPC\",\"destNetType\":\"VPC\",\"srcVpcNetMappingInst\":\"172.16.1**.**:10803\",\"destVpcNetMappingInst\":\"172.16.1**.**:11077\",\"useJobTask\":\"1\"}
    */
   reserved?: string;
   /**
    * @remarks
-   * The retry state when DTS is retrying due to a task exception.
+   * The retry state of DTS due to a task exception.
    */
   retryState?: DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobRetryState;
   /**
    * @remarks
    * The execution details of the reverse synchronization task.
    * 
-   * > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way synchronization.
+   * > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.
    * 
    * @example
    * ****
@@ -2892,25 +2918,26 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   sourceEndpoint?: DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSourceEndpoint;
   /**
    * @remarks
-   * The status of the data migration or synchronization task. Valid values:
-   * - **NotStarted**: The task is not started.
-   * - **NotConfigured**: The task is not configured.
-   * - **Prechecking**: The task is being prechecked.
-   * - **PrecheckFailed**: The precheck failed.
-   * - **PreCheckPass**: The precheck passed.
-   * - **Initializing**: Initial synchronization is in progress.
+   * The status of the migration or synchronization task. Valid values:
+   * 
+   * - **NotStarted**: Not started.
+   * - **NotConfigured**: Not configured.
+   * - **Prechecking**: Prechecking.
+   * - **PrecheckFailed**: Precheck failed.
+   * - **PreCheckPass**: Precheck passed.
+   * - **Initializing**: Initial synchronization in progress.
    * - **InitializeFailed**: Initial synchronization failed.
-   * - **synchronizing**: Synchronization is in progress.
-   * - **Migrating**: Migration is in progress.
+   * - **synchronizing**: Synchronizing.
+   * - **Migrating**: Migrating.
    * - **Failed**: Synchronization failed.
    * - **MigrationFailed**: Migration failed.
-   * - **Suspending**: The task is being suspended.
-   * - **Modifying**: The synchronization objects are being modified.
-   * - **Retrying**: The task is being retried.
-   * - **Upgrade**: The task is being upgraded.
-   * - **Downgrade**: The task is being downgraded.
-   * - **Locked**: The task is locked.
-   * - **Finished**: The task is completed.
+   * - **Suspending**: Suspending.
+   * - **Modifying**: Modifying synchronization objects.
+   * - **Retrying**: Retrying.
+   * - **Upgrade**: Upgrading.
+   * - **Downgrade**: Downgrading.
+   * - **Locked**: Locked.
+   * - **Finished**: Completed.
    * 
    * @example
    * Finished
@@ -2923,7 +2950,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   structureInitializationStatus?: DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructureInitializationStatus;
   /**
    * @remarks
-   * The topic for change tracking.
+   * The change tracking topic.
    * > This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the [CreateConsumerGroup](https://help.aliyun.com/document_detail/122863.html) operation.
    * 
    * @example
@@ -2932,7 +2959,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
   subscribeTopic?: string;
   /**
    * @remarks
-   * The type of the tracked data.
+   * The type of the change tracking data.
    */
   subscriptionDataType?: DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscriptionDataType;
   /**
@@ -2947,7 +2974,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob extends
    * - **Reverse**: reverse.
    * 
    * > - Default value: **Forward**.
-   * - This parameter takes effect only when you set it to **Reverse** and the synchronization topology of the data synchronization instance is two-way synchronization.
+   * - The value **Reverse** takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
    * 
    * @example
    * Forward
@@ -3149,7 +3176,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobSourceEndpoint ext
   engineName?: string;
   /**
    * @remarks
-   * The instance ID of the source instance.
+   * The source instance ID.
    * 
    * @example
    * dtsnjuc14kp12u****
@@ -3198,7 +3225,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobSourceEndpoint ext
   region?: string;
   /**
    * @remarks
-   * The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
+   * The name of the role configured for the Alibaba Cloud account to which the source instance belongs.
    * 
    * @example
    * ram-for-dts
@@ -3206,11 +3233,12 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobSourceEndpoint ext
   roleName?: string;
   /**
    * @remarks
-   * Specifies whether to use an SSL-encrypted connection. Valid values:
-   * - **DISABLE**: SSL encryption is disabled.
-   * - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
-   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
-   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+   * Specifies whether to use an SSL secure connection. Valid values:
+   * 
+   * - **DISABLE**: Does not use an SSL secure connection.
+   * - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
+   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
+   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
    * 
    * @example
    * DISABLE
@@ -3270,7 +3298,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobSourceEndpoint ext
 export class DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializationStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -3278,7 +3306,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializ
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -3288,7 +3316,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializ
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The initial schema synchronization progress, in percentage.
+   * The progress of the initial schema synchronization, in percentage.
    * 
    * @example
    * 100
@@ -3296,7 +3324,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializ
   percent?: string;
   /**
    * @remarks
-   * The number of tables for which initial schema synchronization is completed.
+   * The number of tables for which the initial schema synchronization is completed.
    * 
    * @example
    * 1
@@ -3305,10 +3333,10 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializ
   /**
    * @remarks
    * The initial schema synchronization status. Valid values:
-   * - **NotStarted**: The task is not started.
-   * - **Migrating**: The task is in progress.
-   * - **Failed**: The task failed.
-   * - **Finished**: The task is completed.
+   * - **NotStarted**: The initial schema synchronization is not started.
+   * - **Migrating**: The initial schema synchronization is in progress.
+   * - **Failed**: The initial schema synchronization failed.
+   * - **Finished**: The initial schema synchronization is completed.
    * 
    * @example
    * Finished
@@ -3346,9 +3374,10 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializ
 export class DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionDataType extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the tracked data includes DDL statements. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the change tracking data includes DDL statements. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -3356,9 +3385,10 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionDataTy
   ddl?: boolean;
   /**
    * @remarks
-   * Indicates whether the tracked data includes DML statements. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the change tracking data includes DML statements. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -3390,7 +3420,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionDataTy
 export class DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionHost extends $dara.Model {
   /**
    * @remarks
-   * The private endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+   * The private endpoint of the change tracking task, in the format of `Endpoint:Port number`.
    * 
    * @example
    * dts-cn-****-internal.aliyuncs.com:18002
@@ -3398,7 +3428,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionHost e
   privateHost?: string;
   /**
    * @remarks
-   * The public network connection information of the subscribe node, in the format of `Address:Port number`.
+   * The public network connection information of the change tracking task, in the format of `Address:Port number`.
    * 
    * @example
    * dts-cn-****.aliyuncs.com:18001
@@ -3406,7 +3436,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionHost e
   publicHost?: string;
   /**
    * @remarks
-   * The VPC endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+   * The VPC endpoint of the change tracking task, in the format of `Endpoint:Port number`.
    * 
    * @example
    * dts-cn-****.aliyuncs.com:18001
@@ -3488,7 +3518,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobTagList extends $d
   regionId?: string;
   /**
    * @remarks
-   * The instance ID of the data migration, synchronization, or subscribe.
+   * The instance ID of the data migration, data synchronization, or subscribe.
    * 
    * @example
    * dtsnjuc14kp12u****
@@ -3505,9 +3535,8 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobTagList extends $d
   /**
    * @remarks
    * The visibility of the tag. Valid values:
-   * 
-   * - **0**: public.
-   * - **1**: private.
+   * - **0**: public
+   * - **1**: private
    * 
    * @example
    * 0
@@ -3600,9 +3629,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJobTagList extends $d
 export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the change tracking task is of the new version. Valid value: new (new version).
+   * Indicates whether the change tracking task uses the new version. A value of new indicates the new version.
    * 
-   * > This parameter is returned only for change tracking instances of the new version.
+   * > This parameter is returned only for new-version change tracking instances.
    * 
    * @example
    * new
@@ -3610,7 +3639,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   appName?: string;
   /**
    * @remarks
-   * The start of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-15T08:25:34Z
@@ -3618,7 +3647,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   beginTimestamp?: string;
   /**
    * @remarks
-   * The start offset of incremental data migration or the synchronization offset. The value is a UNIX timestamp in seconds.
+   * The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1616405159
@@ -3626,7 +3655,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   checkpoint?: string;
   /**
    * @remarks
-   * The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-23T07:30:31Z
@@ -3642,7 +3671,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   consumptionClient?: string;
   /**
    * @remarks
-   * The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2023-01-12T08:34:11Z
@@ -3657,12 +3686,12 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   dataEtlStatus?: DescribeDtsJobDetailResponseBodySubDistributedJobDataEtlStatus;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization status.
+   * The status of full data migration or initial full data synchronization.
    */
   dataInitializationStatus?: DescribeDtsJobDetailResponseBodySubDistributedJobDataInitializationStatus;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization status.
+   * The status of incremental data migration or incremental data synchronization.
    */
   dataSynchronizationStatus?: DescribeDtsJobDetailResponseBodySubDistributedJobDataSynchronizationStatus;
   /**
@@ -3675,15 +3704,32 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   databaseCount?: number;
   /**
    * @remarks
-   * The objects for data migration, synchronization, or change tracking. For more information about the definition, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+   * The migration, synchronization, or change tracking objects. For more information, see [Objects for migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
    * 
    * @example
-   * {\\"dtstestdata\\":{\\"all\\":true,\\"name\\":\\"dtstestdata\\",\\"state\\":\\"normal\\"}}
+   * {\"dtstestdata\":{\"all\":true,\"name\":\"dtstestdata\",\"state\":\"normal\"}}
    */
   dbObject?: string;
+  /**
+   * @remarks
+   * The short-term signed download URL of the database object configuration file in a private OSS bucket.
+   * 
+   * @example
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22
+   */
   dbObjectOssUrl?: string;
+  /**
+   * @remarks
+   * The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
+   * 
+   * @example
+   * 2026-01-01T01:00:00Z
+   */
   dbObjectOssUrlExpireTime?: string;
   /**
+   * @remarks
+   * The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.
+   * 
    * @example
    * 190
    */
@@ -3698,8 +3744,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   delay?: number;
   /**
    * @remarks
-   * The network type of the downstream consumer client. Valid values:
-   * - **CLASSIC**: classic network.
+   * The network type of the consumer client. Valid values:
+   * 
+   * - **CLASSIC**: Classic network.
    * - **VPC**: VPC.
    * 
    * @example
@@ -3730,10 +3777,10 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   /**
    * @remarks
    * The synchronization direction. Valid values:
-   * - **Forward**: forward synchronization.
-   * - **Reverse**: reverse synchronization.
+   * - **Forward**: Forward.
+   * - **Reverse**: Reverse.
    * 
-   * > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
+   * > This parameter is returned only when the topology of the data synchronization instance is two-way.
    * 
    * @example
    * Forward
@@ -3741,7 +3788,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   dtsJobDirection?: string;
   /**
    * @remarks
-   * The ID of the DTS task.
+   * The DTS task ID.
    * 
    * @example
    * m06j1g92124****
@@ -3749,7 +3796,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   dtsJobId?: string;
   /**
    * @remarks
-   * The name of the DTS instance.
+   * The DTS instance name.
    * 
    * @example
    * dtstest****
@@ -3757,7 +3804,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   dtsJobName?: string;
   /**
    * @remarks
-   * The end of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-26T14:03:21Z
@@ -3765,7 +3812,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   endTimestamp?: string;
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -3777,12 +3824,12 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
    * > This parameter is returned only when the task is an ETL task.
    * 
    * @example
-   * { "cells ": [{\\"shape\\":\\"edge\\",\\"attrs\\":{\\"line\\":{\\"stroke\\":\\"#b1b1b1\\",\\"strokeWidth\\":1,\\"targetMarker\\":{\\"name\\":\\"block\\",\\"args\\":{\\"size\\":\\"8\\"}},\\"strokeDasharray\\":\\"\\"}},\\"id\\":\\"cd1ec473-f9b9-4e9b-a742-ac23f442****\\",\\"source\\":{\\"cell\\":\\"8b261182-bfab-4803-ad8e-6bb08e3e****\\",\\"port\\":\\"out1\\"},\\"target\\":{\\"cell\\":\\"b36770df-f48c-4d6b-9644-54c5e924****\\",\\"port\\":\\"in1\\"},\\"zIndex\\":7 }] }
+   * { "cells ": [{\"shape\":\"edge\",\"attrs\":{\"line\":{\"stroke\":\"#b1b1b1\",\"strokeWidth\":1,\"targetMarker\":{\"name\":\"block\",\"args\":{\"size\":\"8\"}},\"strokeDasharray\":\"\"}},\"id\":\"cd1ec473-f9b9-4e9b-a742-ac23f442****\",\"source\":{\"cell\":\"8b261182-bfab-4803-ad8e-6bb08e3e****\",\"port\":\"out1\"},\"target\":{\"cell\":\"b36770df-f48c-4d6b-9644-54c5e924****\",\"port\":\"in1\"},\"zIndex\":7 }] }
    */
   etlCalculator?: string;
   /**
    * @remarks
-   * The time when the instance expires. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * > This parameter is returned only when the **PayType** parameter is set to **PrePaid**.
    * 
    * @example
@@ -3791,7 +3838,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   expireTime?: string;
   /**
    * @remarks
-   * The time when the task ended. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2023-06-16T10:34:17Z
@@ -3808,8 +3855,8 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   /**
    * @remarks
    * Indicates whether the task is a subtask. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -3819,9 +3866,9 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
    * @remarks
    * The task type of the DTS instance. Valid values:
    * 
-   * - **online**: Migration.
-   * - **SYNC**: Synchronization.
-   * - **SUBSCRIBE**: Change tracking.
+   * - **online**: migration.
+   * - **SYNC**: synchronization.
+   * - **SUBSCRIBE**: change tracking.
    * 
    * @example
    * SYNC
@@ -3831,7 +3878,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
    * @remarks
    * The maximum number of DUs.
    * 
-   * > This parameter is supported only for serverless instances.
+   * > Supported only for serverless instances.
    * 
    * @example
    * 16
@@ -3846,7 +3893,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
    * @remarks
    * The minimum number of DUs.
    * 
-   * > This parameter is supported only for serverless instances.
+   * > Supported only for serverless instances.
    * 
    * @example
    * 1
@@ -3876,7 +3923,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   payType?: string;
   /**
    * @remarks
-   * The performance information of the migration or synchronization task.
+   * The performance metrics of the data migration or synchronization task.
    */
   performance?: DescribeDtsJobDetailResponseBodySubDistributedJobPerformance;
   /**
@@ -3886,22 +3933,22 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   precheckStatus?: DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatus;
   /**
    * @remarks
-   * The reserved parameter for DTS, in JSON format. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved metric description](https://help.aliyun.com/document_detail/176470.html).
+   * The reserved parameter for DTS, in JSON string format. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
    * 
    * @example
-   * {\\"srcHostPorts\\":\\"\\",\\"whitelist.dms.online.ddl.enable\\":false,\\"filterDDL\\":false,\\"sqlparser.dms.original.ddl\\":true,\\"srcOracleType\\":\\"sid\\",\\"maxRetryTime\\":43200,\\"destSSL\\":\\"0\\",\\"destOracleType\\":\\"sid\\",\\"srcSSL\\":\\"0\\",\\"dbListCaseChangeMode\\":\\"default\\",\\"SourceEngineVersion\\":\\"8.0.18\\",\\"srcNetType\\":\\"VPC\\",\\"destNetType\\":\\"VPC\\",\\"srcVpcNetMappingInst\\":\\"172.16.1**.**:10803\\",\\"destVpcNetMappingInst\\":\\"172.16.1**.**:11077\\",\\"useJobTask\\":\\"1\\"}
+   * {\"srcHostPorts\":\"\",\"whitelist.dms.online.ddl.enable\":false,\"filterDDL\":false,\"sqlparser.dms.original.ddl\":true,\"srcOracleType\":\"sid\",\"maxRetryTime\":43200,\"destSSL\":\"0\",\"destOracleType\":\"sid\",\"srcSSL\":\"0\",\"dbListCaseChangeMode\":\"default\",\"SourceEngineVersion\":\"8.0.18\",\"srcNetType\":\"VPC\",\"destNetType\":\"VPC\",\"srcVpcNetMappingInst\":\"172.16.1**.**:10803\",\"destVpcNetMappingInst\":\"172.16.1**.**:11077\",\"useJobTask\":\"1\"}
    */
   reserved?: string;
   /**
    * @remarks
-   * The retry state when DTS is retrying due to a task exception.
+   * The retry state of DTS due to a task exception.
    */
   retryState?: DescribeDtsJobDetailResponseBodySubDistributedJobRetryState;
   /**
    * @remarks
    * The execution details of the reverse synchronization task.
    * 
-   * > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way synchronization.
+   * > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.
    */
   reverseJob?: DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob;
   /**
@@ -3911,25 +3958,26 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   sourceEndpoint?: DescribeDtsJobDetailResponseBodySubDistributedJobSourceEndpoint;
   /**
    * @remarks
-   * The status of the data migration or synchronization task. Valid values:
-   * - **NotStarted**: The task is not started.
-   * - **NotConfigured**: The task is not configured.
-   * - **Prechecking**: The task is being prechecked.
-   * - **PrecheckFailed**: The precheck failed.
-   * - **PreCheckPass**: The precheck passed.
-   * - **Initializing**: Initial synchronization is in progress.
+   * The status of the migration or synchronization task. Valid values:
+   * 
+   * - **NotStarted**: Not started.
+   * - **NotConfigured**: Not configured.
+   * - **Prechecking**: Prechecking.
+   * - **PrecheckFailed**: Precheck failed.
+   * - **PreCheckPass**: Precheck passed.
+   * - **Initializing**: Initial synchronization in progress.
    * - **InitializeFailed**: Initial synchronization failed.
-   * - **synchronizing**: Synchronization is in progress.
-   * - **Migrating**: Migration is in progress.
+   * - **synchronizing**: Synchronizing.
+   * - **Migrating**: Migrating.
    * - **Failed**: Synchronization failed.
    * - **MigrationFailed**: Migration failed.
-   * - **Suspending**: The task is being suspended.
-   * - **Modifying**: The synchronization objects are being modified.
-   * - **Retrying**: The task is being retried.
-   * - **Upgrade**: The task is being upgraded.
-   * - **Downgrade**: The task is being downgraded.
-   * - **Locked**: The task is locked.
-   * - **Finished**: The task is completed.
+   * - **Suspending**: Suspending.
+   * - **Modifying**: Modifying synchronization objects.
+   * - **Retrying**: Retrying.
+   * - **Upgrade**: Upgrading.
+   * - **Downgrade**: Downgrading.
+   * - **Locked**: Locked.
+   * - **Finished**: Completed.
    * 
    * @example
    * Finished
@@ -3947,7 +3995,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   subSyncJob?: any[];
   /**
    * @remarks
-   * The topic for change tracking.
+   * The change tracking topic.
    * > This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the [CreateConsumerGroup](https://help.aliyun.com/document_detail/122863.html) operation.
    * 
    * @example
@@ -3956,7 +4004,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
   subscribeTopic?: string;
   /**
    * @remarks
-   * The type of the tracked data.
+   * The type of the change tracking data.
    */
   subscriptionDataType?: DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionDataType;
   /**
@@ -3971,7 +4019,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
    * - **Reverse**: reverse.
    * 
    * > - Default value: **Forward**.
-   * - This parameter takes effect only when you set it to **Reverse** and the synchronization topology of the data synchronization instance is two-way synchronization.
+   * - The value **Reverse** takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
    * 
    * @example
    * Forward
@@ -4157,7 +4205,7 @@ export class DescribeDtsJobDetailResponseBodySubDistributedJob extends $dara.Mod
 export class DescribeDtsJobDetailResponseBodySubSyncJobDataEtlStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -4165,7 +4213,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDataEtlStatus extends $da
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -4175,7 +4223,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDataEtlStatus extends $da
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization progress, in percentage.
+   * The progress of full data migration or initial full data synchronization, in percentage.
    * 
    * @example
    * 100
@@ -4242,7 +4290,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus 
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -4252,7 +4300,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus 
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization progress, in percentage.
+   * The progress of full data migration or initial full data synchronization, in percentage.
    * 
    * @example
    * 100
@@ -4268,7 +4316,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus 
   progress?: string;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization status. Valid values:
+   * The status of full data migration or initial full data synchronization. Valid values:
    * - **NotStarted**: The task is not started.
    * - **Migrating**: The task is in progress.
    * - **Failed**: The task failed.
@@ -4310,7 +4358,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus 
 export class DescribeDtsJobDetailResponseBodySubSyncJobDataSynchronizationStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -4318,7 +4366,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDataSynchronizationStatus
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -4328,7 +4376,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDataSynchronizationStatus
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization progress.
+   * The progress of incremental data migration or incremental data synchronization.
    * 
    * @example
    * 95
@@ -4336,7 +4384,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDataSynchronizationStatus
   percent?: string;
   /**
    * @remarks
-   * The number of rows and the volume of data that are incrementally migrated or synchronized to the destination table per second.
+   * The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.
    * 
    * @example
    * 0.00RPS/(0.000MB/s)
@@ -4344,7 +4392,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDataSynchronizationStatus
   progress?: string;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization status. Valid values:
+   * The status of incremental data migration or incremental data synchronization. Valid values:
    * - **NotStarted**: The task is not started.
    * - **Migrating**: The task is in progress.
    * - **Suspending**: The task is being suspended.
@@ -4462,7 +4510,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDestinationEndpoint exten
   region?: string;
   /**
    * @remarks
-   * The name of the RAM role configured for the Alibaba Cloud account to which the destination instance belongs.
+   * The name of the role configured for the Alibaba Cloud account to which the destination instance belongs.
    * 
    * @example
    * ram-for-dts
@@ -4470,11 +4518,12 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDestinationEndpoint exten
   roleName?: string;
   /**
    * @remarks
-   * Specifies whether to use an SSL-encrypted connection. Valid values:
-   * - **DISABLE**: SSL encryption is disabled.
-   * - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
-   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
-   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+   * Specifies whether to use an SSL secure connection. Valid values:
+   * 
+   * - **DISABLE**: Does not use an SSL secure connection.
+   * - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
+   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
+   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
    * 
    * @example
    * DISABLE
@@ -4534,9 +4583,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobDestinationEndpoint exten
 export class DescribeDtsJobDetailResponseBodySubSyncJobMigrationMode extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether data transformation is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform data transformation. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -4544,9 +4593,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobMigrationMode extends $da
   dataExtractTransformLoad?: boolean;
   /**
    * @remarks
-   * Indicates whether full data migration or initial full data synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform full data migration or initial full data synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -4554,9 +4603,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobMigrationMode extends $da
   dataInitialization?: boolean;
   /**
    * @remarks
-   * Indicates whether incremental data migration or synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform incremental data migration or synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -4564,9 +4613,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobMigrationMode extends $da
   dataSynchronization?: boolean;
   /**
    * @remarks
-   * Indicates whether schema migration or initial schema synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform schema migration or initial schema synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -4659,8 +4708,8 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatusDetail exte
   /**
    * @remarks
    * The check result. Valid values:
-   * - **Success**: The check passed.
-   * - **Failed**: The check failed.
+   * - **Success**: The item passed the check.
+   * - **Failed**: The item failed the check.
    * 
    * @example
    * Success
@@ -4673,12 +4722,12 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatusDetail exte
    * > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
    * 
    * @example
-   * Original error: Access denied for user \\"dtstest\\"@\\"100.104.***.**\\" (using password: YES)
+   * Original error: Access denied for user \"dtstest\"@\"100.104.***.**\" (using password: YES)
    */
   failedReason?: string;
   /**
    * @remarks
-   * The troubleshooting method for a failed precheck.
+   * The solution provided when the precheck fails.
    * > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
    * 
    * @example
@@ -4722,7 +4771,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatus extends $d
   detail?: DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatusDetail[];
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -4739,11 +4788,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatus extends $d
   /**
    * @remarks
    * The precheck status. Valid values:
-   * 
-   * - **NotStarted**: not started.
-   * - **Prechecking**: prechecking.
-   * - **PrecheckFailed**: precheck failed.
-   * - **Finished**: finished.
+   * - **NotStarted**: The precheck is not started.
+   * - **Prechecking**: The precheck is in progress.
+   * - **PrecheckFailed**: The precheck failed.
+   * - **Finished**: The precheck is completed.
    * 
    * @example
    * Finished
@@ -4806,7 +4854,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobRetryState extends $dara.
   maxRetryTime?: number;
   /**
    * @remarks
-   * The progress of the instance.
+   * The instance progress.
    * 
    * @example
    * 03
@@ -4826,7 +4874,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobRetryState extends $dara.
    * 
    * - **srcDB**: The source database.
    * - **destDB**: The destination database.
-   * - **inner_module**: The internal module of DTS.
+   * - **inner_module**: The internal DTS module.
    * 
    * @example
    * srcDB
@@ -4843,8 +4891,8 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobRetryState extends $dara.
   /**
    * @remarks
    * Indicates whether the task is being retried. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: The task is being retried.
+   * - **false**: The task is not being retried.
    * 
    * @example
    * true
@@ -4888,7 +4936,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobRetryState extends $dara.
 export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataEtlStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -4896,10 +4944,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataEtlStatus e
   errorMessage?: string;
   /**
    * @remarks
-   * Indicates whether the instance specifications need to be upgraded. Valid values:
+   * Indicates whether an instance type upgrade is required. Valid values:
    * 
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: Required.
+   * - **false**: Not required.
    * 
    * @example
    * true
@@ -4907,7 +4955,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataEtlStatus e
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization progress, in percentage.
+   * The progress of full data migration or initial full data synchronization, in percentage.
    * 
    * @example
    * 100
@@ -4974,7 +5022,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializat
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -4984,7 +5032,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializat
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization progress, in percentage.
+   * The progress of full data migration or initial full data synchronization, in percentage.
    * 
    * @example
    * 100
@@ -5000,7 +5048,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializat
   progress?: string;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization status. Valid values:
+   * The status of full data migration or initial full data synchronization. Valid values:
    * - **NotStarted**: The task is not started.
    * - **Migrating**: The task is in progress.
    * - **Failed**: The task failed.
@@ -5042,7 +5090,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializat
 export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchronizationStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -5050,7 +5098,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchroniza
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -5060,7 +5108,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchroniza
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization progress.
+   * The progress of incremental data migration or incremental data synchronization.
    * 
    * @example
    * 95
@@ -5068,7 +5116,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchroniza
   percent?: string;
   /**
    * @remarks
-   * The number of rows and the volume of data that are incrementally migrated or synchronized to the destination table per second.
+   * The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.
    * 
    * @example
    * 0.00RPS/(0.000MB/s)
@@ -5076,7 +5124,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchroniza
   progress?: string;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization status. Valid values:
+   * The status of incremental data migration or incremental data synchronization. Valid values:
    * - **NotStarted**: The task is not started.
    * - **Migrating**: The task is in progress.
    * - **Suspending**: The task is being suspended.
@@ -5121,7 +5169,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchroniza
 export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDestinationEndpoint extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account ID to which the destination instance belongs.
+   * The Alibaba Cloud account ID of the destination instance.
    * 
    * @example
    * 140692647406****
@@ -5145,7 +5193,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDestinationEndp
   engineName?: string;
   /**
    * @remarks
-   * The instance ID of the destination instance.
+   * The destination instance ID.
    * 
    * @example
    * rm-bp1f9guj5rhzq****
@@ -5194,7 +5242,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDestinationEndp
   region?: string;
   /**
    * @remarks
-   * The name of the RAM role configured for the Alibaba Cloud account to which the destination instance belongs.
+   * The name of the role configured for the Alibaba Cloud account to which the destination instance belongs.
    * 
    * @example
    * ram-for-dts
@@ -5202,11 +5250,12 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDestinationEndp
   roleName?: string;
   /**
    * @remarks
-   * Specifies whether to use an SSL-encrypted connection. Valid values:
-   * - **DISABLE**: SSL encryption is disabled.
-   * - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
-   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
-   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+   * Specifies whether to use an SSL secure connection. Valid values:
+   * 
+   * - **DISABLE**: Does not use an SSL secure connection.
+   * - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
+   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
+   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
    * 
    * @example
    * DISABLE
@@ -5266,9 +5315,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDestinationEndp
 export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobMigrationMode extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether data transformation is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform data transformation. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -5276,9 +5325,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobMigrationMode e
   dataExtractTransformLoad?: boolean;
   /**
    * @remarks
-   * Indicates whether full data migration or initial full data synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform full data migration or initial full data synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -5286,9 +5335,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobMigrationMode e
   dataInitialization?: boolean;
   /**
    * @remarks
-   * Indicates whether incremental data migration or synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform incremental data migration or synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -5296,9 +5345,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobMigrationMode e
   dataSynchronization?: boolean;
   /**
    * @remarks
-   * Indicates whether schema migration or initial schema synchronization is performed. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to perform schema migration or initial schema synchronization. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -5391,8 +5440,8 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatusD
   /**
    * @remarks
    * The check result. Valid values:
-   * - **Success**: The check passed.
-   * - **Failed**: The check failed.
+   * - **Success**: The item passed the check.
+   * - **Failed**: The item failed the check.
    * 
    * @example
    * Success
@@ -5405,12 +5454,12 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatusD
    * > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
    * 
    * @example
-   * Original error: Access denied for user \\"dtstest\\"@\\"100.104.***.**\\" (using password: YES)
+   * Original error: Access denied for user \"dtstest\"@\"100.104.***.**\" (using password: YES)
    */
   failedReason?: string;
   /**
    * @remarks
-   * The troubleshooting method for a failed precheck.
+   * The solution provided when the precheck fails.
    * > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
    * 
    * @example
@@ -5454,7 +5503,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatus 
   detail?: DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatusDetail[];
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -5471,11 +5520,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatus 
   /**
    * @remarks
    * The precheck status. Valid values:
-   * 
-   * - **NotStarted**: not started.
-   * - **Prechecking**: prechecking.
-   * - **PrecheckFailed**: precheck failed.
-   * - **Finished**: finished.
+   * - **NotStarted**: The precheck is not started.
+   * - **Prechecking**: The precheck is in progress.
+   * - **PrecheckFailed**: The precheck failed.
+   * - **Finished**: The precheck is completed.
    * 
    * @example
    * Finished
@@ -5538,7 +5586,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobRetryState exte
   maxRetryTime?: number;
   /**
    * @remarks
-   * The progress of the instance.
+   * The instance progress.
    * 
    * @example
    * 03
@@ -5558,7 +5606,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobRetryState exte
    * 
    * - **srcDB**: The source database.
    * - **destDB**: The destination database.
-   * - **inner_module**: The internal module of DTS.
+   * - **inner_module**: The internal DTS module.
    * 
    * @example
    * srcDB
@@ -5575,8 +5623,8 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobRetryState exte
   /**
    * @remarks
    * Indicates whether the task is being retried. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: The task is being retried.
+   * - **false**: The task is not being retried.
    * 
    * @example
    * true
@@ -5693,7 +5741,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSourceEndpoint 
   region?: string;
   /**
    * @remarks
-   * The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
+   * The name of the role configured for the Alibaba Cloud account to which the source instance belongs.
    * 
    * @example
    * ram-for-dts
@@ -5701,11 +5749,12 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSourceEndpoint 
   roleName?: string;
   /**
    * @remarks
-   * Specifies whether to use an SSL-encrypted connection. Valid values:
-   * - **DISABLE**: SSL encryption is disabled.
-   * - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
-   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
-   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+   * Specifies whether to use an SSL secure connection. Valid values:
+   * 
+   * - **DISABLE**: Does not use an SSL secure connection.
+   * - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
+   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
+   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
    * 
    * @example
    * DISABLE
@@ -5765,7 +5814,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSourceEndpoint 
 export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitializationStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -5773,7 +5822,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitia
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -5783,7 +5832,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitia
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The initial schema synchronization progress, in percentage.
+   * The progress of the initial schema synchronization, in percentage.
    * 
    * @example
    * 100
@@ -5791,7 +5840,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitia
   percent?: string;
   /**
    * @remarks
-   * The number of tables for which initial schema synchronization is completed.
+   * The number of tables for which the initial schema synchronization is completed.
    * 
    * @example
    * 1
@@ -5800,10 +5849,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitia
   /**
    * @remarks
    * The initial schema synchronization status. Valid values:
-   * - **NotStarted**: The task is not started.
-   * - **Migrating**: The task is in progress.
-   * - **Failed**: The task failed.
-   * - **Finished**: The task is completed.
+   * - **NotStarted**: The initial schema synchronization is not started.
+   * - **Migrating**: The initial schema synchronization is in progress.
+   * - **Failed**: The initial schema synchronization failed.
+   * - **Finished**: The initial schema synchronization is completed.
    * 
    * @example
    * Finished
@@ -5841,9 +5890,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitia
 export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionDataType extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the tracked data includes DDL statements. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the change tracking data includes DDL statements. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -5851,9 +5901,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionDat
   ddl?: boolean;
   /**
    * @remarks
-   * Indicates whether the tracked data includes DML statements. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the change tracking data includes DML statements. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -5885,7 +5936,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionDat
 export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionHost extends $dara.Model {
   /**
    * @remarks
-   * The private endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+   * The private endpoint of the change tracking task, in the format of `Endpoint:Port number`.
    * 
    * @example
    * dts-cn-****-internal.aliyuncs.com:18002
@@ -5893,7 +5944,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionHos
   privateHost?: string;
   /**
    * @remarks
-   * The public network connection information of the change tracking task, in the format of `Address:Port`.
+   * The public network connection information of the change tracking task, in the format of `Address:Port number`.
    * 
    * @example
    * dts-cn-****.aliyuncs.com:18001
@@ -5901,7 +5952,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionHos
   publicHost?: string;
   /**
    * @remarks
-   * The VPC endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+   * The VPC endpoint of the change tracking task, in the format of `Endpoint:Port number`.
    * 
    * @example
    * dts-cn-****.aliyuncs.com:18001
@@ -5983,7 +6034,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobTagList extends
   regionId?: string;
   /**
    * @remarks
-   * The instance ID for data migration, synchronization, and change tracking.
+   * The instance ID of the data migration, data synchronization, or subscribe.
    * 
    * @example
    * dtsnjuc14kp12u****
@@ -6000,9 +6051,8 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobTagList extends
   /**
    * @remarks
    * The visibility of the tag. Valid values:
-   * 
-   * - **0**: public.
-   * - **1**: private.
+   * - **0**: public
+   * - **1**: private
    * 
    * @example
    * 0
@@ -6095,9 +6145,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobTagList extends
 export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the change tracking task is of the new version. Valid value: new (new version).
+   * Indicates whether the change tracking task uses the new version. A value of new indicates the new version.
    * 
-   * > This parameter is returned only for change tracking instances of the new version.
+   * > This parameter is returned only for new-version change tracking instances.
    * 
    * @example
    * new
@@ -6105,7 +6155,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   appName?: string;
   /**
    * @remarks
-   * The start of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-15T08:25:34Z
@@ -6113,7 +6163,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   beginTimestamp?: string;
   /**
    * @remarks
-   * The start offset of incremental data migration or the synchronization offset. The value is a UNIX timestamp in seconds.
+   * The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1616405159
@@ -6121,7 +6171,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   checkpoint?: string;
   /**
    * @remarks
-   * The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-23T07:30:31Z
@@ -6137,7 +6187,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   consumptionClient?: string;
   /**
    * @remarks
-   * The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2023-01-12T08:34:11Z
@@ -6152,12 +6202,12 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   dataEtlStatus?: DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataEtlStatus;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization status.
+   * The status of full data migration or initial full data synchronization.
    */
   dataInitializationStatus?: DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializationStatus;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization status.
+   * The status of incremental data migration or incremental data synchronization.
    */
   dataSynchronizationStatus?: DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchronizationStatus;
   /**
@@ -6170,14 +6220,35 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   databaseCount?: number;
   /**
    * @remarks
-   * The objects for data migration, synchronization, or change tracking. For more information about the definition, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+   * The migration, synchronization, or change tracking objects. For more information, see [Objects for migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
    * 
    * @example
-   * {\\"dtstestdata\\":{\\"all\\":true,\\"name\\":\\"dtstestdata\\",\\"state\\":\\"normal\\"}}
+   * {\"dtstestdata\":{\"all\":true,\"name\":\"dtstestdata\",\"state\":\"normal\"}}
    */
   dbObject?: string;
+  /**
+   * @remarks
+   * The short-term signed download URL of the database object configuration file in a private OSS bucket.
+   * 
+   * @example
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22
+   */
   dbObjectOssUrl?: string;
+  /**
+   * @remarks
+   * The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
+   * 
+   * @example
+   * 2026-01-01T01:00:00Z
+   */
   dbObjectOssUrlExpireTime?: string;
+  /**
+   * @remarks
+   * The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.
+   * 
+   * @example
+   * 190
+   */
   dbObjectSize?: number;
   /**
    * @remarks
@@ -6189,8 +6260,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   delay?: number;
   /**
    * @remarks
-   * The network type of the downstream consumer client. Valid values:
-   * - **CLASSIC**: classic network.
+   * The network type of the consumer client. Valid values:
+   * 
+   * - **CLASSIC**: Classic network.
    * - **VPC**: VPC.
    * 
    * @example
@@ -6221,10 +6293,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   /**
    * @remarks
    * The synchronization direction. Valid values:
-   * - **Forward**: forward synchronization.
-   * - **Reverse**: reverse synchronization.
+   * - **Forward**: Forward.
+   * - **Reverse**: Reverse.
    * 
-   * > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
+   * > This parameter is returned only when the topology of the data synchronization instance is two-way.
    * 
    * @example
    * Forward
@@ -6232,7 +6304,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   dtsJobDirection?: string;
   /**
    * @remarks
-   * The ID of the DTS task.
+   * The DTS task ID.
    * 
    * @example
    * m06j1g92124****
@@ -6240,7 +6312,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   dtsJobId?: string;
   /**
    * @remarks
-   * The name of the DTS instance.
+   * The DTS instance name.
    * 
    * @example
    * dtstest****
@@ -6248,7 +6320,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   dtsJobName?: string;
   /**
    * @remarks
-   * The end of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-26T14:03:21Z
@@ -6256,7 +6328,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   endTimestamp?: string;
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -6268,12 +6340,12 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
    * > This parameter is returned only when the task is an ETL task.
    * 
    * @example
-   * { "cells ": [{\\"shape\\":\\"edge\\",\\"attrs\\":{\\"line\\":{\\"stroke\\":\\"#b1b1b1\\",\\"strokeWidth\\":1,\\"targetMarker\\":{\\"name\\":\\"block\\",\\"args\\":{\\"size\\":\\"8\\"}},\\"strokeDasharray\\":\\"\\"}},\\"id\\":\\"cd1ec473-f9b9-4e9b-a742-ac23f442****\\",\\"source\\":{\\"cell\\":\\"8b261182-bfab-4803-ad8e-6bb08e3e****\\",\\"port\\":\\"out1\\"},\\"target\\":{\\"cell\\":\\"b36770df-f48c-4d6b-9644-54c5e924****\\",\\"port\\":\\"in1\\"},\\"zIndex\\":7 }] }
+   * { "cells ": [{\"shape\":\"edge\",\"attrs\":{\"line\":{\"stroke\":\"#b1b1b1\",\"strokeWidth\":1,\"targetMarker\":{\"name\":\"block\",\"args\":{\"size\":\"8\"}},\"strokeDasharray\":\"\"}},\"id\":\"cd1ec473-f9b9-4e9b-a742-ac23f442****\",\"source\":{\"cell\":\"8b261182-bfab-4803-ad8e-6bb08e3e****\",\"port\":\"out1\"},\"target\":{\"cell\":\"b36770df-f48c-4d6b-9644-54c5e924****\",\"port\":\"in1\"},\"zIndex\":7 }] }
    */
   etlCalculator?: string;
   /**
    * @remarks
-   * The time when the instance expires. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * > This parameter is returned only when the **PayType** parameter is set to **PrePaid**.
    * 
    * @example
@@ -6282,7 +6354,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   expireTime?: string;
   /**
    * @remarks
-   * The time when the task ended. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2023-06-16T10:34:17Z
@@ -6299,8 +6371,8 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   /**
    * @remarks
    * Indicates whether the task is a subtask. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -6310,9 +6382,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
    * @remarks
    * The task type of the DTS instance. Valid values:
    * 
-   * - **online**: Migration.
-   * - **SYNC**: Synchronization.
-   * - **SUBSCRIBE**: Change tracking.
+   * - **online**: migration.
+   * - **SYNC**: synchronization.
+   * - **SUBSCRIBE**: change tracking.
    * 
    * @example
    * SYNC
@@ -6347,7 +6419,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   payType?: string;
   /**
    * @remarks
-   * The performance information of the migration or synchronization task.
+   * The performance metrics of the data migration or synchronization task.
    */
   performance?: DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPerformance;
   /**
@@ -6357,22 +6429,22 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   precheckStatus?: DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatus;
   /**
    * @remarks
-   * The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
+   * The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as specifying whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
    * 
    * @example
-   * {\\"srcHostPorts\\":\\"\\",\\"whitelist.dms.online.ddl.enable\\":false,\\"filterDDL\\":false,\\"sqlparser.dms.original.ddl\\":true,\\"srcOracleType\\":\\"sid\\",\\"maxRetryTime\\":43200,\\"destSSL\\":\\"0\\",\\"destOracleType\\":\\"sid\\",\\"srcSSL\\":\\"0\\",\\"dbListCaseChangeMode\\":\\"default\\",\\"SourceEngineVersion\\":\\"8.0.18\\",\\"srcNetType\\":\\"VPC\\",\\"destNetType\\":\\"VPC\\",\\"srcVpcNetMappingInst\\":\\"172.16.1**.**:10803\\",\\"destVpcNetMappingInst\\":\\"172.16.1**.**:11077\\",\\"useJobTask\\":\\"1\\"}
+   * {\"srcHostPorts\":\"\",\"whitelist.dms.online.ddl.enable\":false,\"filterDDL\":false,\"sqlparser.dms.original.ddl\":true,\"srcOracleType\":\"sid\",\"maxRetryTime\":43200,\"destSSL\":\"0\",\"destOracleType\":\"sid\",\"srcSSL\":\"0\",\"dbListCaseChangeMode\":\"default\",\"SourceEngineVersion\":\"8.0.18\",\"srcNetType\":\"VPC\",\"destNetType\":\"VPC\",\"srcVpcNetMappingInst\":\"172.16.1**.**:10803\",\"destVpcNetMappingInst\":\"172.16.1**.**:11077\",\"useJobTask\":\"1\"}
    */
   reserved?: string;
   /**
    * @remarks
-   * The retry state when DTS is retrying due to a task exception.
+   * The retry state of DTS due to a task exception.
    */
   retryState?: DescribeDtsJobDetailResponseBodySubSyncJobReverseJobRetryState;
   /**
    * @remarks
    * The execution details of the reverse synchronization task.
    * 
-   * > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way synchronization.
+   * > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.
    * 
    * @example
    * ****
@@ -6385,25 +6457,26 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   sourceEndpoint?: DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSourceEndpoint;
   /**
    * @remarks
-   * The status of the data migration or synchronization task. Valid values:
-   * - **NotStarted**: The task is not started.
-   * - **NotConfigured**: The task is not configured.
-   * - **Prechecking**: The task is being prechecked.
-   * - **PrecheckFailed**: The precheck failed.
-   * - **PreCheckPass**: The precheck passed.
-   * - **Initializing**: Initial synchronization is in progress.
+   * The status of the migration or synchronization task. Valid values:
+   * 
+   * - **NotStarted**: Not started.
+   * - **NotConfigured**: Not configured.
+   * - **Prechecking**: Prechecking.
+   * - **PrecheckFailed**: Precheck failed.
+   * - **PreCheckPass**: Precheck passed.
+   * - **Initializing**: Initial synchronization in progress.
    * - **InitializeFailed**: Initial synchronization failed.
-   * - **synchronizing**: Synchronization is in progress.
-   * - **Migrating**: Migration is in progress.
+   * - **synchronizing**: Synchronizing.
+   * - **Migrating**: Migrating.
    * - **Failed**: Synchronization failed.
    * - **MigrationFailed**: Migration failed.
-   * - **Suspending**: The task is being suspended.
-   * - **Modifying**: The synchronization objects are being modified.
-   * - **Retrying**: The task is being retried.
-   * - **Upgrade**: The task is being upgraded.
-   * - **Downgrade**: The task is being downgraded.
-   * - **Locked**: The task is locked.
-   * - **Finished**: The task is completed.
+   * - **Suspending**: Suspending.
+   * - **Modifying**: Modifying synchronization objects.
+   * - **Retrying**: Retrying.
+   * - **Upgrade**: Upgrading.
+   * - **Downgrade**: Downgrading.
+   * - **Locked**: Locked.
+   * - **Finished**: Completed.
    * 
    * @example
    * Finished
@@ -6416,7 +6489,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   structureInitializationStatus?: DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitializationStatus;
   /**
    * @remarks
-   * The topic for change tracking.
+   * The change tracking topic.
    * > This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the [CreateConsumerGroup](https://help.aliyun.com/document_detail/122863.html) operation.
    * 
    * @example
@@ -6425,7 +6498,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
   subscribeTopic?: string;
   /**
    * @remarks
-   * The type of the tracked data.
+   * The type of the change tracking data.
    */
   subscriptionDataType?: DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionDataType;
   /**
@@ -6440,7 +6513,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob extends $dara.
    * - **Reverse**: reverse.
    * 
    * > - Default value: **Forward**.
-   * - This parameter takes effect only when you set it to **Reverse** and the synchronization topology of the data synchronization instance is two-way synchronization.
+   * - The value **Reverse** takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
    * 
    * @example
    * Forward
@@ -6687,7 +6760,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobSourceEndpoint extends $d
   region?: string;
   /**
    * @remarks
-   * The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
+   * The name of the role configured for the Alibaba Cloud account to which the source instance belongs.
    * 
    * @example
    * ram-for-dts
@@ -6695,11 +6768,12 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobSourceEndpoint extends $d
   roleName?: string;
   /**
    * @remarks
-   * Specifies whether to use an SSL-encrypted connection. Valid values:
-   * - **DISABLE**: SSL encryption is disabled.
-   * - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
-   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
-   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+   * Specifies whether to use an SSL secure connection. Valid values:
+   * 
+   * - **DISABLE**: Does not use an SSL secure connection.
+   * - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
+   * - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
+   * - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
    * 
    * @example
    * DISABLE
@@ -6759,7 +6833,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobSourceEndpoint extends $d
 export class DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -6767,7 +6841,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationSt
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to display the upgrade prompt. Valid values:
+   * Specifies whether to prompt for a specification upgrade. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -6777,7 +6851,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationSt
   needUpgrade?: boolean;
   /**
    * @remarks
-   * The initial schema synchronization progress, in percentage.
+   * The progress of the initial schema synchronization, in percentage.
    * 
    * @example
    * 100
@@ -6785,7 +6859,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationSt
   percent?: string;
   /**
    * @remarks
-   * The number of tables for which initial schema synchronization is completed.
+   * The number of tables for which the initial schema synchronization is completed.
    * 
    * @example
    * 1
@@ -6794,10 +6868,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationSt
   /**
    * @remarks
    * The initial schema synchronization status. Valid values:
-   * - **NotStarted**: The task is not started.
-   * - **Migrating**: The task is in progress.
-   * - **Failed**: The task failed.
-   * - **Finished**: The task is completed.
+   * - **NotStarted**: The initial schema synchronization is not started.
+   * - **Migrating**: The initial schema synchronization is in progress.
+   * - **Failed**: The initial schema synchronization failed.
+   * - **Finished**: The initial schema synchronization is completed.
    * 
    * @example
    * Finished
@@ -6835,9 +6909,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationSt
 export class DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionDataType extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the tracked data includes DDL statements. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the change tracking data includes DDL statements. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -6845,9 +6920,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionDataType exte
   ddl?: boolean;
   /**
    * @remarks
-   * Indicates whether the tracked data includes DML statements. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the change tracking data includes DML statements. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -6879,7 +6955,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionDataType exte
 export class DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionHost extends $dara.Model {
   /**
    * @remarks
-   * The private endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+   * The private endpoint of the change tracking task, in the format of `Endpoint:Port number`.
    * 
    * @example
    * dts-cn-****-internal.aliyuncs.com:18002
@@ -6887,7 +6963,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionHost extends 
   privateHost?: string;
   /**
    * @remarks
-   * The public network connection information of the change tracking task, in the format of `Address:Port`.
+   * The public network connection information of the change tracking task, in the format of `Address:Port number`.
    * 
    * @example
    * dts-cn-****.aliyuncs.com:18001
@@ -6895,7 +6971,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionHost extends 
   publicHost?: string;
   /**
    * @remarks
-   * The VPC endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+   * The VPC endpoint of the change tracking task, in the format of `Endpoint:Port number`.
    * 
    * @example
    * dts-cn-****.aliyuncs.com:18001
@@ -6977,7 +7053,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobTagList extends $dara.Mod
   regionId?: string;
   /**
    * @remarks
-   * The instance ID for data migration, synchronization, and change tracking.
+   * The instance ID of the data migration, data synchronization, or subscribe.
    * 
    * @example
    * dtsnjuc14kp12u****
@@ -6994,9 +7070,8 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobTagList extends $dara.Mod
   /**
    * @remarks
    * The visibility of the tag. Valid values:
-   * 
-   * - **0**: public.
-   * - **1**: private.
+   * - **0**: public
+   * - **1**: private
    * 
    * @example
    * 0
@@ -7089,9 +7164,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJobTagList extends $dara.Mod
 export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the change tracking task is of the new version. Valid value: new (new version).
+   * Indicates whether the change tracking task uses the new version. A value of new indicates the new version.
    * 
-   * > This parameter is returned only for change tracking instances of the new version.
+   * > This parameter is returned only for new-version change tracking instances.
    * 
    * @example
    * new
@@ -7099,7 +7174,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The start of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-15T08:25:34Z
@@ -7107,7 +7182,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   beginTimestamp?: string;
   /**
    * @remarks
-   * The start offset of incremental data migration or the synchronization offset. The value is a UNIX timestamp in seconds.
+   * The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1616405159
@@ -7115,7 +7190,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   checkpoint?: string;
   /**
    * @remarks
-   * The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-23T07:30:31Z
@@ -7131,7 +7206,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   consumptionClient?: string;
   /**
    * @remarks
-   * The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2023-01-12T08:34:11Z
@@ -7146,12 +7221,12 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   dataEtlStatus?: DescribeDtsJobDetailResponseBodySubSyncJobDataEtlStatus;
   /**
    * @remarks
-   * The full data migration or initial full data synchronization status.
+   * The status of full data migration or initial full data synchronization.
    */
   dataInitializationStatus?: DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization status.
+   * The status of incremental data migration or incremental data synchronization.
    */
   dataSynchronizationStatus?: DescribeDtsJobDetailResponseBodySubSyncJobDataSynchronizationStatus;
   /**
@@ -7164,14 +7239,35 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   databaseCount?: number;
   /**
    * @remarks
-   * The objects for data migration, synchronization, or change tracking. For more information about the definition, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+   * The migration, synchronization, or change tracking objects. For more information, see [Objects for migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
    * 
    * @example
-   * {\\"dtstestdata\\":{\\"all\\":true,\\"name\\":\\"dtstestdata\\",\\"state\\":\\"normal\\"}}
+   * {\"dtstestdata\":{\"all\":true,\"name\":\"dtstestdata\",\"state\":\"normal\"}}
    */
   dbObject?: string;
+  /**
+   * @remarks
+   * The short-term signed download URL of the database object configuration file in a private OSS bucket.
+   * 
+   * @example
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22
+   */
   dbObjectOssUrl?: string;
+  /**
+   * @remarks
+   * The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
+   * 
+   * @example
+   * 2026-01-01T01:00:00Z
+   */
   dbObjectOssUrlExpireTime?: string;
+  /**
+   * @remarks
+   * The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.
+   * 
+   * @example
+   * 190
+   */
   dbObjectSize?: number;
   /**
    * @remarks
@@ -7183,8 +7279,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   delay?: number;
   /**
    * @remarks
-   * The network type of the downstream consumer client. Valid values:
-   * - **CLASSIC**: classic network.
+   * The network type of the consumer client. Valid values:
+   * 
+   * - **CLASSIC**: Classic network.
    * - **VPC**: VPC.
    * 
    * @example
@@ -7215,10 +7312,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   /**
    * @remarks
    * The synchronization direction. Valid values:
-   * - **Forward**: forward synchronization.
-   * - **Reverse**: reverse synchronization.
+   * - **Forward**: Forward.
+   * - **Reverse**: Reverse.
    * 
-   * > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
+   * > This parameter is returned only when the topology of the data synchronization instance is two-way.
    * 
    * @example
    * Forward
@@ -7226,7 +7323,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   dtsJobDirection?: string;
   /**
    * @remarks
-   * The ID of the DTS task.
+   * The DTS task ID.
    * 
    * @example
    * m06j1g92124****
@@ -7234,7 +7331,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   dtsJobId?: string;
   /**
    * @remarks
-   * The name of the DTS instance.
+   * The DTS instance name.
    * 
    * @example
    * dtstest****
@@ -7242,7 +7339,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   dtsJobName?: string;
   /**
    * @remarks
-   * The end of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-26T14:03:21Z
@@ -7250,7 +7347,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   endTimestamp?: string;
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
    * DTS-070211: Connect Source DB failed. cause by ****
@@ -7262,12 +7359,12 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
    * > This parameter is returned only when the task is an ETL task.
    * 
    * @example
-   * { "cells ": [{\\"shape\\":\\"edge\\",\\"attrs\\":{\\"line\\":{\\"stroke\\":\\"#b1b1b1\\",\\"strokeWidth\\":1,\\"targetMarker\\":{\\"name\\":\\"block\\",\\"args\\":{\\"size\\":\\"8\\"}},\\"strokeDasharray\\":\\"\\"}},\\"id\\":\\"cd1ec473-f9b9-4e9b-a742-ac23f442****\\",\\"source\\":{\\"cell\\":\\"8b261182-bfab-4803-ad8e-6bb08e3e****\\",\\"port\\":\\"out1\\"},\\"target\\":{\\"cell\\":\\"b36770df-f48c-4d6b-9644-54c5e924****\\",\\"port\\":\\"in1\\"},\\"zIndex\\":7 }] }
+   * { "cells ": [{\"shape\":\"edge\",\"attrs\":{\"line\":{\"stroke\":\"#b1b1b1\",\"strokeWidth\":1,\"targetMarker\":{\"name\":\"block\",\"args\":{\"size\":\"8\"}},\"strokeDasharray\":\"\"}},\"id\":\"cd1ec473-f9b9-4e9b-a742-ac23f442****\",\"source\":{\"cell\":\"8b261182-bfab-4803-ad8e-6bb08e3e****\",\"port\":\"out1\"},\"target\":{\"cell\":\"b36770df-f48c-4d6b-9644-54c5e924****\",\"port\":\"in1\"},\"zIndex\":7 }] }
    */
   etlCalculator?: string;
   /**
    * @remarks
-   * The time when the instance expires. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * > This parameter is returned only when the **PayType** parameter is set to **PrePaid**.
    * 
    * @example
@@ -7276,7 +7373,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   expireTime?: string;
   /**
    * @remarks
-   * The time when the task ended. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2023-06-16T10:34:17Z
@@ -7293,8 +7390,8 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the task is a subtask. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -7304,9 +7401,9 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
    * @remarks
    * The task type of the DTS instance. Valid values:
    * 
-   * - **online**: Migration.
-   * - **SYNC**: Synchronization.
-   * - **SUBSCRIBE**: Change tracking.
+   * - **online**: migration.
+   * - **SYNC**: synchronization.
+   * - **SUBSCRIBE**: change tracking.
    * 
    * @example
    * SYNC
@@ -7316,7 +7413,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
    * @remarks
    * The maximum number of DUs.
    * 
-   * > This parameter is supported only for serverless instances.
+   * > Supported only for serverless instances.
    * 
    * @example
    * 16
@@ -7331,7 +7428,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
    * @remarks
    * The minimum number of DUs.
    * 
-   * > This parameter is supported only for serverless instances.
+   * > Supported only for serverless instances.
    * 
    * @example
    * 1
@@ -7361,7 +7458,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   payType?: string;
   /**
    * @remarks
-   * The performance information of the migration or synchronization task.
+   * The performance metrics of the data migration or synchronization task.
    */
   performance?: DescribeDtsJobDetailResponseBodySubSyncJobPerformance;
   /**
@@ -7371,22 +7468,22 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   precheckStatus?: DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatus;
   /**
    * @remarks
-   * The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see [MigrationReserved metric description](https://help.aliyun.com/document_detail/176470.html).
+   * The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as specifying whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
    * 
    * @example
-   * {\\"srcHostPorts\\":\\"\\",\\"whitelist.dms.online.ddl.enable\\":false,\\"filterDDL\\":false,\\"sqlparser.dms.original.ddl\\":true,\\"srcOracleType\\":\\"sid\\",\\"maxRetryTime\\":43200,\\"destSSL\\":\\"0\\",\\"destOracleType\\":\\"sid\\",\\"srcSSL\\":\\"0\\",\\"dbListCaseChangeMode\\":\\"default\\",\\"SourceEngineVersion\\":\\"8.0.18\\",\\"srcNetType\\":\\"VPC\\",\\"destNetType\\":\\"VPC\\",\\"srcVpcNetMappingInst\\":\\"172.16.1**.**:10803\\",\\"destVpcNetMappingInst\\":\\"172.16.1**.**:11077\\",\\"useJobTask\\":\\"1\\"}
+   * {\"srcHostPorts\":\"\",\"whitelist.dms.online.ddl.enable\":false,\"filterDDL\":false,\"sqlparser.dms.original.ddl\":true,\"srcOracleType\":\"sid\",\"maxRetryTime\":43200,\"destSSL\":\"0\",\"destOracleType\":\"sid\",\"srcSSL\":\"0\",\"dbListCaseChangeMode\":\"default\",\"SourceEngineVersion\":\"8.0.18\",\"srcNetType\":\"VPC\",\"destNetType\":\"VPC\",\"srcVpcNetMappingInst\":\"172.16.1**.**:10803\",\"destVpcNetMappingInst\":\"172.16.1**.**:11077\",\"useJobTask\":\"1\"}
    */
   reserved?: string;
   /**
    * @remarks
-   * The retry state when DTS is retrying due to a task exception.
+   * The retry state of DTS due to a task exception.
    */
   retryState?: DescribeDtsJobDetailResponseBodySubSyncJobRetryState;
   /**
    * @remarks
    * The execution details of the reverse synchronization task.
    * 
-   * > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way synchronization.
+   * > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.
    */
   reverseJob?: DescribeDtsJobDetailResponseBodySubSyncJobReverseJob;
   /**
@@ -7396,25 +7493,26 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   sourceEndpoint?: DescribeDtsJobDetailResponseBodySubSyncJobSourceEndpoint;
   /**
    * @remarks
-   * The status of the data migration or synchronization task. Valid values:
-   * - **NotStarted**: The task is not started.
-   * - **NotConfigured**: The task is not configured.
-   * - **Prechecking**: The task is being prechecked.
-   * - **PrecheckFailed**: The precheck failed.
-   * - **PreCheckPass**: The precheck passed.
-   * - **Initializing**: Initial synchronization is in progress.
+   * The status of the migration or synchronization task. Valid values:
+   * 
+   * - **NotStarted**: Not started.
+   * - **NotConfigured**: Not configured.
+   * - **Prechecking**: Prechecking.
+   * - **PrecheckFailed**: Precheck failed.
+   * - **PreCheckPass**: Precheck passed.
+   * - **Initializing**: Initial synchronization in progress.
    * - **InitializeFailed**: Initial synchronization failed.
-   * - **synchronizing**: Synchronization is in progress.
-   * - **Migrating**: Migration is in progress.
+   * - **synchronizing**: Synchronizing.
+   * - **Migrating**: Migrating.
    * - **Failed**: Synchronization failed.
    * - **MigrationFailed**: Migration failed.
-   * - **Suspending**: The task is being suspended.
-   * - **Modifying**: The synchronization objects are being modified.
-   * - **Retrying**: The task is being retried.
-   * - **Upgrade**: The task is being upgraded.
-   * - **Downgrade**: The task is being downgraded.
-   * - **Locked**: The task is locked.
-   * - **Finished**: The task is completed.
+   * - **Suspending**: Suspending.
+   * - **Modifying**: Modifying synchronization objects.
+   * - **Retrying**: Retrying.
+   * - **Upgrade**: Upgrading.
+   * - **Downgrade**: Downgrading.
+   * - **Locked**: Locked.
+   * - **Finished**: Completed.
    * 
    * @example
    * Finished
@@ -7432,7 +7530,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   subSyncJob?: any[];
   /**
    * @remarks
-   * The topic for change tracking.
+   * The change tracking topic.
    * > This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the [CreateConsumerGroup](https://help.aliyun.com/document_detail/122863.html) operation.
    * 
    * @example
@@ -7441,7 +7539,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
   subscribeTopic?: string;
   /**
    * @remarks
-   * The type of the tracked data.
+   * The type of the change tracking data.
    */
   subscriptionDataType?: DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionDataType;
   /**
@@ -7456,7 +7554,7 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
    * - **Reverse**: reverse.
    * 
    * > - Default value: **Forward**.
-   * - This parameter takes effect only when you set it to **Reverse** and the synchronization topology of the data synchronization instance is two-way synchronization.
+   * - The value **Reverse** takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
    * 
    * @example
    * Forward
@@ -7642,9 +7740,10 @@ export class DescribeDtsJobDetailResponseBodySubSyncJob extends $dara.Model {
 export class DescribeDtsJobDetailResponseBodySubscriptionDataType extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the tracked data includes DDL statements. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the change tracking data includes DDL statements. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -7652,9 +7751,10 @@ export class DescribeDtsJobDetailResponseBodySubscriptionDataType extends $dara.
   ddl?: boolean;
   /**
    * @remarks
-   * Indicates whether the tracked data includes DML statements. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether the change tracking data includes DML statements. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -7686,7 +7786,7 @@ export class DescribeDtsJobDetailResponseBodySubscriptionDataType extends $dara.
 export class DescribeDtsJobDetailResponseBodySubscriptionHost extends $dara.Model {
   /**
    * @remarks
-   * The private endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+   * The private endpoint of the change tracking task, in the format of `Endpoint:Port number`.
    * 
    * @example
    * dts-cn-****-internal.aliyuncs.com:18002
@@ -7694,7 +7794,7 @@ export class DescribeDtsJobDetailResponseBodySubscriptionHost extends $dara.Mode
   privateHost?: string;
   /**
    * @remarks
-   * The public network connection information of the subscribe node. The value is in the `Address:Port number` format.
+   * The public network connection information of the subscribe node, in the format of `Address:Port number`.
    * 
    * @example
    * dts-cn-****.aliyuncs.com:18001
@@ -7702,7 +7802,7 @@ export class DescribeDtsJobDetailResponseBodySubscriptionHost extends $dara.Mode
   publicHost?: string;
   /**
    * @remarks
-   * The VPC endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+   * The VPC endpoint of the change tracking task, in the format of `Endpoint:Port number`.
    * 
    * @example
    * dts-cn-****-vpc.aliyuncs.com:18003
@@ -7736,8 +7836,8 @@ export class DescribeDtsJobDetailResponseBodySubscriptionHost extends $dara.Mode
 export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the change tracking instance is of the new version. A value of new indicates a new version.
-   * > This parameter is returned only for change tracking instances of the new version.
+   * Specifies whether the change tracking task is of the new version. A value of new indicates a new version change tracking task.
+   * > This parameter is returned only for new version change tracking instances.
    * 
    * @example
    * new
@@ -7761,7 +7861,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   approvalProcessUrl?: string;
   /**
    * @remarks
-   * The start of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-15T08:25:34Z
@@ -7769,10 +7869,10 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   beginTimestamp?: string;
   /**
    * @remarks
-   * The binlog information.
+   * The binary log information.
    * 
    * @example
-   * ****
+   * binlog.17806
    */
   binlog?: string;
   /**
@@ -7780,7 +7880,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
    * The current checkpoint.
    * 
    * @example
-   * 156629109****
+   * cn-hangzhou
    */
   binlogSite?: string;
   /**
@@ -7788,12 +7888,12 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
    * The checkpoint range.
    * 
    * @example
-   * ****
+   * 2026-12-01 10:30:00
    */
   binlogTime?: string;
   /**
    * @remarks
-   * The start time of the project, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+   * The start time of the specific project. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC time).
    * 
    * @example
    * 2022-03-30T03:36:11.000
@@ -7801,7 +7901,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   bootTime?: string;
   /**
    * @remarks
-   * The start offset of incremental data migration or the synchronization offset. The value is a UNIX timestamp in seconds.
+   * The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1616405159
@@ -7817,7 +7917,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-23T07:30:31Z
@@ -7833,7 +7933,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   consumptionClient?: string;
   /**
    * @remarks
-   * The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-16T08:01:19Z
@@ -7846,7 +7946,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   dataDeliveryChannelInfo?: DescribeDtsJobDetailResponseBodyDataDeliveryChannelInfo;
   /**
    * @remarks
-   * The incremental data migration or incremental data synchronization status.
+   * The status of incremental data migration or incremental data synchronization.
    */
   dataSynchronizationStatus?: DescribeDtsJobDetailResponseBodyDataSynchronizationStatus;
   /**
@@ -7859,15 +7959,32 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   databaseCount?: number;
   /**
    * @remarks
-   * The objects for data migration, synchronization, or change tracking. For more information about the definition, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+   * The migration, synchronization, or change tracking objects. For more information, see [Objects for migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
    * 
    * @example
-   * {\\"dtstestdata\\":{\\"all\\":true,\\"name\\":\\"dtstestdata\\",\\"state\\":\\"normal\\"}}
+   * {\"dtstestdata\":{\"all\":true,\"name\":\"dtstestdata\",\"state\":\"normal\"}}
    */
   dbObject?: string;
+  /**
+   * @remarks
+   * The short-term signed download URL of the database object configuration file in a private OSS bucket.
+   * 
+   * @example
+   * https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22
+   */
   dbObjectOssUrl?: string;
+  /**
+   * @remarks
+   * The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
+   * 
+   * @example
+   * 2026-01-01T01:00:00Z
+   */
   dbObjectOssUrlExpireTime?: string;
   /**
+   * @remarks
+   * The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.
+   * 
    * @example
    * 505
    */
@@ -7891,8 +8008,8 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the task is a subtask. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -7900,8 +8017,9 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   demoJob?: boolean;
   /**
    * @remarks
-   * The network type of the downstream consumer client. Valid values:
-   * - **CLASSIC**: classic network.
+   * The network type of the consumer client. Valid values:
+   * 
+   * - **CLASSIC**: Classic network.
    * - **VPC**: VPC.
    * 
    * @example
@@ -7917,8 +8035,8 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
    * @remarks
    * The environment label of the DTS instance. Valid values:
    * 
-   * - **normal**: **normal**
-   * - **online**: **online**
+   * - **normal**: **Normal**
+   * - **online**: **Online**
    * 
    * @example
    * normal
@@ -7926,7 +8044,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   dtsBisLabel?: string;
   /**
    * @remarks
-   * The instance ID of the data migration, synchronization, or subscribe instance.
+   * The migration, synchronization, or subscribe instance ID.
    * 
    * @example
    * dtsi03e3zty16i****
@@ -7934,8 +8052,8 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   dtsInstanceID?: string;
   /**
    * @remarks
-   * The specifications of the DTS instance.
-   * > For more information about the specifications and performance test results of data migration and synchronization instances, see [Specifications of data migration instances](https://help.aliyun.com/document_detail/26606.html) and [Specifications of data synchronization instances](https://help.aliyun.com/document_detail/26605.html).
+   * The link specification.
+   * > For more information about link specifications and performance test results, see [Data migration link specifications](https://help.aliyun.com/document_detail/26606.html) and [Data synchronization link specifications](https://help.aliyun.com/document_detail/26605.html).
    * 
    * @example
    * xlarge
@@ -7944,10 +8062,10 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   /**
    * @remarks
    * The synchronization direction. Valid values:
-   * - **Forward**: forward synchronization.
-   * - **Reverse**: reverse synchronization.
+   * - **Forward**: Forward.
+   * - **Reverse**: Reverse.
    * 
-   * > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
+   * > This parameter is returned only when the topology of the data synchronization instance is two-way.
    * 
    * @example
    * Forward
@@ -7955,7 +8073,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   dtsJobDirection?: string;
   /**
    * @remarks
-   * The ID of the data migration, data synchronization, or change tracking task.
+   * The ID of the migration, synchronization, or change tracking task.
    * 
    * @example
    * i03e3zty16i****
@@ -7963,7 +8081,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   dtsJobId?: string;
   /**
    * @remarks
-   * The name of the data migration, synchronization, or change tracking task.
+   * The name of the migration, synchronization, or change tracking task.
    * 
    * @example
    * api_test
@@ -7971,8 +8089,8 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   dtsJobName?: string;
   /**
    * @remarks
-   * The dynamic error message. This parameter is used to replace the **%s** variable in the **ErrMessage** parameter.
-   * > If the **ErrMessage** parameter returns **The Value of Input Parameter %s is not valid** and the **DynamicMessage** parameter returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
+   * The dynamic error message, which is used to replace the **%s** placeholder in the **ErrMessage** parameter.
+   * > For example, if **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
    * 
    * @example
    * DtsJobId
@@ -7980,7 +8098,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The end of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2022-03-26T14:03:21Z
@@ -7988,7 +8106,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   endTimestamp?: string;
   /**
    * @remarks
-   * The error code returned if the call fails.
+   * The error code returned when the call fails.
    * 
    * @example
    * InternalError
@@ -7996,7 +8114,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned if the call fails.
+   * The error message returned when the call fails.
    * 
    * @example
    * The Value of Input Parameter %s is not valid.
@@ -8004,10 +8122,10 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The error message returned if the task failed.
+   * The error message returned when the task fails.
    * 
    * @example
-   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+   * DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
    */
   errorMessage?: string;
   /**
@@ -8016,12 +8134,12 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
    * > This parameter is returned only when the task is an ETL task.
    * 
    * @example
-   * { 	"cells ": [{\\"shape\\":\\"edge\\",\\"attrs\\":{\\"line\\":{\\"stroke\\":\\"#b1b1b1\\",\\"strokeWidth\\":1,\\"targetMarker\\":{\\"name\\":\\"block\\",\\"args\\":{\\"size\\":\\"8\\"}},\\"strokeDasharray\\":\\"\\"}},\\"id\\":\\"cd1ec473-f9b9-4e9b-a742-ac23f442****\\",\\"source\\":{\\"cell\\":\\"8b261182-bfab-4803-ad8e-6bb08e3e****\\",\\"port\\":\\"out1\\"},\\"target\\":{\\"cell\\":\\"b36770df-f48c-4d6b-9644-54c5e924****\\",\\"port\\":\\"in1\\"},\\"zIndex\\":7 	}] }
+   * { 	"cells ": [{\"shape\":\"edge\",\"attrs\":{\"line\":{\"stroke\":\"#b1b1b1\",\"strokeWidth\":1,\"targetMarker\":{\"name\":\"block\",\"args\":{\"size\":\"8\"}},\"strokeDasharray\":\"\"}},\"id\":\"cd1ec473-f9b9-4e9b-a742-ac23f442****\",\"source\":{\"cell\":\"8b261182-bfab-4803-ad8e-6bb08e3e****\",\"port\":\"out1\"},\"target\":{\"cell\":\"b36770df-f48c-4d6b-9644-54c5e924****\",\"port\":\"in1\"},\"zIndex\":7 	}] }
    */
   etlCalculator?: string;
   /**
    * @remarks
-   * The time when the instance expires. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * > This parameter is returned only when the **PayType** parameter is set to **PrePaid**.
    * 
    * @example
@@ -8030,7 +8148,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   expireTime?: string;
   /**
    * @remarks
-   * The time when the task ended. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+   * The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
    * 
    * @example
    * 2023-06-16T10:34:17Z
@@ -8053,18 +8171,25 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
    */
   httpStatusCode?: number;
   /**
+   * @remarks
+   * The initial checkpoint of the task.
+   * 
    * @example
    * 1761955200
    */
   initCheckpoint?: string;
+  /**
+   * @remarks
+   * Indicates whether the Insight feature is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled.
+   */
   insightModule?: boolean;
   /**
    * @remarks
    * Indicates the type of the task. Valid values:
-   * - **sync**: synchronization task.
-   * - **subSync**: subtask generated when synchronization objects are modified.
+   * - **sync**: Synchronization task.
+   * - **subSync**: Subtask generated by modifying synchronization objects.
    * 
-   * > This parameter is typically used together with **TaskType**.
+   * > Typically used in combination with **TaskType**.
    * 
    * @example
    * sync
@@ -8082,7 +8207,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
    * @remarks
    * The maximum number of DUs.
    * 
-   * > This parameter is supported only for serverless instances.
+   * > Supported only for serverless instances.
    * 
    * @example
    * 16
@@ -8097,7 +8222,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
    * @remarks
    * The minimum number of DUs.
    * 
-   * > This parameter is supported only for serverless instances.
+   * > Supported only for serverless instances.
    * 
    * @example
    * 1
@@ -8106,8 +8231,9 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   /**
    * @remarks
    * The billing method of the instance. Valid values:
-   * - **PrePaid**: subscription.
-   * - **PostPaid**: pay-as-you-go.
+   * 
+   * - **PrePaid**: Subscription.
+   * - **PostPaid**: Pay-as-you-go.
    * 
    * @example
    * PrePaid
@@ -8123,15 +8249,15 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as specifying whether to automatically start a precheck. For more information, see [MigrationReserved metric description](https://help.aliyun.com/document_detail/176470.html).
+   * The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as specifying whether to automatically start the precheck. For more information, see [MigrationReserved metric description](https://help.aliyun.com/document_detail/176470.html).
    * 
    * @example
-   * {\\"srcHostPorts\\":\\"\\",\\"whitelist.dms.online.ddl.enable\\":false,\\"filterDDL\\":false,\\"sqlparser.dms.original.ddl\\":true,\\"srcOracleType\\":\\"sid\\",\\"maxRetryTime\\":43200,\\"destSSL\\":\\"0\\",\\"destOracleType\\":\\"sid\\",\\"srcSSL\\":\\"0\\",\\"dbListCaseChangeMode\\":\\"default\\",\\"SourceEngineVersion\\":\\"8.0.18\\",\\"srcNetType\\":\\"VPC\\",\\"destNetType\\":\\"VPC\\",\\"srcVpcNetMappingInst\\":\\"172.16.1**.**:10803\\",\\"destVpcNetMappingInst\\":\\"172.16.1**.**:11077\\",\\"useJobTask\\":\\"1\\"}
+   * {\"srcHostPorts\":\"\",\"whitelist.dms.online.ddl.enable\":false,\"filterDDL\":false,\"sqlparser.dms.original.ddl\":true,\"srcOracleType\":\"sid\",\"maxRetryTime\":43200,\"destSSL\":\"0\",\"destOracleType\":\"sid\",\"srcSSL\":\"0\",\"dbListCaseChangeMode\":\"default\",\"SourceEngineVersion\":\"8.0.18\",\"srcNetType\":\"VPC\",\"destNetType\":\"VPC\",\"srcVpcNetMappingInst\":\"172.16.1**.**:10803\",\"destVpcNetMappingInst\":\"172.16.1**.**:11077\",\"useJobTask\":\"1\"}
    */
   reserved?: string;
   /**
    * @remarks
-   * The name of the resource group.
+   * The display name of the resource group.
    * 
    * @example
    * default resource group
@@ -8147,7 +8273,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The retry state when DTS is retrying due to a task exception.
+   * The retry state of DTS due to a task exception.
    */
   retryState?: DescribeDtsJobDetailResponseBodyRetryState;
   /**
@@ -8157,25 +8283,26 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   sourceEndpoint?: DescribeDtsJobDetailResponseBodySourceEndpoint;
   /**
    * @remarks
-   * The status of the data migration or synchronization task. Valid values:
-   * - **NotStarted**: The task is not started.
-   * - **NotConfigured**: The task is not configured.
-   * - **Prechecking**: The task is being prechecked.
-   * - **PrecheckFailed**: The precheck failed.
-   * - **PreCheckPass**: The precheck passed.
-   * - **Initializing**: Initial synchronization is in progress.
+   * The status of the migration or synchronization task. Valid values:
+   * 
+   * - **NotStarted**: Not started.
+   * - **NotConfigured**: Not configured.
+   * - **Prechecking**: Prechecking.
+   * - **PrecheckFailed**: Precheck failed.
+   * - **PreCheckPass**: Precheck passed.
+   * - **Initializing**: Initial synchronization in progress.
    * - **InitializeFailed**: Initial synchronization failed.
-   * - **synchronizing**: Synchronization is in progress.
-   * - **Migrating**: Migration is in progress.
+   * - **synchronizing**: Synchronizing.
+   * - **Migrating**: Migrating.
    * - **Failed**: Synchronization failed.
    * - **MigrationFailed**: Migration failed.
-   * - **Suspending**: The task is being suspended.
-   * - **Modifying**: The synchronization objects are being modified.
-   * - **Retrying**: The task is being retried.
-   * - **Upgrade**: The task is being upgraded.
-   * - **Downgrade**: The task is being downgraded.
-   * - **Locked**: The task is locked.
-   * - **Finished**: The task is completed.
+   * - **Suspending**: Suspending.
+   * - **Modifying**: Modifying synchronization objects.
+   * - **Retrying**: Retrying.
+   * - **Upgrade**: Upgrading.
+   * - **Downgrade**: Downgrading.
+   * - **Locked**: Locked.
+   * - **Finished**: Completed.
    * 
    * @example
    * Migrating
@@ -8183,8 +8310,8 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The information about the distributed subtasks. If the main task is not a distributed task, this parameter is null.
-   * > This parameter is returned only when the main task is a synchronization task. Other task types are not supported.
+   * The information about the distributed subtasks. If the main task is not a distributed task, this value is null.
+   * > This parameter is returned only when the main task is a synchronization task. Other tasks are not supported.
    */
   subDistributedJob?: DescribeDtsJobDetailResponseBodySubDistributedJob[];
   /**
@@ -8194,7 +8321,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   subSyncJob?: DescribeDtsJobDetailResponseBodySubSyncJob[];
   /**
    * @remarks
-   * The topic for change tracking.
+   * The change tracking topic.
    * > This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the [CreateConsumerGroup](https://help.aliyun.com/document_detail/122863.html) operation.
    * 
    * @example
@@ -8203,7 +8330,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   subscribeTopic?: string;
   /**
    * @remarks
-   * The type of the tracked data.
+   * The type of the change tracking data.
    */
   subscriptionDataType?: DescribeDtsJobDetailResponseBodySubscriptionDataType;
   /**
@@ -8213,7 +8340,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   subscriptionHost?: DescribeDtsJobDetailResponseBodySubscriptionHost;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
@@ -8226,7 +8353,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
    * - **Reverse**: reverse.
    * 
    * > - Default value: **Forward**.
-   * - This parameter takes effect only when you set it to **Reverse** and the synchronization topology of the data synchronization instance is two-way synchronization.
+   * - The value **Reverse** takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
    * 
    * @example
    * Forward
@@ -8235,7 +8362,7 @@ export class DescribeDtsJobDetailResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates the business type of the task.
-   * > This parameter is typically used together with **JobType**.
+   * > Typically used in combination with **JobType**.
    * 
    * @example
    * Distributed_xxx

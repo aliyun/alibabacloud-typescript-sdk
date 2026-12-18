@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyGadInstanceNameRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the active-active instance group.
+   * The instance ID of the active geo-redundancy instance group.
    * 
    * @example
    * rm-bp1i99e8l7913****
@@ -13,7 +13,7 @@ export class ModifyGadInstanceNameRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the active-active instance group.
+   * The instance name of the active geo-redundancy instance group.
    * 
    * @example
    * rm-uf6b0m001ir8mr9i9
@@ -22,7 +22,7 @@ export class ModifyGadInstanceNameRequest extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * The ID of the region where the task resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+   * The ID of the region to which the task belongs. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
    * 
    * @example
    * cn-hangzhou

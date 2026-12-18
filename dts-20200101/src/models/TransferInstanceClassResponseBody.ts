@@ -23,7 +23,7 @@ export class TransferInstanceClassResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The ID of the data migration or data synchronization task.
+   * The ID of the data migration or synchronization task.
    * 
    * @example
    * r4yr723m199****
@@ -31,9 +31,9 @@ export class TransferInstanceClassResponseBody extends $dara.Model {
   dtsJobId?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace the %**s** variable in the **ErrMessage** parameter.
+   * The dynamic error message, which is used to replace **%s** in the error message returned in the **ErrMessage** parameter.
    * 
-   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the value of the request parameter **DtsJobId** is invalid.
+   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
    * 
    * @example
    * DtsJobId
@@ -43,7 +43,7 @@ export class TransferInstanceClassResponseBody extends $dara.Model {
    * @remarks
    * The time when the instance expires.
    * 
-   * > This parameter is returned only when ChargeType is set to **PREPAY**.
+   * > This parameter is returned only when the ChargeType parameter is set to **PREPAY**.
    * 
    * @example
    * 2021-08-04T16:00:00.000+00:00
@@ -51,7 +51,7 @@ export class TransferInstanceClassResponseBody extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The error code returned if the call failed.
+   * The error code returned if the request fails.
    * 
    * @example
    * InternalError
@@ -59,7 +59,7 @@ export class TransferInstanceClassResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned if the call failed.
+   * The error message returned if the request fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.

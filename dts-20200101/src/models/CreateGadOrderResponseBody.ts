@@ -13,8 +13,8 @@ export class CreateGadOrderResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace the **%s** placeholder in the error message of the **ErrMessage** parameter.
-   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, it indicates that the value of the **Type** request parameter is invalid.
+   * The dynamic error message, which is used to replace the **%s** placeholder in the **ErrMessage** parameter.
+   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, it indicates that the **Type** request parameter is invalid.
    * 
    * @example
    * DtsJobId
@@ -22,7 +22,7 @@ export class CreateGadOrderResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The error code returned when the call fails.
+   * The error code returned if the call fails.
    * 
    * @example
    * InternalError
@@ -30,7 +30,7 @@ export class CreateGadOrderResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned when the call fails.
+   * The error message returned if the call fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.
@@ -64,7 +64,7 @@ export class CreateGadOrderResponseBody extends $dara.Model {
   success?: string;
   /**
    * @remarks
-   * The task ID generated for the order.
+   * The ID of the task generated for the order.
    * 
    * @example
    * dtsGad-m4p109mdv8nt***

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGadInstanceDtsMembersRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the active-active instance group.
+   * The instance ID of the GAD instance group.
    * 
    * @example
    * rm-bp1i99e8l7913****

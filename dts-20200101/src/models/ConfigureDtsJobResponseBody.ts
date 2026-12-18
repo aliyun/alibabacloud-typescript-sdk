@@ -13,7 +13,7 @@ export class ConfigureDtsJobResponseBody extends $dara.Model {
   dtsInstanceId?: string;
   /**
    * @remarks
-   * The ID of the data migration or synchronization task.
+   * The ID of the migration or synchronization task.
    * 
    * @example
    * k2gm967v16f****

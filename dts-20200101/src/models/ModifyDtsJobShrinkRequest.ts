@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDtsJobShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. **ClientToken** supports only ASCII characters and cannot exceed 64 characters in length.
+   * Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. **ClientToken** supports only ASCII characters and can be up to 64 characters in length.
    * 
    * @example
    * 0c593ea1-3bea-11e9-b96b-88e9fe63****
@@ -15,8 +15,8 @@ export class ModifyDtsJobShrinkRequest extends $dara.Model {
    * @remarks
    * Specifies whether to perform full data migration or initial full data synchronization. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -24,10 +24,10 @@ export class ModifyDtsJobShrinkRequest extends $dara.Model {
   dataInitialization?: boolean;
   /**
    * @remarks
-   * Specifies whether to perform incremental data migration or incremental data synchronization. Valid values:
+   * Specifies whether to perform incremental data migration or synchronization. Valid values:
    * 
-   * - **false**: no.
-   * - **true**: yes.
+   * - **false**: No.
+   * - **true**: Yes.
    * 
    * @example
    * true
@@ -35,12 +35,12 @@ export class ModifyDtsJobShrinkRequest extends $dara.Model {
   dataSynchronization?: boolean;
   /**
    * @remarks
-   * The modified synchronization objects, in the format of a JSON string. For detailed definitions, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
-   * - The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects to be synchronized. Otherwise, synchronization objects may be lost. Modify the objects with caution.
+   * The modified synchronization objects. The value is a JSON string. For more information about the definition, see [Objects for data migration, synchronization, and change tracking](https://help.aliyun.com/document_detail/209545.html).
+   * - The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects to be synchronized. Otherwise, synchronization objects may be lost. Proceed with caution.
    * - We recommend that you call the [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) operation to query the current synchronization objects in advance, and then specify the modified synchronization objects based on your business requirements. For example, if the current objects are Table A and Table B, and you want to add Table C, you must specify Table A, Table B, and Table C in this parameter.
-   * - The DbList parameter supports a maximum of 1 MB of data.
-   * - If the DbList contains filter conditions, the total length of the DbList (including the filter conditions) can be up to 1 MB.
-   * - For distributed tasks (such as data migration or synchronization tasks whose source is PolarDB-X 1.0), the DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports a maximum of 1 MB of data.
+   * - The DbList parameter supports up to 1 MB of data.
+   * - If the DbList contains filter conditions, the total length of the DbList, including the filter conditions, can be up to 1 MB.
+   * - For distributed tasks, such as data migration or synchronization tasks whose source is PolarDB-X 1.0, the DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports up to 1 MB of data.
    * 
    * @example
    * {"dtstest":{"name":"dtstest","all":true}}
@@ -58,7 +58,7 @@ export class ModifyDtsJobShrinkRequest extends $dara.Model {
   dtsInstanceId?: string;
   /**
    * @remarks
-   * The ID of the synchronization task. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the ID.
+   * The ID of the synchronization task. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the task ID.
    * 
    * @example
    * fpx1149rw7p***
@@ -66,7 +66,7 @@ export class ModifyDtsJobShrinkRequest extends $dara.Model {
   dtsJobId?: string;
   /**
    * @remarks
-   * The dedicated field for T+1 business and ETL operators.
+   * The ETL operator column reference. This is a dedicated field for T+1 business scenarios.
    * 
    * @example
    * {
@@ -136,6 +136,30 @@ export class ModifyDtsJobShrinkRequest extends $dara.Model {
   modifyTypeEnum?: string;
   /**
    * @remarks
+   * Specifies whether to restart the task immediately after the modification. Default value: false. A value of true indicates that the task is restarted immediately after the modification. This is allowed only when the task is in the running state.
+   * 
+   * @example
+   * false
+   */
+  needRestart?: boolean;
+  /**
+   * @remarks
+   * The regular expression used to identify shadow temporary tables. The value must be a valid Java regular expression, cannot be empty, and can be up to 256 characters in length.
+   * 
+   * @example
+   * ^#[a-zA-Z0-9_]+$
+   */
+  onlineDdlShadowTableRule?: string;
+  /**
+   * @remarks
+   * The regular expression used to identify trash temporary tables. The validation rules are the same as those for the OnlineDdlShadowTableRule parameter.
+   * 
+   * @example
+   * ^#[a-zA-Z0-9_]+$
+   */
+  onlineDdlTrashTableRule?: string;
+  /**
+   * @remarks
    * The region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
    * 
    * @example
@@ -160,10 +184,26 @@ export class ModifyDtsJobShrinkRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
+   * Specifies whether to enable the parsing of original DDL statements for DMS online DDL.
+   * 
+   * @example
+   * false
+   */
+  sqlparserDmsOriginalDdl?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to enable the parsing of original DDL statements for gh-ost online DDL.
+   * 
+   * @example
+   * false
+   */
+  sqlparserGhostOriginalDdl?: boolean;
+  /**
+   * @remarks
    * Specifies whether to perform schema migration or initial schema synchronization. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -172,8 +212,8 @@ export class ModifyDtsJobShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies the synchronization direction. Valid values:
-   * - **Forward**: forward synchronization.
-   * - **Reverse**: reverse synchronization.
+   * - **Forward**: Forward synchronization.
+   * - **Reverse**: Reverse synchronization.
    * 
    * > - Default value: **Forward**.
    * - This parameter is required only when the synchronization topology of the data synchronization instance is two-way synchronization.
@@ -184,9 +224,25 @@ export class ModifyDtsJobShrinkRequest extends $dara.Model {
   synchronizationDirection?: string;
   /**
    * @remarks
-   * Specifies whether the task is a zero-ETL task. Valid values:
-   * - **true**: yes.
-   * - **false**: no.
+   * Specifies whether to enable the whitelist for DMS online DDL.
+   * 
+   * @example
+   * false
+   */
+  whitelistDmsOnlineDdlEnable?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to enable the whitelist for gh-ost online DDL.
+   * 
+   * @example
+   * false
+   */
+  whitelistGhostOnlineDdlEnable?: boolean;
+  /**
+   * @remarks
+   * Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -204,11 +260,18 @@ export class ModifyDtsJobShrinkRequest extends $dara.Model {
       fileOssUrl: 'FileOssUrl',
       filterTableName: 'FilterTableName',
       modifyTypeEnum: 'ModifyTypeEnum',
+      needRestart: 'NeedRestart',
+      onlineDdlShadowTableRule: 'OnlineDdlShadowTableRule',
+      onlineDdlTrashTableRule: 'OnlineDdlTrashTableRule',
       regionId: 'RegionId',
       reserved: 'Reserved',
       resourceGroupId: 'ResourceGroupId',
+      sqlparserDmsOriginalDdl: 'SqlparserDmsOriginalDdl',
+      sqlparserGhostOriginalDdl: 'SqlparserGhostOriginalDdl',
       structureInitialization: 'StructureInitialization',
       synchronizationDirection: 'SynchronizationDirection',
+      whitelistDmsOnlineDdlEnable: 'WhitelistDmsOnlineDdlEnable',
+      whitelistGhostOnlineDdlEnable: 'WhitelistGhostOnlineDdlEnable',
       zeroEtlJob: 'ZeroEtlJob',
     };
   }
@@ -225,11 +288,18 @@ export class ModifyDtsJobShrinkRequest extends $dara.Model {
       fileOssUrl: 'string',
       filterTableName: 'string',
       modifyTypeEnum: 'string',
+      needRestart: 'boolean',
+      onlineDdlShadowTableRule: 'string',
+      onlineDdlTrashTableRule: 'string',
       regionId: 'string',
       reserved: 'string',
       resourceGroupId: 'string',
+      sqlparserDmsOriginalDdl: 'boolean',
+      sqlparserGhostOriginalDdl: 'boolean',
       structureInitialization: 'boolean',
       synchronizationDirection: 'string',
+      whitelistDmsOnlineDdlEnable: 'boolean',
+      whitelistGhostOnlineDdlEnable: 'boolean',
       zeroEtlJob: 'boolean',
     };
   }

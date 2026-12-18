@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSynchronizationJobReplicatorCompareResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the call failed.
+   * The error code returned if the call fails.
    * 
    * @example
    * InternalError
@@ -13,7 +13,7 @@ export class DescribeSynchronizationJobReplicatorCompareResponseBody extends $da
   errCode?: string;
   /**
    * @remarks
-   * The error message returned if the call failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * The request processing has failed due to some unknown error.
@@ -21,7 +21,7 @@ export class DescribeSynchronizationJobReplicatorCompareResponseBody extends $da
   errMessage?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * E6EB407F-C59F-4682-A682-A00FA6A2****
@@ -29,7 +29,7 @@ export class DescribeSynchronizationJobReplicatorCompareResponseBody extends $da
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
@@ -37,10 +37,9 @@ export class DescribeSynchronizationJobReplicatorCompareResponseBody extends $da
   success?: string;
   /**
    * @remarks
-   * The full image switch. Valid values:
-   * 
-   * - **true**: enabled.
-   * - **false**: disabled.
+   * Indicates whether the full image matching switch is enabled. Valid values:
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true

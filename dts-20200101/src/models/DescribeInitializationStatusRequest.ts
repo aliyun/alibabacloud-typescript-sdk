@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInitializationStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.
+   * The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
    * 
    * @example
    * 12323344****
@@ -14,7 +14,7 @@ export class DescribeInitializationStatusRequest extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * The page number. Valid values: any integer greater than **0** and less than or equal to the maximum value of the Integer data type. Default value: **1**.
+   * The page number. The value must be greater than **0** and cannot exceed the maximum value of the Integer data type. Default value: **1**.
    * 
    * @example
    * 1

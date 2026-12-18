@@ -383,7 +383,7 @@ export class DescribeSubscriptionInstancesResponseBody extends $dara.Model {
   success?: string;
   /**
    * @remarks
-   * The total number of change tracking instances that meet the query conditions under the Alibaba Cloud account.
+   * The total number of change tracking instances that meet the specified conditions under the Alibaba Cloud account.
    * 
    * @example
    * 1

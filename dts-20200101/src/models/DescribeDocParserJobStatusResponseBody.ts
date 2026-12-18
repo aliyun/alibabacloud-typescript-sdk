@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDocParserJobStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The dynamic error code. This parameter will be deprecated.
+   * The dynamic error code. This parameter will be deprecated soon.
    * 
    * @example
    * 403
@@ -14,7 +14,7 @@ export class DescribeDocParserJobStatusResponseBody extends $dara.Model {
   /**
    * @remarks
    * The dynamic error message, which is used to replace **%s** in the **ErrMessage** error message.
-   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
+   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified request parameter **DtsJobId** is invalid.
    * 
    * @example
    * DtsJobId
@@ -22,7 +22,7 @@ export class DescribeDocParserJobStatusResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The error code returned when an error occurs.
+   * The error code returned when an error occurs during the call.
    * 
    * @example
    * InternalError
@@ -30,7 +30,7 @@ export class DescribeDocParserJobStatusResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned when an error occurs.
+   * The error message returned when an error occurs during the call.
    * 
    * @example
    * The request processing has failed due to some unknown error.
@@ -57,10 +57,10 @@ export class DescribeDocParserJobStatusResponseBody extends $dara.Model {
    * The status of the DTS document parsing task. Valid values:
    * 
    * - **NotStarted**: Not started.
-   * - **Running**: Parsing documents.
-   * - **Suspending**: Suspending.
-   * - **Failed**: Document parsing failed.
-   * - **Finished**: Document parsing completed.
+   * - **Running**: The document is being parsed.
+   * - **Suspending**: The task is being suspended.
+   * - **Failed**: The document parsing failed.
+   * - **Finished**: The document parsing is complete.
    * 
    * @example
    * Finished
