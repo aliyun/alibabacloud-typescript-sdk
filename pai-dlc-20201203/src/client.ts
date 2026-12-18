@@ -79,11 +79,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
+   * Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.
    * 
    * @remarks
    * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
-   * >Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+   * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
    * 
    * @param request - CreateJobRequest
    * @param headers - map
@@ -157,6 +157,10 @@ export default class Client extends OpenApi {
       body["Priority"] = request.priority;
     }
 
+    if (!$dara.isNull(request.profileSpec)) {
+      body["ProfileSpec"] = request.profileSpec;
+    }
+
     if (!$dara.isNull(request.resourceId)) {
       body["ResourceId"] = request.resourceId;
     }
@@ -220,11 +224,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
+   * Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.
    * 
    * @remarks
    * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
-   * >Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+   * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
    * 
    * @param request - CreateJobRequest
    * @returns CreateJobResponse
@@ -2988,7 +2992,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all signal records of a specified job.
+   * Queries all signal records for a specified job.
    * 
    * @remarks
    * ## Request description
@@ -3045,7 +3049,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all signal records of a specified job.
+   * Queries all signal records for a specified job.
    * 
    * @remarks
    * ## Request description

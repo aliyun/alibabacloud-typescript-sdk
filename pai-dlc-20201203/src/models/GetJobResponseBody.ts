@@ -89,7 +89,7 @@ export class GetJobResponseBodyCustomEnvs extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.
+   * The visibility of the environment variable. Valid values: public and private.
    * 
    * @example
    * public
@@ -131,7 +131,7 @@ export class GetJobResponseBodyDataSources extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.
+   * The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).
    * 
    * @example
    * /mnt/data/
@@ -189,7 +189,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The time when the pod finished (UTC).
+   * The time when the pod finished running (UTC).
    * 
    * @example
    * 2021-01-12T14:36:01Z
@@ -205,7 +205,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   gmtStartTime?: string;
   /**
    * @remarks
-   * The Pod IP address.
+   * The Pod IP.
    * 
    * @example
    * 10.0.1.3
@@ -258,7 +258,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The pod substatus, such as the preemption status. Valid values:
+   * The substatus of the pod, such as the preemption status. Valid values:
    * - Normal
    * - Evicted
    * 
@@ -353,7 +353,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The time when the pod finished (UTC).
+   * The time when the pod finished running (UTC).
    * 
    * @example
    * 2021-01-12T15:36:05Z
@@ -433,7 +433,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The pod substatus, such as the preemption status. Valid values:
+   * The substatus of the pod, such as the preemption status. Valid values:
    * - Normal
    * - Evicted
    * 
@@ -514,6 +514,126 @@ export class GetJobResponseBodyPods extends $dara.Model {
   }
 }
 
+export class GetJobResponseBodyProfileSpecModulesParams extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the module parameter. The name must be unique within the same module.
+   * 
+   * @example
+   * backend
+   */
+  key?: string;
+  /**
+   * @remarks
+   * The value of the module parameter, which corresponds to the Key parameter. The value constraints for the collection configuration are validated by DLC Service.
+   * 
+   * @example
+   * NonCupti
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      key: 'Key',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      key: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetJobResponseBodyProfileSpecModules extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
+   * 
+   * @example
+   * gpu-kernel
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The gpu-kernel module supports parameter configurations.
+   */
+  params?: GetJobResponseBodyProfileSpecModulesParams[];
+  static names(): { [key: string]: string } {
+    return {
+      name: 'Name',
+      params: 'Params',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      name: 'string',
+      params: { 'type': 'array', 'itemType': GetJobResponseBodyProfileSpecModulesParams },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.params)) {
+      $dara.Model.validateArray(this.params);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetJobResponseBodyProfileSpec extends $dara.Model {
+  /**
+   * @remarks
+   * If omitted, cpu-stack and gpu-kernel are used. When specifying a module, you must provide the Name parameter. When specifying a parameter item, you must provide both the Key and Value parameters.
+   */
+  modules?: GetJobResponseBodyProfileSpecModules[];
+  /**
+   * @remarks
+   * The capture window for continuous profiling, in seconds. Valid values: 5 to 300. Default value: 30.
+   * 
+   * @example
+   * 30
+   */
+  windowSeconds?: number;
+  static names(): { [key: string]: string } {
+    return {
+      modules: 'Modules',
+      windowSeconds: 'WindowSeconds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      modules: { 'type': 'array', 'itemType': GetJobResponseBodyProfileSpecModules },
+      windowSeconds: 'number',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.modules)) {
+      $dara.Model.validateArray(this.modules);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetJobResponseBodyRestartRecordDetailErrorInfoList extends $dara.Model {
   /**
    * @remarks
@@ -543,7 +663,7 @@ export class GetJobResponseBodyRestartRecordDetailErrorInfoList extends $dara.Mo
   errorCode?: string;
   /**
    * @remarks
-   * The error message.
+   * The fault message.
    * 
    * @example
    * Training process exited unexpectedly.
@@ -567,7 +687,7 @@ export class GetJobResponseBodyRestartRecordDetailErrorInfoList extends $dara.Mo
   node?: string;
   /**
    * @remarks
-   * The instance.
+   * The pod.
    * 
    * @example
    * dlc-example-master-0
@@ -575,7 +695,7 @@ export class GetJobResponseBodyRestartRecordDetailErrorInfoList extends $dara.Mo
   pod?: string;
   /**
    * @remarks
-   * Specifies whether a restart is triggered.
+   * Indicates whether a restart is triggered.
    */
   triggerRestart?: boolean;
   static names(): { [key: string]: string } {
@@ -618,7 +738,7 @@ export class GetJobResponseBodyRestartRecordDetailErrorInfoList extends $dara.Mo
 export class GetJobResponseBodyRestartRecord extends $dara.Model {
   /**
    * @remarks
-   * The error message list.
+   * The list of fault messages.
    */
   detailErrorInfoList?: GetJobResponseBodyRestartRecordDetailErrorInfoList[];
   /**
@@ -671,7 +791,7 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
   restartFailReason?: string;
   /**
    * @remarks
-   * The restart level (Pod-level restart or job-level restart).
+   * The restart level, such as pod-level restart or job-level restart.
    * 
    * @example
    * JobLevel
@@ -679,7 +799,7 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
   restartLevelType?: string;
   /**
    * @remarks
-   * The list of instance names that are individually rebuilt by Pod in the same recovery batch.
+   * The list of pod names that are individually rebuilt in the same recovery batch.
    * 
    * @example
    * ["dlc1234567890abc-rollout-0"]
@@ -764,7 +884,7 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
 export class GetJobResponseBodyUserVpc extends $dara.Model {
   /**
    * @remarks
-   * The default routing. This parameter is valid only for general compute resources. Valid values:
+   * Default route. This parameter is valid only for general compute resources. Valid values:
    * 
    * eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
    * eth1: uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
@@ -838,8 +958,8 @@ export class GetJobResponseBody extends $dara.Model {
   /**
    * @remarks
    * The visibility of the job. Valid values:
-   * - PUBLIC: Visible to all users in this workspace.
-   * - PRIVATE (default): Visible only to you and administrators in this workspace.
+   * - PUBLIC: Visible to all users in the workspace.
+   * - PRIVATE: Visible only to you and administrators in the workspace. This is the default value.
    * 
    * @example
    * PRIVATE
@@ -891,7 +1011,7 @@ export class GetJobResponseBody extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The duration of the task, in seconds.
+   * The runtime of the job, in seconds.
    * 
    * @example
    * 3602
@@ -904,7 +1024,7 @@ export class GetJobResponseBody extends $dara.Model {
   elasticSpec?: JobElasticSpec;
   /**
    * @remarks
-   * Specifies whether the debugger task is enabled.
+   * Indicates whether the debugger job is enabled.
    * 
    * @example
    * false
@@ -920,6 +1040,14 @@ export class GetJobResponseBody extends $dara.Model {
   envs?: { [key: string]: string };
   /**
    * @remarks
+   * Specifies whether the GPU profiling collector was successfully injected into at least one training pod in the job. Returns true if the collector was successfully injected. Returns false if there is no record of successful injection. This field is not returned if the injection history cannot be queried. This field does not reflect the current collection status.
+   * 
+   * @example
+   * true
+   */
+  GPUProfilingInjected?: boolean;
+  /**
+   * @remarks
    * The time when the job was created (UTC).
    * 
    * @example
@@ -928,7 +1056,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The time when the task failed (UTC).
+   * The time when the job failed (UTC).
    * 
    * @example
    * 2021-01-12T15:36:08Z
@@ -936,7 +1064,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtFailedTime?: string;
   /**
    * @remarks
-   * The job end time (UTC).
+   * The end time of the job in UTC.
    * 
    * @example
    * 2021-01-12T15:36:08Z
@@ -968,7 +1096,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtSubmittedTime?: string;
   /**
    * @remarks
-   * The time when the job completed successfully (UTC).
+   * The time when the job ended normally (UTC).
    * 
    * @example
    * 2021-01-12T15:36:08Z
@@ -984,7 +1112,7 @@ export class GetJobResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The job replica status.
+   * The statuses of the job replicas.
    */
   jobReplicaStatuses?: JobReplicaStatus[];
   /**
@@ -1007,7 +1135,7 @@ export class GetJobResponseBody extends $dara.Model {
   pods?: GetJobResponseBodyPods[];
   /**
    * @remarks
-   * The priority of the task. Valid values: 1 to 9.
+   * The priority of the job. Valid values: 1 to 9.
    * 
    * @example
    * 1
@@ -1015,7 +1143,12 @@ export class GetJobResponseBody extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The reason code, which categorizes the sub-status under the current status.
+   * The GPU profiling collection configuration submitted when the job was created.
+   */
+  profileSpec?: GetJobResponseBodyProfileSpec;
+  /**
+   * @remarks
+   * The reason code, which classifies the sub-status under the current status.
    * 
    * @example
    * JobStoppedByUser
@@ -1023,7 +1156,7 @@ export class GetJobResponseBody extends $dara.Model {
   reasonCode?: string;
   /**
    * @remarks
-   * The detailed description of the status.
+   * The detailed description of the reason message.
    * 
    * @example
    * Job is stopped by user.
@@ -1087,7 +1220,7 @@ export class GetJobResponseBody extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The job restart record.
+   * The job restart records.
    */
   restartRecord?: GetJobResponseBodyRestartRecord[];
   /**
@@ -1142,12 +1275,12 @@ export class GetJobResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The historical statuses.
+   * The status history.
    */
   statusHistory?: StatusTransitionItem[];
   /**
    * @remarks
-   * The job substatus, such as the preemption retry status.
+   * The sub-status of the job, such as the preemption retry status.
    * 
    * @example
    * Restarting
@@ -1171,7 +1304,7 @@ export class GetJobResponseBody extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The directory where the third-party library file (requirements.txt) is located.
+   * The folder where the third-party library file (requirements.txt) is located.
    * 
    * @example
    * /root/code/
@@ -1248,6 +1381,7 @@ export class GetJobResponseBody extends $dara.Model {
       elasticSpec: 'ElasticSpec',
       enabledDebugger: 'EnabledDebugger',
       envs: 'Envs',
+      GPUProfilingInjected: 'GPUProfilingInjected',
       gmtCreateTime: 'GmtCreateTime',
       gmtFailedTime: 'GmtFailedTime',
       gmtFinishTime: 'GmtFinishTime',
@@ -1261,6 +1395,7 @@ export class GetJobResponseBody extends $dara.Model {
       jobType: 'JobType',
       pods: 'Pods',
       priority: 'Priority',
+      profileSpec: 'ProfileSpec',
       reasonCode: 'ReasonCode',
       reasonMessage: 'ReasonMessage',
       requestCPU: 'RequestCPU',
@@ -1306,6 +1441,7 @@ export class GetJobResponseBody extends $dara.Model {
       elasticSpec: JobElasticSpec,
       enabledDebugger: 'boolean',
       envs: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      GPUProfilingInjected: 'boolean',
       gmtCreateTime: 'string',
       gmtFailedTime: 'string',
       gmtFinishTime: 'string',
@@ -1319,6 +1455,7 @@ export class GetJobResponseBody extends $dara.Model {
       jobType: 'string',
       pods: { 'type': 'array', 'itemType': GetJobResponseBodyPods },
       priority: 'number',
+      profileSpec: GetJobResponseBodyProfileSpec,
       reasonCode: 'string',
       reasonMessage: 'string',
       requestCPU: 'number',
@@ -1377,6 +1514,9 @@ export class GetJobResponseBody extends $dara.Model {
     }
     if(Array.isArray(this.pods)) {
       $dara.Model.validateArray(this.pods);
+    }
+    if(this.profileSpec && typeof (this.profileSpec as any).validate === 'function') {
+      (this.profileSpec as any).validate();
     }
     if(Array.isArray(this.restartRecord)) {
       $dara.Model.validateArray(this.restartRecord);

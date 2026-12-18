@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PaiDashboardImportMountSummary extends $dara.Model {
   /**
    * @remarks
-   * The number of read-only mounts.
+   * The read-only mount count.
    * 
    * @example
    * 2
@@ -21,7 +21,7 @@ export class PaiDashboardImportMountSummary extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The types of mounted datasets.
+   * The mounted storage types.
    * 
    * @example
    * ["nas"]

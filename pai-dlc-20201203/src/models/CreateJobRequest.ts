@@ -33,7 +33,7 @@ export class CreateJobRequestCodeSource extends $dara.Model {
   commit?: string;
   /**
    * @remarks
-   * Specifies whether the MountPath configured in access code source is a shared cloud storage path. If this parameter is set to true, the system enables code clone optimization. In multi-node job scenarios, the clone operation is performed on only one node, and other nodes can directly access access code through the shared cloud storage path.
+   * Specifies whether the MountPath configured in CodeSource is a shared cloud storage path. If the value is true, the backend enables code clone optimization. In multi-node job scenarios, the clone operation is executed on only one node, and other nodes can directly access the code through the shared cloud storage path.
    */
   isSharedMountPath?: boolean;
   /**
@@ -92,7 +92,7 @@ export class CreateJobRequestCustomEnvs extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.
+   * The visibility of the environment variable. Valid values: public and private.
    * 
    * @example
    * public
@@ -142,7 +142,7 @@ export class CreateJobRequestDataSources extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The dataset version.
+   * The version of the dataset.
    * 
    * @example
    * v1
@@ -150,14 +150,14 @@ export class CreateJobRequestDataSources extends $dara.Model {
   dataSourceVersion?: string;
   /**
    * @remarks
-   * Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports it and a resource group is configured.
+   * Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports the cache service and a resource group is configured.
    */
   enableCache?: boolean;
   /**
    * @remarks
-   * The permissions when the dataset is mounted. Valid values:
-   * - RO: read-only mount.
-   * - RW: read/write mount.
+   * The access permissions when the dataset is mounted. Valid values:
+   * - RO: Read-only.
+   * - RW: Read and write.
    * 
    * @example
    * RO
@@ -165,7 +165,7 @@ export class CreateJobRequestDataSources extends $dara.Model {
   mountAccess?: string;
   /**
    * @remarks
-   * The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source is used.
+   * The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source configuration is used.
    * 
    * @example
    * /root/data
@@ -173,7 +173,7 @@ export class CreateJobRequestDataSources extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The custom dataset mount property. Currently, only OSS is supported.
+   * The mount property of the custom dataset. Currently, only OSS is supported.
    * 
    * @example
    * {
@@ -185,7 +185,7 @@ export class CreateJobRequestDataSources extends $dara.Model {
   options?: string;
   /**
    * @remarks
-   * The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication is enabled.
+   * The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication are enabled.
    * 
    * @example
    * acs:ram::1872xxxxxxxxx:role/account-pai-prod
@@ -193,15 +193,15 @@ export class CreateJobRequestDataSources extends $dara.Model {
   roleArn?: string;
   /**
    * @remarks
-   * The role chain, which is a JSON-formatted string. Example: [{"roleType":"service","roleArn":"acs:ram::cloud product resource account UID:role/xxxtodlcrole","assumeRoleFor":"cloud product resource account UID"},{"roleType":"user","roleArn":"acs:ram::cloud product service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::end user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"end user UID"}]
+   * The role chain. The value is a JSON-formatted string. Example: [{"roleType":"service","roleArn":"acs:ram::Cloud service resource account UID:role/xxxtodlcrole","assumeRoleFor":"Cloud service resource account UID"},{"roleType":"user","roleArn":"acs:ram::Cloud service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::End user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"End user UID"}]
    * 
    * @example
-   * [{"roleType":"service","roleArn":"acs:ram::cloud product resource account UID:role/xxxtodlcrole","assumeRoleFor":"cloud product resource account UID"},{"roleType":"user","roleArn":"acs:ram::cloud product service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::end user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"end user UID"}]
+   * [{"roleType":"service","roleArn":"acs:ram::Cloud service resource account UID:role/xxxtodlcrole","assumeRoleFor":"Cloud service resource account UID"},{"roleType":"user","roleArn":"acs:ram::Cloud service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::End user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"End user UID"}]
    */
   roleChain?: string;
   /**
    * @remarks
-   * The path of the data source.
+   * The URI of the data source.
    * 
    * @example
    * oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/
@@ -246,12 +246,132 @@ export class CreateJobRequestDataSources extends $dara.Model {
   }
 }
 
+export class CreateJobRequestProfileSpecModulesParams extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the module parameter. The name must be unique within the same module.
+   * 
+   * @example
+   * backend
+   */
+  key?: string;
+  /**
+   * @remarks
+   * The value of the module parameter that corresponds to the key. The value constraints for the collection configuration are validated by DLC Service.
+   * 
+   * @example
+   * NonCupti
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      key: 'Key',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      key: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateJobRequestProfileSpecModules extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
+   * 
+   * @example
+   * gpu-kernel
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The list of module parameters. You can configure module parameters for gpu-kernel.
+   */
+  params?: CreateJobRequestProfileSpecModulesParams[];
+  static names(): { [key: string]: string } {
+    return {
+      name: 'Name',
+      params: 'Params',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      name: 'string',
+      params: { 'type': 'array', 'itemType': CreateJobRequestProfileSpecModulesParams },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.params)) {
+      $dara.Model.validateArray(this.params);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateJobRequestProfileSpec extends $dara.Model {
+  /**
+   * @remarks
+   * The list of collection modules. If omitted, cpu-stack and gpu-kernel are used. When specifying a module, you must provide Name. When specifying parameters, you must provide both Key and Value.
+   */
+  modules?: CreateJobRequestProfileSpecModules[];
+  /**
+   * @remarks
+   * The capture window for Continuous, in seconds. Valid values: 5 to 300. Default value: 30.
+   * 
+   * @example
+   * 30
+   */
+  windowSeconds?: number;
+  static names(): { [key: string]: string } {
+    return {
+      modules: 'Modules',
+      windowSeconds: 'WindowSeconds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      modules: { 'type': 'array', 'itemType': CreateJobRequestProfileSpecModules },
+      windowSeconds: 'number',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.modules)) {
+      $dara.Model.validateArray(this.modules);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateJobRequestUserVpc extends $dara.Model {
   /**
    * @remarks
    * The default routing. Valid values:
-   * - eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.
-   * - eth1: uses elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see [Configure a DSW instance to access the Internet through a dedicated public gateway](https://help.aliyun.com/document_detail/2525343.html).
+   * - eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
+   * - eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see [Configure a DSW instance to access the Internet through a dedicated public gateway](https://help.aliyun.com/document_detail/2525343.html).
    * 
    * @example
    * eth0
@@ -261,7 +381,7 @@ export class CreateJobRequestUserVpc extends $dara.Model {
    * @remarks
    * The extended CIDR blocks.
    * - If the vSwitch ID is empty, this parameter is optional and the system automatically retrieves all CIDR blocks under the VPC.
-   * - If the vSwitch ID is not empty, this parameter is required. Specify all CIDR blocks under the VPC.
+   * - If the vSwitch ID is not empty, this parameter is required. We recommend that you specify all CIDR blocks under the VPC.
    */
   extendedCIDRs?: string[];
   /**
@@ -326,8 +446,8 @@ export class CreateJobRequest extends $dara.Model {
   /**
    * @remarks
    * The visibility of the job. Valid values:
-   * - PUBLIC: Visible to all users in the workspace.
-   * - PRIVATE: Visible only to you and administrators in the workspace.
+   * - PUBLIC: The job is visible to all users in the workspace.
+   * - PRIVATE: The job is visible only to you and administrators in the workspace.
    * 
    * @example
    * PRIVATE
@@ -335,7 +455,7 @@ export class CreateJobRequest extends $dara.Model {
   accessibility?: string;
   /**
    * @remarks
-   * The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to the local directory of the container.
+   * The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to a local directory in the container.
    */
   codeSource?: CreateJobRequestCodeSource;
   /**
@@ -355,7 +475,7 @@ export class CreateJobRequest extends $dara.Model {
   dataSources?: CreateJobRequestDataSources[];
   /**
    * @remarks
-   * This parameter is not supported. Ignore this parameter.
+   * This parameter is not supported and can be ignored.
    * 
    * @example
    * “”
@@ -363,7 +483,7 @@ export class CreateJobRequest extends $dara.Model {
   debuggerConfigContent?: string;
   /**
    * @remarks
-   * The description of the task.
+   * The description of the job.
    * 
    * @example
    * This is a training job
@@ -371,7 +491,7 @@ export class CreateJobRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the job. The naming conventions are as follows:
+   * The name of the job. The name must meet the following requirements:
    * - The name can be up to 256 characters in length.
    * - The name can contain digits, letters, underscores (_), periods (.), and hyphens (-).
    * 
@@ -388,7 +508,7 @@ export class CreateJobRequest extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * This parameter is not supported. Ignore this parameter.
+   * This parameter is not supported and can be ignored.
    */
   elasticSpec?: JobElasticSpec;
   /**
@@ -434,7 +554,7 @@ export class CreateJobRequest extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * The additional configuration for this node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to `fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16` to overwrite the default parameter settings of JindoFS.
+   * The additional parameter settings for the node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to `fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16` to overwrite the default JindoFS parameters.
    * 
    * @example
    * key1=value1,key2=value2
@@ -443,9 +563,8 @@ export class CreateJobRequest extends $dara.Model {
   /**
    * @remarks
    * The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.
-   * 
-   * - 1: the lowest priority.
-   * - 9: the highest priority.
+   * - 1: The lowest priority.
+   * - 9: The highest priority.
    * 
    * @example
    * 8
@@ -453,9 +572,14 @@ export class CreateJobRequest extends $dara.Model {
   priority?: number;
   /**
    * @remarks
+   * Enables GPU profiling. If an empty object is passed, the default continuous collection configuration is used.
+   */
+  profileSpec?: CreateJobRequestProfileSpec;
+  /**
+   * @remarks
    * The ID of the resource group. This parameter is optional.
    * - If this parameter is left empty, the job is submitted to the public resource group.
-   * - If the current workspace is attached to a resource quota, you can specify the corresponding resource quota ID here. For details on how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+   * - If a resource quota is bound to the current workspace, you can specify the corresponding resource quota ID here. For more information about how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
    * 
    * @example
    * rs-xxx
@@ -477,8 +601,8 @@ export class CreateJobRequest extends $dara.Model {
   /**
    * @remarks
    * The success policy for distributed multi-node jobs. Currently, only multi-node TensorFlow jobs are supported. Valid values:
-   * - ChiefWorker: the entire job is considered successful as long as the chief pod ends successfully.
-   * - AllWorkers (default): the entire job is considered successful only when all worker pods succeed.
+   * - ChiefWorker: The job is considered successful when the chief pod finishes successfully.
+   * - AllWorkers: The job is considered successful only when all worker pods finish successfully. This is the default value.
    * 
    * @example
    * AllWorkers
@@ -486,7 +610,7 @@ export class CreateJobRequest extends $dara.Model {
   successPolicy?: string;
   /**
    * @remarks
-   * The ID of the task template.
+   * The ID of the job template.
    * 
    * @example
    * tplabc1234567
@@ -494,7 +618,7 @@ export class CreateJobRequest extends $dara.Model {
   templateId?: string;
   /**
    * @remarks
-   * The version of the task template.
+   * The version of the job template.
    * 
    * @example
    * 1
@@ -525,7 +649,7 @@ export class CreateJobRequest extends $dara.Model {
   userCommand?: string;
   /**
    * @remarks
-   * The user VPC configuration.
+   * The VPC configuration of the user.
    */
   userVpc?: CreateJobRequestUserVpc;
   /**
@@ -554,6 +678,7 @@ export class CreateJobRequest extends $dara.Model {
       jobType: 'JobType',
       options: 'Options',
       priority: 'Priority',
+      profileSpec: 'ProfileSpec',
       resourceId: 'ResourceId',
       schedulingStrategy: 'SchedulingStrategy',
       settings: 'Settings',
@@ -586,6 +711,7 @@ export class CreateJobRequest extends $dara.Model {
       jobType: 'string',
       options: 'string',
       priority: 'number',
+      profileSpec: CreateJobRequestProfileSpec,
       resourceId: 'string',
       schedulingStrategy: 'string',
       settings: JobSettings,
@@ -621,6 +747,9 @@ export class CreateJobRequest extends $dara.Model {
     }
     if(Array.isArray(this.jobSpecs)) {
       $dara.Model.validateArray(this.jobSpecs);
+    }
+    if(this.profileSpec && typeof (this.profileSpec as any).validate === 'function') {
+      (this.profileSpec as any).validate();
     }
     if(this.settings && typeof (this.settings as any).validate === 'function') {
       (this.settings as any).validate();

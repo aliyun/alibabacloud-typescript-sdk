@@ -24,7 +24,7 @@ export class PaiDashboard extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * Specifies whether to request to enable public network write access. This does not mean that the public network ingress is ready.
+   * Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.
    * 
    * @example
    * false
@@ -32,7 +32,7 @@ export class PaiDashboard extends $dara.Model {
   enablePublicIngest?: boolean;
   /**
    * @remarks
-   * The reason for the failure of the instance operation or resource preparation. This parameter is returned only when a failure occurs.
+   * The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.
    * 
    * @example
    * Insufficient quota
@@ -40,15 +40,15 @@ export class PaiDashboard extends $dara.Model {
   failureReason?: string;
   /**
    * @remarks
-   * The server-side import path whitelist. Only the GetPaiDashboard operation returns the whitelist details. An empty array disables path import.
+   * The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.
    * 
    * @example
-   * ["experiments/2026"]
+   * ["/mnt/imports/a1b2c3d4e5f6/experiments/2026"]
    */
   importAllowlist?: string[];
   /**
    * @remarks
-   * The reason why the import configuration is not completed or has been rolled back.
+   * The reason why the import configuration is incomplete or rolled back.
    * 
    * @example
    * The imported dataset version is not published yet.
@@ -56,17 +56,17 @@ export class PaiDashboard extends $dara.Model {
   importFailureReason?: string;
   /**
    * @remarks
-   * The summary of import mounts, including the count, dataset type, and publish status.
+   * The import mount summary, including the count, storage type, and publish status.
    */
   importMountSummary?: PaiDashboardImportMountSummary;
   /**
    * @remarks
-   * The read-only mounts and container paths. Only the GetPaiDashboard operation returns the mount details.
+   * The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.
    */
   importMounts?: PaiDashboardImportMount[];
   /**
    * @remarks
-   * The status of the import configuration. A value of Published indicates that the configuration has been published to the workload.
+   * The import configuration status. A value of Published indicates that the configuration has been published to the workload.
    * 
    * @example
    * Published
@@ -74,7 +74,7 @@ export class PaiDashboard extends $dara.Model {
   importStatus?: string;
   /**
    * @remarks
-   * The ID of the Network Attached Storage (NAS) data source used for persistence within the workspace.
+   * The ID of the NAS data source used for persistence in the workspace.
    * 
    * @example
    * d-nasexample
@@ -90,6 +90,14 @@ export class PaiDashboard extends $dara.Model {
   nasPath?: string;
   /**
    * @remarks
+   * The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.
+   * 
+   * @example
+   * nas://0b7974854d.cn-hangzhou/training/
+   */
+  nasUri?: string;
+  /**
+   * @remarks
    * The resource configuration for a single pod.
    * 
    * @example
@@ -98,7 +106,7 @@ export class PaiDashboard extends $dara.Model {
   podResources?: PaiDashboardPodResources;
   /**
    * @remarks
-   * The priority of the quota queue for the Dashboard. Valid values: 1 to 9. If not specified, the default value is 9.
+   * The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.
    * 
    * @example
    * 9
@@ -106,7 +114,7 @@ export class PaiDashboard extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The private IP address of the network interface for the current instance in the user VPC. This IP address may change when the pod is rebuilt.
+   * The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.
    * 
    * @example
    * 192.0.2.10
@@ -122,7 +130,7 @@ export class PaiDashboard extends $dara.Model {
   publicEipId?: string;
   /**
    * @remarks
-   * The ID of the configured NAT gateway or public Network Load Balancer (NLB).
+   * The ID of the configured NAT gateway or public NLB.
    * 
    * @example
    * ngw-bp1example
@@ -138,7 +146,7 @@ export class PaiDashboard extends $dara.Model {
   publicGatewayType?: string;
   /**
    * @remarks
-   * The verified public network forwarding endpoint, which can be a NAT public IP address or an NLB domain name. This parameter is used for troubleshooting.
+   * The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.
    * 
    * @example
    * sdk.example.com
@@ -146,7 +154,7 @@ export class PaiDashboard extends $dara.Model {
   publicIngestEndpoint?: string;
   /**
    * @remarks
-   * The effective public network access port, including the result of automatic allocation.
+   * The effective public network access port, including the automatically allocated port.
    * 
    * @example
    * 32097
@@ -154,7 +162,7 @@ export class PaiDashboard extends $dara.Model {
   publicIngestPort?: number;
   /**
    * @remarks
-   * The supplementary description of the public network write status, which can be used to troubleshoot the cause of the unready state.
+   * The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.
    * 
    * @example
    * Listener is being prepared
@@ -170,7 +178,7 @@ export class PaiDashboard extends $dara.Model {
   publicIngestStatus?: string;
   /**
    * @remarks
-   * The full HTTPS URL for public network access. This parameter is returned only when the public network listener, certificate, source restriction, and routing are all ready.
+   * The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.
    * 
    * @example
    * https://sdk.example.com:32097/
@@ -178,7 +186,7 @@ export class PaiDashboard extends $dara.Model {
   publicIngestUrl?: string;
   /**
    * @remarks
-   * The public port requested in the configuration. A value of 0 indicates automatic allocation.
+   * The requested public port in the configuration. A value of 0 indicates automatic allocation.
    * 
    * @example
    * 32097
@@ -242,7 +250,7 @@ export class PaiDashboard extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * The private DNS write URL for the Dashboard SDK. This parameter is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
+   * The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
    * 
    * @example
    * http://pdb0123456789abc-sdk.pai.internal:8197
@@ -258,7 +266,7 @@ export class PaiDashboard extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The full HTTPS URL for VPC SDK write operations.
+   * The full HTTPS URL for VPC SDK write access.
    * 
    * @example
    * https://sdk-internal.example.com/
@@ -266,7 +274,7 @@ export class PaiDashboard extends $dara.Model {
   vpcIngestUrl?: string;
   /**
    * @remarks
-   * The backend port of the Platform for AI (PAI) web proxy, which is not exposed to the training client.
+   * The backend port of the PAI web proxy, which is not exposed to training clients.
    * 
    * @example
    * 8196
@@ -274,7 +282,7 @@ export class PaiDashboard extends $dara.Model {
   webPort?: number;
   /**
    * @remarks
-   * The web URL that requires Platform for AI (PAI) logon and workspace authorization.
+   * The web URL that requires PAI logon and workspace authorization.
    * 
    * @example
    * https://dashboard.example.com/
@@ -301,6 +309,7 @@ export class PaiDashboard extends $dara.Model {
       importStatus: 'ImportStatus',
       nasDataSourceId: 'NasDataSourceId',
       nasPath: 'NasPath',
+      nasUri: 'NasUri',
       podResources: 'PodResources',
       priority: 'Priority',
       privateIp: 'PrivateIp',
@@ -342,6 +351,7 @@ export class PaiDashboard extends $dara.Model {
       importStatus: 'string',
       nasDataSourceId: 'string',
       nasPath: 'string',
+      nasUri: 'string',
       podResources: PaiDashboardPodResources,
       priority: 'number',
       privateIp: 'string',

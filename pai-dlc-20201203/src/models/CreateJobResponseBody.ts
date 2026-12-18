@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the job created by this request.
+   * The ID of the job created by this call.
    * 
    * @example
    * dlc7*******
@@ -13,7 +13,7 @@ export class CreateJobResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The ID of the request, which is used for diagnostics and troubleshooting.
+   * The ID of the request, which can be used for troubleshooting and support.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-xxxxxxx
