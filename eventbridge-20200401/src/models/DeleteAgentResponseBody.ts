@@ -16,7 +16,7 @@ export class DeleteAgentResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * Agent with name \\"xxx\\" not found for account 1186xxx
+   * Agent with name \"xxx\" not found for account 1186xxx
    */
   message?: string;
   /**

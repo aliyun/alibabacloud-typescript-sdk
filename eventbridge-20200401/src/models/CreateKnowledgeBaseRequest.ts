@@ -74,12 +74,12 @@ export class CreateKnowledgeBaseRequestChunkConfiguration extends $dara.Model {
   preprocessRules?: CreateKnowledgeBaseRequestChunkConfigurationPreprocessRules;
   /**
    * @remarks
-   * Required for the BY_SEPARATOR strategy. This parameter is ignored for other strategies. The literal string used to split the text. Regular expressions are not supported. The maximum length is 32 characters. Example: \\
-   * \\
+   * Required for the BY_SEPARATOR strategy. This parameter is ignored for other strategies. The literal string used to split the text. Regular expressions are not supported. The maximum length is 32 characters. Example: \
+   * \
    *  for paragraph breaks.
    * 
    * @example
-   * \\\\n\\\\n
+   * \\n\\n
    */
   separator?: string;
   /**

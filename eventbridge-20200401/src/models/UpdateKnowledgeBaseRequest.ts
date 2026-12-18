@@ -77,7 +77,7 @@ export class UpdateKnowledgeBaseRequestChunkConfiguration extends $dara.Model {
    * The paragraph identifier for the LINE_BREAK strategy, such as a line break.
    * 
    * @example
-   * \\\\n\\\\n
+   * \\n\\n
    */
   separator?: string;
   /**

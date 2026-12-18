@@ -122,10 +122,10 @@ export class UpdateAgentRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The prompt content, such as \\"You are an IoT data analytics assistant...\\".
+   * The prompt content, such as \"You are an IoT data analytics assistant...\".
    * 
    * @example
-   * Switzerland freezes Maduro\\"s assets in Switzerland
+   * Switzerland freezes Maduro\"s assets in Switzerland
    */
   prompt?: string;
   static names(): { [key: string]: string } {

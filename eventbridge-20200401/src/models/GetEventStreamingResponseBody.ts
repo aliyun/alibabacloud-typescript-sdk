@@ -12,6 +12,7 @@ import { AiSummarizeTransformParameters } from "./AiSummarizeTransformParameters
 import { AiTranslateTransformParameters } from "./AiTranslateTransformParameters";
 import { BaiLianAgentTransformParameters } from "./BaiLianAgentTransformParameters";
 import { DashScopeTransformParameters } from "./DashScopeTransformParameters";
+import { SourceDingTalkDocsParameters } from "./SourceDingTalkDocsParameters";
 import { SourceFeiShuDocsParameters } from "./SourceFeiShuDocsParameters";
 import { SourceJDBCParameters } from "./SourceJdbcparameters";
 import { SourceMySQLParameters } from "./SourceMySqlparameters";
@@ -19,12 +20,14 @@ import { SourcePostgreSQLParameters } from "./SourcePostgreSqlparameters";
 import { SourceRabbitMQMetaParameters } from "./SourceRabbitMqmetaParameters";
 import { SourceRabbitMQMsgSyncParameters } from "./SourceRabbitMqmsgSyncParameters";
 import { SinkAgentCoreKnowledgeBaseParameters } from "./SinkAgentCoreKnowledgeBaseParameters";
+import { SinkAgentMQKnowledgeBaseParameters } from "./SinkAgentMqknowledgeBaseParameters";
 import { SinkAgentRunParameters } from "./SinkAgentRunParameters";
 import { SinkApiDestinationParameters } from "./SinkApiDestinationParameters";
 import { SinkBaiLianParameters } from "./SinkBaiLianParameters";
 import { SinkDataWorksTriggerParameters } from "./SinkDataWorksTriggerParameters";
 import { SinkHttpsParameters } from "./SinkHttpsParameters";
 import { SinkKnowledgeBaseParameters } from "./SinkKnowledgeBaseParameters";
+import { SinkLingqueKnowledgeBaseParameters } from "./SinkLingqueKnowledgeBaseParameters";
 import { SinkMQTTParameters } from "./SinkMqttparameters";
 import { SinkOSSParameters } from "./SinkOssparameters";
 import { SinkRabbitMQMetaParameters } from "./SinkRabbitMqmetaParameters";
@@ -34,7 +37,7 @@ import { SinkRabbitMQMsgSyncParameters } from "./SinkRabbitMqmsgSyncParameters";
 export class GetEventStreamingResponseBodyDataDetailedStatus extends $dara.Model {
   /**
    * @remarks
-   * The delay time.
+   * The latency.
    * 
    * @example
    * 3
@@ -100,7 +103,7 @@ export class GetEventStreamingResponseBodyDataDetailedStatus extends $dara.Model
 export class GetEventStreamingResponseBodyDataRunOptionsBatchWindow extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of events that the window can accommodate. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when the condition of any window is met.
+   * The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
    * 
    * @example
    * 100
@@ -108,7 +111,7 @@ export class GetEventStreamingResponseBodyDataRunOptionsBatchWindow extends $dar
   countBasedWindow?: number;
   /**
    * @remarks
-   * The maximum time range in seconds for events that the window can accommodate. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when the condition of any window is met.
+   * The maximum time window in seconds for batching events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
    * 
    * @example
    * 10
@@ -206,7 +209,7 @@ export class GetEventStreamingResponseBodyDataRunOptionsDeadLetterQueue extends 
   network?: string;
   /**
    * @remarks
-   * The ID of the security group to which the dead-letter queue instance belongs.
+   * The ID of the security group of the instance where the dead-letter queue resides.
    * 
    * @example
    * sg-2vcgdxz7o1n9zapp****
@@ -214,7 +217,7 @@ export class GetEventStreamingResponseBodyDataRunOptionsDeadLetterQueue extends 
   securityGroupId?: string;
   /**
    * @remarks
-   * The ID of the vSwitch where the dead-letter queue resides.
+   * The IDs of the vSwitches where the dead-letter queue resides.
    * 
    * @example
    * vsw-m5ev8asdc6h12345****
@@ -346,7 +349,7 @@ export class GetEventStreamingResponseBodyDataRunOptions extends $dara.Model {
   retryStrategy?: GetEventStreamingResponseBodyDataRunOptionsRetryStrategy;
   /**
    * @remarks
-   * The throttling value.
+   * The throttling limit.
    * 
    * @example
    * 100
@@ -401,7 +404,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersDynam
   /**
    * @remarks
    * The transformation type. Valid values:
-   * - CONSTANT: Fixed value.
+   * - CONSTANT: The fixed value.
    * - JSONPATH: Extracted from the upstream based on the path.
    * 
    * @example
@@ -413,7 +416,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersDynam
    * The template.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -463,7 +466,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersHeade
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -513,7 +516,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersKey e
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -563,7 +566,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersNetwo
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -613,12 +616,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersSecur
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    * 
    * @example
    * sg-mw43*****
@@ -652,7 +655,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersSecur
 export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersSslKeystoreKey extends $dara.Model {
   /**
    * @remarks
-   * [Required] The ARN of the KMS resource that stores the SSL private key, used to locate the KMS instance that stores the client private key. Format example: \\"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\\". You can view the ARN information of the corresponding key in the KMS console.
+   * [Required] The Alibaba Cloud Resource Name (ARN) of the KMS resource that stores the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\". To obtain the ARN, view the ARN information of the corresponding key in the KMS console.
    * 
    * @example
    * "KmsArn"
@@ -660,7 +663,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersSslKe
   kmsArn?: string;
   /**
    * @remarks
-   * [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \\"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\\", enter \\"ssl_keystore_key\\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
+   * [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\", set this parameter to \"ssl_keystore_key\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
    * 
    * @example
    * "KmsSecretValueKey"
@@ -703,12 +706,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersVSwit
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The vSwitch IDs of the Kafka source.
+   * The vSwitch IDs of the Kafka event source.
    * 
    * @example
    * vbr-8vb835n3zf9shwl****mp
@@ -753,7 +756,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersValue
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -803,7 +806,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersVpcId
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -842,10 +845,10 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersVpcId
 export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters extends $dara.Model {
   /**
    * @remarks
-   * The Kafka acknowledgment mode for writes. Valid values:
-   * - acks=0: No response from the server is required. This mode provides high performance but carries a high risk of data loss.
-   * - acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and carries a medium risk of data loss. Data loss may occur if the primary node goes down.
-   * - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data loss occurs only if both the primary and secondary nodes go down.
+   * The Kafka write acknowledgment mode. Valid values:
+   * - acks=0: No response from the server is required. This provides high performance but carries a high risk of data loss.
+   * - acks=1: A response is returned after the primary node successfully writes the data. This provides moderate performance and carries a moderate risk of data loss. Data may be lost if the primary node fails.
+   * - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes fail.
    * 
    * @example
    * all
@@ -869,9 +872,9 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters exte
   compressionType?: string;
   /**
    * @remarks
-   * The target topic policy for message routing. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. Two configuration modes are supported:
-   * 1. **Static constant mode**: Specify a fixed topic name string (example: "order_created"). All messages are routed to this topic.
-   * 2. **Dynamic extraction mode**: Specify a standard JSONPath expression (example: "$.user.id" or "$.metadata.category"). The system parses the upstream message body and extracts the value of the matched field as the target topic name.
+   * The policy for the target topic to which messages are routed. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. The following two configuration modes are supported:
+   * 1. **Static constant mode**: Enter a fixed topic name string (for example, "order_created"). All messages are sent to this topic.
+   * 2. **Dynamic extraction mode**: Enter a standard JSONPath expression (for example, "$.user.id" or "$.metadata.category"). The system parses the upstream message body and extracts the value of the matching field as the target topic name.
    */
   dynamicTopic?: GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersDynamicTopic;
   /**
@@ -891,7 +894,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters exte
   networkType?: GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersNetworkType;
   /**
    * @remarks
-   * The SASL authentication mechanism of Kafka.
+   * The SASL authentication mechanism of the Kafka event source.
    * 
    * @example
    * "SaslMechanism"
@@ -899,7 +902,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters exte
   saslMechanism?: string;
   /**
    * @remarks
-   * The password for Kafka SASL authentication.
+   * The SASL authentication password of the Kafka event source.
    * 
    * @example
    * yourPassword
@@ -907,7 +910,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters exte
   saslPassword?: string;
   /**
    * @remarks
-   * The username for Kafka SASL authentication.
+   * The SASL authentication username of the Kafka event source.
    * 
    * @example
    * "SaslUser"
@@ -915,12 +918,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters exte
   saslUser?: string;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    */
   securityGroupId?: GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersSecurityGroupId;
   /**
    * @remarks
-   * The security protocol type of Kafka. Valid values:
+   * The security protocol type of the Kafka event source. Valid values:
    * - SASL_SSL
    * - PLAINTEXT
    * - SASL_PLAINTEXT
@@ -931,7 +934,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters exte
   securityProtocol?: string;
   /**
    * @remarks
-   * [Required for encrypted private keys] The Kafka client private key password required when the client private key is encrypted and protected (that is, the PEM file contains the \\"Proc-Type: 4,ENCRYPTED\\" or \\"ENCRYPTED\\" tag). Leave it empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.
+   * [Required for encrypted private keys] The password for the Kafka client private key. This password is required when the client private key is encrypted and protected with a password (that is, the PEM file contains the \"Proc-Type: 4,ENCRYPTED\" or \"ENCRYPTED\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is not related to Kafka authentication.
    * 
    * @example
    * yourPassword
@@ -939,7 +942,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters exte
   sslKeyPassword?: string;
   /**
    * @remarks
-   * [Required for mutual authentication] The Kafka client certificate chain required when the Kafka server enables mutual SSL authentication (ssl.client.auth=required). Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (client certificate first, intermediate CA certificate second, and root CA certificate optional). Note: Ensure that each PEM file content starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\", and Base64-encode the concatenated content.
+   * [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (the client certificate first, followed by the intermediate CA certificate, and the root CA certificate is optional). Note: Ensure that each PEM file content starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\", and Base64-encode the concatenated content.
    * 
    * @example
    * "SslKeystoreCertificateChain"
@@ -947,12 +950,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters exte
   sslKeystoreCertificateChain?: string;
   /**
    * @remarks
-   * [Required for mutual authentication] The SSL private key configuration object. When mutual SSL authentication is enabled on the Kafka server, the client private key must be provided. The key only supports the KMS mode: specify the Key Management Service (KMS) resource that stores the private key through KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}
+   * [Required for bidirectional authentication] The SSL private key configuration object. When bidirectional SSL authentication is enabled on the Kafka server, the client private key must be provided. The key only supports the KMS pattern: specify the EPS resource that stores the private key through KmsArn. The system retrieves the private key content from KMS only in memory for higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
    */
   sslKeystoreKey?: GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersSslKeystoreKey;
   /**
    * @remarks
-   * [Required for SSL scenarios] The Kafka server trust certificate. Used to authenticate the validity of the SSL certificate of the Kafka broker to prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, which usually contains the CA certificate of the Kafka server or the server certificate itself. Example: Perform Base64 encoding on the content of the PEM file of the CA certificate (ensure that it starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\"). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.
+   * [Required for SSL scenarios] The Kafka server trust certificate. Used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure that the beginning and end are \"-----BEGIN CERTIFICATE-----\" and \"-----END CERTIFICATE-----\" respectively). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued it.
    * 
    * @example
    * "SslTruststoreCertificates"
@@ -968,7 +971,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters exte
   topic?: string;
   /**
    * @remarks
-   * The vSwitch IDs of the Kafka source.
+   * The vSwitch IDs of the Kafka event source.
    */
   vSwitchIds?: GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersVSwitchIds;
   /**
@@ -1081,7 +1084,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointPa
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -1131,7 +1134,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointPa
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -1181,12 +1184,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointPa
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The name of the topic in the ApsaraMQ for RabbitMQ instance.
+   * The name of the topic in the RabbitMQ instance.
    * 
    * @example
    * Mytopic
@@ -1262,7 +1265,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointPa
   networkType?: string;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    * 
    * @example
    * sg-2ze5bmpw6adn0q******
@@ -1270,12 +1273,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointPa
   securityGroupId?: string;
   /**
    * @remarks
-   * The topic of the ApsaraMQ for RocketMQ instance.
+   * The topic of the RocketMQ instance.
    */
   topic?: GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointParametersTopic;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-uf62oqt1twuevrt******
@@ -1352,7 +1355,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaConnectorPa
   config?: { [key: string]: any };
   /**
    * @remarks
-   * The connector name.
+   * The name of the connector.
    * 
    * @example
    * mongo-sink
@@ -1395,7 +1398,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaConnectorPa
   connectorPackageUrl?: string;
   /**
    * @remarks
-   * The properties file parsed from the current ZIP package.
+   * Parses the properties file in the current ZIP package.
    */
   connectorParameters?: GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaConnectorParametersConnectorParameters;
   /**
@@ -1447,7 +1450,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaConnectorPa
 export class GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaParameters extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the Message Queue for Apache Kafka (MSMQ) instance for messages.
+   * The instance ID of the MSMQ for Apache Kafka.
    * 
    * @example
    * 90be1f96-4229-4535-bb76-34b4f6fb****
@@ -1488,12 +1491,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVe
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The name of the property.
+   * The property name.
    * 
    * @example
    * content
@@ -1538,12 +1541,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVe
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The type of the DashVector property.
+   * The DashVector property type.
    * 
    * @example
    * STRING
@@ -1593,7 +1596,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVe
   template?: string;
   /**
    * @remarks
-   * The value of the property.
+   * The property value.
    * 
    * @example
    * $.data.content
@@ -1627,17 +1630,17 @@ export class GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVe
 export class GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSchemaParameters extends $dara.Model {
   /**
    * @remarks
-   * The name of the property.
+   * The property name.
    */
   name?: GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSchemaParametersName;
   /**
    * @remarks
-   * The type of the DashVector property.
+   * The DashVector property type.
    */
   type?: GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSchemaParametersType;
   /**
    * @remarks
-   * The value of the property.
+   * The property value.
    */
   value?: GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSchemaParametersValue;
   static names(): { [key: string]: string } {
@@ -1693,8 +1696,8 @@ export class GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersPartit
   template?: string;
   /**
    * @remarks
-   * - If Form is set to CONSTANT: the constant value.
-   * - If Form is set to JSONPATH: the content extracted by using JSONPath.
+   * - If Form is CONSTANT: the constant value.
+   * - If Form is JSONPATH: the content extracted by JSONPath.
    * 
    * Note: The Value field cannot exceed 10,240 characters.
    * 
@@ -1746,8 +1749,8 @@ export class GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersPrimar
   template?: string;
   /**
    * @remarks
-   * - If Form is set to JSONPATH: the content extracted by using JSONPath.
-   * - If Form is set to TEMPLATE: the template variable.
+   * - If Form is JSONPATH: the content extracted by JSONPath.
+   * - If Form is TEMPLATE: the template variable.
    * 
    * Note: The Value field cannot exceed 10,240 characters.
    * 
@@ -1799,7 +1802,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersVector
   template?: string;
   /**
    * @remarks
-   * The content extracted by using JSONPath.
+   * The content extracted by JSONPath.
    * 
    * Note: The Value field cannot exceed 10,240 characters.
    * 
@@ -1851,7 +1854,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDashVectorParameters exten
   collection?: string;
   /**
    * @remarks
-   * The schema field definitions for the table entries when inserting data into DashVector. The result of the event content transformation must be in JSON format.
+   * The schema field definitions for the table entries when inserting data into DashVector. The result after event content transformation must be in JSON format.
    */
   dashVectorSchemaParameters?: GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSchemaParameters[];
   /**
@@ -1885,7 +1888,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDashVectorParameters exten
   partition?: GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersPartition;
   /**
    * @remarks
-   * The primary key ID used when inserting or deleting a record. If this field is not specified, a random primary key ID is used.
+   * The primary key ID used when inserting or deleting records. If this field is not specified, a random primary key ID is used.
    */
   primaryKeyId?: GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersPrimaryKeyId;
   /**
@@ -1956,12 +1959,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkDataHubParametersBody exte
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The content template of the record for the BLOB type.
+   * The template of the record content. This parameter takes effect when the topic type is BLOB.
    * 
    * @example
    * {
@@ -2008,7 +2011,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDataHubParametersProject e
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2058,7 +2061,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDataHubParametersRoleName 
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2108,7 +2111,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopic ext
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2163,7 +2166,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopicSche
   template?: string;
   /**
    * @remarks
-   * The content schema of the topic for the TUPLE type.
+   * The schema of the topic content. This parameter takes effect when the topic type is TUPLE.
    * 
    * @example
    * {"k1":"value1","k2":"value2"}
@@ -2208,12 +2211,13 @@ export class GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopicType
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
    * The topic type. Valid values:
+   * 
    * - TUPLE
    * - BLOB
    * 
@@ -2249,7 +2253,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopicType
 export class GetEventStreamingResponseBodyDataSinkSinkDataHubParameters extends $dara.Model {
   /**
    * @remarks
-   * The content template of the record for the BLOB type.
+   * The template of the record content. This parameter takes effect when the topic type is BLOB.
    */
   body?: GetEventStreamingResponseBodyDataSinkSinkDataHubParametersBody;
   /**
@@ -2269,12 +2273,13 @@ export class GetEventStreamingResponseBodyDataSinkSinkDataHubParameters extends 
   topic?: GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopic;
   /**
    * @remarks
-   * The content schema of the topic for the TUPLE type.
+   * The schema of the topic content. This parameter takes effect when the topic type is TUPLE.
    */
   topicSchema?: GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopicSchema;
   /**
    * @remarks
    * The topic type. Valid values:
+   * 
    * - TUPLE
    * - BLOB
    */
@@ -2342,12 +2347,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersBeHttpEndpo
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The BE public HTTP endpoint.
+   * The BE public HTTP protocol endpoint.
    * 
    * @example
    * "BeHttpEndpoint"
@@ -2392,7 +2397,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersBody extend
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2444,7 +2449,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersDatabase ex
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2494,7 +2499,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersFeHttpEndpo
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2544,12 +2549,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersNetworkType
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The network.
+   * The network type.
    * 
    * @example
    * PublicNetwork
@@ -2594,7 +2599,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersPassword ex
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2644,7 +2649,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersQueryEndpoi
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2694,7 +2699,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersSecurityGro
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2744,7 +2749,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersTable exten
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2794,7 +2799,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersUserName ex
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2844,12 +2849,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersVSwitchIds 
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The vSwitches.
+   * The vSwitch IDs.
    * 
    * @example
    * vbr-8vb835n3zf9shwl****mp
@@ -2894,7 +2899,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersVpcId exten
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -2933,7 +2938,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParametersVpcId exten
 export class GetEventStreamingResponseBodyDataSinkSinkDorisParameters extends $dara.Model {
   /**
    * @remarks
-   * The BE public HTTP endpoint.
+   * The BE public HTTP protocol endpoint.
    */
   beHttpEndpoint?: GetEventStreamingResponseBodyDataSinkSinkDorisParametersBeHttpEndpoint;
   /**
@@ -2953,7 +2958,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParameters extends $d
   feHttpEndpoint?: GetEventStreamingResponseBodyDataSinkSinkDorisParametersFeHttpEndpoint;
   /**
    * @remarks
-   * The network.
+   * The network type.
    */
   networkType?: GetEventStreamingResponseBodyDataSinkSinkDorisParametersNetworkType;
   /**
@@ -2983,7 +2988,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkDorisParameters extends $d
   userName?: GetEventStreamingResponseBodyDataSinkSinkDorisParametersUserName;
   /**
    * @remarks
-   * The vSwitches.
+   * The vSwitch IDs.
    */
   vSwitchIds?: GetEventStreamingResponseBodyDataSinkSinkDorisParametersVSwitchIds;
   /**
@@ -3074,10 +3079,10 @@ export class GetEventStreamingResponseBodyDataSinkSinkFcParametersBody extends $
   /**
    * @remarks
    * The transformation format. Valid values:
-   * - ORIGINAL: Complete event.
-   * - JSONPATH: Partial event.
-   * - CONSTANT: Constant.
-   * - TEMPLATE: Template.
+   * - ORIGINAL: The complete event.
+   * - JSONPATH: The partial event.
+   * - CONSTANT: The constant.
+   * - TEMPLATE: The template.
    * For more information, see [https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation).
    * 
    * @example
@@ -3146,7 +3151,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkFcParametersConcurrency ex
   template?: string;
   /**
    * @remarks
-   * The concurrency for event delivery. The minimum value is 1.
+   * The delivery concurrency. Minimum value: 1.
    * 
    * @example
    * 1
@@ -3181,10 +3186,10 @@ export class GetEventStreamingResponseBodyDataSinkSinkFcParametersDataFormat ext
   /**
    * @remarks
    * The transformation format. Valid values:
-   * - ORIGINAL: Complete event.
-   * - JSONPATH: Partial event.
-   * - CONSTANT: Constant.
-   * - TEMPLATE: Template.
+   * - ORIGINAL: The complete event.
+   * - JSONPATH: The partial event.
+   * - CONSTANT: The constant.
+   * - TEMPLATE: The template.
    * 
    * @example
    * JSONPATH
@@ -3438,17 +3443,17 @@ export class GetEventStreamingResponseBodyDataSinkSinkFcParametersServiceName ex
 export class GetEventStreamingResponseBodyDataSinkSinkFcParameters extends $dara.Model {
   /**
    * @remarks
-   * The body sent to the function.
+   * The body content sent to the function.
    */
   body?: GetEventStreamingResponseBodyDataSinkSinkFcParametersBody;
   /**
    * @remarks
-   * The concurrency for event delivery. The minimum value is 1.
+   * The delivery concurrency. Minimum value: 1.
    */
   concurrency?: GetEventStreamingResponseBodyDataSinkSinkFcParametersConcurrency;
   /**
    * @remarks
-   * The transformation rule for the event content format.
+   * The format transformation rule for the event content.
    */
   dataFormat?: GetEventStreamingResponseBodyDataSinkSinkFcParametersDataFormat;
   /**
@@ -3531,10 +3536,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkFnfParametersExecutionName
   /**
    * @remarks
    * The transformation format. Default value: CONSTANT. Valid values:
+   * 
    * - JSONPATH: partial event.
    * - CONSTANT: constant.
    * - TEMPLATE: template.
-   * For more information, see [https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation).
+   * 
+   * For more information, see [Event transformation](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation).
    * 
    * @example
    * CONSTANT
@@ -3545,7 +3552,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkFnfParametersExecutionName
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -3595,7 +3602,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkFnfParametersFlowName exte
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -3645,7 +3652,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkFnfParametersInput extends
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -3695,7 +3702,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkFnfParametersRoleName exte
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -3810,10 +3817,10 @@ export class GetEventStreamingResponseBodyDataSinkSinkKafkaParametersAcks extend
   template?: string;
   /**
    * @remarks
-   * The Kafka write acknowledgment mode. Valid values:
+   * The acknowledgment mode for writing to Kafka. Valid values:
    * - acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.
-   * - acks=1: A response is returned after the primary node writes the data. Performance is medium, and the risk of data loss is medium. Data may be lost if the primary node goes down.
-   * - acks=all: A response is returned after the primary node writes the data and the secondary nodes synchronize the data. Performance is low, but data is secure. Data is lost only when both the primary and secondary nodes go down.
+   * - acks=1: A response is returned after the leader node writes the data successfully. Performance is medium, and the risk of data loss is medium. Data may be lost if the leader node goes down.
+   * - acks=all: A response is returned only after the leader node writes the data successfully and the follower nodes synchronize the data. Performance is low, but data security is high. Data is lost only if both the leader and follower nodes go down.
    * 
    * @example
    * 1
@@ -3848,7 +3855,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkKafkaParametersDynamicTopi
   /**
    * @remarks
    * The transformation type. Valid values:
-   * - CONSTANT: Fixed value.
+   * - CONSTANT: The fixed value.
    * - JSONPATH: Extracted from the upstream based on the path.
    * 
    * @example
@@ -3860,7 +3867,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkKafkaParametersDynamicTopi
    * The template.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -3900,10 +3907,10 @@ export class GetEventStreamingResponseBodyDataSinkSinkKafkaParametersHeaders ext
   /**
    * @remarks
    * The transformation format. Valid values:
-   * - ORIGINAL: Complete event.
-   * - JSONPATH: Partial event.
-   * - CONSTANT: Constant.
-   * - TEMPLATE: Template.
+   * - ORIGINAL: The complete event.
+   * - JSONPATH: The partial event.
+   * - CONSTANT: The constant.
+   * - TEMPLATE: The template.
    * 
    * @example
    * CONSTANT
@@ -4157,10 +4164,10 @@ export class GetEventStreamingResponseBodyDataSinkSinkKafkaParametersValue exten
 export class GetEventStreamingResponseBodyDataSinkSinkKafkaParameters extends $dara.Model {
   /**
    * @remarks
-   * The Kafka write acknowledgment mode. Valid values:
+   * The acknowledgment mode for writing to Kafka. Valid values:
    * - acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.
-   * - acks=1: A response is returned after the primary node writes the data. Performance is medium, and the risk of data loss is medium. Data may be lost if the primary node goes down.
-   * - acks=all: A response is returned after the primary node writes the data and the secondary nodes synchronize the data. Performance is low, but data is secure. Data is lost only when both the primary and secondary nodes go down.
+   * - acks=1: A response is returned after the leader node writes the data successfully. Performance is medium, and the risk of data loss is medium. Data may be lost if the leader node goes down.
+   * - acks=all: A response is returned only after the leader node writes the data successfully and the follower nodes synchronize the data. Performance is low, but data security is high. Data is lost only if both the leader and follower nodes go down.
    */
   acks?: GetEventStreamingResponseBodyDataSinkSinkKafkaParametersAcks;
   /**
@@ -4173,9 +4180,9 @@ export class GetEventStreamingResponseBodyDataSinkSinkKafkaParameters extends $d
   compressionType?: string;
   /**
    * @remarks
-   * The target topic policy for message routing. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. Two configuration modes are supported:
-   * 1. **Static constant mode**: Specify a fixed topic name string (example: "order_created"). All messages are routed to this topic.
-   * 2. **Dynamic extraction mode**: Specify a standard JSONPath expression (example: "$.user.id" or "$.metadata.category"). The system parses the upstream message body and extracts the value of the matched field as the target topic name.
+   * The policy for the target topic to which messages are routed. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. The following two configuration modes are supported:
+   * 1. **Static constant mode**: Enter a fixed topic name string (for example, "order_created"). All messages are sent to this topic.
+   * 2. **Dynamic extraction mode**: Enter a standard JSONPath expression (for example, "$.user.id" or "$.metadata.category"). The system parses the upstream message body and extracts the value of the matching field as the target topic name.
    */
   dynamicTopic?: GetEventStreamingResponseBodyDataSinkSinkKafkaParametersDynamicTopic;
   /**
@@ -4525,12 +4532,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParamete
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The value of the message ID.
+   * The message ID value.
    * 
    * @example
    * 12345
@@ -4580,7 +4587,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParamete
   template?: string;
   /**
    * @remarks
-   * The content of the properties.
+   * The property content.
    * 
    * @example
    * {"env": "prod"}
@@ -4630,7 +4637,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParamete
   template?: string;
   /**
    * @remarks
-   * The value of the routing key.
+   * The routing key value.
    * 
    * @example
    * {"Form": "CONSTANT", "Value": "my-routing-key"}
@@ -4685,7 +4692,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParamete
   endpoint?: string;
   /**
    * @remarks
-   * The name of the exchange in RabbitMQ.
+   * The exchange name in RabbitMQ.
    * 
    * @example
    * my-exchange
@@ -4719,7 +4726,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParamete
   properties?: GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParametersProperties;
   /**
    * @remarks
-   * The name of the queue in RabbitMQ. This parameter takes effect only when TargetType is set to Queue.
+   * The queue name in RabbitMQ. This parameter takes effect only when TargetType is set to Queue.
    * 
    * @example
    * my-queue
@@ -4727,12 +4734,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParamete
   queueName?: string;
   /**
    * @remarks
-   * The routing key of the message.
+   * The message routing key.
    */
   routingKey?: GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParametersRoutingKey;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    * 
    * @example
    * sg-uf6of9452b2pba82c ****
@@ -4756,7 +4763,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParamete
   username?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-uf6of9452b2pba82c ****
@@ -4764,7 +4771,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParamete
   vSwitchIds?: string;
   /**
    * @remarks
-   * The name of the RabbitMQ virtual host.
+   * The RabbitMQ virtual host name.
    * 
    * @example
    * vhost1
@@ -4772,7 +4779,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParamete
   virtualHostName?: string;
   /**
    * @remarks
-   * The ID of the virtual private cloud (VPC).
+   * The VPC ID.
    * 
    * @example
    * vpc-uf6of9452b2pba82c ****
@@ -4962,7 +4969,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersInstance
   template?: string;
   /**
    * @remarks
-   * The instance ID of ApsaraMQ for RabbitMQ.
+   * The instance ID of the ApsaraMQ for RabbitMQ instance.
    * 
    * @example
    * e5c9b727-e06c-4d7e-84d5-f8ce644e****
@@ -5166,7 +5173,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersRoutingK
   template?: string;
   /**
    * @remarks
-   * The routing rule of the message.
+   * The routing rule for the message.
    * 
    * @example
    * housekeeping
@@ -5264,7 +5271,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersVirtualH
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -5308,7 +5315,8 @@ export class GetEventStreamingResponseBodyDataSinkSinkRabbitMQParameters extends
   body?: GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersBody;
   /**
    * @remarks
-   * The exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.
+   * The Exchange mode.
+   * This parameter is required only when the TargetType parameter is set to Exchange.
    */
   exchange?: GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersExchange;
   /**
@@ -5323,17 +5331,19 @@ export class GetEventStreamingResponseBodyDataSinkSinkRabbitMQParameters extends
   messageId?: GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersMessageId;
   /**
    * @remarks
-   * The filter properties.
+   * The filtering properties.
    */
   properties?: GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersProperties;
   /**
    * @remarks
-   * The queue mode. This parameter is required only when the TargetType parameter is set to Queue.
+   * The Queue mode.
+   * This parameter is required only when the TargetType parameter is set to Queue.
    */
   queueName?: GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersQueueName;
   /**
    * @remarks
-   * The routing rule of the message. This parameter is required only when the TargetType parameter is set to Exchange.
+   * The routing rule for the message.
+   * This parameter is required only when the TargetType parameter is set to Exchange.
    */
   routingKey?: GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersRoutingKey;
   /**
@@ -5424,7 +5434,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParamete
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -5474,7 +5484,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParamete
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -5524,12 +5534,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParamete
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The name of the topic in the MSMQ message queue for RocketMQ instance.
+   * The name of the topic in the Message Queue for Apache RocketMQ instance.
    * 
    * @example
    * Mytopic
@@ -5583,8 +5593,8 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParamete
    * @remarks
    * The instance type. Valid values:
    * 
-   * - Cloud_4: ApsaraMQ for RocketMQ 4.0 instance.
-   * - Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.
+   * - Cloud_4: Alibaba Cloud RocketMQ 4.0 instance.
+   * - Cloud_5: Alibaba Cloud RocketMQ 5.0 instance.
    * 
    * @example
    * Cloud_4
@@ -5592,7 +5602,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParamete
   instanceType?: string;
   /**
    * @remarks
-   * The topic of the MSMQ message queue for RocketMQ instance.
+   * The topic of the Message Queue for Apache RocketMQ instance.
    */
   topic?: GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParametersTopic;
   static names(): { [key: string]: string } {
@@ -5699,14 +5709,16 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersDelivery
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
    * The delivery order type. Valid values:
-   * - **Orderly**: Orderly delivery.
-   * - **Concurrently**: Concurrent delivery.
+   * 
+   * - **Orderly:** Orderly delivery.
+   * 
+   * - **Concurrently:** Concurrent delivery.
    * 
    * @example
    * Concurrently
@@ -5751,7 +5763,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstance
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -5806,7 +5818,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstance
   template?: string;
   /**
    * @remarks
-   * The instance ID of the Message Queue for Apache RocketMQ instance.
+   * The instance ID of ApsaraMQ for RocketMQ.
    * 
    * @example
    * MQ_INST_164901546557****_BAAN****
@@ -5851,7 +5863,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstance
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -5901,7 +5913,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstance
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -5954,7 +5966,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstance
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -6056,7 +6068,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersNetwork 
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -6160,12 +6172,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersSecurity
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    * 
    * @example
    * b4bf375515f6440f942e3a20c33d****
@@ -6210,7 +6222,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersSharding
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -6317,7 +6329,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersTopic ex
   template?: string;
   /**
    * @remarks
-   * The topic name of the Message Queue for Apache RocketMQ instance.
+   * The topic name of the ApsaraMQ for RocketMQ instance.
    * 
    * @example
    * Mytopic
@@ -6362,12 +6374,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersVSwitchI
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vbr-8vb835n3zf9shwl****mp
@@ -6412,7 +6424,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersVpcId ex
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -6456,7 +6468,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParameters extends
   body?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersBody;
   /**
    * @remarks
-   * The message delivery order type. This parameter is optional. Default value: Concurrently.
+   * The delivery order type of the message. This parameter is optional. Default value: Concurrently.
    */
   deliveryOrderType?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersDeliveryOrderType;
   /**
@@ -6466,7 +6478,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParameters extends
   instanceEndpoint?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstanceEndpoint;
   /**
    * @remarks
-   * The target service type is Message Queue for Apache RocketMQ.
+   * The destination service type is ApsaraMQ for RocketMQ.
    */
   instanceId?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstanceId;
   /**
@@ -6489,7 +6501,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParameters extends
   instanceUsername?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstanceUsername;
   /**
    * @remarks
-   * The filter properties.
+   * The filtering properties.
    */
   keys?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersKeys;
   /**
@@ -6501,12 +6513,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParameters extends
   network?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersNetwork;
   /**
    * @remarks
-   * The filter properties.
+   * The filtering properties.
    */
   properties?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersProperties;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    */
   securityGroupId?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersSecurityGroupId;
   /**
@@ -6519,17 +6531,17 @@ export class GetEventStreamingResponseBodyDataSinkSinkRocketMQParameters extends
   shardingKey?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersShardingKey;
   /**
    * @remarks
-   * The filter properties.
+   * The filtering properties.
    */
   tags?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersTags;
   /**
    * @remarks
-   * The topic of the Message Queue for Apache RocketMQ instance.
+   * The topic of the ApsaraMQ for RocketMQ instance.
    */
   topic?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersTopic;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    */
   vSwitchIds?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersVSwitchIds;
   /**
@@ -6702,7 +6714,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkSLSParametersContentSchema
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -6752,7 +6764,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkSLSParametersContentType e
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -6802,7 +6814,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkSLSParametersLogStore exte
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -6852,7 +6864,7 @@ export class GetEventStreamingResponseBodyDataSinkSinkSLSParametersProject exten
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
@@ -6902,12 +6914,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkSLSParametersRoleName exte
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The name of the role. To grant authorization to the event bus EventBridge to use this role to read SLS log content, you must meet the following conditions: when creating the role for the service in the Resource Access Management (RAM) console, select Alibaba Cloud Service and set the trusted service to event bus.
+   * The name of the role. When you grant authorization to the EventBridge event bus to use this role to read Simple Log Service logs, make sure that you select Alibaba Cloud Service as the trusted entity and the event bus as the trusted service when you create the role in the Resource Access Management (RAM) console.
    * 
    * @example
    * testRole
@@ -6952,12 +6964,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkSLSParametersTopic extends
    * The template style.
    * 
    * @example
-   * The template string, if any
+   * Template string (if any)
    */
   template?: string;
   /**
    * @remarks
-   * The topic of the log, which corresponds to the reserved SLS field "topic".
+   * The topic of the log. This corresponds to the reserved Simple Log Service (SLS) field "topic".
    * 
    * @example
    * testTopic
@@ -6991,17 +7003,18 @@ export class GetEventStreamingResponseBodyDataSinkSinkSLSParametersTopic extends
 export class GetEventStreamingResponseBodyDataSinkSinkSLSParameters extends $dara.Model {
   /**
    * @remarks
-   * The content sent to SLS.
+   * The content sent to Simple Log Service.
    */
   body?: GetEventStreamingResponseBodyDataSinkSinkSLSParametersBody;
   /**
    * @remarks
-   * The custom key-value pairs of the log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
+   * The custom key-values of the log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
    */
   contentSchema?: GetEventStreamingResponseBodyDataSinkSinkSLSParametersContentSchema;
   /**
    * @remarks
-   * The data format for SLS. You can use the default format or specify key-value pairs. Valid values:
+   * The data format for Simple Log Service. You can use the default format or specify a key-value format. Valid values:
+   * 
    * - JSON
    * - KeyValue
    */
@@ -7018,12 +7031,12 @@ export class GetEventStreamingResponseBodyDataSinkSinkSLSParameters extends $dar
   project?: GetEventStreamingResponseBodyDataSinkSinkSLSParametersProject;
   /**
    * @remarks
-   * The name of the role. To grant authorization to the event bus EventBridge to use this role to read SLS log content, you must meet the following conditions: when creating the role for the service in the Resource Access Management (RAM) console, select Alibaba Cloud Service and set the trusted service to event bus.
+   * The name of the role. When you grant authorization to the EventBridge event bus to use this role to read Simple Log Service logs, make sure that you select Alibaba Cloud Service as the trusted entity and the event bus as the trusted service when you create the role in the Resource Access Management (RAM) console.
    */
   roleName?: GetEventStreamingResponseBodyDataSinkSinkSLSParametersRoleName;
   /**
    * @remarks
-   * The topic of the log, which corresponds to the reserved SLS field "topic".
+   * The topic of the log. This corresponds to the reserved Simple Log Service (SLS) field "topic".
    */
   topic?: GetEventStreamingResponseBodyDataSinkSinkSLSParametersTopic;
   static names(): { [key: string]: string } {
@@ -7091,6 +7104,14 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
   sinkAgentCoreKnowledgeBaseParameters?: SinkAgentCoreKnowledgeBaseParameters;
   /**
    * @remarks
+   * The destination parameters for delivering event streams to an AgentMQ knowledge base. If you select this destination, you must specify Catalog, Namespace, KnowledgeBaseName, KnowledgeBaseId, and RoleName.
+   * 
+   * @example
+   * {"Catalog":"my_catalog","Namespace":"my_namespace","KnowledgeBaseName":"my-knowledge-base","KnowledgeBaseId":"kb-0123456789abcdef","RoleName":"EventBridgeInvokeAgentMQRole"}
+   */
+  sinkAgentMQKnowledgeBaseParameters?: SinkAgentMQKnowledgeBaseParameters;
+  /**
+   * @remarks
    * The agent runtime delivery parameters.
    */
   sinkAgentRunParameters?: SinkAgentRunParameters;
@@ -7111,12 +7132,12 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
   sinkApiDestinationParameters?: SinkApiDestinationParameters;
   /**
    * @remarks
-   * The Model Studio sink parameters.
+   * The Model Studio delivery parameters.
    */
   sinkBaiLianParameters?: SinkBaiLianParameters;
   /**
    * @remarks
-   * The custom Kafka sink connector parameters.
+   * The Kafka sink connector parameters.
    */
   sinkCustomizedKafkaConnectorParameters?: GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaConnectorParameters;
   /**
@@ -7131,12 +7152,12 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
   sinkDashVectorParameters?: GetEventStreamingResponseBodyDataSinkSinkDashVectorParameters;
   /**
    * @remarks
-   * The DataHub sink parameters.
+   * The DataHub parameters.
    */
   sinkDataHubParameters?: GetEventStreamingResponseBodyDataSinkSinkDataHubParameters;
   /**
    * @remarks
-   * The DataWorks trigger sink parameters.
+   * The DataWorks trigger delivery parameters.
    */
   sinkDataWorksTriggerParameters?: SinkDataWorksTriggerParameters;
   /**
@@ -7146,12 +7167,12 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
   sinkDorisParameters?: GetEventStreamingResponseBodyDataSinkSinkDorisParameters;
   /**
    * @remarks
-   * The Function Compute sink.
+   * The function target.
    */
   sinkFcParameters?: GetEventStreamingResponseBodyDataSinkSinkFcParameters;
   /**
    * @remarks
-   * The FnF sink parameters.
+   * The FnF parameters.
    */
   sinkFnfParameters?: GetEventStreamingResponseBodyDataSinkSinkFnfParameters;
   /**
@@ -7161,7 +7182,7 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
   sinkHttpsParameters?: SinkHttpsParameters;
   /**
    * @remarks
-   * The Kafka sink parameters.
+   * The sink parameters for ApsaraMQ for Kafka.
    */
   sinkKafkaParameters?: GetEventStreamingResponseBodyDataSinkSinkKafkaParameters;
   /**
@@ -7169,6 +7190,14 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
    * The knowledge base delivery parameters.
    */
   sinkKnowledgeBaseParameters?: SinkKnowledgeBaseParameters;
+  /**
+   * @remarks
+   * The destination parameters for delivering event streams to a Lingque knowledge base. Specify these parameters only when the sink type is Lingque knowledge base.
+   * 
+   * @example
+   * {"AgentKey":"xxxxxxxxxxxxxxxx","CategoryId":1234567,"RoleName":"AliyunEventBridgeDefaultRole"}
+   */
+  sinkLingqueKnowledgeBaseParameters?: SinkLingqueKnowledgeBaseParameters;
   /**
    * @remarks
    * The Simple Message Queue (formerly MNS) event target.
@@ -7181,7 +7210,7 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
   sinkMQTTParameters?: SinkMQTTParameters;
   /**
    * @remarks
-   * The Object Storage Service (OSS) sink parameters.
+   * The OSS delivery parameters.
    */
   sinkOSSParameters?: SinkOSSParameters;
   /**
@@ -7191,12 +7220,12 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
   sinkOpenSourceRabbitMQParameters?: GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParameters;
   /**
    * @remarks
-   * The metadata sink parameters for messages in the MSMQ RabbitMQ edition.
+   * The Message Queue for RabbitMQ metadata delivery parameters.
    */
   sinkRabbitMQMetaParameters?: SinkRabbitMQMetaParameters;
   /**
    * @remarks
-   * The message synchronization sink parameters for the MSMQ RabbitMQ edition.
+   * The Message Queue for RabbitMQ message synchronization delivery parameters.
    */
   sinkRabbitMQMsgSyncParameters?: SinkRabbitMQMsgSyncParameters;
   /**
@@ -7211,7 +7240,7 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
   sinkRocketMQCheckpointParameters?: GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParameters;
   /**
    * @remarks
-   * The sink parameters for Message Queue for Apache RocketMQ.
+   * The destination parameters for ApsaraMQ for RocketMQ.
    */
   sinkRocketMQParameters?: GetEventStreamingResponseBodyDataSinkSinkRocketMQParameters;
   /**
@@ -7222,6 +7251,7 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       sinkAgentCoreKnowledgeBaseParameters: 'SinkAgentCoreKnowledgeBaseParameters',
+      sinkAgentMQKnowledgeBaseParameters: 'SinkAgentMQKnowledgeBaseParameters',
       sinkAgentRunParameters: 'SinkAgentRunParameters',
       sinkApacheKafkaParameters: 'SinkApacheKafkaParameters',
       sinkApacheRocketMQCheckpointParameters: 'SinkApacheRocketMQCheckpointParameters',
@@ -7238,6 +7268,7 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
       sinkHttpsParameters: 'SinkHttpsParameters',
       sinkKafkaParameters: 'SinkKafkaParameters',
       sinkKnowledgeBaseParameters: 'SinkKnowledgeBaseParameters',
+      sinkLingqueKnowledgeBaseParameters: 'SinkLingqueKnowledgeBaseParameters',
       sinkMNSParameters: 'SinkMNSParameters',
       sinkMQTTParameters: 'SinkMQTTParameters',
       sinkOSSParameters: 'SinkOSSParameters',
@@ -7254,6 +7285,7 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       sinkAgentCoreKnowledgeBaseParameters: SinkAgentCoreKnowledgeBaseParameters,
+      sinkAgentMQKnowledgeBaseParameters: SinkAgentMQKnowledgeBaseParameters,
       sinkAgentRunParameters: SinkAgentRunParameters,
       sinkApacheKafkaParameters: GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters,
       sinkApacheRocketMQCheckpointParameters: GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointParameters,
@@ -7270,6 +7302,7 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
       sinkHttpsParameters: SinkHttpsParameters,
       sinkKafkaParameters: GetEventStreamingResponseBodyDataSinkSinkKafkaParameters,
       sinkKnowledgeBaseParameters: SinkKnowledgeBaseParameters,
+      sinkLingqueKnowledgeBaseParameters: SinkLingqueKnowledgeBaseParameters,
       sinkMNSParameters: GetEventStreamingResponseBodyDataSinkSinkMNSParameters,
       sinkMQTTParameters: SinkMQTTParameters,
       sinkOSSParameters: SinkOSSParameters,
@@ -7286,6 +7319,9 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
   validate() {
     if(this.sinkAgentCoreKnowledgeBaseParameters && typeof (this.sinkAgentCoreKnowledgeBaseParameters as any).validate === 'function') {
       (this.sinkAgentCoreKnowledgeBaseParameters as any).validate();
+    }
+    if(this.sinkAgentMQKnowledgeBaseParameters && typeof (this.sinkAgentMQKnowledgeBaseParameters as any).validate === 'function') {
+      (this.sinkAgentMQKnowledgeBaseParameters as any).validate();
     }
     if(this.sinkAgentRunParameters && typeof (this.sinkAgentRunParameters as any).validate === 'function') {
       (this.sinkAgentRunParameters as any).validate();
@@ -7335,6 +7371,9 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
     if(this.sinkKnowledgeBaseParameters && typeof (this.sinkKnowledgeBaseParameters as any).validate === 'function') {
       (this.sinkKnowledgeBaseParameters as any).validate();
     }
+    if(this.sinkLingqueKnowledgeBaseParameters && typeof (this.sinkLingqueKnowledgeBaseParameters as any).validate === 'function') {
+      (this.sinkLingqueKnowledgeBaseParameters as any).validate();
+    }
     if(this.sinkMNSParameters && typeof (this.sinkMNSParameters as any).validate === 'function') {
       (this.sinkMNSParameters as any).validate();
     }
@@ -7376,7 +7415,7 @@ export class GetEventStreamingResponseBodyDataSink extends $dara.Model {
 export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParametersSslKeystoreKey extends $dara.Model {
   /**
    * @remarks
-   * [Required] The ARN of the KMS resource that stores the SSL private key, used to locate the KMS instance that stores the client private key. Format example: \\"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\\". You can view the ARN information of the corresponding key in the KMS console.
+   * [Required] The Alibaba Cloud Resource Name (ARN) of the KMS resource that stores the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\". To obtain the ARN, view the ARN information of the corresponding key in the KMS console.
    * 
    * @example
    * "KmsArn"
@@ -7384,7 +7423,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParametersS
   kmsArn?: string;
   /**
    * @remarks
-   * [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \\"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\\", enter \\"ssl_keystore_key\\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
+   * [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\", set this parameter to \"ssl_keystore_key\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
    * 
    * @example
    * "KmsSecretValueKey"
@@ -7432,7 +7471,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters 
   consumerGroup?: string;
   /**
    * @remarks
-   * The network type of the Kafka source.
+   * The network type of the Kafka event source.
    * 
    * @example
    * PrivateNetwork
@@ -7450,7 +7489,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters 
   offsetReset?: string;
   /**
    * @remarks
-   * The SASL authentication mechanism of Kafka.
+   * The SASL authentication mechanism of the Kafka event source.
    * 
    * @example
    * "SaslMechanism"
@@ -7458,7 +7497,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters 
   saslMechanism?: string;
   /**
    * @remarks
-   * The password for Kafka SASL authentication.
+   * The SASL authentication password of the Kafka event source.
    * 
    * @example
    * yourPassword
@@ -7466,7 +7505,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters 
   saslPassword?: string;
   /**
    * @remarks
-   * The username for Kafka SASL authentication.
+   * The SASL authentication username of the Kafka event source.
    * 
    * @example
    * "SaslUser"
@@ -7474,7 +7513,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters 
   saslUser?: string;
   /**
    * @remarks
-   * The security group ID of the Kafka source.
+   * The security group ID of the Kafka event source.
    * 
    * @example
    * sg-bp1iv19sp1msc7zot4****
@@ -7482,7 +7521,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters 
   securityGroupId?: string;
   /**
    * @remarks
-   * The security protocol type of Kafka. Valid values:
+   * The security protocol type of the Kafka event source. Valid values:
    * - SASL_SSL
    * - PLAINTEXT
    * - SASL_PLAINTEXT
@@ -7493,7 +7532,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters 
   securityProtocol?: string;
   /**
    * @remarks
-   * [Required for encrypted private keys] The Kafka client private key password required when the client private key is encrypted and protected (that is, the PEM file contains the \\"Proc-Type: 4,ENCRYPTED\\" or \\"ENCRYPTED\\" tag). Leave it empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.
+   * [Required for encrypted private keys] The password for the Kafka client private key. This password is required when the client private key is encrypted and protected with a password (that is, the PEM file contains the \"Proc-Type: 4,ENCRYPTED\" or \"ENCRYPTED\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is not related to Kafka authentication.
    * 
    * @example
    * yourPassword
@@ -7501,7 +7540,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters 
   sslKeyPassword?: string;
   /**
    * @remarks
-   * [Required for mutual authentication] The Kafka client certificate chain required when the Kafka server enables mutual SSL authentication (ssl.client.auth=required). Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (client certificate first, intermediate CA certificate second, and root CA certificate optional). Note: Ensure that each PEM file content starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\", and Base64-encode the concatenated content.
+   * [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (the client certificate first, followed by the intermediate CA certificate, and the root CA certificate is optional). Note: Ensure that each PEM file content starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\", and Base64-encode the concatenated content.
    * 
    * @example
    * "SslKeystoreCertificateChain"
@@ -7509,12 +7548,12 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters 
   sslKeystoreCertificateChain?: string;
   /**
    * @remarks
-   * [Required for bidirectional authentication] The SSL private key configuration object required when the Kafka server enables bidirectional SSL authentication. Only the KMS pattern is supported for keys: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system obtains the private key content from KMS only in memory, which provides higher security. Configuration example: {\\"KmsArn\\": \\"acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx\\", \\"KmsSecretValueKey\\": \\"keystore_private_key\\"}.
+   * [Required for bidirectional authentication] The SSL private key configuration object. The client private key is required when bidirectional SSL authentication is enabled on the Kafka server. Only the KMS pattern is supported for keys: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
    */
   sslKeystoreKey?: GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParametersSslKeystoreKey;
   /**
    * @remarks
-   * [Required for SSL scenarios] The Kafka server trust certificate used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirement: PEM format with Base64 encoding, which usually contains the CA certificate of the Kafka server or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate, ensuring that it starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\". If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the signing certificate.
+   * [Required for SSL] The Kafka server trust certificate used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirement: Base64 encoding PEM format, which usually contains the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure that it starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\"). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.
    * 
    * @example
    * "SslTruststoreCertificates"
@@ -7530,7 +7569,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters 
   topic?: string;
   /**
    * @remarks
-   * The vSwitch IDs of the Kafka source.
+   * The vSwitch IDs of the Kafka event source.
    * 
    * @example
    * vsw-bp179l3llg3jjxwrq72****
@@ -7549,7 +7588,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters 
   valueDataType?: string;
   /**
    * @remarks
-   * The VPC ID of the Kafka source.
+   * The VPC ID of the Kafka event source.
    * 
    * @example
    * vpc-8vblalsi0vbhizr77****
@@ -7622,7 +7661,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheRocketMQCheckpoi
   instanceEndpoint?: string;
   /**
    * @remarks
-   * The instance ID of the RocketMQ instance.
+   * The RocketMQ instance ID.
    * 
    * @example
    * MQ_INST_164901546557****_BAAN****
@@ -7662,7 +7701,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheRocketMQCheckpoi
   regionId?: string;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    * 
    * @example
    * sg-mw43*****
@@ -7670,12 +7709,12 @@ export class GetEventStreamingResponseBodyDataSourceSourceApacheRocketMQCheckpoi
   securityGroupId?: string;
   /**
    * @remarks
-   * The topic list.
+   * The list of topics.
    */
   topics?: string[];
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-dwaafds****
@@ -7746,7 +7785,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceCustomizedKafkaConnect
   config?: { [key: string]: any };
   /**
    * @remarks
-   * The connector name.
+   * The name of the connector.
    * 
    * @example
    * test-name
@@ -7781,7 +7820,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceCustomizedKafkaConnect
 export class GetEventStreamingResponseBodyDataSourceSourceCustomizedKafkaConnectorParameters extends $dara.Model {
   /**
    * @remarks
-   * The download URL of the OSS ZIP package.
+   * The download URL of the Object Storage Service ZIP package.
    * 
    * @example
    * "https://examplebucket.oss-cn-hangzhou.aliyuncs.com/testDoc/Old_Homebrew/2024-06-26%2022%3A34%3A08/opt/homebrew/homebrew/Library/Homebrew/test/support/fixtures/cask/AppWithBinary.zip?OSSAccessKeyId=ri&Expires=1725539627&Signature=rb8q3OpV2i3gZJ"
@@ -8009,7 +8048,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceKafkaParameters extend
   consumerGroup?: string;
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the instance.
    * 
    * @example
    * i-bp1fbtrnqmjvgq66****
@@ -8041,7 +8080,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceKafkaParameters extend
   regionId?: string;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    * 
    * @example
    * sg-2vcgdxz7o1n9zapp****
@@ -8049,7 +8088,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceKafkaParameters extend
   securityGroupId?: string;
   /**
    * @remarks
-   * The topic name.
+   * The name of the topic.
    * 
    * @example
    * topic_empower_1642473600414
@@ -8057,7 +8096,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceKafkaParameters extend
   topic?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-wz9qqeovkwjxlu9uc****
@@ -8065,10 +8104,10 @@ export class GetEventStreamingResponseBodyDataSourceSourceKafkaParameters extend
   vSwitchIds?: string;
   /**
    * @remarks
-   * The encoding and decoding parameter. Valid values:
-   * - JSON: Decodes bytes into a UTF-8 character string and parses it as JSON.
-   * - Text: Decodes bytes into a UTF-8 character string and directly places it into the payload.
-   * - Binary: Encodes bytes into a string using Base64 encoding and places it into the payload.
+   * The enumeration values for encoding and decoding parameters. There are three enumeration values, named as follows:
+   * 1. JSON: Existing logic. Decodes bytes into character strings by using UTF-8 and parses them as JSON.
+   * 2. Text: Decodes bytes into character strings by using UTF-8 and directly places them into the payload.
+   * 3. Binary: Encodes bytes into character strings by using Base64 encoding and places them into the payload.
    * 
    * @example
    * Text
@@ -8185,7 +8224,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceMQTTParameters extends
   bodyDataType?: string;
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the instance.
    * 
    * @example
    * i-2ze06wqdwk0uq14k****
@@ -8209,7 +8248,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceMQTTParameters extends
   regionId?: string;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    * 
    * @example
    * sg-bp1iv19sp1msc7zot4****
@@ -8217,7 +8256,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceMQTTParameters extends
   securityGroupId?: string;
   /**
    * @remarks
-   * The topic name.
+   * The name of the topic.
    * 
    * @example
    * TOPIC-cainiao-pcs-wms-instock-noPrealertPrintLabel
@@ -8225,7 +8264,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceMQTTParameters extends
   topic?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-bp179l3llg3jjxwrq72****
@@ -8277,7 +8316,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceMQTTParameters extends
 export class GetEventStreamingResponseBodyDataSourceSourceOSSParameters extends $dara.Model {
   /**
    * @remarks
-   * The name of the OSS bucket.
+   * The name of the Object Storage Service bucket.
    * 
    * @example
    * bucket_abc
@@ -8285,19 +8324,16 @@ export class GetEventStreamingResponseBodyDataSourceSourceOSSParameters extends 
   bucketName?: string;
   /**
    * @remarks
-   * The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. The default value is the line break 
-   * .
+   * The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. By default, the newline character 
+   *  is used as the delimiter.
    * 
    * @example
-   * \\n
+   * \n
    */
   delimiter?: string;
   /**
    * @remarks
-   * The whitelist of file extensions.
-   * 
-   * @example
-   * [\\"txt\\", \\"md\\"]
+   * The whitelist of file name extensions.
    */
   fileExtensions?: string[];
   /**
@@ -8311,8 +8347,8 @@ export class GetEventStreamingResponseBodyDataSourceSourceOSSParameters extends 
   /**
    * @remarks
    * The data loading mode. Valid values:
-   * - single: Single document loading.
-   * - element: Chunk loading.
+   * - single: loads a single document.
+   * - element: loads data in chunks.
    * Default value: single.
    * 
    * @example
@@ -8329,7 +8365,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceOSSParameters extends 
   prefix?: string;
   /**
    * @remarks
-   * The name of the role that grants authorization to the event bus EventBridge to read OSS files. The role must have at least read-only permissions on OSS.
+   * The name of the role used to grant the event bus EventBridge the authorization to read Object Storage Service files. The role must have at least read-only permissions on Object Storage Service.
    * 
    * @example
    * eventbridge_oss_role
@@ -8403,7 +8439,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceOpenSourceRabbitMQPara
    * @remarks
    * The network type. Valid values:
    * - PublicNetwork: Internet.
-   * - PrivateNetwork: VPC.
+   * - PrivateNetwork: virtual private cloud.
    * 
    * @example
    * PrivateNetwork
@@ -8427,7 +8463,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceOpenSourceRabbitMQPara
   queueName?: string;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    * 
    * @example
    * sg-2ze65razphjfz3******
@@ -8443,7 +8479,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceOpenSourceRabbitMQPara
   username?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-uf65zhil5oukof5******
@@ -8589,7 +8625,7 @@ export class GetEventStreamingResponseBodyDataSourceSourcePrometheusParameters e
 export class GetEventStreamingResponseBodyDataSourceSourceRabbitMQParameters extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the ApsaraMQ for RabbitMQ instance.
+   * The instance ID of the ApsaraMQ for RabbitMQ.
    * 
    * @example
    * i-f8z9a9mcgwri1c1i****
@@ -8739,7 +8775,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters ext
   filterSql?: string;
   /**
    * @remarks
-   * The message filtering type.
+   * The message filter type.
    * 
    * @example
    * Tag
@@ -8747,7 +8783,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters ext
   filterType?: string;
   /**
    * @remarks
-   * The group ID of the ApsaraMQ for RocketMQ instance.
+   * The group ID of the ApsaraMQ for RocketMQ.
    * 
    * @example
    * GID_group1
@@ -8763,7 +8799,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters ext
   instanceEndpoint?: string;
   /**
    * @remarks
-   * The instance ID of the ApsaraMQ for RocketMQ instance.
+   * The instance ID of the ApsaraMQ for RocketMQ.
    * 
    * @example
    * i-f8zbher64dlm58pl****
@@ -8843,9 +8879,9 @@ export class GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters ext
   /**
    * @remarks
    * The consumption offset of the message. Valid values:
-   * - CONSUME_FROM_LAST_OFFSET: Starts consumption from the latest offset.
-   * - CONSUME_FROM_FIRST_OFFSET: Starts consumption from the earliest offset.
-   * - CONSUME_FROM_TIMESTAMP: Starts consumption from the offset at a specified point in time.
+   * - CONSUME_FROM_LAST_OFFSET: Consumes messages from the latest offset.
+   * - CONSUME_FROM_FIRST_OFFSET: Consumes messages from the earliest offset.
+   * - CONSUME_FROM_TIMESTAMP: Consumes messages from the offset at a specified point in time.
    * 
    * @example
    * CONSUMEFROMLASTOFFSET
@@ -8853,7 +8889,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters ext
   offset?: string;
   /**
    * @remarks
-   * The region ID of ApsaraMQ for RocketMQ.
+   * The region ID of the ApsaraMQ for RocketMQ.
    * 
    * @example
    * cn-hangzhou
@@ -8861,7 +8897,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters ext
   regionId?: string;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    * 
    * @example
    * sg-m5edtu24f12345****
@@ -8893,7 +8929,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters ext
   topic?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-m5ev8asdc6h12345****
@@ -8975,7 +9011,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters ext
 export class GetEventStreamingResponseBodyDataSourceSourceSLSParameters extends $dara.Model {
   /**
    * @remarks
-   * The start consumption checkpoint. You can select the earliest or latest checkpoint, which corresponds to begin or end. You can also specify a time to start consumption in seconds.
+   * The initial consumption checkpoint. You can set this parameter to begin to consume from the earliest checkpoint, end to consume from the latest checkpoint, or a specific timestamp in seconds to consume from the specified time.
    * 
    * @example
    * begin
@@ -9007,7 +9043,7 @@ export class GetEventStreamingResponseBodyDataSourceSourceSLSParameters extends 
   project?: string;
   /**
    * @remarks
-   * The name of the role. When granting authorization to EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and for the trusted service, you must select event bus.
+   * The name of the role. When you grant the event bus EventBridge the authorization to use this role to read Simple Log Service logs, the following conditions must be met: when you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.
    * 
    * @example
    * testRole
@@ -9055,22 +9091,30 @@ export class GetEventStreamingResponseBodyDataSource extends $dara.Model {
   sourceApacheRocketMQCheckpointParameters?: GetEventStreamingResponseBodyDataSourceSourceApacheRocketMQCheckpointParameters;
   /**
    * @remarks
-   * The custom Apache Kafka connector event source parameters.
+   * The custom Apache Kafka connector event source.
    */
   sourceCustomizedKafkaConnectorParameters?: GetEventStreamingResponseBodyDataSourceSourceCustomizedKafkaConnectorParameters;
   /**
    * @remarks
-   * The custom Kafka event source parameters.
+   * The custom Kafka event source.
    */
   sourceCustomizedKafkaParameters?: GetEventStreamingResponseBodyDataSourceSourceCustomizedKafkaParameters;
   /**
    * @remarks
-   * The source DTS parameters.
+   * The DTS event source.
    */
   sourceDTSParameters?: GetEventStreamingResponseBodyDataSourceSourceDTSParameters;
   /**
    * @remarks
-   * The source event bus parameters.
+   * The configuration parameters when the event stream source is a DingTalk knowledge base. This parameter is required only when the Source type is DingTalk knowledge base.
+   * 
+   * @example
+   * {"AppKey":"dingxxxxxxxxxxxx","WorkspaceName":"产品文档中心","LoadMode":"single"}
+   */
+  sourceDingTalkDocsParameters?: SourceDingTalkDocsParameters;
+  /**
+   * @remarks
+   * The event bus event source.
    */
   sourceEventBusParameters?: GetEventStreamingResponseBodyDataSourceSourceEventBusParameters;
   /**
@@ -9100,17 +9144,17 @@ export class GetEventStreamingResponseBodyDataSource extends $dara.Model {
   sourceMQTTParameters?: GetEventStreamingResponseBodyDataSourceSourceMQTTParameters;
   /**
    * @remarks
-   * The source MySQL parameters.
+   * The MySQL event source.
    */
   sourceMySQLParameters?: SourceMySQLParameters;
   /**
    * @remarks
-   * The source OSS event source parameters.
+   * The Object Storage Service event source.
    */
   sourceOSSParameters?: GetEventStreamingResponseBodyDataSourceSourceOSSParameters;
   /**
    * @remarks
-   * The source open-source RabbitMQ parameters.
+   * The open-source RabbitMQ event source.
    */
   sourceOpenSourceRabbitMQParameters?: GetEventStreamingResponseBodyDataSourceSourceOpenSourceRabbitMQParameters;
   /**
@@ -9120,7 +9164,7 @@ export class GetEventStreamingResponseBodyDataSource extends $dara.Model {
   sourcePostgreSQLParameters?: SourcePostgreSQLParameters;
   /**
    * @remarks
-   * The source Prometheus event source parameters.
+   * The Prometheus event source.
    */
   sourcePrometheusParameters?: GetEventStreamingResponseBodyDataSourceSourcePrometheusParameters;
   /**
@@ -9150,7 +9194,7 @@ export class GetEventStreamingResponseBodyDataSource extends $dara.Model {
   sourceRocketMQParameters?: GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters;
   /**
    * @remarks
-   * The source Simple Log Service (SLS) parameters.
+   * The Simple Log Service event source.
    */
   sourceSLSParameters?: GetEventStreamingResponseBodyDataSourceSourceSLSParameters;
   static names(): { [key: string]: string } {
@@ -9160,6 +9204,7 @@ export class GetEventStreamingResponseBodyDataSource extends $dara.Model {
       sourceCustomizedKafkaConnectorParameters: 'SourceCustomizedKafkaConnectorParameters',
       sourceCustomizedKafkaParameters: 'SourceCustomizedKafkaParameters',
       sourceDTSParameters: 'SourceDTSParameters',
+      sourceDingTalkDocsParameters: 'SourceDingTalkDocsParameters',
       sourceEventBusParameters: 'SourceEventBusParameters',
       sourceFeiShuDocsParameters: 'SourceFeiShuDocsParameters',
       sourceJDBCParameters: 'SourceJDBCParameters',
@@ -9187,6 +9232,7 @@ export class GetEventStreamingResponseBodyDataSource extends $dara.Model {
       sourceCustomizedKafkaConnectorParameters: GetEventStreamingResponseBodyDataSourceSourceCustomizedKafkaConnectorParameters,
       sourceCustomizedKafkaParameters: GetEventStreamingResponseBodyDataSourceSourceCustomizedKafkaParameters,
       sourceDTSParameters: GetEventStreamingResponseBodyDataSourceSourceDTSParameters,
+      sourceDingTalkDocsParameters: SourceDingTalkDocsParameters,
       sourceEventBusParameters: GetEventStreamingResponseBodyDataSourceSourceEventBusParameters,
       sourceFeiShuDocsParameters: SourceFeiShuDocsParameters,
       sourceJDBCParameters: SourceJDBCParameters,
@@ -9222,6 +9268,9 @@ export class GetEventStreamingResponseBodyDataSource extends $dara.Model {
     }
     if(this.sourceDTSParameters && typeof (this.sourceDTSParameters as any).validate === 'function') {
       (this.sourceDTSParameters as any).validate();
+    }
+    if(this.sourceDingTalkDocsParameters && typeof (this.sourceDingTalkDocsParameters as any).validate === 'function') {
+      (this.sourceDingTalkDocsParameters as any).validate();
     }
     if(this.sourceEventBusParameters && typeof (this.sourceEventBusParameters as any).validate === 'function') {
       (this.sourceEventBusParameters as any).validate();
@@ -9456,7 +9505,7 @@ export class GetEventStreamingResponseBodyData extends $dara.Model {
   eventStreamingName?: string;
   /**
    * @remarks
-   * The event filtering rules. If you do not specify this parameter, all events are matched.
+   * The event filtering rule. If you do not specify this parameter, all events are matched.
    * 
    * @example
    * {
@@ -9480,7 +9529,7 @@ export class GetEventStreamingResponseBodyData extends $dara.Model {
   filterPattern?: string;
   /**
    * @remarks
-   * The common JSON configurations for the event provider. This parameter and Source are mutually exclusive.
+   * The common JSON Configurations for the event provider. Specify either this parameter or Source.
    * 
    * @example
    * {"key":"value"}
@@ -9488,7 +9537,7 @@ export class GetEventStreamingResponseBodyData extends $dara.Model {
   metadata?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmxazb4ph6aiy****
@@ -9511,7 +9560,7 @@ export class GetEventStreamingResponseBodyData extends $dara.Model {
   source?: GetEventStreamingResponseBodyDataSource;
   /**
    * @remarks
-   * The status of the retrieved event stream.
+   * The status of the event stream.
    * 
    * @example
    * RUNNING
@@ -9519,7 +9568,7 @@ export class GetEventStreamingResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The transform configurations.
+   * The configurations for transforms.
    */
   transforms?: GetEventStreamingResponseBodyDataTransforms[];
   static names(): { [key: string]: string } {
@@ -9581,7 +9630,7 @@ export class GetEventStreamingResponseBodyData extends $dara.Model {
 export class GetEventStreamingResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of Success indicates success. Any other value indicates an error code. For more information, see Error codes.
+   * The API return code. A value of Success indicates that the call is successful. Other values indicate error codes. For more information, see Error codes.
    * 
    * @example
    * Success
@@ -9610,7 +9659,7 @@ export class GetEventStreamingResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. A value of true indicates success.
+   * Indicates whether the operation is successful.
    * 
    * @example
    * true

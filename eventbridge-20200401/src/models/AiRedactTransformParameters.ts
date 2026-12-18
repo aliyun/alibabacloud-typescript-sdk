@@ -6,7 +6,7 @@ import { AiTransformField } from "./AiTransformField";
 export class AiRedactTransformParameters extends $dara.Model {
   /**
    * @remarks
-   * The entity types to identify and mask in the text, such as phone numbers, ID card numbers, and email addresses.
+   * The entity types to identify and mask from the text, such as phone numbers, ID card numbers, and email addresses.
    * 
    * @example
    * ["PHONE","ID_CARD","EMAIL"]
@@ -19,10 +19,10 @@ export class AiRedactTransformParameters extends $dara.Model {
   inputField?: AiTransformField;
   /**
    * @remarks
-   * The mask character used in mask mode. Default value: *.
+   * The mask character in mask mode. Default value: *.
    * 
    * @example
-   * *
+   * #
    */
   maskChar?: string;
   /**
@@ -35,7 +35,7 @@ export class AiRedactTransformParameters extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The field name appended to the CloudEvent for output. Default value: transform0.
+   * The name of the output field attached to the CloudEvent. Default value: transform0.
    * 
    * @example
    * redact_result

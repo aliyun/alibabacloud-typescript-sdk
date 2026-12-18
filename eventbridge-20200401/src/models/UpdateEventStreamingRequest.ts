@@ -12,6 +12,7 @@ import { AiSummarizeTransformParameters } from "./AiSummarizeTransformParameters
 import { AiTranslateTransformParameters } from "./AiTranslateTransformParameters";
 import { BaiLianAgentTransformParameters } from "./BaiLianAgentTransformParameters";
 import { DashScopeTransformParameters } from "./DashScopeTransformParameters";
+import { SourceDingTalkDocsParameters } from "./SourceDingTalkDocsParameters";
 import { SourceFeiShuDocsParameters } from "./SourceFeiShuDocsParameters";
 import { SourceJDBCParameters } from "./SourceJdbcparameters";
 import { SourceMySQLParameters } from "./SourceMySqlparameters";
@@ -19,12 +20,14 @@ import { SourcePostgreSQLParameters } from "./SourcePostgreSqlparameters";
 import { SourceRabbitMQMetaParameters } from "./SourceRabbitMqmetaParameters";
 import { SourceRabbitMQMsgSyncParameters } from "./SourceRabbitMqmsgSyncParameters";
 import { SinkAgentCoreKnowledgeBaseParameters } from "./SinkAgentCoreKnowledgeBaseParameters";
+import { SinkAgentMQKnowledgeBaseParameters } from "./SinkAgentMqknowledgeBaseParameters";
 import { SinkAgentRunParameters } from "./SinkAgentRunParameters";
 import { SinkApiDestinationParameters } from "./SinkApiDestinationParameters";
 import { SinkBaiLianParameters } from "./SinkBaiLianParameters";
 import { SinkDataWorksTriggerParameters } from "./SinkDataWorksTriggerParameters";
 import { SinkHttpsParameters } from "./SinkHttpsParameters";
 import { SinkKnowledgeBaseParameters } from "./SinkKnowledgeBaseParameters";
+import { SinkLingqueKnowledgeBaseParameters } from "./SinkLingqueKnowledgeBaseParameters";
 import { SinkMQTTParameters } from "./SinkMqttparameters";
 import { SinkOSSParameters } from "./SinkOssparameters";
 import { SinkRabbitMQMetaParameters } from "./SinkRabbitMqmetaParameters";
@@ -34,7 +37,7 @@ import { SinkRabbitMQMsgSyncParameters } from "./SinkRabbitMqmsgSyncParameters";
 export class UpdateEventStreamingRequestRunOptionsBatchWindow extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
+   * The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches the threshold.
    * 
    * @example
    * 100
@@ -42,7 +45,7 @@ export class UpdateEventStreamingRequestRunOptionsBatchWindow extends $dara.Mode
   countBasedWindow?: number;
   /**
    * @remarks
-   * The maximum time window in seconds for batching events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
+   * The maximum time window in seconds for holding events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches the threshold.
    * 
    * @example
    * 10
@@ -142,7 +145,7 @@ export class UpdateEventStreamingRequestRunOptionsDeadLetterQueue extends $dara.
   network?: string;
   /**
    * @remarks
-   * The ID of the security group for the dead-letter queue instance.
+   * The ID of the security group to which the instance of the dead-letter queue belongs.
    * 
    * @example
    * sg-2vcgdxz7o1n9zapp****
@@ -246,7 +249,7 @@ export class UpdateEventStreamingRequestRunOptionsRetryStrategy extends $dara.Mo
 export class UpdateEventStreamingRequestRunOptions extends $dara.Model {
   /**
    * @remarks
-   * The batching window.
+   * The batch window.
    */
   batchWindow?: UpdateEventStreamingRequestRunOptionsBatchWindow;
   /**
@@ -261,7 +264,7 @@ export class UpdateEventStreamingRequestRunOptions extends $dara.Model {
   deadLetterQueue?: UpdateEventStreamingRequestRunOptionsDeadLetterQueue;
   /**
    * @remarks
-   * The error tolerance policy. Valid values: NONE (no error tolerance) and ALL (tolerates all errors).
+   * The error tolerance policy. Valid values: NONE (does not tolerate errors) and ALL (tolerates all errors).
    * 
    * @example
    * ALL
@@ -269,7 +272,7 @@ export class UpdateEventStreamingRequestRunOptions extends $dara.Model {
   errorsTolerance?: string;
   /**
    * @remarks
-   * The maximum number of concurrent tasks.
+   * The concurrency.
    * 
    * @example
    * 2
@@ -282,7 +285,7 @@ export class UpdateEventStreamingRequestRunOptions extends $dara.Model {
   retryStrategy?: UpdateEventStreamingRequestRunOptionsRetryStrategy;
   /**
    * @remarks
-   * The throttling limit.
+   * The throttling value.
    * 
    * @example
    * 100
@@ -338,7 +341,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParametersDynamicTopi
    * @remarks
    * The transformation type. Valid values:
    * - CONSTANT: a fixed value.
-   * - JSONPATH: extracted from the upstream message based on the path.
+   * - JSONPATH: extracted from the upstream based on the path.
    * 
    * @example
    * CONSTANT
@@ -588,7 +591,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSecurityGro
 export class UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSslKeystoreKey extends $dara.Model {
   /**
    * @remarks
-   * [Required] The KMS resource ARN for storing the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \\"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\\". To obtain the ARN, view the ARN information of the corresponding key in the KMS console.
+   * [Required] The ARN of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: \"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\". How to obtain: View the ARN information of the corresponding key in the KMS console.
    * 
    * @example
    * "KmsArn"
@@ -596,7 +599,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSslKeystore
   kmsArn?: string;
   /**
    * @remarks
-   * [KMS KV mode] The key name in the KMS secret. When the KMS secret is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \\"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\\", enter \\"ssl_keystore_key\\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
+   * [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\", enter \"ssl_keystore_key\". If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
    * 
    * @example
    * "KmsSecretValueKey"
@@ -644,7 +647,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParametersVSwitchIds 
   template?: string;
   /**
    * @remarks
-   * The vSwitch IDs of the Kafka event source.
+   * The vSwitch IDs of the Kafka source.
    * 
    * @example
    * vbr-8vb835n3zf9shwl****mp
@@ -781,7 +784,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParameters extends $d
    * The Kafka write acknowledgment mode. Valid values:
    * - acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.
    * - acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.
-   * - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.
+   * - acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.
    * 
    * @example
    * all
@@ -789,7 +792,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParameters extends $d
   acks?: string;
   /**
    * @remarks
-   * The initial endpoints of the Kafka cluster.
+   * The initial endpoint of the Kafka cluster.
    * 
    * @example
    * "Bootstraps"
@@ -835,7 +838,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParameters extends $d
   saslMechanism?: string;
   /**
    * @remarks
-   * The Kafka SASL authentication password.
+   * The password for Kafka SASL authentication.
    * 
    * @example
    * yourPassword
@@ -843,7 +846,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParameters extends $d
   saslPassword?: string;
   /**
    * @remarks
-   * The Kafka SASL authentication username.
+   * The username for Kafka SASL authentication.
    * 
    * @example
    * "SaslUser"
@@ -867,7 +870,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParameters extends $d
   securityProtocol?: string;
   /**
    * @remarks
-   * [Required for encrypted private keys] The Kafka client private key password. This parameter is required when the client private key is encrypted (the PEM file contains the \\"Proc-Type: 4,ENCRYPTED\\" or \\"ENCRYPTED\\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.
+   * [Required for encrypted private keys] The Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the \"Proc-Type: 4,ENCRYPTED\" or \"ENCRYPTED\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.
    * 
    * @example
    * yourPassword
@@ -875,7 +878,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParameters extends $d
   sslKeyPassword?: string;
   /**
    * @remarks
-   * [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication is enabled on the Kafka server (ssl.client.auth=required). Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\" before concatenation and Base64 encoding.
+   * [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file content starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\", and encode the concatenated content in Base64.
    * 
    * @example
    * "SslKeystoreCertificateChain"
@@ -883,12 +886,12 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParameters extends $d
   sslKeystoreCertificateChain?: string;
   /**
    * @remarks
-   * [Required for mutual authentication] The SSL private key configuration object. When mutual SSL authentication is enabled on the Kafka server, the client private key must be provided. The key only supports the KMS mode: specify the Key Management Service resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory to ensure higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
+   * [Required for bidirectional authentication] The SSL private key configuration object. You must provide the client private key when bidirectional SSL authentication is enabled on the Kafka server. The key only supports the KMS pattern. Specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory to ensure higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
    */
   sslKeystoreKey?: UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSslKeystoreKey;
   /**
    * @remarks
-   * [Required for SSL] The Kafka server trust certificate. It is used to verify the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: Base64-encoded PEM format, typically containing the Kafka server CA certificate or the server certificate itself. Example: Base64-encode the PEM file content of the CA certificate (ensure it starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\"). If Kafka uses a self-signed certificate, provide the CA certificate that issued it.
+   * [Required for SSL scenarios] The trust certificates for the Kafka server. They are used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, which typically includes the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the content of the CA certificate PEM file, ensuring that it starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\". If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.
    * 
    * @example
    * "SslTruststoreCertificates"
@@ -904,7 +907,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheKafkaParameters extends $d
   topic?: string;
   /**
    * @remarks
-   * The vSwitch IDs of the Kafka event source.
+   * The vSwitch IDs of the Kafka source.
    */
   vSwitchIds?: UpdateEventStreamingRequestSinkSinkApacheKafkaParametersVSwitchIds;
   /**
@@ -1122,7 +1125,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParamete
   template?: string;
   /**
    * @remarks
-   * The name of the topic in the RocketMQ instance.
+   * The name of the topic in the Apache RocketMQ instance.
    * 
    * @example
    * Mytopic
@@ -1174,7 +1177,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParamete
   instanceEndpoint?: string;
   /**
    * @remarks
-   * The password of the user.
+   * The password for the username.
    * 
    * @example
    * yourPassword
@@ -1191,6 +1194,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParamete
   /**
    * @remarks
    * The network type. Valid values:
+   * 
    * - PublicNetwork
    * - PrivateNetwork
    * 
@@ -1208,7 +1212,7 @@ export class UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParamete
   securityGroupId?: string;
   /**
    * @remarks
-   * The topic of the RocketMQ instance.
+   * The topic of the Apache RocketMQ instance.
    */
   topic?: UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParametersTopic;
   /**
@@ -1333,7 +1337,7 @@ export class UpdateEventStreamingRequestSinkSinkCustomizedKafkaConnectorParamete
   connectorPackageUrl?: string;
   /**
    * @remarks
-   * Parses the properties file in the current ZIP package.
+   * The properties file in the current ZIP package.
    */
   connectorParameters?: UpdateEventStreamingRequestSinkSinkCustomizedKafkaConnectorParametersConnectorParameters;
   /**
@@ -1385,7 +1389,7 @@ export class UpdateEventStreamingRequestSinkSinkCustomizedKafkaConnectorParamete
 export class UpdateEventStreamingRequestSinkSinkCustomizedKafkaParameters extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the MSMQ for Apache Kafka.
+   * The instance ID of MSMQ for Apache Kafka.
    * 
    * @example
    * 90be1f96-4229-4535-bb76-34b4f6fb2b71
@@ -1531,7 +1535,7 @@ export class UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSc
   template?: string;
   /**
    * @remarks
-   * The value of the property.
+   * The property value.
    * 
    * @example
    * $.data.content
@@ -1575,7 +1579,7 @@ export class UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSc
   type?: UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaParametersType;
   /**
    * @remarks
-   * The value of the property.
+   * The property value.
    */
   value?: UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaParametersValue;
   static names(): { [key: string]: string } {
@@ -1633,10 +1637,7 @@ export class UpdateEventStreamingRequestSinkSinkDashVectorParametersPartition ex
   template?: string;
   /**
    * @remarks
-   * - If Form is set to CONSTANT, this field specifies the constant value.
-   * - If Form is set to JSONPATH, this field specifies the content extracted by JSONPath.
-   * 
-   * > The Value field cannot exceed 10,240 characters.
+   * If Form is set to CONSTANT, this parameter specifies a constant value. If Form is set to JSONPATH, this parameter specifies the content extracted by using JSONPath. The Value field cannot exceed 10,240 characters.
    * 
    * @example
    * default
@@ -1688,8 +1689,7 @@ export class UpdateEventStreamingRequestSinkSinkDashVectorParametersPrimaryKeyId
   template?: string;
   /**
    * @remarks
-   * If Form is set to JSONPATH, this field specifies the content extracted by JSONPath. If Form is set to TEMPLATE, this field specifies the template variable.
-   * > The Value field cannot exceed 10,240 characters.
+   * If Form is set to JSONPATH, this parameter specifies the content extracted by using JSONPath. If Form is set to TEMPLATE, this parameter specifies the template variable. The Value field cannot exceed 10,240 characters.
    * 
    * @example
    * $.data.requestId
@@ -1739,9 +1739,7 @@ export class UpdateEventStreamingRequestSinkSinkDashVectorParametersVector exten
   template?: string;
   /**
    * @remarks
-   * The content extracted by JSONPath.
-   * 
-   * > The Value field cannot exceed 10,240 characters.
+   * The content extracted by using JSONPath. The Value field cannot exceed 10,240 characters.
    * 
    * @example
    * $.data.messageBody
@@ -1791,7 +1789,7 @@ export class UpdateEventStreamingRequestSinkSinkDashVectorParameters extends $da
   collection?: string;
   /**
    * @remarks
-   * The schema field definitions for the table entry when inserting data into DashVector. The transformed event content must be in JSON format.
+   * The schema field definitions for the table entries when inserting data into DashVector. The transformed event content must be in JSON format.
    */
   dashVectorSchemaParameters?: UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaParameters[];
   /**
@@ -1814,7 +1812,7 @@ export class UpdateEventStreamingRequestSinkSinkDashVectorParameters extends $da
   network?: string;
   /**
    * @remarks
-   * The type of DashVector database operation. Valid values:
+   * The DashVector database operation type. Valid values:
    * - Delete
    * - Upsert
    * 
@@ -1829,7 +1827,7 @@ export class UpdateEventStreamingRequestSinkSinkDashVectorParameters extends $da
   partition?: UpdateEventStreamingRequestSinkSinkDashVectorParametersPartition;
   /**
    * @remarks
-   * The primary key ID used when inserting or deleting a record. If this field is not specified, a random primary key ID is used.
+   * The primary key ID used when inserting or deleting a record. If you do not specify this field, a random primary key ID is used.
    */
   primaryKeyId?: UpdateEventStreamingRequestSinkSinkDashVectorParametersPrimaryKeyId;
   /**
@@ -2057,7 +2055,7 @@ export class UpdateEventStreamingRequestSinkSinkDataHubParametersProject extends
   template?: string;
   /**
    * @remarks
-   * The DataHub project name.
+   * The name of the DataHub project.
    * 
    * @example
    * demo-project
@@ -2157,7 +2155,7 @@ export class UpdateEventStreamingRequestSinkSinkDataHubParametersTopic extends $
   template?: string;
   /**
    * @remarks
-   * The DataHub topic name.
+   * The name of the DataHub topic.
    * 
    * @example
    * demo-topic
@@ -2258,6 +2256,7 @@ export class UpdateEventStreamingRequestSinkSinkDataHubParametersTopicType exten
   /**
    * @remarks
    * The topic type. Valid values:
+   * 
    * - TUPLE
    * - BLOB
    * 
@@ -2298,19 +2297,20 @@ export class UpdateEventStreamingRequestSinkSinkDataHubParameters extends $dara.
   body?: UpdateEventStreamingRequestSinkSinkDataHubParametersBody;
   /**
    * @remarks
-   * The key-value pairs of the custom log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
+   * The key-value pairs of custom logs. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
    */
   contentSchema?: UpdateEventStreamingRequestSinkSinkDataHubParametersContentSchema;
   /**
    * @remarks
-   * The data format. You can select the default value or specify a key-value format. Valid values:
+   * The data format. You can use the default format or configure specific key-value pairs. Valid values:
+   * 
    * - JSON
    * - KeyValue
    */
   contentType?: UpdateEventStreamingRequestSinkSinkDataHubParametersContentType;
   /**
    * @remarks
-   * The DataHub project name.
+   * The name of the DataHub project.
    */
   project?: UpdateEventStreamingRequestSinkSinkDataHubParametersProject;
   /**
@@ -2320,7 +2320,7 @@ export class UpdateEventStreamingRequestSinkSinkDataHubParameters extends $dara.
   roleName?: UpdateEventStreamingRequestSinkSinkDataHubParametersRoleName;
   /**
    * @remarks
-   * The DataHub topic name.
+   * The name of the DataHub topic.
    */
   topic?: UpdateEventStreamingRequestSinkSinkDataHubParametersTopic;
   /**
@@ -2331,6 +2331,7 @@ export class UpdateEventStreamingRequestSinkSinkDataHubParameters extends $dara.
   /**
    * @remarks
    * The topic type. Valid values:
+   * 
    * - TUPLE
    * - BLOB
    */
@@ -2413,7 +2414,7 @@ export class UpdateEventStreamingRequestSinkSinkDorisParametersBeHttpEndpoint ex
   template?: string;
   /**
    * @remarks
-   * The BE public HTTP endpoint.
+   * The BE public HTTP protocol endpoint.
    * 
    * @example
    * "BeHttpEndpoint"
@@ -2915,7 +2916,7 @@ export class UpdateEventStreamingRequestSinkSinkDorisParametersVSwitchIds extend
   template?: string;
   /**
    * @remarks
-   * The vSwitch IDs.
+   * The vSwitch.
    * 
    * @example
    * vbr-8vb835n3zf9shwl****mp
@@ -2999,7 +3000,7 @@ export class UpdateEventStreamingRequestSinkSinkDorisParametersVpcId extends $da
 export class UpdateEventStreamingRequestSinkSinkDorisParameters extends $dara.Model {
   /**
    * @remarks
-   * The BE public HTTP endpoint.
+   * The BE public HTTP protocol endpoint.
    */
   beHttpEndpoint?: UpdateEventStreamingRequestSinkSinkDorisParametersBeHttpEndpoint;
   /**
@@ -3049,7 +3050,7 @@ export class UpdateEventStreamingRequestSinkSinkDorisParameters extends $dara.Mo
   userName?: UpdateEventStreamingRequestSinkSinkDorisParametersUserName;
   /**
    * @remarks
-   * The vSwitch IDs.
+   * The vSwitch.
    */
   vSwitchIds?: UpdateEventStreamingRequestSinkSinkDorisParametersVSwitchIds;
   /**
@@ -3205,7 +3206,7 @@ export class UpdateEventStreamingRequestSinkSinkEventHouseParametersMappingRules
   columnType?: string;
   /**
    * @remarks
-   * The extraction rule for the column value.
+   * The extraction rule for column values.
    */
   columnValue?: UpdateEventStreamingRequestSinkSinkEventHouseParametersMappingRulesColumnValue;
   static names(): { [key: string]: string } {
@@ -3402,6 +3403,7 @@ export class UpdateEventStreamingRequestSinkSinkFcParametersDataFormat extends $
   /**
    * @remarks
    * The transformation format. Valid values:
+   * 
    * - ORIGINAL: Complete event.
    * - JSONPATH: Partial event.
    * - CONSTANT: Constant.
@@ -3657,7 +3659,7 @@ export class UpdateEventStreamingRequestSinkSinkFcParametersServiceName extends 
 export class UpdateEventStreamingRequestSinkSinkFcParameters extends $dara.Model {
   /**
    * @remarks
-   * The body sent to the function.
+   * The request body sent to the function.
    */
   body?: UpdateEventStreamingRequestSinkSinkFcParametersBody;
   /**
@@ -4028,7 +4030,7 @@ export class UpdateEventStreamingRequestSinkSinkKafkaParametersAcks extends $dar
    * The Kafka write acknowledgment mode. Valid values:
    * - acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.
    * - acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.
-   * - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.
+   * - acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.
    * 
    * @example
    * 1
@@ -4064,7 +4066,7 @@ export class UpdateEventStreamingRequestSinkSinkKafkaParametersDynamicTopic exte
    * @remarks
    * The transformation type. Valid values:
    * - CONSTANT: a fixed value.
-   * - JSONPATH: extracted from the upstream message based on the path.
+   * - JSONPATH: extracted from the upstream based on the path.
    * 
    * @example
    * CONSTANT
@@ -4115,6 +4117,7 @@ export class UpdateEventStreamingRequestSinkSinkKafkaParametersHeaders extends $
   /**
    * @remarks
    * The transformation format. Valid values:
+   * 
    * - ORIGINAL: Complete event.
    * - JSONPATH: Partial event.
    * - CONSTANT: Constant.
@@ -4236,7 +4239,7 @@ export class UpdateEventStreamingRequestSinkSinkKafkaParametersKey extends $dara
   template?: string;
   /**
    * @remarks
-   * The message identifier.
+   * The identifier of the message.
    * 
    * @example
    * key
@@ -4375,7 +4378,7 @@ export class UpdateEventStreamingRequestSinkSinkKafkaParameters extends $dara.Mo
    * The Kafka write acknowledgment mode. Valid values:
    * - acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.
    * - acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.
-   * - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.
+   * - acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.
    */
   acks?: UpdateEventStreamingRequestSinkSinkKafkaParametersAcks;
   /**
@@ -4405,7 +4408,7 @@ export class UpdateEventStreamingRequestSinkSinkKafkaParameters extends $dara.Mo
   instanceId?: UpdateEventStreamingRequestSinkSinkKafkaParametersInstanceId;
   /**
    * @remarks
-   * The message identifier.
+   * The identifier of the message.
    */
   key?: UpdateEventStreamingRequestSinkSinkKafkaParametersKey;
   /**
@@ -4415,7 +4418,7 @@ export class UpdateEventStreamingRequestSinkSinkKafkaParameters extends $dara.Mo
   topic?: UpdateEventStreamingRequestSinkSinkKafkaParametersTopic;
   /**
    * @remarks
-   * The message body.
+   * The content of the message body.
    */
   value?: UpdateEventStreamingRequestSinkSinkKafkaParametersValue;
   static names(): { [key: string]: string } {
@@ -4595,7 +4598,7 @@ export class UpdateEventStreamingRequestSinkSinkMNSParametersQueueName extends $
   template?: string;
   /**
    * @remarks
-   * The name of the queue in Simple Message Queue (formerly MNS).
+   * The name of the Simple Message Queue (formerly MNS) queue.
    * 
    * @example
    * MyQueue
@@ -4639,7 +4642,7 @@ export class UpdateEventStreamingRequestSinkSinkMNSParameters extends $dara.Mode
   isBase64Encode?: UpdateEventStreamingRequestSinkSinkMNSParametersIsBase64Encode;
   /**
    * @remarks
-   * The target service type is Simple Message Queue (formerly MNS).
+   * The target service type, which is Simple Message Queue (formerly MNS).
    */
   queueName?: UpdateEventStreamingRequestSinkSinkMNSParametersQueueName;
   static names(): { [key: string]: string } {
@@ -4795,7 +4798,7 @@ export class UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParametersProp
   template?: string;
   /**
    * @remarks
-   * The content of the property.
+   * The property content.
    * 
    * @example
    * {"env": "prod"}
@@ -4880,8 +4883,9 @@ export class UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters ext
   /**
    * @remarks
    * The authentication type. Valid values:
+   * 
    * - ACL
-   * - None
+   * - No configuration required
    * 
    * @example
    * ACL
@@ -4889,7 +4893,7 @@ export class UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters ext
   authType?: string;
   /**
    * @remarks
-   * The message body.
+   * The content of the message body.
    */
   body?: UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParametersBody;
   /**
@@ -4916,6 +4920,7 @@ export class UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters ext
   /**
    * @remarks
    * The network type. Valid values:
+   * 
    * - PrivateNetwork
    * - PublicNetwork
    * 
@@ -4946,7 +4951,7 @@ export class UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters ext
   queueName?: string;
   /**
    * @remarks
-   * The message routing key.
+   * The routing key of the message.
    */
   routingKey?: UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParametersRoutingKey;
   /**
@@ -4959,9 +4964,11 @@ export class UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters ext
   securityGroupId?: string;
   /**
    * @remarks
-   * The target type for message delivery. Valid values:
-   * - **Exchange**: Messages are routed through an exchange.
-   * - **Queue**: Messages are delivered directly to a specified queue.
+   * The target type for message delivery.
+   * 
+   * - **Exchange**: Routes messages through an exchange.
+   * 
+   * - **Queue**: Delivers messages directly to a specified queue.
    * 
    * @example
    * Exchange
@@ -5166,9 +5173,9 @@ export class UpdateEventStreamingRequestSinkSinkPrometheusParametersHeaderParame
   /**
    * @remarks
    * The transformation format. Valid values:
-   * - JSONPATH: The JSONPath format.
-   * - CONSTANT: The constant format.
-   * - TEMPLATE: The template format.
+   * - JSONPATH: JSONPath.
+   * - CONSTANT: constant.
+   * - TEMPLATE: template.
    * 
    * @example
    * TEMPLATE
@@ -5176,7 +5183,7 @@ export class UpdateEventStreamingRequestSinkSinkPrometheusParametersHeaderParame
   form?: string;
   /**
    * @remarks
-   * The HTTP request header template style. This parameter is required when Form is set to TEMPLATE. The transformed event content must be in JSON format.
+   * The HTTP request header template style. Specify this parameter when Form is set to TEMPLATE. The transformed event content must be in JSON format.
    * 
    * @example
    * {
@@ -5186,10 +5193,9 @@ export class UpdateEventStreamingRequestSinkSinkPrometheusParametersHeaderParame
   template?: string;
   /**
    * @remarks
-   * The value.
-   * - If Form is CONSTANT: the constant value.
-   * - If Form is JSONPATH: the content extracted by JSONPath.
-   * - If Form is TEMPLATE: the template variable.
+   * - If Form is set to CONSTANT: the constant value.
+   * - If Form is set to JSONPATH: the content extracted by using JSONPath.
+   * - If Form is set to TEMPLATE: the template variable.
    * 
    * Note: The Value field cannot exceed 10,240 characters.
    * 
@@ -5347,6 +5353,306 @@ export class UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGrou
    * 
    * @example
    * sg-mw43*****
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      form: 'Form',
+      template: 'Template',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      form: 'string',
+      template: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId extends $dara.Model {
+  /**
+   * @remarks
+   * The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+   * 
+   * @example
+   * CONSTANT
+   */
+  form?: string;
+  /**
+   * @remarks
+   * The template content. Specify this parameter when Form is set to TEMPLATE.
+   * 
+   * @example
+   * ${tlsCaCertId}
+   */
+  template?: string;
+  /**
+   * @remarks
+   * The parameter value. Specify the ID of the CA certificate in CAS.
+   * 
+   * @example
+   * 1234567-cn-hangzhou
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      form: 'Form',
+      template: 'Template',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      form: 'string',
+      template: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId extends $dara.Model {
+  /**
+   * @remarks
+   * The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+   * 
+   * @example
+   * CONSTANT
+   */
+  form?: string;
+  /**
+   * @remarks
+   * The template content. Specify this parameter when Form is set to TEMPLATE.
+   * 
+   * @example
+   * ${tlsClientCertId}
+   */
+  template?: string;
+  /**
+   * @remarks
+   * The parameter value. Enter the ID of the client certificate in Certificate Management Service (CAS).
+   * 
+   * @example
+   * 7654321-cn-hangzhou
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      form: 'Form',
+      template: 'Template',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      form: 'string',
+      template: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled extends $dara.Model {
+  /**
+   * @remarks
+   * The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+   * 
+   * @example
+   * CONSTANT
+   */
+  form?: string;
+  /**
+   * @remarks
+   * The template content. Specify this parameter when Form is set to TEMPLATE.
+   * 
+   * @example
+   * ${tlsEnabled}
+   */
+  template?: string;
+  /**
+   * @remarks
+   * The parameter value. Specify whether to enable TLS. Valid values: true and false.
+   * 
+   * @example
+   * true
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      form: 'Form',
+      template: 'Template',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      form: 'string',
+      template: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols extends $dara.Model {
+  /**
+   * @remarks
+   * The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+   * 
+   * @example
+   * CONSTANT
+   */
+  form?: string;
+  /**
+   * @remarks
+   * The template content. Specify this parameter when Form is set to TEMPLATE.
+   * 
+   * @example
+   * ${tlsProtocols}
+   */
+  template?: string;
+  /**
+   * @remarks
+   * The parameter value. Enter the allowed TLS protocol versions and separate multiple versions with commas (,).
+   * 
+   * @example
+   * TLSv1.2,TLSv1.3
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      form: 'Form',
+      template: 'Template',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      form: 'string',
+      template: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName extends $dara.Model {
+  /**
+   * @remarks
+   * The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+   * 
+   * @example
+   * CONSTANT
+   */
+  form?: string;
+  /**
+   * @remarks
+   * The template content. Specify this parameter when Form is set to TEMPLATE.
+   * 
+   * @example
+   * ${tlsRoleName}
+   */
+  template?: string;
+  /**
+   * @remarks
+   * The parameter value. Enter the name of the RAM role.
+   * 
+   * @example
+   * AliyunEventBridgeAccessingCASRole
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      form: 'Form',
+      template: 'Template',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      form: 'string',
+      template: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname extends $dara.Model {
+  /**
+   * @remarks
+   * The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+   * 
+   * @example
+   * CONSTANT
+   */
+  form?: string;
+  /**
+   * @remarks
+   * The template content. Specify this parameter when Form is set to TEMPLATE.
+   * 
+   * @example
+   * ${tlsVerifyHostname}
+   */
+  template?: string;
+  /**
+   * @remarks
+   * The parameter value. Specify whether to verify the hostname in the server certificate. Valid values: true and false.
+   * 
+   * @example
+   * true
    */
   value?: string;
   static names(): { [key: string]: string } {
@@ -5604,6 +5910,54 @@ export class UpdateEventStreamingRequestSinkSinkPrometheusParameters extends $da
   securityGroupId?: UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId;
   /**
    * @remarks
+   * [Required when TLS is enabled] The ID of the trusted CA certificate, which is the ID of the CA certificate uploaded in Certificate Management Service (CAS). This ID is used to verify the validity of the Prometheus server certificate and prevent man-in-the-middle attacks.
+   * 
+   * @example
+   * {"Value":"1234567-cn-hangzhou","Form":"CONSTANT"}
+   */
+  tlsCaCertId?: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId;
+  /**
+   * @remarks
+   * [Required for two-way authentication] The ID of the client certificate, which is the ID of the client certificate uploaded in CAS. After you configure this parameter, two-way (mTLS) authentication is enabled, and the Prometheus server verifies the client identity.
+   * 
+   * @example
+   * {"Value":"7654321-cn-hangzhou","Form":"CONSTANT"}
+   */
+  tlsClientCertId?: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId;
+  /**
+   * @remarks
+   * Specifies whether to enable custom TLS configuration. Valid values: true (enable) and false (disable). After you enable this feature, you can configure one-way or two-way (mTLS) authentication by using TlsCaCertId and TlsClientCertId.
+   * 
+   * @example
+   * {"Value":"true","Form":"CONSTANT"}
+   */
+  tlsEnabled?: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled;
+  /**
+   * @remarks
+   * The allowed TLS TLS versions. Separate multiple versions with commas (,). If this parameter is not specified, the default TLS version of the server is used.
+   * 
+   * @example
+   * {"Value":"TLSv1.2,TLSv1.3","Form":"CONSTANT"}
+   */
+  tlsProtocols?: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols;
+  /**
+   * @remarks
+   * The name of the Resource Access Management (RAM) role that authorizes EventBridge to read certificate content in Certificate Management Service (CAS). You must create a role in the RAM console and set the trusted service to EventBridge.
+   * 
+   * @example
+   * {"Value":"AliyunEventBridgeAccessingCASRole","Form":"CONSTANT"}
+   */
+  tlsRoleName?: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName;
+  /**
+   * @remarks
+   * Specifies whether to verify the hostname in the server certificate. Valid values: true (verify) and false (do not verify). Default value: true.
+   * 
+   * @example
+   * {"Value":"true","Form":"CONSTANT"}
+   */
+  tlsVerifyHostname?: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname;
+  /**
+   * @remarks
    * The Prometheus Remote Write URL.
    */
   URL?: UpdateEventStreamingRequestSinkSinkPrometheusParametersURL;
@@ -5630,6 +5984,12 @@ export class UpdateEventStreamingRequestSinkSinkPrometheusParameters extends $da
       networkType: 'NetworkType',
       password: 'Password',
       securityGroupId: 'SecurityGroupId',
+      tlsCaCertId: 'TlsCaCertId',
+      tlsClientCertId: 'TlsClientCertId',
+      tlsEnabled: 'TlsEnabled',
+      tlsProtocols: 'TlsProtocols',
+      tlsRoleName: 'TlsRoleName',
+      tlsVerifyHostname: 'TlsVerifyHostname',
       URL: 'URL',
       username: 'Username',
       vSwitchId: 'VSwitchId',
@@ -5645,6 +6005,12 @@ export class UpdateEventStreamingRequestSinkSinkPrometheusParameters extends $da
       networkType: UpdateEventStreamingRequestSinkSinkPrometheusParametersNetworkType,
       password: UpdateEventStreamingRequestSinkSinkPrometheusParametersPassword,
       securityGroupId: UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId,
+      tlsCaCertId: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId,
+      tlsClientCertId: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId,
+      tlsEnabled: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled,
+      tlsProtocols: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols,
+      tlsRoleName: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName,
+      tlsVerifyHostname: UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname,
       URL: UpdateEventStreamingRequestSinkSinkPrometheusParametersURL,
       username: UpdateEventStreamingRequestSinkSinkPrometheusParametersUsername,
       vSwitchId: UpdateEventStreamingRequestSinkSinkPrometheusParametersVSwitchId,
@@ -5670,6 +6036,24 @@ export class UpdateEventStreamingRequestSinkSinkPrometheusParameters extends $da
     }
     if(this.securityGroupId && typeof (this.securityGroupId as any).validate === 'function') {
       (this.securityGroupId as any).validate();
+    }
+    if(this.tlsCaCertId && typeof (this.tlsCaCertId as any).validate === 'function') {
+      (this.tlsCaCertId as any).validate();
+    }
+    if(this.tlsClientCertId && typeof (this.tlsClientCertId as any).validate === 'function') {
+      (this.tlsClientCertId as any).validate();
+    }
+    if(this.tlsEnabled && typeof (this.tlsEnabled as any).validate === 'function') {
+      (this.tlsEnabled as any).validate();
+    }
+    if(this.tlsProtocols && typeof (this.tlsProtocols as any).validate === 'function') {
+      (this.tlsProtocols as any).validate();
+    }
+    if(this.tlsRoleName && typeof (this.tlsRoleName as any).validate === 'function') {
+      (this.tlsRoleName as any).validate();
+    }
+    if(this.tlsVerifyHostname && typeof (this.tlsVerifyHostname as any).validate === 'function') {
+      (this.tlsVerifyHostname as any).validate();
     }
     if(this.URL && typeof (this.URL as any).validate === 'function') {
       (this.URL as any).validate();
@@ -5762,7 +6146,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParametersExchange exten
   template?: string;
   /**
    * @remarks
-   * The name of the exchange in the ApsaraMQ for RabbitMQ instance.
+   * The name of the exchange for the MSMQ for RabbitMQ instance.
    * 
    * @example
    * a_exchange
@@ -5812,7 +6196,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParametersInstanceId ext
   template?: string;
   /**
    * @remarks
-   * The instance ID of the ApsaraMQ for RabbitMQ instance.
+   * The instance ID of the MSMQ for RabbitMQ instance.
    * 
    * @example
    * amqp-cn-2r42e73o****
@@ -5906,7 +6290,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParametersNetworkType ex
   form?: string;
   /**
    * @remarks
-   * The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+   * The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
    * 
    * @example
    * The value of ${key} is ${value}!
@@ -5914,7 +6298,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParametersNetworkType ex
   template?: string;
   /**
    * @remarks
-   * The network type used to connect to the target ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork, which indicates the Internet, and PrivateNetwork, which indicates a VPC.
+   * The network type used to connect to the target ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork, which indicates the Internet. PrivateNetwork, which indicates a VPC.
    * 
    * @example
    * PrivateNetwork
@@ -6016,7 +6400,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParametersQueueName exte
   template?: string;
   /**
    * @remarks
-   * The name of the queue in the instance.
+   * The name of the queue for the instance.
    * 
    * @example
    * MyQueue
@@ -6066,7 +6450,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParametersRoutingKey ext
   template?: string;
   /**
    * @remarks
-   * The routing rule for messages.
+   * The routing rule of the message.
    * 
    * @example
    * housekeeping
@@ -6108,7 +6492,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParametersSecurityGroupI
   form?: string;
   /**
    * @remarks
-   * The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+   * The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
    * 
    * @example
    * The value of ${key} is ${value}!
@@ -6210,7 +6594,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParametersVSwitchIds ext
   form?: string;
   /**
    * @remarks
-   * The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+   * The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
    * 
    * @example
    * The value of ${key} is ${value}!
@@ -6218,7 +6602,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParametersVSwitchIds ext
   template?: string;
   /**
    * @remarks
-   * The vSwitch IDs used to connect to the target ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas.
+   * The vSwitch IDs used to connect to the target ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas (,).
    * 
    * @example
    * vsw-bp1xxxxxxxxxxxx,vsw-bp1yyyyyyyyyyyy
@@ -6268,7 +6652,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParametersVirtualHostNam
   template?: string;
   /**
    * @remarks
-   * The name of the vhost in the ApsaraMQ for RabbitMQ instance.
+   * The name of the vhost for the MSMQ for RabbitMQ instance.
    * 
    * @example
    * rabbit-host
@@ -6310,7 +6694,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParametersVpcId extends 
   form?: string;
   /**
    * @remarks
-   * The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+   * The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
    * 
    * @example
    * The value of ${key} is ${value}!
@@ -6357,12 +6741,12 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParameters extends $dara
   body?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersBody;
   /**
    * @remarks
-   * Exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.
+   * The Exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.
    */
   exchange?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersExchange;
   /**
    * @remarks
-   * The target service type is ApsaraMQ for RabbitMQ.
+   * The target service type is MSMQ for RabbitMQ.
    */
   instanceId?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersInstanceId;
   /**
@@ -6372,7 +6756,7 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParameters extends $dara
   messageId?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersMessageId;
   /**
    * @remarks
-   * The network type configuration used to connect to the target ApsaraMQ for RabbitMQ instance. If you set this parameter to PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When you update an event stream and want to retain the original private network configuration, you must specify these network parameters together.
+   * The network type configuration used to connect to the target ApsaraMQ for RabbitMQ instance. When PrivateNetwork is used, VpcId, VSwitchIds, and SecurityGroupId must be configured at the same time. When updating an event stream, if you want to retain the original private network configuration, you must specify these network parameters at the same time.
    */
   networkType?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersNetworkType;
   /**
@@ -6382,17 +6766,17 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParameters extends $dara
   properties?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersProperties;
   /**
    * @remarks
-   * Queue mode. This parameter is required only when the TargetType parameter is set to Queue.
+   * The Queue mode. This parameter is required only when the TargetType parameter is set to Queue.
    */
   queueName?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersQueueName;
   /**
    * @remarks
-   * The routing rule for messages. This parameter is required only when the TargetType parameter is set to Exchange.
+   * The routing rule of the message. This parameter is required only when the TargetType parameter is set to Exchange.
    */
   routingKey?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersRoutingKey;
   /**
    * @remarks
-   * The security group configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.
+   * The security group configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.
    */
   securityGroupId?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersSecurityGroupId;
   /**
@@ -6402,17 +6786,17 @@ export class UpdateEventStreamingRequestSinkSinkRabbitMQParameters extends $dara
   targetType?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersTargetType;
   /**
    * @remarks
-   * The vSwitch configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.
+   * The vSwitch configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.
    */
   vSwitchIds?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersVSwitchIds;
   /**
    * @remarks
-   * The name of the vhost in the ApsaraMQ for RabbitMQ instance.
+   * The name of the vhost for the MSMQ for RabbitMQ instance.
    */
   virtualHostName?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersVirtualHostName;
   /**
    * @remarks
-   * The VPC configuration for the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.
+   * The VPC configuration of the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.
    */
   vpcId?: UpdateEventStreamingRequestSinkSinkRabbitMQParametersVpcId;
   static names(): { [key: string]: string } {
@@ -6618,7 +7002,7 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParametersTopi
   template?: string;
   /**
    * @remarks
-   * The name of the topic in the ApsaraMQ for RocketMQ instance.
+   * The name of the topic in the Message Queue for Apache RocketMQ instance.
    * 
    * @example
    * Mytopic
@@ -6671,8 +7055,9 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParameters ext
   /**
    * @remarks
    * The instance type. Valid values:
-   * - Cloud_4: ApsaraMQ for RocketMQ 4.0 instance.
-   * - Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.
+   * 
+   * - Cloud_4: Alibaba Cloud Message Queue for Apache RocketMQ 4.0 instance.
+   * - Cloud_5: Alibaba Cloud Message Queue for Apache RocketMQ 5.0 instance.
    * 
    * @example
    * Cloud_4
@@ -6680,7 +7065,7 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParameters ext
   instanceType?: string;
   /**
    * @remarks
-   * The topic of the ApsaraMQ for RocketMQ instance.
+   * The topic of the Message Queue for Apache RocketMQ instance.
    */
   topic?: UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParametersTopic;
   static names(): { [key: string]: string } {
@@ -6793,7 +7178,6 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQParametersDeliveryOrderT
   /**
    * @remarks
    * The delivery order type. Valid values:
-   * 
    * - **Orderly:** Orderly delivery.
    * - **Concurrently:** Concurrent delivery.
    * 
@@ -6895,7 +7279,7 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceId ext
   template?: string;
   /**
    * @remarks
-   * The instance ID of the Message Queue for RocketMQ.
+   * The instance ID of the ApsaraMQ for RocketMQ instance.
    * 
    * @example
    * MQ_INST_164901546557****_BAAN****
@@ -6997,9 +7381,9 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceType e
    * @remarks
    * The instance type. Valid values:
    * 
-   * - Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default).
-   * - Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.
-   * - SelfBuilt: Self-managed Apache RocketMQ cluster.
+   * - Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default)
+   * - Cloud_5: ApsaraMQ for RocketMQ 5.0 instance
+   * - SelfBuilt: Self-managed Apache RocketMQ cluster
    * 
    * @example
    * Cloud_4
@@ -7152,6 +7536,7 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQParametersNetwork extend
   /**
    * @remarks
    * The network type. Valid values:
+   * 
    * - PublicNetwork
    * - PrivateNetwork
    * 
@@ -7407,7 +7792,7 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQParametersTopic extends 
   template?: string;
   /**
    * @remarks
-   * The topic of the Message Queue for RocketMQ instance.
+   * The topic of the ApsaraMQ for RocketMQ instance.
    * 
    * @example
    * Mytopic
@@ -7546,7 +7931,7 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQParameters extends $dara
   body?: UpdateEventStreamingRequestSinkSinkRocketMQParametersBody;
   /**
    * @remarks
-   * The message delivery order type. This parameter is optional. Default value: Concurrent delivery.
+   * The delivery order type of messages. This parameter is optional. Default value: Concurrent delivery.
    */
   deliveryOrderType?: UpdateEventStreamingRequestSinkSinkRocketMQParametersDeliveryOrderType;
   /**
@@ -7556,7 +7941,7 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQParameters extends $dara
   instanceEndpoint?: UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceEndpoint;
   /**
    * @remarks
-   * The destination service type is Message Queue for RocketMQ.
+   * The target service type is ApsaraMQ for RocketMQ.
    */
   instanceId?: UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceId;
   /**
@@ -7582,6 +7967,7 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQParameters extends $dara
   /**
    * @remarks
    * The network type. Valid values:
+   * 
    * - PublicNetwork
    * - PrivateNetwork
    */
@@ -7599,7 +7985,7 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQParameters extends $dara
   /**
    * @remarks
    * The sharding key of the message.
-   * > When DeliveryOrderType is set to Orderly, this parameter specifies the event content transformation rule for the ShardingKey attribute when messages are written to the downstream service. When Source is set to RocketMQ, ShardingKey can be left empty. In this case, the message sharding key is generated by concatenating the upstream BrokerName and QueueId.
+   * > When DeliveryOrderType is set to Orderly, this parameter specifies the event content transformation rule for the ShardingKey attribute when writing messages downstream. When the source is RocketMQ, ShardingKey can be left empty. In this case, the message ShardingKey is generated by concatenating the upstream BrokerName and QueueId.
    */
   shardingKey?: UpdateEventStreamingRequestSinkSinkRocketMQParametersShardingKey;
   /**
@@ -7609,7 +7995,7 @@ export class UpdateEventStreamingRequestSinkSinkRocketMQParameters extends $dara
   tags?: UpdateEventStreamingRequestSinkSinkRocketMQParametersTags;
   /**
    * @remarks
-   * The topic of the Message Queue for RocketMQ instance.
+   * The topic of the ApsaraMQ for RocketMQ instance.
    */
   topic?: UpdateEventStreamingRequestSinkSinkRocketMQParametersTopic;
   /**
@@ -7842,7 +8228,7 @@ export class UpdateEventStreamingRequestSinkSinkSLSParametersContentType extends
   template?: string;
   /**
    * @remarks
-   * The Simple Log Service data format.
+   * The SLS data format.
    * 
    * @example
    * JSON
@@ -7892,7 +8278,7 @@ export class UpdateEventStreamingRequestSinkSinkSLSParametersLogStore extends $d
   template?: string;
   /**
    * @remarks
-   * The Simple Log Service Logstore.
+   * The Simple Log Service (SLS) Logstore.
    * 
    * @example
    * test-logstore
@@ -7942,7 +8328,7 @@ export class UpdateEventStreamingRequestSinkSinkSLSParametersProject extends $da
   template?: string;
   /**
    * @remarks
-   * The Simple Log Service project.
+   * The Simple Log Service (SLS) project.
    * 
    * @example
    * test-project
@@ -7992,7 +8378,7 @@ export class UpdateEventStreamingRequestSinkSinkSLSParametersRoleName extends $d
   template?: string;
   /**
    * @remarks
-   * To authorize EventBridge to use this role to read Simple Log Service logs, the following condition must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and set the trusted service to the event bus.
+   * When granting authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus for Trusted Service.
    * 
    * @example
    * testRole
@@ -8042,7 +8428,7 @@ export class UpdateEventStreamingRequestSinkSinkSLSParametersTopic extends $dara
   template?: string;
   /**
    * @remarks
-   * The topic to which the logs belong, which corresponds to the reserved Simple Log Service field topic.
+   * The topic where the log is located, corresponding to the SLS reserved field "topic".
    * 
    * @example
    * testTopic
@@ -8076,39 +8462,40 @@ export class UpdateEventStreamingRequestSinkSinkSLSParametersTopic extends $dara
 export class UpdateEventStreamingRequestSinkSinkSLSParameters extends $dara.Model {
   /**
    * @remarks
-   * The content sent to Simple Log Service.
+   * The content sent to SLS.
    */
   body?: UpdateEventStreamingRequestSinkSinkSLSParametersBody;
   /**
    * @remarks
-   * The custom key-value pairs for logs. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
+   * The custom key-value pairs for logs, which take effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
    */
   contentSchema?: UpdateEventStreamingRequestSinkSinkSLSParametersContentSchema;
   /**
    * @remarks
-   * The Simple Log Service data format. Valid values:
+   * The SLS data format. You can select the default value or configure specified key-value pairs:
+   * 
    * - JSON
    * - KeyValue
    */
   contentType?: UpdateEventStreamingRequestSinkSinkSLSParametersContentType;
   /**
    * @remarks
-   * The Simple Log Service Logstore.
+   * The Simple Log Service (SLS) Logstore.
    */
   logStore?: UpdateEventStreamingRequestSinkSinkSLSParametersLogStore;
   /**
    * @remarks
-   * The Simple Log Service project.
+   * The Simple Log Service (SLS) project.
    */
   project?: UpdateEventStreamingRequestSinkSinkSLSParametersProject;
   /**
    * @remarks
-   * To authorize EventBridge to use this role to read Simple Log Service logs, the following condition must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and set the trusted service to the event bus.
+   * When granting authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus for Trusted Service.
    */
   roleName?: UpdateEventStreamingRequestSinkSinkSLSParametersRoleName;
   /**
    * @remarks
-   * The topic to which the logs belong, which corresponds to the reserved Simple Log Service field topic.
+   * The topic where the log is located, corresponding to the SLS reserved field "topic".
    */
   topic?: UpdateEventStreamingRequestSinkSinkSLSParametersTopic;
   static names(): { [key: string]: string } {
@@ -8173,6 +8560,14 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
   sinkAgentCoreKnowledgeBaseParameters?: SinkAgentCoreKnowledgeBaseParameters;
   /**
    * @remarks
+   * The sink parameters for delivering event streams to an AgentMQ knowledge base. When you select this sink, you must provide Catalog, Namespace, KnowledgeBaseName, KnowledgeBaseId, and RoleName.
+   * 
+   * @example
+   * {"Catalog":"my_catalog","Namespace":"my_namespace","KnowledgeBaseName":"my-knowledge-base","KnowledgeBaseId":"kb-0123456789abcdef","RoleName":"EventBridgeInvokeAgentMQRole"}
+   */
+  sinkAgentMQKnowledgeBaseParameters?: SinkAgentMQKnowledgeBaseParameters;
+  /**
+   * @remarks
    * The delivery parameters for the agent runtime.
    */
   sinkAgentRunParameters?: SinkAgentRunParameters;
@@ -8208,7 +8603,7 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
   sinkCustomizedKafkaParameters?: UpdateEventStreamingRequestSinkSinkCustomizedKafkaParameters;
   /**
    * @remarks
-   * The DashVector sink parameters.
+   * The Sink DashVector parameters.
    */
   sinkDashVectorParameters?: UpdateEventStreamingRequestSinkSinkDashVectorParameters;
   /**
@@ -8238,7 +8633,7 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
   sinkFcParameters?: UpdateEventStreamingRequestSinkSinkFcParameters;
   /**
    * @remarks
-   * The Sink FNF parameters.
+   * The FnF parameters for the sink.
    */
   sinkFnfParameters?: UpdateEventStreamingRequestSinkSinkFnfParameters;
   /**
@@ -8248,7 +8643,7 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
   sinkHttpsParameters?: SinkHttpsParameters;
   /**
    * @remarks
-   * The Sink Kafka parameters.
+   * The sink Kafka parameters.
    */
   sinkKafkaParameters?: UpdateEventStreamingRequestSinkSinkKafkaParameters;
   /**
@@ -8256,6 +8651,14 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
    * The delivery parameters for the knowledge base.
    */
   sinkKnowledgeBaseParameters?: SinkKnowledgeBaseParameters;
+  /**
+   * @remarks
+   * The sink parameters for delivering event streams to a Lingque knowledge base. This parameter is required only when the sink type is Lingque knowledge base.
+   * 
+   * @example
+   * {"AgentKey":"xxxxxxxxxxxxxxxx","CategoryId":1234567,"RoleName":"AliyunEventBridgeDefaultRole"}
+   */
+  sinkLingqueKnowledgeBaseParameters?: SinkLingqueKnowledgeBaseParameters;
   /**
    * @remarks
    * The Simple Message Queue (formerly MNS) event target.
@@ -8283,17 +8686,17 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
   sinkPrometheusParameters?: UpdateEventStreamingRequestSinkSinkPrometheusParameters;
   /**
    * @remarks
-   * The metadata delivery parameters for the MSMQ RabbitMQ message queue.
+   * The metadata message delivery parameters for the MSMQ RabbitMQ edition.
    */
   sinkRabbitMQMetaParameters?: SinkRabbitMQMetaParameters;
   /**
    * @remarks
-   * The message synchronization delivery parameters for MSMQ RabbitMQ.
+   * The message synchronization delivery parameters for the MSMQ RabbitMQ edition.
    */
   sinkRabbitMQMsgSyncParameters?: SinkRabbitMQMsgSyncParameters;
   /**
    * @remarks
-   * The parameters for the ApsaraMQ for RabbitMQ sink.
+   * The Sink RabbitMQ parameters.
    */
   sinkRabbitMQParameters?: UpdateEventStreamingRequestSinkSinkRabbitMQParameters;
   /**
@@ -8303,17 +8706,18 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
   sinkRocketMQCheckpointParameters?: UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParameters;
   /**
    * @remarks
-   * The sink parameters for Message Queue for RocketMQ.
+   * The parameters for the ApsaraMQ for RocketMQ event target.
    */
   sinkRocketMQParameters?: UpdateEventStreamingRequestSinkSinkRocketMQParameters;
   /**
    * @remarks
-   * The Simple Log Service sink parameters.
+   * The Simple Log Service (SLS) event target parameters.
    */
   sinkSLSParameters?: UpdateEventStreamingRequestSinkSinkSLSParameters;
   static names(): { [key: string]: string } {
     return {
       sinkAgentCoreKnowledgeBaseParameters: 'SinkAgentCoreKnowledgeBaseParameters',
+      sinkAgentMQKnowledgeBaseParameters: 'SinkAgentMQKnowledgeBaseParameters',
       sinkAgentRunParameters: 'SinkAgentRunParameters',
       sinkApacheKafkaParameters: 'SinkApacheKafkaParameters',
       sinkApacheRocketMQCheckpointParameters: 'SinkApacheRocketMQCheckpointParameters',
@@ -8331,6 +8735,7 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
       sinkHttpsParameters: 'SinkHttpsParameters',
       sinkKafkaParameters: 'SinkKafkaParameters',
       sinkKnowledgeBaseParameters: 'SinkKnowledgeBaseParameters',
+      sinkLingqueKnowledgeBaseParameters: 'SinkLingqueKnowledgeBaseParameters',
       sinkMNSParameters: 'SinkMNSParameters',
       sinkMQTTParameters: 'SinkMQTTParameters',
       sinkOSSParameters: 'SinkOSSParameters',
@@ -8348,6 +8753,7 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       sinkAgentCoreKnowledgeBaseParameters: SinkAgentCoreKnowledgeBaseParameters,
+      sinkAgentMQKnowledgeBaseParameters: SinkAgentMQKnowledgeBaseParameters,
       sinkAgentRunParameters: SinkAgentRunParameters,
       sinkApacheKafkaParameters: UpdateEventStreamingRequestSinkSinkApacheKafkaParameters,
       sinkApacheRocketMQCheckpointParameters: UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParameters,
@@ -8365,6 +8771,7 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
       sinkHttpsParameters: SinkHttpsParameters,
       sinkKafkaParameters: UpdateEventStreamingRequestSinkSinkKafkaParameters,
       sinkKnowledgeBaseParameters: SinkKnowledgeBaseParameters,
+      sinkLingqueKnowledgeBaseParameters: SinkLingqueKnowledgeBaseParameters,
       sinkMNSParameters: UpdateEventStreamingRequestSinkSinkMNSParameters,
       sinkMQTTParameters: SinkMQTTParameters,
       sinkOSSParameters: SinkOSSParameters,
@@ -8382,6 +8789,9 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
   validate() {
     if(this.sinkAgentCoreKnowledgeBaseParameters && typeof (this.sinkAgentCoreKnowledgeBaseParameters as any).validate === 'function') {
       (this.sinkAgentCoreKnowledgeBaseParameters as any).validate();
+    }
+    if(this.sinkAgentMQKnowledgeBaseParameters && typeof (this.sinkAgentMQKnowledgeBaseParameters as any).validate === 'function') {
+      (this.sinkAgentMQKnowledgeBaseParameters as any).validate();
     }
     if(this.sinkAgentRunParameters && typeof (this.sinkAgentRunParameters as any).validate === 'function') {
       (this.sinkAgentRunParameters as any).validate();
@@ -8434,6 +8844,9 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
     if(this.sinkKnowledgeBaseParameters && typeof (this.sinkKnowledgeBaseParameters as any).validate === 'function') {
       (this.sinkKnowledgeBaseParameters as any).validate();
     }
+    if(this.sinkLingqueKnowledgeBaseParameters && typeof (this.sinkLingqueKnowledgeBaseParameters as any).validate === 'function') {
+      (this.sinkLingqueKnowledgeBaseParameters as any).validate();
+    }
     if(this.sinkMNSParameters && typeof (this.sinkMNSParameters as any).validate === 'function') {
       (this.sinkMNSParameters as any).validate();
     }
@@ -8478,7 +8891,7 @@ export class UpdateEventStreamingRequestSink extends $dara.Model {
 export class UpdateEventStreamingRequestSourceSourceApacheKafkaParametersSslKeystoreKey extends $dara.Model {
   /**
    * @remarks
-   * [Required] The KMS resource ARN for storing the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \\"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\\". To obtain the ARN, view the ARN information of the corresponding key in the KMS console.
+   * [Required] The ARN of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: \"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\". How to obtain: View the ARN information of the corresponding key in the KMS console.
    * 
    * @example
    * "KmsArn"
@@ -8486,7 +8899,7 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParametersSslKeys
   kmsArn?: string;
   /**
    * @remarks
-   * [KMS KV mode] The key name in the KMS secret. When the KMS secret is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \\"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\\", enter \\"ssl_keystore_key\\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
+   * [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\", enter \"ssl_keystore_key\". If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
    * 
    * @example
    * "KmsSecretValueKey"
@@ -8518,7 +8931,7 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParametersSslKeys
 export class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extends $dara.Model {
   /**
    * @remarks
-   * The endpoints.
+   * The endpoint.
    * 
    * @example
    * "Bootstraps"
@@ -8534,7 +8947,7 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extend
   consumerGroup?: string;
   /**
    * @remarks
-   * The Kafka network type.
+   * The network type of Kafka.
    * 
    * @example
    * PrivateNetwork
@@ -8542,9 +8955,9 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extend
   networkType?: string;
   /**
    * @remarks
-   * The consumption checkpoint. Valid values:
-   * - latest: The system reads data from the latest checkpoint.
-   * - earliest: The system reads data from the earliest checkpoint. This value is only supported for the first initialization of an unused consumer group.
+   * The consumption offset. Valid values:
+   * - latest: The system reads data from the latest offset.
+   * - earliest: The system reads data from the earliest offset. This value is supported only for the initial initialization of an unused consumer group.
    * 
    * @example
    * latest
@@ -8560,7 +8973,7 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extend
   saslMechanism?: string;
   /**
    * @remarks
-   * The Kafka SASL authentication password.
+   * The password for Kafka SASL authentication.
    * 
    * @example
    * yourPassword
@@ -8568,7 +8981,7 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extend
   saslPassword?: string;
   /**
    * @remarks
-   * The Kafka SASL authentication username.
+   * The username for Kafka SASL authentication.
    * 
    * @example
    * "SaslUser"
@@ -8576,7 +8989,7 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extend
   saslUser?: string;
   /**
    * @remarks
-   * The security group ID of the Kafka event source.
+   * The security group ID of the Kafka source.
    * 
    * @example
    * sg-bp1iv19sp1msc7zot4****
@@ -8595,7 +9008,7 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extend
   securityProtocol?: string;
   /**
    * @remarks
-   * [Required for encrypted private keys] The Kafka client private key password. This parameter is required when the client private key is encrypted (the PEM file contains the \\"Proc-Type: 4,ENCRYPTED\\" or \\"ENCRYPTED\\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.
+   * [Required for encrypted private keys] The Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the \"Proc-Type: 4,ENCRYPTED\" or \"ENCRYPTED\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.
    * 
    * @example
    * yourPassword
@@ -8603,7 +9016,7 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extend
   sslKeyPassword?: string;
   /**
    * @remarks
-   * [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication is enabled on the Kafka server (ssl.client.auth=required). Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\" before concatenation and Base64 encoding.
+   * [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file content starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\", and encode the concatenated content in Base64.
    * 
    * @example
    * "SslKeystoreCertificateChain"
@@ -8611,12 +9024,12 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extend
   sslKeystoreCertificateChain?: string;
   /**
    * @remarks
-   * [Required for bidirectional authentication] The SSL private key configuration object. This parameter is required when bidirectional SSL authentication is enabled on the Kafka server. Only the KMS mode is supported for keys: specify the Key Management Service (KMS) resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory for higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
+   * [Required for bidirectional authentication] The SSL private key configuration object. When bidirectional SSL authentication is enabled on the Kafka server, the client private key is required. The key supports only the KMS pattern: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
    */
   sslKeystoreKey?: UpdateEventStreamingRequestSourceSourceApacheKafkaParametersSslKeystoreKey;
   /**
    * @remarks
-   * [Required for SSL] The Kafka server trusted certificate. This parameter is used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the Kafka server CA certificate or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure it starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\"). If Kafka uses a self-signed certificate, provide the CA certificate that issued it.
+   * [Required for SSL] The Kafka server trusted certificate. This certificate is used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the Kafka server CA certificate or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure it starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\"). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.
    * 
    * @example
    * "SslTruststoreCertificates"
@@ -8632,7 +9045,7 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extend
   topic?: string;
   /**
    * @remarks
-   * The vSwitch IDs of the Kafka event source.
+   * The vSwitch IDs of the Kafka source.
    * 
    * @example
    * vsw-bp179l3llg3jjxwrq72****
@@ -8651,7 +9064,7 @@ export class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extend
   valueDataType?: string;
   /**
    * @remarks
-   * The VPC ID of the Kafka event source.
+   * The VPC ID of the Kafka source.
    * 
    * @example
    * vpc-8vblalsi0vbhizr77****
@@ -8741,6 +9154,7 @@ export class UpdateEventStreamingRequestSourceSourceApacheRocketMQCheckpointPara
   /**
    * @remarks
    * The network type. Valid values:
+   * 
    * - PublicNetwork
    * - PrivateNetwork
    * 
@@ -8935,7 +9349,7 @@ export class UpdateEventStreamingRequestSourceSourceCustomizedKafkaConnectorPara
 export class UpdateEventStreamingRequestSourceSourceCustomizedKafkaParameters extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of MSMQ for Apache Kafka.
+   * The instance ID of Message Queue for Apache Kafka.
    * 
    * @example
    * r-8vb64581862c****
@@ -8973,7 +9387,7 @@ export class UpdateEventStreamingRequestSourceSourceDTSParameters extends $dara.
   brokerUrl?: string;
   /**
    * @remarks
-   * The consumption checkpoint, which is the timestamp when the SDK client consumes the first piece of data. The value is a UNIX timestamp.
+   * The consumption checkpoint, which is the timestamp when the SDK client consumes the first data record. The value is a UNIX timestamp.
    * 
    * @example
    * 1620962769
@@ -8981,7 +9395,7 @@ export class UpdateEventStreamingRequestSourceSourceDTSParameters extends $dara.
   initCheckPoint?: number;
   /**
    * @remarks
-   * The password of the consumer group.
+   * The password of the consumer group account.
    * 
    * @example
    * admin
@@ -9095,7 +9509,7 @@ export class UpdateEventStreamingRequestSourceSourceEventBusParameters extends $
 export class UpdateEventStreamingRequestSourceSourceKafkaParameters extends $dara.Model {
   /**
    * @remarks
-   * The ID of the consumer group that subscribes to the topic.
+   * The group ID of the consumer that subscribes to the topic.
    * 
    * @example
    * DEFAULT_GROUP
@@ -9111,7 +9525,7 @@ export class UpdateEventStreamingRequestSourceSourceKafkaParameters extends $dar
   instanceId?: string;
   /**
    * @remarks
-   * The network configuration. Default value: Default. The value for a VPC is PublicNetwork.
+   * The network configuration. Default value: Default. For a VPC network, the value is PublicNetwork.
    * 
    * @example
    * Default
@@ -9143,7 +9557,7 @@ export class UpdateEventStreamingRequestSourceSourceKafkaParameters extends $dar
   securityGroupId?: string;
   /**
    * @remarks
-   * The name of the topic.
+   * The topic name.
    * 
    * @example
    * topic_empower_1641539400786
@@ -9160,9 +9574,9 @@ export class UpdateEventStreamingRequestSourceSourceKafkaParameters extends $dar
   /**
    * @remarks
    * The encoding and decoding parameter. Valid values:
-   * - Json: The existing logic. Bytes are decoded into character strings by using UTF-8 and parsed as JSON.
-   * - Text: Bytes are decoded into character strings by using UTF-8 and directly placed in the payload.
-   * - Binary: Bytes are encoded into character strings by using Base64 encoding and placed in the payload.
+   *   a. Json: The existing logic. Bytes are decoded into character strings by using UTF-8 and parsed as JSON.
+   *   b. Text: Bytes are decoded into character strings by using UTF-8 and directly placed in the payload.
+   *   c. Binary: Bytes are encoded into character strings by using Base64 encoding and placed in the payload.
    * 
    * @example
    * Text
@@ -9170,7 +9584,7 @@ export class UpdateEventStreamingRequestSourceSourceKafkaParameters extends $dar
   valueDataType?: string;
   /**
    * @remarks
-   * The ID of the VPC.
+   * The VPC ID.
    * 
    * @example
    * vpc-2ze6p0o345nykmekxt****
@@ -9226,7 +9640,7 @@ export class UpdateEventStreamingRequestSourceSourceMNSParameters extends $dara.
   isBase64Decode?: boolean;
   /**
    * @remarks
-   * The name of the queue.
+   * The queue name.
    * 
    * @example
    * queue_api_1642474203601
@@ -9311,7 +9725,7 @@ export class UpdateEventStreamingRequestSourceSourceMQTTParameters extends $dara
   securityGroupId?: string;
   /**
    * @remarks
-   * The name of the topic.
+   * The topic name.
    * 
    * @example
    * topic_empower_1642400400779
@@ -9319,7 +9733,7 @@ export class UpdateEventStreamingRequestSourceSourceMQTTParameters extends $dara
   topic?: string;
   /**
    * @remarks
-   * The IDs of the vSwitches.
+   * The vSwitch IDs.
    * 
    * @example
    * vsw-bp179l3llg3jjxwrq72****
@@ -9379,11 +9793,11 @@ export class UpdateEventStreamingRequestSourceSourceOSSParameters extends $dara.
   bucketName?: string;
   /**
    * @remarks
-   * The delimiter used as the chunk identifier for text in chunk loading mode. Default value: 
-   * .
+   * The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. Default value: 
+   *  (line break).
    * 
    * @example
-   * \\n
+   * \n
    */
   delimiter?: string;
   /**
@@ -9404,10 +9818,7 @@ export class UpdateEventStreamingRequestSourceSourceOSSParameters extends $dara.
   loadFormat?: string;
   /**
    * @remarks
-   * The data loading mode. Valid values:
-   * - single: Loads a single document.
-   * - element: Loads data in chunks.
-   * Default value: single.
+   * The data loading mode. Valid values: single and element. A value of single indicates single-document loading, and a value of element indicates chunk loading. Default value: single.
    * 
    * @example
    * single
@@ -9423,7 +9834,7 @@ export class UpdateEventStreamingRequestSourceSourceOSSParameters extends $dara.
   prefix?: string;
   /**
    * @remarks
-   * The name of the role that authorizes EventBridge to read OSS files. The role must have at least read-only permissions on OSS.
+   * The name of the RAM role that grants authorization to the event bus EventBridge to read OSS files. The role must have at least read-only permissions on OSS.
    * 
    * @example
    * eventbridge_oss_role
@@ -9493,6 +9904,7 @@ export class UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters
   /**
    * @remarks
    * The network type. Valid values:
+   * 
    * - PublicNetwork
    * - PrivateNetwork
    * 
@@ -9502,7 +9914,7 @@ export class UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters
   networkType?: string;
   /**
    * @remarks
-   * The password used to connect to the open source RabbitMQ instance.
+   * The password used to connect to the open-source RabbitMQ instance.
    * 
    * @example
    * yourPassword
@@ -9510,7 +9922,7 @@ export class UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters
   password?: string;
   /**
    * @remarks
-   * The name of the queue for the open source RabbitMQ instance.
+   * The queue name of the open-source RabbitMQ instance.
    * 
    * @example
    * demo
@@ -9526,7 +9938,7 @@ export class UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters
   securityGroupId?: string;
   /**
    * @remarks
-   * The username used to connect to the open source RabbitMQ instance.
+   * The username used to connect to the open-source RabbitMQ instance.
    * 
    * @example
    * admin
@@ -9542,7 +9954,7 @@ export class UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters
   vSwitchIds?: string;
   /**
    * @remarks
-   * The name of the virtual host for the open source RabbitMQ instance.
+   * The vhost name of the open-source RabbitMQ instance.
    * 
    * @example
    * Vhost1
@@ -9680,7 +10092,7 @@ export class UpdateEventStreamingRequestSourceSourcePrometheusParameters extends
 export class UpdateEventStreamingRequestSourceSourceRabbitMQParameters extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of ApsaraMQ for RabbitMQ.
+   * The instance ID of the ApsaraMQ for RabbitMQ instance.
    * 
    * @example
    * i-f8z9lqkldlb4oxsxwwub
@@ -9688,10 +10100,7 @@ export class UpdateEventStreamingRequestSourceSourceRabbitMQParameters extends $
   instanceId?: string;
   /**
    * @remarks
-   * The network type used to connect to the source RabbitMQ instance. Valid values:
-   * - PublicNetwork: Internet.
-   * - PrivateNetwork: VPC.
-   * If you set this parameter to PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When you update an event stream and want to retain the original VPC configurations, you must pass these network parameters at the same time.
+   * The network type used to connect to the source ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork (Internet) and PrivateNetwork (VPC). If you use PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When updating the event stream, if you want to retain the original private network configuration, you must pass these network parameters at the same time.
    * 
    * @example
    * PrivateNetwork
@@ -9715,7 +10124,7 @@ export class UpdateEventStreamingRequestSourceSourceRabbitMQParameters extends $
   regionId?: string;
   /**
    * @remarks
-   * The ID of the security group used to connect to the source RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.
+   * The security group ID used to connect to the source ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.
    * 
    * @example
    * sg-bp1xxxxxxxxxxxx
@@ -9723,7 +10132,7 @@ export class UpdateEventStreamingRequestSourceSourceRabbitMQParameters extends $
   securityGroupId?: string;
   /**
    * @remarks
-   * The IDs of the vSwitches used to connect to the source RabbitMQ instance. Separate multiple vSwitch IDs with commas (,). This parameter is required when NetworkType is set to PrivateNetwork.
+   * The vSwitch IDs used to connect to the source ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas (,). This parameter is required when NetworkType is set to PrivateNetwork.
    * 
    * @example
    * vsw-bp1xxxxxxxxxxxx,vsw-bp1yyyyyyyyyyyy
@@ -9739,7 +10148,7 @@ export class UpdateEventStreamingRequestSourceSourceRabbitMQParameters extends $
   virtualHostName?: string;
   /**
    * @remarks
-   * The ID of the VPC where the source RabbitMQ instance resides. This parameter is required when NetworkType is set to PrivateNetwork.
+   * The VPC ID of the source ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.
    * 
    * @example
    * vpc-bp1xxxxxxxxxxxx
@@ -9807,7 +10216,7 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQCheckpointParameters
   regionId?: string;
   /**
    * @remarks
-   * The topic of the ApsaraMQ for RocketMQ instance.
+   * The topics of the ApsaraMQ for RocketMQ instance.
    */
   topics?: string[];
   static names(): { [key: string]: string } {
@@ -9852,6 +10261,7 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQParameters extends $
   /**
    * @remarks
    * The message encoding format. Valid values:
+   * 
    * - Json
    * - Text
    * - Binary
@@ -9870,7 +10280,7 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQParameters extends $
   filterSql?: string;
   /**
    * @remarks
-   * The message filter type.
+   * The message filtering type.
    * 
    * @example
    * Tag
@@ -9878,7 +10288,7 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQParameters extends $
   filterType?: string;
   /**
    * @remarks
-   * The group ID of ApsaraMQ for RocketMQ.
+   * The group ID of the ApsaraMQ for RocketMQ instance.
    * 
    * @example
    * GID_test
@@ -9894,7 +10304,7 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQParameters extends $
   instanceEndpoint?: string;
   /**
    * @remarks
-   * The instance ID of ApsaraMQ for RocketMQ.
+   * The instance ID of the ApsaraMQ for RocketMQ instance.
    * 
    * @example
    * i-f8z9a9mcgwri1c1id****
@@ -9903,8 +10313,9 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQParameters extends $
   /**
    * @remarks
    * The network information of the instance. Valid values:
-   * - PublicNetwork
-   * - PrivateNetwork
+   * 
+   * PublicNetwork
+   * PrivateNetwork.
    * 
    * @example
    * PublicNetwork
@@ -9929,9 +10340,9 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQParameters extends $
   /**
    * @remarks
    * The instance type. Valid values:
-   * - Cloud_4 (default): Alibaba Cloud RocketMQ 4.0 instance.
-   * - Cloud_5: Alibaba Cloud RocketMQ 5.0 instance.
-   * - SelfBuilt: Self-managed Apache RocketMQ instance.
+   * - Cloud_4 (default): Alibaba Cloud ApsaraMQ for RocketMQ 4.0 instance
+   * - Cloud_5: Alibaba Cloud ApsaraMQ for RocketMQ 5.0 instance
+   * - SelfBuilt: Self-managed Apache RocketMQ instance
    * 
    * @example
    * Cloud_5
@@ -9964,6 +10375,7 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQParameters extends $
   /**
    * @remarks
    * The network type. Valid values:
+   * 
    * - PublicNetwork
    * - PrivateNetwork
    * 
@@ -9974,9 +10386,10 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQParameters extends $
   /**
    * @remarks
    * The consumption offset of the message. Valid values:
-   * - CONSUMEFROMLASTOFFSET: Consumes from the latest offset.
-   * - CONSUMEFROMFIRSTOFFSET: Consumes from the earliest offset.
-   * - CONSUMEFROMTIMESTAMP: Consumes from the offset at a specified point in time.
+   * - CONSUMEFROMLASTOFFSET: Consumes messages from the latest offset.
+   * - CONSUMEFROMFIRSTOFFSET: Consumes messages from the earliest offset.
+   * - CONSUMEFROMTIMESTAMP: Consumes messages from the offset at a specified point in time.
+   * 
    * Default value: CONSUMEFROMLAST_OFFSET.
    * 
    * @example
@@ -9985,7 +10398,7 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQParameters extends $
   offset?: string;
   /**
    * @remarks
-   * The region ID of ApsaraMQ for RocketMQ.
+   * The region ID of the ApsaraMQ for RocketMQ instance.
    * 
    * @example
    * cn-shanghai
@@ -10017,7 +10430,7 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQParameters extends $
   timestamp?: number;
   /**
    * @remarks
-   * The name of the topic.
+   * The topic name.
    * 
    * @example
    * TOPIC-cainiao-pcs-order-process-inBoundConditionCheck
@@ -10107,7 +10520,7 @@ export class UpdateEventStreamingRequestSourceSourceRocketMQParameters extends $
 export class UpdateEventStreamingRequestSourceSourceSLSParameters extends $dara.Model {
   /**
    * @remarks
-   * When granting authorization to the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.
+   * When authorizing EventBridge to use this role to read SLS log content, the following conditions must be met: When creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to EventBridge.
    * 
    * @example
    * testRole
@@ -10137,12 +10550,12 @@ export class UpdateEventStreamingRequestSourceSourceSLSParameters extends $dara.
 export class UpdateEventStreamingRequestSource extends $dara.Model {
   /**
    * @remarks
-   * The open-source Kafka parameter settings.
+   * The parameter settings for open-source Kafka.
    */
   sourceApacheKafkaParameters?: UpdateEventStreamingRequestSourceSourceApacheKafkaParameters;
   /**
    * @remarks
-   * The RocketMQ Checkpoint source.
+   * The parameters for ApsaraMQ for RocketMQ checkpoint as the source.
    */
   sourceApacheRocketMQCheckpointParameters?: UpdateEventStreamingRequestSourceSourceApacheRocketMQCheckpointParameters;
   /**
@@ -10162,6 +10575,14 @@ export class UpdateEventStreamingRequestSource extends $dara.Model {
   sourceDTSParameters?: UpdateEventStreamingRequestSourceSourceDTSParameters;
   /**
    * @remarks
+   * The configuration parameters when the event stream source is a DingTalk knowledge base. This parameter is passed only when the Source type is DingTalk knowledge base.
+   * 
+   * @example
+   * {"AppKey":"dingxxxxxxxxxxxx","WorkspaceName":"产品文档中心","LoadMode":"single"}
+   */
+  sourceDingTalkDocsParameters?: SourceDingTalkDocsParameters;
+  /**
+   * @remarks
    * The event bus source.
    */
   sourceEventBusParameters?: UpdateEventStreamingRequestSourceSourceEventBusParameters;
@@ -10177,7 +10598,7 @@ export class UpdateEventStreamingRequestSource extends $dara.Model {
   sourceJDBCParameters?: SourceJDBCParameters;
   /**
    * @remarks
-   * The Kafka source.
+   * The parameters for ApsaraMQ for Kafka as the source.
    */
   sourceKafkaParameters?: UpdateEventStreamingRequestSourceSourceKafkaParameters;
   /**
@@ -10192,7 +10613,10 @@ export class UpdateEventStreamingRequestSource extends $dara.Model {
   sourceMQTTParameters?: UpdateEventStreamingRequestSourceSourceMQTTParameters;
   /**
    * @remarks
-   * The MySQL event source.
+   * The MySQL source.
+   * 
+   * @example
+   * {\"User\":\"qianwenai\",\"NetworkType\":\"PublicNetwork\",\"Port\":3306,\"HostName\":\"47.98.116.37\",\"Password\":\"***\"}
    */
   sourceMySQLParameters?: SourceMySQLParameters;
   /**
@@ -10202,7 +10626,7 @@ export class UpdateEventStreamingRequestSource extends $dara.Model {
   sourceOSSParameters?: UpdateEventStreamingRequestSourceSourceOSSParameters;
   /**
    * @remarks
-   * The open source RabbitMQ event source.
+   * The open-source RabbitMQ source.
    */
   sourceOpenSourceRabbitMQParameters?: UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters;
   /**
@@ -10217,27 +10641,27 @@ export class UpdateEventStreamingRequestSource extends $dara.Model {
   sourcePrometheusParameters?: UpdateEventStreamingRequestSourceSourcePrometheusParameters;
   /**
    * @remarks
-   * The ApsaraMQ for RabbitMQ metadata source parameters.
+   * The metadata source parameters for the message queue MSMQ for RabbitMQ.
    */
   sourceRabbitMQMetaParameters?: SourceRabbitMQMetaParameters;
   /**
    * @remarks
-   * The ApsaraMQ for RabbitMQ message synchronization source parameters.
+   * The message synchronization source parameters for the message queue MSMQ for RabbitMQ.
    */
   sourceRabbitMQMsgSyncParameters?: SourceRabbitMQMsgSyncParameters;
   /**
    * @remarks
-   * The RabbitMQ source.
+   * The parameters for ApsaraMQ for RabbitMQ as the source.
    */
   sourceRabbitMQParameters?: UpdateEventStreamingRequestSourceSourceRabbitMQParameters;
   /**
    * @remarks
-   * The RocketMQ Checkpoint source.
+   * The parameters for ApsaraMQ for RocketMQ checkpoint as the source.
    */
   sourceRocketMQCheckpointParameters?: UpdateEventStreamingRequestSourceSourceRocketMQCheckpointParameters;
   /**
    * @remarks
-   * The RocketMQ source.
+   * The parameters for ApsaraMQ for RocketMQ as the source.
    */
   sourceRocketMQParameters?: UpdateEventStreamingRequestSourceSourceRocketMQParameters;
   /**
@@ -10252,6 +10676,7 @@ export class UpdateEventStreamingRequestSource extends $dara.Model {
       sourceCustomizedKafkaConnectorParameters: 'SourceCustomizedKafkaConnectorParameters',
       sourceCustomizedKafkaParameters: 'SourceCustomizedKafkaParameters',
       sourceDTSParameters: 'SourceDTSParameters',
+      sourceDingTalkDocsParameters: 'SourceDingTalkDocsParameters',
       sourceEventBusParameters: 'SourceEventBusParameters',
       sourceFeiShuDocsParameters: 'SourceFeiShuDocsParameters',
       sourceJDBCParameters: 'SourceJDBCParameters',
@@ -10279,6 +10704,7 @@ export class UpdateEventStreamingRequestSource extends $dara.Model {
       sourceCustomizedKafkaConnectorParameters: UpdateEventStreamingRequestSourceSourceCustomizedKafkaConnectorParameters,
       sourceCustomizedKafkaParameters: UpdateEventStreamingRequestSourceSourceCustomizedKafkaParameters,
       sourceDTSParameters: UpdateEventStreamingRequestSourceSourceDTSParameters,
+      sourceDingTalkDocsParameters: SourceDingTalkDocsParameters,
       sourceEventBusParameters: UpdateEventStreamingRequestSourceSourceEventBusParameters,
       sourceFeiShuDocsParameters: SourceFeiShuDocsParameters,
       sourceJDBCParameters: SourceJDBCParameters,
@@ -10314,6 +10740,9 @@ export class UpdateEventStreamingRequestSource extends $dara.Model {
     }
     if(this.sourceDTSParameters && typeof (this.sourceDTSParameters as any).validate === 'function') {
       (this.sourceDTSParameters as any).validate();
+    }
+    if(this.sourceDingTalkDocsParameters && typeof (this.sourceDingTalkDocsParameters as any).validate === 'function') {
+      (this.sourceDingTalkDocsParameters as any).validate();
     }
     if(this.sourceEventBusParameters && typeof (this.sourceEventBusParameters as any).validate === 'function') {
       (this.sourceEventBusParameters as any).validate();
@@ -10387,7 +10816,7 @@ export class UpdateEventStreamingRequestTransforms extends $dara.Model {
   aiClassifyTransformParameters?: AiClassifyTransformParameters;
   /**
    * @remarks
-   * The AI embedding parameters.
+   * The AI vectorization parameters.
    */
   aiEmbedTransformParameters?: AiEmbedTransformParameters;
   /**
@@ -10545,7 +10974,7 @@ export class UpdateEventStreamingRequest extends $dara.Model {
   eventStreamingName?: string;
   /**
    * @remarks
-   * The event filter pattern. If you do not specify this parameter, all events are matched. For more information, see [Event patterns](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns).
+   * The event filtering rule. If you do not specify this parameter, all events are matched. For more information, see [Event patterns](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns).
    * 
    * @example
    * {
@@ -10569,7 +10998,7 @@ export class UpdateEventStreamingRequest extends $dara.Model {
   filterPattern?: string;
   /**
    * @remarks
-   * The common JSON configurations for the event provider. This parameter is mutually exclusive with Source.
+   * The common JSON Configurations for the event provider (mutually exclusive with Source).
    * 
    * @example
    * {"key":"value"}
@@ -10582,17 +11011,17 @@ export class UpdateEventStreamingRequest extends $dara.Model {
   runOptions?: UpdateEventStreamingRequestRunOptions;
   /**
    * @remarks
-   * The event target. You must select exactly one sink.
+   * The event target. You must select exactly one sink type.
    */
   sink?: UpdateEventStreamingRequestSink;
   /**
    * @remarks
-   * The event provider. You must specify one and only one source type.
+   * The event provider. You must select exactly one source type and configure its parameters.
    */
   source?: UpdateEventStreamingRequestSource;
   /**
    * @remarks
-   * The transform configurations.
+   * The transform-related configurations.
    */
   transforms?: UpdateEventStreamingRequestTransforms[];
   static names(): { [key: string]: string } {

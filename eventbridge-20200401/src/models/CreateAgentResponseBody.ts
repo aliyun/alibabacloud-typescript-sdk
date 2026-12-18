@@ -55,7 +55,7 @@ export class CreateAgentResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * Agent with name \\"XXX\\" already exists for account 12345
+   * Agent with name \"XXX\" already exists for account 12345
    */
   message?: string;
   /**

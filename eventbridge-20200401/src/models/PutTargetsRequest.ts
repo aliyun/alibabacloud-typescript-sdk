@@ -138,7 +138,7 @@ export class PutTargetsRequestTargetsParamList extends $dara.Model {
    * The value of the event target parameter.
    * 
    * @example
-   * {\\"key\\"=\\"value\\"}
+   * {\"key\"=\"value\"}
    */
   value?: string;
   static names(): { [key: string]: string } {

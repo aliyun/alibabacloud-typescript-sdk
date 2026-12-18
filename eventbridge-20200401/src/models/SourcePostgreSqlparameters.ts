@@ -21,7 +21,7 @@ export class SourcePostgreSQLParameters extends $dara.Model {
   hostName?: string;
   /**
    * @remarks
-   * The network type used to connect to the PostgreSQL data source. Valid values: PublicNetwork (public network) and PrivateNetwork (VPC).
+   * The network type used to connect to the PostgreSQL data source. Valid values: PublicNetwork (Internet) or PrivateNetwork (VPC).
    * 
    * @example
    * PrivateNetwork
@@ -29,7 +29,7 @@ export class SourcePostgreSQLParameters extends $dara.Model {
   networkType?: string;
   /**
    * @remarks
-   * The password of the database connection user.
+   * The password of the user for the database connection.
    * 
    * @example
    * your_password
@@ -45,7 +45,7 @@ export class SourcePostgreSQLParameters extends $dara.Model {
   port?: number;
   /**
    * @remarks
-   * The ID of the region where the PostgreSQL data source resides.
+   * The ID of the region where the PostgreSQL data source is located.
    * 
    * @example
    * cn-hangzhou
@@ -93,7 +93,7 @@ export class SourcePostgreSQLParameters extends $dara.Model {
   user?: string;
   /**
    * @remarks
-   * The ID of the vSwitch in the VPC.
+   * The IDs of the vSwitches in the VPC.
    * 
    * @example
    * [vsw-a1b2c3d4e5f6g7h8i9j0k]
@@ -101,7 +101,7 @@ export class SourcePostgreSQLParameters extends $dara.Model {
   vSwitchIds?: string;
   /**
    * @remarks
-   * The ID of the VPC where the PostgreSQL instance resides.
+   * The ID of the VPC where the PostgreSQL instance is located.
    * 
    * @example
    * vpc-a1b2c3d4e5f6g7h8i9j0k

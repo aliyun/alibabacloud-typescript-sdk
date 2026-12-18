@@ -70,7 +70,7 @@ export class AskLumaLogEntry extends $dara.Model {
    * Error details
    * 
    * @example
-   * Agent with name \\"xxx\\" not found for account 1186xxx
+   * Agent with name \"xxx\" not found for account 1186xxx
    */
   errorMessage?: string;
   /**

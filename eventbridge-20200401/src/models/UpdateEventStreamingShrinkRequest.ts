@@ -23,7 +23,7 @@ export class UpdateEventStreamingShrinkRequest extends $dara.Model {
   eventStreamingName?: string;
   /**
    * @remarks
-   * The event filter pattern. If you do not specify this parameter, all events are matched. For more information, see [Event patterns](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns).
+   * The event filtering rule. If you do not specify this parameter, all events are matched. For more information, see [Event patterns](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns).
    * 
    * @example
    * {
@@ -47,7 +47,7 @@ export class UpdateEventStreamingShrinkRequest extends $dara.Model {
   filterPattern?: string;
   /**
    * @remarks
-   * The common JSON configurations for the event provider. This parameter is mutually exclusive with Source.
+   * The common JSON Configurations for the event provider (mutually exclusive with Source).
    * 
    * @example
    * {"key":"value"}
@@ -60,17 +60,17 @@ export class UpdateEventStreamingShrinkRequest extends $dara.Model {
   runOptionsShrink?: string;
   /**
    * @remarks
-   * The event target. You must select exactly one sink.
+   * The event target. You must select exactly one sink type.
    */
   sinkShrink?: string;
   /**
    * @remarks
-   * The event provider. You must specify one and only one source type.
+   * The event provider. You must select exactly one source type and configure its parameters.
    */
   sourceShrink?: string;
   /**
    * @remarks
-   * The transform configurations.
+   * The transform-related configurations.
    */
   transformsShrink?: string;
   static names(): { [key: string]: string } {

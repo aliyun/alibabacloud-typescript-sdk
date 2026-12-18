@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRulesResponseBodyDataRulesTargets extends $dara.Model {
   /**
    * @remarks
-   * The endpoint of the event target.
+   * The delivery endpoint URL.
    * 
    * @example
    * acs:mns:cn-hangzhou:123456789098****:queues/myqueue
@@ -15,8 +15,8 @@ export class ListRulesResponseBodyDataRulesTargets extends $dara.Model {
    * @remarks
    * The fault tolerance policy. Valid values:
    * 
-   * *   **ALL**: Fault tolerance is allowed. If an error occurs in an event, event processing is not blocked. If the event fails to be sent after the maximum number of retries specified by the retry policy is reached, the event is delivered to the dead-letter queue or discarded based on your configurations.
-   * *   **NONE**: Fault tolerance is prohibited. If an error occurs in an event and the event fails to be sent after the maximum number of retries specified by the retry policy is reached, event processing is blocked.
+   * - **ALL**: Fault tolerance is allowed. When an exception occurs, the execution is not blocked. If the retry policy is exceeded, the message is delivered to the dead-letter queue or discarded based on the configuration.
+   * - **NONE**: Fault tolerance is not allowed. When an exception occurs and the retry policy is exceeded, the execution is blocked.
    * 
    * @example
    * ALL
@@ -24,23 +24,23 @@ export class ListRulesResponseBodyDataRulesTargets extends $dara.Model {
   errorsTolerance?: string;
   /**
    * @remarks
-   * The ID of the custom event target.
+   * The custom ID of the event target.
    * 
    * @example
-   * 177
+   * Mlm123456JHd2Rs****
    */
   id?: string;
   /**
    * @remarks
-   * The transformer that is used to push events.
+   * The push selector.
    * 
    * @example
-   * MATCHED_EVENT
+   * PARAM_TRANSFORMER
    */
   pushSelector?: string;
   /**
    * @remarks
-   * The type of the event target. For more information, see [Event target parameters.](https://www.alibabacloud.com/help/en/eventbridge/latest/event-target-parameters)
+   * The type of the event target. For more information, see [Event target parameters](https://help.aliyun.com/document_detail/185887.html).
    * 
    * @example
    * acs.mns.queue
@@ -86,7 +86,7 @@ export class ListRulesResponseBodyDataRules extends $dara.Model {
   createdTimestamp?: number;
   /**
    * @remarks
-   * The rule description.
+   * The description of the rule.
    * 
    * @example
    * demo
@@ -94,7 +94,12 @@ export class ListRulesResponseBodyDataRules extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The details of the event rule.
+   * The detailed information.
+   * 
+   * @example
+   * {
+   *   "Error": "create vpc resource failed: "
+   * }
    */
   detailMap?: { [key: string]: any };
   /**
@@ -107,18 +112,18 @@ export class ListRulesResponseBodyDataRules extends $dara.Model {
   eventBusName?: string;
   /**
    * @remarks
-   * The event pattern, in JSON format. Valid values:
+   * The event pattern in JSON format. Valid values:
    * 
-   * *   **stringEqual**: Up to five expressions in the map data structure can be specified in each field.
-   * *   **stringExpression**: Up to five expressions in the map data structure can be specified in each field.
+   * - **stringEqual mode**: A maximum of five expressions are allowed for each field in the map structure.
+   * - **stringExpression mode**: A maximum of five expressions are allowed for each field in the map structure.
    * 
    * @example
-   * {\\"source\\":[\\"acs.oss\\"],\\"type\\":[\\"oss:BucketQueried:GetBucketStat\\"]}
+   * {\"source\":[\"acs.oss\"],\"type\":[\"oss:BucketQueried:GetBucketStat\"]}
    */
   filterPattern?: string;
   /**
    * @remarks
-   * The Alibaba Cloud Resource Name (ARN) of the rule.
+   * The ARN of the rule.
    * 
    * @example
    * acs:eventbridge:cn-hangzhou:123456789098****:eventbus/default/rule/myRule3
@@ -134,10 +139,11 @@ export class ListRulesResponseBodyDataRules extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The status of the event rule. Valid values:
+   * The status of the rule. Valid values:
    * 
-   * *   **ENABLE** (default)
-   * *   **DISABLE**
+   * - **ENABLE**: The rule is enabled. This is the default status.
+   * 
+   * - **DISABLE**: The rule is disabled.
    * 
    * @example
    * ENABLE
@@ -145,7 +151,7 @@ export class ListRulesResponseBodyDataRules extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The event targets.
+   * The list of event targets.
    */
   targets?: ListRulesResponseBodyDataRulesTargets[];
   static names(): { [key: string]: string } {
@@ -194,7 +200,7 @@ export class ListRulesResponseBodyDataRules extends $dara.Model {
 export class ListRulesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * If excess return values exist, this parameter is returned.
+   * The pagination token. If more results are available, this token is returned.
    * 
    * @example
    * 1000
@@ -202,7 +208,7 @@ export class ListRulesResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The event rules.
+   * The list of rules.
    */
   rules?: ListRulesResponseBodyDataRules[];
   /**
@@ -244,10 +250,10 @@ export class ListRulesResponseBodyData extends $dara.Model {
 export class ListRulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The response code. Valid values:
    * 
-   * *   **Success**: The request was successful.
-   * *   **Other codes**: The request failed. For more information about error codes, see Error codes.
+   * - **Success**: The operation is successful.
+   * - **Other values**: Error codes. For more information, see Error codes.
    * 
    * @example
    * Success
@@ -260,7 +266,7 @@ export class ListRulesResponseBody extends $dara.Model {
   data?: ListRulesResponseBodyData;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message.
    * 
    * @example
    * Specified parameter Limit is not valid.
@@ -268,15 +274,15 @@ export class ListRulesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The unique identifier generated by Alibaba Cloud for the request.
    * 
    * @example
-   * C7043799-F4DA-5290-9249-97C359876D97
+   * C7043799-F4DA-5290-9249-97C35987****
    */
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values: true and false.
+   * Indicates whether the operation is successful.
    * 
    * @example
    * true

@@ -143,7 +143,7 @@ export class DiscoverEventSourceResponseBodyDataSourceMySQLDiscovery extends $da
    * Sample table content.
    * 
    * @example
-   * [{\\"is_active\\":\\"1\\",\\"name\\":\\"0c0c5d1a-e844-44a8-902d-4f62cbcb0479\\",\\"id\\":\\"21\\"},{\\"is_active\\":\\"1\\",\\"name\\":\\"18ef033e-70bb-4795-8222-6cfb54f38f26\\",\\"id\\":\\"22\\"}]
+   * [{\"is_active\":\"1\",\"name\":\"0c0c5d1a-e844-44a8-902d-4f62cbcb0479\",\"id\":\"21\"},{\"is_active\":\"1\",\"name\":\"18ef033e-70bb-4795-8222-6cfb54f38f26\",\"id\":\"22\"}]
    */
   simpleData?: string;
   /**
@@ -272,7 +272,7 @@ export class DiscoverEventSourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. A \\`true\\` value means the operation succeeded.
+   * Indicates whether the operation was successful. A \`true\` value means the operation succeeded.
    * 
    * @example
    * true

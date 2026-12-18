@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SinkAgentRunParametersBody extends $dara.Model {
   /**
    * @remarks
-   * The transformation format. Default value: CONSTANT. Valid values: ORIGINAL, TEMPLATE. Example: `ORIGINAL`.
+   * The transformation format. Default value: CONSTANT. Valid values: ORIGINAL and TEMPLATE. Example value: `ORIGINAL`.
    * 
    * @example
    * ORIGINAL
@@ -13,7 +13,7 @@ export class SinkAgentRunParametersBody extends $dara.Model {
   form?: string;
   /**
    * @remarks
-   * The template pattern. This parameter is required only when Form is set to TEMPLATE. It supports ${variable} placeholder replacement. Example: `The value of ${key} is ${value}!`.
+   * The template style. This parameter is required only when Form is set to TEMPLATE. It supports ${variable} placeholder replacement. Example value: `The value of ${key} is ${value}!`.
    * 
    * @example
    * The value of ${key} is ${value}!
@@ -21,7 +21,7 @@ export class SinkAgentRunParametersBody extends $dara.Model {
   template?: string;
   /**
    * @remarks
-   * The parameter value. In ORIGINAL mode, the value is $. In TEMPLATE mode, the value is a key-value mapping in JSON format, where the value is a JSONPath expression or a constant. Example: `$`.
+   * The parameter value. In ORIGINAL mode, the value is $. In TEMPLATE mode, the value is a JSON key-value map where the value is a JSONPath expression or a constant. Example value: `$`.
    * 
    * @example
    * $
@@ -55,7 +55,7 @@ export class SinkAgentRunParametersBody extends $dara.Model {
 export class SinkAgentRunParameters extends $dara.Model {
   /**
    * @remarks
-   * The name of the AgentRun agent runtime. You can obtain it from the Alibaba Cloud AgentRun console.
+   * The name of the AgentRun agent runtime. Obtain it from the Alibaba Cloud AgentRun console.
    * 
    * @example
    * agent-demo-example
@@ -64,11 +64,14 @@ export class SinkAgentRunParameters extends $dara.Model {
   /**
    * @remarks
    * The triplet configuration for the Body parameter template. It defines the data transformation method and supports two modes: ORIGINAL (pass-through) and TEMPLATE (template replacement).
+   * 
+   * @example
+   * {"Value":"$","Form":"ORIGINAL"}
    */
   body?: SinkAgentRunParametersBody;
   /**
    * @remarks
-   * The endpoint name of the AgentRun agent runtime, which is used to construct the invocation URL.
+   * The name of the AgentRun agent runtime endpoint, which is used to construct the call URL.
    * 
    * @example
    * default
@@ -84,7 +87,7 @@ export class SinkAgentRunParameters extends $dara.Model {
   roleName?: string;
   /**
    * @remarks
-   * The HTTP request timeout period in milliseconds. Default value: 30000.
+   * The HTTP request timeout in milliseconds. Default value: 30000.
    * 
    * @example
    * 30000

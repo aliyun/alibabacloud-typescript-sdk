@@ -77,7 +77,7 @@ export class KnowledgeBaseDocumentChunkConfiguration extends $dara.Model {
    * The separator used in the BY_SEPARATOR strategy. The separator is matched as a literal string (not a regular expression). The maximum length is 32 characters.
    * 
    * @example
-   * \\\\n\\\\n
+   * \\n\\n
    */
   separator?: string;
   /**

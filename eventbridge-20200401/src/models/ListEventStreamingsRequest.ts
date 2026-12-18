@@ -45,7 +45,7 @@ export class ListEventStreamingsRequestTags extends $dara.Model {
 export class ListEventStreamingsRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the maximum number of entries to return per request. You can use this parameter with NextToken to paginate results. <notice>The maximum number of entries returned per request cannot exceed 100.</notice>
+   * Specifies the maximum number of items to return per request. You can use this parameter together with NextToken to implement pagination. <notice>The maximum number of items returned per request cannot exceed 100.</notice>
    * 
    * @example
    * 10
@@ -61,7 +61,7 @@ export class ListEventStreamingsRequest extends $dara.Model {
   namePrefix?: string;
   /**
    * @remarks
-   * The pagination token. If you specify Limit and more results are available, this token is returned.
+   * The token returned when you specify Limit and more results are available.
    * 
    * @example
    * 10
@@ -82,7 +82,7 @@ export class ListEventStreamingsRequest extends $dara.Model {
   sourceArn?: string;
   /**
    * @remarks
-   * The tags used to filter results.
+   * The tags used for filtering.
    */
   tags?: ListEventStreamingsRequestTags[];
   static names(): { [key: string]: string } {

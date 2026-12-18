@@ -30,7 +30,7 @@ export class UpdateRuleRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * {\\"source\\":[\\"acs.oss\\"],\\"type\\":[\\"oss:BucketQueried:GetBucketStat\\"]}
+   * {\"source\":[\"acs.oss\"],\"type\":[\"oss:BucketQueried:GetBucketStat\"]}
    */
   filterPattern?: string;
   /**

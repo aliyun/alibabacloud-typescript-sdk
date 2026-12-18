@@ -87,7 +87,7 @@ export class CreateEventStreamingShrinkRequest extends $dara.Model {
   filterPattern?: string;
   /**
    * @remarks
-   * The common JSON Configurations for event providers. This parameter is mutually exclusive with Source.
+   * The common JSON Configurations for the event provider. This parameter is mutually exclusive with Source.
    * 
    * @example
    * {"key":"value"}
@@ -95,7 +95,7 @@ export class CreateEventStreamingShrinkRequest extends $dara.Model {
   metadata?: string;
   /**
    * @remarks
-   * The ID of the resource group. If you do not specify this parameter, the created event stream belongs to the default resource group of the account.
+   * The resource group ID. If you do not specify this parameter, the created event stream belongs to the default resource group of the account.
    * 
    * @example
    * rg-acfmxazb4ph6aiy****
@@ -108,17 +108,17 @@ export class CreateEventStreamingShrinkRequest extends $dara.Model {
   runOptionsShrink?: string;
   /**
    * @remarks
-   * The event target. You must select one and only one sink.
+   * The event target. You must select one and only one Sink type to configure.
    */
   sinkShrink?: string;
   /**
    * @remarks
-   * The event provider. You must specify exactly one source.
+   * The event provider. You must select exactly one source type and configure its parameters.
    */
   sourceShrink?: string;
   /**
    * @remarks
-   * The list of tags. Up to 20 tags are supported.
+   * The list of tags. You can specify up to 20 tags.
    */
   tags?: CreateEventStreamingShrinkRequestTags[];
   /**

@@ -72,6 +72,9 @@ export class BaiLianAgentTransformParameters extends $dara.Model {
   /**
    * @remarks
    * The prompt.
+   * 
+   * @example
+   * {"Form":"CONSTANT","Value":"请提取以下事件的关键词"}
    */
   prompt?: BaiLianAgentTransformParametersPrompt;
   /**

@@ -74,6 +74,9 @@ export class DashScopeTransformParameters extends $dara.Model {
   /**
    * @remarks
    * The prompts.
+   * 
+   * @example
+   * [{"Role":"user","Form":"CONSTANT","Value":"请总结以下事件内容"}]
    */
   messages?: DashScopeTransformParametersMessages[];
   /**

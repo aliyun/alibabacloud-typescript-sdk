@@ -18,6 +18,9 @@ export class QueryEventResponseBody extends $dara.Model {
   /**
    * @remarks
    * The content of the event.
+   * 
+   * @example
+   * {"aliyunaccountid":"1000000000000000","aliyunoriginalaccountid":"1000000000000000","aliyunpublishtime":"2026-11-30T09:24:46.774Z","aliyunregionid":"cn-hangzhou","data":{"test":true},"datacontenttype":"application/json","id":"my-event-evidence-1130","source":"my.test","specversion":"1.0","type":"my.test"}
    */
   data?: { [key: string]: any };
   /**
