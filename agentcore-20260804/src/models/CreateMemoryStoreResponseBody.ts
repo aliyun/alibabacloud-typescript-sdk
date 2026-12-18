@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMemoryStoreResponseBodyDataEncryption extends $dara.Model {
   /**
    * @remarks
-   * The version of the verified coverage list.
+   * The encryption coverage version.
    * 
    * @example
    * memory-common-pool-memories-ots-v1
@@ -13,7 +13,7 @@ export class CreateMemoryStoreResponseBodyDataEncryption extends $dara.Model {
   coverageVersion?: string;
   /**
    * @remarks
-   * The authorization and availability status of the customer key. For the real-time status, refer to the details.
+   * The key usage status.
    * 
    * @example
    * AVAILABLE
@@ -21,7 +21,7 @@ export class CreateMemoryStoreResponseBodyDataEncryption extends $dara.Model {
   keyStatus?: string;
   /**
    * @remarks
-   * The masked ID of the customer-managed key.
+   * The masked key ID.
    * 
    * @example
    * ****abcdef
@@ -29,7 +29,7 @@ export class CreateMemoryStoreResponseBodyDataEncryption extends $dara.Model {
   maskedKeyId?: string;
   /**
    * @remarks
-   * The encryption mode. NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed encryption.
+   * The encryption mode.
    * 
    * @example
    * NONE
@@ -37,7 +37,7 @@ export class CreateMemoryStoreResponseBodyDataEncryption extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * This field is omitted in NONE mode. OTS_BASE_TABLES indicates that independent base tables have passed verification. UNVERIFIED indicates that the coverage is pending verification.
+   * The verified coverage scope.
    * 
    * @example
    * OTS_BASE_TABLES
@@ -72,10 +72,160 @@ export class CreateMemoryStoreResponseBodyDataEncryption extends $dara.Model {
   }
 }
 
+export class CreateMemoryStoreResponseBodyDataImportProgress extends $dara.Model {
+  /**
+   * @remarks
+   * The import phase. PENDING indicates that the system is waiting for initialization. BACKFILLING indicates that backfilling is in progress. FOLLOWING indicates that historical data has transitioned to incremental consumption. RETRYING indicates that the system is retrying due to dependency errors.
+   * 
+   * @example
+   * FOLLOWING
+   */
+  status?: string;
+  static names(): { [key: string]: string } {
+    return {
+      status: 'status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      status: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateMemoryStoreResponseBodyDataSourceResource extends $dara.Model {
+  /**
+   * @remarks
+   * The exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.
+   */
+  agentIds?: string[];
+  /**
+   * @remarks
+   * Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.
+   */
+  agentNames?: string[];
+  /**
+   * @remarks
+   * Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. The space must be in the same region as the workspace to which the memory store belongs. The system resolves the trajectory storage location in the background.
+   * 
+   * @example
+   * support-demo
+   */
+  agentSpace?: string;
+  /**
+   * @remarks
+   * The start time for reading trajectories based on the trajectory reception time, in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.
+   * 
+   * @example
+   * 2026-12-02T06:00:00Z
+   */
+  beginTime?: string;
+  /**
+   * @remarks
+   * A non-negative integer. If this parameter is omitted, no limit is applied.
+   * 
+   * @example
+   * 3
+   */
+  minStepCount?: number;
+  /**
+   * @remarks
+   * Matches any service name. A trailing asterisk (*) is supported in the name. If this parameter is omitted or an empty array is passed, all services are matched.
+   */
+  serviceNames?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      agentIds: 'agentIds',
+      agentNames: 'agentNames',
+      agentSpace: 'agentSpace',
+      beginTime: 'beginTime',
+      minStepCount: 'minStepCount',
+      serviceNames: 'serviceNames',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      agentIds: { 'type': 'array', 'itemType': 'string' },
+      agentNames: { 'type': 'array', 'itemType': 'string' },
+      agentSpace: 'string',
+      beginTime: 'string',
+      minStepCount: 'number',
+      serviceNames: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.agentIds)) {
+      $dara.Model.validateArray(this.agentIds);
+    }
+    if(Array.isArray(this.agentNames)) {
+      $dara.Model.validateArray(this.agentNames);
+    }
+    if(Array.isArray(this.serviceNames)) {
+      $dara.Model.validateArray(this.serviceNames);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateMemoryStoreResponseBodyDataSource extends $dara.Model {
+  /**
+   * @remarks
+   * Required when source is specified. Select an AgentLoop AgentSpace and trajectory filter conditions.
+   */
+  resource?: CreateMemoryStoreResponseBodyDataSourceResource;
+  /**
+   * @remarks
+   * Required when source is specified. Set the value to TRAJECTORY, which indicates that AgentLoop trajectories are imported.
+   * 
+   * @example
+   * TRAJECTORY
+   */
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      resource: 'resource',
+      type: 'type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      resource: CreateMemoryStoreResponseBodyDataSourceResource,
+      type: 'string',
+    };
+  }
+
+  validate() {
+    if(this.resource && typeof (this.resource as any).validate === 'function') {
+      (this.resource as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateMemoryStoreResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+   * The creation time. It is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
    * 
    * @example
    * 2026-09-23T10:00:00Z
@@ -83,20 +233,20 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The description of the memory store.
+   * The MemoryStore description.
    * 
    * @example
-   * Saves long-term user preferences
+   * Used to store long-term user preferences
    */
   description?: string;
   /**
    * @remarks
-   * The encryption mode and verified coverage of the current memory store.
+   * The data encryption settings.
    */
   encryption?: CreateMemoryStoreResponseBodyDataEncryption;
   /**
    * @remarks
-   * The number of events. You can call GetMemoryStore to query this value.
+   * The number of events.
    * 
    * @example
    * 20
@@ -112,7 +262,12 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
   extractInstructions?: string;
   /**
    * @remarks
-   * The number of valid memories. You can call GetMemoryStore to query this value.
+   * The progress of historical backfill and incremental consumption. This field is returned when an SLS source is bound.
+   */
+  importProgress?: CreateMemoryStoreResponseBodyDataImportProgress;
+  /**
+   * @remarks
+   * The number of valid memories.
    * 
    * @example
    * 10
@@ -120,7 +275,7 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
   memoryCount?: number;
   /**
    * @remarks
-   * The ID of the memory store.
+   * The MemoryStore ID.
    * 
    * @example
    * ms-2f5f9c5a8d0e4c3b
@@ -128,7 +283,7 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
   memoryStoreId?: string;
   /**
    * @remarks
-   * The name of the memory store. The name cannot be modified after creation.
+   * The MemoryStore name. It cannot be modified after creation.
    * 
    * @example
    * customer-memory
@@ -136,7 +291,12 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
   memoryStoreName?: string;
   /**
    * @remarks
-   * The lifecycle status of the memory store.
+   * The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.
+   */
+  source?: CreateMemoryStoreResponseBodyDataSource;
+  /**
+   * @remarks
+   * The lifecycle status of the MemoryStore.
    * 
    * @example
    * Ready
@@ -144,7 +304,7 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+   * The last updated time. It is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
    * 
    * @example
    * 2026-09-23T10:05:00Z
@@ -165,9 +325,11 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
       encryption: 'encryption',
       eventCount: 'eventCount',
       extractInstructions: 'extractInstructions',
+      importProgress: 'importProgress',
       memoryCount: 'memoryCount',
       memoryStoreId: 'memoryStoreId',
       memoryStoreName: 'memoryStoreName',
+      source: 'source',
       status: 'status',
       updatedAt: 'updatedAt',
       workspaceId: 'workspaceId',
@@ -181,9 +343,11 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
       encryption: CreateMemoryStoreResponseBodyDataEncryption,
       eventCount: 'number',
       extractInstructions: 'string',
+      importProgress: CreateMemoryStoreResponseBodyDataImportProgress,
       memoryCount: 'number',
       memoryStoreId: 'string',
       memoryStoreName: 'string',
+      source: CreateMemoryStoreResponseBodyDataSource,
       status: 'string',
       updatedAt: 'string',
       workspaceId: 'string',
@@ -193,6 +357,12 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
   validate() {
     if(this.encryption && typeof (this.encryption as any).validate === 'function') {
       (this.encryption as any).validate();
+    }
+    if(this.importProgress && typeof (this.importProgress as any).validate === 'function') {
+      (this.importProgress as any).validate();
+    }
+    if(this.source && typeof (this.source as any).validate === 'function') {
+      (this.source as any).validate();
     }
     super.validate();
   }
@@ -213,7 +383,7 @@ export class CreateMemoryStoreResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The memory store details.
+   * The MemoryStore details.
    */
   data?: CreateMemoryStoreResponseBodyData;
   /**

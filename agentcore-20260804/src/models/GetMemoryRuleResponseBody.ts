@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMemoryRuleResponseBodyDataStrategy extends $dara.Model {
   /**
    * @remarks
-   * The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
+   * The custom extraction requirements used to restrict the content to be retained. If a conflict occurs with the memory store extraction instruction, the settings of this rule prevail. The auto type does not support non-empty instructions.
    * 
    * @example
    * Retain only long-term preferences explicitly expressed by the user
@@ -13,7 +13,7 @@ export class GetMemoryRuleResponseBodyDataStrategy extends $dara.Model {
   instruction?: string;
   /**
    * @remarks
-   * type
+   * The type of the memory extraction strategy. Valid values: auto (automatic extraction, which currently generates semantic memories), semantic (semantic memory), skill (skill), user_profile (user preference), and session_summary (session summary).
    * 
    * This parameter is required.
    * 
@@ -44,10 +44,69 @@ export class GetMemoryRuleResponseBodyDataStrategy extends $dara.Model {
   }
 }
 
+export class GetMemoryRuleResponseBodyDataTrigger extends $dara.Model {
+  /**
+   * @remarks
+   * The trigger interval. Timing starts when the server receives the earliest message to be extracted in the same session, and extraction is triggered when the specified interval is reached. Subsequent messages do not reset the timer. Extraction is not triggered when there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.
+   * 
+   * @example
+   * 60
+   * 
+   * **if can be null:**
+   * false
+   */
+  intervalSeconds?: number;
+  /**
+   * @remarks
+   * The threshold for the number of messages to be extracted in the same session. Extraction is triggered when the cumulative number of messages reaches this value. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.
+   * 
+   * @example
+   * 5
+   * 
+   * **if can be null:**
+   * false
+   */
+  messageCount?: number;
+  /**
+   * @remarks
+   * The threshold for the number of tokens in the text of messages to be extracted in the same session. Extraction is triggered when the cumulative number of tokens reaches this value. Valid values: 100 to 500,000. Default value: 5,000.
+   * 
+   * @example
+   * 1024
+   * 
+   * **if can be null:**
+   * false
+   */
+  tokenCount?: number;
+  static names(): { [key: string]: string } {
+    return {
+      intervalSeconds: 'intervalSeconds',
+      messageCount: 'messageCount',
+      tokenCount: 'tokenCount',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      intervalSeconds: 'number',
+      messageCount: 'number',
+      tokenCount: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetMemoryRuleResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * createdAt
+   * The time when the rule was created. The time is in RFC 3339 format with time zone information.
    * 
    * This parameter is required.
    * 
@@ -57,7 +116,7 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * description
+   * The description of the memory rule. The description can be up to 1,024 characters in length.
    * 
    * @example
    * Extract long-term preferences explicitly expressed by the user
@@ -65,14 +124,14 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * enabled
+   * Indicates whether the rule is enabled.
    * 
    * This parameter is required.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * failedTaskCount
+   * The number of failed tasks corresponding to the rule.
    * 
    * This parameter is required.
    * 
@@ -82,7 +141,7 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   failedTaskCount?: number;
   /**
    * @remarks
-   * The time when the last execution started, in RFC 3339 format.
+   * The start time of the latest task. The time is in RFC 3339 format with time zone information.
    * 
    * @example
    * 2026-09-23T10:00:00Z
@@ -90,7 +149,7 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   lastExecutedAt?: string;
   /**
    * @remarks
-   * lastTaskId
+   * The ID of the latest task for the rule.
    * 
    * @example
    * task-2f5f9c5a8d0e4c3b
@@ -98,7 +157,7 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   lastTaskId?: string;
   /**
    * @remarks
-   * lastTaskStatus
+   * The execution status of the latest task for the rule.
    * 
    * @example
    * SUCCEEDED
@@ -106,7 +165,7 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   lastTaskStatus?: string;
   /**
    * @remarks
-   * memoryStoreId
+   * The unique identifier of the memory store.
    * 
    * This parameter is required.
    * 
@@ -116,7 +175,7 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   memoryStoreId?: string;
   /**
    * @remarks
-   * name
+   * The name of the memory rule. The name must be 1 to 128 characters in length.
    * 
    * This parameter is required.
    * 
@@ -126,7 +185,7 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * ruleId
+   * The unique identifier of the memory rule.
    * 
    * This parameter is required.
    * 
@@ -136,14 +195,14 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   ruleId?: string;
   /**
    * @remarks
-   * strategy
+   * The memory extraction strategy, including the strategy type and custom extraction requirements.
    * 
    * This parameter is required.
    */
   strategy?: GetMemoryRuleResponseBodyDataStrategy;
   /**
    * @remarks
-   * succeededTaskCount
+   * The number of successful tasks corresponding to the rule.
    * 
    * This parameter is required.
    * 
@@ -153,7 +212,7 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   succeededTaskCount?: number;
   /**
    * @remarks
-   * The total number of distinct task IDs that have started execution. Retries are not counted separately.
+   * The total number of tasks corresponding to the rule.
    * 
    * This parameter is required.
    * 
@@ -163,7 +222,12 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   taskCount?: number;
   /**
    * @remarks
-   * updatedAt
+   * Returns all custom conditions with default values populated. Extraction is triggered when any condition is met. This field is not returned when the system default strategy is used.
+   */
+  trigger?: GetMemoryRuleResponseBodyDataTrigger;
+  /**
+   * @remarks
+   * The time when the rule was last updated. The time is in RFC 3339 format with time zone information.
    * 
    * This parameter is required.
    * 
@@ -186,6 +250,7 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
       strategy: 'strategy',
       succeededTaskCount: 'succeededTaskCount',
       taskCount: 'taskCount',
+      trigger: 'trigger',
       updatedAt: 'updatedAt',
     };
   }
@@ -205,6 +270,7 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
       strategy: GetMemoryRuleResponseBodyDataStrategy,
       succeededTaskCount: 'number',
       taskCount: 'number',
+      trigger: GetMemoryRuleResponseBodyDataTrigger,
       updatedAt: 'string',
     };
   }
@@ -212,6 +278,9 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
   validate() {
     if(this.strategy && typeof (this.strategy as any).validate === 'function') {
       (this.strategy as any).validate();
+    }
+    if(this.trigger && typeof (this.trigger as any).validate === 'function') {
+      (this.trigger as any).validate();
     }
     super.validate();
   }
@@ -224,7 +293,7 @@ export class GetMemoryRuleResponseBodyData extends $dara.Model {
 export class GetMemoryRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * code
+   * The code of the request processing result.
    * 
    * @example
    * SUCCESS
@@ -232,12 +301,12 @@ export class GetMemoryRuleResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * data
+   * The processing result of the request.
    */
   data?: GetMemoryRuleResponseBodyData;
   /**
    * @remarks
-   * httpStatusCode
+   * The HTTP status code corresponding to the request processing result.
    * 
    * @example
    * 200
@@ -245,7 +314,7 @@ export class GetMemoryRuleResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * message
+   * The description of the request processing result.
    * 
    * @example
    * success
@@ -253,7 +322,7 @@ export class GetMemoryRuleResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * requestId
+   * The unique identifier of the request. You can provide this value for troubleshooting.
    * 
    * @example
    * 01A00000-0000-0000-0000-000000000001
@@ -261,7 +330,7 @@ export class GetMemoryRuleResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * success
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

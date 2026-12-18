@@ -8,7 +8,7 @@ export class UpdateMemoryStoreRequestBody extends $dara.Model {
    * The description of the memory store. Maximum length: 1024 characters.
    * 
    * @example
-   * A memory store used to save long-term customer preferences
+   * Memory store used to save long-term customer preferences
    */
   description?: string;
   /**
@@ -45,7 +45,7 @@ export class UpdateMemoryStoreRequestBody extends $dara.Model {
 export class UpdateMemoryStoreRequest extends $dara.Model {
   /**
    * @remarks
-   * The update memory store request.
+   * The request to update a memory store.
    * 
    * This parameter is required.
    */

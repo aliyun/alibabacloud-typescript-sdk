@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteIdentityProviderResponseBodyDataConfiguration extends $dara.Model {
   /**
    * @remarks
-   * HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.
+   * The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. Required for manual entry. Queries return the short name.
    * 
    * @example
    * HTTP-Redirect
@@ -29,7 +29,7 @@ export class DeleteIdentityProviderResponseBodyDataConfiguration extends $dara.M
   loginUrl?: string;
   /**
    * @remarks
-   * The actual switch value, which is Enabled or Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).
+   * The actual switch value. Valid values: Enabled and Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).
    * 
    * @example
    * Enabled
@@ -65,7 +65,7 @@ export class DeleteIdentityProviderResponseBodyDataConfiguration extends $dara.M
 export class DeleteIdentityProviderResponseBodyDataOidc extends $dara.Model {
   /**
    * @remarks
-   * The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+   * The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.
    * 
    * @example
    * https://idp.example.com/authorize
@@ -73,7 +73,7 @@ export class DeleteIdentityProviderResponseBodyDataOidc extends $dara.Model {
   authorizationEndpoint?: string;
   /**
    * @remarks
-   * The default value is client_secret_post. If the value is none, PKCE must be enabled.
+   * The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.
    * 
    * @example
    * client_secret_post
@@ -105,7 +105,7 @@ export class DeleteIdentityProviderResponseBodyDataOidc extends $dara.Model {
   issuer?: string;
   /**
    * @remarks
-   * The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+   * The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.
    * 
    * @example
    * https://idp.example.com/jwks
@@ -113,7 +113,7 @@ export class DeleteIdentityProviderResponseBodyDataOidc extends $dara.Model {
   jwksUri?: string;
   /**
    * @remarks
-   * Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
+   * Specifies whether PKCE is enabled. Default value: true. It must be set to true when no client authentication is used.
    * 
    * @example
    * true
@@ -121,7 +121,7 @@ export class DeleteIdentityProviderResponseBodyDataOidc extends $dara.Model {
   pkceRequired?: boolean;
   /**
    * @remarks
-   * The string array, which must contain openid. Default values: openid, profile, and email.
+   * The string array. It must contain openid. Default values: openid, profile, and email.
    * 
    * @example
    * ["openid","profile","email"]
@@ -129,7 +129,7 @@ export class DeleteIdentityProviderResponseBodyDataOidc extends $dara.Model {
   scopes?: string[];
   /**
    * @remarks
-   * The claim name in the ID token used to match the SCIM externalId. If omitted during the initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.
+   * The claim name in the ID token used to match the SCIM externalId. If omitted during initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.
    * 
    * @example
    * oid
@@ -137,7 +137,7 @@ export class DeleteIdentityProviderResponseBodyDataOidc extends $dara.Model {
   ssoMappingClaim?: string;
   /**
    * @remarks
-   * The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+   * The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.
    * 
    * @example
    * https://idp.example.com/token
@@ -145,7 +145,7 @@ export class DeleteIdentityProviderResponseBodyDataOidc extends $dara.Model {
   tokenEndpoint?: string;
   /**
    * @remarks
-   * The optional absolute HTTPS URL for manual mode. Do not specify this parameter in discovery mode.
+   * The optional absolute HTTPS URL in manual entry mode. Do not specify this parameter in discovery mode.
    * 
    * @example
    * https://idp.example.com/userinfo
@@ -198,7 +198,7 @@ export class DeleteIdentityProviderResponseBodyDataOidc extends $dara.Model {
 export class DeleteIdentityProviderResponseBodyDataSaml extends $dara.Model {
   /**
    * @remarks
-   * HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.
+   * The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. Required for manual entry. Queries return the short name.
    * 
    * @example
    * HTTP-Redirect
@@ -266,7 +266,7 @@ export class DeleteIdentityProviderResponseBodyData extends $dara.Model {
   configuration?: DeleteIdentityProviderResponseBodyDataConfiguration;
   /**
    * @remarks
-   * The type of the external identity provider. Valid values: DingTalk and Feishu.
+   * The external identity provider type. Valid values: DingTalk and Feishu.
    * 
    * @example
    * DingTalk
@@ -279,7 +279,7 @@ export class DeleteIdentityProviderResponseBodyData extends $dara.Model {
   oidc?: DeleteIdentityProviderResponseBodyDataOidc;
   /**
    * @remarks
-   * Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. Initialization with an OIDC placeholder is not supported.
+   * Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. OIDC placeholder initialization is not supported.
    * 
    * @example
    * SAML
@@ -293,15 +293,15 @@ export class DeleteIdentityProviderResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The status. Valid values:
-   * - CONFIGURED: The configuration is accepted and the system is waiting to activate the user pool.
+   * - CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.
    * - SYNCING: Organization members are being synchronized.
-   * - SYNCED: The synchronization of organization members is complete.
+   * - SYNCED: Organization member synchronization is complete.
    * - READY: The binding is in effect.
-   * - SYNC_FAILED: The synchronization of organization members failed.
+   * - SYNC_FAILED: Organization member synchronization failed.
    * - UPDATING: The configuration is being updated.
-   * - UPDATE_FAILED: The configuration update failed.
-   * - DISCONNECTING: The unbinding is in progress.
-   * - DISCONNECT_FAILED: The unbinding failed.
+   * - UPDATE_FAILED: Configuration update failed.
+   * - DISCONNECTING: The binding is being disconnected.
+   * - DISCONNECT_FAILED: Disconnection failed.
    * 
    * @example
    * READY

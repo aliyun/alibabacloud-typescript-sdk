@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateMemoryStoreShrinkRequest extends $dara.Model {
     /**
      * @remarks
-     * The update memory store request.
+     * The request to update a memory store.
      *
      * This parameter is required.
      */

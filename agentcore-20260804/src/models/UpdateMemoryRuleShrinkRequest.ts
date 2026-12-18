@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMemoryRuleShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The JSON request body.
+   * The request body for this operation.
    * 
    * This parameter is required.
    */

@@ -5,15 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class ListMemoryRulesResponseBodyItemsStrategy extends $dara.Model {
   /**
    * @remarks
-   * The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
+   * The custom extraction requirements used to restrict the content to be retained. If a conflict occurs with the memory store extraction instruction, the settings of this rule prevail. The auto type does not support non-empty instructions.
    * 
    * @example
-   * Retain only long-term preferences explicitly expressed by users
+   * Retain only long-term preferences explicitly expressed by the user
    */
   instruction?: string;
   /**
    * @remarks
-   * type
+   * The type of the memory extraction strategy. Valid values:
+   * - auto: Automatic extraction, which currently generates semantic memories.
+   * - semantic: Semantic memory.
+   * - skill: Skill memory.
+   * - user_profile: User preference.
+   * - session_summary: Session summary.
    * 
    * This parameter is required.
    * 
@@ -44,10 +49,69 @@ export class ListMemoryRulesResponseBodyItemsStrategy extends $dara.Model {
   }
 }
 
+export class ListMemoryRulesResponseBodyItemsTrigger extends $dara.Model {
+  /**
+   * @remarks
+   * The time interval for triggering extraction. Timing starts when the server receives the earliest message to be extracted in the same session, and extraction is triggered when the specified interval is reached. Subsequent messages do not reset the timer. Extraction is not triggered when there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value for custom settings: 20.
+   * 
+   * @example
+   * 60
+   * 
+   * **if can be null:**
+   * false
+   */
+  intervalSeconds?: number;
+  /**
+   * @remarks
+   * The threshold for the number of messages to be extracted in the same session. Extraction is triggered when the cumulative number of messages reaches this value. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value for custom settings: 6.
+   * 
+   * @example
+   * 5
+   * 
+   * **if can be null:**
+   * false
+   */
+  messageCount?: number;
+  /**
+   * @remarks
+   * The threshold for the number of tokens in the text of messages to be extracted in the same session. Extraction is triggered when the cumulative number of tokens reaches this value. Valid values: 100 to 500,000. Default value for custom settings: 5,000.
+   * 
+   * @example
+   * 1024
+   * 
+   * **if can be null:**
+   * false
+   */
+  tokenCount?: number;
+  static names(): { [key: string]: string } {
+    return {
+      intervalSeconds: 'intervalSeconds',
+      messageCount: 'messageCount',
+      tokenCount: 'tokenCount',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      intervalSeconds: 'number',
+      messageCount: 'number',
+      tokenCount: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListMemoryRulesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * createdAt
+   * The time when the rule was created. The time is displayed in the RFC 3339 format with a time zone.
    * 
    * This parameter is required.
    * 
@@ -57,22 +121,22 @@ export class ListMemoryRulesResponseBodyItems extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * description
+   * The description of the memory rule. The description can be up to 1,024 characters in length.
    * 
    * @example
-   * Extracts long-term preferences explicitly expressed by users
+   * Extract long-term preferences explicitly expressed by the user
    */
   description?: string;
   /**
    * @remarks
-   * enabled
+   * Specifies whether the rule is enabled.
    * 
    * This parameter is required.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * memoryStoreId
+   * The unique ID of the memory store.
    * 
    * This parameter is required.
    * 
@@ -82,7 +146,7 @@ export class ListMemoryRulesResponseBodyItems extends $dara.Model {
   memoryStoreId?: string;
   /**
    * @remarks
-   * name
+   * The name of the memory rule. The name must be 1 to 128 characters in length.
    * 
    * This parameter is required.
    * 
@@ -92,7 +156,7 @@ export class ListMemoryRulesResponseBodyItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * ruleId
+   * The unique ID of the memory rule.
    * 
    * This parameter is required.
    * 
@@ -102,14 +166,19 @@ export class ListMemoryRulesResponseBodyItems extends $dara.Model {
   ruleId?: string;
   /**
    * @remarks
-   * strategy
+   * The memory extraction strategy, including the strategy type and custom extraction requirements.
    * 
    * This parameter is required.
    */
   strategy?: ListMemoryRulesResponseBodyItemsStrategy;
   /**
    * @remarks
-   * updatedAt
+   * The custom conditions with default values filled in. Extraction is triggered when any condition is met. This field is not returned when the system default strategy is used.
+   */
+  trigger?: ListMemoryRulesResponseBodyItemsTrigger;
+  /**
+   * @remarks
+   * The time when the rule was last updated. The time is displayed in the RFC 3339 format with a time zone.
    * 
    * This parameter is required.
    * 
@@ -126,6 +195,7 @@ export class ListMemoryRulesResponseBodyItems extends $dara.Model {
       name: 'name',
       ruleId: 'ruleId',
       strategy: 'strategy',
+      trigger: 'trigger',
       updatedAt: 'updatedAt',
     };
   }
@@ -139,6 +209,7 @@ export class ListMemoryRulesResponseBodyItems extends $dara.Model {
       name: 'string',
       ruleId: 'string',
       strategy: ListMemoryRulesResponseBodyItemsStrategy,
+      trigger: ListMemoryRulesResponseBodyItemsTrigger,
       updatedAt: 'string',
     };
   }
@@ -146,6 +217,9 @@ export class ListMemoryRulesResponseBodyItems extends $dara.Model {
   validate() {
     if(this.strategy && typeof (this.strategy as any).validate === 'function') {
       (this.strategy as any).validate();
+    }
+    if(this.trigger && typeof (this.trigger as any).validate === 'function') {
+      (this.trigger as any).validate();
     }
     super.validate();
   }
@@ -158,7 +232,7 @@ export class ListMemoryRulesResponseBodyItems extends $dara.Model {
 export class ListMemoryRulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * code
+   * The result code of the request.
    * 
    * @example
    * SUCCESS
@@ -166,7 +240,7 @@ export class ListMemoryRulesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * httpStatusCode
+   * The HTTP status code corresponding to the request processing result.
    * 
    * @example
    * 200
@@ -174,12 +248,12 @@ export class ListMemoryRulesResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * items
+   * The records on the current page.
    */
   items?: ListMemoryRulesResponseBodyItems[];
   /**
    * @remarks
-   * maxResults
+   * The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
    * 
    * @example
    * 100
@@ -187,7 +261,7 @@ export class ListMemoryRulesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * message
+   * The description of the request processing result.
    * 
    * @example
    * success
@@ -195,7 +269,7 @@ export class ListMemoryRulesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * nextToken
+   * The token for the next page. If this parameter is not returned, no more results exist.
    * 
    * @example
    * eyJvZmZzZXQiOjIwMH0=
@@ -203,7 +277,7 @@ export class ListMemoryRulesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * requestId
+   * The unique ID of the request. You can provide this value when troubleshooting call issues.
    * 
    * @example
    * 01A00000-0000-0000-0000-000000000001
@@ -211,12 +285,12 @@ export class ListMemoryRulesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * success
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   /**
    * @remarks
-   * totalCount
+   * The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.
    * 
    * @example
    * 20

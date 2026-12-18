@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteMemoryRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * code
+   * The result code of the request.
    * 
    * @example
    * SUCCESS
@@ -13,7 +13,7 @@ export class DeleteMemoryRuleResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * httpStatusCode
+   * The HTTP status code of the request result.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class DeleteMemoryRuleResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * message
+   * The description of the request result.
    * 
    * @example
    * success
@@ -29,7 +29,7 @@ export class DeleteMemoryRuleResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * requestId
+   * The unique ID of the request. You can provide this value to troubleshoot call issues.
    * 
    * @example
    * 01A00000-0000-0000-0000-000000000001
@@ -37,7 +37,7 @@ export class DeleteMemoryRuleResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * success
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

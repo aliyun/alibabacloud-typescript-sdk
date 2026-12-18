@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListIdentityProvidersResponseBodyItemsConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The SAML binding type, such as HTTP-Redirect or HTTP-POST. This parameter is required for manual configuration. The query returns the short name.
+     * Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual input. Queries return the short name.
      *
      * @example
      * HTTP-Redirect
@@ -10,7 +10,7 @@ export declare class ListIdentityProvidersResponseBodyItemsConfiguration extends
     bindingType?: string;
     /**
      * @remarks
-     * Required when manually filled in. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+     * Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
      *
      * @example
      * https://idp.example.com/entity
@@ -18,7 +18,7 @@ export declare class ListIdentityProvidersResponseBodyItemsConfiguration extends
     entityId?: string;
     /**
      * @remarks
-     * Required when manually filled in. It must be an absolute HTTPS URL without user credentials and fragments.
+     * Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
      *
      * @example
      * https://idp.example.com/sso
@@ -26,7 +26,7 @@ export declare class ListIdentityProvidersResponseBodyItemsConfiguration extends
     loginUrl?: string;
     /**
      * @remarks
-     * The actual SSO logon status of AgentIdentity. The actual switch value is Enabled or Disabled, which is not equivalent to the expected loginEnabled value saved in AC.
+     * The actual switch value. Valid values: Enabled and Disabled. This value is not equivalent to the expected loginEnabled value saved in AC.
      *
      * @example
      * Enabled
@@ -44,6 +44,14 @@ export declare class ListIdentityProvidersResponseBodyItemsConfiguration extends
     });
 }
 export declare class ListIdentityProvidersResponseBodyItemsMetadata extends $dara.Model {
+    /**
+     * @remarks
+     * The identifier of the self-built application used by WeCom.
+     *
+     * @example
+     * 1000001
+     */
+    agentId?: string;
     /**
      * @remarks
      * The App ID of the Lark application. Required when the binding type is Feishu.
@@ -86,7 +94,7 @@ export declare class ListIdentityProvidersResponseBodyItemsMetadata extends $dar
     corpId?: string;
     /**
      * @remarks
-     * Required when manually filled in. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+     * Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
      *
      * @example
      * https://idp.example.com/entity
@@ -94,12 +102,20 @@ export declare class ListIdentityProvidersResponseBodyItemsMetadata extends $dar
     entityId?: string;
     /**
      * @remarks
-     * Required when manually filled in. It must be an absolute HTTPS URL without user credentials and fragments.
+     * Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
      *
      * @example
      * https://idp.example.com/sso
      */
     loginUrl?: string;
+    /**
+     * @remarks
+     * The HTTP or HTTPS address of the customer\"s self-built proxy, used to call WeCom APIs.
+     *
+     * @example
+     * https://proxy.example.com
+     */
+    proxyUrl?: string;
     static names(): {
         [key: string]: string;
     };
@@ -114,7 +130,7 @@ export declare class ListIdentityProvidersResponseBodyItemsMetadata extends $dar
 export declare class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Model {
     /**
      * @remarks
-     * The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+     * The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
      *
      * @example
      * https://idp.example.com/authorize
@@ -122,7 +138,7 @@ export declare class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Mo
     authorizationEndpoint?: string;
     /**
      * @remarks
-     * The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.
+     * Default value: client_secret_post. If the value is none, PKCE must be enabled.
      *
      * @example
      * client_secret_post
@@ -138,7 +154,7 @@ export declare class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Mo
     clientId?: string;
     /**
      * @remarks
-     * The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually specified endpoints.
+     * The absolute HTTPS discovery endpoint. This is mutually exclusive with manually entered endpoints.
      *
      * @example
      * https://idp.example.com/.well-known/openid-configuration
@@ -154,7 +170,7 @@ export declare class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Mo
     issuer?: string;
     /**
      * @remarks
-     * The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+     * The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
      *
      * @example
      * https://idp.example.com/jwks
@@ -162,7 +178,7 @@ export declare class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Mo
     jwksUri?: string;
     /**
      * @remarks
-     * Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
+     * Default value: true. This parameter must be set to true when no client authentication is used.
      *
      * @example
      * true
@@ -170,7 +186,7 @@ export declare class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Mo
     pkceRequired?: boolean;
     /**
      * @remarks
-     * The array of scopes. The array must contain openid. Default values: openid, profile, and email.
+     * An array of strings that must include openid. Default values: openid, profile, and email.
      *
      * @example
      * ["openid","profile","email"]
@@ -178,7 +194,7 @@ export declare class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Mo
     scopes?: string[];
     /**
      * @remarks
-     * The claim name in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. In query results, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.
+     * The name of the claim in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. In queries, the oidc field returns the saved value, and the oidcConfiguration field returns the actual upstream value, which may be empty.
      *
      * @example
      * oid
@@ -186,7 +202,7 @@ export declare class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Mo
     ssoMappingClaim?: string;
     /**
      * @remarks
-     * The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+     * The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
      *
      * @example
      * https://idp.example.com/token
@@ -194,7 +210,7 @@ export declare class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Mo
     tokenEndpoint?: string;
     /**
      * @remarks
-     * The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.
+     * The absolute HTTPS URL optional for manual mode. Do not specify this parameter in discovery mode.
      *
      * @example
      * https://idp.example.com/userinfo
@@ -214,7 +230,7 @@ export declare class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Mo
 export declare class ListIdentityProvidersResponseBodyItemsSaml extends $dara.Model {
     /**
      * @remarks
-     * The SAML binding type, such as HTTP-Redirect or HTTP-POST. This parameter is required for manual configuration. The query returns the short name.
+     * Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual input. Queries return the short name.
      *
      * @example
      * HTTP-Redirect
@@ -222,7 +238,7 @@ export declare class ListIdentityProvidersResponseBodyItemsSaml extends $dara.Mo
     bindingType?: string;
     /**
      * @remarks
-     * Required when manually filled in. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+     * Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
      *
      * @example
      * https://idp.example.com/entity
@@ -230,7 +246,7 @@ export declare class ListIdentityProvidersResponseBodyItemsSaml extends $dara.Mo
     entityId?: string;
     /**
      * @remarks
-     * Required when manually filled in. It must be an absolute HTTPS URL without user credentials and fragments.
+     * Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
      *
      * @example
      * https://idp.example.com/sso
@@ -238,7 +254,7 @@ export declare class ListIdentityProvidersResponseBodyItemsSaml extends $dara.Mo
     loginUrl?: string;
     /**
      * @remarks
-     * The list of IdP signing certificates. A non-empty array is required for manual configuration. Use PEM X.509 certificate text. The system validates the current validity period. A maximum of two unique certificates are allowed.
+     * A non-empty array is required for manual input. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
      *
      * @example
      * ["-----BEGIN CERTIFICATE-----\\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\\n-----END CERTIFICATE-----"]
@@ -258,7 +274,7 @@ export declare class ListIdentityProvidersResponseBodyItemsSaml extends $dara.Mo
 export declare class ListIdentityProvidersResponseBodyItemsSyncScope extends $dara.Model {
     /**
      * @remarks
-     * When set to SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When set to AllAuthorized, pass an empty array or omit this field.
+     * When set to SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When set to AllAuthorized, pass an empty array or omit this parameter.
      *
      * @example
      * ["10001"]
@@ -266,7 +282,7 @@ export declare class ListIdentityProvidersResponseBodyItemsSyncScope extends $da
     departmentIds?: string[];
     /**
      * @remarks
-     * AllAuthorized: the full authorized scope, limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. A valid mode must be provided and verified by the backend when explicitly submitting syncScope.
+     * AllAuthorized: the full authorization scope, limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. A valid mode must be provided and verified by the backend when syncScope is explicitly submitted.
      *
      * @example
      * SelectedDepartments
@@ -286,12 +302,12 @@ export declare class ListIdentityProvidersResponseBodyItemsSyncScope extends $da
 export declare class ListIdentityProvidersResponseBodyItems extends $dara.Model {
     /**
      * @remarks
-     * The actual upstream configuration. The actual SAML configuration is read on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
+     * The actual SAML configuration is read back on demand only by GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
      */
     configuration?: ListIdentityProvidersResponseBodyItemsConfiguration;
     /**
      * @remarks
-     * The creation time in UTC format based on RFC 3339.
+     * The creation time in UTC format compliant with RFC 3339.
      *
      * @example
      * 2026-08-12T03:04:05Z
@@ -315,7 +331,7 @@ export declare class ListIdentityProvidersResponseBodyItems extends $dara.Model 
     identityProviderType?: string;
     /**
      * @remarks
-     * The logon callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned when the user pool is not activated.
+     * The login callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned when the user pool is not activated.
      *
      * @example
      * https://signin-cn-hangzhou.aliyunagentid.com/up-123456/dingtalk/callback
@@ -333,7 +349,7 @@ export declare class ListIdentityProvidersResponseBodyItems extends $dara.Model 
     metadata?: ListIdentityProvidersResponseBodyItemsMetadata;
     /**
      * @remarks
-     * The security summary of the expected configuration. It does not contain credentials. The original SAML fields and meanings are retained.
+     * The security summary of the expected configuration. Credentials are not included. The original SAML fields and meanings are retained.
      */
     oidc?: ListIdentityProvidersResponseBodyItemsOidc;
     /**
@@ -346,12 +362,12 @@ export declare class ListIdentityProvidersResponseBodyItems extends $dara.Model 
     protocol?: string;
     /**
      * @remarks
-     * The input supports either XML or complete manual entry. The query returns the standardized configuration and does not echo the original XML. It can be omitted when not configured.
+     * Supports either XML input or complete manual input. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if not configured.
      */
     saml?: ListIdentityProvidersResponseBodyItemsSaml;
     /**
      * @remarks
-     * The binding status. Valid values: CONFIGURED (the configuration is accepted, waiting for the user pool to be activated), SYNCING (synchronizing organization members), SYNCED (organization member synchronization is completed), READY (the binding is in effect), SYNC_FAILED (organization member synchronization failed), UPDATING (updating the configuration), UPDATE_FAILED (configuration update failed), DISCONNECTING (disconnecting), and DISCONNECT_FAILED (disconnection failed).
+     * The binding status. Valid values: CONFIGURED (the configuration is accepted and waiting for the user pool to be activated), SYNCING (synchronizing organization members), SYNCED (organization member synchronization is completed), READY (the binding is in effect), SYNC_FAILED (organization member synchronization failed), UPDATING (updating the configuration), UPDATE_FAILED (configuration update failed), DISCONNECTING (disconnecting), and DISCONNECT_FAILED (disconnection failed).
      *
      * @example
      * READY
@@ -359,17 +375,17 @@ export declare class ListIdentityProvidersResponseBodyItems extends $dara.Model 
     status?: string;
     /**
      * @remarks
-     * Specifies whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users from this external identity provider.
+     * Specifies whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users by this external identity provider.
      */
     syncEnabled?: boolean;
     /**
      * @remarks
-     * Follows the department-based sync scope definition. If omitted during creation, it defaults to AllAuthorized, and the first vendor sync is determined by syncOnBind. If omitted or null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full sync.
+     * Follows the department-based sync scope definition. If omitted during creation, it defaults to AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger full synchronization.
      */
     syncScope?: ListIdentityProvidersResponseBodyItemsSyncScope;
     /**
      * @remarks
-     * The time of the last modification in UTC format based on RFC 3339.
+     * The time of the last modification in UTC format compliant with RFC 3339.
      *
      * @example
      * 2026-08-12T03:04:05Z
@@ -418,7 +434,7 @@ export declare class ListIdentityProvidersResponseBody extends $dara.Model {
     items?: ListIdentityProvidersResponseBodyItems[];
     /**
      * @remarks
-     * The maximum number of records per page for this query.
+     * The maximum number of records per page that takes effect in this query.
      *
      * @example
      * 10
@@ -434,7 +450,7 @@ export declare class ListIdentityProvidersResponseBody extends $dara.Model {
     message?: string;
     /**
      * @remarks
-     * The token for the next page. Empty if there is no next page.
+     * The cursor for the next page. Empty when there is no next page.
      *
      * @example
      * aWRlbnRpdHktcHJvdmlkZXItb2Zmc2V0OjEw

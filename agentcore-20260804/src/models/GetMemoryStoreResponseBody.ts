@@ -29,7 +29,7 @@ export class GetMemoryStoreResponseBodyDataEncryption extends $dara.Model {
   maskedKeyId?: string;
   /**
    * @remarks
-   * The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).
+   * The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed encryption), and CUSTOMER_MANAGED (customer-managed encryption).
    * 
    * @example
    * NONE
@@ -37,7 +37,7 @@ export class GetMemoryStoreResponseBodyDataEncryption extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables have passed verification) and UNVERIFIED (coverage is pending verification).
+   * The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).
    * 
    * @example
    * OTS_BASE_TABLES
@@ -72,6 +72,156 @@ export class GetMemoryStoreResponseBodyDataEncryption extends $dara.Model {
   }
 }
 
+export class GetMemoryStoreResponseBodyDataImportProgress extends $dara.Model {
+  /**
+   * @remarks
+   * The import phase. Valid values: PENDING (waiting for initialization), BACKFILLING (backfilling in progress), FOLLOWING (historical data has transitioned to incremental consumption), and RETRYING (retrying due to dependency errors).
+   * 
+   * @example
+   * FOLLOWING
+   */
+  status?: string;
+  static names(): { [key: string]: string } {
+    return {
+      status: 'status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      status: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetMemoryStoreResponseBodyDataSourceResource extends $dara.Model {
+  /**
+   * @remarks
+   * Exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.
+   */
+  agentIds?: string[];
+  /**
+   * @remarks
+   * Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.
+   */
+  agentNames?: string[];
+  /**
+   * @remarks
+   * Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. It must be in the same region as the workspace to which the memory space belongs. The backend parses the trajectory storage location.
+   * 
+   * @example
+   * support-demo
+   */
+  agentSpace?: string;
+  /**
+   * @remarks
+   * Read by trajectory reception time in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory space.
+   * 
+   * @example
+   * 2026-12-02T06:00:00Z
+   */
+  beginTime?: string;
+  /**
+   * @remarks
+   * A non-negative integer. If this parameter is omitted, no limit is applied.
+   * 
+   * @example
+   * 3
+   */
+  minStepCount?: number;
+  /**
+   * @remarks
+   * Matches any service name. A single asterisk at the end of the name is supported. If this parameter is omitted or an empty array is passed, all services are matched.
+   */
+  serviceNames?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      agentIds: 'agentIds',
+      agentNames: 'agentNames',
+      agentSpace: 'agentSpace',
+      beginTime: 'beginTime',
+      minStepCount: 'minStepCount',
+      serviceNames: 'serviceNames',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      agentIds: { 'type': 'array', 'itemType': 'string' },
+      agentNames: { 'type': 'array', 'itemType': 'string' },
+      agentSpace: 'string',
+      beginTime: 'string',
+      minStepCount: 'number',
+      serviceNames: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.agentIds)) {
+      $dara.Model.validateArray(this.agentIds);
+    }
+    if(Array.isArray(this.agentNames)) {
+      $dara.Model.validateArray(this.agentNames);
+    }
+    if(Array.isArray(this.serviceNames)) {
+      $dara.Model.validateArray(this.serviceNames);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetMemoryStoreResponseBodyDataSource extends $dara.Model {
+  /**
+   * @remarks
+   * Required when source is specified. Select the AgentLoop AgentSpace and trajectory filter conditions.
+   */
+  resource?: GetMemoryStoreResponseBodyDataSourceResource;
+  /**
+   * @remarks
+   * Required when source is specified. Valid values: TRAJECTORY (imports AgentLoop trajectories).
+   * 
+   * @example
+   * TRAJECTORY
+   */
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      resource: 'resource',
+      type: 'type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      resource: GetMemoryStoreResponseBodyDataSourceResource,
+      type: 'string',
+    };
+  }
+
+  validate() {
+    if(this.resource && typeof (this.resource as any).validate === 'function') {
+      (this.resource as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetMemoryStoreResponseBodyData extends $dara.Model {
   /**
    * @remarks
@@ -83,7 +233,7 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The description of the MemoryStore.
+   * The MemoryStore description.
    * 
    * @example
    * Used to save long-term user preferences
@@ -112,6 +262,11 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
   extractInstructions?: string;
   /**
    * @remarks
+   * The historical backfill and incremental consumption progress returned when an SLS source is bound.
+   */
+  importProgress?: GetMemoryStoreResponseBodyDataImportProgress;
+  /**
+   * @remarks
    * The number of valid memories. You can query this by calling GetMemoryStore.
    * 
    * @example
@@ -128,12 +283,17 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
   memoryStoreId?: string;
   /**
    * @remarks
-   * The name of the MemoryStore. It cannot be modified after creation.
+   * The MemoryStore name. It cannot be modified after creation.
    * 
    * @example
    * customer-memory
    */
   memoryStoreName?: string;
+  /**
+   * @remarks
+   * The automatic import source bound during creation. This field is returned only for memory spaces configured with external imports.
+   */
+  source?: GetMemoryStoreResponseBodyDataSource;
   /**
    * @remarks
    * The lifecycle status of the MemoryStore.
@@ -152,7 +312,7 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
   updatedAt?: string;
   /**
    * @remarks
-   * The AgentCore workspace ID.
+   * The ID of the AgentCore workspace.
    * 
    * @example
    * ws-2f5f9c5a8d0e4c3b
@@ -165,9 +325,11 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
       encryption: 'encryption',
       eventCount: 'eventCount',
       extractInstructions: 'extractInstructions',
+      importProgress: 'importProgress',
       memoryCount: 'memoryCount',
       memoryStoreId: 'memoryStoreId',
       memoryStoreName: 'memoryStoreName',
+      source: 'source',
       status: 'status',
       updatedAt: 'updatedAt',
       workspaceId: 'workspaceId',
@@ -181,9 +343,11 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
       encryption: GetMemoryStoreResponseBodyDataEncryption,
       eventCount: 'number',
       extractInstructions: 'string',
+      importProgress: GetMemoryStoreResponseBodyDataImportProgress,
       memoryCount: 'number',
       memoryStoreId: 'string',
       memoryStoreName: 'string',
+      source: GetMemoryStoreResponseBodyDataSource,
       status: 'string',
       updatedAt: 'string',
       workspaceId: 'string',
@@ -193,6 +357,12 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
   validate() {
     if(this.encryption && typeof (this.encryption as any).validate === 'function') {
       (this.encryption as any).validate();
+    }
+    if(this.importProgress && typeof (this.importProgress as any).validate === 'function') {
+      (this.importProgress as any).validate();
+    }
+    if(this.source && typeof (this.source as any).validate === 'function') {
+      (this.source as any).validate();
     }
     super.validate();
   }

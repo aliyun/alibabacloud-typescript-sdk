@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CreateMemoryStoreRequest = exports.CreateMemoryStoreRequestBody = exports.CreateMemoryStoreRequestBodyEncryption = void 0;
+exports.CreateMemoryStoreRequest = exports.CreateMemoryStoreRequestBody = exports.CreateMemoryStoreRequestBodySource = exports.CreateMemoryStoreRequestBodySourceResource = exports.CreateMemoryStoreRequestBodyEncryption = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class CreateMemoryStoreRequestBodyEncryption extends $dara.Model {
@@ -47,6 +47,68 @@ class CreateMemoryStoreRequestBodyEncryption extends $dara.Model {
     }
 }
 exports.CreateMemoryStoreRequestBodyEncryption = CreateMemoryStoreRequestBodyEncryption;
+class CreateMemoryStoreRequestBodySourceResource extends $dara.Model {
+    static names() {
+        return {
+            agentIds: 'agentIds',
+            agentNames: 'agentNames',
+            agentSpace: 'agentSpace',
+            beginTime: 'beginTime',
+            minStepCount: 'minStepCount',
+            serviceNames: 'serviceNames',
+        };
+    }
+    static types() {
+        return {
+            agentIds: { 'type': 'array', 'itemType': 'string' },
+            agentNames: { 'type': 'array', 'itemType': 'string' },
+            agentSpace: 'string',
+            beginTime: 'string',
+            minStepCount: 'number',
+            serviceNames: { 'type': 'array', 'itemType': 'string' },
+        };
+    }
+    validate() {
+        if (Array.isArray(this.agentIds)) {
+            $dara.Model.validateArray(this.agentIds);
+        }
+        if (Array.isArray(this.agentNames)) {
+            $dara.Model.validateArray(this.agentNames);
+        }
+        if (Array.isArray(this.serviceNames)) {
+            $dara.Model.validateArray(this.serviceNames);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateMemoryStoreRequestBodySourceResource = CreateMemoryStoreRequestBodySourceResource;
+class CreateMemoryStoreRequestBodySource extends $dara.Model {
+    static names() {
+        return {
+            resource: 'resource',
+            type: 'type',
+        };
+    }
+    static types() {
+        return {
+            resource: CreateMemoryStoreRequestBodySourceResource,
+            type: 'string',
+        };
+    }
+    validate() {
+        if (this.resource && typeof this.resource.validate === 'function') {
+            this.resource.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateMemoryStoreRequestBodySource = CreateMemoryStoreRequestBodySource;
 class CreateMemoryStoreRequestBody extends $dara.Model {
     static names() {
         return {
@@ -54,6 +116,7 @@ class CreateMemoryStoreRequestBody extends $dara.Model {
             encryption: 'encryption',
             extractInstructions: 'extractInstructions',
             memoryStoreName: 'memoryStoreName',
+            source: 'source',
         };
     }
     static types() {
@@ -62,11 +125,15 @@ class CreateMemoryStoreRequestBody extends $dara.Model {
             encryption: CreateMemoryStoreRequestBodyEncryption,
             extractInstructions: 'string',
             memoryStoreName: 'string',
+            source: CreateMemoryStoreRequestBodySource,
         };
     }
     validate() {
         if (this.encryption && typeof this.encryption.validate === 'function') {
             this.encryption.validate();
+        }
+        if (this.source && typeof this.source.validate === 'function') {
+            this.source.validate();
         }
         super.validate();
     }

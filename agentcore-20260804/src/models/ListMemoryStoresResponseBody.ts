@@ -72,6 +72,156 @@ export class ListMemoryStoresResponseBodyItemsEncryption extends $dara.Model {
   }
 }
 
+export class ListMemoryStoresResponseBodyItemsImportProgress extends $dara.Model {
+  /**
+   * @remarks
+   * PENDING indicates waiting for initialization. BACKFILLING indicates backfilling is in progress. FOLLOWING indicates that historical data has transitioned to incremental consumption. RETRYING indicates that a retry is in progress due to a dependency error.
+   * 
+   * @example
+   * FOLLOWING
+   */
+  status?: string;
+  static names(): { [key: string]: string } {
+    return {
+      status: 'status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      status: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListMemoryStoresResponseBodyItemsSourceResource extends $dara.Model {
+  /**
+   * @remarks
+   * Exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.
+   */
+  agentIds?: string[];
+  /**
+   * @remarks
+   * Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.
+   */
+  agentNames?: string[];
+  /**
+   * @remarks
+   * Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. It must be in the same region as the workspace to which the memory store belongs. The backend parses the trajectory storage location.
+   * 
+   * @example
+   * support-demo
+   */
+  agentSpace?: string;
+  /**
+   * @remarks
+   * Read by trajectory reception time in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.
+   * 
+   * @example
+   * 2026-12-02T06:00:00Z
+   */
+  beginTime?: string;
+  /**
+   * @remarks
+   * A non-negative integer. If this parameter is omitted, no limit is applied.
+   * 
+   * @example
+   * 3
+   */
+  minStepCount?: number;
+  /**
+   * @remarks
+   * Matches any service name. A single asterisk at the end of the name is supported. If this parameter is omitted or an empty array is passed, all services are matched.
+   */
+  serviceNames?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      agentIds: 'agentIds',
+      agentNames: 'agentNames',
+      agentSpace: 'agentSpace',
+      beginTime: 'beginTime',
+      minStepCount: 'minStepCount',
+      serviceNames: 'serviceNames',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      agentIds: { 'type': 'array', 'itemType': 'string' },
+      agentNames: { 'type': 'array', 'itemType': 'string' },
+      agentSpace: 'string',
+      beginTime: 'string',
+      minStepCount: 'number',
+      serviceNames: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.agentIds)) {
+      $dara.Model.validateArray(this.agentIds);
+    }
+    if(Array.isArray(this.agentNames)) {
+      $dara.Model.validateArray(this.agentNames);
+    }
+    if(Array.isArray(this.serviceNames)) {
+      $dara.Model.validateArray(this.serviceNames);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListMemoryStoresResponseBodyItemsSource extends $dara.Model {
+  /**
+   * @remarks
+   * Required when source is specified. Select the AgentLoop AgentSpace and trajectory filter conditions.
+   */
+  resource?: ListMemoryStoresResponseBodyItemsSourceResource;
+  /**
+   * @remarks
+   * Required when source is specified. Valid value: TRAJECTORY (imports AgentLoop trajectories).
+   * 
+   * @example
+   * TRAJECTORY
+   */
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      resource: 'resource',
+      type: 'type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      resource: ListMemoryStoresResponseBodyItemsSourceResource,
+      type: 'string',
+    };
+  }
+
+  validate() {
+    if(this.resource && typeof (this.resource as any).validate === 'function') {
+      (this.resource as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListMemoryStoresResponseBodyItems extends $dara.Model {
   /**
    * @remarks
@@ -86,7 +236,7 @@ export class ListMemoryStoresResponseBodyItems extends $dara.Model {
    * The description of the MemoryStore.
    * 
    * @example
-   * Used to save long-term user preferences
+   * Used to store long-term user preferences
    */
   description?: string;
   /**
@@ -102,6 +252,11 @@ export class ListMemoryStoresResponseBodyItems extends $dara.Model {
    * Extract only long-term preferences explicitly expressed by the user
    */
   extractInstructions?: string;
+  /**
+   * @remarks
+   * The progress of historical backfill and incremental consumption when an SLS source is bound.
+   */
+  importProgress?: ListMemoryStoresResponseBodyItemsImportProgress;
   /**
    * @remarks
    * The MemoryStore ID.
@@ -120,6 +275,11 @@ export class ListMemoryStoresResponseBodyItems extends $dara.Model {
   memoryStoreName?: string;
   /**
    * @remarks
+   * The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.
+   */
+  source?: ListMemoryStoresResponseBodyItemsSource;
+  /**
+   * @remarks
    * The lifecycle status of the MemoryStore.
    * 
    * @example
@@ -128,7 +288,7 @@ export class ListMemoryStoresResponseBodyItems extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+   * The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
    * 
    * @example
    * 2026-09-23T10:05:00Z
@@ -148,8 +308,10 @@ export class ListMemoryStoresResponseBodyItems extends $dara.Model {
       description: 'description',
       encryption: 'encryption',
       extractInstructions: 'extractInstructions',
+      importProgress: 'importProgress',
       memoryStoreId: 'memoryStoreId',
       memoryStoreName: 'memoryStoreName',
+      source: 'source',
       status: 'status',
       updatedAt: 'updatedAt',
       workspaceId: 'workspaceId',
@@ -162,8 +324,10 @@ export class ListMemoryStoresResponseBodyItems extends $dara.Model {
       description: 'string',
       encryption: ListMemoryStoresResponseBodyItemsEncryption,
       extractInstructions: 'string',
+      importProgress: ListMemoryStoresResponseBodyItemsImportProgress,
       memoryStoreId: 'string',
       memoryStoreName: 'string',
+      source: ListMemoryStoresResponseBodyItemsSource,
       status: 'string',
       updatedAt: 'string',
       workspaceId: 'string',
@@ -173,6 +337,12 @@ export class ListMemoryStoresResponseBodyItems extends $dara.Model {
   validate() {
     if(this.encryption && typeof (this.encryption as any).validate === 'function') {
       (this.encryption as any).validate();
+    }
+    if(this.importProgress && typeof (this.importProgress as any).validate === 'function') {
+      (this.importProgress as any).validate();
+    }
+    if(this.source && typeof (this.source as any).validate === 'function') {
+      (this.source as any).validate();
     }
     super.validate();
   }

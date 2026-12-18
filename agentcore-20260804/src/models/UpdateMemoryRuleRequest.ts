@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMemoryRuleRequestBodyStrategy extends $dara.Model {
   /**
    * @remarks
-   * If omitted, the original value is retained. An empty string clears the value.
+   * The extraction requirements to update. If omitted, the original value is retained. If an empty string is provided, the value is cleared. The auto type does not support non-empty instructions. When switching to auto, you must clear existing instructions.
    * 
    * @example
    * Retain only long-term preferences explicitly expressed by the user
@@ -13,7 +13,7 @@ export class UpdateMemoryRuleRequestBodyStrategy extends $dara.Model {
   instruction?: string;
   /**
    * @remarks
-   * type
+   * The type of the memory extraction strategy. Valid values: auto (automatic extraction, which currently generates semantic memories), semantic (semantic memory), skill (skill memory), user_profile (user preference), and session_summary (session summary).
    * 
    * @example
    * auto
@@ -42,10 +42,69 @@ export class UpdateMemoryRuleRequestBodyStrategy extends $dara.Model {
   }
 }
 
+export class UpdateMemoryRuleRequestBodyTrigger extends $dara.Model {
+  /**
+   * @remarks
+   * The time interval after which extraction is triggered. Timing starts when the server receives the earliest message to be extracted in the same session. Subsequent messages do not reset the timer. Extraction is not triggered if there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.
+   * 
+   * @example
+   * 60
+   * 
+   * **if can be null:**
+   * false
+   */
+  intervalSeconds?: number;
+  /**
+   * @remarks
+   * The threshold for the cumulative number of messages to be extracted in the same session. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.
+   * 
+   * @example
+   * 5
+   * 
+   * **if can be null:**
+   * false
+   */
+  messageCount?: number;
+  /**
+   * @remarks
+   * The threshold for the cumulative number of tokens in the text of messages to be extracted in the same session. Valid values: 100 to 500,000. Default value: 5,000.
+   * 
+   * @example
+   * 1024
+   * 
+   * **if can be null:**
+   * false
+   */
+  tokenCount?: number;
+  static names(): { [key: string]: string } {
+    return {
+      intervalSeconds: 'intervalSeconds',
+      messageCount: 'messageCount',
+      tokenCount: 'tokenCount',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      intervalSeconds: 'number',
+      messageCount: 'number',
+      tokenCount: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class UpdateMemoryRuleRequestBody extends $dara.Model {
   /**
    * @remarks
-   * description
+   * The description of the memory rule. The description can be up to 1,024 characters in length.
    * 
    * @example
    * Extract long-term preferences explicitly expressed by the user
@@ -53,12 +112,12 @@ export class UpdateMemoryRuleRequestBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * enabled
+   * Specifies whether the rule is enabled.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * name
+   * The name of the memory rule. The name must be 1 to 128 characters in length.
    * 
    * @example
    * Long-term preferences
@@ -66,15 +125,24 @@ export class UpdateMemoryRuleRequestBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Performs a partial merge. Omitted fields retain their original values.
+   * The memory extraction strategy, including the strategy type and custom extraction requirements.
    */
   strategy?: UpdateMemoryRuleRequestBodyStrategy;
+  /**
+   * @remarks
+   * If omitted, the original configuration is retained. If an object is passed, the original configuration is completely replaced. Missing conditions are filled with the default values of 6 messages, 5,000 tokens, and 20 seconds. Extraction is triggered when any condition is met. If an empty object {} is passed, the system default strategy is restored.
+   * 
+   * **if can be null:**
+   * false
+   */
+  trigger?: UpdateMemoryRuleRequestBodyTrigger;
   static names(): { [key: string]: string } {
     return {
       description: 'description',
       enabled: 'enabled',
       name: 'name',
       strategy: 'strategy',
+      trigger: 'trigger',
     };
   }
 
@@ -84,12 +152,16 @@ export class UpdateMemoryRuleRequestBody extends $dara.Model {
       enabled: 'boolean',
       name: 'string',
       strategy: UpdateMemoryRuleRequestBodyStrategy,
+      trigger: UpdateMemoryRuleRequestBodyTrigger,
     };
   }
 
   validate() {
     if(this.strategy && typeof (this.strategy as any).validate === 'function') {
       (this.strategy as any).validate();
+    }
+    if(this.trigger && typeof (this.trigger as any).validate === 'function') {
+      (this.trigger as any).validate();
     }
     super.validate();
   }
@@ -102,7 +174,7 @@ export class UpdateMemoryRuleRequestBody extends $dara.Model {
 export class UpdateMemoryRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The JSON request body.
+   * The request body for this operation.
    * 
    * This parameter is required.
    */

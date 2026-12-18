@@ -26,7 +26,10 @@ export declare class DeleteMemoryStoreResponseBodyDataEncryption extends $dara.M
     maskedKeyId?: string;
     /**
      * @remarks
-     * The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).
+     * The encryption mode. Valid values:
+     * - NONE: Resource-level KMS encryption is disabled.
+     * - PLATFORM_MANAGED: Platform-managed.
+     * - CUSTOMER_MANAGED: Customer-managed.
      *
      * @example
      * NONE
@@ -34,12 +37,114 @@ export declare class DeleteMemoryStoreResponseBodyDataEncryption extends $dara.M
     mode?: string;
     /**
      * @remarks
-     * The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables have passed verification) and UNVERIFIED (coverage is pending verification).
+     * The verified coverage. This field is omitted in NONE mode. Valid values:
+     * - OTS_BASE_TABLES: Independent base tables are verified.
+     * - UNVERIFIED: Coverage is pending verification.
      *
      * @example
      * OTS_BASE_TABLES
      */
     scope?: string;
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
+export declare class DeleteMemoryStoreResponseBodyDataImportProgress extends $dara.Model {
+    /**
+     * @remarks
+     * The import phase. Valid values:
+     * - PENDING: Waiting for initialization.
+     * - BACKFILLING: Backfilling in progress.
+     * - FOLLOWING: Historical data has been transferred to incremental consumption.
+     * - RETRYING: Retrying due to dependency errors.
+     *
+     * @example
+     * FOLLOWING
+     */
+    status?: string;
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
+export declare class DeleteMemoryStoreResponseBodyDataSourceResource extends $dara.Model {
+    /**
+     * @remarks
+     * Specifies an exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.
+     */
+    agentIds?: string[];
+    /**
+     * @remarks
+     * Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.
+     */
+    agentNames?: string[];
+    /**
+     * @remarks
+     * Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. It must be in the same region as the workspace to which the memory store belongs. The backend parses the trajectory storage location.
+     *
+     * @example
+     * support-demo
+     */
+    agentSpace?: string;
+    /**
+     * @remarks
+     * Read by trajectory reception time in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.
+     *
+     * @example
+     * 2026-12-02T06:00:00Z
+     */
+    beginTime?: string;
+    /**
+     * @remarks
+     * A non-negative integer. If this parameter is omitted, no limit is applied.
+     *
+     * @example
+     * 3
+     */
+    minStepCount?: number;
+    /**
+     * @remarks
+     * Matches any service name. A single asterisk at the end of the name is supported. If this parameter is omitted or an empty array is passed, all services are matched.
+     */
+    serviceNames?: string[];
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
+export declare class DeleteMemoryStoreResponseBodyDataSource extends $dara.Model {
+    /**
+     * @remarks
+     * Required when source is specified. Select the AgentLoop AgentSpace and trajectory filter conditions.
+     */
+    resource?: DeleteMemoryStoreResponseBodyDataSourceResource;
+    /**
+     * @remarks
+     * Required when source is specified. Valid values: TRAJECTORY (imports AgentLoop trajectories).
+     *
+     * @example
+     * TRAJECTORY
+     */
+    type?: string;
     static names(): {
         [key: string]: string;
     };
@@ -62,10 +167,10 @@ export declare class DeleteMemoryStoreResponseBodyData extends $dara.Model {
     createdAt?: string;
     /**
      * @remarks
-     * The description of the MemoryStore.
+     * The MemoryStore description.
      *
      * @example
-     * Used to store long-term user preferences
+     * Used to save long-term user preferences
      */
     description?: string;
     /**
@@ -75,7 +180,7 @@ export declare class DeleteMemoryStoreResponseBodyData extends $dara.Model {
     encryption?: DeleteMemoryStoreResponseBodyDataEncryption;
     /**
      * @remarks
-     * The number of events, which can be queried by calling GetMemoryStore.
+     * The number of events. You can query this by calling GetMemoryStore.
      *
      * @example
      * 20
@@ -91,7 +196,12 @@ export declare class DeleteMemoryStoreResponseBodyData extends $dara.Model {
     extractInstructions?: string;
     /**
      * @remarks
-     * The number of valid memories, which can be queried by calling GetMemoryStore.
+     * The progress of historical backfill and incremental consumption returned when an SLS source is bound.
+     */
+    importProgress?: DeleteMemoryStoreResponseBodyDataImportProgress;
+    /**
+     * @remarks
+     * The number of valid memories. You can query this by calling GetMemoryStore.
      *
      * @example
      * 10
@@ -99,7 +209,7 @@ export declare class DeleteMemoryStoreResponseBodyData extends $dara.Model {
     memoryCount?: number;
     /**
      * @remarks
-     * The ID of the MemoryStore.
+     * The MemoryStore ID.
      *
      * @example
      * ms-2f5f9c5a8d0e4c3b
@@ -107,12 +217,17 @@ export declare class DeleteMemoryStoreResponseBodyData extends $dara.Model {
     memoryStoreId?: string;
     /**
      * @remarks
-     * The name of the MemoryStore. It cannot be modified after creation.
+     * The MemoryStore name. It cannot be modified after creation.
      *
      * @example
      * customer-memory
      */
     memoryStoreName?: string;
+    /**
+     * @remarks
+     * The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.
+     */
+    source?: DeleteMemoryStoreResponseBodyDataSource;
     /**
      * @remarks
      * The lifecycle status of the MemoryStore.
@@ -123,7 +238,7 @@ export declare class DeleteMemoryStoreResponseBodyData extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+     * The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
      *
      * @example
      * 2026-09-23T10:05:00Z
@@ -131,7 +246,7 @@ export declare class DeleteMemoryStoreResponseBodyData extends $dara.Model {
     updatedAt?: string;
     /**
      * @remarks
-     * The ID of the AgentCore workspace.
+     * The AgentCore workspace ID.
      *
      * @example
      * ws-2f5f9c5a8d0e4c3b

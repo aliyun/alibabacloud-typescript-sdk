@@ -54,6 +54,7 @@ exports.GetIdentityProviderResponseBodyDataConfiguration = GetIdentityProviderRe
 class GetIdentityProviderResponseBodyDataMetadata extends $dara.Model {
     static names() {
         return {
+            agentId: 'agentId',
             appId: 'appId',
             appKey: 'appKey',
             binding: 'binding',
@@ -61,10 +62,12 @@ class GetIdentityProviderResponseBodyDataMetadata extends $dara.Model {
             corpId: 'corpId',
             entityId: 'entityId',
             loginUrl: 'loginUrl',
+            proxyUrl: 'proxyUrl',
         };
     }
     static types() {
         return {
+            agentId: 'string',
             appId: 'string',
             appKey: 'string',
             binding: 'string',
@@ -72,6 +75,7 @@ class GetIdentityProviderResponseBodyDataMetadata extends $dara.Model {
             corpId: 'string',
             entityId: 'string',
             loginUrl: 'string',
+            proxyUrl: 'string',
         };
     }
     validate() {

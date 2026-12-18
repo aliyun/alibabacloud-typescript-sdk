@@ -29,21 +29,31 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class UpdateIdentityProviderRequestBodyMetadata extends $dara.Model {
     static names() {
         return {
+            agentId: 'agentId',
             appId: 'appId',
             appKey: 'appKey',
             appSecret: 'appSecret',
+            callbackToken: 'callbackToken',
+            contactSyncSecret: 'contactSyncSecret',
             corpId: 'corpId',
+            encodingAesKey: 'encodingAesKey',
             encryptKey: 'encryptKey',
+            proxyUrl: 'proxyUrl',
             verificationToken: 'verificationToken',
         };
     }
     static types() {
         return {
+            agentId: 'string',
             appId: 'string',
             appKey: 'string',
             appSecret: 'string',
+            callbackToken: 'string',
+            contactSyncSecret: 'string',
             corpId: 'string',
+            encodingAesKey: 'string',
             encryptKey: 'string',
+            proxyUrl: 'string',
             verificationToken: 'string',
         };
     }

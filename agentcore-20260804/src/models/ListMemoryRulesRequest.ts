@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListMemoryRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters the rules by enabled status.
+   * Specifies whether the rule is enabled.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The maximum number of records per page.
+   * The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
    * 
    * @example
    * 100
@@ -18,7 +18,7 @@ export class ListMemoryRulesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * nameLike
+   * The keyword used for fuzzy filtering by name.
    * 
    * @example
    * Preference
@@ -26,7 +26,7 @@ export class ListMemoryRulesRequest extends $dara.Model {
   nameLike?: string;
   /**
    * @remarks
-   * The pagination token returned for the same resource and filter conditions.
+   * The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filter conditions unchanged.
    * 
    * @example
    * eyJvZmZzZXQiOjIwMH0=

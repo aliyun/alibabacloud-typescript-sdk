@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ListMemoryStoresResponseBody = exports.ListMemoryStoresResponseBodyItems = exports.ListMemoryStoresResponseBodyItemsEncryption = void 0;
+exports.ListMemoryStoresResponseBody = exports.ListMemoryStoresResponseBodyItems = exports.ListMemoryStoresResponseBodyItemsSource = exports.ListMemoryStoresResponseBodyItemsSourceResource = exports.ListMemoryStoresResponseBodyItemsImportProgress = exports.ListMemoryStoresResponseBodyItemsEncryption = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class ListMemoryStoresResponseBodyItemsEncryption extends $dara.Model {
@@ -53,6 +53,87 @@ class ListMemoryStoresResponseBodyItemsEncryption extends $dara.Model {
     }
 }
 exports.ListMemoryStoresResponseBodyItemsEncryption = ListMemoryStoresResponseBodyItemsEncryption;
+class ListMemoryStoresResponseBodyItemsImportProgress extends $dara.Model {
+    static names() {
+        return {
+            status: 'status',
+        };
+    }
+    static types() {
+        return {
+            status: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.ListMemoryStoresResponseBodyItemsImportProgress = ListMemoryStoresResponseBodyItemsImportProgress;
+class ListMemoryStoresResponseBodyItemsSourceResource extends $dara.Model {
+    static names() {
+        return {
+            agentIds: 'agentIds',
+            agentNames: 'agentNames',
+            agentSpace: 'agentSpace',
+            beginTime: 'beginTime',
+            minStepCount: 'minStepCount',
+            serviceNames: 'serviceNames',
+        };
+    }
+    static types() {
+        return {
+            agentIds: { 'type': 'array', 'itemType': 'string' },
+            agentNames: { 'type': 'array', 'itemType': 'string' },
+            agentSpace: 'string',
+            beginTime: 'string',
+            minStepCount: 'number',
+            serviceNames: { 'type': 'array', 'itemType': 'string' },
+        };
+    }
+    validate() {
+        if (Array.isArray(this.agentIds)) {
+            $dara.Model.validateArray(this.agentIds);
+        }
+        if (Array.isArray(this.agentNames)) {
+            $dara.Model.validateArray(this.agentNames);
+        }
+        if (Array.isArray(this.serviceNames)) {
+            $dara.Model.validateArray(this.serviceNames);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.ListMemoryStoresResponseBodyItemsSourceResource = ListMemoryStoresResponseBodyItemsSourceResource;
+class ListMemoryStoresResponseBodyItemsSource extends $dara.Model {
+    static names() {
+        return {
+            resource: 'resource',
+            type: 'type',
+        };
+    }
+    static types() {
+        return {
+            resource: ListMemoryStoresResponseBodyItemsSourceResource,
+            type: 'string',
+        };
+    }
+    validate() {
+        if (this.resource && typeof this.resource.validate === 'function') {
+            this.resource.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.ListMemoryStoresResponseBodyItemsSource = ListMemoryStoresResponseBodyItemsSource;
 class ListMemoryStoresResponseBodyItems extends $dara.Model {
     static names() {
         return {
@@ -60,8 +141,10 @@ class ListMemoryStoresResponseBodyItems extends $dara.Model {
             description: 'description',
             encryption: 'encryption',
             extractInstructions: 'extractInstructions',
+            importProgress: 'importProgress',
             memoryStoreId: 'memoryStoreId',
             memoryStoreName: 'memoryStoreName',
+            source: 'source',
             status: 'status',
             updatedAt: 'updatedAt',
             workspaceId: 'workspaceId',
@@ -73,8 +156,10 @@ class ListMemoryStoresResponseBodyItems extends $dara.Model {
             description: 'string',
             encryption: ListMemoryStoresResponseBodyItemsEncryption,
             extractInstructions: 'string',
+            importProgress: ListMemoryStoresResponseBodyItemsImportProgress,
             memoryStoreId: 'string',
             memoryStoreName: 'string',
+            source: ListMemoryStoresResponseBodyItemsSource,
             status: 'string',
             updatedAt: 'string',
             workspaceId: 'string',
@@ -83,6 +168,12 @@ class ListMemoryStoresResponseBodyItems extends $dara.Model {
     validate() {
         if (this.encryption && typeof this.encryption.validate === 'function') {
             this.encryption.validate();
+        }
+        if (this.importProgress && typeof this.importProgress.validate === 'function') {
+            this.importProgress.validate();
+        }
+        if (this.source && typeof this.source.validate === 'function') {
+            this.source.validate();
         }
         super.validate();
     }
