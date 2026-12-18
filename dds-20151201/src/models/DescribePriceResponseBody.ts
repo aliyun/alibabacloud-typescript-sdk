@@ -150,12 +150,12 @@ export class DescribePriceResponseBodyOrderDepreciateInfoContractActivity extend
    * The activity name.
    * 
    * @example
-   * Contract discount_entire order_xxx% off
+   * Contract discount_Entire order_xxx% off
    */
   activityName?: string;
   /**
    * @remarks
-   * The final price after the discount.
+   * The amount after discount.
    * 
    * @example
    * 20522.4
@@ -262,7 +262,7 @@ export class DescribePriceResponseBodyOrderDepreciateInfo extends $dara.Model {
   differentialName?: string;
   /**
    * @remarks
-   * Indicates whether a contract discount is applied.
+   * Specifies whether a contract discount is applied.
    * 
    * @example
    * false
@@ -270,7 +270,7 @@ export class DescribePriceResponseBodyOrderDepreciateInfo extends $dara.Model {
   isContractActivity?: boolean;
   /**
    * @remarks
-   * Specifies whether to display the price reduction margin.
+   * Specifies whether to display the price reduction percentage.
    * 
    * @example
    * true
@@ -379,7 +379,7 @@ export class DescribePriceResponseBodyOrder extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether a contract discount is applied.
+   * Specifies whether a contract discount is applied.
    * 
    * @example
    * false
@@ -409,7 +409,7 @@ export class DescribePriceResponseBodyOrder extends $dara.Model {
   discountAmount?: string;
   /**
    * @remarks
-   * Indicates whether a contract discount is applied.
+   * Specifies whether a contract discount is applied.
    * 
    * @example
    * false
@@ -417,7 +417,7 @@ export class DescribePriceResponseBodyOrder extends $dara.Model {
   isContractActivity?: boolean;
   /**
    * @remarks
-   * The order message.
+   * The order information.
    * 
    * @example
    * ""
@@ -428,7 +428,7 @@ export class DescribePriceResponseBodyOrder extends $dara.Model {
    * The list of promotion activity information.
    * 
    * @example
-   * "[{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"noUseYouhuiquan\":\"true\",\"activityId\":\"191156098xxxx\",\"activityExtraAttr\":\"{\\\"forbiddenCpsProfit\\\":\\\"true\\\",\\\"forbiddenCouponsRestricted\\\":\\\"true\\\",\\\"forbiddenAmbassadorProfit\\\":\\\"true\\\"}\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":906130,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB replica set--first purchase--1-year * discount--FT first purchase benefit\",\"promotionOptionNo\":\"19115609882xxxx\",\"promotionRuleIdList\":[2091xxxx],\"selected\":true,\"targetArticleItemCodes\":[]},{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"activityId\":\"1018040010xxxxx\",\"wanHuaOrderExpireSec\":\"604800\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":339799,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB annual discount\",\"promotionOptionNo\":\"10180400107xxxxx\",\"promotionRuleIdList\":[xxxxx],\"selected\":false,\"targetArticleItemCodes\":[]}]"
+   * "[{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"noUseYouhuiquan\":\"true\",\"activityId\":\"191156098xxxx\",\"activityExtraAttr\":\"{\\\"forbiddenCpsProfit\\\":\\\"true\\\",\\\"forbiddenCouponsRestricted\\\":\\\"true\\\",\\\"forbiddenAmbassadorProfit\\\":\\\"true\\\"}\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":906130,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB Replica Set--First Purchase--1-Year * Discount--ft First Purchase Benefit\",\"promotionOptionNo\":\"19115609882xxxx\",\"promotionRuleIdList\":[2091xxxx],\"selected\":true,\"targetArticleItemCodes\":[]},{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"activityId\":\"1018040010xxxxx\",\"wanHuaOrderExpireSec\":\"604800\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":339799,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB Annual Discount\",\"promotionOptionNo\":\"10180400107xxxxx\",\"promotionRuleIdList\":[xxxxx],\"selected\":false,\"targetArticleItemCodes\":[]}]"
    */
   optionalPromotions?: string;
   /**
@@ -444,7 +444,7 @@ export class DescribePriceResponseBodyOrder extends $dara.Model {
    * The matched promotion activities.
    * 
    * @example
-   * [{\"finalPromFee\":90xxx,\"optionCode\":\"wanhua_activity\",\"promType\":\"discount\",\"promotionId\":2091xxxx,\"promotionName\":\"New users purchasing ApsaraDB for MongoDB replica set for 1 year enjoy * discount, limited to 1 instance\"}]"
+   * [{\"finalPromFee\":90xxx,\"optionCode\":\"wanhua_activity\",\"promType\":\"discount\",\"promotionId\":2091xxxx,\"promotionName\":\"New users purchasing ApsaraDB for MongoDB Replica Set for 1 year enjoy a * discount, limited to 1 instance\"}]"
    */
   promDetailList?: string;
   ruleIds?: DescribePriceResponseBodyOrderRuleIds;
@@ -1360,13 +1360,13 @@ export class DescribePriceResponseBodySubOrders extends $dara.Model {
 export class DescribePriceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The order information list.
+   * The list of order information.
    */
   order?: DescribePriceResponseBodyOrder;
   /**
    * @remarks
    * The order parameters.
-   * > This parameter is returned only when the **OrderParamOut** parameter is set to **true**.
+   * >This parameter is returned only when the **OrderParamOut** parameter is set to **true**.
    * 
    * @example
    * {\"autoPay\":false}"

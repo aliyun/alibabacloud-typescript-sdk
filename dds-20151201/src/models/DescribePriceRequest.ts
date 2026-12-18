@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePriceRequest extends $dara.Model {
   /**
    * @remarks
-   * The additional business information.
+   * The additional parameter for business information.
    * 
    * @example
    * {"AccountPassword":"Pw123456","DBInstanceDescription":"test"}
@@ -14,15 +14,15 @@ export class DescribePriceRequest extends $dara.Model {
   /**
    * @remarks
    * The commodity code. Valid values:
-   * - **dds**: pay-as-you-go Replica Set Edition.
-   * - **badds**: subscription Replica Set Edition.
-   * - **dds_sharding**: pay-as-you-go Sharded Cluster Edition.
-   * - **badds_sharding**: subscription Sharded Cluster Edition.
-   * - **badds_sharding_intl**: subscription Sharded Cluster Edition (international site).
-   * - **dds_sharding_intl**: pay-as-you-go Sharded Cluster Edition (international site).
-   * - **badds_sharding_jp**: subscription Sharded Cluster Edition (Japan site).
-   * - **badds_intl**: subscription Replica Set Edition (international site).
-   * - **dds_intl**: pay-as-you-go Replica Set Edition (international site).
+   * - **dds**: Pay-as-you-go replica set instances.
+   * - **badds**: Subscription replica set instances.
+   * - **dds_sharding**: Pay-as-you-go sharded cluster instances.
+   * - **badds_sharding**: Subscription sharded cluster instances.
+   * - **badds_sharding_intl**: Subscription sharded cluster instances on the Alibaba Cloud International site.
+   * - **dds_sharding_intl**: Pay-as-you-go sharded cluster instances on the Alibaba Cloud International site.
+   * - **badds_sharding_jp**: Subscription sharded cluster instances on the Alibaba Cloud Japan site.
+   * - **badds_intl**: Subscription replica set instances on the Alibaba Cloud International site.
+   * - **dds_intl**: Pay-as-you-go replica set instances on the Alibaba Cloud International site.
    * 
    * @example
    * badds
@@ -40,7 +40,7 @@ export class DescribePriceRequest extends $dara.Model {
   couponNo?: string;
   /**
    * @remarks
-   * The JSON-formatted string that contains multiple pieces of instance information. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
+   * The JSON-formatted string that contains multiple pieces of information about the instance. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
    * 
    * This parameter is required.
    * 
@@ -50,7 +50,7 @@ export class DescribePriceRequest extends $dara.Model {
   DBInstances?: string;
   /**
    * @remarks
-   * Specifies whether to ignore the existing nodes of the instance. If you set this parameter to true, the existing nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds for node deletion. If you set this parameter to false or do not specify this parameter, the default behavior is maintained, and unspecified nodes are supplemented based on the current configurations of the instance.
+   * Specifies whether to ignore the existing nodes of the instance. A value of true indicates that the original nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds in node deletion scenarios. A value of false or an unspecified value indicates that the original behavior is maintained, and the unspecified nodes are populated based on the current configurations of the instance.
    */
   ignoreExistingNodes?: boolean;
   /**
@@ -68,7 +68,7 @@ export class DescribePriceRequest extends $dara.Model {
    * The order type. Valid values:
    * - **BUY**: Creates an instance.
    * - **UPGRADE**: Modifies the configurations.
-   * - **RENEW**: Renews the instance.
+   * - **RENEW**: Renews an instance.
    * 
    * This parameter is required.
    * 

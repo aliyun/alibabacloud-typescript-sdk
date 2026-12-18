@@ -6,9 +6,10 @@ export class ModifyAccountDescriptionRequest extends $dara.Model {
   /**
    * @remarks
    * The description of the account.
-   * - It cannot start with http:// or https://.
-   * - It must start with a letter or a Chinese character.
-   * - It can contain letters, Chinese characters, underscores (_), hyphens (-), and digits, and must be 2 to 256 characters in length.
+   * - It cannot start with http:// or https:// (case-insensitive).
+   * - It must start with a Chinese character or an English letter.
+   * - It can contain Chinese characters, English letters, underscores (_), hyphens (-), and digits, and must be 2 to 256 characters in length.
+   * - Control characters are not allowed.
    * 
    * This parameter is required.
    * 
