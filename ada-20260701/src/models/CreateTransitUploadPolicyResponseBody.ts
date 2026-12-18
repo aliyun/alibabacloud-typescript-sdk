@@ -2,8 +2,6 @@
 import * as $dara from '@darabonba/typescript';
 
 
-/**
- */
 export class CreateTransitUploadPolicyResponseBodyPolicyInfo extends $dara.Model {
   /**
    * @remarks
