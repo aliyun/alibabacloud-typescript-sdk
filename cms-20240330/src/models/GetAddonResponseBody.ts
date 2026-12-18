@@ -95,12 +95,12 @@ export class GetAddonResponseBodyDataEnvironmentsCommonSchemaRefs extends $dara.
 export class GetAddonResponseBodyDataEnvironmentsDependencies extends $dara.Model {
   /**
    * @remarks
-   * The dependencies on cluster types.
+   * The dependency on cluster types.
    */
   clusterTypes?: string[];
   /**
    * @remarks
-   * The dependencies on probes.
+   * The dependency on probes.
    * 
    * @example
    * {"metric-agent":true}
@@ -108,7 +108,7 @@ export class GetAddonResponseBodyDataEnvironmentsDependencies extends $dara.Mode
   features?: { [key: string]: boolean };
   /**
    * @remarks
-   * The dependencies on activated services.
+   * The dependency on activated services.
    */
   services?: string[];
   static names(): { [key: string]: string } {
@@ -145,10 +145,64 @@ export class GetAddonResponseBodyDataEnvironmentsDependencies extends $dara.Mode
   }
 }
 
+export class GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity extends $dara.Model {
+  /**
+   * @remarks
+   * If set to true, the add-on is integrated by entity group, and the policy associated with the EntityGroup is written. If the entity type is not configured, it does not represent a specific Alibaba Cloud service.
+   */
+  entityGroupMode?: boolean;
+  /**
+   * @remarks
+   * The type of the bound entity. In the Cloud environment, it is used to categorize the add-on under an Alibaba Cloud service.
+   * 
+   * @example
+   * acs.ecs.instance
+   */
+  entityType?: string;
+  /**
+   * @remarks
+   * If set to true, the add-on is integrated by single entity. If vpcIdFieldKey is specified, it is integrated into the policy corresponding to the VPC of the entity. Otherwise, it is integrated into the default policy of the cloud service.
+   */
+  singleEntityMode?: boolean;
+  /**
+   * @remarks
+   * The name of the field that represents the VPC ID on the entity. After it is specified, a single entity is integrated into the policy associated with the VPC.
+   * 
+   * @example
+   * vpcId
+   */
+  vpcIdFieldKey?: string;
+  static names(): { [key: string]: string } {
+    return {
+      entityGroupMode: 'entityGroupMode',
+      entityType: 'entityType',
+      singleEntityMode: 'singleEntityMode',
+      vpcIdFieldKey: 'vpcIdFieldKey',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      entityGroupMode: 'boolean',
+      entityType: 'string',
+      singleEntityMode: 'boolean',
+      vpcIdFieldKey: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetAddonResponseBodyDataEnvironmentsPoliciesMetricCheckRule extends $dara.Model {
   /**
    * @remarks
-   * The data check rule applied after installation.
+   * The data check rule after installation.
    */
   promQL?: string[];
   static names(): { [key: string]: string } {
@@ -246,6 +300,11 @@ export class GetAddonResponseBodyDataEnvironmentsPolicies extends $dara.Model {
   alertDefaultStatus?: string;
   /**
    * @remarks
+   * The policy for binding entities to the environment. Used to determine the Alibaba Cloud service corresponding to the add-on, and whether to integrate by entity group or single entity.
+   */
+  bindEntity?: GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity;
+  /**
+   * @remarks
    * Specifies whether the add-on is installed by default.
    * 
    * @example
@@ -254,7 +313,7 @@ export class GetAddonResponseBodyDataEnvironmentsPolicies extends $dara.Model {
   defaultInstall?: boolean;
   /**
    * @remarks
-   * Specifies whether a service account is assigned for communication with the console API.
+   * Specifies whether a service account is assigned to communicate with the console API.
    * 
    * @example
    * true
@@ -289,6 +348,7 @@ export class GetAddonResponseBodyDataEnvironmentsPolicies extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       alertDefaultStatus: 'alertDefaultStatus',
+      bindEntity: 'bindEntity',
       defaultInstall: 'defaultInstall',
       enableServiceAccount: 'enableServiceAccount',
       metricCheckRule: 'metricCheckRule',
@@ -301,6 +361,7 @@ export class GetAddonResponseBodyDataEnvironmentsPolicies extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       alertDefaultStatus: 'string',
+      bindEntity: GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity,
       defaultInstall: 'boolean',
       enableServiceAccount: 'boolean',
       metricCheckRule: GetAddonResponseBodyDataEnvironmentsPoliciesMetricCheckRule,
@@ -311,6 +372,9 @@ export class GetAddonResponseBodyDataEnvironmentsPolicies extends $dara.Model {
   }
 
   validate() {
+    if(this.bindEntity && typeof (this.bindEntity as any).validate === 'function') {
+      (this.bindEntity as any).validate();
+    }
     if(this.metricCheckRule && typeof (this.metricCheckRule as any).validate === 'function') {
       (this.metricCheckRule as any).validate();
     }
@@ -346,7 +410,7 @@ export class GetAddonResponseBodyDataEnvironments extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Indicates whether the environment is enabled.
+   * Specifies whether the environment is enabled.
    * 
    * @example
    * false
@@ -428,7 +492,7 @@ export class GetAddonResponseBodyDataEnvironments extends $dara.Model {
 export class GetAddonResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The alias of the integrated component.
+   * The alias of the add-on.
    * 
    * @example
    * resume_vector_alias
@@ -436,7 +500,7 @@ export class GetAddonResponseBodyData extends $dara.Model {
   alias?: string;
   /**
    * @remarks
-   * The list of category directories for the integrated component.
+   * The list of categories for the add-on.
    */
   categories?: string[];
   /**
@@ -480,7 +544,7 @@ export class GetAddonResponseBodyData extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * The latest release creation time.
+   * The time of the latest creation, in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2023-09-12 12:30:30
@@ -504,7 +568,7 @@ export class GetAddonResponseBodyData extends $dara.Model {
   once?: boolean;
   /**
    * @remarks
-   * The component scenario.
+   * The scenario of the add-on.
    * 
    * @example
    * middleware
@@ -512,7 +576,7 @@ export class GetAddonResponseBodyData extends $dara.Model {
   scene?: string;
   /**
    * @remarks
-   * The component version.
+   * The version of the add-on.
    * 
    * @example
    * 0.1.1
@@ -588,7 +652,7 @@ export class GetAddonResponseBodyData extends $dara.Model {
 export class GetAddonResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of data corresponding to the request.
+   * The data list corresponding to the request header.
    */
   data?: GetAddonResponseBodyData;
   /**

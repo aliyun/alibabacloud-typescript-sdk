@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAddonsResponseBodyAddonsDashboards extends $dara.Model {
   /**
    * @remarks
-   * The description of the dashboard.
+   * The dashboard description.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class ListAddonsResponseBodyAddonsDashboards extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the dashboard.
+   * The dashboard name.
    * 
    * @example
    * rum_view_link_rum_api
@@ -145,6 +145,60 @@ export class ListAddonsResponseBodyAddonsEnvironmentsDependencies extends $dara.
   }
 }
 
+export class ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity extends $dara.Model {
+  /**
+   * @remarks
+   * If this parameter is set to true, the integration is performed by entity group, and the policy associated with the EntityGroup is written. If the entity type is not configured, it does not represent a specific Alibaba Cloud service.
+   */
+  entityGroupMode?: boolean;
+  /**
+   * @remarks
+   * The type of the bound entity. In the Cloud environment, this is used to categorize the add-on into an Alibaba Cloud service.
+   * 
+   * @example
+   * acs.ecs.instance
+   */
+  entityType?: string;
+  /**
+   * @remarks
+   * If this parameter is set to true, the integration is performed by single entity. If vpcIdFieldKey is specified, the entity is integrated into the policy corresponding to the VPC of the entity. Otherwise, the entity is integrated into the default policy of the Alibaba Cloud service.
+   */
+  singleEntityMode?: boolean;
+  /**
+   * @remarks
+   * The name of the field that represents the VPC ID on the entity. After this field is specified, a single entity is integrated into the policy associated with this VPC.
+   * 
+   * @example
+   * vpcId
+   */
+  vpcIdFieldKey?: string;
+  static names(): { [key: string]: string } {
+    return {
+      entityGroupMode: 'entityGroupMode',
+      entityType: 'entityType',
+      singleEntityMode: 'singleEntityMode',
+      vpcIdFieldKey: 'vpcIdFieldKey',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      entityGroupMode: 'boolean',
+      entityType: 'string',
+      singleEntityMode: 'boolean',
+      vpcIdFieldKey: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListAddonsResponseBodyAddonsEnvironmentsPoliciesMetricCheckRule extends $dara.Model {
   /**
    * @remarks
@@ -186,7 +240,7 @@ export class ListAddonsResponseBodyAddonsEnvironmentsPoliciesProtocols extends $
   description?: string;
   /**
    * @remarks
-   * The URL of the icon.
+   * The icon URL.
    * 
    * @example
    * http://xxxxxxx
@@ -246,7 +300,12 @@ export class ListAddonsResponseBodyAddonsEnvironmentsPolicies extends $dara.Mode
   alertDefaultStatus?: string;
   /**
    * @remarks
-   * Specifies whether the add-on is installed by default.
+   * The policy for binding entities in this environment. This is used to determine the Alibaba Cloud service corresponding to the add-on, and whether to integrate by entity group or single entity.
+   */
+  bindEntity?: ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity;
+  /**
+   * @remarks
+   * Specifies whether to install the add-on by default.
    * 
    * @example
    * true
@@ -262,12 +321,12 @@ export class ListAddonsResponseBodyAddonsEnvironmentsPolicies extends $dara.Mode
   enableServiceAccount?: boolean;
   /**
    * @remarks
-   * The metric check rule.
+   * The metric check rules.
    */
   metricCheckRule?: ListAddonsResponseBodyAddonsEnvironmentsPoliciesMetricCheckRule;
   /**
    * @remarks
-   * Specifies whether to trigger the pod restart process immediately after the plug-in is installed during integration.
+   * Specifies whether to initiate a pod restart guide immediately after the plug-in is installed during integration.
    * 
    * @example
    * true
@@ -289,6 +348,7 @@ export class ListAddonsResponseBodyAddonsEnvironmentsPolicies extends $dara.Mode
   static names(): { [key: string]: string } {
     return {
       alertDefaultStatus: 'alertDefaultStatus',
+      bindEntity: 'bindEntity',
       defaultInstall: 'defaultInstall',
       enableServiceAccount: 'enableServiceAccount',
       metricCheckRule: 'metricCheckRule',
@@ -301,6 +361,7 @@ export class ListAddonsResponseBodyAddonsEnvironmentsPolicies extends $dara.Mode
   static types(): { [key: string]: any } {
     return {
       alertDefaultStatus: 'string',
+      bindEntity: ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity,
       defaultInstall: 'boolean',
       enableServiceAccount: 'boolean',
       metricCheckRule: ListAddonsResponseBodyAddonsEnvironmentsPoliciesMetricCheckRule,
@@ -311,6 +372,9 @@ export class ListAddonsResponseBodyAddonsEnvironmentsPolicies extends $dara.Mode
   }
 
   validate() {
+    if(this.bindEntity && typeof (this.bindEntity as any).validate === 'function') {
+      (this.bindEntity as any).validate();
+    }
     if(this.metricCheckRule && typeof (this.metricCheckRule as any).validate === 'function') {
       (this.metricCheckRule as any).validate();
     }
@@ -333,7 +397,7 @@ export class ListAddonsResponseBodyAddonsEnvironments extends $dara.Model {
   commonSchemaRefs?: ListAddonsResponseBodyAddonsEnvironmentsCommonSchemaRefs[];
   /**
    * @remarks
-   * The list of dependencies for the integration component.
+   * The list of dependencies for the add-on.
    */
   dependencies?: ListAddonsResponseBodyAddonsEnvironmentsDependencies;
   /**
@@ -428,7 +492,7 @@ export class ListAddonsResponseBodyAddonsEnvironments extends $dara.Model {
 export class ListAddonsResponseBodyAddons extends $dara.Model {
   /**
    * @remarks
-   * The alias of the integration component.
+   * The alias of the add-on.
    * 
    * @example
    * resume_vector_alias
@@ -436,7 +500,7 @@ export class ListAddonsResponseBodyAddons extends $dara.Model {
   alias?: string;
   /**
    * @remarks
-   * The list of categories for the integration component.
+   * The list of tags for the add-on.
    */
   categories?: string[];
   /**
@@ -459,7 +523,7 @@ export class ListAddonsResponseBodyAddons extends $dara.Model {
   environments?: ListAddonsResponseBodyAddonsEnvironments[];
   /**
    * @remarks
-   * The URL of the icon.
+   * The icon URL.
    * 
    * @example
    * http://xxxxxxx
@@ -480,7 +544,7 @@ export class ListAddonsResponseBodyAddons extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * The time of the latest release. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.
+   * The latest creation time. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.
    * 
    * @example
    * 2025-09-03T03:15:56Z
@@ -488,7 +552,7 @@ export class ListAddonsResponseBodyAddons extends $dara.Model {
   latestReleaseCreateTime?: string;
   /**
    * @remarks
-   * The name of the integration component.
+   * The name of the add-on.
    * 
    * @example
    * rum_api_dashboard_explorer_link_metric_set
@@ -504,7 +568,7 @@ export class ListAddonsResponseBodyAddons extends $dara.Model {
   once?: boolean;
   /**
    * @remarks
-   * The component scenario.
+   * The add-on scenario.
    * 
    * @example
    * middleware
@@ -512,7 +576,7 @@ export class ListAddonsResponseBodyAddons extends $dara.Model {
   scene?: string;
   /**
    * @remarks
-   * The component version.
+   * The add-on version.
    * 
    * @example
    * 1.2.32
@@ -520,7 +584,7 @@ export class ListAddonsResponseBodyAddons extends $dara.Model {
   version?: string;
   /**
    * @remarks
-   * The display weight of the integration component.
+   * The display weight of the add-on.
    * 
    * @example
    * 99
@@ -588,7 +652,7 @@ export class ListAddonsResponseBodyAddons extends $dara.Model {
 export class ListAddonsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of available integration components.
+   * The list of available add-ons.
    */
   addons?: ListAddonsResponseBodyAddons[];
   /**

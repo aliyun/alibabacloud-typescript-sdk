@@ -224,6 +224,7 @@ export { ExecuteQueryResponseBodyMeta } from './ExecuteQueryResponseBody';
 export { GetAddonResponseBodyDataDashboards } from './GetAddonResponseBody';
 export { GetAddonResponseBodyDataEnvironmentsCommonSchemaRefs } from './GetAddonResponseBody';
 export { GetAddonResponseBodyDataEnvironmentsDependencies } from './GetAddonResponseBody';
+export { GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity } from './GetAddonResponseBody';
 export { GetAddonResponseBodyDataEnvironmentsPoliciesMetricCheckRule } from './GetAddonResponseBody';
 export { GetAddonResponseBodyDataEnvironmentsPoliciesProtocols } from './GetAddonResponseBody';
 export { GetAddonResponseBodyDataEnvironmentsPolicies } from './GetAddonResponseBody';
@@ -354,6 +355,7 @@ export { ListAddonReleasesResponseBodyReleases } from './ListAddonReleasesRespon
 export { ListAddonsResponseBodyAddonsDashboards } from './ListAddonsResponseBody';
 export { ListAddonsResponseBodyAddonsEnvironmentsCommonSchemaRefs } from './ListAddonsResponseBody';
 export { ListAddonsResponseBodyAddonsEnvironmentsDependencies } from './ListAddonsResponseBody';
+export { ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity } from './ListAddonsResponseBody';
 export { ListAddonsResponseBodyAddonsEnvironmentsPoliciesMetricCheckRule } from './ListAddonsResponseBody';
 export { ListAddonsResponseBodyAddonsEnvironmentsPoliciesProtocols } from './ListAddonsResponseBody';
 export { ListAddonsResponseBodyAddonsEnvironmentsPolicies } from './ListAddonsResponseBody';

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAddonsRequest extends $dara.Model {
   /**
    * @remarks
-   * The locale. Valid values: zh and en. Default value: zh.
+   * The language. Valid values: zh and en. Default value: zh.
    * 
    * @example
    * zh
@@ -21,7 +21,7 @@ export class ListAddonsRequest extends $dara.Model {
   apiVersion?: string;
   /**
    * @remarks
-   * The category filter.
+   * The tag filter.
    * 
    * @example
    * database
@@ -29,7 +29,7 @@ export class ListAddonsRequest extends $dara.Model {
   category?: string;
   /**
    * @remarks
-   * Specifies whether to use regular expression matching for the query field. Default value: false.
+   * Specifies whether to use regular expression matching for query fields. Default value: false.
    * 
    * @example
    * false
@@ -37,7 +37,7 @@ export class ListAddonsRequest extends $dara.Model {
   regexp?: boolean;
   /**
    * @remarks
-   * The search keyword. You can search by add-on name, description, or keyword.
+   * The add-on name, description, or keyword used for the query.
    * 
    * @example
    * 105095
