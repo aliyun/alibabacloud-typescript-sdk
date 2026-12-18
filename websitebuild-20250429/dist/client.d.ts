@@ -1617,6 +1617,27 @@ export default class Client extends OpenApi {
      */
     getAppTokenService(): Promise<$_model.GetAppTokenServiceResponse>;
     /**
+     * Queries the intelligent translation configuration of an application.
+     *
+     * @remarks
+     * Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.
+     *
+     * @param request - GetAppTranslateConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAppTranslateConfigResponse
+     */
+    getAppTranslateConfigWithOptions(request: $_model.GetAppTranslateConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAppTranslateConfigResponse>;
+    /**
+     * Queries the intelligent translation configuration of an application.
+     *
+     * @remarks
+     * Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.
+     *
+     * @param request - GetAppTranslateConfigRequest
+     * @returns GetAppTranslateConfigResponse
+     */
+    getAppTranslateConfig(request: $_model.GetAppTranslateConfigRequest): Promise<$_model.GetAppTranslateConfigResponse>;
+    /**
      * Queries the details of website requirement analysis.
      *
      * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
@@ -3881,6 +3902,27 @@ export default class Client extends OpenApi {
      * @returns UpdateAppSupabaseSecretResponse
      */
     updateAppSupabaseSecret(request: $_model.UpdateAppSupabaseSecretRequest): Promise<$_model.UpdateAppSupabaseSecretResponse>;
+    /**
+     * Updates the intelligent translation configuration for an application.
+     *
+     * @remarks
+     * Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+     *
+     * @param tmpReq - UpdateAppTranslateConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns UpdateAppTranslateConfigResponse
+     */
+    updateAppTranslateConfigWithOptions(tmpReq: $_model.UpdateAppTranslateConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAppTranslateConfigResponse>;
+    /**
+     * Updates the intelligent translation configuration for an application.
+     *
+     * @remarks
+     * Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+     *
+     * @param request - UpdateAppTranslateConfigRequest
+     * @returns UpdateAppTranslateConfigResponse
+     */
+    updateAppTranslateConfig(request: $_model.UpdateAppTranslateConfigRequest): Promise<$_model.UpdateAppTranslateConfigResponse>;
     /**
      * Updates the binding information of a mini program.
      *

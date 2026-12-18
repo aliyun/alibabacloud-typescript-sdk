@@ -2,16 +2,17 @@
 import * as $dara from '@darabonba/typescript';
 import { BrandKnowledgeProfileEvidence } from "./BrandKnowledgeProfileEvidence";
 import { BrandKnowledgeProfileFaq } from "./BrandKnowledgeProfileFaq";
+import { BrandKnowledgeProfile } from "./BrandKnowledgeProfile";
 import { BrandKnowledgeQuestion } from "./BrandKnowledgeQuestion";
 
 
 export class BrandKnowledgeProfileAnalysis extends $dara.Model {
   /**
    * @remarks
-   * The differentiation advantages of the brand.
+   * The differentiating advantages of the brand.
    * 
    * @example
-   * Providing implementation support based on business processes
+   * Provides implementation support based on business processes
    */
   advantages?: string;
   /**
@@ -24,20 +25,20 @@ export class BrandKnowledgeProfileAnalysis extends $dara.Model {
   baseVersion?: number;
   /**
    * @remarks
-   * The profile of the brand or collection object.
+   * The profile of the brand or collected object.
    * 
    * @example
-   * Providing software services for enterprises
+   * Provides software services to enterprises
    */
   description?: string;
   /**
    * @remarks
-   * The list of source evidence supporting the analysis results.
+   * The list of source evidence used to support the analysis results.
    */
   evidence?: BrandKnowledgeProfileEvidence[];
   /**
    * @remarks
-   * The unread materials and reasons for this analysis.
+   * The materials not read during this analysis and the corresponding reasons.
    */
   excludedMaterials?: string[];
   /**
@@ -45,6 +46,11 @@ export class BrandKnowledgeProfileAnalysis extends $dara.Model {
    * The list of brand FAQs with answers.
    */
   faqs?: BrandKnowledgeProfileFaq[];
+  /**
+   * @remarks
+   * The independent brand impression, saved after a successful analysis.
+   */
+  impression?: BrandKnowledgeProfile;
   /**
    * @remarks
    * The list of core brand keywords.
@@ -55,12 +61,12 @@ export class BrandKnowledgeProfileAnalysis extends $dara.Model {
    * The brand name.
    * 
    * @example
-   * Example Technology
+   * Sample Technology
    */
   name?: string;
   /**
    * @remarks
-   * The one-sentence positioning of the brand.
+   * The one-sentence positioning statement of the brand.
    * 
    * @example
    * Software service provider for small and medium-sized enterprises
@@ -76,7 +82,7 @@ export class BrandKnowledgeProfileAnalysis extends $dara.Model {
   products?: string;
   /**
    * @remarks
-   * The list of recommended questions for GEO monitoring.
+   * The list of suggested questions for GEO monitoring.
    */
   questions?: BrandKnowledgeQuestion[];
   /**
@@ -107,12 +113,12 @@ export class BrandKnowledgeProfileAnalysis extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The list of web page IDs where body text was not read during the analysis.
+   * The list of web page IDs from which the main content was not read during the analysis.
    */
   unreadPageIds?: string[];
   /**
    * @remarks
-   * The tone used in content creation.
+   * The writing tone used for content creation.
    * 
    * @example
    * Pragmatic and clear
@@ -126,6 +132,7 @@ export class BrandKnowledgeProfileAnalysis extends $dara.Model {
       evidence: 'Evidence',
       excludedMaterials: 'ExcludedMaterials',
       faqs: 'Faqs',
+      impression: 'Impression',
       keywords: 'Keywords',
       name: 'Name',
       positioning: 'Positioning',
@@ -148,6 +155,7 @@ export class BrandKnowledgeProfileAnalysis extends $dara.Model {
       evidence: { 'type': 'array', 'itemType': BrandKnowledgeProfileEvidence },
       excludedMaterials: { 'type': 'array', 'itemType': 'string' },
       faqs: { 'type': 'array', 'itemType': BrandKnowledgeProfileFaq },
+      impression: BrandKnowledgeProfile,
       keywords: { 'type': 'array', 'itemType': 'string' },
       name: 'string',
       positioning: 'string',
@@ -171,6 +179,9 @@ export class BrandKnowledgeProfileAnalysis extends $dara.Model {
     }
     if(Array.isArray(this.faqs)) {
       $dara.Model.validateArray(this.faqs);
+    }
+    if(this.impression && typeof (this.impression as any).validate === 'function') {
+      (this.impression as any).validate();
     }
     if(Array.isArray(this.keywords)) {
       $dara.Model.validateArray(this.keywords);

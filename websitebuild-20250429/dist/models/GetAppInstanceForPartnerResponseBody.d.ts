@@ -2012,7 +2012,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModule extends $dara.Mo
      * The application icon.
      *
      * @example
-     * https://yzm.zshud.com:34901/cloud-phone/养生_1763631730804.png
+     * https://yzm.zshud.com:34901/cloud-phone/wellness_1763631730804.png
      */
     iconUrl?: string;
     /**

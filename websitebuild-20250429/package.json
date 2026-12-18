@@ -1,6 +1,6 @@
 {
   "name": "@alicloud/websitebuild20250429",
-  "version": "2.44.2",
+  "version": "2.45.0",
   "description": "",
   "main": "dist/client.js",
   "scripts": {

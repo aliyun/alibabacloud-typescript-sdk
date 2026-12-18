@@ -4433,6 +4433,51 @@ class Client extends openapi_core_1.default {
         return await this.getAppTokenServiceWithOptions(runtime);
     }
     /**
+     * Queries the intelligent translation configuration of an application.
+     *
+     * @remarks
+     * Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.
+     *
+     * @param request - GetAppTranslateConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAppTranslateConfigResponse
+     */
+    async getAppTranslateConfigWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "GetAppTranslateConfig",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAppTranslateConfigResponse({}));
+    }
+    /**
+     * Queries the intelligent translation configuration of an application.
+     *
+     * @remarks
+     * Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.
+     *
+     * @param request - GetAppTranslateConfigRequest
+     * @returns GetAppTranslateConfigResponse
+     */
+    async getAppTranslateConfig(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.getAppTranslateConfigWithOptions(request, runtime);
+    }
+    /**
      * Queries the details of website requirement analysis.
      *
      * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
@@ -11005,6 +11050,74 @@ class Client extends openapi_core_1.default {
     async updateAppSupabaseSecret(request) {
         let runtime = new $dara.RuntimeOptions({});
         return await this.updateAppSupabaseSecretWithOptions(request, runtime);
+    }
+    /**
+     * Updates the intelligent translation configuration for an application.
+     *
+     * @remarks
+     * Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+     *
+     * @param tmpReq - UpdateAppTranslateConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns UpdateAppTranslateConfigResponse
+     */
+    async updateAppTranslateConfigWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.UpdateAppTranslateConfigShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.targetLanguages)) {
+            request.targetLanguagesShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.targetLanguages, "TargetLanguages", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.displayMode)) {
+            query["DisplayMode"] = request.displayMode;
+        }
+        if (!$dara.isNull(request.enabled)) {
+            query["Enabled"] = request.enabled;
+        }
+        if (!$dara.isNull(request.skipBotTranslate)) {
+            query["SkipBotTranslate"] = request.skipBotTranslate;
+        }
+        if (!$dara.isNull(request.sourceLanguage)) {
+            query["SourceLanguage"] = request.sourceLanguage;
+        }
+        if (!$dara.isNull(request.targetLanguagesShrink)) {
+            query["TargetLanguages"] = request.targetLanguagesShrink;
+        }
+        if (!$dara.isNull(request.targetSelector)) {
+            query["TargetSelector"] = request.targetSelector;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "UpdateAppTranslateConfig",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.UpdateAppTranslateConfigResponse({}));
+    }
+    /**
+     * Updates the intelligent translation configuration for an application.
+     *
+     * @remarks
+     * Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+     *
+     * @param request - UpdateAppTranslateConfigRequest
+     * @returns UpdateAppTranslateConfigResponse
+     */
+    async updateAppTranslateConfig(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.updateAppTranslateConfigWithOptions(request, runtime);
     }
     /**
      * Updates the binding information of a mini program.
