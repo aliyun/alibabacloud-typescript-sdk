@@ -30,7 +30,9 @@ class DescribeNetworkChannelResponseBodyChannelInfos extends $dara.Model {
     static names() {
         return {
             channelName: 'ChannelName',
+            channelStatus: 'ChannelStatus',
             DBClusterId: 'DBClusterId',
+            endpointId: 'EndpointId',
             eniId: 'EniId',
             notes: 'Notes',
             regionId: 'RegionId',
@@ -44,7 +46,9 @@ class DescribeNetworkChannelResponseBodyChannelInfos extends $dara.Model {
     static types() {
         return {
             channelName: 'string',
+            channelStatus: 'string',
             DBClusterId: 'string',
+            endpointId: 'string',
             eniId: 'string',
             notes: 'string',
             regionId: 'string',
