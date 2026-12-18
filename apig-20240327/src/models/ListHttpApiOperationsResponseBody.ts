@@ -6,12 +6,12 @@ import { HttpApiOperationInfo } from "./HttpApiOperationInfo";
 export class ListHttpApiOperationsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The API list.
+   * The list of API operations on the current page.
    */
   items?: HttpApiOperationInfo[];
   /**
    * @remarks
-   * The page number.
+   * The current page number. Pages start from 1.
    * 
    * @example
    * 1
@@ -19,7 +19,7 @@ export class ListHttpApiOperationsResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of API operations returned per page.
    * 
    * @example
    * 10
@@ -27,7 +27,7 @@ export class ListHttpApiOperationsResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total count.
+   * The total number of API operations that meet the filter conditions.
    * 
    * @example
    * 10
@@ -66,7 +66,7 @@ export class ListHttpApiOperationsResponseBodyData extends $dara.Model {
 export class ListHttpApiOperationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code.
+   * The response status code. Ok is returned if the request is successful.
    * 
    * @example
    * Ok
@@ -74,12 +74,12 @@ export class ListHttpApiOperationsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The API list.
+   * The list of API operations, including pagination information and API operation entries.
    */
   data?: ListHttpApiOperationsResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The response message, which describes the request processing result.
    * 
    * @example
    * success
@@ -87,7 +87,7 @@ export class ListHttpApiOperationsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request ID, which is used to track the call.
    * 
    * @example
    * 585657D2-1C20-5B8A-AF17-D727C6490BE4

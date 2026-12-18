@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPluginRepositoriesResponseBodyDataRepositories extends $dara.Model {
   /**
    * @remarks
-   * The Codeup repository ID, which is a numeric string.
+   * The Codeup repository ID, represented as a numeric string.
    * 
    * @example
    * 12345678
@@ -13,7 +13,7 @@ export class ListPluginRepositoriesResponseBodyDataRepositories extends $dara.Mo
   repositoryId?: string;
   /**
    * @remarks
-   * The repository name.
+   * The Codeup repository name.
    * 
    * @example
    * my-custom-plugin
@@ -53,7 +53,7 @@ export class ListPluginRepositoriesResponseBodyData extends $dara.Model {
   organizationId?: string;
   /**
    * @remarks
-   * The organization name.
+   * The Codeup organization name.
    * 
    * @example
    * my-org
@@ -61,7 +61,7 @@ export class ListPluginRepositoriesResponseBodyData extends $dara.Model {
   organizationName?: string;
   /**
    * @remarks
-   * The list of repositories under the organization.
+   * The repositories under the organization.
    */
   repositories?: ListPluginRepositoriesResponseBodyDataRepositories[];
   static names(): { [key: string]: string } {
@@ -95,7 +95,7 @@ export class ListPluginRepositoriesResponseBodyData extends $dara.Model {
 export class ListPluginRepositoriesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code.
+   * The response status code. The value Ok is returned if the request succeeds.
    * 
    * @example
    * 200
@@ -103,12 +103,12 @@ export class ListPluginRepositoriesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The list of Codeup organizations and repositories.
    */
   data?: ListPluginRepositoriesResponseBodyData[];
   /**
    * @remarks
-   * The response message.
+   * The response message that describes the result of the request.
    * 
    * @example
    * success
@@ -116,7 +116,7 @@ export class ListPluginRepositoriesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request ID used to track this API call.
    * 
    * @example
    * 019FCA83-0416-588D-9763-2474980495F1

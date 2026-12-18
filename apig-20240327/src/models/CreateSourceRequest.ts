@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSourceRequestK8sSourceConfigAuthorizeSecurityGroupRules extends $dara.Model {
   /**
    * @remarks
-   * The rule description.
+   * The description of the security group authorization rule.
    * 
    * @example
    * Staging gateway access security group
@@ -13,7 +13,7 @@ export class CreateSourceRequestK8sSourceConfigAuthorizeSecurityGroupRules exten
   description?: string;
   /**
    * @remarks
-   * The list of port ranges.
+   * The list of port ranges for the security group rule.
    */
   portRanges?: string[];
   /**
@@ -125,7 +125,7 @@ export class CreateSourceRequestNacosSourceConfig extends $dara.Model {
 export class CreateSourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The gateway ID. Note: This parameter is required. If it is not provided, the API returns a 400 InvalidParameter.IsEmpty error.
+   * The gateway ID. Note: This parameter is required. If you do not provide this parameter, the API returns a 400 InvalidParameter.IsEmpty error.
    * 
    * @example
    * gw-cq7l5s5lhtgi6q***
@@ -143,7 +143,7 @@ export class CreateSourceRequest extends $dara.Model {
   nacosSourceConfig?: CreateSourceRequestNacosSourceConfig;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group to which the source belongs.
    * 
    * @example
    * rg-xxx

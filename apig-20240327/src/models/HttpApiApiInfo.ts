@@ -229,7 +229,7 @@ export class HttpApiApiInfoEnvironments extends $dara.Model {
   alias?: string;
   /**
    * @remarks
-   * The release scenario.
+   * The deployment scenario.
    * 
    * @example
    * SingleService
@@ -245,7 +245,7 @@ export class HttpApiApiInfoEnvironments extends $dara.Model {
   backendType?: string;
   /**
    * @remarks
-   * The published domain name information.
+   * The custom domain name information.
    */
   customDomains?: HttpApiDomainInfo[];
   /**
@@ -266,7 +266,7 @@ export class HttpApiApiInfoEnvironments extends $dara.Model {
   environmentId?: string;
   /**
    * @remarks
-   * The gateway instance information for the current environment.
+   * The information about the gateway instance to which the current environment belongs.
    */
   gatewayInfo?: HttpApiApiInfoEnvironmentsGatewayInfo;
   /**
@@ -279,14 +279,22 @@ export class HttpApiApiInfoEnvironments extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The existing service configuration.
+   * The existing service configurations.
    */
   serviceConfigs?: HttpApiApiInfoEnvironmentsServiceConfigs[];
   /**
    * @remarks
-   * The default domain names for the environment.
+   * The list of default domain names for the environment.
    */
   subDomains?: HttpApiApiInfoEnvironmentsSubDomains[];
+  /**
+   * @remarks
+   * Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+   * 
+   * @example
+   * true
+   */
+  subDomainsPublished?: boolean;
   static names(): { [key: string]: string } {
     return {
       alias: 'alias',
@@ -299,6 +307,7 @@ export class HttpApiApiInfoEnvironments extends $dara.Model {
       name: 'name',
       serviceConfigs: 'serviceConfigs',
       subDomains: 'subDomains',
+      subDomainsPublished: 'subDomainsPublished',
     };
   }
 
@@ -314,6 +323,7 @@ export class HttpApiApiInfoEnvironments extends $dara.Model {
       name: 'string',
       serviceConfigs: { 'type': 'array', 'itemType': HttpApiApiInfoEnvironmentsServiceConfigs },
       subDomains: { 'type': 'array', 'itemType': HttpApiApiInfoEnvironmentsSubDomains },
+      subDomainsPublished: 'boolean',
     };
   }
 
@@ -406,7 +416,7 @@ export class HttpApiApiInfoIngressInfo extends $dara.Model {
   environmentInfo?: HttpApiApiInfoIngressInfoEnvironmentInfo;
   /**
    * @remarks
-   * The Ingress class to listen on.
+   * The Ingress class to listen to.
    * 
    * @example
    * mse
@@ -419,7 +429,7 @@ export class HttpApiApiInfoIngressInfo extends $dara.Model {
   k8sClusterInfo?: HttpApiApiInfoIngressInfoK8sClusterInfo;
   /**
    * @remarks
-   * Specifies whether to update the IP address in the Ingress status.
+   * Specifies whether to update the address in the Ingress status.
    * 
    * @example
    * true
@@ -435,7 +445,7 @@ export class HttpApiApiInfoIngressInfo extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The namespace to watch.
+   * The watched namespace.
    * 
    * @example
    * default
@@ -496,7 +506,7 @@ export class HttpApiApiInfo extends $dara.Model {
   authConfig?: AuthConfig;
   /**
    * @remarks
-   * The base path of the API.
+   * The API base path.
    * 
    * @example
    * /v1
@@ -504,7 +514,7 @@ export class HttpApiApiInfo extends $dara.Model {
   basePath?: string;
   /**
    * @remarks
-   * The publish status of the API operation.
+   * The deployment status of API operations.
    */
   deployCntMap?: { [key: string]: HttpApiApiInfoDeployCntMapValue };
   /**
@@ -514,7 +524,7 @@ export class HttpApiApiInfo extends $dara.Model {
   deployConfigs?: HttpApiDeployConfig[];
   /**
    * @remarks
-   * The description of the API.
+   * The API description.
    * 
    * @example
    * Test API
@@ -551,7 +561,7 @@ export class HttpApiApiInfo extends $dara.Model {
   httpApiId?: string;
   /**
    * @remarks
-   * The information of the HTTP Ingress API.
+   * The HTTP Ingress API information.
    */
   ingressInfo?: HttpApiApiInfoIngressInfo;
   /**
@@ -593,7 +603,7 @@ export class HttpApiApiInfo extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The versioning information of the API.
+   * The API versioning information.
    */
   versionInfo?: HttpApiVersionInfo;
   static names(): { [key: string]: string } {

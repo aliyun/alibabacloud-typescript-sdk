@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The gateway ID.
+   * The ID of the gateway used to query the list of sources under the gateway.
    * 
    * @example
    * gw-cpv4sqdl****
@@ -29,15 +29,15 @@ export class ListSourcesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the resource group used for filtering and RAM authentication.
+   * The ID of the resource group used for filtering. This parameter is also used for RAM authentication.
    * 
    * @example
-   * rg-xxxx
+   * rg-aekzq6bzz5uyg2q
    */
   resourceGroupId?: string;
   /**
    * @remarks
-   * The source type.
+   * The source type used for querying.
    * 
    * @example
    * MSE_NACOS

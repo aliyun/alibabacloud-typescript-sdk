@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPluginAttachmentsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the mount resource.
+   * The ID of the attached resource.
    * 
    * @example
    * hr-cv2h58em1hkg7c6vt43g
@@ -21,7 +21,7 @@ export class ListPluginAttachmentsRequest extends $dara.Model {
   attachResourceType?: string;
   /**
    * @remarks
-   * The mount point types. Separate multiple values with commas.
+   * The types of mount points. Separate multiple values with commas.
    * 
    * @example
    * GatewayRoute
@@ -69,7 +69,7 @@ export class ListPluginAttachmentsRequest extends $dara.Model {
   pluginId?: string;
   /**
    * @remarks
-   * Specifies whether to return parent resource mounts. <notice>If this parameter is set to true, it must be used together with a single value for attachResourceTypes. Valid values: GatewayRoute and Operation.</notice>
+   * Specifies whether to return parent resource mounts. <notice>If you set this parameter to true, you must specify a single value for attachResourceTypes. Valid values: GatewayRoute and Operation.</notice>
    * 
    * @example
    * false

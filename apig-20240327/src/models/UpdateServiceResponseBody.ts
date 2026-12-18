@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateServiceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code.
+   * The response status code. Ok is returned when the request is successful.
    * 
    * @example
    * Ok
@@ -13,7 +13,7 @@ export class UpdateServiceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message.
+   * The response message, which describes the request processing result.
    * 
    * @example
    * success
@@ -21,7 +21,7 @@ export class UpdateServiceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request ID, which is used to track the call.
    * 
    * @example
    * B725275B-50C6-5A49-A9FD-F0332FCB3351

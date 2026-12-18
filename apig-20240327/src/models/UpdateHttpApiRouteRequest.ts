@@ -8,7 +8,7 @@ import { HttpDubboTranscoder } from "./HttpDubboTranscoder";
 export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model {
   /**
    * @remarks
-   * The service group. Used for HTTP-to-Dubbo conversion scenarios.
+   * The group of the service. This is used for HTTP-to-Dubbo conversion scenarios.
    * 
    * @example
    * DEFAULT_GROUP
@@ -16,7 +16,7 @@ export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   groupName?: string;
   /**
    * @remarks
-   * The HTTP-to-Dubbo protocol conversion configuration. Only supports SingleService MSE_NACOS DUBBO backends for HTTP APIs.
+   * The HTTP-to-Dubbo protocol conversion configuration. This is only supported for SingleService MSE_NACOS DUBBO backends of HTTP APIs.
    * 
    * @example
    * {"dubboServiceName":"com.alibaba.nacos.example.dubbo.service.DemoService","dubboServiceVersion":"1.0.0","dubboServiceGroup":"DEV","methodMapList":[{"dubboMethodName":"sayName","httpMethod":"ALL_GET","methodPath":"/dubbo/sayName","passThroughAllHeaders":"PASS_ALL"}]}
@@ -24,7 +24,7 @@ export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   httpDubboTranscoder?: HttpDubboTranscoder;
   /**
    * @remarks
-   * The target model name. This field is shared by multiple existing model backend scenarios, and the specific routing or model rewriting semantics are determined by backendConfig.scene. It must be configured for the SemanticRouter scenario. If it is not configured for the AiAutoRouter scenario, the default model of the AI service is used.
+   * The name of the target model. This field is shared by multiple existing model backend scenarios. The specific routing or model rewriting semantics are determined by backendConfig.scene. This field is required for the SemanticRouter scenario. If this field is not specified for the AiAutoRouter scenario, the default model of the AI service is used.
    * 
    * @example
    * qwen-plus
@@ -32,7 +32,7 @@ export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   modelName?: string;
   /**
    * @remarks
-   * The service namespace. Used for HTTP-to-Dubbo conversion scenarios.
+   * The namespace of the service. This is used for HTTP-to-Dubbo conversion scenarios.
    * 
    * @example
    * public
@@ -48,7 +48,7 @@ export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   port?: number;
   /**
    * @remarks
-   * The service protocol. Valid values:
+   * The service protocol:
    * - HTTP.
    * - HTTPS.
    * 
@@ -58,7 +58,7 @@ export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   protocol?: string;
   /**
    * @remarks
-   * The service ID.
+   * The ID of the backend service.
    * 
    * @example
    * svc-cr6pk4tlhtgm58e***
@@ -66,7 +66,7 @@ export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   serviceId?: string;
   /**
    * @remarks
-   * The service source type. Use MSE_NACOS for HTTP-to-Dubbo conversion scenarios.
+   * The source type of the service. MSE_NACOS is used for HTTP-to-Dubbo conversion scenarios.
    * 
    * @example
    * MSE_NACOS
@@ -74,7 +74,7 @@ export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   sourceType?: string;
   /**
    * @remarks
-   * The service version.
+   * The version of the backend service, such as v1.
    * 
    * @example
    * v1
@@ -133,7 +133,7 @@ export class UpdateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
 export class UpdateHttpApiRouteRequestBackendConfig extends $dara.Model {
   /**
    * @remarks
-   * The backend service scenario.
+   * The backend service scenario, such as SingleService.
    * 
    * @example
    * SingleService
@@ -141,7 +141,7 @@ export class UpdateHttpApiRouteRequestBackendConfig extends $dara.Model {
   scene?: string;
   /**
    * @remarks
-   * The list of backend services.
+   * The list of backend services for the route.
    */
   services?: UpdateHttpApiRouteRequestBackendConfigServices[];
   static names(): { [key: string]: string } {
@@ -173,7 +173,7 @@ export class UpdateHttpApiRouteRequestBackendConfig extends $dara.Model {
 export class UpdateHttpApiRouteRequestDfpConfig extends $dara.Model {
   /**
    * @remarks
-   * The ExtProc service ID currently mounted to the route. It must match the existing service when updating a fixed DFP route. Service switching is not supported.
+   * The ID of the ExtProc service mounted to the current route. When you update a fixed DFP route, this value must be consistent with the existing service. Service switching is not supported.
    * 
    * @example
    * svc-cr8k0udlhtgt80sh7png
@@ -219,7 +219,7 @@ export class UpdateHttpApiRouteRequestMcpRouteConfig extends $dara.Model {
   mcpStatisticsEnable?: boolean;
   /**
    * @remarks
-   * The MCP protocol.
+   * The MCP routing protocol, such as SSE.
    * 
    * @example
    * SSE
@@ -253,12 +253,12 @@ export class UpdateHttpApiRouteRequestMcpRouteConfig extends $dara.Model {
 export class UpdateHttpApiRouteRequest extends $dara.Model {
   /**
    * @remarks
-   * The backend service configuration of the route.
+   * The backend service configurations of the route.
    */
   backendConfig?: UpdateHttpApiRouteRequestBackendConfig;
   /**
    * @remarks
-   * The route description.
+   * The description of the route.
    * 
    * @example
    * Product center service route
@@ -266,17 +266,17 @@ export class UpdateHttpApiRouteRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The current ExtProc service selection for fixed DFP routes. Only edit mounted routes. It cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.
+   * The current ExtProc service selection for fixed DFP routes. Only mounted routes can be edited. This parameter cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.
    */
   dfpConfig?: UpdateHttpApiRouteRequestDfpConfig;
   /**
    * @remarks
-   * The list of domain name IDs.
+   * The list of domain name IDs bound to the route.
    */
   domainIds?: string[];
   /**
    * @remarks
-   * The environment ID.
+   * The deprecated ID of the release environment. Use gatewayId to verify or maintain route ownership. This parameter is retained for compatibility with legacy calls. If only the environment ID is specified and it belongs to another gateway, the historical explicit rebinding semantics are still applied.
    * 
    * @example
    * env-cquqsollhtgid***
@@ -286,7 +286,15 @@ export class UpdateHttpApiRouteRequest extends $dara.Model {
   environmentId?: string;
   /**
    * @remarks
-   * The gateway ID. Used to replace the deprecated environment ID to verify the gateway to which the route belongs. The request is rejected if it does not match the gateway of the route record. If the environment ID is omitted, the route ownership remains unchanged.
+   * The conditional update version of the route policy. This parameter is optional. If it is not specified, compatibility with legacy calls is maintained. If you specify the policyRevision returned by GetHttpApiRoute and the policy has changed, Conflict.RoutePolicyChanged is returned.
+   * 
+   * @example
+   * 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+   */
+  expectedPolicyRevision?: string;
+  /**
+   * @remarks
+   * The ID of the gateway. This parameter replaces the deprecated environment ID to verify the gateway to which the route belongs. If the gateway ID does not match the gateway to which the route record belongs, the request is rejected. If the environment ID is omitted, the route ownership remains unchanged.
    * 
    * @example
    * gw-xxx
@@ -294,7 +302,7 @@ export class UpdateHttpApiRouteRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The route match rule.
+   * The match rules of the route.
    */
   match?: HttpRouteMatch;
   /**
@@ -304,7 +312,7 @@ export class UpdateHttpApiRouteRequest extends $dara.Model {
   mcpRouteConfig?: UpdateHttpApiRouteRequestMcpRouteConfig;
   /**
    * @remarks
-   * The route-level policy configuration.
+   * The route-level policy configurations.
    */
   policyConfigs?: HttpApiPolicyConfigs[];
   static names(): { [key: string]: string } {
@@ -314,6 +322,7 @@ export class UpdateHttpApiRouteRequest extends $dara.Model {
       dfpConfig: 'dfpConfig',
       domainIds: 'domainIds',
       environmentId: 'environmentId',
+      expectedPolicyRevision: 'expectedPolicyRevision',
       gatewayId: 'gatewayId',
       match: 'match',
       mcpRouteConfig: 'mcpRouteConfig',
@@ -328,6 +337,7 @@ export class UpdateHttpApiRouteRequest extends $dara.Model {
       dfpConfig: UpdateHttpApiRouteRequestDfpConfig,
       domainIds: { 'type': 'array', 'itemType': 'string' },
       environmentId: 'string',
+      expectedPolicyRevision: 'string',
       gatewayId: 'string',
       match: HttpRouteMatch,
       mcpRouteConfig: UpdateHttpApiRouteRequestMcpRouteConfig,

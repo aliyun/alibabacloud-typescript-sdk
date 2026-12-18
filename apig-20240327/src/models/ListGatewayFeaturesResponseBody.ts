@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListGatewayFeaturesResponseBodyDataItemsConstraints extends $dara.Model {
   /**
    * @remarks
-   * The maximum collection size limit for a single body in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.
+   * The maximum size limit for a single body collection, in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.
    * 
    * @example
    * 5120
@@ -35,7 +35,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsConstraints extends $dara.M
 export class ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions extends $dara.Model {
   /**
    * @remarks
-   * The key used to pass the parameter.
+   * The value passed for the option, which is the actual submitted value.
    * 
    * @example
    * KEEP_UNCHANGED
@@ -43,7 +43,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions exte
   key?: string;
   /**
    * @remarks
-   * The display value.
+   * The display name of the option.
    * 
    * @example
    * Keep unchanged
@@ -75,7 +75,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions exte
 export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Model {
   /**
    * @remarks
-   * The default value.
+   * The default value of the parameter.
    * 
    * @example
    * "true"
@@ -83,15 +83,15 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   defaultValue?: string;
   /**
    * @remarks
-   * The parameter description.
+   * The functional description of the parameter.
    * 
    * @example
-   * Applies to the request and response phases. Enabling gzip compresses requests and responses, which reduces gateway traffic but increases gateway CPU consumption
+   * Applies to requests and responses. Enabling gzip compresses requests and responses, which reduces gateway traffic but increases gateway CPU consumption
    */
   description?: string;
   /**
    * @remarks
-   * The display name of the parameter.
+   * The display name of the parameter, such as EnableGzip.
    * 
    * @example
    * EnableGzip
@@ -111,7 +111,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
    * @remarks
    * The input type of the parameter. Valid values:
    * - Trigger: Switch.
-   * - Input: Input field.
+   * - Input: Text input.
    * - SingleSelect: Single selection.
    * - MultiSelect: Multiple selection.
    * 
@@ -121,7 +121,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   inputType?: string;
   /**
    * @remarks
-   * The maximum length supported for the parameter value. This parameter is valid only when the value type is string.
+   * The maximum length supported for the parameter value. This field is valid only when the value type is string.
    * 
    * @example
    * 64
@@ -129,7 +129,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   maxLength?: number;
   /**
    * @remarks
-   * The maximum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
+   * The maximum value supported for the parameter. This field is valid only when the value type is int32, int64, or float.
    * 
    * @example
    * 65535
@@ -137,7 +137,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   maxValue?: string;
   /**
    * @remarks
-   * The minimum length supported for the parameter value. This parameter is valid only when the value type is string.
+   * The minimum length supported for the parameter value. This field is valid only when the value type is string.
    * 
    * @example
    * 8
@@ -145,7 +145,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   minLength?: number;
   /**
    * @remarks
-   * The minimum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
+   * The minimum value supported for the parameter. This field is valid only when the value type is int32, int64, or float.
    * 
    * @example
    * 100
@@ -153,7 +153,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   minValue?: string;
   /**
    * @remarks
-   * The parameter name.
+   * The name of the parameter, such as enable-gzip.
    * 
    * @example
    * enable-gzip
@@ -161,7 +161,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   name?: string;
   /**
    * @remarks
-   * Indicates whether the parameter is read-only.
+   * Specifies whether the parameter is read-only.
    * 
    * @example
    * false
@@ -169,7 +169,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   readOnly?: boolean;
   /**
    * @remarks
-   * The regular expression that the parameter value must match. This parameter is valid only when the value type is string.
+   * The regular expression that the parameter value must match. This field is valid only when the value type is string.
    * 
    * @example
    * [a-z].*
@@ -197,7 +197,7 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
   valueType?: string;
   /**
    * @remarks
-   * The unit.
+   * The unit of the parameter value, such as byte.
    * 
    * @example
    * byte
@@ -258,17 +258,17 @@ export class ListGatewayFeaturesResponseBodyDataItemsDefinition extends $dara.Mo
 export class ListGatewayFeaturesResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The runtime constraints calculated based on the current gateway form. This field is returned only for specific features.
+   * The runtime constraints calculated based on the current gateway deployment mode. This field is returned only for specific features.
    */
   constraints?: ListGatewayFeaturesResponseBodyDataItemsConstraints;
   /**
    * @remarks
-   * The parameter definition.
+   * The definition of the feature parameter, including the name, type, and value constraints.
    */
   definition?: ListGatewayFeaturesResponseBodyDataItemsDefinition;
   /**
    * @remarks
-   * The parameter value.
+   * The current configuration value of the parameter.
    * 
    * @example
    * "true"
@@ -276,7 +276,7 @@ export class ListGatewayFeaturesResponseBodyDataItems extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The current value state. This field is returned only for the client address preservation parameter of managed Internet-facing NLB instances. Determined indicates that the value is true or false. Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.
+   * The current value state. This field is returned only for the client address preservation parameter of a managed Internet-facing NLB. A value of Determined indicates that the value is true or false. A value of Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.
    * 
    * @example
    * Determined
@@ -318,7 +318,7 @@ export class ListGatewayFeaturesResponseBodyDataItems extends $dara.Model {
 export class ListGatewayFeaturesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of parameter settings.
+   * The list of feature parameter configurations for the gateway.
    */
   items?: ListGatewayFeaturesResponseBodyDataItems[];
   static names(): { [key: string]: string } {
@@ -348,7 +348,7 @@ export class ListGatewayFeaturesResponseBodyData extends $dara.Model {
 export class ListGatewayFeaturesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code.
+   * The response status code. A value of Ok indicates that the request is successful.
    * 
    * @example
    * Ok
@@ -356,12 +356,12 @@ export class ListGatewayFeaturesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The response data, which contains the list of feature parameter configurations for the gateway.
    */
   data?: ListGatewayFeaturesResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The response message, which describes the result of the request.
    * 
    * @example
    * success
@@ -369,7 +369,7 @@ export class ListGatewayFeaturesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request ID, which is used to track the API call.
    * 
    * @example
    * 393E2630-DBE7-5221-AB35-9E740675491A

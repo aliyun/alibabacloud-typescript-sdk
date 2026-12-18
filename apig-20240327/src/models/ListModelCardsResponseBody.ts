@@ -13,7 +13,7 @@ export class ListModelCardsResponseBodyDataAvailablePaths extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The type identifier of the available path record. The set of valid values is not declared in the API definition.
+   * The type identifier of the availablePaths record. The set of valid values is not declared in the API definition.
    * 
    * @example
    * type-xxxxxxxx
@@ -75,12 +75,12 @@ export class ListModelCardsResponseBodyDataMeta extends $dara.Model {
 export class ListModelCardsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of available paths for the model card. Each element consists of the path and type members. The criteria for availability are not specified in the API definition.
+   * The availablePaths list of the model card. Each element consists of the path and type members. The criteria for availability are not specified in the API definition.
    */
   availablePaths?: ListModelCardsResponseBodyDataAvailablePaths[];
   /**
    * @remarks
-   * The feature configuration of the model card as a key-value map. The set of keys is not declared in the API definition.
+   * The feature configuration (features) of the model card, which is a map (key-value pair) structure. The set of keys is not declared in the API definition.
    * 
    * @example
    * {"functionCall":true}
@@ -88,7 +88,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   features?: { [key: string]: any };
   /**
    * @remarks
-   * The metadata container of the model card. Only the description member is declared in the API definition.
+   * The metadata container (meta) of the model card. Only the description member is declared in the API definition.
    */
   meta?: ListModelCardsResponseBodyDataMeta;
   /**
@@ -101,7 +101,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The pricing information of the model card as a key-value map. The set of keys and the billing criteria are not declared in the API definition.
+   * The pricing information (pricing) of the model card, which is a map (key-value pair) structure. The set of keys and billing criteria are not declared in the API definition.
    * 
    * @example
    * {"input":0.004,"output":0.012}
@@ -117,7 +117,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   provider?: string;
   /**
    * @remarks
-   * The list of snapshots for the model card. Array items are map structures with undeclared members. The snapshot content and generation rules are not specified in the API definition.
+   * The snapshots list of the model card. Array items are map structures with undeclared members. The snapshot content and generation rules are not specified in the API definition.
    */
   snapshots?: { [key: string]: any }[];
   /**

@@ -49,7 +49,7 @@ export class CreateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
   port?: number;
   /**
    * @remarks
-   * The service protocol. Valid values:
+   * The Terms of Service. Valid values:
    * - HTTP.
    * - HTTPS.
    * 
@@ -134,9 +134,9 @@ export class CreateHttpApiRouteRequestBackendConfigServices extends $dara.Model 
 export class CreateHttpApiRouteRequestBackendConfig extends $dara.Model {
   /**
    * @remarks
-   * The backend service scenario. Valid values:
+   * The backend service scenario.
    * - SingleService: Single service.
-   * - MultiServiceByRatio: Canary release of multiple services by ratio.
+   * - MultiServiceByRatio: Canary release for multiple services by ratio.
    * - Mock: Mock service.
    * - Redirect: Redirect service.
    * 
@@ -224,7 +224,7 @@ export class CreateHttpApiRouteRequestMcpRouteConfig extends $dara.Model {
   mcpStatisticsEnable?: boolean;
   /**
    * @remarks
-   * The service protocol. Valid values:
+   * The Terms of Service. Valid values:
    * - TCP.
    * - HTTP.
    * - DUBBO.
@@ -309,7 +309,7 @@ export class CreateHttpApiRouteRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The match rule of the route.
+   * The match rules of the route.
    */
   match?: HttpRouteMatch;
   /**

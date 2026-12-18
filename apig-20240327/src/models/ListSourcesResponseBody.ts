@@ -85,7 +85,7 @@ export class ListSourcesResponseBodyDataItemsNacosSourceInfo extends $dara.Model
 export class ListSourcesResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The reason for the association status
+   * The reason for the association status of the source.
    * 
    * @example
    * Association completed
@@ -93,7 +93,7 @@ export class ListSourcesResponseBodyDataItems extends $dara.Model {
   associationReason?: string;
   /**
    * @remarks
-   * The association status of the source
+   * The association status of the source.
    * 
    * @example
    * ASSOCIATED
@@ -114,12 +114,12 @@ export class ListSourcesResponseBodyDataItems extends $dara.Model {
   forceDeleteSupported?: boolean;
   /**
    * @remarks
-   * The Container Service source information.
+   * The information about the Container Service source.
    */
   k8sSourceInfo?: ListSourcesResponseBodyDataItemsK8sSourceInfo;
   /**
    * @remarks
-   * The MSE Nacos source information.
+   * The information about the MSE Nacos source.
    */
   nacosSourceInfo?: ListSourcesResponseBodyDataItemsNacosSourceInfo;
   /**
@@ -132,15 +132,15 @@ export class ListSourcesResponseBodyDataItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The ID of the resource group to which the source belongs.
    * 
    * @example
-   * rg-xxxx
+   * rg-aekzq6bzz5uyg2q
    */
   resourceGroupId?: string;
   /**
    * @remarks
-   * The source ID.
+   * The ID of the source, which uniquely identifies the source in the gateway.
    * 
    * @example
    * src-crdddallhtgtria***
@@ -202,12 +202,12 @@ export class ListSourcesResponseBodyDataItems extends $dara.Model {
 export class ListSourcesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of sources.
+   * The list of sources on the current page.
    */
   items?: ListSourcesResponseBodyDataItems[];
   /**
    * @remarks
-   * The page number.
+   * The current page number. Pages start from 1.
    * 
    * @example
    * 1
@@ -215,7 +215,7 @@ export class ListSourcesResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of sources returned per page.
    * 
    * @example
    * 10
@@ -223,7 +223,7 @@ export class ListSourcesResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of sources that meet the query conditions.
    * 
    * @example
    * 10
@@ -262,7 +262,7 @@ export class ListSourcesResponseBodyData extends $dara.Model {
 export class ListSourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code.
+   * The response status code. Ok is returned when the request succeeds.
    * 
    * @example
    * Ok
@@ -270,12 +270,12 @@ export class ListSourcesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The response data, which includes pagination information and the list of sources.
    */
   data?: ListSourcesResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The response message that describes the request processing result.
    * 
    * @example
    * success
@@ -283,7 +283,7 @@ export class ListSourcesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request used to track the call.
    * 
    * @example
    * 8FA9BB94-915B-5299-A694-49FCC7F5DD00

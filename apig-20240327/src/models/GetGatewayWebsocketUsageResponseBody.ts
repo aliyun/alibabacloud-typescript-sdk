@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetGatewayWebsocketUsageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The data basis.
+   * The statistical basis for the usage data, such as redis_period.
    * 
    * @example
    * redis_period
@@ -13,7 +13,7 @@ export class GetGatewayWebsocketUsageResponseBodyData extends $dara.Model {
   basis?: string;
   /**
    * @remarks
-   * Indicates whether there is a next page.
+   * Indicates whether a next page of data exists.
    * 
    * @example
    * false
@@ -21,7 +21,7 @@ export class GetGatewayWebsocketUsageResponseBodyData extends $dara.Model {
   hasMore?: boolean;
   /**
    * @remarks
-   * The cycle usage.
+   * The list of WebSocket usage records within the current metering period.
    * 
    * @example
    * []
@@ -58,7 +58,7 @@ export class GetGatewayWebsocketUsageResponseBodyData extends $dara.Model {
 export class GetGatewayWebsocketUsageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business response code.
+   * The business response code. Ok is returned when the request is successful.
    * 
    * @example
    * Ok
@@ -66,7 +66,7 @@ export class GetGatewayWebsocketUsageResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The query result.
+   * The query result that contains the WebSocket usage records for the current period.
    * 
    * @example
    * {}
@@ -74,7 +74,7 @@ export class GetGatewayWebsocketUsageResponseBody extends $dara.Model {
   data?: GetGatewayWebsocketUsageResponseBodyData;
   /**
    * @remarks
-   * The error message.
+   * The error message. It can be omitted if the request is successful.
    * 
    * @example
    * The specified gateway does not exist.
@@ -82,7 +82,7 @@ export class GetGatewayWebsocketUsageResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * D0A6A1A0-8793-4C10-AB1A-2C03E770A912

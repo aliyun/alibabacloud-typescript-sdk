@@ -27,7 +27,7 @@ export class GetHttpApiOperationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * B725275B-50C6-5A49-A9FD-F0332FCB3351

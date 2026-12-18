@@ -14,7 +14,7 @@ export class GetHttpApiRouteResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The route details.
+   * The route details data.
    */
   data?: HttpRoute;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateGatewayRequestLogConfigSls extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable SLS.
+   * Specifies whether to enable SLS log collection.
    * 
    * @example
    * false
@@ -65,7 +65,7 @@ export class CreateGatewayRequestLogConfig extends $dara.Model {
 export class CreateGatewayRequestNetworkAccessConfig extends $dara.Model {
   /**
    * @remarks
-   * The ID of the endpoint security group. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition selects private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.
+   * The endpoint security group ID. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition uses private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.
    * 
    * @example
    * sg-bp1example123456789
@@ -73,7 +73,7 @@ export class CreateGatewayRequestNetworkAccessConfig extends $dara.Model {
   endpointSecurityGroupId?: string;
   /**
    * @remarks
-   * The network access type.
+   * The network access type, such as Internet.
    * 
    * @example
    * Internet
@@ -105,7 +105,7 @@ export class CreateGatewayRequestNetworkAccessConfig extends $dara.Model {
 export class CreateGatewayRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key.
+   * The key of the tag.
    * 
    * @example
    * key
@@ -113,7 +113,7 @@ export class CreateGatewayRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value.
+   * The value of the tag.
    * 
    * @example
    * value
@@ -145,7 +145,7 @@ export class CreateGatewayRequestTag extends $dara.Model {
 export class CreateGatewayRequestZoneConfigZones extends $dara.Model {
   /**
    * @remarks
-   * The ID of the vSwitch.
+   * The vSwitch ID.
    * 
    * @example
    * vsw-xx
@@ -153,7 +153,7 @@ export class CreateGatewayRequestZoneConfigZones extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * The zone ID.
+   * The zone ID, such as cn-hangzhou-j.
    * 
    * @example
    * cn-hangzhou-j
@@ -185,7 +185,7 @@ export class CreateGatewayRequestZoneConfigZones extends $dara.Model {
 export class CreateGatewayRequestZoneConfig extends $dara.Model {
   /**
    * @remarks
-   * The zone option.
+   * The zone selection method, such as Manual.
    * 
    * @example
    * Manual
@@ -193,7 +193,7 @@ export class CreateGatewayRequestZoneConfig extends $dara.Model {
   selectOption?: string;
   /**
    * @remarks
-   * The ID of the vSwitch.
+   * The vSwitch ID.
    * 
    * @example
    * vsw-xxx
@@ -235,7 +235,7 @@ export class CreateGatewayRequestZoneConfig extends $dara.Model {
 export class CreateGatewayRequest extends $dara.Model {
   /**
    * @remarks
-   * The billing method. This parameter is required for the Serverless edition and must be set to POSTPAY.
+   * The billing method. This parameter is required for Serverless instances and must be set to POSTPAY.
    * 
    * @example
    * POSTPAY
@@ -243,15 +243,15 @@ export class CreateGatewayRequest extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The gateway instance edition:
+   * The gateway instance edition. Valid values:
    * 
-   * - Standard instance: Professional
+   * - Professional: Standard instance.
    * 
-   * - Serverless: Serverless
+   * - Serverless: Serverless instance.
    * 
-   * - Multi-tenant Serverless: MultiTenantServerless
+   * - MultiTenantServerless: Multi-tenant Serverless instance.
    * 
-   * - Unknown: Unknown
+   * - Unknown: Unknown.
    * 
    * @example
    * Professional
@@ -259,7 +259,7 @@ export class CreateGatewayRequest extends $dara.Model {
   gatewayEdition?: string;
   /**
    * @remarks
-   * The operation mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless.
+   * The running mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless gateways.
    * 
    * @example
    * ENTERPRISE
@@ -275,12 +275,12 @@ export class CreateGatewayRequest extends $dara.Model {
   gatewayType?: string;
   /**
    * @remarks
-   * The log configuration for the gateway.
+   * The log configuration of the gateway.
    */
   logConfig?: CreateGatewayRequestLogConfig;
   /**
    * @remarks
-   * The name of the gateway. This parameter is required for all editions.
+   * The name of the gateway. This parameter is required for all instance types.
    * 
    * @example
    * test-ceshi
@@ -288,12 +288,12 @@ export class CreateGatewayRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The network access configuration. This parameter is actually required. If it is not provided, the service returns InvalidParameter.IsEmpty (400).
+   * The network access configuration. This parameter is required. If it is not provided, the service returns an InvalidParameter.IsEmpty (400) error.
    */
   networkAccessConfig?: CreateGatewayRequestNetworkAccessConfig;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The ID of the resource group to which the gateway belongs.
    * 
    * @example
    * rg-ahr5uil8raz0rq3b
@@ -301,7 +301,7 @@ export class CreateGatewayRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The node specifications. This parameter is required for the Serverless edition.
+   * The node specifications. This parameter is required for Serverless instances.
    * 
    * @example
    * apigw.dev.x1
@@ -309,12 +309,12 @@ export class CreateGatewayRequest extends $dara.Model {
   spec?: string;
   /**
    * @remarks
-   * The list of tags.
+   * The list of tags for the gateway.
    */
   tag?: CreateGatewayRequestTag[];
   /**
    * @remarks
-   * The ID of the VPC. This parameter is required for all editions.
+   * The VPC ID. This parameter is required for all instance types.
    * 
    * @example
    * vpc-zm0x16tomfiat1mk9f6rs
@@ -322,7 +322,7 @@ export class CreateGatewayRequest extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The zone configuration. This parameter is required for all editions.
+   * The zone configuration. This parameter is required for all instance types.
    */
   zoneConfig?: CreateGatewayRequestZoneConfig;
   static names(): { [key: string]: string } {

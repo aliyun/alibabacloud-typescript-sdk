@@ -2,6 +2,7 @@
 import * as $dara from '@darabonba/typescript';
 import { Backend } from "./Backend";
 import { HttpRouteMatch } from "./HttpRouteMatch";
+import { HttpApiPolicyConfigs } from "./HttpApiPolicyConfigs";
 
 
 export class HttpRouteDfpConfig extends $dara.Model {
@@ -226,9 +227,17 @@ export class HttpRouteEnvironmentInfo extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The list of default second-level domain names of the environment.
+   * The list of default second-level domain names for the environment.
    */
   subDomains?: HttpRouteEnvironmentInfoSubDomains[];
+  /**
+   * @remarks
+   * Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+   * 
+   * @example
+   * true
+   */
+  subDomainsPublished?: boolean;
   static names(): { [key: string]: string } {
     return {
       alias: 'alias',
@@ -236,6 +245,7 @@ export class HttpRouteEnvironmentInfo extends $dara.Model {
       gatewayInfo: 'gatewayInfo',
       name: 'name',
       subDomains: 'subDomains',
+      subDomainsPublished: 'subDomainsPublished',
     };
   }
 
@@ -246,6 +256,7 @@ export class HttpRouteEnvironmentInfo extends $dara.Model {
       gatewayInfo: HttpRouteEnvironmentInfoGatewayInfo,
       name: 'string',
       subDomains: { 'type': 'array', 'itemType': HttpRouteEnvironmentInfoSubDomains },
+      subDomainsPublished: 'boolean',
     };
   }
 
@@ -400,7 +411,7 @@ export class HttpRoute extends $dara.Model {
   builtin?: string;
   /**
    * @remarks
-   * The creation time, in milliseconds.
+   * The creation time. Unit: milliseconds.
    * 
    * @example
    * 1726649310593
@@ -424,12 +435,12 @@ export class HttpRoute extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ExtProc service selection mounted for fixed dynamic forwarding routes. This field is not returned when no matching binding exists.
+   * The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.
    */
   dfpConfig?: HttpRouteDfpConfig;
   /**
    * @remarks
-   * The domain name information list.
+   * The list of domain name information.
    */
   domainInfos?: HttpRouteDomainInfos[];
   /**
@@ -444,7 +455,7 @@ export class HttpRoute extends $dara.Model {
   gatewayStatus?: { [key: string]: string };
   /**
    * @remarks
-   * The route matching rules.
+   * The matching rules for the route.
    */
   match?: HttpRouteMatch;
   /**
@@ -462,6 +473,19 @@ export class HttpRoute extends $dara.Model {
   name?: string;
   /**
    * @remarks
+   * The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.
+   */
+  policyConfigs?: HttpApiPolicyConfigs[];
+  /**
+   * @remarks
+   * The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.
+   * 
+   * @example
+   * 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+   */
+  policyRevision?: string;
+  /**
+   * @remarks
    * The HTTP API route ID.
    * 
    * @example
@@ -470,7 +494,7 @@ export class HttpRoute extends $dara.Model {
   routeId?: string;
   /**
    * @remarks
-   * The update time, in milliseconds.
+   * The update time. Unit: milliseconds.
    * 
    * @example
    * 1726819895636
@@ -490,6 +514,8 @@ export class HttpRoute extends $dara.Model {
       match: 'match',
       mcpServerInfo: 'mcpServerInfo',
       name: 'name',
+      policyConfigs: 'policyConfigs',
+      policyRevision: 'policyRevision',
       routeId: 'routeId',
       updateTimestamp: 'updateTimestamp',
     };
@@ -509,6 +535,8 @@ export class HttpRoute extends $dara.Model {
       match: HttpRouteMatch,
       mcpServerInfo: HttpRouteMcpServerInfo,
       name: 'string',
+      policyConfigs: { 'type': 'array', 'itemType': HttpApiPolicyConfigs },
+      policyRevision: 'string',
       routeId: 'string',
       updateTimestamp: 'number',
     };
@@ -535,6 +563,9 @@ export class HttpRoute extends $dara.Model {
     }
     if(this.mcpServerInfo && typeof (this.mcpServerInfo as any).validate === 'function') {
       (this.mcpServerInfo as any).validate();
+    }
+    if(Array.isArray(this.policyConfigs)) {
+      $dara.Model.validateArray(this.policyConfigs);
     }
     super.validate();
   }

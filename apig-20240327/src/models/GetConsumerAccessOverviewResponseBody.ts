@@ -13,7 +13,7 @@ export class GetConsumerAccessOverviewResponseBodyDataGateway extends $dara.Mode
   gatewayId?: string;
   /**
    * @remarks
-   * The name of the consumer.
+   * The name of the gateway instance.
    * 
    * @example
    * beta-consumer
@@ -45,7 +45,7 @@ export class GetConsumerAccessOverviewResponseBodyDataGateway extends $dara.Mode
 export class GetConsumerAccessOverviewResponseBodyDataImpactsAuthorizationCounts extends $dara.Model {
   /**
    * @remarks
-   * The number of agent APIs with configured authorizations.
+   * The number of Agent APIs with configured authorizations.
    * 
    * @example
    * 1
@@ -103,7 +103,7 @@ export class GetConsumerAccessOverviewResponseBodyDataImpactsGateway extends $da
   gatewayId?: string;
   /**
    * @remarks
-   * The name of the consumer.
+   * The name of the gateway instance.
    * 
    * @example
    * beta-consumer
@@ -135,7 +135,7 @@ export class GetConsumerAccessOverviewResponseBodyDataImpactsGateway extends $da
 export class GetConsumerAccessOverviewResponseBodyDataImpacts extends $dara.Model {
   /**
    * @remarks
-   * The number of authorization configurations grouped by resource type.
+   * The number of authorization configurations categorized by resource type.
    * 
    * @example
    * {"modelApis":1,"mcpServers":0,"agentApis":0}
@@ -210,7 +210,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGrou
   name?: string;
   /**
    * @remarks
-   * The maximum requests per minute for each member of the group on this model.
+   * The requests per minute (RPM) limit for each member of the group on this model.
    * 
    * @example
    * 300
@@ -244,7 +244,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGrou
 export class GetConsumerAccessOverviewResponseBodyDataModelRpmLimits extends $dara.Model {
   /**
    * @remarks
-   * The groups to which the consumer currently belongs and that have configured limits for the model.
+   * The consumer groups to which the current consumer belongs and that have configured limits for this model.
    * 
    * @example
    * [{"consumerGroupId":"csg-example01","name":"team-apps","rpm":300}]
@@ -252,7 +252,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelRpmLimits extends $da
   consumerGroups?: GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGroups[];
   /**
    * @remarks
-   * The maximum requests per minute for the current consumer using this model. This field is returned only when a rule is configured for this consumer.
+   * The requests per minute (RPM) limit for the current consumer to use this model. This field is returned only when a rule is configured for the consumer.
    * 
    * @example
    * 300
@@ -260,7 +260,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelRpmLimits extends $da
   consumerRpm?: number;
   /**
    * @remarks
-   * The lowest requests per minute limit among individual and effective group rules. The global model limit applies separately.
+   * The lowest requests per minute (RPM) limit among individual and effective group rules. The global model limit applies separately.
    * 
    * @example
    * 300
@@ -268,7 +268,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelRpmLimits extends $da
   effectiveRpm?: number;
   /**
    * @remarks
-   * The maximum requests per minute shared by all consumers for this model within the instance. This field is returned only when a global model limit is configured.
+   * The requests per minute (RPM) limit shared by all consumers for this model within the instance. This field is returned only when a global model limit is configured.
    * 
    * @example
    * 1800
@@ -276,7 +276,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelRpmLimits extends $da
   globalRpm?: number;
   /**
    * @remarks
-   * The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
+   * The actual model card ID, which starts with mc- or msc-, or the logical model ID, which starts with vm-.
    * 
    * @example
    * msc-example01
@@ -333,7 +333,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelTpmLimitsConsumerGrou
   name?: string;
   /**
    * @remarks
-   * The maximum number of tokens per minute for each member of the group on this model.
+   * The tokens per minute (TPM) limit for each member of the group on this model.
    * 
    * @example
    * 300
@@ -367,7 +367,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelTpmLimitsConsumerGrou
 export class GetConsumerAccessOverviewResponseBodyDataModelTpmLimits extends $dara.Model {
   /**
    * @remarks
-   * The groups to which the consumer currently belongs and that have configured limits for the model.
+   * The consumer groups to which the current consumer belongs and that have configured limits for this model.
    * 
    * @example
    * [{"consumerGroupId":"csg-example01","name":"team-apps","tpm":300}]
@@ -375,7 +375,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelTpmLimits extends $da
   consumerGroups?: GetConsumerAccessOverviewResponseBodyDataModelTpmLimitsConsumerGroups[];
   /**
    * @remarks
-   * The maximum number of tokens per minute that the current consumer can use for the model. Returned only when a rule is configured for the consumer.
+   * The maximum number of tokens per minute for the current consumer using this model. Returned only when a rule is configured for this consumer.
    * 
    * @example
    * 300
@@ -383,7 +383,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelTpmLimits extends $da
   consumerTpm?: number;
   /**
    * @remarks
-   * The lowest tokens per minute limit among individual and effective group rules. The global model limit applies separately.
+   * The lowest tokens per minute (TPM) limit among individual and effective group rules. The global model limit applies separately.
    * 
    * @example
    * 300
@@ -391,7 +391,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelTpmLimits extends $da
   effectiveTpm?: number;
   /**
    * @remarks
-   * The maximum number of tokens per minute shared by all consumers for the model within the instance. Returned only when a global limit is configured for the model.
+   * The maximum number of tokens per minute shared by all consumers for this model within the instance. Returned only when a global limit is configured for the model.
    * 
    * @example
    * 1800
@@ -440,7 +440,7 @@ export class GetConsumerAccessOverviewResponseBodyDataModelTpmLimits extends $da
 export class GetConsumerAccessOverviewResponseBodyDataQuotas extends $dara.Model {
   /**
    * @remarks
-   * The quota limit for the current rule. The unit of measurement is the same as the unit field.
+   * The quota limit for the current rule, measured in the same unit as the unit field.
    * 
    * @example
    * 1000000
@@ -448,7 +448,7 @@ export class GetConsumerAccessOverviewResponseBodyDataQuotas extends $dara.Model
   limit?: number;
   /**
    * @remarks
-   * The name of the consumer.
+   * The name of the quota rule.
    * 
    * @example
    * beta-consumer
@@ -472,7 +472,7 @@ export class GetConsumerAccessOverviewResponseBodyDataQuotas extends $dara.Model
   periodType?: string;
   /**
    * @remarks
-   * The ID of the quota rule.
+   * The ID of the FinOps quota rule.
    * 
    * @example
    * qr-d00000000000000000000
@@ -512,7 +512,7 @@ export class GetConsumerAccessOverviewResponseBodyDataQuotas extends $dara.Model
   unit?: string;
   /**
    * @remarks
-   * The used quota within the current period for the rule. The unit of measurement is the same as the unit field.
+   * The used quota within the current period for the rule, measured in the same unit as the unit field.
    * 
    * @example
    * 100
@@ -638,7 +638,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResourcesModelGroupsModels
   consumerGroupName?: string;
   /**
    * @remarks
-   * The model identifier. A source model card ID is used for a standard model, and a vm- prefix identifier is used for a logical model endpoint.
+   * The model identifier. A standard model uses the source model card ID, and a logical model endpoint uses a vm- prefix.
    * 
    * @example
    * msc-d00000000000000000000
@@ -646,7 +646,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResourcesModelGroupsModels
   modelCardId?: string;
   /**
    * @remarks
-   * The model source ID, which is the modelSourceId returned by CreateAiModelSource.
+   * The model source ID. Use the modelSourceId returned by CreateAiModelSource.
    * 
    * @example
    * ms-d00000000000000000000
@@ -670,7 +670,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResourcesModelGroupsModels
   modelType?: string;
   /**
    * @remarks
-   * The name of the consumer.
+   * The name of the model.
    * 
    * @example
    * beta-consumer
@@ -718,7 +718,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResourcesModelGroups exten
   consumerGroupName?: string;
   /**
    * @remarks
-   * The model group ID, which is the modelGroupId returned by CreateModelGroup.
+   * The model group ID. Use the modelGroupId returned by CreateModelGroup.
    * 
    * @example
    * mg-d00000000000000000000
@@ -734,7 +734,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResourcesModelGroups exten
   models?: GetConsumerAccessOverviewResponseBodyDataResourcesModelGroupsModels[];
   /**
    * @remarks
-   * The name of the consumer.
+   * The name of the model group.
    * 
    * @example
    * beta-consumer
@@ -781,7 +781,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResourcesModels extends $d
   consumerGroupName?: string;
   /**
    * @remarks
-   * The model identifier. A source model card ID is used for a standard model, and a vm- prefix identifier is used for a logical model endpoint.
+   * The model identifier. A standard model uses the source model card ID, and a logical model endpoint uses a vm- prefix.
    * 
    * @example
    * msc-d00000000000000000000
@@ -789,7 +789,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResourcesModels extends $d
   modelCardId?: string;
   /**
    * @remarks
-   * The model source ID, which is the modelSourceId returned by CreateAiModelSource.
+   * The model source ID. Use the modelSourceId returned by CreateAiModelSource.
    * 
    * @example
    * ms-d00000000000000000000
@@ -813,7 +813,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResourcesModels extends $d
   modelType?: string;
   /**
    * @remarks
-   * The name of the consumer.
+   * The name of the model.
    * 
    * @example
    * beta-consumer
@@ -864,7 +864,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResources extends $dara.Mo
   allModels?: boolean;
   /**
    * @remarks
-   * Specifies whether the authorization scope of the MCP resource includes all tools.
+   * Specifies whether the authorization scope of this MCP resource includes all tools.
    * 
    * @example
    * true
@@ -883,7 +883,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResources extends $dara.Mo
   consumerGroupName?: string;
   /**
    * @remarks
-   * The desired and applied states of the model entitlement projection. Omitted when no state row exists.
+   * The existing desired or applied state of the model entitlement projection. Omitted when no state row exists.
    * 
    * @example
    * {"desiredRevision":2,"appliedRevision":1,"status":"Pending"}
@@ -891,7 +891,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResources extends $dara.Mo
   entitlementState?: GetConsumerAccessOverviewResponseBodyDataResourcesEntitlementState;
   /**
    * @remarks
-   * Null for long-term authorizations. Formatted as RFC3339 for short-term authorizations that support lossless projection. Omitted when unknown.
+   * The expiration time. Null for long-term authorizations, RFC 3339 format for short-term authorizations with lossless projection, and omitted when unknown.
    * 
    * @example
    * 2026-12-31T23:59:59Z
@@ -918,7 +918,7 @@ export class GetConsumerAccessOverviewResponseBodyDataResources extends $dara.Mo
   models?: GetConsumerAccessOverviewResponseBodyDataResourcesModels[];
   /**
    * @remarks
-   * The name of the consumer.
+   * The name of the authorized resource.
    * 
    * @example
    * beta-consumer
@@ -1023,12 +1023,12 @@ export class GetConsumerAccessOverviewResponseBodyData extends $dara.Model {
    * The description text of the consumer.
    * 
    * @example
-   * Consumer for business applications
+   * Consumer used for business applications
    */
   identityDescription?: string;
   /**
    * @remarks
-   * The impact of authorization configurations for the consumer in readable gateways within the local region.
+   * The impact of authorization configurations for this consumer in readable gateways within the local region.
    * 
    * @example
    * [{"gateway":{"gatewayId":"gw-example01","name":"team-ai-gateway"},"resources":["team-chat"],"authorizationCounts":{"modelApis":1,"mcpServers":0,"agentApis":0}}]
@@ -1036,7 +1036,7 @@ export class GetConsumerAccessOverviewResponseBodyData extends $dara.Model {
   impacts?: GetConsumerAccessOverviewResponseBodyDataImpacts[];
   /**
    * @remarks
-   * The list of models in the target dedicated instance that have a configured global limit or current consumer limit. Returned when includeModelRpm is set to true. An empty array is returned if no matching models are found.
+   * The list of models in the target dedicated instance that have a global limit or a current consumer limit configured. This list is returned when includeModelRpm is set to true in the request, and is an empty array if no matching models are found.
    * 
    * @example
    * [{"modelId":"msc-example01","consumerRpm":300,"globalRpm":1800}]
@@ -1122,7 +1122,7 @@ export class GetConsumerAccessOverviewResponseBodyData extends $dara.Model {
 export class GetConsumerAccessOverviewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. Ok indicates a successful request, and a specific business error code indicates a failed request.
+   * The response status code. A value of Ok indicates success, and a specific business error code indicates failure.
    * 
    * @example
    * Ok
@@ -1133,7 +1133,7 @@ export class GetConsumerAccessOverviewResponseBody extends $dara.Model {
    * The business result returned by the consumer operation.
    * 
    * @example
-   * {"gateway":{"gatewayId":"gw-example01","name":"team-ai-gateway"},"identityDescription":"对话服务使用的消费者","resources":[{"resourceId":"api-example01","name":"team-chat","resourceType":"ModelApi","models":[],"modelGroups":[]}],"quotas":[],"impacts":[{"gateway":{"gatewayId":"gw-example01","name":"team-ai-gateway"},"resources":["team-chat"],"authorizationCounts":{"modelApis":1,"mcpServers":0,"agentApis":0}}],"modelTpmLimits":[{"modelId":"msc-example01","consumerTpm":300,"globalTpm":1800}],"complete":true}
+   * {"gateway":{"gatewayId":"gw-example01","name":"team-ai-gateway"},"identityDescription":"Consumer used for the conversation service","resources":[{"resourceId":"api-example01","name":"team-chat","resourceType":"ModelApi","models":[],"modelGroups":[]}],"quotas":[],"impacts":[{"gateway":{"gatewayId":"gw-example01","name":"team-ai-gateway"},"resources":["team-chat"],"authorizationCounts":{"modelApis":1,"mcpServers":0,"agentApis":0}}],"modelTpmLimits":[{"modelId":"msc-example01","consumerTpm":300,"globalTpm":1800}],"complete":true}
    */
   data?: GetConsumerAccessOverviewResponseBodyData;
   /**
@@ -1146,7 +1146,7 @@ export class GetConsumerAccessOverviewResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID generated by the system to trace the call.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

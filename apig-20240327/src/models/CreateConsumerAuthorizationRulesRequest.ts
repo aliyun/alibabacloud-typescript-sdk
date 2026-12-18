@@ -5,28 +5,28 @@ import * as $dara from '@darabonba/typescript';
 export class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier extends $dara.Model {
   /**
    * @remarks
-   * The ID of the environment.
+   * The ID of the environment to which the target resource belongs.
    * 
    * @example
-   * env-******
+   * env-d00000000000000000000
    * 
    * @deprecated
    */
   environmentId?: string;
   /**
    * @remarks
-   * The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+   * The ID of the gateway. If this field is provided, the server verifies the ownership and resolves the unique active default environment of the gateway. If this field and environmentId are provided at the same time, both must belong to the same gateway.
    * 
    * @example
-   * gw-xxxxxxxx
+   * gw-example01
    */
   gatewayId?: string;
   /**
    * @remarks
-   * The ID of the parent resource.
+   * The ID of the parent resource of the target resource. For example, if resourceType is set to HttpApiRoute, this parameter specifies the ID of the HTTP API to which the route belongs.
    * 
    * @example
-   * api-******
+   * api-example01
    */
   parentResourceId?: string;
   /**
@@ -39,7 +39,7 @@ export class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceId
   resourceId?: string;
   /**
    * @remarks
-   * The resource information.
+   * The list of resource information attached to the resource identifier.
    */
   resources?: string[];
   static names(): { [key: string]: string } {
@@ -77,7 +77,7 @@ export class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceId
 export class CreateConsumerAuthorizationRulesRequestAuthorizationRules extends $dara.Model {
   /**
    * @remarks
-   * The ID of the consumer group.
+   * The ID of the consumer group. The ID must have the csg- prefix. This parameter is required when principalType is set to ConsumerGroup.
    * 
    * @example
    * csg-8c13d2b4f8a1
@@ -85,10 +85,10 @@ export class CreateConsumerAuthorizationRulesRequestAuthorizationRules extends $
   consumerGroupId?: string;
   /**
    * @remarks
-   * The ID of the consumer.
+   * The ID of the authorized consumer. The ID must have the cs- prefix. Specify either this parameter or consumerGroupId.
    * 
    * @example
-   * cs-******
+   * cs-example01
    */
   consumerId?: string;
   /**
@@ -109,7 +109,7 @@ export class CreateConsumerAuthorizationRulesRequestAuthorizationRules extends $
   expireTimestamp?: number;
   /**
    * @remarks
-   * The type of the authorized principal.
+   * The type of the authorization principal. Valid values: Consumer and ConsumerGroup. If this parameter is left empty, the default value Consumer is used for compatibility.
    * 
    * @example
    * ConsumerGroup
@@ -122,7 +122,7 @@ export class CreateConsumerAuthorizationRulesRequestAuthorizationRules extends $
   resourceIdentifier?: CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier;
   /**
    * @remarks
-   * The type of the resource.
+   * The type of the target resource to be authorized. This parameter determines the ID type of resourceId in resourceIdentifier.
    * 
    * @example
    * HttpApiRoute

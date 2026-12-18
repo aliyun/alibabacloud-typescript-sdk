@@ -5,21 +5,21 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAndAttachPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of mount point IDs.
+   * The IDs of the attachment points.
    * 
    * This parameter is required.
    */
   attachResourceIds?: string[];
   /**
    * @remarks
-   * The mount point types supported by the policy. Valid values:
-   * - HttpApi: HTTP API
-   * - Operation: operation of the HTTP API
-   * - GatewayRoute: gateway route
-   * - GatewayService: gateway service
-   * - GatewayServicePort: gateway service port
-   * - Domain: gateway domain name
-   * - Gateway: gateway
+   * The types of attachment points supported by the policy. Valid values:
+   * - HttpApi: HTTP API.
+   * - Operation: Operation of an HTTP API.
+   * - GatewayRoute: Gateway route.
+   * - GatewayService: Gateway service.
+   * - GatewayServicePort: Gateway service port.
+   * - Domain: Gateway domain name.
+   * - Gateway: Gateway.
    * 
    * This parameter is required.
    * 
@@ -29,8 +29,7 @@ export class UpdateAndAttachPolicyRequest extends $dara.Model {
   attachResourceType?: string;
   /**
    * @remarks
-   * The configuration information.
-   * JSON string.
+   * The configuration information. The value is a JSON string.
    * 
    * This parameter is required.
    * 
@@ -40,7 +39,7 @@ export class UpdateAndAttachPolicyRequest extends $dara.Model {
   config?: string;
   /**
    * @remarks
-   * The policy description.
+   * The description of the policy.
    * 
    * @example
    * This is a policy description
@@ -48,7 +47,7 @@ export class UpdateAndAttachPolicyRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The environment ID.
+   * The ID of the environment to which the attachment point belongs.
    * 
    * @example
    * env-cq2avtllhtgja4dk5djg
@@ -56,7 +55,7 @@ export class UpdateAndAttachPolicyRequest extends $dara.Model {
   environmentId?: string;
   /**
    * @remarks
-   * The gateway ID.
+   * The ID of the gateway to which the attachment point belongs.
    * 
    * @example
    * gw-cq2avtllhtgja4dk5djg
@@ -64,7 +63,7 @@ export class UpdateAndAttachPolicyRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The policy name.
+   * The name of the policy.
    * 
    * @example
    * test

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSourceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The source ID.
+   * The ID of the newly created source.
    * 
    * @example
    * src-crdddallhtgt***
@@ -35,7 +35,7 @@ export class CreateSourceResponseBodyData extends $dara.Model {
 export class CreateSourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code.
+   * The response status code. A value of Ok is returned if the request is successful.
    * 
    * @example
    * Ok
@@ -43,12 +43,12 @@ export class CreateSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The response data that contains the ID of the newly created source.
    */
   data?: CreateSourceResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The response message that describes the request processing result.
    * 
    * @example
    * success
@@ -56,7 +56,7 @@ export class CreateSourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request ID used to track the call.
    * 
    * @example
    * 393E2630-DBE7-5221-AB35-9E740675491A

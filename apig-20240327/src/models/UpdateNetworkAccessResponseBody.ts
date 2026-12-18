@@ -1,6 +1,33 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import { GatewayNetworkAccessOperation } from "./GatewayNetworkAccessOperation";
 
+
+export class UpdateNetworkAccessResponseBodyData extends $dara.Model {
+  networkAccessOperation?: GatewayNetworkAccessOperation;
+  static names(): { [key: string]: string } {
+    return {
+      networkAccessOperation: 'networkAccessOperation',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      networkAccessOperation: GatewayNetworkAccessOperation,
+    };
+  }
+
+  validate() {
+    if(this.networkAccessOperation && typeof (this.networkAccessOperation as any).validate === 'function') {
+      (this.networkAccessOperation as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
 
 export class UpdateNetworkAccessResponseBody extends $dara.Model {
   /**
@@ -11,6 +38,11 @@ export class UpdateNetworkAccessResponseBody extends $dara.Model {
    * 200
    */
   code?: string;
+  /**
+   * @remarks
+   * The change result of the multi-tenant gateway. A successful request only indicates that the request is accepted or the original operation is returned. Check whether the summary status is Succeeded to confirm completion. The original response is retained for common gateways.
+   */
+  data?: UpdateNetworkAccessResponseBodyData;
   /**
    * @remarks
    * The response message.
@@ -30,6 +62,7 @@ export class UpdateNetworkAccessResponseBody extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       code: 'code',
+      data: 'data',
       message: 'message',
       requestId: 'requestId',
     };
@@ -38,12 +71,16 @@ export class UpdateNetworkAccessResponseBody extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       code: 'string',
+      data: UpdateNetworkAccessResponseBodyData,
       message: 'string',
       requestId: 'string',
     };
   }
 
   validate() {
+    if(this.data && typeof (this.data as any).validate === 'function') {
+      (this.data as any).validate();
+    }
     super.validate();
   }
 

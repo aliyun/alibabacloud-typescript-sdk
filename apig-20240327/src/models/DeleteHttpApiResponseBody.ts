@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteHttpApiResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code.
+   * The response status code. Ok is returned if the request is successful.
    * 
    * @example
    * Ok
@@ -13,7 +13,7 @@ export class DeleteHttpApiResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message.
+   * The response message, which describes the request processing result.
    * 
    * @example
    * success
@@ -21,7 +21,7 @@ export class DeleteHttpApiResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request, which is used to trace the call.
    * 
    * @example
    * 5B626361-070A-56A7-B127-ADAC8F3655DB

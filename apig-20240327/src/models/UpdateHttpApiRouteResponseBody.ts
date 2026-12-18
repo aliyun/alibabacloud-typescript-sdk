@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateHttpApiRouteResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code.
+   * The response status code. Ok is returned if the request is successful.
    * 
    * @example
    * Ok
@@ -13,7 +13,7 @@ export class UpdateHttpApiRouteResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message.
+   * The response message, which describes the request processing result.
    * 
    * @example
    * success
@@ -21,7 +21,7 @@ export class UpdateHttpApiRouteResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request, which is used to track the call.
    * 
    * @example
    * CBEEB8C1-108E-50F0-9BEA-DED79553C309

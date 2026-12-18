@@ -63,7 +63,7 @@ export class ForceDeleteSourceResponseBodyDataRoutes extends $dara.Model {
   deployStatus?: string;
   /**
    * @remarks
-   * The ID of the environment where the route resides. This field is not returned when Kind is GatewayRoute.
+   * The ID of the environment where the route resides. This field is not returned when kind is GatewayRoute.
    * 
    * @example
    * env-xxx
@@ -71,7 +71,7 @@ export class ForceDeleteSourceResponseBodyDataRoutes extends $dara.Model {
   environmentId?: string;
   /**
    * @remarks
-   * The ID of the HTTP API to which the route belongs. This field is not returned when Kind is GatewayRoute.
+   * The ID of the HTTP API to which the route belongs. This field is not returned when kind is GatewayRoute.
    * 
    * @example
    * api-xxx
@@ -79,7 +79,7 @@ export class ForceDeleteSourceResponseBodyDataRoutes extends $dara.Model {
   httpApiId?: string;
   /**
    * @remarks
-   * The type of the route. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.
+   * The route type. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.
    * 
    * @example
    * GatewayRoute
@@ -87,7 +87,7 @@ export class ForceDeleteSourceResponseBodyDataRoutes extends $dara.Model {
   kind?: string;
   /**
    * @remarks
-   * The name of the route.
+   * The name of the affected route.
    * 
    * @example
    * httpbin
@@ -95,7 +95,7 @@ export class ForceDeleteSourceResponseBodyDataRoutes extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the route.
+   * The ID of the affected route or HTTP API published route. The specific type is indicated by the kind field.
    * 
    * @example
    * gr-dc000000000000000001
@@ -145,7 +145,7 @@ export class ForceDeleteSourceResponseBodyDataRoutes extends $dara.Model {
 export class ForceDeleteSourceResponseBodyDataServicesPorts extends $dara.Model {
   /**
    * @remarks
-   * The name of the port.
+   * The name of the service port, such as http.
    * 
    * @example
    * http
@@ -153,7 +153,7 @@ export class ForceDeleteSourceResponseBodyDataServicesPorts extends $dara.Model 
   name?: string;
   /**
    * @remarks
-   * The service port.
+   * The port number listened to by the service.
    * 
    * @example
    * 80
@@ -211,17 +211,17 @@ export class ForceDeleteSourceResponseBodyDataServices extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The list of service ports.
+   * The list of ports listened to by the service.
    */
   ports?: ForceDeleteSourceResponseBodyDataServicesPorts[];
   /**
    * @remarks
-   * Indicates whether a reference to the target source has been recorded. A value of false indicates that the service may be affected.
+   * Indicates whether a reference to the target source is recorded. A value of false indicates that the service may be affected.
    */
   referencesSource?: boolean;
   /**
    * @remarks
-   * The ID of the gateway service.
+   * The ID of the gateway service, which corresponds to the affected service to be verified.
    * 
    * @example
    * svc-dc000000000000000001
@@ -312,7 +312,7 @@ export class ForceDeleteSourceResponseBodyDataSource extends $dara.Model {
 export class ForceDeleteSourceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The business reason that blocks a force delete. The confirmation token is not returned when a blocker exists.
+   * The business reason that prevents a force delete. The confirmation token is not returned when a blocker exists.
    * 
    * @example
    * LastMountedACKSource
@@ -320,7 +320,7 @@ export class ForceDeleteSourceResponseBodyData extends $dara.Model {
   blocker?: string;
   /**
    * @remarks
-   * The short-term confirmation token for the user, source, and impact list.
+   * The short-lived confirmation token for the user, source, and impact list.
    * 
    * @example
    * Zm9yY2UgZGVsZXRlIGRvY3VtZW50YXRpb24gdG9rZW4
@@ -328,7 +328,7 @@ export class ForceDeleteSourceResponseBodyData extends $dara.Model {
   confirmationToken?: string;
   /**
    * @remarks
-   * The other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.
+   * Other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.
    * 
    * @example
    * [{"sourceId":"src-dc000000000000000002","name":"ack-source-b","clusterId":"c00000000000000000000000000000002"}]
@@ -336,7 +336,7 @@ export class ForceDeleteSourceResponseBodyData extends $dara.Model {
   remainingSources?: ForceDeleteSourceResponseBodyDataRemainingSources[];
   /**
    * @remarks
-   * The routes or HTTP API deployment environments that reference the affected services, including saved or deployed backend references. serviceIds lists the IDs of the associated affected services.
+   * The routes or HTTP API publishing environments that reference the affected services, including saved or published backend references. The serviceIds field lists the IDs of the associated affected services.
    * 
    * @example
    * [{"routeId":"gr-dc000000000000000001","name":"httpbin","kind":"GatewayRoute","serviceIds":["svc-dc000000000000000001"]}]
@@ -344,7 +344,7 @@ export class ForceDeleteSourceResponseBodyData extends $dara.Model {
   routes?: ForceDeleteSourceResponseBodyDataRoutes[];
   /**
    * @remarks
-   * The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services in the same gateway that may be affected. referencesSource indicates whether a reference to the target source has been recorded.
+   * The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services that may be affected in the same gateway. The referencesSource field indicates whether a reference to the target source is recorded.
    * 
    * @example
    * [{"serviceId":"svc-dc000000000000000001","name":"httpbin","namespace":"default","ports":[{"name":"http","port":80,"protocol":"HTTP"}],"referencesSource":true}]
@@ -357,7 +357,7 @@ export class ForceDeleteSourceResponseBodyData extends $dara.Model {
   source?: ForceDeleteSourceResponseBodyDataSource;
   /**
    * @remarks
-   * The traffic interruption risks and items that you need to verify.
+   * The traffic interruption risks and the items to be verified by the user.
    * 
    * @example
    * The gateway services and routes will be retained. Verify the remaining ACK clusters provide Services with the same names, namespaces, and ports and have available backends. Affected routes may lose traffic or return 503.
@@ -432,7 +432,7 @@ export class ForceDeleteSourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * A28C95D0-073A-4E5E-A601-82283F4DB922

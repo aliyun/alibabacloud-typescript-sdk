@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import { GatewayNetworkAccessOperation } from "./GatewayNetworkAccessOperation";
 import { SubDomainInfo } from "./SubDomainInfo";
 
 
@@ -65,8 +66,8 @@ export class GetGatewayResponseBodyDataLoadBalancersPorts extends $dara.Model {
   /**
    * @remarks
    * The protocol. Valid values:
-   * - TCP: TCP.
-   * - UDP: UDP.
+   * - TCP
+   * - UDP
    * 
    * @example
    * TCP
@@ -126,7 +127,7 @@ export class GetGatewayResponseBodyDataLoadBalancers extends $dara.Model {
   addressType?: string;
   /**
    * @remarks
-   * Indicates whether the address is the default ingress address for the gateway.
+   * Indicates whether the ingress address is the default ingress address of the gateway.
    * 
    * @example
    * true
@@ -152,7 +153,7 @@ export class GetGatewayResponseBodyDataLoadBalancers extends $dara.Model {
   loadBalancerId?: string;
   /**
    * @remarks
-   * The load balancing provisioning pattern for the gateway. Valid values:
+   * The load balancing provision mode of the gateway. Valid values:
    * - Managed: Managed by Cloud-native API Gateway.
    * 
    * @example
@@ -161,12 +162,12 @@ export class GetGatewayResponseBodyDataLoadBalancers extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The list of listened ports.
+   * The list of listener ports.
    */
   ports?: GetGatewayResponseBodyDataLoadBalancersPorts[];
   /**
    * @remarks
-   * The status of the load balancing. Valid values:
+   * The load balancing status. Valid values:
    * - Ready: Active.
    * - NotCreate: Not associated with an instance.
    * 
@@ -177,8 +178,8 @@ export class GetGatewayResponseBodyDataLoadBalancers extends $dara.Model {
   /**
    * @remarks
    * The load balancing type. Valid values:
-   * - NLB: Network Load Balancer (NLB).
-   * - CLB: Classic Load Balancer.
+   * - NLB: Network Load Balancing.
+   * - CLB: Classic load balancing.
    * 
    * @example
    * NLB
@@ -237,7 +238,7 @@ export class GetGatewayResponseBodyDataLoadBalancers extends $dara.Model {
 export class GetGatewayResponseBodyDataMaintenancePeriod extends $dara.Model {
   /**
    * @remarks
-   * The O&M end time in HH:mm format.
+   * The O&M end time in the HH:mm format.
    * 
    * @example
    * 06:00
@@ -245,7 +246,7 @@ export class GetGatewayResponseBodyDataMaintenancePeriod extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The O&M start time in HH:mm format.
+   * The O&M start time in the HH:mm format.
    * 
    * @example
    * 02:00
@@ -277,7 +278,7 @@ export class GetGatewayResponseBodyDataMaintenancePeriod extends $dara.Model {
 export class GetGatewayResponseBodyDataNetworkAccessConfig extends $dara.Model {
   /**
    * @remarks
-   * The ID of the security group configured for the internal endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.
+   * The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.
    * 
    * @example
    * sg-bp1example123456789
@@ -286,8 +287,8 @@ export class GetGatewayResponseBodyDataNetworkAccessConfig extends $dara.Model {
   /**
    * @remarks
    * The access endpoint type of the gateway. Valid values:
-   * - Intranet: Internal endpoint only.
-   * - InternetAndIntranet: Internet and internal endpoints.
+   * - Intranet: Private endpoint only.
+   * - InternetAndIntranet: Public and private endpoints.
    * 
    * @example
    * InternetAndIntranet
@@ -327,7 +328,7 @@ export class GetGatewayResponseBodyDataPrivateLinkZones extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The zone ID of the private endpoint.
+   * The ID of the zone where the private endpoint resides.
    * 
    * @example
    * cn-hangzhou-h
@@ -359,7 +360,7 @@ export class GetGatewayResponseBodyDataPrivateLinkZones extends $dara.Model {
 export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   /**
    * @remarks
-   * The connection status between the internal endpoint and the endpoint service. A value of Connected indicates that the endpoint is connected.
+   * The connection status between the private endpoint and the endpoint service. A value of Connected indicates that the endpoint is connected.
    * 
    * @example
    * Connected
@@ -367,7 +368,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   connectionStatus?: string;
   /**
    * @remarks
-   * The access domain name of the internal endpoint, which can be used to access the gateway from the user VPC.
+   * The access domain name of the private endpoint, which can be used to access the gateway from within the user VPC.
    * 
    * @example
    * ep-bp1example123456789.epsrv-bp1example123456789.cn-hangzhou.privatelink.aliyuncs.com
@@ -375,7 +376,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   endpointDomain?: string;
   /**
    * @remarks
-   * The internal endpoint ID.
+   * The ID of the private endpoint.
    * 
    * @example
    * ep-bp1example123456789
@@ -383,7 +384,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   endpointId?: string;
   /**
    * @remarks
-   * The ID of the security group configured for the internal endpoint.
+   * The ID of the security group configured for the private endpoint.
    * 
    * @example
    * sg-bp1example123456789
@@ -391,7 +392,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   endpointSecurityGroupId?: string;
   /**
    * @remarks
-   * The status of the internal endpoint. A value of Active indicates that the endpoint is available.
+   * The status of the private endpoint. A value of Active indicates that the endpoint is available.
    * 
    * @example
    * Active
@@ -399,7 +400,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   endpointStatus?: string;
   /**
    * @remarks
-   * The error code of the most recent fault that occurred during the creation or delete procedure of the private network ingress. This parameter is not returned if no error message is available.
+   * The error code of the most recent error that occurred during the process to create or delete the private access. This field is not returned if no error message is available.
    * 
    * @example
    * Forbidden.RAM
@@ -407,7 +408,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   lastErrorCode?: string;
   /**
    * @remarks
-   * The description of the most recent fault that occurred during the creation or delete procedure of the private network ingress. You can use this description along with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
+   * The description of the most recent error that occurred during the process to create or delete the private access. You can use this description together with the error code to locate the issue. This field is not returned if no error message is available.
    * 
    * @example
    * private ingress CheckProductOpen failed (Forbidden.RAM)
@@ -415,7 +416,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   lastErrorMessage?: string;
   /**
    * @remarks
-   * The time when the system last retrieved the status of the private endpoint. The time is in RFC 3339 format. This parameter is not returned if the status has not been retrieved.
+   * The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format. This field is not returned if the status has not been obtained.
    * 
    * @example
    * 2026-11-02T10:00:00Z
@@ -423,7 +424,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   observedAt?: string;
   /**
    * @remarks
-   * Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint is created and its release is not confirmed. A value of false indicates that no charge prompt is available. Actual charges are subject to the bill.
+   * Specifies whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. The actual charges are subject to the bill.
    * 
    * @example
    * true
@@ -489,7 +490,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
 export class GetGatewayResponseBodyDataSecurityGroup extends $dara.Model {
   /**
    * @remarks
-   * The name of the security group.
+   * The security group name.
    * 
    * @example
    * APIG-sg-gw-cq7ke5ll***
@@ -497,7 +498,7 @@ export class GetGatewayResponseBodyDataSecurityGroup extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the security group.
+   * The security group ID.
    * 
    * @example
    * sg-bp16tafq9***
@@ -569,7 +570,7 @@ export class GetGatewayResponseBodyDataTags extends $dara.Model {
 export class GetGatewayResponseBodyDataVSwitch extends $dara.Model {
   /**
    * @remarks
-   * The name of the vSwitch.
+   * The vSwitch name.
    * 
    * @example
    * Hangzhou VPC vSwitch
@@ -577,7 +578,7 @@ export class GetGatewayResponseBodyDataVSwitch extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the vSwitch.
+   * The vSwitch ID.
    * 
    * @example
    * vsw-bp1c7ggkj***
@@ -609,7 +610,7 @@ export class GetGatewayResponseBodyDataVSwitch extends $dara.Model {
 export class GetGatewayResponseBodyDataVpc extends $dara.Model {
   /**
    * @remarks
-   * The name of the VPC.
+   * The VPC name.
    * 
    * @example
    * Hangzhou VPC
@@ -617,7 +618,7 @@ export class GetGatewayResponseBodyDataVpc extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the VPC.
+   * The VPC ID.
    * 
    * @example
    * vpc-bp1llj52lvj6xc***
@@ -649,7 +650,7 @@ export class GetGatewayResponseBodyDataVpc extends $dara.Model {
 export class GetGatewayResponseBodyDataZonesVSwitch extends $dara.Model {
   /**
    * @remarks
-   * The name of the vSwitch.
+   * The vSwitch name.
    * 
    * @example
    * Hangzhou VPC vSwitch
@@ -657,7 +658,7 @@ export class GetGatewayResponseBodyDataZonesVSwitch extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the vSwitch.
+   * The vSwitch ID.
    * 
    * @example
    * vsw-bp1c7ggkj***
@@ -689,7 +690,7 @@ export class GetGatewayResponseBodyDataZonesVSwitch extends $dara.Model {
 export class GetGatewayResponseBodyDataZones extends $dara.Model {
   /**
    * @remarks
-   * The name of the zone.
+   * The zone name.
    * 
    * @example
    * Hangzhou Zone E
@@ -740,8 +741,8 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The billing method. Valid values:
-   * - POSTPAY: Pay-as-you-go.
-   * - PREPAY: Subscription.
+   * - POSTPAY: pay-as-you-go.
+   * - PREPAY: subscription.
    * 
    * @example
    * POSTPAY
@@ -750,7 +751,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The source from which the gateway was created. Valid values:
-   * - Console: The console.
+   * - Console: Alibaba Cloud Management Console.
    * 
    * @example
    * Console
@@ -766,7 +767,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or a missing value indicates that the status is unknown. This parameter is for query and display purposes only.
+   * Specifies whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or an empty value indicates that the status is unknown. This field is for query and display purposes only.
    * 
    * @example
    * false
@@ -779,7 +780,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   environments?: GetGatewayResponseBodyDataEnvironments[];
   /**
    * @remarks
-   * The expiration timestamp for subscription instances. Unit: milliseconds.
+   * The expiration timestamp for subscription resources. Unit: milliseconds.
    * 
    * @example
    * 1719386834548
@@ -787,8 +788,10 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   expireTimestamp?: number;
   /**
    * @remarks
-   * The gateway edition. Valid values:
+   * The gateway instance edition. Valid values:
+   * 
    * - Professional: Professional instance.
+   * 
    * - Serverless: Serverless instance.
    * 
    * @example
@@ -797,7 +800,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   gatewayEdition?: string;
   /**
    * @remarks
-   * The gateway ID.
+   * The ID of the gateway.
    * 
    * @example
    * gw-cq2vundlhtg***
@@ -805,7 +808,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The AI multi-tenant V2 operation mode. The default value is ENTERPRISE. This parameter is allowed only for AI and MultiTenantServerless.
+   * The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is allowed only for AI + MultiTenantServerless.
    * 
    * @example
    * STANDARD
@@ -831,7 +834,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   isp?: string;
   /**
    * @remarks
-   * The list of ingress addresses for the gateway.
+   * The list of gateway ingress addresses.
    */
   loadBalancers?: GetGatewayResponseBodyDataLoadBalancers[];
   /**
@@ -841,7 +844,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   maintenancePeriod?: GetGatewayResponseBodyDataMaintenancePeriod;
   /**
    * @remarks
-   * The gateway name.
+   * The name of the gateway.
    * 
    * @example
    * itemcenter-gateway
@@ -849,9 +852,19 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The network access configuration of the gateway, including the access endpoint type and the security group used by the internal endpoint. This parameter is returned only when the gateway is configured with an internal endpoint.
+   * The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.
    */
   networkAccessConfig?: GetGatewayResponseBodyDataNetworkAccessConfig;
+  /**
+   * @remarks
+   * Specifies whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored by using the original identity.
+   */
+  networkAccessMutationEnabled?: boolean;
+  /**
+   * @remarks
+   * The summary of the current or most recent network access change. This field is not returned if no changes have been executed.
+   */
+  networkAccessOperation?: GatewayNetworkAccessOperation;
   /**
    * @remarks
    * The PrivateLink information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.
@@ -889,7 +902,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   spec?: string;
   /**
    * @remarks
-   * The gateway status. Valid values:
+   * The status of the gateway. Valid values:
    * - Running: The gateway is running.
    * - Creating: The gateway is being created.
    * - CreateFailed: The gateway failed to be created.
@@ -916,7 +929,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   tags?: GetGatewayResponseBodyDataTags[];
   /**
    * @remarks
-   * The target version of the gateway. You can upgrade the gateway if this value is different from the current version.
+   * The target version of the gateway. If this value is different from the current version, you can upgrade the gateway.
    * 
    * @example
    * 2.0.2
@@ -978,6 +991,8 @@ export class GetGatewayResponseBodyData extends $dara.Model {
       maintenancePeriod: 'maintenancePeriod',
       name: 'name',
       networkAccessConfig: 'networkAccessConfig',
+      networkAccessMutationEnabled: 'networkAccessMutationEnabled',
+      networkAccessOperation: 'networkAccessOperation',
       privateLink: 'privateLink',
       replicas: 'replicas',
       resourceGroupId: 'resourceGroupId',
@@ -1013,6 +1028,8 @@ export class GetGatewayResponseBodyData extends $dara.Model {
       maintenancePeriod: GetGatewayResponseBodyDataMaintenancePeriod,
       name: 'string',
       networkAccessConfig: GetGatewayResponseBodyDataNetworkAccessConfig,
+      networkAccessMutationEnabled: 'boolean',
+      networkAccessOperation: GatewayNetworkAccessOperation,
       privateLink: GetGatewayResponseBodyDataPrivateLink,
       replicas: 'string',
       resourceGroupId: 'string',
@@ -1043,6 +1060,9 @@ export class GetGatewayResponseBodyData extends $dara.Model {
     }
     if(this.networkAccessConfig && typeof (this.networkAccessConfig as any).validate === 'function') {
       (this.networkAccessConfig as any).validate();
+    }
+    if(this.networkAccessOperation && typeof (this.networkAccessOperation as any).validate === 'function') {
+      (this.networkAccessOperation as any).validate();
     }
     if(this.privateLink && typeof (this.privateLink as any).validate === 'function') {
       (this.privateLink as any).validate();

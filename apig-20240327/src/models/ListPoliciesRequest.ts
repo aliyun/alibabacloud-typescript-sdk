@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPoliciesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the mount point.
+   * The ID of the mount point. This parameter filters policies by the mounted resource.
    * 
    * @example
    * api-cq7l5s5lhtgi6qasrdc0
@@ -13,8 +13,8 @@ export class ListPoliciesRequest extends $dara.Model {
   attachResourceId?: string;
   /**
    * @remarks
-   * The type of mount points supported by the policy. Valid values:
-   * - HttpApi: HTTP API.
+   * The type of the mount point supported by the policy. Valid values:
+   * - HttpApi: HttpApi.
    * - Operation: The operation of the HTTP API.
    * - GatewayRoute: Gateway route.
    * - GatewayService: Gateway service.
@@ -28,7 +28,7 @@ export class ListPoliciesRequest extends $dara.Model {
   attachResourceType?: string;
   /**
    * @remarks
-   * The ID of the environment.
+   * The ID of the environment. This parameter filters policies by environment.
    * 
    * @example
    * env-cq7l5s5lhtgi6qasrdc0
@@ -36,7 +36,7 @@ export class ListPoliciesRequest extends $dara.Model {
   environmentId?: string;
   /**
    * @remarks
-   * The ID of the gateway.
+   * The ID of the gateway. This parameter filters policies by gateway.
    * 
    * @example
    * gw-cq2fm65lhtgm9nrrl7ag

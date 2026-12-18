@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAndAttachPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The response code. Ok is returned if the request succeeds.
    * 
    * @example
    * Ok
@@ -13,7 +13,7 @@ export class UpdateAndAttachPolicyResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message.
+   * The response message, which describes the request processing result.
    * 
    * @example
    * success
