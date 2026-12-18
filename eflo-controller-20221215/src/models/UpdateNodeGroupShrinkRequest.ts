@@ -13,7 +13,7 @@ export class UpdateNodeGroupShrinkRequest extends $dara.Model {
   fileSystemMountEnabled?: boolean;
   /**
    * @remarks
-   * The ID of the default image for the node group. If you do not specify this parameter, the image remains unchanged.
+   * The default image ID of the node group. If you do not specify this parameter, the image ID remains unchanged.
    * 
    * @example
    * i1232142432432
@@ -37,6 +37,11 @@ export class UpdateNodeGroupShrinkRequest extends $dara.Model {
   loginPassword?: string;
   /**
    * @remarks
+   * The network property settings.
+   */
+  networkOptionsShrink?: string;
+  /**
+   * @remarks
    * The name of the node group.
    * 
    * @example
@@ -53,7 +58,7 @@ export class UpdateNodeGroupShrinkRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The name of the RAM role for the node. You can call the ListRoles operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
+   * The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun Intelligent Computing.
    * <warning>Submitting an empty string "" clears the RAM role of the node group.</warning>
    * 
    * @example
@@ -62,7 +67,7 @@ export class UpdateNodeGroupShrinkRequest extends $dara.Model {
   ramRoleName?: string;
   /**
    * @remarks
-   * The configuration of the system cloud disk.
+   * The system cloud disk configuration.
    */
   systemDiskShrink?: string;
   /**
@@ -79,6 +84,7 @@ export class UpdateNodeGroupShrinkRequest extends $dara.Model {
       imageId: 'ImageId',
       keyPairName: 'KeyPairName',
       loginPassword: 'LoginPassword',
+      networkOptionsShrink: 'NetworkOptions',
       newNodeGroupName: 'NewNodeGroupName',
       nodeGroupId: 'NodeGroupId',
       ramRoleName: 'RamRoleName',
@@ -93,6 +99,7 @@ export class UpdateNodeGroupShrinkRequest extends $dara.Model {
       imageId: 'string',
       keyPairName: 'string',
       loginPassword: 'string',
+      networkOptionsShrink: 'string',
       newNodeGroupName: 'string',
       nodeGroupId: 'string',
       ramRoleName: 'string',

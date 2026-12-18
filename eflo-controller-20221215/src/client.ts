@@ -34,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Approves an O&M operation.
+   * Approves O&M operations.
    * 
    * @param request - ApproveOperationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -69,7 +69,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Approves an O&M operation.
+   * Approves O&M operations.
    * 
    * @param request - ApproveOperationRequest
    * @returns ApproveOperationResponse
@@ -1253,7 +1253,7 @@ export default class Client extends OpenApi {
    * Queries the list of nodes.
    * 
    * @remarks
-   * Queries the details of a super node.
+   * Queries the details of supernodes.
    * 
    * @param request - DescribeNodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1287,7 +1287,7 @@ export default class Client extends OpenApi {
    * Queries the list of nodes.
    * 
    * @remarks
-   * Queries the details of a super node.
+   * Queries the details of supernodes.
    * 
    * @param request - DescribeNodeRequest
    * @returns DescribeNodeResponse
@@ -3755,6 +3755,76 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the attributes of nodes.
+   * 
+   * @param tmpReq - UpdateNodeAttributeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateNodeAttributeResponse
+   */
+  async updateNodeAttributeWithOptions(tmpReq: $_model.UpdateNodeAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateNodeAttributeResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateNodeAttributeShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.networkOptions)) {
+      request.networkOptionsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.networkOptions, "NetworkOptions", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.nodeIds)) {
+      request.nodeIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.nodeIds, "NodeIds", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.ignoreFailedNodeTasks)) {
+      query["IgnoreFailedNodeTasks"] = request.ignoreFailedNodeTasks;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.keyPairName)) {
+      body["KeyPairName"] = request.keyPairName;
+    }
+
+    if (!$dara.isNull(request.loginPassword)) {
+      body["LoginPassword"] = request.loginPassword;
+    }
+
+    if (!$dara.isNull(request.networkOptionsShrink)) {
+      body["NetworkOptions"] = request.networkOptionsShrink;
+    }
+
+    if (!$dara.isNull(request.nodeIdsShrink)) {
+      body["NodeIds"] = request.nodeIdsShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateNodeAttribute",
+      version: "2022-12-15",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateNodeAttributeResponse>(await this.callApi(params, req, runtime), new $_model.UpdateNodeAttributeResponse({}));
+  }
+
+  /**
+   * Modifies the attributes of nodes.
+   * 
+   * @param request - UpdateNodeAttributeRequest
+   * @returns UpdateNodeAttributeResponse
+   */
+  async updateNodeAttribute(request: $_model.UpdateNodeAttributeRequest): Promise<$_model.UpdateNodeAttributeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateNodeAttributeWithOptions(request, runtime);
+  }
+
+  /**
    * Updates a node group.
    * 
    * @remarks
@@ -3768,6 +3838,10 @@ export default class Client extends OpenApi {
     tmpReq.validate();
     let request = new $_model.UpdateNodeGroupShrinkRequest({ });
     OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.networkOptions)) {
+      request.networkOptionsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.networkOptions, "NetworkOptions", "json");
+    }
+
     if (!$dara.isNull(tmpReq.systemDisk)) {
       request.systemDiskShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.systemDisk, "SystemDisk", "json");
     }
@@ -3787,6 +3861,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.loginPassword)) {
       body["LoginPassword"] = request.loginPassword;
+    }
+
+    if (!$dara.isNull(request.networkOptionsShrink)) {
+      body["NetworkOptions"] = request.networkOptionsShrink;
     }
 
     if (!$dara.isNull(request.newNodeGroupName)) {

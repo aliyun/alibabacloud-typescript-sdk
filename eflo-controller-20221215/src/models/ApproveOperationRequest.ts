@@ -13,7 +13,13 @@ export class ApproveOperationRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The O&M operation type. This parameter is required. If it is not provided, the API returns a 400 InvalidParameter (field required) error.
+   * The O&M type. Different O&M operations are performed based on the O&M type. Valid values:
+   * - RepairMachine: Performs node self-healing through offline maintenance.
+   *   - Called when the CMS event category is a node hardware fault.
+   * - RebootMachine: Performs node self-healing through restart and repair.
+   *   - Called when the CMS event category is a fault that requires a node restart.
+   * - UpgradeMachine: Performs node O&M through shutdown maintenance.
+   *   - Called when the CMS event category is node system O&M.
    * 
    * @example
    * RepairMachine

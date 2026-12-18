@@ -45,7 +45,7 @@ export class CreateClusterShrinkRequestTag extends $dara.Model {
 export class CreateClusterShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster description.
+   * The description of the cluster.
    * 
    * @example
    * Standard cluster test
@@ -53,7 +53,7 @@ export class CreateClusterShrinkRequest extends $dara.Model {
   clusterDescription?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * Standard_Cluster
@@ -61,7 +61,7 @@ export class CreateClusterShrinkRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The cluster type.
+   * The type of the cluster.
    * 
    * @example
    * Lite
@@ -82,7 +82,7 @@ export class CreateClusterShrinkRequest extends $dara.Model {
   hpnZone?: string;
   /**
    * @remarks
-   * Specifies whether to skip failed nodes. Default value: false.
+   * Specifies whether to skip failed node tasks. Default value: false.
    * 
    * @example
    * False

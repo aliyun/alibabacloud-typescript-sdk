@@ -403,7 +403,7 @@ export class CreateClusterRequestNetworksIpAllocationPolicy extends $dara.Model 
 export class CreateClusterRequestNetworksNewVpdInfoVpdSubnets extends $dara.Model {
   /**
    * @remarks
-   * The CIDR block of the subnet.
+   * The subnet CIDR block.
    * 
    * @example
    * 10.0.1.8/24
@@ -453,7 +453,7 @@ export class CreateClusterRequestNetworksNewVpdInfoVpdSubnets extends $dara.Mode
 export class CreateClusterRequestNetworksNewVpdInfo extends $dara.Model {
   /**
    * @remarks
-   * The CEN ID.
+   * The Cloud Enterprise Network (CEN) ID.
    * 
    * @example
    * cen-1gb1eftc5qp2ao75fo
@@ -461,7 +461,7 @@ export class CreateClusterRequestNetworksNewVpdInfo extends $dara.Model {
   cenId?: string;
   /**
    * @remarks
-   * The CIDR block of the cloud link.
+   * The cloud link CIDR block.
    * 
    * @example
    * 172.16.0.0/24
@@ -477,7 +477,7 @@ export class CreateClusterRequestNetworksNewVpdInfo extends $dara.Model {
   cloudLinkId?: string;
   /**
    * @remarks
-   * The VPC ID.
+   * The virtual private cloud (VPC).
    * 
    * @example
    * vpc-0jl2x45apm6odc2c10h25
@@ -485,7 +485,7 @@ export class CreateClusterRequestNetworksNewVpdInfo extends $dara.Model {
   monitorVpcId?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The vSwitch.
    * 
    * @example
    * vsw-0jl2w3ffbghkss0x2foff
@@ -493,7 +493,7 @@ export class CreateClusterRequestNetworksNewVpdInfo extends $dara.Model {
   monitorVswitchId?: string;
   /**
    * @remarks
-   * The CIDR block of the cluster.
+   * The cluster CIDR block.
    * 
    * @example
    * 192.168.0.0/16
@@ -551,7 +551,7 @@ export class CreateClusterRequestNetworksVpdInfo extends $dara.Model {
   vpdId?: string;
   /**
    * @remarks
-   * The list of cluster subnet IDs. This parameter is required when you use VpdInfo to reuse an existing VPD. If you specify only VpdId and omit this parameter, the API returns InvalidParameter.
+   * The list of cluster subnet IDs. This parameter is required when you use VpdInfo to reuse an existing VPD. If you provide only VpdId and omit this parameter, the API returns InvalidParameter.
    */
   vpdSubnets?: string[];
   static names(): { [key: string]: string } {
@@ -683,7 +683,7 @@ export class CreateClusterRequestNetworks extends $dara.Model {
 export class CreateClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable I/O performance burst.
+   * Specifies whether to enable the burst feature (performance burst).
    * 
    * @example
    * true
@@ -691,9 +691,9 @@ export class CreateClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Mode
   burstingEnabled?: boolean;
   /**
    * @remarks
-   * The cloud disk type. Valid values:
+   * The category of the cloud disk. Valid values:
    * 
-   * - cloud_essd: ESSD.
+   *  - cloud_essd: ESSD.
    * 
    * @example
    * cloud_essd
@@ -709,14 +709,14 @@ export class CreateClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Mode
   deleteWithNode?: boolean;
   /**
    * @remarks
-   * The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:
+   * The device name of the data cloud disk. This parameter is only used in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For scale-out without a full image, Device is set by the system by default. When you use a full image for scale-out:
    * 
-   * - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.
+   * - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user, and the content is consistent with the source image data cloud disks.
    * - If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
-   * - If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
-   * - If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
-   * - If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
-   * - The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.
+   * - If the Device of the explicitly specified data cloud disk does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
+   * - If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk via the device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
+   * - If the Device of the explicitly specified data cloud disk matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks via the device. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
+   * - The number of data cloud disks explicitly mounted to the node plus the number of data cloud disks restored from the image: for common cloud disk groups, the total cannot exceed 16; if CPFS is enabled, the total cannot exceed 4.
    * 
    * @example
    * /dev/xvdb
@@ -725,13 +725,13 @@ export class CreateClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Mode
   /**
    * @remarks
    * Specifies whether to encrypt the data cloud disk. Valid values:
-   * - true: The data cloud disk is encrypted.
-   * - false: The data cloud disk is not encrypted.
+   * - true: Encrypt the data cloud disk.
+   * - false: Do not encrypt the data cloud disk.
    * 
    * Default value: false.
    * 
    * 
-   * >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice>
+   * >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.
    * 
    * @example
    * false
@@ -741,8 +741,8 @@ export class CreateClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Mode
    * @remarks
    * The KMS key ID corresponding to the data cloud disk.
    * 
-   * If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-   * - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
+   * If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+   * - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
    * - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
    * - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
    * - In other cases, the service key is used by default.
@@ -753,11 +753,11 @@ export class CreateClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Mode
   KMSKeyId?: string;
   /**
    * @remarks
-   * The performance level settings of the ESSD used as the data cloud disk. Valid values:
-   * - PL0: The ESSD delivers up to 10,000 random read/write IOPS.
-   * - PL1: The ESSD delivers up to 50,000 random read/write IOPS.
-   * - PL2: The ESSD delivers up to 100,000 random read/write IOPS.
-   * - PL3: The ESSD delivers up to 1,000,000 random read/write IOPS.
+   * When you create an ESSD as the data cloud disk, set the performance level of the cloud disk. Valid values:
+   * - PL0: The cloud disk can deliver up to 10,000 random read/write IOPS.
+   * - PL1: The cloud disk can deliver up to 50,000 random read/write IOPS.
+   * - PL2: The cloud disk can deliver up to 100,000 random read/write IOPS.
+   * - PL3: The cloud disk can deliver up to 1,000,000 random read/write IOPS.
    * 
    * Default value: PL1.
    * 
@@ -767,7 +767,7 @@ export class CreateClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Mode
   performanceLevel?: string;
   /**
    * @remarks
-   * The read and write IOPS of the provisioned performance for the ESSD AutoPL cloud disk.
+   * The read/write IOPS of the provisioned performance for a single ESSD AutoPL cloud disk.
    * 
    * @example
    * 10000
@@ -901,7 +901,9 @@ export class CreateClusterRequestNodeGroupsHyperNodes extends $dara.Model {
 export class CreateClusterRequestNodeGroupsNetworkInterface extends $dara.Model {
   /**
    * @remarks
-   * The traffic mode of the network interface. Valid values: Standard: uses the TCP traffic mode (default). HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.
+   * The network interface traffic mode. Valid values:
+   * - Standard: Uses the TCP traffic mode (default).
+   * - HighPerformance: Enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.
    * 
    * @example
    * Standard
@@ -909,7 +911,7 @@ export class CreateClusterRequestNodeGroupsNetworkInterface extends $dara.Model 
   networkInterfaceTrafficMode?: string;
   /**
    * @remarks
-   * The type of elastic network interfaces (ENIs). Valid values: Primary: primary network interface controller (NIC).
+   * The type of elastic network interface (ENI). Valid values: Primary: primary network interface controller (NIC).
    * 
    * @example
    * Primary
@@ -917,7 +919,7 @@ export class CreateClusterRequestNodeGroupsNetworkInterface extends $dara.Model 
   networkInterfaceType?: string;
   /**
    * @remarks
-   * The number of queue pairs for the RDMA network interface at the node level. To attach multiple RDMA network interfaces to an instance, manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the number of network interfaces you plan to use. Ensure that the total number of queue pairs across all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit for the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If you do not specify this parameter, the primary network interface uses the maximum number of queue pairs allowed for the instance type, which is 120.
+   * The number of queue pairs for the RDMA network interface at the node level. To attach multiple RDMA network interfaces to an instance, manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Ensure that the total number of queue pairs across all network interfaces does not exceed the maximum value allowed for the instance type. Call DescribeNodeType to view the upper limit for the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If this parameter is not specified, the primary network interface occupies the maximum number of queue pairs allowed for the instance type, which is 120.
    * 
    * @example
    * 120
@@ -948,10 +950,40 @@ export class CreateClusterRequestNodeGroupsNetworkInterface extends $dara.Model 
   }
 }
 
+export class CreateClusterRequestNodeGroupsNetworkOptions extends $dara.Model {
+  /**
+   * @remarks
+   * The group-level jumbo frame settings. When the instance type supports jumbo frames, you can choose to enable or disable them. Nodes are scaled out according to the group-level jumbo frame settings. If not set for the group, the cluster-level jumbo frame configuration is used for scale-out. When the instance type does not support jumbo frames, explicitly passing true or false is rejected and a 400 InvalidParameter error is returned. You can call ListMachineNetworkInfo to check whether the instance type supports jumbo frames.
+   * 
+   * @example
+   * true
+   */
+  enableJumboFrame?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      enableJumboFrame: 'EnableJumboFrame',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      enableJumboFrame: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateClusterRequestNodeGroupsNodesDataDisk extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable I/O performance burst.
+   * Specifies whether to enable the burst feature (performance burst).
    * 
    * @example
    * false
@@ -959,7 +991,7 @@ export class CreateClusterRequestNodeGroupsNodesDataDisk extends $dara.Model {
   burstingEnabled?: boolean;
   /**
    * @remarks
-   * The cloud disk type.
+   * The category of the data cloud disk.
    * 
    * @example
    * cloud_essd
@@ -975,14 +1007,14 @@ export class CreateClusterRequestNodeGroupsNodesDataDisk extends $dara.Model {
   deleteWithNode?: boolean;
   /**
    * @remarks
-   * The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:
+   * The device name of the data cloud disk. This parameter is only used in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For scale-out without a full image, Device is set by the system by default. When you use a full image for scale-out:
    * 
-   * - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.
+   * - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user, and the content is consistent with the source image data cloud disks.
    * - If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
-   * - If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
-   * - If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
-   * - If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
-   * - The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.
+   * - If the Device of the explicitly specified data cloud disk does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
+   * - If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk via the device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
+   * - If the Device of the explicitly specified data cloud disk matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks via the device. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
+   * - The number of data cloud disks explicitly mounted to the node plus the number of data cloud disks restored from the image: for common cloud disk groups, the total cannot exceed 16; if CPFS is enabled, the total cannot exceed 4.
    * 
    * @example
    * /dev/xvdb
@@ -991,13 +1023,13 @@ export class CreateClusterRequestNodeGroupsNodesDataDisk extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to encrypt the data cloud disk. Valid values:
-   * - true: The data cloud disk is encrypted.
-   * - false: The data cloud disk is not encrypted.
+   * - true: Encrypt the data cloud disk.
+   * - false: Do not encrypt the data cloud disk.
    * 
    * Default value: false.
    * 
    * 
-   * >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice>
+   * >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.
    * 
    * @example
    * false
@@ -1007,8 +1039,8 @@ export class CreateClusterRequestNodeGroupsNodesDataDisk extends $dara.Model {
    * @remarks
    * The KMS key ID corresponding to the data cloud disk.
    * 
-   * If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-   * - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
+   * If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+   * - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
    * - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
    * - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
    * - In other cases, the service key is used by default.
@@ -1019,7 +1051,7 @@ export class CreateClusterRequestNodeGroupsNodesDataDisk extends $dara.Model {
   KMSKeyId?: string;
   /**
    * @remarks
-   * The performance parameter of the data cloud disk.
+   * The performance metric of the data cloud disk.
    * 
    * @example
    * PL0
@@ -1161,9 +1193,9 @@ export class CreateClusterRequestNodeGroupsNodes extends $dara.Model {
 export class CreateClusterRequestNodeGroupsSystemDisk extends $dara.Model {
   /**
    * @remarks
-   * The cloud disk type. Valid values:
+   * The category of the cloud disk. Valid values:
    * 
-   * - cloud_essd: ESSD.
+   *  - cloud_essd: ESSD.
    * 
    * @example
    * cloud_essd
@@ -1172,13 +1204,13 @@ export class CreateClusterRequestNodeGroupsSystemDisk extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to encrypt the system cloud disk. Valid values:
-   * - true: The system cloud disk is encrypted.
-   * - false: The system cloud disk is not encrypted.
+   * - true: Encrypt the system cloud disk.
+   * - false: Do not encrypt the system cloud disk.
    * 
    * Default value: false.
    * 
    * 
-   * >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice>
+   * >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.
    * 
    * > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.
    * 
@@ -1190,8 +1222,8 @@ export class CreateClusterRequestNodeGroupsSystemDisk extends $dara.Model {
    * @remarks
    * The KMS key ID corresponding to the system cloud disk.
    * 
-   * If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-   * - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
+   * If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+   * - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
    * - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
    * - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
    * - In other cases, the service key is used by default.
@@ -1202,9 +1234,9 @@ export class CreateClusterRequestNodeGroupsSystemDisk extends $dara.Model {
   KMSKeyId?: string;
   /**
    * @remarks
-   * The performance level settings of the ESSD used as the system cloud disk. Valid values:
-   * - PL0: The ESSD delivers up to 10,000 random read/write IOPS.
-   * - PL1: The ESSD delivers up to 50,000 random read/write IOPS.
+   * When you create an ESSD as the system cloud disk, set the performance level of the cloud disk. Valid values:
+   * - PL0: The cloud disk can deliver up to 10,000 random read/write IOPS.
+   * - PL1: The cloud disk can deliver up to 50,000 random read/write IOPS.
    * 
    * @example
    * PL1
@@ -1212,7 +1244,7 @@ export class CreateClusterRequestNodeGroupsSystemDisk extends $dara.Model {
   performanceLevel?: string;
   /**
    * @remarks
-   * The size of the cloud disk. Unit: GB.
+   * The size of the system cloud disk. Unit: GB.
    * 
    * @example
    * 9999
@@ -1300,6 +1332,11 @@ export class CreateClusterRequestNodeGroups extends $dara.Model {
   networkInterface?: CreateClusterRequestNodeGroupsNetworkInterface[];
   /**
    * @remarks
+   * The network property settings.
+   */
+  networkOptions?: CreateClusterRequestNodeGroupsNetworkOptions;
+  /**
+   * @remarks
    * The description of the node group.
    * 
    * @example
@@ -1321,7 +1358,7 @@ export class CreateClusterRequestNodeGroups extends $dara.Model {
   nodes?: CreateClusterRequestNodeGroupsNodes[];
   /**
    * @remarks
-   * The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun AI Computing Service.
+   * The name of the RAM role for the node. You can call the ListRoles API operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
    * Note: You cannot clear an existing role.
    * 
    * @example
@@ -1343,7 +1380,7 @@ export class CreateClusterRequestNodeGroups extends $dara.Model {
   userData?: string;
   /**
    * @remarks
-   * Specifies whether to enable GPU virtualization and splitting.
+   * Specifies whether to enable GPU virtualization splitting.
    * 
    * @example
    * false
@@ -1366,6 +1403,7 @@ export class CreateClusterRequestNodeGroups extends $dara.Model {
       loginPassword: 'LoginPassword',
       machineType: 'MachineType',
       networkInterface: 'NetworkInterface',
+      networkOptions: 'NetworkOptions',
       nodeGroupDescription: 'NodeGroupDescription',
       nodeGroupName: 'NodeGroupName',
       nodes: 'Nodes',
@@ -1386,6 +1424,7 @@ export class CreateClusterRequestNodeGroups extends $dara.Model {
       loginPassword: 'string',
       machineType: 'string',
       networkInterface: { 'type': 'array', 'itemType': CreateClusterRequestNodeGroupsNetworkInterface },
+      networkOptions: CreateClusterRequestNodeGroupsNetworkOptions,
       nodeGroupDescription: 'string',
       nodeGroupName: 'string',
       nodes: { 'type': 'array', 'itemType': CreateClusterRequestNodeGroupsNodes },
@@ -1403,6 +1442,9 @@ export class CreateClusterRequestNodeGroups extends $dara.Model {
     }
     if(Array.isArray(this.networkInterface)) {
       $dara.Model.validateArray(this.networkInterface);
+    }
+    if(this.networkOptions && typeof (this.networkOptions as any).validate === 'function') {
+      (this.networkOptions as any).validate();
     }
     if(Array.isArray(this.nodes)) {
       $dara.Model.validateArray(this.nodes);
@@ -1461,7 +1503,7 @@ export class CreateClusterRequestTag extends $dara.Model {
 export class CreateClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster description.
+   * The description of the cluster.
    * 
    * @example
    * Standard cluster test
@@ -1469,7 +1511,7 @@ export class CreateClusterRequest extends $dara.Model {
   clusterDescription?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * Standard_Cluster
@@ -1477,7 +1519,7 @@ export class CreateClusterRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The cluster type.
+   * The type of the cluster.
    * 
    * @example
    * Lite
@@ -1498,7 +1540,7 @@ export class CreateClusterRequest extends $dara.Model {
   hpnZone?: string;
   /**
    * @remarks
-   * Specifies whether to skip failed nodes. Default value: false.
+   * Specifies whether to skip failed node tasks. Default value: false.
    * 
    * @example
    * False
