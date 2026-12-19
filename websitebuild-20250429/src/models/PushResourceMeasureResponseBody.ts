@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PushResourceMeasureResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the permission verification failure.
+   * The details of the permission check failure.
    * 
    * @example
    * {}
@@ -13,7 +13,7 @@ export class PushResourceMeasureResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Indicates whether retries are allowed.
+   * Specifies whether retries are allowed.
    * 
    * @example
    * False
@@ -21,7 +21,7 @@ export class PushResourceMeasureResponseBody extends $dara.Model {
   allowRetry?: boolean;
   /**
    * @remarks
-   * The name of the application to query.
+   * The name of the application.
    * 
    * @example
    * spring-cloud-b
@@ -77,12 +77,12 @@ export class PushResourceMeasureResponseBody extends $dara.Model {
    * The exception message.
    * 
    * @example
-   * System error
+   * System exception
    */
   rootErrorMsg?: string;
   /**
    * @remarks
-   * Indicates whether the request is processed synchronously.
+   * Specifies whether the request is processed synchronously.
    * 
    * @example
    * True

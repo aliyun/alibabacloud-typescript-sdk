@@ -2863,10 +2863,10 @@ export default class Client extends OpenApi {
      */
     queryInspirationBalanceForPartner(request: $_model.QueryInspirationBalanceForPartnerRequest): Promise<$_model.QueryInspirationBalanceForPartnerResponse>;
     /**
-     * Queries the consumption details of inspiration points.
+     * Queries the consumption details of inspiration credits.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param request - QueryInspirationConsumeRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2874,10 +2874,10 @@ export default class Client extends OpenApi {
      */
     queryInspirationConsumeRecordsWithOptions(request: $_model.QueryInspirationConsumeRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.QueryInspirationConsumeRecordsResponse>;
     /**
-     * Queries the consumption details of inspiration points.
+     * Queries the consumption details of inspiration credits.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param request - QueryInspirationConsumeRecordsRequest
      * @returns QueryInspirationConsumeRecordsResponse

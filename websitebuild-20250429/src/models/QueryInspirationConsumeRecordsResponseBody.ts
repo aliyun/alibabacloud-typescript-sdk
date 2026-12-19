@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryInspirationConsumeRecordsResponseBodyModuleData extends $dara.Model {
   /**
    * @remarks
-   * The number of consumed inspiration points.
+   * The amount of consumed inspiration credits.
    * 
    * @example
    * 120
@@ -13,12 +13,20 @@ export class QueryInspirationConsumeRecordsResponseBodyModuleData extends $dara.
   amount?: number;
   /**
    * @remarks
-   * The exact number of consumed inspiration points. The value is a string that supports decimal display.
+   * The exact amount of consumed inspiration credits. The value is a string that supports decimal display.
    * 
    * @example
    * 120
    */
   amountStr?: string;
+  /**
+   * @remarks
+   * The attribution type. A value of SITE indicates a site, ACCOUNT indicates public consumption of the account, and UNRESOLVED indicates to be verified. This parameter may be empty for legacy records.
+   * 
+   * @example
+   * SITE
+   */
+  attributionType?: string;
   /**
    * @remarks
    * The consumption time. The time is in the YYYY-MM-DD HH:mm:ss format.
@@ -32,7 +40,7 @@ export class QueryInspirationConsumeRecordsResponseBodyModuleData extends $dara.
    * The consumption type.
    * 
    * @example
-   * 1 round of conversation
+   * 1 conversation turn
    */
   consumeType?: string;
   /**
@@ -59,15 +67,34 @@ export class QueryInspirationConsumeRecordsResponseBodyModuleData extends $dara.
    * Home improvement
    */
   sceneName?: string;
+  /**
+   * @remarks
+   * The verified site instance ID. This parameter is returned only for site consumption.
+   * 
+   * @example
+   * WS202612180000000001
+   */
+  siteId?: string;
+  /**
+   * @remarks
+   * The metering event ID under the same primary payment account. This parameter may be empty for legacy records.
+   * 
+   * @example
+   * iv1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   */
+  sourceEventId?: string;
   static names(): { [key: string]: string } {
     return {
       amount: 'Amount',
       amountStr: 'AmountStr',
+      attributionType: 'AttributionType',
       consumeTime: 'ConsumeTime',
       consumeType: 'ConsumeType',
       metaData: 'MetaData',
       recordKey: 'RecordKey',
       sceneName: 'SceneName',
+      siteId: 'SiteId',
+      sourceEventId: 'SourceEventId',
     };
   }
 
@@ -75,11 +102,14 @@ export class QueryInspirationConsumeRecordsResponseBodyModuleData extends $dara.
     return {
       amount: 'number',
       amountStr: 'string',
+      attributionType: 'string',
       consumeTime: 'string',
       consumeType: 'string',
       metaData: 'string',
       recordKey: 'string',
       sceneName: 'string',
+      siteId: 'string',
+      sourceEventId: 'string',
     };
   }
 
@@ -95,7 +125,7 @@ export class QueryInspirationConsumeRecordsResponseBodyModuleData extends $dara.
 export class QueryInspirationConsumeRecordsResponseBodyModuleNext extends $dara.Model {
   /**
    * @remarks
-   * The number of consumed inspiration points.
+   * The amount of consumed inspiration credits.
    * 
    * @example
    * 2
@@ -103,7 +133,7 @@ export class QueryInspirationConsumeRecordsResponseBodyModuleNext extends $dara.
   amount?: number;
   /**
    * @remarks
-   * The exact number of consumed inspiration points. The value is a string that supports decimal display.
+   * The exact amount of consumed inspiration credits. The value is a string that supports decimal display.
    * 
    * @example
    * 120
@@ -122,7 +152,7 @@ export class QueryInspirationConsumeRecordsResponseBodyModuleNext extends $dara.
    * The consumption type.
    * 
    * @example
-   * 1 round of conversation
+   * 1 conversation turn
    */
   consumeType?: string;
   /**
@@ -217,7 +247,7 @@ export class QueryInspirationConsumeRecordsResponseBodyModule extends $dara.Mode
   prePage?: boolean;
   /**
    * @remarks
-   * In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. Narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
+   * In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
    */
   resultLimit?: boolean;
   /**
@@ -282,7 +312,7 @@ export class QueryInspirationConsumeRecordsResponseBodyModule extends $dara.Mode
 export class QueryInspirationConsumeRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed cause of the access denial.
+   * The detailed reason why access is denied.
    * 
    * @example
    * {}
@@ -290,7 +320,7 @@ export class QueryInspirationConsumeRecordsResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Indicates whether retries are allowed.
+   * Specifies whether retries are allowed.
    * 
    * @example
    * False
@@ -327,7 +357,7 @@ export class QueryInspirationConsumeRecordsResponseBody extends $dara.Model {
   errorArgs?: any[];
   /**
    * @remarks
-   * Indicates whether the deletion is successful.
+   * Indicates whether the deletion was successful.
    */
   module?: QueryInspirationConsumeRecordsResponseBodyModule;
   /**

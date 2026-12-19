@@ -8560,6 +8560,10 @@ export default class Client extends OpenApi {
       query["ResourceCode"] = request.resourceCode;
     }
 
+    if (!$dara.isNull(request.usageKey)) {
+      query["UsageKey"] = request.usageKey;
+    }
+
     if (!$dara.isNull(request.useTime)) {
       query["UseTime"] = request.useTime;
     }
@@ -8869,10 +8873,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the consumption details of inspiration points.
+   * Queries the consumption details of inspiration credits.
    * 
    * @remarks
-   * Retrieves the configuration information of the code generation plugin.
+   * Retrieves the configuration information of the code generation plug-in.
    * 
    * @param request - QueryInspirationConsumeRecordsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8927,10 +8931,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the consumption details of inspiration points.
+   * Queries the consumption details of inspiration credits.
    * 
    * @remarks
-   * Retrieves the configuration information of the code generation plugin.
+   * Retrieves the configuration information of the code generation plug-in.
    * 
    * @param request - QueryInspirationConsumeRecordsRequest
    * @returns QueryInspirationConsumeRecordsResponse

@@ -26,7 +26,7 @@ export declare class PushResourceMeasureRequest extends $dara.Model {
     belongIdType?: string;
     /**
      * @remarks
-     * The business ID associated with this push, such as the session ID, task ID, or file ID.
+     * The business ID associated with the current push, such as a session ID, task ID, or file ID.
      *
      * @example
      * WS20250801154628000001
@@ -34,7 +34,7 @@ export declare class PushResourceMeasureRequest extends $dara.Model {
     bizId?: string;
     /**
      * @remarks
-     * The metering data. The value must be a JSON string and is used to flexibly push multiple metrics such as model call counts and token usage.
+     * The metering data used to flexibly push multiple metrics such as the number of model invocations and token usage. The value must be a JSON string.
      *
      * @example
      * {\"MD5\":\"8ba46100bd898461f0f589704f2fad25\",\"driver\":\"vhd\",\"flag\":\"769\",\"imds_support\":\"v1\",\"io_optimized\":true,\"nvme_supported\":false,\"uefi_preferred\":false}
@@ -56,6 +56,14 @@ export declare class PushResourceMeasureRequest extends $dara.Model {
      * InspirationTokens
      */
     resourceCode?: string;
+    /**
+     * @remarks
+     * The optional idempotency key for the metering event. This key must be reused for retries of the same business operation. Legacy callers can leave this parameter empty.
+     *
+     * @example
+     * iv1:baas:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+     */
+    usageKey?: string;
     /**
      * @remarks
      * The usage time. Format: yyyy-MM-dd HH:mm:ss.

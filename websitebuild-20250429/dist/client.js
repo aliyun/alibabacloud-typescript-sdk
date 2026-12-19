@@ -7734,6 +7734,9 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.resourceCode)) {
             query["ResourceCode"] = request.resourceCode;
         }
+        if (!$dara.isNull(request.usageKey)) {
+            query["UsageKey"] = request.usageKey;
+        }
         if (!$dara.isNull(request.useTime)) {
             query["UseTime"] = request.useTime;
         }
@@ -8004,10 +8007,10 @@ class Client extends openapi_core_1.default {
         return await this.queryInspirationBalanceForPartnerWithOptions(request, runtime);
     }
     /**
-     * Queries the consumption details of inspiration points.
+     * Queries the consumption details of inspiration credits.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param request - QueryInspirationConsumeRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8054,10 +8057,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.QueryInspirationConsumeRecordsResponse({}));
     }
     /**
-     * Queries the consumption details of inspiration points.
+     * Queries the consumption details of inspiration credits.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param request - QueryInspirationConsumeRecordsRequest
      * @returns QueryInspirationConsumeRecordsResponse

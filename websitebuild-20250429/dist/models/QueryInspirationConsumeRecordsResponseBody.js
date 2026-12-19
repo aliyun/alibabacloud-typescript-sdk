@@ -31,22 +31,28 @@ class QueryInspirationConsumeRecordsResponseBodyModuleData extends $dara.Model {
         return {
             amount: 'Amount',
             amountStr: 'AmountStr',
+            attributionType: 'AttributionType',
             consumeTime: 'ConsumeTime',
             consumeType: 'ConsumeType',
             metaData: 'MetaData',
             recordKey: 'RecordKey',
             sceneName: 'SceneName',
+            siteId: 'SiteId',
+            sourceEventId: 'SourceEventId',
         };
     }
     static types() {
         return {
             amount: 'number',
             amountStr: 'string',
+            attributionType: 'string',
             consumeTime: 'string',
             consumeType: 'string',
             metaData: 'string',
             recordKey: 'string',
             sceneName: 'string',
+            siteId: 'string',
+            sourceEventId: 'string',
         };
     }
     validate() {

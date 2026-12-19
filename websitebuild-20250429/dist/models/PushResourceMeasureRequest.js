@@ -36,6 +36,7 @@ class PushResourceMeasureRequest extends $dara.Model {
             measureData: 'MeasureData',
             metaData: 'MetaData',
             resourceCode: 'ResourceCode',
+            usageKey: 'UsageKey',
             useTime: 'UseTime',
             useType: 'UseType',
         };
@@ -49,6 +50,7 @@ class PushResourceMeasureRequest extends $dara.Model {
             measureData: 'string',
             metaData: 'string',
             resourceCode: 'string',
+            usageKey: 'string',
             useTime: 'string',
             useType: 'string',
         };

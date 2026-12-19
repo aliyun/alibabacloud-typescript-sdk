@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryInspirationConsumeRecordsRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the query. The time is a UNIX timestamp in seconds.
+   * The end time of the query. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1762999521
@@ -21,7 +21,7 @@ export class QueryInspirationConsumeRecordsRequest extends $dara.Model {
   orderColumn?: string;
   /**
    * @remarks
-   * The sort order. Valid values: ASC and DESC.
+   * The sort order. Valid values: ASC, DESC.
    * 
    * @example
    * DESC
@@ -48,7 +48,7 @@ export class QueryInspirationConsumeRecordsRequest extends $dara.Model {
    * The scenario name.
    * 
    * @example
-   * Bailingniao-Personnel Authentication
+   * Skylark-Personnel authentication
    */
   sceneName?: string;
   /**
