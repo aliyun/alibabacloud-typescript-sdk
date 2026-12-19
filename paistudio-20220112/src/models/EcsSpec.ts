@@ -29,7 +29,7 @@ export class EcsSpec extends $dara.Model {
   ecsImageId?: string;
   /**
    * @remarks
-   * The number of Elastic RDMA Interface (ERI) network interface controllers.
+   * The number of ERIs.
    * 
    * @example
    * 0
@@ -45,7 +45,7 @@ export class EcsSpec extends $dara.Model {
   gpu?: number;
   /**
    * @remarks
-   * The GPU computing unit specifications.
+   * The GPU compute unit specification.
    * 
    * @example
    * A100
@@ -60,6 +60,9 @@ export class EcsSpec extends $dara.Model {
    */
   gpuMemory?: number;
   /**
+   * @remarks
+   * The GPU model.
+   * 
    * @example
    * A100
    */
@@ -90,7 +93,7 @@ export class EcsSpec extends $dara.Model {
   machineModel?: string;
   /**
    * @remarks
-   * The memory resources.
+   * The amount of memory resources.
    * 
    * @example
    * 92
@@ -137,13 +140,16 @@ export class EcsSpec extends $dara.Model {
    */
   supportGPUShare?: boolean;
   /**
+   * @remarks
+   * Specifies whether RDMA is supported.
+   * 
    * @example
    * False
    */
   supportRDMA?: boolean;
   /**
    * @remarks
-   * Specifies whether setting the network interface controller index is supported.
+   * Specifies whether the network card index can be set.
    * 
    * @example
    * False

@@ -15,19 +15,22 @@ export class ComponentSpec extends $dara.Model {
   codeDir?: Location;
   /**
    * @remarks
-   * The command used for submit the job.
+   * The command used to submit the job.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * python -m training_utils.launch
    */
   command?: string;
   /**
    * @remarks
-   * The hype parameter used by the algorithm.
+   * The list of hyperparameter settings.
    */
   hyperParameters?: HyperParameterDefinition[];
   /**
    * @remarks
-   * The docker image used by the job of this algorithm.
+   * The Docker image used to run the algorithm job.
    * 
    * This parameter is required.
    * 
@@ -37,12 +40,12 @@ export class ComponentSpec extends $dara.Model {
   image?: string;
   /**
    * @remarks
-   * The input for the algorithm.
+   * The list of input data channel configurations.
    */
   inputChannels?: Channel[];
   /**
    * @remarks
-   * Job type of the training job while running the algorithm.
+   * The type of training job used when running the algorithm.
    * 
    * This parameter is required.
    * 
@@ -52,17 +55,17 @@ export class ComponentSpec extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * The output metrics of the algorithm.
+   * The list of metric definitions.
    */
   metricDefinitions?: MetricDefinition[];
   /**
    * @remarks
-   * The outputs of the algorithm.
+   * The list of output data channel configurations.
    */
   outputChannels?: Channel[];
   /**
    * @remarks
-   * Resource requirements.
+   * The list of resource requirement configurations.
    */
   resourceRequirements?: ConditionExpression[];
   static names(): { [key: string]: string } {

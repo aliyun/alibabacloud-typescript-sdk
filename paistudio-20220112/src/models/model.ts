@@ -22,6 +22,7 @@ export { CreateTrainingJobRequestOutputChannels } from './CreateTrainingJobReque
 export { CreateTrainingJobRequestScheduler } from './CreateTrainingJobRequest';
 export { CreateTrainingJobRequestUserVpc } from './CreateTrainingJobRequest';
 export { GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis } from './GetQuotaWorkloadDiagnosisResponseBody';
+export { GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis } from './GetQuotaWorkloadDiagnosisResponseBody';
 export { GetQuotaWorkloadDiagnosisResponseBodyDiagnosis } from './GetQuotaWorkloadDiagnosisResponseBody';
 export { GetQuotaWorkloadDiagnosisResponseBodySchedulingDiagnosis } from './GetQuotaWorkloadDiagnosisResponseBody';
 export { GetResourceGroupRequestTag } from './GetResourceGroupRequest';
@@ -128,6 +129,7 @@ export { NodeType } from './NodeType';
 export { NodeTypeStatistic } from './NodeTypeStatistic';
 export { NodeUncordonParameters } from './NodeUncordonParameters';
 export { NodeViewMetric } from './NodeViewMetric';
+export { NonBlockingScheduleConfig } from './NonBlockingScheduleConfig';
 export { OversoldUsageConfig } from './OversoldUsageConfig';
 export { Permission } from './Permission';
 export { QueueInfo } from './QueueInfo';

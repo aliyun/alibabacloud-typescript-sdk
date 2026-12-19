@@ -49,12 +49,65 @@ export class GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis ext
   }
 }
 
+export class GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis extends $dara.Model {
+  availableNodeNames?: string[];
+  /**
+   * @example
+   * 1
+   */
+  schedulableNum?: number;
+  /**
+   * @example
+   * 5
+   */
+  taskNum?: number;
+  totalNodes?: NodeSnapshot[];
+  unschedulableNodes?: UnschedulableNodeDetail[];
+  static names(): { [key: string]: string } {
+    return {
+      availableNodeNames: 'AvailableNodeNames',
+      schedulableNum: 'SchedulableNum',
+      taskNum: 'TaskNum',
+      totalNodes: 'TotalNodes',
+      unschedulableNodes: 'UnschedulableNodes',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      availableNodeNames: { 'type': 'array', 'itemType': 'string' },
+      schedulableNum: 'number',
+      taskNum: 'number',
+      totalNodes: { 'type': 'array', 'itemType': NodeSnapshot },
+      unschedulableNodes: { 'type': 'array', 'itemType': UnschedulableNodeDetail },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.availableNodeNames)) {
+      $dara.Model.validateArray(this.availableNodeNames);
+    }
+    if(Array.isArray(this.totalNodes)) {
+      $dara.Model.validateArray(this.totalNodes);
+    }
+    if(Array.isArray(this.unschedulableNodes)) {
+      $dara.Model.validateArray(this.unschedulableNodes);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetQuotaWorkloadDiagnosisResponseBodyDiagnosis extends $dara.Model {
   /**
    * @remarks
    * The resource diagnostic information.
    */
   resourceDiagnosis?: GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis;
+  schedulingDiagnosis?: GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis;
   /**
    * @remarks
    * The workload ID.
@@ -66,6 +119,7 @@ export class GetQuotaWorkloadDiagnosisResponseBodyDiagnosis extends $dara.Model 
   static names(): { [key: string]: string } {
     return {
       resourceDiagnosis: 'ResourceDiagnosis',
+      schedulingDiagnosis: 'SchedulingDiagnosis',
       workloadId: 'WorkloadId',
     };
   }
@@ -73,6 +127,7 @@ export class GetQuotaWorkloadDiagnosisResponseBodyDiagnosis extends $dara.Model 
   static types(): { [key: string]: any } {
     return {
       resourceDiagnosis: GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis,
+      schedulingDiagnosis: GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis,
       workloadId: 'string',
     };
   }
@@ -80,6 +135,9 @@ export class GetQuotaWorkloadDiagnosisResponseBodyDiagnosis extends $dara.Model 
   validate() {
     if(this.resourceDiagnosis && typeof (this.resourceDiagnosis as any).validate === 'function') {
       (this.resourceDiagnosis as any).validate();
+    }
+    if(this.schedulingDiagnosis && typeof (this.schedulingDiagnosis as any).validate === 'function') {
+      (this.schedulingDiagnosis as any).validate();
     }
     super.validate();
   }

@@ -2,6 +2,7 @@
 import * as $dara from '@darabonba/typescript';
 import { ACS } from "./Acs";
 import { EniCacheConfig } from "./EniCacheConfig";
+import { NonBlockingScheduleConfig } from "./NonBlockingScheduleConfig";
 import { OversoldUsageConfig } from "./OversoldUsageConfig";
 import { WorkspaceSpecs } from "./WorkspaceSpecs";
 import { SandboxCacheConfig } from "./SandboxCacheConfig";
@@ -76,6 +77,8 @@ export class QuotaConfig extends $dara.Model {
    * False
    */
   isEncryptedResource?: boolean;
+  nodeBindingModes?: string[];
+  nonBlockingScheduleConfig?: NonBlockingScheduleConfig;
   /**
    * @remarks
    * The oversold resource usage configuration.
@@ -144,6 +147,8 @@ export class QuotaConfig extends $dara.Model {
       enableSubQuotaPreemption: 'EnableSubQuotaPreemption',
       eniCacheConfig: 'EniCacheConfig',
       isEncryptedResource: 'IsEncryptedResource',
+      nodeBindingModes: 'NodeBindingModes',
+      nonBlockingScheduleConfig: 'NonBlockingScheduleConfig',
       oversoldUsageConfig: 'OversoldUsageConfig',
       resourceSpecs: 'ResourceSpecs',
       sandboxCacheConfig: 'SandboxCacheConfig',
@@ -169,6 +174,8 @@ export class QuotaConfig extends $dara.Model {
       enableSubQuotaPreemption: 'boolean',
       eniCacheConfig: EniCacheConfig,
       isEncryptedResource: 'boolean',
+      nodeBindingModes: { 'type': 'array', 'itemType': 'string' },
+      nonBlockingScheduleConfig: NonBlockingScheduleConfig,
       oversoldUsageConfig: OversoldUsageConfig,
       resourceSpecs: { 'type': 'array', 'itemType': WorkspaceSpecs },
       sandboxCacheConfig: SandboxCacheConfig,
@@ -188,6 +195,12 @@ export class QuotaConfig extends $dara.Model {
     }
     if(this.eniCacheConfig && typeof (this.eniCacheConfig as any).validate === 'function') {
       (this.eniCacheConfig as any).validate();
+    }
+    if(Array.isArray(this.nodeBindingModes)) {
+      $dara.Model.validateArray(this.nodeBindingModes);
+    }
+    if(this.nonBlockingScheduleConfig && typeof (this.nonBlockingScheduleConfig as any).validate === 'function') {
+      (this.nonBlockingScheduleConfig as any).validate();
     }
     if(this.oversoldUsageConfig && typeof (this.oversoldUsageConfig as any).validate === 'function') {
       (this.oversoldUsageConfig as any).validate();
