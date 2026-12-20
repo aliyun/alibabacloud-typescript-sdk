@@ -13,7 +13,7 @@ export class TransferUserResourcesRequest extends $dara.Model {
   businessChannel?: string;
   /**
    * @remarks
-   * The identifier of the user from whom resources are transferred.
+   * The identifier of the user transferring the resources.
    * 
    * @example
    * 4e7ca1b29d80****
@@ -21,7 +21,7 @@ export class TransferUserResourcesRequest extends $dara.Model {
   sourceUser?: string;
   /**
    * @remarks
-   * The identifier of the user who accepts the resources.
+   * The identifier of the user accepting the resources.
    * 
    * @example
    * 4e7ca1b29d80****i2r

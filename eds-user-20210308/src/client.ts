@@ -1636,7 +1636,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of convenience users, such as usernames, email addresses, and remarks.
+   * Queries the information about convenience accounts, such as usernames, email addresses, and remarks.
    * 
    * @param tmpReq - DescribeUsersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1751,7 +1751,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of convenience users, such as usernames, email addresses, and remarks.
+   * Queries the information about convenience accounts, such as usernames, email addresses, and remarks.
    * 
    * @param request - DescribeUsersRequest
    * @returns DescribeUsersResponse
@@ -3144,7 +3144,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Processes a third-party application key.
+   * Processes keys.
    * 
    * @param request - OperateThirdAppSecretsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3179,7 +3179,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Processes a third-party application key.
+   * Processes keys.
    * 
    * @param request - OperateThirdAppSecretsRequest
    * @returns OperateThirdAppSecretsResponse
@@ -3187,6 +3187,66 @@ export default class Client extends OpenApi {
   async operateThirdAppSecrets(request: $_model.OperateThirdAppSecretsRequest): Promise<$_model.OperateThirdAppSecretsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.operateThirdAppSecretsWithOptions(request, runtime);
+  }
+
+  /**
+   * Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.
+   * 
+   * @param tmpReq - PrepareMcpAuthorizationRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns PrepareMcpAuthorizationResponse
+   */
+  async prepareMcpAuthorizationWithOptions(tmpReq: $_model.PrepareMcpAuthorizationRequest, runtime: $dara.RuntimeOptions): Promise<$_model.PrepareMcpAuthorizationResponse> {
+    tmpReq.validate();
+    let request = new $_model.PrepareMcpAuthorizationShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.resource)) {
+      request.resourceShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.resource, "Resource", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      body["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.endUserId)) {
+      body["EndUserId"] = request.endUserId;
+    }
+
+    if (!$dara.isNull(request.expiration)) {
+      body["Expiration"] = request.expiration;
+    }
+
+    if (!$dara.isNull(request.resourceShrink)) {
+      body["Resource"] = request.resourceShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "PrepareMcpAuthorization",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.PrepareMcpAuthorizationResponse>(await this.callApi(params, req, runtime), new $_model.PrepareMcpAuthorizationResponse({}));
+  }
+
+  /**
+   * Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.
+   * 
+   * @param request - PrepareMcpAuthorizationRequest
+   * @returns PrepareMcpAuthorizationResponse
+   */
+  async prepareMcpAuthorization(request: $_model.PrepareMcpAuthorizationRequest): Promise<$_model.PrepareMcpAuthorizationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.prepareMcpAuthorizationWithOptions(request, runtime);
   }
 
   /**

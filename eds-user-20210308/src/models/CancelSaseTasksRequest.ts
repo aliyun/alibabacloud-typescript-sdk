@@ -13,7 +13,7 @@ export class CancelSaseTasksRequest extends $dara.Model {
   businessChannel?: string;
   /**
    * @remarks
-   * The IDs of the SASE tasks to cancel.
+   * The list of SASE task IDs to cancel.
    */
   taskIds?: string[];
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class FileImportUsersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The batch number of this user import.
+   * The batch number of the current user import.
    * 
    * @example
    * 1000123456789012

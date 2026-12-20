@@ -19,12 +19,12 @@ export class DescribeUsersRequest extends $dara.Model {
   endUserIds?: string[];
   /**
    * @remarks
-   * The list of usernames (EndUserId) to be exactly excluded.
+   * The list of usernames (EndUserId) to exclude by exact match.
    */
   excludeEndUserIds?: string[];
   /**
    * @remarks
-   * The ID of the user group used to exclude convenience users.
+   * Excludes convenience accounts that belong to the specified user group.
    * 
    * @example
    * ug-12341234****
@@ -32,7 +32,7 @@ export class DescribeUsersRequest extends $dara.Model {
   excludeGroupId?: string;
   /**
    * @remarks
-   * The fuzzy search string, which supports matching usernames (EndUserId) and email addresses (Email). This field supports wildcards (*). For example, if you set this field to `a*m`, all results whose username or email address starts with `a` and ends with `m` are returned.
+   * The fuzzy search string. This parameter supports matching usernames (EndUserId) and email addresses (Email). Wildcards (*) are supported. For example, if you set this parameter to `a*m`, all results where the username or email address starts with `a` and ends with `m` are returned.
    * 
    * @example
    * a*m
@@ -40,7 +40,7 @@ export class DescribeUsersRequest extends $dara.Model {
   filter?: string;
   /**
    * @remarks
-   * The fuzzy match condition map for user information, which supports usernames, nicknames, mobile phone numbers, email addresses, remarks, and employee IDs.
+   * The fuzzy match condition map for user information. This parameter supports matching usernames, nicknames, phone numbers, email addresses, remarks, and employee IDs.
    * 
    * @example
    * {"nameFilter":"alice"}
@@ -48,7 +48,7 @@ export class DescribeUsersRequest extends $dara.Model {
   filterMap?: { [key: string]: string };
   /**
    * @remarks
-   * Filters users based on the assignment relationships of specified resources. The map key is the resource type.
+   * Filters users based on the assignment relationship of specified resources. The mapping key is the resource type.
    * 
    * @example
    * {"App":"aig-example123456****"}
@@ -64,7 +64,7 @@ export class DescribeUsersRequest extends $dara.Model {
   filterWithAssignedResources?: { [key: string]: boolean };
   /**
    * @remarks
-   * The user group ID for exact match.
+   * The user group ID for exact match. Queries the list of accounts that belong to the specified user group.
    * 
    * @example
    * ug-12341234****
@@ -80,9 +80,9 @@ export class DescribeUsersRequest extends $dara.Model {
   isQueryAllSubOrgs?: boolean;
   /**
    * @remarks
-   * The number of entries to return on each page in a paging query.
+   * The number of entries to return per page for paging.  
    * 
-   * - Valid values: 1 to 500.
+   * - Valid values: 1 to 500.  
    * - Default value: 200.
    * 
    * @example
@@ -91,7 +91,7 @@ export class DescribeUsersRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query. You do not need to specify this parameter for the first call. If a query does not return all results, a non-empty NextToken is returned. You can use the returned NextToken to continue the query.
+   * The pagination token for the next query. You do not need to specify this parameter for the first call. If the response does not contain all results, a non-empty NextToken is returned. You can use the returned NextToken in subsequent queries to retrieve the remaining results.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****
@@ -99,7 +99,7 @@ export class DescribeUsersRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The organization ID for exact match.
+   * The organization ID for exact match. Queries the list of accounts that belong to the specified organization.
    * 
    * @example
    * org-4mdgc1cocc59z****

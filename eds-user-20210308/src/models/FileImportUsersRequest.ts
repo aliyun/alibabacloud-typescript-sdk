@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class FileImportUsersRequest extends $dara.Model {
   /**
    * @remarks
-   * The automatic lock time for convenience accounts, in the YYYY-MM-DD HH:mm:ss format.
+   * The automatic lock time of the convenience account, in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2027-12-31 18:00:00
@@ -29,12 +29,12 @@ export class FileImportUsersRequest extends $dara.Model {
   filePath?: string;
   /**
    * @remarks
-   * Specifies whether to set the imported accounts as local administrators of cloud desktops.
+   * Specifies whether to set the imported account as the local administrator of the cloud desktop.
    */
   isLocalAdmin?: boolean;
   /**
    * @remarks
-   * The activation type of the convenience accounts to import.
+   * The activation type of the convenience account to import.
    * 
    * @example
    * Normal
@@ -42,7 +42,7 @@ export class FileImportUsersRequest extends $dara.Model {
   ownerType?: string;
   /**
    * @remarks
-   * The password validity period of the imported accounts, in days.
+   * The password validity period of the imported account, in days.
    * 
    * @example
    * 30

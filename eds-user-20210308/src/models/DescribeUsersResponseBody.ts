@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUsersResponseBodyUsersExtrasResourcePolicyList extends $dara.Model {
   /**
    * @remarks
-   * The resource policy ID.
+   * The ID of the resource policy.
    * 
    * @example
    * policy-example
@@ -13,10 +13,10 @@ export class DescribeUsersResponseBodyUsersExtrasResourcePolicyList extends $dar
   policyId?: string;
   /**
    * @remarks
-   * The resource policy name.
+   * The Policy Name of the resource policy.
    * 
    * @example
-   * 示例资源策略
+   * Sample resource policy
    */
   policyName?: string;
   static names(): { [key: string]: string } {
@@ -88,7 +88,7 @@ export class DescribeUsersResponseBodyUsersExtras extends $dara.Model {
 export class DescribeUsersResponseBodyUsersGroups extends $dara.Model {
   /**
    * @remarks
-   * The user group ID.
+   * The ID of the user group.
    * 
    * @example
    * ug-12341234****
@@ -96,7 +96,7 @@ export class DescribeUsersResponseBodyUsersGroups extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The user group name.
+   * The name of the user group.
    * 
    * @example
    * User Group 1
@@ -128,7 +128,7 @@ export class DescribeUsersResponseBodyUsersGroups extends $dara.Model {
 export class DescribeUsersResponseBodyUsersOrgs extends $dara.Model {
   /**
    * @remarks
-   * The department ID.
+   * The ID of the department.
    * 
    * @example
    * org-4mdgc1cocc59z****
@@ -136,7 +136,7 @@ export class DescribeUsersResponseBodyUsersOrgs extends $dara.Model {
   orgId?: string;
   /**
    * @remarks
-   * The department name.
+   * The name of the department.
    * 
    * @example
    * Department 1
@@ -255,7 +255,9 @@ export class DescribeUsersResponseBodyUsers extends $dara.Model {
   endUserId?: string;
   /**
    * @remarks
-   * The name of the externally imported user. This field is not publicly available.
+   * The name of the externally imported user.
+   * 
+   * > This field is not yet available for public use.
    * 
    * @example
    * Ma**
@@ -268,12 +270,12 @@ export class DescribeUsersResponseBodyUsers extends $dara.Model {
   extras?: DescribeUsersResponseBodyUsersExtras;
   /**
    * @remarks
-   * The collection of user groups to which the convenience user belongs.
+   * The collection of user groups to which the convenience account belongs.
    */
   groups?: DescribeUsersResponseBodyUsersGroups[];
   /**
    * @remarks
-   * The convenience user ID.
+   * The ID of the convenience account.
    * 
    * @example
    * 4205**
@@ -281,7 +283,7 @@ export class DescribeUsersResponseBodyUsers extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * Indicates whether the user is a tenant administrator. If the convenience user is activated by an administrator, you must specify a tenant administrator. Notifications, such as password reset requests from end users through the client, are sent to the email address or mobile phone number of the tenant administrator. For more information, see [Create a convenience user](https://help.aliyun.com/document_detail/214472.html).
+   * Indicates whether the user is a user administrator. If the convenience user is created with the administrator activation type, you must specify a user administrator. Notifications, such as password resets initiated by end users through the client, are sent to the email address or mobile phone number of the user administrator. For more information, see [Create a convenience user](https://help.aliyun.com/document_detail/214472.html).
    * 
    * @example
    * true
@@ -308,7 +310,8 @@ export class DescribeUsersResponseBodyUsers extends $dara.Model {
   nickName?: string;
   /**
    * @remarks
-   * **[Deprecated]** The ID of the department to which the convenience user belongs.
+   * The ID of the department to which the convenience account belongs.
+   * > **[Deprecated]** This parameter will be deprecated soon.
    * 
    * @example
    * org-4mdgc1cocc59z****
@@ -316,14 +319,15 @@ export class DescribeUsersResponseBodyUsers extends $dara.Model {
   orgId?: string;
   /**
    * @remarks
-   * The collection of departments to which the convenience user belongs.
+   * The collection of departments to which the convenience account belongs.
    */
   orgs?: DescribeUsersResponseBodyUsersOrgs[];
   /**
    * @remarks
-   * The convenience user type. Valid values:
-   * - Administrator-activated: The administrator sets the username and password. User notifications such as password reset notifications are sent to the email address or mobile phone number of the administrator.
-   * - User-activated: The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications such as the cloud computer activation notification that contains the initial password are sent to the email address or mobile phone number of the user.
+   * The convenience account type. Valid values:
+   * 
+   * * Administrator-activated: The administrator sets the username and password. User notifications, such as password reset notifications, are sent to the email address or mobile phone number of the administrator.
+   * * User-activated: The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications, such as cloud desktop activation notifications that contain the initial password, are sent to the email address or mobile phone number of the user.
    * 
    * @example
    * Normal
@@ -368,7 +372,7 @@ export class DescribeUsersResponseBodyUsers extends $dara.Model {
   realNickName?: string;
   /**
    * @remarks
-   * The remark of the convenience user.
+   * The remark of the convenience account.
    * 
    * @example
    * Test user.
@@ -384,7 +388,7 @@ export class DescribeUsersResponseBodyUsers extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The enterprise identity source type of the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty if the column is hidden, not configured, or not associated with an enterprise identity source.
+   * The enterprise identity source type of the user.
    * 
    * @example
    * FEISHU
@@ -392,7 +396,7 @@ export class DescribeUsersResponseBodyUsers extends $dara.Model {
   userSource?: string;
   /**
    * @remarks
-   * The globally unique ID of the convenience user.
+   * The globally unique ID of the convenience account.
    * 
    * @example
    * 41fd1254d8f7****
@@ -504,7 +508,7 @@ export class DescribeUsersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The collection of convenience user information.
+   * The collection of convenience account information.
    */
   users?: DescribeUsersResponseBodyUsers[];
   static names(): { [key: string]: string } {
