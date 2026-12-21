@@ -15,7 +15,7 @@ export class GetDashboardExecutionRequest extends $dara.Model {
   dashboardId?: string;
   /**
    * @remarks
-   * The query execution ID returned by `ExecuteDashboardQueries`.
+   * The ID of the query execution returned by `ExecuteDashboardQueries`.
    * 
    * This parameter is required.
    * 

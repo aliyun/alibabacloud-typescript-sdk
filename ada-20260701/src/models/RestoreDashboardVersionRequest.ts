@@ -25,7 +25,7 @@ export class RestoreDashboardVersionRequest extends $dara.Model {
   dashboardVersion?: string;
   /**
    * @remarks
-   * The current `Revision` of the dashboard, passed as is for optimistic locking verification. If the value does not match, a `409 Conflict.ResourceVersion` error is returned.
+   * The current `Revision` of the dashboard, which is passed as-is for optimistic locking validation. If the value does not match, a `409 Conflict.ResourceVersion` error is returned.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDashboardExecutionResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the associated dashboard.
+   * The unique identifier of the dashboard.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetDashboardExecutionResultRequest extends $dara.Model {
   dashboardId?: string;
   /**
    * @remarks
-   * The query execution ID. This can be obtained from the `PinnedExecutionId` returned by `GetDashboard` when `IncludeContent=true`, or the `ExecutionId` returned by `ExecuteDashboardQueries`.
+   * The query execution ID. This can be the `PinnedExecutionId` returned by `GetDashboard` when `IncludeContent=true`, or the `ExecutionId` returned by `ExecuteDashboardQueries`.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class GetDashboardExecutionResultRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The `NextToken` (opaque pagination token) returned from the previous page. Do not specify this parameter for the first page query.
+   * The `NextToken` (opaque pagination token) returned from the previous page. Do not pass this parameter when querying the first page.
    * 
    * @example
    * eyJrIjoicmVzdWx0In0.0123456789abcdef012345

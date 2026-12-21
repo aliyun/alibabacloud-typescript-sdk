@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RestoreDashboardVersionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
+   * The unique identity of the request, which is used for Tracing Analysis and troubleshooting.
    * 
    * @example
    * 0A1B2C3D-4E5F-6789-ABCD-EF0123456789
@@ -13,7 +13,7 @@ export class RestoreDashboardVersionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The incremented dashboard `Revision` after a successful restoration. Pass this value as `ExpectedRevision` for subsequent write operations.
+   * The incremented `Revision` of the dashboard after a successful restoration. Pass this value as `ExpectedRevision` in subsequent write operations.
    * 
    * @example
    * dash_0123456789abcdef0123456789abcdef.4

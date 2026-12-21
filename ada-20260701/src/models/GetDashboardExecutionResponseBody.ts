@@ -21,7 +21,7 @@ export class GetDashboardExecutionResponseBodyError extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Indicates whether the error is a retryable fault. A value of `true` indicates that the error is retryable. A value of `false` indicates that the query or configuration must be corrected.
+   * Indicates whether the error is a retryable fault. A value of `true` indicates that the error is retryable. A value of `false` indicates that you must modify the query or configuration.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class GetDashboardExecutionResponseBodyError extends $dara.Model {
   retryable?: boolean;
   /**
    * @remarks
-   * The raw error code from the upstream.
+   * The raw error code from the upstream service.
    * 
    * @example
    * CONNECTOR_QUERY_TIMEOUT
@@ -65,7 +65,7 @@ export class GetDashboardExecutionResponseBodyError extends $dara.Model {
 export class GetDashboardExecutionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * This field is returned only when the execution is submitted with `AutoPin=true` (strictly read-only computation). Valid values: `PENDING`, `PINNED`, `SUPERSEDED`, and `FAILED`.
+   * This parameter is returned only when the execution is submitted with `AutoPin=true` (strictly read-only computation). Valid values: `PENDING`, `PINNED`, `SUPERSEDED`, and `FAILED`.
    * 
    * @example
    * PINNED
@@ -73,7 +73,7 @@ export class GetDashboardExecutionResponseBody extends $dara.Model {
   autoPinStatus?: string;
   /**
    * @remarks
-   * The latest time by which the execution is allowed to complete (UNIX timestamp, in milliseconds). If the execution is not completed within the timeout period, the status is `EXPIRED`.
+   * The latest time by which the execution must be completed. The value is a UNIX timestamp in milliseconds. If the execution is not completed within this time limit, the status is `EXPIRED`.
    * 
    * @example
    * 1795140540000
@@ -81,7 +81,7 @@ export class GetDashboardExecutionResponseBody extends $dara.Model {
   deadlineAt?: number;
   /**
    * @remarks
-   * The error details when the execution fails, is cancelled, or times out. This field is empty or not returned when no error occurs.
+   * The error details when the execution fails, is canceled, or times out. This parameter is empty or not returned if no error occurs.
    * 
    * @example
    * {"Code":"EXECUTION_EXPIRED","Message":"Dashboard Result execution deadline exceeded; run again to create a new Result","Retryable":false}
@@ -97,7 +97,7 @@ export class GetDashboardExecutionResponseBody extends $dara.Model {
   executionId?: string;
   /**
    * @remarks
-   * The time when the execution reaches a terminal state (UNIX timestamp, in milliseconds). This field is empty or not returned if the execution is not completed.
+   * The time when the execution reaches a terminal state. The value is a UNIX timestamp in milliseconds. This parameter is empty or not returned if the execution is not completed.
    * 
    * @example
    * 1795140270000
@@ -105,7 +105,7 @@ export class GetDashboardExecutionResponseBody extends $dara.Model {
   finishedAt?: number;
   /**
    * @remarks
-   * The time when the execution record is created (UNIX timestamp, in milliseconds).
+   * The time when the execution record was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1795140240000
@@ -113,7 +113,7 @@ export class GetDashboardExecutionResponseBody extends $dara.Model {
   gmtCreate?: number;
   /**
    * @remarks
-   * The logical query ID corresponding to the execution.
+   * The ID of the logical query that corresponds to the execution.
    * 
    * @example
    * q_revenue_daily
@@ -121,7 +121,7 @@ export class GetDashboardExecutionResponseBody extends $dara.Model {
   queryId?: string;
   /**
    * @remarks
-   * The unique identity of the request, which is used for Tracing Analysis and troubleshooting.
+   * The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
    * 
    * @example
    * 0A1B2C3D-4E5F-6789-ABCD-EF0123456789
@@ -137,7 +137,7 @@ export class GetDashboardExecutionResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The dashboard version number specified when the execution is submitted.
+   * The dashboard version number specified when the execution was submitted.
    * 
    * @example
    * 2

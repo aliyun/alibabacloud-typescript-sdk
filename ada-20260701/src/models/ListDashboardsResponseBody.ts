@@ -13,7 +13,7 @@ export class ListDashboardsResponseBodyDashboards extends $dara.Model {
   dashboardId?: string;
   /**
    * @remarks
-   * The description of the dashboard. The length cannot exceed 2,000 characters. If not set, an empty string is returned.
+   * The description of the dashboard. The description can be up to 2,000 characters in length. If not set, an empty string is returned.
    * 
    * @example
    * Displays daily revenue and order trends for core channels
@@ -37,7 +37,7 @@ export class ListDashboardsResponseBodyDashboards extends $dara.Model {
   gmtModified?: number;
   /**
    * @remarks
-   * The latest saved version number of the dashboard. It monotonically increases starting from 1.
+   * The latest saved version number of the dashboard. The version number monotonically increases starting from 1.
    * 
    * @example
    * 2
@@ -45,7 +45,7 @@ export class ListDashboardsResponseBodyDashboards extends $dara.Model {
   latestVersion?: string;
   /**
    * @remarks
-   * The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The length must be 1 to 128 characters.
+   * The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The name must be 1 to 128 characters in length.
    * 
    * @example
    * revenue-dashboard
@@ -53,7 +53,10 @@ export class ListDashboardsResponseBodyDashboards extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The permission level of the current caller on the dashboard. Valid values: OWNER (owner, including override rights for the Alibaba Cloud account administrator), EDIT (editable), and READ (read-only).
+   * The permission level of the current caller on the dashboard. Valid values:
+   * - OWNER: Owner, including override rights for the primary account administrator.
+   * - EDIT: Editable.
+   * - READ: Read-only.
    * 
    * @example
    * OWNER
@@ -69,7 +72,7 @@ export class ListDashboardsResponseBodyDashboards extends $dara.Model {
   publishedVersion?: string;
   /**
    * @remarks
-   * The concurrency control version number of the dashboard (opaque string). You must pass this value as is for ExpectedRevision when performing subsequent write operations.
+   * The concurrency control version of the dashboard. This is an opaque string. You must pass this value as ExpectedRevision in subsequent write operations.
    * 
    * @example
    * dash_0123456789abcdef0123456789abcdef.2
@@ -77,7 +80,7 @@ export class ListDashboardsResponseBodyDashboards extends $dara.Model {
   revision?: string;
   /**
    * @remarks
-   * The display title of the dashboard. The length must be 1 to 128 characters.
+   * The display title of the dashboard. The title must be 1 to 128 characters in length.
    * 
    * @example
    * Revenue Overview Dashboard
@@ -125,7 +128,7 @@ export class ListDashboardsResponseBodyDashboards extends $dara.Model {
 export class ListDashboardsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of metadata for accessible dashboards on the current page.
+   * The list of accessible dashboard metadata on the current page.
    * 
    * @example
    * [{"DashboardId":"dash_0123456789abcdef0123456789abcdef","Name":"revenue-dashboard","Title":"Revenue Overview Dashboard","Description":"Displays daily revenue and order trends for core channels.","LatestVersion":"2","PublishedVersion":"1","Permission":"OWNER","Revision":"dash_0123456789abcdef0123456789abcdef.2","GmtCreate":1795140000000,"GmtModified":1795140300000}]
@@ -133,7 +136,7 @@ export class ListDashboardsResponseBody extends $dara.Model {
   dashboards?: ListDashboardsResponseBodyDashboards[];
   /**
    * @remarks
-   * The actual maximum number of results per page that takes effect for this query.
+   * The actual maximum number of results per page applied in this query.
    * 
    * @example
    * 20
@@ -141,7 +144,7 @@ export class ListDashboardsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The opaque pagination token required to query the next page. This field is empty or not returned when the last page is reached.
+   * The opaque pagination token required to query the next page. This field is empty or not returned if the last page is reached.
    * 
    * @example
    * eyJrIjoiZGFzaGJvYXJkcyJ9.0123456789abcdef012345
@@ -149,7 +152,7 @@ export class ListDashboardsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The unique identity of the request, used for Tracing Analysis and troubleshooting.
+   * The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
    * 
    * @example
    * 0A1B2C3D-4E5F-6789-ABCD-EF0123456789

@@ -69,7 +69,7 @@ export class UpdateDashboardResponseBodyDashboard extends $dara.Model {
   publishedVersion?: string;
   /**
    * @remarks
-   * The concurrency control version.
+   * The concurrency control version number.
    * 
    * @example
    * dash_0123456789abcdef0123456789abcdef.2
@@ -141,7 +141,7 @@ export class UpdateDashboardResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The updated concurrency control version.
+   * The updated concurrency control version number.
    * 
    * @example
    * dash_0123456789abcdef0123456789abcdef.3

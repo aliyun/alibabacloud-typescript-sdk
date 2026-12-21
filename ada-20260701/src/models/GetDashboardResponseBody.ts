@@ -13,10 +13,10 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
   dashboardId?: string;
   /**
    * @remarks
-   * The description of the dashboard. The maximum length is 2,000 characters. If not set, an empty string is returned.
+   * The description of the dashboard. It can be up to 2,000 characters in length. If not specified, an empty string is returned.
    * 
    * @example
-   * Displays daily revenue and order trends for core channels
+   * Displays the daily revenue and order trends for core channels
    */
   description?: string;
   /**
@@ -37,7 +37,7 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
   gmtModified?: number;
   /**
    * @remarks
-   * The latest saved version number of the dashboard. It monotonically increases starting from 1.
+   * The latest saved version number of the dashboard. The version number monotonically increases starting from 1.
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The permission level of the current caller for the dashboard. Valid values: `OWNER` (owner, including the override permission of the Alibaba Cloud account administrator), `EDIT` (editable), and `READ` (read-only).
+   * The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override rights of the primary account administrator), EDIT (editable), and READ (read-only).
    * 
    * @example
    * OWNER
@@ -69,7 +69,7 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
   publishedVersion?: string;
   /**
    * @remarks
-   * The concurrency control version number of the dashboard, which is an opaque string. You must pass this value as is to `ExpectedRevision` when performing subsequent write operations.
+   * The concurrency control version number of the dashboard, which is an opaque string. You must pass this value as is to the ExpectedRevision parameter in subsequent write operations.
    * 
    * @example
    * dash_0123456789abcdef0123456789abcdef.2
@@ -77,7 +77,7 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
   revision?: string;
   /**
    * @remarks
-   * The display title of the dashboard, which is 1 to 128 characters in length.
+   * The display title of the dashboard. It must be 1 to 128 characters in length.
    * 
    * @example
    * Revenue Overview Dashboard
@@ -245,7 +245,7 @@ export class GetDashboardResponseBodyQueries extends $dara.Model {
 export class GetDashboardResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The change origin.
+   * The source of the change.
    * 
    * @example
    * MANUAL
@@ -261,7 +261,7 @@ export class GetDashboardResponseBody extends $dara.Model {
   commitMessage?: string;
   /**
    * @remarks
-   * The secure runtime payload compiled by the server, which is returned when `IncludeContent` is set to `true`. It includes the `htmlSource` object, validated insight snippets, and `contentHash`. For the specific structure, refer to the supplementary description of response parameters.
+   * The secure runtime payload compiled by the server, which is returned when IncludeContent=true. The payload includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.
    * 
    * @example
    * {"protocolVersion":1,"contentHash":"0123456789abcdef","htmlSource":{"html":"<!doctype html><html><head><title>Dashboard</title><script src=\"https://cdn.tailwindcss.com\"></script></head><body><main data-ada-node-id=\"root\"><h1>Revenue Overview Dashboard</h1></main></body></html>","queries":{"q_revenue_daily":{"queryId":"q_revenue_daily","allowedFields":["dt","revenue"]}}}}
@@ -269,10 +269,10 @@ export class GetDashboardResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The dashboard metadata object, including the current permission level and the concurrency control version number `Revision`.
+   * The dashboard metadata object, which includes the current permissions and the concurrency control version number Revision.
    * 
    * @example
-   * {"DashboardId":"dash_0123456789abcdef0123456789abcdef","Name":"revenue-dashboard","Title":"Revenue Overview Dashboard","Description":"Displays daily revenue and order trends for core channels.","LatestVersion":"2","PublishedVersion":"1","Permission":"OWNER","Revision":"dash_0123456789abcdef0123456789abcdef.2","GmtCreate":1795140000000,"GmtModified":1795140300000}
+   * {"DashboardId":"dash_0123456789abcdef0123456789abcdef","Name":"revenue-dashboard","Title":"Revenue Overview Dashboard","Description":"Displays the daily revenue and order trends for core channels.","LatestVersion":"2","PublishedVersion":"1","Permission":"OWNER","Revision":"dash_0123456789abcdef0123456789abcdef.2","GmtCreate":1795140000000,"GmtModified":1795140300000}
    */
   dashboard?: GetDashboardResponseBodyDashboard;
   /**
@@ -301,7 +301,7 @@ export class GetDashboardResponseBody extends $dara.Model {
   filters?: string;
   /**
    * @remarks
-   * The version creation time.
+   * The time when the version was created.
    * 
    * @example
    * 1795140000000
@@ -325,7 +325,7 @@ export class GetDashboardResponseBody extends $dara.Model {
   insightSlots?: string;
   /**
    * @remarks
-   * The current permission level.
+   * The current permissions.
    * 
    * @example
    * OWNER
@@ -373,7 +373,7 @@ export class GetDashboardResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The restored source version number.
+   * The source version number for the restoration.
    * 
    * @example
    * 1

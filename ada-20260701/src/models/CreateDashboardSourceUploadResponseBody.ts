@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDashboardSourceUploadResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The expiration time of the upload ticket and signed form, represented as a UNIX timestamp in milliseconds. The ticket is valid for 15 minutes from creation. Submissions after expiration will return a 410 SourceUpload.Expired error.
+   * The expiration time of the upload ticket and signed form, represented as a UNIX timestamp in milliseconds. The ticket is valid for 15 minutes from creation. Submissions after expiration return `410 SourceUpload.Expired`.
    * 
    * @example
    * 1795166100000
@@ -13,7 +13,7 @@ export class CreateDashboardSourceUploadResponseBody extends $dara.Model {
   expiresAt?: number;
   /**
    * @remarks
-   * The key-value pairs of signed fields required for form upload. When submitting the upload request, these fields must be placed before the file field. Keep them secure to prevent leakage.
+   * The key-value pairs of signed fields required for form upload. When submitting the upload request, these fields must be placed before the `file` field. Keep them secure to prevent leakage.
    * 
    * @example
    * {"key":"tmp-resource/0123456789abcdef0123456789abcdef/source.json","policy":"eyJleHBpcmF0aW9uIjoiMjAyNi0xMS0yMFQwOToxNTowMFoifQ==","OSSAccessKeyId":"STS.ExampleAccessKeyId","signature":"exampleSignatureValue=","x-oss-security-token":"exampleSecurityToken","x-oss-forbid-overwrite":"true","Content-Type":"application/json"}
@@ -29,7 +29,7 @@ export class CreateDashboardSourceUploadResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the signed temporary upload ticket. After the upload is complete, pass this value as is to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.
+   * The ID of the signed temporary upload ticket. After the upload is complete, pass this ID as is to the `SourceUploadId` parameter of `CreateDashboard` or `UpdateDashboard`.
    * 
    * @example
    * dsu_exampleUploadTicketPayload.0123456789abcdef0123456789abcdef0123456789a

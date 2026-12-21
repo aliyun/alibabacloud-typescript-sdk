@@ -15,7 +15,7 @@ export class PublishDashboardVersionRequest extends $dara.Model {
   dashboardId?: string;
   /**
    * @remarks
-   * The version number of the dashboard to publish externally. This value is a string representing a positive integer.
+   * The dashboard version number to publish. The value is a positive integer string.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class PublishDashboardVersionRequest extends $dara.Model {
   dashboardVersion?: string;
   /**
    * @remarks
-   * Pass the current Revision of the dashboard as-is for optimistic lock validation. Returns 409 Conflict.ResourceVersion if the value does not match.
+   * Pass the current Revision of the dashboard as is for optimistic locking validation. Returns 409 Conflict.ResourceVersion if the value does not match.
    * 
    * This parameter is required.
    * 

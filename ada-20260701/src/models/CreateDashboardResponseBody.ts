@@ -15,7 +15,7 @@ export class CreateDashboardResponseBodyDashboard extends $dara.Model {
   dashboardId?: string;
   /**
    * @remarks
-   * The description of the dashboard, which can be up to 2,000 characters in length. If not set, it is an empty string.
+   * The description of the dashboard. The length cannot exceed 2,000 characters. If not set, it is an empty string.
    * 
    * @example
    * Displays the daily revenue and order trends of core channels
@@ -47,7 +47,7 @@ export class CreateDashboardResponseBodyDashboard extends $dara.Model {
   latestVersion?: string;
   /**
    * @remarks
-   * The URL name of the dashboard, which is unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and is 1 to 128 characters in length.
+   * The URL name of the dashboard, which is unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and the length is 1 to 128 characters.
    * 
    * @example
    * revenue-dashboard
@@ -55,7 +55,7 @@ export class CreateDashboardResponseBodyDashboard extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The permission level of the current caller for the dashboard. Valid values: `OWNER` (owner, including the override permission of the Alibaba Cloud account administrator), `EDIT` (editable), and `READ` (read-only).
+   * The permission level of the current caller for the dashboard. Valid values: `OWNER` (owner, including the override permission of the primary account administrator), `EDIT` (editable), and `READ` (read-only).
    * 
    * @example
    * OWNER
@@ -71,7 +71,7 @@ export class CreateDashboardResponseBodyDashboard extends $dara.Model {
   publishedVersion?: string;
   /**
    * @remarks
-   * The concurrency control version number of the dashboard, which is an opaque string. You must pass it as is for `ExpectedRevision` when performing subsequent write operations.
+   * The concurrency control version number of the dashboard as an opaque string. You must pass it as is for `ExpectedRevision` when performing subsequent write operations.
    * 
    * @example
    * dash_0123456789abcdef0123456789abcdef.2
@@ -79,10 +79,10 @@ export class CreateDashboardResponseBodyDashboard extends $dara.Model {
   revision?: string;
   /**
    * @remarks
-   * The display title of the dashboard, which is 1 to 128 characters in length.
+   * The display title of the dashboard. The length is 1 to 128 characters.
    * 
    * @example
-   * Revenue overview dashboard
+   * Revenue Overview Dashboard
    */
   title?: string;
   static names(): { [key: string]: string } {
@@ -130,7 +130,7 @@ export class CreateDashboardResponseBody extends $dara.Model {
    * The metadata object of the created dashboard.
    * 
    * @example
-   * {"DashboardId":"dash_0123456789abcdef0123456789abcdef","Name":"revenue-dashboard","Title":"Revenue overview dashboard","Description":"Displays the daily revenue and order trends of core channels.","LatestVersion":"1","Permission":"OWNER","Revision":"dash_0123456789abcdef0123456789abcdef.1","GmtCreate":1795140000000,"GmtModified":1795140000000}
+   * {"DashboardId":"dash_0123456789abcdef0123456789abcdef","Name":"revenue-dashboard","Title":"Revenue Overview Dashboard","Description":"Displays the daily revenue and order trends of core channels.","LatestVersion":"1","Permission":"OWNER","Revision":"dash_0123456789abcdef0123456789abcdef.1","GmtCreate":1795140000000,"GmtModified":1795140000000}
    */
   dashboard?: CreateDashboardResponseBodyDashboard;
   /**
@@ -143,7 +143,7 @@ export class CreateDashboardResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The initial version number generated for the newly created dashboard, which is usually `1`.
+   * The initial version number generated for the newly created dashboard, which is typically `1`.
    * 
    * @example
    * 1

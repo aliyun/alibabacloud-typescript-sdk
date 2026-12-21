@@ -13,7 +13,7 @@ export class PublishDashboardVersionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The incremented dashboard Revision after a successful publish. Use this value as ExpectedRevision in subsequent write operations.
+   * The incremented Revision of the dashboard after a successful publish. Pass this value as ExpectedRevision in subsequent write operations.
    * 
    * @example
    * dash_0123456789abcdef0123456789abcdef.3

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDashboardSourceUploadRequest extends $dara.Model {
   /**
    * @remarks
-   * The Object Storage Service (OSS) upload endpoint type. Valid values: PUBLIC (Internet endpoint, default) and VPC (Alibaba Cloud internal VPC endpoint).
+   * The Object Storage Service (OSS) upload endpoint type. Valid values: `PUBLIC` (Internet endpoint, default) and `VPC` (Alibaba Cloud internal VPC endpoint).
    * 
    * @example
    * PUBLIC

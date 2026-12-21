@@ -55,7 +55,7 @@ export class GetDashboardExecutionResultResponseBodyColumns extends $dara.Model 
 export class GetDashboardExecutionResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * An ordered array of column metadata for the result set, including `Name`, `Type`, and `Nullable`. The order matches the cell order in each row of `Rows`.
+   * The ordered array of column metadata for the result set, including `Name`, `Type`, and `Nullable`. The order matches the cell order in each row of `Rows`.
    * 
    * @example
    * [{"Name":"dt","Type":"DATE","Nullable":false},{"Name":"revenue","Type":"DECIMAL","Nullable":false}]
@@ -79,7 +79,7 @@ export class GetDashboardExecutionResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * A serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, boolean, or `null`. `DECIMAL` values are uniformly output as strings.
+   * The serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, Boolean, or `null`. `DECIMAL` values are uniformly output as strings.
    * 
    * @example
    * [["2026-11-19","128450.5"],["2026-11-20","135210.0"]]
