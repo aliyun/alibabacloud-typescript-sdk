@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDIJobRequest extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]** This field is deprecated. Use the Id field instead.
+   * **[Deprecated]** Use the Id field instead.
    * 
    * @example
    * 11588
@@ -15,7 +15,7 @@ export class GetDIJobRequest extends $dara.Model {
   DIJobId?: number;
   /**
    * @remarks
-   * The ID of the data integration synchronization task. You can obtain the ID from the `PagingInfo.DIJobs[].Id` parameter returned by the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation.
+   * The ID of the Data Integration synchronization task. You can obtain the ID from `PagingInfo.DIJobs[].Id` returned by the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation.
    * 
    * @example
    * 11588
@@ -31,7 +31,7 @@ export class GetDIJobRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * Specifies whether to return detailed configuration information. The detailed configuration information includes TransformationRules, TableMappings, and JobSettings. Default value: true.
+   * Specifies whether to return detailed configuration information, including TransformationRules, TableMappings, and JobSettings. Default value: true.
    * 
    * @example
    * true

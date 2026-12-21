@@ -29,7 +29,7 @@ export class ListCrossCloudDeploymentCandidatesResponseBodyDataDeploymentCandida
   objectType?: string;
   /**
    * @remarks
-   * The source publish baseline version at the time of the query.
+   * The source release baseline version at the time of the query.
    * 
    * @example
    * 7
@@ -70,7 +70,7 @@ export class ListCrossCloudDeploymentCandidatesResponseBodyData extends $dara.Mo
   deploymentCandidates?: ListCrossCloudDeploymentCandidatesResponseBodyDataDeploymentCandidates[];
   /**
    * @remarks
-   * The page number. Pages start from 1.
+   * The page number, starting from 1.
    * 
    * @example
    * 1

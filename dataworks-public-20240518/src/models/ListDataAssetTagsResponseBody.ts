@@ -17,7 +17,7 @@ export class ListDataAssetTagsResponseBodyPagingInfoDataAssetTags extends $dara.
    * @remarks
    * The time when the tag was created.
    * 
-   * The format is a 13-digit number, such as `1735890003000`.
+   * The value is a 13-digit number, such as `1735890003000`.
    * 
    * @example
    * 1735890003000
@@ -56,7 +56,7 @@ export class ListDataAssetTagsResponseBodyPagingInfoDataAssetTags extends $dara.
    * @remarks
    * The time when the tag was last modified.
    * 
-   * The format is a 13-digit number, such as `1735890003000`.
+   * The value is a 13-digit number, such as `1735890003000`.
    * 
    * @example
    * 1735890003000
@@ -72,7 +72,7 @@ export class ListDataAssetTagsResponseBodyPagingInfoDataAssetTags extends $dara.
   modifyUser?: string;
   /**
    * @remarks
-   * The value type of the tag.
+   * The tag value type.
    * 
    * @example
    * String
@@ -191,7 +191,7 @@ export class ListDataAssetTagsResponseBodyPagingInfo extends $dara.Model {
 export class ListDataAssetTagsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paginated list of tags.
+   * The paginated query results for the tag list.
    */
   pagingInfo?: ListDataAssetTagsResponseBodyPagingInfo;
   /**

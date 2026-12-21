@@ -77,7 +77,7 @@ export class GetDIJobResponseBodyPagingInfoJobSettingsCycleScheduleSettings exte
    * @remarks
    * The synchronization type that requires periodic scheduling. Valid values:
    * - Full: full data synchronization.
-   * - OfflineIncremental: batch incremental data synchronization.
+   * - OfflineIncremental: offline incremental synchronization.
    * 
    * @example
    * Full
@@ -117,11 +117,11 @@ export class GetDIJobResponseBodyPagingInfoJobSettingsCycleScheduleSettings exte
 export class GetDIJobResponseBodyPagingInfoJobSettingsDdlHandlingSettings extends $dara.Model {
   /**
    * @remarks
-   * The handling action. Valid values:
+   * The action to be performed. Valid values:
    * 
    * - Ignore: ignores the DDL statement.
    * - Critical: reports an error.
-   * - Normal: handles the DDL statement normally.
+   * - Normal: processes the DDL statement normally.
    * 
    * @example
    * Ignore
@@ -168,10 +168,10 @@ export class GetDIJobResponseBodyPagingInfoJobSettingsRuntimeSettings extends $d
   /**
    * @remarks
    * The name of the setting. Valid values:
-   * - src.offline.datasource.max.connection: the maximum number of connections to the source for batch tasks.
+   * - src.offline.datasource.max.connection: the maximum number of connections to the source for offline batch tasks.
    * - dst.offline.truncate: specifies whether to truncate the destination table.
-   * - runtime.offline.speed.limit.enable: specifies whether to enable throttling for batch tasks.
-   * - runtime.offline.concurrent: the concurrency of batch synchronization tasks.
+   * - runtime.offline.speed.limit.enable: specifies whether to enable throttling for offline batch tasks.
+   * - runtime.offline.concurrent: the concurrency of offline batch synchronization tasks.
    * - runtime.enable.auto.create.schema: specifies whether to automatically create a schema at the destination.
    * - runtime.realtime.concurrent: the concurrency of real-time tasks.
    * - runtime.realtime.failover.minute.dataxcdc: the wait time in minutes before restarting after a failover failure.
@@ -219,14 +219,14 @@ export class GetDIJobResponseBodyPagingInfoJobSettings extends $dara.Model {
    *  1. Holo2Kafka
    *  - Example: {"destinationChannelSettings":{"kafkaClientProperties":[{"key":"linger.ms","value":"100"}],"keyColumns":["col3"],"writeMode":"canal"}}
    * - kafkaClientProperties: the Kafka producer parameters used when writing data to Kafka.
-   * - keyColumns: the Kafka columns to which data is written.
-   * - writeMode: the format in which data is written to Kafka. Valid values: json and canal.
+   * - keyColumns: the columns whose values are written to Kafka.
+   * - writeMode: the write format for Kafka. Valid values: json and canal.
    * 
    *  2. Holo2Holo 
    * 
    *    - Example: {"destinationChannelSettings":{"conflictMode":"replace","dynamicColumnAction":"replay","writeMode":"replay"}}
    * 
-   * - conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore).
+   * - conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore the conflict).
    * - writeMode: the method used to write data to Hologres. Valid values: replay (replay) and insert (insert).
    * - dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay (replay), insert (insert), and ignore (ignore).
    * 
@@ -236,7 +236,7 @@ export class GetDIJobResponseBodyPagingInfoJobSettings extends $dara.Model {
   channelSettings?: string;
   /**
    * @remarks
-   * The column type mappings.
+   * The column data type mappings.
    */
   columnDataTypeSettings?: GetDIJobResponseBodyPagingInfoJobSettingsColumnDataTypeSettings[];
   /**
@@ -298,7 +298,7 @@ export class GetDIJobResponseBodyPagingInfoJobSettings extends $dara.Model {
 export class GetDIJobResponseBodyPagingInfoResourceSettingsOfflineResourceSettings extends $dara.Model {
   /**
    * @remarks
-   * The number of compute units (CUs) of the scheduling resource group used by the batch synchronization task.
+   * The number of compute units (CUs) of the scheduling resource group used by the offline synchronization task.
    * 
    * @example
    * 2.0
@@ -306,7 +306,7 @@ export class GetDIJobResponseBodyPagingInfoResourceSettingsOfflineResourceSettin
   requestedCu?: number;
   /**
    * @remarks
-   * The name of the data integration resource group used for batch synchronization.
+   * The name of the Data Integration resource group used for offline synchronization.
    * 
    * @example
    * di_resourcegroup_v1
@@ -338,7 +338,7 @@ export class GetDIJobResponseBodyPagingInfoResourceSettingsOfflineResourceSettin
 export class GetDIJobResponseBodyPagingInfoResourceSettingsRealtimeResourceSettings extends $dara.Model {
   /**
    * @remarks
-   * The number of CUs of the data integration resource group used for real-time synchronization.
+   * The number of CUs of the Data Integration resource group used for real-time synchronization.
    * 
    * @example
    * 2.0
@@ -346,7 +346,7 @@ export class GetDIJobResponseBodyPagingInfoResourceSettingsRealtimeResourceSetti
   requestedCu?: number;
   /**
    * @remarks
-   * The name of the data integration resource group used by the real-time task.
+   * The name of the Data Integration resource group used by the real-time task.
    * 
    * @example
    * di_resourcegroup_v1
@@ -378,7 +378,7 @@ export class GetDIJobResponseBodyPagingInfoResourceSettingsRealtimeResourceSetti
 export class GetDIJobResponseBodyPagingInfoResourceSettingsScheduleResourceSettings extends $dara.Model {
   /**
    * @remarks
-   * The number of CUs of the data integration resource group used by the batch scheduling task.
+   * The number of CUs of the Data Integration resource group used by the offline scheduling task.
    * 
    * @example
    * 2.0
@@ -386,7 +386,7 @@ export class GetDIJobResponseBodyPagingInfoResourceSettingsScheduleResourceSetti
   requestedCu?: number;
   /**
    * @remarks
-   * The name of the scheduling resource group used by the batch scheduling task.
+   * The name of the scheduling resource group used by the offline scheduling task.
    * 
    * @example
    * schedual_resourcegroup_v1
@@ -418,7 +418,7 @@ export class GetDIJobResponseBodyPagingInfoResourceSettingsScheduleResourceSetti
 export class GetDIJobResponseBodyPagingInfoResourceSettings extends $dara.Model {
   /**
    * @remarks
-   * The batch synchronization resources.
+   * The offline synchronization resources.
    */
   offlineResourceSettings?: GetDIJobResponseBodyPagingInfoResourceSettingsOfflineResourceSettings;
   /**
@@ -734,21 +734,21 @@ export class GetDIJobResponseBodyPagingInfoTransformationRules extends $dara.Mod
    * - If not specified, the default rule is to add no columns and perform no replication.
    * - columnName: the name of the added column.
    * - columnValueType: the value type of the added column. Valid values: Constant and Variable.
-   * - columnValue: the value of the added column. When columnValueType is set to Constant, the value is a custom constant of the String type. When columnValueType is set to Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).
+   * - columnValue: the value of the added column. When columnValueType is Constant, the value is a custom constant of the String type. When columnValueType is Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).
    * 
-   * 3. Specify the primary key column names for the destination table (DefinePrimaryKey)
+   * 3. Specify the primary key column names of the destination table (DefinePrimaryKey)
    * - Example: {"columns":["ukcolumn1","ukcolumn2"]}
    * - If not specified, the source primary key columns are used by default.
-   * - When the destination is an existing table: the data integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
-   * - When the destination uses automatic table creation: the data integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
+   * - When the destination is an existing table: the Data Integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
+   * - When the destination table requires automatic creation: the Data Integration system performs automatic creation of the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
    * 
    * 4. DML handling rule (HandleDml)
    * - Example:
    * {"dmlPolicies":[{"dmlType":"Delete","dmlAction":"Filter","filterCondition":"id > 1"}]}
    * - If not specified, the default rule is Normal for Insert, Update, and Delete.
-   * - dmlType: the DML operations type. Valid values: Insert, Update, and Delete.
-   * - dmlAction: the DML handling policy. Valid values: Normal (normal handling), Ignore (ignore), Filter (conditional normal handling, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).
-   * - filterCondition: the DML filter condition, used when dmlAction is set to Filter.
+   * - dmlType: the DML operation type. Valid values: Insert, Update, and Delete.
+   * - dmlAction: the DML handling policy. Valid values: Normal (normal processing), Ignore (ignore), Filter (conditional normal processing, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).
+   * - filterCondition: the DML filter condition, used when dmlAction is Filter.
    * 
    * 
    * 5. Incremental condition (DefineIncrementalCondition)
@@ -759,7 +759,7 @@ export class GetDIJobResponseBodyPagingInfoTransformationRules extends $dara.Mod
    * 6. Periodic scheduling parameters (DefineCycleScheduleSettings)
    * - Example:
    * {"cronExpress":" * * * * * *", "cycleType":"1"}
-   * - Specifies the scheduling parameters for the periodic task.
+   * - Specifies the scheduling parameters for the periodically scheduled task.
    * 
    * 7. Specify the partition key (DefinePartitionKey)
    * - Example:
@@ -819,7 +819,7 @@ export class GetDIJobResponseBodyPagingInfoTransformationRules extends $dara.Mod
 export class GetDIJobResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]** This field is deprecated. Use the Id field instead.
+   * **[Deprecated]** Use the Id field instead.
    * 
    * @example
    * 32601
@@ -850,6 +850,195 @@ export class GetDIJobResponseBodyPagingInfo extends $dara.Model {
   destinationDataSourceType?: string;
   /**
    * @remarks
+   * The code content in script mode.
+   * 
+   * @example
+   * {
+   *     "resourceSettings": {
+   *         "realtimeResourceSettings": {
+   *             "requestedCu": 2,
+   *             "resourceGroupIdentifier": "Serverless_res_group_123_456"
+   *         },
+   *         "offlineResourceSettings": {
+   *             "requestedCu": 2,
+   *             "resourceGroupIdentifier": "Serverless_res_group_123_456"
+   *         }
+   *     },
+   *     "tableMappings": [
+   *         {
+   *             "sourceObjectSelectionRules": [
+   *                 {
+   *                     "expression": "autotest_hologres",
+   *                     "action": "Include",
+   *                     "expressionType": "Exact",
+   *                     "objectType": "Datasource"
+   *                 },
+   *                 {
+   *                     "expression": "auto_holo_2661647",
+   *                     "action": "Include",
+   *                     "expressionType": "Exact",
+   *                     "objectType": "Table"
+   *                 },
+   *                 {
+   *                     "expression": "public",
+   *                     "action": "Include",
+   *                     "expressionType": "Exact",
+   *                     "objectType": "Schema"
+   *                 }
+   *             ],
+   *             "transformationRules": [
+   *                 {
+   *                     "ruleTargetType": "Table",
+   *                     "ruleActionType": "SourceSchema",
+   *                     "ruleName": "SourceSchema_Table_BStf8aXPSCJjOWGe"
+   *                 },
+   *                 {
+   *                     "ruleTargetType": "Schema",
+   *                     "ruleActionType": "Rename",
+   *                     "ruleName": "Rename_Schema_3qWNOIsljtInvKJy"
+   *                 },
+   *                 {
+   *                     "ruleTargetType": "Table",
+   *                     "ruleActionType": "Rename",
+   *                     "ruleName": "Rename_Table_o3PVQq1aIKDGoVVW"
+   *                 },
+   *                 {
+   *                     "ruleTargetType": "Table",
+   *                     "ruleActionType": "DefineDstTableSettings",
+   *                     "ruleName": "DefineDstTableSettings_Table_BhJltOmOCIc81fzi"
+   *                 },
+   *                 {
+   *                     "ruleTargetType": "Table",
+   *                     "ruleActionType": "ColumnMapping",
+   *                     "ruleName": "ColumnMapping_Table_nP4hJPX1wh2W3fpo"
+   *                 }
+   *             ]
+   *         }
+   *     ],
+   *     "sourceDataSourceSettings": [
+   *         {
+   *             "dataSourceProperties": {
+   *                 "timeZone": "Asia/Shanghai"
+   *             },
+   *             "dataSourceName": "autotest_hologres"
+   *         }
+   *     ],
+   *     "jobSettings": {
+   *         "runtimeSettings": [
+   * 
+   *         ],
+   *         "ddlHandlingSettings": [
+   * 
+   *         ],
+   *         "columnDataTypeSettings": [
+   * 
+   *         ],
+   *         "cycleScheduleSettings": {
+   * 
+   *         },
+   *         "channelSettings": {
+   *             "destinationChannelSettings": {
+   *                 "conflictMode": "replace",
+   *                 "dynamicColumnAction": "replay",
+   *                 "writeMode": "replay"
+   *             },
+   *             "sourceChannelSettings": {
+   * 
+   *             }
+   *         }
+   *     },
+   *     "destinationDataSourceType": "Hologres",
+   *     "transformationRules": [
+   *         {
+   *             "ruleTargetType": "Table",
+   *             "ruleName": "SourceSchema_Table_BStf8aXPSCJjOWGe",
+   *             "ruleActionType": "SourceSchema",
+   *             "ruleExpression": {
+   *                 "columns": [
+   *                     {
+   *                         "name": "id",
+   *                         "category": "normal",
+   *                         "type": "BIGINT"
+   *                     },
+   *                     {
+   *                         "name": "decimal",
+   *                         "category": "normal",
+   *                         "type": "DECIMAL"
+   *                     }
+   *                 ]
+   *             }
+   *         },
+   *         {
+   *             "ruleTargetType": "Schema",
+   *             "ruleName": "Rename_Schema_3qWNOIsljtInvKJy",
+   *             "ruleActionType": "Rename",
+   *             "ruleExpression": {
+   *                 "expression": "public"
+   *             }
+   *         },
+   *         {
+   *             "ruleTargetType": "Table",
+   *             "ruleName": "Rename_Table_o3PVQq1aIKDGoVVW",
+   *             "ruleActionType": "Rename",
+   *             "ruleExpression": {
+   *                 "expression": "auto_holo_2661647_dst"
+   *             }
+   *         },
+   *         {
+   *             "ruleTargetType": "Table",
+   *             "ruleName": "DefineDstTableSettings_Table_BhJltOmOCIc81fzi",
+   *             "ruleActionType": "DefineDstTableSettings",
+   *             "ruleExpression": {
+   *                 "ddlString": "BEGIN;
+   * CREATE TABLE IF NOT EXISTS public.auto_holo_2661647_dst (
+   *    id          BIGINT PRIMARY KEY,
+   *    "decimal"   DECIMAL(38,18)
+   * );
+   * CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"time_to_live_in_seconds\", \"3153600000\");
+   * CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"orientation\", \"column\");
+   * CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"binlog.level\", \"replica\");
+   * CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"binlog.ttl\", \"2592000\");
+   * CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"bitmap_columns\", \""text","char","varchar"\");
+   * CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"dictionary_encoding_columns\", \""text":auto,"bytea":auto,"char":auto,"varchar":auto\");
+   * CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"distribution_key\", \""id"\");
+   * COMMIT;
+   * ",
+   *                 "ddlType": "STRUCT"
+   *             }
+   *         },
+   *         {
+   *             "ruleTargetType": "Table",
+   *             "ruleName": "ColumnMapping_Table_nP4hJPX1wh2W3fpo",
+   *             "ruleActionType": "ColumnMapping",
+   *             "ruleExpression": {
+   *                 "columnMapping": [
+   *                     {
+   *                         "sourceColName": "id",
+   *                         "dstColName": "id"
+   *                     },
+   *                     {
+   *                         "sourceColName": "decimal",
+   *                         "dstColName": "decimal"
+   *                     }
+   *                 ]
+   *             }
+   *         }
+   *     ],
+   *     "migrationType": "FullAndRealtimeIncremental",
+   *     "destinationDataSourceSettings": [
+   *         {
+   *             "dataSourceProperties": {
+   * 
+   *             },
+   *             "dataSourceName": "autotest_hologres"
+   *         }
+   *     ],
+   *     "sourceDataSourceType": "Hologres"
+   * }
+   */
+  fileSpec?: string;
+  /**
+   * @remarks
    * The ID of the task.
    * 
    * @example
@@ -872,13 +1061,13 @@ export class GetDIJobResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
    * The status of the task.
-   * Synchronization status. Valid values:
-   * - Finished: The task is completed successfully.
-   * - Failed: The task failed.
-   * - Running: The task is running.
-   * - Initialized: The task is initialized but not started.
-   * - Stopping: The task is being stopped.
-   * - Stop: The task is stopped.
+   * Valid values:
+   * - Finished: the task ran successfully and has finished.
+   * - Failed: the task failed to run.
+   * - Running: the task is running.
+   * - Initialized: the task is initialized but not started.
+   * - Stopping: the task is being stopped.
+   * - Stop: the task is stopped.
    * 
    * @example
    * Running
@@ -888,11 +1077,11 @@ export class GetDIJobResponseBodyPagingInfo extends $dara.Model {
    * @remarks
    * The task type. Valid values:
    * 
-   * - DatabaseRealtimeMigration: real-time synchronization for the entire database. Synchronizes multiple tables from multiple source databases in streaming mode. Supports full data only, incremental data only, or both full and incremental data.
+   * - DatabaseRealtimeMigration: performs stream synchronization for multiple tables in multiple source databases. Supports full synchronization only, incremental synchronization only, or full and incremental synchronization.
    * 
-   * - DatabaseOfflineMigration: batch synchronization for the entire database. Synchronizes multiple tables from multiple source databases in batch mode. Supports full data only, incremental data only, or both full and incremental data.
+   * - DatabaseOfflineMigration: performs batch synchronization for multiple tables in multiple source databases. Supports full synchronization only, incremental synchronization only, or full and incremental synchronization.
    * 
-   * - SingleTableRealtimeMigration: real-time synchronization for a single table. Synchronizes a single source table in streaming mode.
+   * - SingleTableRealtimeMigration: performs stream synchronization for a single source table.
    * 
    * @example
    * DatabaseRealtimeMigration
@@ -901,11 +1090,11 @@ export class GetDIJobResponseBodyPagingInfo extends $dara.Model {
   /**
    * @remarks
    * The synchronization type. Valid values:
-   * - FullAndRealtimeIncremental: full and real-time incremental data synchronization (real-time synchronization for the entire database).
-   * - RealtimeIncremental: real-time incremental data synchronization (real-time synchronization for a single table).
-   * - Full: full data synchronization (batch synchronization for the entire database).
-   * - OfflineIncremental: batch incremental data synchronization (batch synchronization for the entire database).
-   * - FullAndOfflineIncremental: full and batch incremental data synchronization (batch synchronization for the entire database).
+   * - FullAndRealtimeIncremental: full and real-time incremental synchronization (real-time synchronization for the entire database).
+   * - RealtimeIncremental: real-time incremental synchronization (real-time synchronization for a single table).
+   * - Full: full synchronization (offline synchronization for the entire database).
+   * - OfflineIncremental: offline incremental synchronization (offline synchronization for the entire database).
+   * - FullAndOfflineIncremental: full and offline incremental synchronization (offline synchronization for the entire database).
    * 
    * @example
    * FullAndRealtimeIncremental
@@ -1004,6 +1193,7 @@ export class GetDIJobResponseBodyPagingInfo extends $dara.Model {
       description: 'Description',
       destinationDataSourceSettings: 'DestinationDataSourceSettings',
       destinationDataSourceType: 'DestinationDataSourceType',
+      fileSpec: 'FileSpec',
       id: 'Id',
       jobName: 'JobName',
       jobSettings: 'JobSettings',
@@ -1026,6 +1216,7 @@ export class GetDIJobResponseBodyPagingInfo extends $dara.Model {
       description: 'string',
       destinationDataSourceSettings: { 'type': 'array', 'itemType': GetDIJobResponseBodyPagingInfoDestinationDataSourceSettings },
       destinationDataSourceType: 'string',
+      fileSpec: 'string',
       id: 'number',
       jobName: 'string',
       jobSettings: GetDIJobResponseBodyPagingInfoJobSettings,

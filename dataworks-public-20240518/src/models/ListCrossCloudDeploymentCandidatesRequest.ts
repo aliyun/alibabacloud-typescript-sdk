@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCrossCloudDeploymentCandidatesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cross-cloud deployment environment.
+   * The cross-cloud deployment environment ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListCrossCloudDeploymentCandidatesRequest extends $dara.Model {
   deploymentEnvironmentId?: number;
   /**
    * @remarks
-   * The page number. Pages start from 1.
+   * The page number, starting from 1.
    * 
    * @example
    * 1
@@ -31,7 +31,7 @@ export class ListCrossCloudDeploymentCandidatesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the source workspace.
+   * The source workspace ID.
    * 
    * This parameter is required.
    * 

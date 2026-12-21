@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentSessionConfigShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The request ID of the caller.
+   * The ID of the caller request.
    * 
    * @example
    * session-config-001

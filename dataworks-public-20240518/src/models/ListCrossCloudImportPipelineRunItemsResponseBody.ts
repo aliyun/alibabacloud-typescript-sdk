@@ -95,7 +95,7 @@ export class ListCrossCloudImportPipelineRunItemsResponseBodyDataPipelineRunItem
 export class ListCrossCloudImportPipelineRunItemsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The page number. Pages start from 1.
+   * The page number, starting at 1.
    * 
    * @example
    * 1

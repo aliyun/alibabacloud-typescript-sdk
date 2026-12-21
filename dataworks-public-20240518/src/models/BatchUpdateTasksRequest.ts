@@ -35,7 +35,7 @@ export class BatchUpdateTasksRequestTasksDataSource extends $dara.Model {
 export class BatchUpdateTasksRequestTasksRuntimeResource extends $dara.Model {
   /**
    * @remarks
-   * The CU consumption configured for node execution.
+   * The compute unit (CU) consumption configured for task execution.
    * 
    * @example
    * 0.25
@@ -43,7 +43,7 @@ export class BatchUpdateTasksRequestTasksRuntimeResource extends $dara.Model {
   cu?: string;
   /**
    * @remarks
-   * The ID of the image configured for node execution.
+   * The ID of the image configured for task execution.
    * 
    * @example
    * i-xxxxxx
@@ -51,7 +51,7 @@ export class BatchUpdateTasksRequestTasksRuntimeResource extends $dara.Model {
   image?: string;
   /**
    * @remarks
-   * The identifier of the scheduling resource group configured for node execution.
+   * The identifier of the scheduling resource group configured for task execution.
    * 
    * @example
    * S_res_group_524258031846018_1684XXXXXXXXX
@@ -127,7 +127,7 @@ export class BatchUpdateTasksRequestTasksTags extends $dara.Model {
 export class BatchUpdateTasksRequestTasksTrigger extends $dara.Model {
   /**
    * @remarks
-   * The cron expression. This parameter takes effect only when Type is set to Scheduler.
+   * The cron expression. This parameter takes effect when Type is set to Scheduler.
    * 
    * @example
    * 00 00 00 * * ?
@@ -135,7 +135,7 @@ export class BatchUpdateTasksRequestTasksTrigger extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
+   * The time when the periodic trigger expires. This parameter takes effect when `Type` is set to `Scheduler`. The format is `yyyy-mm-dd hh:mm:ss`.
    * 
    * @example
    * 9999-01-01 00:00:00
@@ -143,10 +143,10 @@ export class BatchUpdateTasksRequestTasksTrigger extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The execution mode when triggered. This parameter takes effect only when type is set to Scheduler. Valid values:
-   * - Pause: Pauses the task.
-   * - Skip: Performs a dry run.
-   * - Normal: Runs the task normally.
+   * The execution mode when the task is triggered. This parameter takes effect when `Type` is set to `Scheduler`. Valid values:
+   * - `Pause`: Pauses execution.
+   * - `Skip`: Runs in dry-run mode.
+   * - `Normal`: Runs normally.
    * 
    * @example
    * Normal
@@ -154,7 +154,7 @@ export class BatchUpdateTasksRequestTasksTrigger extends $dara.Model {
   recurrence?: string;
   /**
    * @remarks
-   * The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
+   * The effective time of the periodic trigger. This parameter takes effect when Type is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
    * 
    * @example
    * 1970-01-01 00:00:00
@@ -163,8 +163,8 @@ export class BatchUpdateTasksRequestTasksTrigger extends $dara.Model {
   /**
    * @remarks
    * The trigger type. Valid values:
-   * - `Scheduler`: triggered by a scheduling cycle
-   * - `Manual`: triggered manually
+   * - `Scheduler`: Triggered on a recurring schedule.
+   * - `Manual`: Triggered manually.
    * 
    * @example
    * Scheduler
@@ -215,10 +215,9 @@ export class BatchUpdateTasksRequestTasks extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The workspace environment. Valid values:
-   * 
-   * - `Prod`: production
-   * - `Dev`: development
+   * The project environment. Valid values:
+   * - `Prod`: Production.
+   * - `Dev`: Development.
    * 
    * @example
    * Prod
@@ -226,7 +225,7 @@ export class BatchUpdateTasksRequestTasks extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The ID of the node to update. You can obtain the ID from the `PagingInfo.Tasks[].Id` parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
+   * The ID of the task to update. You can obtain it from the `PagingInfo.Tasks[].Id` field in the response to the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
    * 
    * This parameter is required.
    * 
@@ -244,7 +243,7 @@ export class BatchUpdateTasksRequestTasks extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The account ID of the node owner.
+   * The account ID of the task owner.
    * 
    * @example
    * 1000
@@ -260,10 +259,10 @@ export class BatchUpdateTasksRequestTasks extends $dara.Model {
   rerunInterval?: number;
   /**
    * @remarks
-   * The configuration that specifies whether a node can be rerun. Valid values:
-   * - AllDenied: The node cannot be rerun regardless of success or failure.
-   * - FailureAllowed: The node can be rerun only if it fails.
-   * - AllAllowed: The node can be rerun regardless of success or failure.
+   * The rerun policy for the task. Valid values:
+   * - `AllDenied`: Reruns are disabled for failed and successful tasks.
+   * - `FailureAllowed`: Reruns are allowed only for failed tasks.
+   * - `AllAllowed`: Reruns are allowed for both failed and successful tasks.
    * 
    * @example
    * AllAllowed
@@ -271,7 +270,7 @@ export class BatchUpdateTasksRequestTasks extends $dara.Model {
   rerunMode?: string;
   /**
    * @remarks
-   * The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
+   * The number of retries. This parameter takes effect when the task is configured to allow reruns.
    * 
    * @example
    * 3
@@ -284,12 +283,12 @@ export class BatchUpdateTasksRequestTasks extends $dara.Model {
   runtimeResource?: BatchUpdateTasksRequestTasksRuntimeResource;
   /**
    * @remarks
-   * The list of node tags.
+   * The list of task tags.
    */
   tags?: BatchUpdateTasksRequestTasksTags[];
   /**
    * @remarks
-   * The timeout period for node execution, in seconds. The scheduling system uses this configuration in whole hours. The specified number of seconds is rounded down to the nearest hour.
+   * The task execution timeout in seconds. The scheduling system rounds the specified duration down to a whole number of hours.
    * 
    * @example
    * 3600
@@ -297,7 +296,7 @@ export class BatchUpdateTasksRequestTasks extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The trigger mode of the node.
+   * The task trigger method.
    */
   trigger?: BatchUpdateTasksRequestTasksTrigger;
   static names(): { [key: string]: string } {
@@ -368,7 +367,7 @@ export class BatchUpdateTasksRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.
+   * The list of tasks to update. You can specify up to 50 items at a time. For each item, specify the task ID and the fields to update.
    */
   tasks?: BatchUpdateTasksRequestTasks[];
   static names(): { [key: string]: string } {

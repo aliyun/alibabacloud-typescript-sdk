@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAlertRulesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters by alert rule name. Partial name matching is supported.
+   * Filters alert rules by name. Partial name matching is supported.
    * 
    * @example
    * error_rule
@@ -21,7 +21,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The page number. Minimum value: 1.
+   * The page number. The minimum value is 1.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: 100.
+   * The number of entries per page. The maximum value is 100.
    * 
    * This parameter is required.
    * 
@@ -49,7 +49,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   receiver?: string;
   /**
    * @remarks
-   * The IDs of the scheduling tasks.
+   * The list of scheduling task IDs.
    */
   taskIdsShrink?: string;
   /**

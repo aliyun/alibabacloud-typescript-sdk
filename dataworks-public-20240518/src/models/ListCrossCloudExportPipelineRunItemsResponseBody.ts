@@ -13,7 +13,7 @@ export class ListCrossCloudExportPipelineRunItemsResponseBodyDataPipelineRunItem
   changeType?: string;
   /**
    * @remarks
-   * The error code returned when the operation fails.
+   * The error code returned when a failure occurs.
    * 
    * @example
    * DeploymentFailed
@@ -21,7 +21,7 @@ export class ListCrossCloudExportPipelineRunItemsResponseBodyDataPipelineRunItem
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned when the operation fails.
+   * The error message returned when a failure occurs.
    * 
    * @example
    * Deployment failed
@@ -53,7 +53,7 @@ export class ListCrossCloudExportPipelineRunItemsResponseBodyDataPipelineRunItem
   objectType?: string;
   /**
    * @remarks
-   * The source publish version read for the current packaging. This parameter can be empty for offline items.
+   * The source release version read when the package was created. This field can be empty for offline items.
    * 
    * @example
    * 7
@@ -105,7 +105,7 @@ export class ListCrossCloudExportPipelineRunItemsResponseBodyDataPipelineRunItem
 export class ListCrossCloudExportPipelineRunItemsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The page number. Pages start from 1.
+   * The page number, starting from 1.
    * 
    * @example
    * 1
@@ -121,12 +121,12 @@ export class ListCrossCloudExportPipelineRunItemsResponseBodyData extends $dara.
   pageSize?: number;
   /**
    * @remarks
-   * The deployment items that are actually packaged from the source.
+   * The release items that were packaged at the source.
    */
   pipelineRunItems?: ListCrossCloudExportPipelineRunItemsResponseBodyDataPipelineRunItems[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * req-cross-cloud
@@ -134,7 +134,7 @@ export class ListCrossCloudExportPipelineRunItemsResponseBodyData extends $dara.
   requestId?: string;
   /**
    * @remarks
-   * The total number of records that meet the conditions.
+   * The total number of matching records.
    * 
    * @example
    * 1
@@ -180,7 +180,7 @@ export class ListCrossCloudExportPipelineRunItemsResponseBody extends $dara.Mode
   data?: ListCrossCloudExportPipelineRunItemsResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * req-cross-cloud

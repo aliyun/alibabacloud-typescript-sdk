@@ -13,7 +13,7 @@ export class BatchUpdateTasksShrinkRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.
+   * The list of tasks to update. You can specify up to 50 items at a time. For each item, specify the task ID and the fields to update.
    */
   tasksShrink?: string;
   static names(): { [key: string]: string } {

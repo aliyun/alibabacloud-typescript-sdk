@@ -37,7 +37,7 @@ export class GetAgentSessionConfigRequestParams extends $dara.Model {
 export class GetAgentSessionConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The request ID of the caller.
+   * The ID of the caller request.
    * 
    * @example
    * session-config-001

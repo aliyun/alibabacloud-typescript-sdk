@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions extends $dara.Model {
   /**
    * @remarks
-   * The display name. This field is used only for display purposes. If no name is provided at runtime, the candidate value is used.
+   * Used only for display. If no name is provided at runtime, the candidate value is used.
    * 
    * @example
    * Plan
@@ -13,7 +13,7 @@ export class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions
   name?: string;
   /**
    * @remarks
-   * The candidate value. Pass this value to the corresponding Mode or ReasoningEffort field during configuration.
+   * Pass this value to the corresponding Mode or ReasoningEffort field when setting the configuration.
    * 
    * @example
    * plan
@@ -45,7 +45,7 @@ export class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions
 export class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions extends $dara.Model {
   /**
    * @remarks
-   * The UI category. mode indicates the execution mode, and thought_level indicates the reasoning effort. This field is used only for display grouping.
+   * The value mode indicates the execution mode, and thought_level indicates the reasoning effort. This field is used only for display grouping.
    * 
    * @example
    * mode
@@ -53,7 +53,7 @@ export class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions
   category?: string;
   /**
    * @remarks
-   * The current selected value. This value is consistent with the corresponding effective field in the same response.
+   * Matches the corresponding active setting in the same response.
    * 
    * @example
    * plan
@@ -61,7 +61,7 @@ export class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions
   currentValue?: string;
   /**
    * @remarks
-   * The configuration ID. mode corresponds to Mode, and reasoningEffort corresponds to ReasoningEffort. Unrecognized IDs are ignored.
+   * The value mode corresponds to Mode, and reasoningEffort corresponds to ReasoningEffort. Unrecognized IDs are ignored.
    * 
    * @example
    * mode
@@ -69,12 +69,12 @@ export class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions
   id?: string;
   /**
    * @remarks
-   * The candidate options for the current session. The options are returned in the runtime order and are still verified by the server during actual configuration.
+   * Returned in the runtime order. The actual settings are still verified by the server.
    */
   options?: SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions[];
   /**
    * @remarks
-   * The configuration type. A value of select indicates single selection from candidate values.
+   * The value select indicates single selection from candidate values.
    * 
    * @example
    * select
@@ -115,12 +115,12 @@ export class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions
 export class SetAgentSessionConfigResponseBodyJsonRpcResponseResult extends $dara.Model {
   /**
    * @remarks
-   * The modes and reasoning effort levels reported by the current runtime and supported by the operation. These options vary with the model. If no complete candidates are available, the corresponding items are omitted. If all items are missing, this field is omitted. Refresh the options based on the latest response each time. To query model candidates, call ListAgentModels.
+   * The modes and reasoning efforts reported by the current runtime and supported by the operation. These options vary with the model. If no complete candidates are available, the corresponding items are omitted. If all items are missing, this field is omitted. Refresh this field based on the latest response each time. To query model candidates, call ListAgentModels.
    */
   configOptions?: SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions[];
   /**
    * @remarks
-   * The current execution mode. This field is omitted if the value is not provided at runtime.
+   * Omitted if the value is not provided at runtime.
    * 
    * @example
    * plan
@@ -128,7 +128,7 @@ export class SetAgentSessionConfigResponseBodyJsonRpcResponseResult extends $dar
   mode?: string;
   /**
    * @remarks
-   * The ID of the effective model. This value corresponds to the ModelId returned by ListAgentModels. When specifying a model in InitialConfigOptions, set the Model field to this value.
+   * The model ID corresponding to the ModelId returned by ListAgentModels. When specifying a model in InitialConfigOptions, set the Model field to this value.
    * 
    * @example
    * qwen3.8-max
@@ -136,7 +136,7 @@ export class SetAgentSessionConfigResponseBodyJsonRpcResponseResult extends $dar
   modelId?: string;
   /**
    * @remarks
-   * The effective reasoning effort. This field is omitted if the value is not provided at runtime. After a model switch, the actual value returned in this response prevails.
+   * Omitted if the value is not provided at runtime. After a model switch, the actual value returned in this response prevails.
    * 
    * @example
    * medium
@@ -191,12 +191,12 @@ export class SetAgentSessionConfigResponseBodyJsonRpcResponse extends $dara.Mode
   jsonrpc?: string;
   /**
    * @remarks
-   * The current session configuration.
+   * The current configuration of the session.
    */
   result?: SetAgentSessionConfigResponseBodyJsonRpcResponseResult;
   /**
    * @remarks
-   * The UNIX timestamp. Unit: milliseconds.
+   * The Unix timestamp in milliseconds.
    * 
    * @example
    * 1789549200000

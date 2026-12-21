@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCrossCloudImportPipelineRunRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the import pipeline run in the destination workspace.
+   * The ID of the import process in the destination workspace.
    * 
    * This parameter is required.
    * 

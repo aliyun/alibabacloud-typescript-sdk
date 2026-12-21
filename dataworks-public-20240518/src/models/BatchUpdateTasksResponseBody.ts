@@ -14,7 +14,7 @@ export class BatchUpdateTasksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The batch update results keyed by node ID. The `Success` field in each item indicates whether the node was updated successfully. If the update fails, check the `Message` field.
+   * The batch update results, keyed by task ID. The `Success` field in each item indicates whether the task was updated successfully. If the update fails, check the `Message` field for details.
    * 
    * @example
    * {"10001": {"Success": false, "Message": "The task does not exist."}}

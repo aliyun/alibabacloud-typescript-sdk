@@ -15,7 +15,7 @@ export class ListCrossCloudImportPipelineRunItemsRequest extends $dara.Model {
   importPipelineRunId?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1.
+   * The page number, starting at 1.
    * 
    * @example
    * 1
