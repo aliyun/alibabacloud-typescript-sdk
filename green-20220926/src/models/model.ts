@@ -93,6 +93,7 @@ export { ListAppConfigHistoryResponseBodyHistory } from './ListAppConfigHistoryR
 export { ListAppConfigHistoryResponseBodyPublish } from './ListAppConfigHistoryResponseBody';
 export { ListAppConfigsResponseBodyData } from './ListAppConfigsResponseBody';
 export { ListCallbackResponseBodyData } from './ListCallbackResponseBody';
+export { ListGuardAccessResponseBodyData } from './ListGuardAccessResponseBody';
 export { ListImageLibResponseBodyLibList } from './ListImageLibResponseBody';
 export { ListImagesFromLibResponseBodyItems } from './ListImagesFromLibResponseBody';
 export { ListKeywordLibsResponseBodyData } from './ListKeywordLibsResponseBody';
@@ -395,6 +396,9 @@ export { ListAppConfigsResponse } from './ListAppConfigsResponse';
 export { ListCallbackRequest } from './ListCallbackRequest';
 export { ListCallbackResponseBody } from './ListCallbackResponseBody';
 export { ListCallbackResponse } from './ListCallbackResponse';
+export { ListGuardAccessRequest } from './ListGuardAccessRequest';
+export { ListGuardAccessResponseBody } from './ListGuardAccessResponseBody';
+export { ListGuardAccessResponse } from './ListGuardAccessResponse';
 export { ListImageLibRequest } from './ListImageLibRequest';
 export { ListImageLibResponseBody } from './ListImageLibResponseBody';
 export { ListImageLibResponse } from './ListImageLibResponse';

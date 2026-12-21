@@ -5187,6 +5187,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries a list of provisioning configurations without returning the config details.
+   * 
+   * @param request - ListGuardAccessRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListGuardAccessResponse
+   */
+  async listGuardAccessWithOptions(request: $_model.ListGuardAccessRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListGuardAccessResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.channel)) {
+      query["Channel"] = request.channel;
+    }
+
+    if (!$dara.isNull(request.protocol)) {
+      query["Protocol"] = request.protocol;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListGuardAccess",
+      version: "2022-09-26",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListGuardAccessResponse>(await this.callApi(params, req, runtime), new $_model.ListGuardAccessResponse({}));
+  }
+
+  /**
+   * Queries a list of provisioning configurations without returning the config details.
+   * 
+   * @param request - ListGuardAccessRequest
+   * @returns ListGuardAccessResponse
+   */
+  async listGuardAccess(request: $_model.ListGuardAccessRequest): Promise<$_model.ListGuardAccessResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listGuardAccessWithOptions(request, runtime);
+  }
+
+  /**
    * Queries a list of image libraries.
    * 
    * @param request - ListImageLibRequest
