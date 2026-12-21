@@ -13,7 +13,7 @@ export class CreateRevisionsRequestRevisionList extends $dara.Model {
   columnName?: string;
   /**
    * @remarks
-   * The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection result.
+   * The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection results.
    * 
    * @example
    * 1
@@ -24,7 +24,7 @@ export class CreateRevisionsRequestRevisionList extends $dara.Model {
    * The name of the database.
    * 
    * @example
-   * Sample name
+   * SampleName
    */
   dataSourceName?: string;
   /**
@@ -37,7 +37,7 @@ export class CreateRevisionsRequestRevisionList extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The product code.
+   * The product name.
    * 
    * @example
    * RDS
@@ -61,7 +61,7 @@ export class CreateRevisionsRequestRevisionList extends $dara.Model {
   revisionRiskLevelId?: number;
   /**
    * @remarks
-   * The ID of the detection rule used after correction.
+   * The ID of the detection rule to be used after correction.
    * 
    * @example
    * 1
@@ -77,7 +77,7 @@ export class CreateRevisionsRequestRevisionList extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The ID of the task that generated the detection result to be corrected.
+   * The ID of the task that generated the detection results to be corrected.
    * 
    * @example
    * 1
@@ -145,7 +145,7 @@ export class CreateRevisionsRequest extends $dara.Model {
   isSyncReadOnlyResult?: boolean;
   /**
    * @remarks
-   * The list of detection results to be corrected. Each item corresponds to a column to be corrected. No correction records are created if the list is empty.
+   * The list of detection results to be corrected. Each item corresponds to a column to be corrected. If the list is empty, no correction records are created.
    */
   revisionList?: CreateRevisionsRequestRevisionList[];
   static names(): { [key: string]: string } {

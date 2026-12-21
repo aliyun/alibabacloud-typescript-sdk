@@ -5,9 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAuditRuleRequest extends $dara.Model {
   /**
    * @remarks
+   * The aggregation configuration of the custom audit rule, which is a JSON character string.
+   * 
+   * @example
+   * {"field":"count","function":"SUM","period":"HOUR","operator":">","value":100}
+   */
+  aggConfig?: string;
+  /**
+   * @remarks
    * The type of the content in the sensitive data detection rule. Valid values:
-   * - **0**: Keyword.
-   * - **2**: Regular expression.
+   * - **0**: keyword
+   * - **2**: regular expression
    * 
    * @example
    * 2
@@ -15,7 +23,7 @@ export class CreateAuditRuleRequest extends $dara.Model {
   category?: number;
   /**
    * @remarks
-   * The content of the sensitive data detection rule. Regular expressions or keywords are supported to match fields or text of sensitive data.
+   * The content of the sensitive data detection rule. Regular expressions or keywords are supported and used to match fields or text of sensitive data.
    * 
    * This parameter is required.
    * 
@@ -26,12 +34,11 @@ export class CreateAuditRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The content type. Valid values:
-   * 
-   * - **1**: SQL injection exploitation attempt.
-   * - **2**: SQL injection bypass attempt.
-   * - **3**: Stored procedure abuse.
-   * - **4**: Buffer overflow.
-   * - **5**: Error-based SQL injection.
+   * - **1**: SQL injection exploitation attempt
+   * - **2**: SQL injection bypass attempt
+   * - **3**: stored procedure abuse
+   * - **4**: buffer overflow
+   * - **5**: error-based SQL injection
    * 
    * @example
    * 1
@@ -42,14 +49,14 @@ export class CreateAuditRuleRequest extends $dara.Model {
    * The description of the rule.
    * 
    * @example
-   * Multiple access attempts to unauthorized resources: The current threshold is set to 10 times
+   * Multiple access attempts to unauthorized resources: the current threshold is set to 10
    */
   description?: string;
   /**
    * @remarks
    * The language of the data asset. Valid values:
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -58,8 +65,8 @@ export class CreateAuditRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The match type. Valid values:
-   * - **1**: Rule match.
-   * - **2**: Dictionary match.
+   * - **1**: rule match
+   * - **2**: dictionary match
    * 
    * @example
    * 1
@@ -67,7 +74,7 @@ export class CreateAuditRuleRequest extends $dara.Model {
   matchType?: number;
   /**
    * @remarks
-   * The IDs of the models corresponding to the sensitive data audit.
+   * The IDs of the models for sensitive data auditing.
    * 
    * @example
    * 1452
@@ -85,7 +92,7 @@ export class CreateAuditRuleRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The name of the product to which the column data in the data asset table belongs. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**.
+   * The name of the product to which the column data in the data asset table belongs. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**
    * 
    * @example
    * MaxCompute
@@ -107,12 +114,12 @@ export class CreateAuditRuleRequest extends $dara.Model {
   productId?: number;
   /**
    * @remarks
-   * The ID of the sensitivity level for the sensitive data detection rule. Valid values:
-   * - **1**: N/A: No sensitive data is detected.
-   * - **2**: S1: Level 1 sensitive data.
-   * - **3**: S2: Level 2 sensitive data.
-   * - **4**: S3: Level 3 sensitive data.
-   * - **5**: S4: Level 4 sensitive data.
+   * The sensitivity level ID of the sensitive data detection rule. Valid values:
+   * - **1**: N/A: no sensitive data detected
+   * - **2**: S1: level 1 sensitive data
+   * - **3**: S2: level 2 sensitive data
+   * - **4**: S3: level 3 sensitive data
+   * - **5**: S4: level 4 sensitive data
    * 
    * @example
    * 2
@@ -121,10 +128,10 @@ export class CreateAuditRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The feature type of the rule. Valid values:
-   * - **1**: Data detection rule.
-   * - **2**: Audit policy.
-   * - **3**: Outlier detection rule.
-   * - **99**: Custom rule.
+   * - **1**: data detection rule.
+   * - **2**: audit rule.
+   * - **3**: outlier detection rule.
+   * - **99**: custom rule.
    * 
    * @example
    * 1
@@ -132,7 +139,7 @@ export class CreateAuditRuleRequest extends $dara.Model {
   ruleType?: number;
   /**
    * @remarks
-   * **[Deprecated]**
+   * **[Deprecated]** This parameter is deprecated.
    * 
    * @example
    * 106.11.XX.XX
@@ -149,8 +156,8 @@ export class CreateAuditRuleRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable or disable the detection feature of the sensitive data detection rule. Valid values:
-   * - **0**: Disabled.  
-   * - **1**: Enabled.
+   * - **0**: disabled  
+   * - **1**: enabled
    * 
    * @example
    * 1
@@ -159,9 +166,9 @@ export class CreateAuditRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The type of assets supported by the rule. Valid values:
-   * - **0**: All assets.
-   * - **1**: Structured assets.
-   * - **2**: Unstructured assets.
+   * - **0**: all assets
+   * - **1**: structured assets
+   * - **2**: unstructured assets
    * 
    * @example
    * 1
@@ -169,7 +176,7 @@ export class CreateAuditRuleRequest extends $dara.Model {
   supportForm?: number;
   /**
    * @remarks
-   * The code of the target product. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**.
+   * The code of the target product. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**
    * 
    * @example
    * MaxCompute
@@ -177,7 +184,7 @@ export class CreateAuditRuleRequest extends $dara.Model {
   target?: string;
   /**
    * @remarks
-   * The IDs of the templates corresponding to the sensitive data audit.
+   * The IDs of the templates for sensitive data auditing.
    * 
    * @example
    * 1
@@ -186,9 +193,9 @@ export class CreateAuditRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The risk level. Valid values:
-   * - **1**: Low-risk.
-   * - **2**: Medium-risk.
-   * - **3**: High-risk.
+   * - **1**: low risk
+   * - **2**: medium risk
+   * - **3**: high risk
    * 
    * @example
    * 2
@@ -196,6 +203,7 @@ export class CreateAuditRuleRequest extends $dara.Model {
   warnLevel?: number;
   static names(): { [key: string]: string } {
     return {
+      aggConfig: 'AggConfig',
       category: 'Category',
       content: 'Content',
       contentCategory: 'ContentCategory',
@@ -220,6 +228,7 @@ export class CreateAuditRuleRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      aggConfig: 'string',
       category: 'number',
       content: 'string',
       contentCategory: 'number',

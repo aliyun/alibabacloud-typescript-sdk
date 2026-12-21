@@ -13,7 +13,7 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
   columnName?: string;
   /**
    * @remarks
-   * The page number of the current query. Pages start from 1.
+   * The current page number. Pages start from 1.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
   engineType?: string;
   /**
    * @remarks
-   * The database instance identity. You can obtain the value from the Items[].InstanceId parameter in the response of the ListDataMaskingInstances operation.
+   * The database instance identity. You can obtain the identity from the Items[].InstanceId parameter in the response of the ListDataMaskingInstances operation.
    * 
    * @example
    * rm-2ze1abcdefgh****
@@ -55,9 +55,17 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
+   * The member accounts.
+   * 
+   * @example
+   * 12345678
+   */
+  managedAccount?: number;
+  /**
+   * @remarks
    * The column encryption status filter. Valid values:
    * - NotEncrypted: Unencrypted.
-   * - Success: Encrypted successfully.
+   * - Success: Encryption succeeded.
    * - Failed: Encryption failed.
    * 
    * @example
@@ -82,7 +90,7 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The code of the cloud service. Column encryption supports RDS, PolarDB, and PolarDB-X 2.0. If this parameter is specified together with ProductId, the values must correspond to each other.
+   * The code of the cloud service. Column encryption supports RDS, POLARDB, and PolarDBX2. If ProductId is also specified, the two parameters must match.
    * 
    * @example
    * RDS
@@ -92,9 +100,9 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
    * @remarks
    * The ID of the cloud service type. Valid values:
    * - 5: RDS.
-   * - 8: PolarDB.
-   * - 27: PolarDB-X 2.0.
-   * If this parameter is specified together with ProductCode, the values must correspond to each other.
+   * - 8: POLARDB.
+   * - 27: PolarDBX2.
+   * If ProductCode is also specified, the two parameters must match.
    * 
    * @example
    * 5
@@ -102,7 +110,7 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
   productId?: number;
   /**
    * @remarks
-   * The list of cloud service type IDs. Separate multiple values with commas (,). In column encryption scenarios, the valid values are 5 (RDS), 8 (PolarDB), and 27 (PolarDB-X 2.0).
+   * The list of cloud service type IDs. Separate multiple values with commas (,). In column encryption scenarios, the valid values are 5 (RDS), 8 (POLARDB), and 27 (PolarDBX2).
    * 
    * @example
    * 5
@@ -110,7 +118,7 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
   productIds?: string;
   /**
    * @remarks
-   * The ID of the sensitivity level. You can obtain the value from the response list of the ListRiskLevels operation.
+   * The ID of the sensitivity level. You can obtain the ID from the response list of the ListRiskLevels operation.
    * 
    * @example
    * 1
@@ -118,7 +126,7 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
   riskLevelId?: number;
   /**
    * @remarks
-   * The list of sensitivity level IDs. Separate multiple values with commas (,). Select the values from the response of the ListRiskLevels operation corresponding to the same TemplateId.
+   * The list of sensitivity level IDs. Separate multiple values with commas (,). Select the values from the response of the ListRiskLevels operation that corresponds to the same TemplateId.
    * 
    * @example
    * 1,2
@@ -134,7 +142,7 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The ID of the data classification template. You can obtain the value from the Items[].Id parameter in the response of the ListTemplates operation. The value must be consistent with the selected sensitivity level and identification model.
+   * The ID of the data classification template. You can obtain the ID from the Items[].Id parameter in the response of the ListTemplates operation. The ID must be consistent with the selected sensitivity level and identification model.
    * 
    * @example
    * 1
@@ -142,7 +150,7 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
   templateId?: number;
   /**
    * @remarks
-   * The list of identification model IDs. Separate multiple values with commas (,). Select the values from the response of the ListIdentifyModels operation corresponding to the same TemplateId.
+   * The list of identification model IDs. Separate multiple values with commas (,). Select the values from the response of the ListIdentifyModels operation that corresponds to the same TemplateId.
    * 
    * @example
    * 1001,1002
@@ -156,6 +164,7 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
       engineType: 'EngineType',
       instanceId: 'InstanceId',
       lang: 'Lang',
+      managedAccount: 'ManagedAccount',
       maskingStatus: 'MaskingStatus',
       modelTagId: 'ModelTagId',
       pageSize: 'PageSize',
@@ -178,6 +187,7 @@ export class ListDataMaskingInstancesRequest extends $dara.Model {
       engineType: 'string',
       instanceId: 'string',
       lang: 'string',
+      managedAccount: 'number',
       maskingStatus: 'string',
       modelTagId: 'string',
       pageSize: 'number',

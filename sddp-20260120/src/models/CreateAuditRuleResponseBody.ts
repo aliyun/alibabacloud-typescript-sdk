@@ -13,7 +13,7 @@ export class CreateAuditRuleResponseBody extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The request ID. You can use this ID to locate and troubleshoot request issues.
+   * The request ID, which is used to locate and troubleshoot request issues.
    * 
    * @example
    * 769FB3C1-F4C9-4******

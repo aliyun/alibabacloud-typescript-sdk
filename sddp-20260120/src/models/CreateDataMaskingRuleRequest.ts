@@ -2,8 +2,6 @@
 import * as $dara from '@darabonba/typescript';
 
 
-/**
- */
 export class CreateDataMaskingRuleRequestSubRuleList extends $dara.Model {
   /**
    * @remarks

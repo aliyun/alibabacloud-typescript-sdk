@@ -1,3 +1,4 @@
+export { CreateDataAssetRequestDataAssetList } from './CreateDataAssetRequest';
 export { CreateDataMaskingRuleRequestSubRuleList } from './CreateDataMaskingRuleRequest';
 export { CreateDataMaskingRuleRequestUserList } from './CreateDataMaskingRuleRequest';
 export { CreateRevisionsRequestRevisionList } from './CreateRevisionsRequest';
@@ -31,6 +32,10 @@ export { CheckDataMaskingInstanceResponse } from './CheckDataMaskingInstanceResp
 export { CreateAuditRuleRequest } from './CreateAuditRuleRequest';
 export { CreateAuditRuleResponseBody } from './CreateAuditRuleResponseBody';
 export { CreateAuditRuleResponse } from './CreateAuditRuleResponse';
+export { CreateDataAssetRequest } from './CreateDataAssetRequest';
+export { CreateDataAssetShrinkRequest } from './CreateDataAssetShrinkRequest';
+export { CreateDataAssetResponseBody } from './CreateDataAssetResponseBody';
+export { CreateDataAssetResponse } from './CreateDataAssetResponse';
 export { CreateDataMaskingRuleRequest } from './CreateDataMaskingRuleRequest';
 export { CreateDataMaskingRuleShrinkRequest } from './CreateDataMaskingRuleShrinkRequest';
 export { CreateDataMaskingRuleResponseBody } from './CreateDataMaskingRuleResponseBody';

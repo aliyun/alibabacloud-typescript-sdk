@@ -21,7 +21,7 @@ export class ListDataMaskingInstancesResponseBodyItems extends $dara.Model {
   encryptionAlgorithm?: string;
   /**
    * @remarks
-   * The ID of the KMS key used by the instance. This parameter may not be returned in local key scenarios.
+   * The ID of the Key Management Service (KMS) key used by the instance. This parameter may not be returned in local key scenarios.
    * 
    * @example
    * 12345678-1234-1234-1234-12345678****
@@ -53,6 +53,14 @@ export class ListDataMaskingInstancesResponseBodyItems extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
+   * The member accounts.
+   * 
+   * @example
+   * 1234567890
+   */
+  memberAccount?: number;
+  /**
+   * @remarks
    * The code of the cloud service.
    * 
    * @example
@@ -61,7 +69,10 @@ export class ListDataMaskingInstancesResponseBodyItems extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * The ID of the cloud service type. Valid values: 5 (RDS), 8 (PolarDB), and 27 (PolarDB-X 2.0).
+   * The ID of the cloud service type. Valid values:
+   * - 5: RDS.
+   * - 8: POLARDB.
+   * - 27: PolarDBX2.
    * 
    * @example
    * 5
@@ -91,6 +102,7 @@ export class ListDataMaskingInstancesResponseBodyItems extends $dara.Model {
       engineType: 'EngineType',
       fullAccessAccountCount: 'FullAccessAccountCount',
       instanceId: 'InstanceId',
+      memberAccount: 'MemberAccount',
       productCode: 'ProductCode',
       productId: 'ProductId',
       regionId: 'RegionId',
@@ -106,6 +118,7 @@ export class ListDataMaskingInstancesResponseBodyItems extends $dara.Model {
       engineType: 'string',
       fullAccessAccountCount: 'number',
       instanceId: 'string',
+      memberAccount: 'number',
       productCode: 'string',
       productId: 'number',
       regionId: 'string',
@@ -133,12 +146,12 @@ export class ListDataMaskingInstancesResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The list of records returned in this query.
+   * The list of records returned in the current query.
    */
   items?: ListDataMaskingInstancesResponseBodyItems[];
   /**
    * @remarks
-   * The number of entries returned per page in this query.
+   * The number of entries returned per page in the current query.
    * 
    * @example
    * 20
@@ -146,7 +159,7 @@ export class ListDataMaskingInstancesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID. You can use the ID to locate this API call.
+   * The ID of the request. You can use the ID to locate the API call.
    * 
    * @example
    * 7C6D8E9F-1234-5678-ABCD-0123456789AB
