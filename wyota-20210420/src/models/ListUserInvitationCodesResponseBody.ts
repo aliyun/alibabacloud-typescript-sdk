@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ListUserInvitationCodesResponseBodyData extends $dara.Model {
   /**
    * @remarks
+   * 企业 AD 域名；便捷账号为空。
+   * 
+   * @example
+   * corp.example.com
+   */
+  adDomain?: string;
+  /**
+   * @remarks
    * The time when the binding of the code was completed, including the time zone offset. This field is empty if the binding is not completed.
    * 
    * @example
@@ -93,6 +101,14 @@ export class ListUserInvitationCodesResponseBodyData extends $dara.Model {
   userName?: string;
   /**
    * @remarks
+   * 账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。
+   * 
+   * @example
+   * AD
+   */
+  userType?: string;
+  /**
+   * @remarks
    * The UUID of the terminal that has occupied or redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check the Status field to determine whether the binding is completed.
    * 
    * @example
@@ -109,6 +125,7 @@ export class ListUserInvitationCodesResponseBodyData extends $dara.Model {
   validityMinutes?: number;
   static names(): { [key: string]: string } {
     return {
+      adDomain: 'AdDomain',
       bindTime: 'BindTime',
       endUserId: 'EndUserId',
       expireTime: 'ExpireTime',
@@ -120,6 +137,7 @@ export class ListUserInvitationCodesResponseBodyData extends $dara.Model {
       terminalGroupId: 'TerminalGroupId',
       terminalGroupName: 'TerminalGroupName',
       userName: 'UserName',
+      userType: 'UserType',
       uuid: 'Uuid',
       validityMinutes: 'ValidityMinutes',
     };
@@ -127,6 +145,7 @@ export class ListUserInvitationCodesResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      adDomain: 'string',
       bindTime: 'string',
       endUserId: 'string',
       expireTime: 'string',
@@ -138,6 +157,7 @@ export class ListUserInvitationCodesResponseBodyData extends $dara.Model {
       terminalGroupId: 'string',
       terminalGroupName: 'string',
       userName: 'string',
+      userType: 'string',
       uuid: 'string',
       validityMinutes: 'number',
     };

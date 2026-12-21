@@ -15,7 +15,7 @@ export class ModifyP2pDesktopEgressModeRequest extends $dara.Model {
   desktopId?: string;
   /**
    * @remarks
-   * The P2P single-desktop egress mode. Valid values: DIRECT (direct cloud egress) and BACKFLOW (user backflow).
+   * The egress mode for a single P2P desktop. Valid values: DIRECT (direct cloud egress) and BACKFLOW (user backflow).
    * 
    * This parameter is required.
    * 

@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ListUserInvitationCodesRequest extends $dara.Model {
   /**
    * @remarks
+   * 按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。
+   * 
+   * @example
+   * corp.example.com
+   */
+  adDomain?: string;
+  /**
+   * @remarks
    * The user logon name. Queries all matching records of the user by exact match of the logon name.
    * 
    * @example
@@ -67,8 +75,17 @@ export class ListUserInvitationCodesRequest extends $dara.Model {
    * Xiaoyun
    */
   userName?: string;
+  /**
+   * @remarks
+   * 按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。
+   * 
+   * @example
+   * AD
+   */
+  userType?: string;
   static names(): { [key: string]: string } {
     return {
+      adDomain: 'AdDomain',
       endUserId: 'EndUserId',
       invitationCode: 'InvitationCode',
       pageNumber: 'PageNumber',
@@ -77,11 +94,13 @@ export class ListUserInvitationCodesRequest extends $dara.Model {
       status: 'Status',
       terminalGroupId: 'TerminalGroupId',
       userName: 'UserName',
+      userType: 'UserType',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      adDomain: 'string',
       endUserId: 'string',
       invitationCode: 'string',
       pageNumber: 'number',
@@ -90,6 +109,7 @@ export class ListUserInvitationCodesRequest extends $dara.Model {
       status: 'string',
       terminalGroupId: 'string',
       userName: 'string',
+      userType: 'string',
     };
   }
 

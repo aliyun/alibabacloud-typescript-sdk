@@ -595,6 +595,10 @@ export default class Client extends OpenApi {
   async createUserInvitationCodeWithOptions(request: $_model.CreateUserInvitationCodeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateUserInvitationCodeResponse> {
     request.validate();
     let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.adDomain)) {
+      body["AdDomain"] = request.adDomain;
+    }
+
     if (!$dara.isNull(request.endUserId)) {
       body["EndUserId"] = request.endUserId;
     }
@@ -605,6 +609,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.terminalGroupId)) {
       body["TerminalGroupId"] = request.terminalGroupId;
+    }
+
+    if (!$dara.isNull(request.userType)) {
+      body["UserType"] = request.userType;
     }
 
     if (!$dara.isNull(request.validityMinutes)) {
@@ -1662,6 +1670,10 @@ export default class Client extends OpenApi {
   async listUserInvitationCodesWithOptions(request: $_model.ListUserInvitationCodesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListUserInvitationCodesResponse> {
     request.validate();
     let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.adDomain)) {
+      body["AdDomain"] = request.adDomain;
+    }
+
     if (!$dara.isNull(request.endUserId)) {
       body["EndUserId"] = request.endUserId;
     }
@@ -1692,6 +1704,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.userName)) {
       body["UserName"] = request.userName;
+    }
+
+    if (!$dara.isNull(request.userType)) {
+      body["UserType"] = request.userType;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -1784,7 +1800,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the P2P single-desktop egress mode.
+   * Modifies the egress mode of a single P2P desktop.
    * 
    * @param request - ModifyP2pDesktopEgressModeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1823,7 +1839,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the P2P single-desktop egress mode.
+   * Modifies the egress mode of a single P2P desktop.
    * 
    * @param request - ModifyP2pDesktopEgressModeRequest
    * @returns ModifyP2pDesktopEgressModeResponse
