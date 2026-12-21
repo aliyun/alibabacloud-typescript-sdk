@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ManageAgentEntitlementsResponseBodyError extends $dara.Model {
   /**
    * @remarks
-   * 可供程序识别的错误码。
+   * The error code that can be identified by programs.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ManageAgentEntitlementsResponseBodyError extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 可读的错误说明。
+   * The human-readable error message.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ManageAgentEntitlementsResponseBodyError extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 用于排查的请求关联号。
+   * The request ID used for troubleshooting.
    * 
    * This parameter is required.
    * 
@@ -61,7 +61,7 @@ export class ManageAgentEntitlementsResponseBodyError extends $dara.Model {
 export class ManageAgentEntitlementsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 当前权益版本，NONE 表示没有当前版本。
+   * The current entitlement edition. A value of NONE indicates that no current edition is available.
    * 
    * This parameter is required.
    * 
@@ -71,7 +71,7 @@ export class ManageAgentEntitlementsResponseBody extends $dara.Model {
   edition?: string;
   /**
    * @remarks
-   * 当前权益是否可用。
+   * Indicates whether the current entitlement is available.
    * 
    * This parameter is required.
    * 
@@ -81,12 +81,12 @@ export class ManageAgentEntitlementsResponseBody extends $dara.Model {
   effective?: boolean;
   /**
    * @remarks
-   * 失败时返回错误码、说明和请求关联号。
+   * The error details returned when the request fails, including the error code, error message, and request ID.
    */
   error?: ManageAgentEntitlementsResponseBodyError;
   /**
    * @remarks
-   * 当前权益状态。
+   * The current entitlement status.
    * 
    * This parameter is required.
    * 

@@ -35,17 +35,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+   * Sends text or multimodal messages to initiate internet-connected conversations. Supports deep thinking, session history management, and full JSON and Server-Sent Events (SSE) streaming responses. Specific agent and media capabilities depend on the activated service plan.
    * 
    * @remarks
-   * ## 请求说明
-   * - 本接口用于发起联网 Agent 文本或多模态（图片/文件，视开通套餐而定）多轮对话，使用阿里云 OpenAPI 鉴权，请求与响应默认采用 JSON 格式。
-   * - 需先调用 `OpenService` 开通服务；具体可用能力（深度思考、图文输入、语音播报、直达 Agent 等）以当前生效套餐为准。
-   * ## 流式与关键能力
-   * - **流式输出（SSE）**：将 `params.responseStreaming` 设为 `true`，服务端按事件流推送增量内容，以 `complete` 或 `error` 事件结束。
-   * - **会话历史**：`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`。仅当设置为 `GATEWAY` 时，千问服务才会按 `sessionId` 存储历史会话信息；设为 `CLIENT` 时服务端不存储历史会话，需由客户端自行传入多轮 `messages`。
-   * - **扩展参数**：`params.deepthink` 控制深度思考，`params.outputAudio` 控制语音播报输出，`params.directAgent` 可指定已授权的直达 Agent（如 `study_qa`）。
-   * - 建议保证每次请求的 `communication.requestId` 唯一，便于问题排查与对账。
+   * ## Request description
+   * - This operation initiates multi-turn text or multimodal (image or file, depending on the activated plan) conversations with an internet-connected agent. It uses Alibaba Cloud OpenAPI authentication. Requests and responses use the JSON format by default.
+   * - You must call OpenService to activate the service first. Specific available capabilities (such as deep thinking, image and text input, voice broadcast, and direct agent access) are subject to the currently active plan.
+   * ## Streaming and key capabilities
+   * - **Streaming output (SSE)**: Set params.responseStreaming to true. The server pushes incremental content as an event stream, ending with a complete or error event.
+   * - **Session history**: communication.historyOwner supports CLIENT or GATEWAY. The Qwen service stores historical session information by sessionId only when it is set to GATEWAY. When set to CLIENT, the server does not store session history, and the client must pass multi-turn messages.
+   * - **Extension parameters**: params.deepthink controls deep thinking, params.outputAudio controls voice broadcast output, and params.directAgent specifies an authorized direct agent (such as study_qa).
+   * - Make sure that communication.requestId is unique for each request to facilitate troubleshooting and reconciliation.
    * 
    * @param request - ChatRequest
    * @param headers - map
@@ -55,28 +55,16 @@ export default class Client extends OpenApi {
   async *chatWithSSE(request: $_model.ChatRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): AsyncGenerator<$_model.ChatResponse, any, unknown> {
     request.validate();
     let body : {[key: string ]: any} = { };
-    if (!$dara.isNull(request.appId)) {
-      body["appId"] = request.appId;
+    if (!$dara.isNull(request.communication)) {
+      body["communication"] = request.communication;
     }
 
-    if (!$dara.isNull(request.appScene)) {
-      body["appScene"] = request.appScene;
+    if (!$dara.isNull(request.data)) {
+      body["data"] = request.data;
     }
 
-    if (!$dara.isNull(request.historyOwner)) {
-      body["historyOwner"] = request.historyOwner;
-    }
-
-    if (!$dara.isNull(request.requestId)) {
-      body["requestId"] = request.requestId;
-    }
-
-    if (!$dara.isNull(request.sessionId)) {
-      body["sessionId"] = request.sessionId;
-    }
-
-    if (!$dara.isNull(request.userInfo)) {
-      body["userInfo"] = request.userInfo;
+    if (!$dara.isNull(request.params)) {
+      body["params"] = request.params;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -112,17 +100,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+   * Sends text or multimodal messages to initiate internet-connected conversations. Supports deep thinking, session history management, and full JSON and Server-Sent Events (SSE) streaming responses. Specific agent and media capabilities depend on the activated service plan.
    * 
    * @remarks
-   * ## 请求说明
-   * - 本接口用于发起联网 Agent 文本或多模态（图片/文件，视开通套餐而定）多轮对话，使用阿里云 OpenAPI 鉴权，请求与响应默认采用 JSON 格式。
-   * - 需先调用 `OpenService` 开通服务；具体可用能力（深度思考、图文输入、语音播报、直达 Agent 等）以当前生效套餐为准。
-   * ## 流式与关键能力
-   * - **流式输出（SSE）**：将 `params.responseStreaming` 设为 `true`，服务端按事件流推送增量内容，以 `complete` 或 `error` 事件结束。
-   * - **会话历史**：`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`。仅当设置为 `GATEWAY` 时，千问服务才会按 `sessionId` 存储历史会话信息；设为 `CLIENT` 时服务端不存储历史会话，需由客户端自行传入多轮 `messages`。
-   * - **扩展参数**：`params.deepthink` 控制深度思考，`params.outputAudio` 控制语音播报输出，`params.directAgent` 可指定已授权的直达 Agent（如 `study_qa`）。
-   * - 建议保证每次请求的 `communication.requestId` 唯一，便于问题排查与对账。
+   * ## Request description
+   * - This operation initiates multi-turn text or multimodal (image or file, depending on the activated plan) conversations with an internet-connected agent. It uses Alibaba Cloud OpenAPI authentication. Requests and responses use the JSON format by default.
+   * - You must call OpenService to activate the service first. Specific available capabilities (such as deep thinking, image and text input, voice broadcast, and direct agent access) are subject to the currently active plan.
+   * ## Streaming and key capabilities
+   * - **Streaming output (SSE)**: Set params.responseStreaming to true. The server pushes incremental content as an event stream, ending with a complete or error event.
+   * - **Session history**: communication.historyOwner supports CLIENT or GATEWAY. The Qwen service stores historical session information by sessionId only when it is set to GATEWAY. When set to CLIENT, the server does not store session history, and the client must pass multi-turn messages.
+   * - **Extension parameters**: params.deepthink controls deep thinking, params.outputAudio controls voice broadcast output, and params.directAgent specifies an authorized direct agent (such as study_qa).
+   * - Make sure that communication.requestId is unique for each request to facilitate troubleshooting and reconciliation.
    * 
    * @param request - ChatRequest
    * @param headers - map
@@ -132,28 +120,16 @@ export default class Client extends OpenApi {
   async chatWithOptions(request: $_model.ChatRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ChatResponse> {
     request.validate();
     let body : {[key: string ]: any} = { };
-    if (!$dara.isNull(request.appId)) {
-      body["appId"] = request.appId;
+    if (!$dara.isNull(request.communication)) {
+      body["communication"] = request.communication;
     }
 
-    if (!$dara.isNull(request.appScene)) {
-      body["appScene"] = request.appScene;
+    if (!$dara.isNull(request.data)) {
+      body["data"] = request.data;
     }
 
-    if (!$dara.isNull(request.historyOwner)) {
-      body["historyOwner"] = request.historyOwner;
-    }
-
-    if (!$dara.isNull(request.requestId)) {
-      body["requestId"] = request.requestId;
-    }
-
-    if (!$dara.isNull(request.sessionId)) {
-      body["sessionId"] = request.sessionId;
-    }
-
-    if (!$dara.isNull(request.userInfo)) {
-      body["userInfo"] = request.userInfo;
+    if (!$dara.isNull(request.params)) {
+      body["params"] = request.params;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -175,17 +151,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+   * Sends text or multimodal messages to initiate internet-connected conversations. Supports deep thinking, session history management, and full JSON and Server-Sent Events (SSE) streaming responses. Specific agent and media capabilities depend on the activated service plan.
    * 
    * @remarks
-   * ## 请求说明
-   * - 本接口用于发起联网 Agent 文本或多模态（图片/文件，视开通套餐而定）多轮对话，使用阿里云 OpenAPI 鉴权，请求与响应默认采用 JSON 格式。
-   * - 需先调用 `OpenService` 开通服务；具体可用能力（深度思考、图文输入、语音播报、直达 Agent 等）以当前生效套餐为准。
-   * ## 流式与关键能力
-   * - **流式输出（SSE）**：将 `params.responseStreaming` 设为 `true`，服务端按事件流推送增量内容，以 `complete` 或 `error` 事件结束。
-   * - **会话历史**：`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`。仅当设置为 `GATEWAY` 时，千问服务才会按 `sessionId` 存储历史会话信息；设为 `CLIENT` 时服务端不存储历史会话，需由客户端自行传入多轮 `messages`。
-   * - **扩展参数**：`params.deepthink` 控制深度思考，`params.outputAudio` 控制语音播报输出，`params.directAgent` 可指定已授权的直达 Agent（如 `study_qa`）。
-   * - 建议保证每次请求的 `communication.requestId` 唯一，便于问题排查与对账。
+   * ## Request description
+   * - This operation initiates multi-turn text or multimodal (image or file, depending on the activated plan) conversations with an internet-connected agent. It uses Alibaba Cloud OpenAPI authentication. Requests and responses use the JSON format by default.
+   * - You must call OpenService to activate the service first. Specific available capabilities (such as deep thinking, image and text input, voice broadcast, and direct agent access) are subject to the currently active plan.
+   * ## Streaming and key capabilities
+   * - **Streaming output (SSE)**: Set params.responseStreaming to true. The server pushes incremental content as an event stream, ending with a complete or error event.
+   * - **Session history**: communication.historyOwner supports CLIENT or GATEWAY. The Qwen service stores historical session information by sessionId only when it is set to GATEWAY. When set to CLIENT, the server does not store session history, and the client must pass multi-turn messages.
+   * - **Extension parameters**: params.deepthink controls deep thinking, params.outputAudio controls voice broadcast output, and params.directAgent specifies an authorized direct agent (such as study_qa).
+   * - Make sure that communication.requestId is unique for each request to facilitate troubleshooting and reconciliation.
    * 
    * @param request - ChatRequest
    * @returns ChatResponse
@@ -197,16 +173,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询、升级或降级联网 Agent 的版本权益。
+   * Queries, upgrades, or downgrades the edition entitlements of a web-enabled Agent.
    * 
    * @remarks
-   * ## 使用说明
-   * - 本接口用于查询联网 Agent 当前开通状态与生效版本，或在 `BASIC`（基础版）、`FLAGSHIP`（旗舰版）、`PROFESSIONAL`（专业版）之间升降配。
-   * - 使用阿里云 OpenAPI 鉴权，需具备 `qwenb2bchat:ManageAgentEntitlements` 权限，请求与响应均采用 JSON 格式。
-   * ## 请求与状态要点
-   * - 查询权益：`action` 传 `QUERY`（无需传 `edition` 和 `operationId`）。
-   * - 升级 / 降级：`action` 传 `UPGRADE` 或 `DOWNGRADE`，并同时传入目标 `edition` 及幂等号 `operationId`（1–64 位字母、数字、`.`、`_`、`-`）。
-   * - 当返回 `status` 为 `ACTIVE` 且 `effective` 为 `true` 时，表示对应套餐权益已生效。
+   * ## Usage notes
+   * - This operation queries the current activation status and effective edition of a web-enabled Agent, or upgrades and downgrades the edition among `BASIC` (Basic Edition), `FLAGSHIP` (Ultimate Edition), and `PROFESSIONAL` (Professional Edition).
+   * - This operation uses Alibaba Cloud OpenAPI authentication. You must have the `qwenb2bchat:ManageAgentEntitlements` permission. Both requests and responses use the JSON format.
+   * ## Request and status highlights
+   * - Query entitlements: Set `action` to `QUERY`. You do not need to specify `edition` or `operationId`.
+   * - Upgrade or downgrade: Set `action` to `UPGRADE` or `DOWNGRADE`, and specify the target `edition` and the idempotency token `operationId` (1 to 64 characters in length, including letters, digits, periods (.), underscores (_), and hyphens (-)).
+   * - If the returned `status` is `ACTIVE` and `effective` is `true`, the corresponding plan entitlements have taken effect.
    * 
    * @param request - ManageAgentEntitlementsRequest
    * @param headers - map
@@ -247,16 +223,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询、升级或降级联网 Agent 的版本权益。
+   * Queries, upgrades, or downgrades the edition entitlements of a web-enabled Agent.
    * 
    * @remarks
-   * ## 使用说明
-   * - 本接口用于查询联网 Agent 当前开通状态与生效版本，或在 `BASIC`（基础版）、`FLAGSHIP`（旗舰版）、`PROFESSIONAL`（专业版）之间升降配。
-   * - 使用阿里云 OpenAPI 鉴权，需具备 `qwenb2bchat:ManageAgentEntitlements` 权限，请求与响应均采用 JSON 格式。
-   * ## 请求与状态要点
-   * - 查询权益：`action` 传 `QUERY`（无需传 `edition` 和 `operationId`）。
-   * - 升级 / 降级：`action` 传 `UPGRADE` 或 `DOWNGRADE`，并同时传入目标 `edition` 及幂等号 `operationId`（1–64 位字母、数字、`.`、`_`、`-`）。
-   * - 当返回 `status` 为 `ACTIVE` 且 `effective` 为 `true` 时，表示对应套餐权益已生效。
+   * ## Usage notes
+   * - This operation queries the current activation status and effective edition of a web-enabled Agent, or upgrades and downgrades the edition among `BASIC` (Basic Edition), `FLAGSHIP` (Ultimate Edition), and `PROFESSIONAL` (Professional Edition).
+   * - This operation uses Alibaba Cloud OpenAPI authentication. You must have the `qwenb2bchat:ManageAgentEntitlements` permission. Both requests and responses use the JSON format.
+   * ## Request and status highlights
+   * - Query entitlements: Set `action` to `QUERY`. You do not need to specify `edition` or `operationId`.
+   * - Upgrade or downgrade: Set `action` to `UPGRADE` or `DOWNGRADE`, and specify the target `edition` and the idempotency token `operationId` (1 to 64 characters in length, including letters, digits, periods (.), underscores (_), and hyphens (-)).
+   * - If the returned `status` is `ACTIVE` and `effective` is `true`, the corresponding plan entitlements have taken effect.
    * 
    * @param request - ManageAgentEntitlementsRequest
    * @returns ManageAgentEntitlementsResponse
@@ -268,18 +244,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 为当前阿里云主账号申请首次开通联网 Agent 服务。
+   * Submits an application to activate the Internet-connected Agent service for the current Alibaba Cloud account for the first time.
    * 
    * @remarks
-   * ## 使用说明
-   * - 本接口用于为当前阿里云主账号申请首次开通联网 Agent 服务，开通后可使用基础版（`BASIC`）。
-   * - 仅需使用阿里云 OpenAPI 鉴权（`qwenb2bchat:OpenService`），支持阿里云主账号或 RAM 用户调用，无需额外业务凭据。
-   * - 发送空正文的 HTTPS POST 请求（或仅传空 JSON 对象 `{}`），无需传入业务参数；**调用即提交开通申请**。
-   * - 返回 `OPENING` 表示已受理，请调用 `ManageAgentEntitlements` 查询生效进度；返回 `ALREADY_OPENED` 表示已完成开通。
-   * ## 常见业务错误
-   * - `400 INVALID_REQUEST`：请保持请求正文留空或 `{}`，勿传多余字段。
-   * - `403 NANTIANMEN_ACCOUNT_UNVERIFIED`：请核对调用账号身份与 `qwenb2bchat:OpenService` RAM 权限。
-   * - `409 NANTIANMEN_ACCOUNT_ALREADY_BOUND` / `NANTIANMEN_ORDER_OWNERSHIP_CONFLICT`：当前账号或订单存在归属冲突，请提供请求号联系支持。
+   * ## Usage notes
+   * - This operation applies for the initial activation of the Internet-connected Agent service for the current Alibaba Cloud account. After activation, the Basic Edition (`BASIC`) is available.
+   * - Only Alibaba Cloud OpenAPI authentication (`qwenb2bchat:OpenService`) is required. Both Alibaba Cloud accounts and RAM users can call this operation. No additional business credentials are required.
+   * - Send an HTTPS POST request with an empty body (or only an empty JSON object `{}`). No business parameters are required. **Calling this operation submits the activation application**.
+   * - A return value of `OPENING` indicates that the application is accepted. Call `ManageAgentEntitlements` to query the activation progress. A return value of `ALREADY_OPENED` indicates that the service is already activated.
+   * ## Common business errors
+   * - `400 INVALID_REQUEST`: Keep the request body empty or `{}`. Do not pass extra fields.
+   * - `403 NANTIANMEN_ACCOUNT_UNVERIFIED`: Check the identity of the calling account and the `qwenb2bchat:OpenService` RAM permissions.
+   * - `409 NANTIANMEN_ACCOUNT_ALREADY_BOUND` / `NANTIANMEN_ORDER_OWNERSHIP_CONFLICT`: An ownership conflict exists for the current account or order. Provide the request ID and contact support.
    * 
    * @param request - OpenServiceRequest
    * @param headers - map
@@ -306,18 +282,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 为当前阿里云主账号申请首次开通联网 Agent 服务。
+   * Submits an application to activate the Internet-connected Agent service for the current Alibaba Cloud account for the first time.
    * 
    * @remarks
-   * ## 使用说明
-   * - 本接口用于为当前阿里云主账号申请首次开通联网 Agent 服务，开通后可使用基础版（`BASIC`）。
-   * - 仅需使用阿里云 OpenAPI 鉴权（`qwenb2bchat:OpenService`），支持阿里云主账号或 RAM 用户调用，无需额外业务凭据。
-   * - 发送空正文的 HTTPS POST 请求（或仅传空 JSON 对象 `{}`），无需传入业务参数；**调用即提交开通申请**。
-   * - 返回 `OPENING` 表示已受理，请调用 `ManageAgentEntitlements` 查询生效进度；返回 `ALREADY_OPENED` 表示已完成开通。
-   * ## 常见业务错误
-   * - `400 INVALID_REQUEST`：请保持请求正文留空或 `{}`，勿传多余字段。
-   * - `403 NANTIANMEN_ACCOUNT_UNVERIFIED`：请核对调用账号身份与 `qwenb2bchat:OpenService` RAM 权限。
-   * - `409 NANTIANMEN_ACCOUNT_ALREADY_BOUND` / `NANTIANMEN_ORDER_OWNERSHIP_CONFLICT`：当前账号或订单存在归属冲突，请提供请求号联系支持。
+   * ## Usage notes
+   * - This operation applies for the initial activation of the Internet-connected Agent service for the current Alibaba Cloud account. After activation, the Basic Edition (`BASIC`) is available.
+   * - Only Alibaba Cloud OpenAPI authentication (`qwenb2bchat:OpenService`) is required. Both Alibaba Cloud accounts and RAM users can call this operation. No additional business credentials are required.
+   * - Send an HTTPS POST request with an empty body (or only an empty JSON object `{}`). No business parameters are required. **Calling this operation submits the activation application**.
+   * - A return value of `OPENING` indicates that the application is accepted. Call `ManageAgentEntitlements` to query the activation progress. A return value of `ALREADY_OPENED` indicates that the service is already activated.
+   * ## Common business errors
+   * - `400 INVALID_REQUEST`: Keep the request body empty or `{}`. Do not pass extra fields.
+   * - `403 NANTIANMEN_ACCOUNT_UNVERIFIED`: Check the identity of the calling account and the `qwenb2bchat:OpenService` RAM permissions.
+   * - `409 NANTIANMEN_ACCOUNT_ALREADY_BOUND` / `NANTIANMEN_ORDER_OWNERSHIP_CONFLICT`: An ownership conflict exists for the current account or order. Provide the request ID and contact support.
    * 
    * @param request - OpenServiceRequest
    * @returns OpenServiceResponse
@@ -329,63 +305,63 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文与多轮续聊。
+   * Uploads voice audio over WebSocket and receives recognized text, agent responses, and synthesized audio, supporting image and text auxiliary input, recognition context, and multi-turn conversations.
    * 
    * @remarks
-   * > **接入前必读**
-   * > 1. 本接口基于 **WebSocket** 协议（`wss://qwenb2bchat.cn-zhangjiakou.aliyuncs.com/v1/api/voice`），请在服务端使用支持自定义握手请求头的 WebSocket 客户端接入。OpenAPI 在线调试、普通 HTTP SDK 和浏览器原生 WebSocket 无法完成握手。
-   * > 2. 首次使用前，请先调用 `OpenService` 开通服务，并通过 `ManageAgentEntitlements` 确认已开通支持实时语音的套餐（`FLAGSHIP` 或 `PROFESSIONAL` 且 `effective=true`）。
-   * > 3. 每条 WebSocket 连接仅处理**一轮**语音交互；下一轮需重新建立连接并重新签名，复用 `communication.sessionId` 即可多轮续聊。
-   * ## 1. 接口基本信息
-   * | 项目 | 说明 |
+   * > **Read before you begin**
+   * > 1. This API is based on the **WebSocket** protocol (`wss://qwenb2bchat.cn-zhangjiakou.aliyuncs.com/v1/api/voice`). Use a WebSocket client that supports custom handshake request headers on the server side for integration. OpenAPI online debugging, standard HTTP SDKs, and native browser WebSocket cannot complete the handshake.
+   * > 2. Before using this API for the first time, invoke OpenService to activate the service, and use ManageAgentEntitlements to confirm that a plan supporting real-time voice (`FLAGSHIP` or `PROFESSIONAL` with `effective=true`) is activated.
+   * > 3. Each WebSocket connection processes only **one turn** of interactive voice response. For the next turn, you must re-establish the connection and re-sign the request. Reuse communication.sessionId to continue multi-turn conversations.
+   * ## 1. Basic API information
+   * | Item | Description |
    * | :--- | :--- |
-   * | 连接地址 | `wss://qwenb2bchat.cn-zhangjiakou.aliyuncs.com/v1/api/voice` |
-   * | 协议与方法 | `GET /v1/api/voice`（HTTP Upgrade 至 WebSocket，握手成功返回 `101 Switching Protocols`） |
-   * | API 名称 / 版本 | `StreamVoice` / `2026-12-19` |
-   * | RAM Action | `qwenb2bchat:StreamVoice` |
-   * | 上行帧类型 | UTF-8 JSON 文本控制帧（`run-task` / `finish-audio` / `cancel-task`）+ 二进制音频帧 |
-   * | 下行帧类型 | UTF-8 JSON 事件帧（`VoiceEvent`）+ 二进制 TTS 合成音频帧 |
-   * | 能力边界 | 依次完成最终 ASR 识别、Agent 回答/卡片/过程消息、按句 TTS 合成；不支持 ASR 中间结果（partial）、全双工打断、单连接多轮或断线续传 |
+   * | Connection endpoint | `wss://qwenb2bchat.cn-zhangjiakou.aliyuncs.com/v1/api/voice` |
+   * | Protocol and method | `GET /v1/api/voice` (HTTP Upgrade to WebSocket, returns `101 Switching Protocols` upon successful handshake) |
+   * | API name and version | StreamVoice / `2026-12-19` |
+   * | RAM action | `qwenb2bchat:StreamVoice` |
+   * | Upstream frame types | UTF-8 JSON text control frames (`run-task` / `finish-audio` / `cancel-task`) and binary audio frames |
+   * | Downstream frame types | UTF-8 JSON event frames (VoiceEvent) and binary TTS synthesized audio frames |
+   * | Capability boundaries | Sequentially completes final ASR recognition, agent responses, cards, and progress messages, and sentence-by-sentence TTS synthesis. Does not support partial ASR results, full-duplex interruption, multi-turn conversations over a single connection, or resumable transmission after disconnection. |
    * ---
-   * ## 2. 握手请求头与鉴权
-   * 握手阶段使用阿里云 OpenAPI **ACS3-HMAC-SHA256** 签名（无需业务网关签名），HTTP Body 为空字节串。
-   * | 请求头 | 类型 | 必填 | 说明 |
+   * ## 2. Handshake request headers and authentication
+   * The handshake phase uses the Alibaba Cloud OpenAPI **ACS3-HMAC-SHA256** signature (business gateway signature is not required). The HTTP body is an empty byte string.
+   * | Header | Type | Required | Description |
    * | :--- | :--- | :---: | :--- |
-   * | `Authorization` | string | 是 | 阿里云 POP ACS3 签名（`ACS3-HMAC-SHA256 Credential=...,SignedHeaders=...,Signature=...`） |
-   * | `x-acs-action` | string | 是 | 固定填 `StreamVoice` |
-   * | `x-acs-version` | string | 是 | 固定填 `2026-12-19` |
-   * | `x-acs-date` | string | 是 | UTC ISO 8601 时间，精确到秒，如 `2026-12-19T08:00:00Z` |
-   * | `x-acs-signature-nonce` | string | 是 | 每次握手唯一随机串（UUID 或随机十六进制串） |
-   * | `x-acs-content-sha256` | string | 是 | 空正文 SHA-256 摘要：`e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-   * | `x-acs-security-token` | string | 否 | 使用 STS 临时凭据时必填，需参与签名 |
+   * | Authorization | string | Yes | Alibaba Cloud POP ACS3 signature (`ACS3-HMAC-SHA256 Credential=...,SignedHeaders=...,Signature=...`). |
+   * | x-acs-action | string | Yes | Set to StreamVoice. |
+   * | x-acs-version | string | Yes | Set to `2026-12-19`. |
+   * | x-acs-date | string | Yes | UTC ISO 8601 time, accurate to seconds, such as `2026-12-19T08:00:00Z`. |
+   * | x-acs-signature-nonce | string | Yes | A unique random string for each handshake (UUID or random hexadecimal string). |
+   * | x-acs-content-sha256 | string | Yes | SHA-256 digest of an empty body: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. |
+   * | x-acs-security-token | string | No | Required when using STS temporary credentials. Must be included in the signature. |
    * ---
-   * ## 3. 上行帧协议（客户端 → 服务端）
-   * 一轮交互的标准上行顺序为：**① 发送 `run-task` 文本帧 → ② 收到 `task-started` 后持续发送二进制音频帧 → ③ 发送 `finish-audio` 文本帧**（如需中途取消可发送 `cancel-task`）。
-   * ### 3.1 `run-task`：开启一轮任务
-   * 握手成功后 **10 秒内**发送，每条连接仅允许发送一次。
-   * | 字段 | 类型 | 必填 | 默认值 | 说明 |
+   * ## 3. Upstream frame protocol (client to server)
+   * The standard upstream sequence for one turn of interaction is: **1. Send a `run-task` text frame -> 2. Continuously send binary audio frames after receiving `task-started` -> 3. Send a `finish-audio` text frame** (send `cancel-task` if you need to cancel midway).
+   * ### 3.1 `run-task`: Start a task
+   * Send within **10 seconds** after a successful handshake. Each connection allows only one such frame.
+   * | Field | Type | Required | Default value | Description |
    * | :--- | :--- | :---: | :---: | :--- |
-   * | `header.action` | string | 是 | — | 固定填 `"run-task"` |
-   * | `communication.appId` | string | 是 | — | 已授权的业务应用 ID（1–128 字符） |
-   * | `communication.sessionId` | string | 是 | — | 会话 ID（`[A-Za-z0-9._-]{1,128}`），多轮续聊时复用 |
-   * | `communication.requestId` | string | 是 | — | 本轮业务请求 ID（`[A-Za-z0-9._-]{1,128}`，不可用 `gw-ingress-` 前缀） |
-   * | `communication.historyOwner` | string | 是 | — | 会话历史托管方：`CLIENT` 或 `GATEWAY`。**仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储**；同一会话内不可切换 |
-   * | `communication.userId` | string | 否 | 匿名 | 应用内用户 ID（最多 256 字符） |
-   * | `params` | object | 否 | `{}` | 透传给 Agent 的业务参数（如已开通深度思考可传 `"deepthink": "true"`）；语音交互请勿传 `directAgent` |
-   * | `data.messages` | array | 否 | `[]` | 本轮附加的图文 `user` 消息（仅限 1 条，支持 `text`、`image_url` 等内容块，支持 URL 或 Base64 Data URL）；历史消息不要放这里 |
-   * | `payload.taskGroup` | string | 是 | — | 固定填 `"audio"` |
-   * | `payload.task` | string | 是 | — | 固定填 `"voice"` |
-   * | `payload.parameters.asr.format` | string | 是 | — | 输入二进制音频格式：`pcm`、`wav` 或 `opus` |
-   * | `payload.parameters.asr.sampleRate` | integer | 是 | — | 输入音频采样率（Hz），如 `16000` 或 `8000`，须与实际音频一致 |
-   * | `payload.parameters.asr.languageHints` | string[] | 否 | `[]` | 语言提示（最多 4 项），如 `["zh"]` |
-   * | `payload.parameters.tts.voice` | string | 否 | 服务默认音色 | 已开通的音色标识 |
-   * | `payload.parameters.tts.format` | string | 否 | `"mp3"` | 输出合成音频格式：`mp3` 或 `pcm` |
-   * | `payload.parameters.tts.sampleRate` | integer | 否 | `22050` | 输出采样率（Hz）：`8000`/`16000`/`22050`/`24000`/`44100`/`48000` |
-   * | `payload.parameters.tts.volume` | integer | 否 | `50` | 音量（`0`–`100`） |
-   * | `payload.parameters.tts.rate` | number | 否 | `1.0` | 语速倍率（`0.5`–`2.0`） |
-   * | `payload.input.context` | array | 否 | `[]` | ASR 识别上下文提示（人名、专业术语等），不作为 Agent 历史 |
-   * | `payload.input.history` | array | 否 | `[]` | 仅 `historyOwner=CLIENT` 时可传，填入此前完整的 `user`/`assistant` 问答对（不含本轮）；`GATEWAY` 模式下请省略 |
-   * **最小请求示例（`run-task`）**：
+   * | header.action | string | Yes | - | Set to `"run-task"`. |
+   * | communication.appId | string | Yes | - | The ID of the authorization business application (1 to 128 characters). |
+   * | communication.sessionId | string | Yes | - | The session ID (`[A-Za-z0-9._-]{1,128}`). Reuse this ID for multi-turn conversations. |
+   * | communication.requestId | string | Yes | - | The business request ID for the current turn (`[A-Za-z0-9._-]{1,128}`). The `gw-ingress-` prefix is not allowed. |
+   * | communication.historyOwner | string | Yes | - | The session information host: `CLIENT` or `GATEWAY`. **The Qwen service stores session information only when the Settings is `GATEWAY`. Otherwise, it does not store session information**. This value cannot be switched within the same session. |
+   * | communication.userId | string | No | anonymity | The user ID within the application (up to 256 characters). |
+   * | params | object | No | `{}` | The business parameters passed through to the agent (for example, pass `"deepthink": "true"` if deep thinking is enabled). Do not pass `directAgent` for interactive voice response. |
+   * | data.messages | array | No | `[]` | The additional image and text `user` messages for the current turn (limited to 1 message, supports content blocks such as `text` and `image_url`, and supports URLs or Base64 data URLs). Do not include historical messages here. |
+   * | payload.taskGroup | string | Yes | - | Set to `"audio"`. |
+   * | payload.task | string | Yes | - | Set to `"voice"`. |
+   * | payload.parameters.asr.format | string | Yes | - | The format of the input binary audio: `pcm`, `wav`, or `opus`. |
+   * | payload.parameters.asr.sampleRate | integer | Yes | - | The sampling rate of the input audio in Hz, such as `16000` or `8000`. This must match the actual audio. |
+   * | payload.parameters.asr.languageHints | string[] | No | `[]` | The language hints (up to 4 items), such as `["zh"]`. |
+   * | payload.parameters.tts.voice | string | No | Default voice of the service | The identity of the active voice. |
+   * | payload.parameters.tts.format | string | No | `"mp3"` | The format of the output synthesized audio: `mp3` or `pcm`. |
+   * | payload.parameters.tts.sampleRate | integer | No | `22050` | The output sampling rate in Hz: `8000`, `16000`, `22050`, `24000`, `44100`, or `48000`. |
+   * | payload.parameters.tts.volume | integer | No | `50` | The volume (`0` to `100`). |
+   * | payload.parameters.tts.rate | number | No | `1.0` | The speech rate multiplier (`0.5` to `2.0`). |
+   * | payload.input.context | array | No | `[]` | The ASR recognition context hints (such as names and Glossary). These are not used as agent history. |
+   * | payload.input.history | array | No | `[]` | Can be passed only when `historyOwner=CLIENT`. Include the complete previous `user`/`assistant` question-and-answer pairs (excluding the current turn). Omit this field in `GATEWAY` pattern. |
+   * **Minimum request example (`run-task`)**:
    * ```json
    * {
    *   "header": { "action": "run-task" },
@@ -405,71 +381,71 @@ export default class Client extends OpenApi {
    *   }
    * }
    * ```
-   * ### 3.2 上传音频帧与结束/取消控制帧
-   * - **音频上传（WebSocket Binary 帧）**：收到服务端 `task-started` 后，按约 100ms（16kHz 16-bit 单声道 PCM 约 3,200 字节）分片连续发送原始音频字节流（单帧不超过 64 KiB，速率不超过 50 帧/秒）。
-   * - **结束音频输入（文本帧）**：音频发送完毕后发送（注意：发送后不要关闭连接，继续读取下行识别、回答与合成音频）：
+   * ### 3.2 Upload audio frames and end/cancel control frames
+   * - **Audio upload (WebSocket binary frame)**: After receiving `task-started` from the server, continuously send raw audio byte streams in chunks of approximately 100 ms (about 3,200 bytes for 16 kHz 16-bit mono PCM). Each frame must not exceed 64 KiB, and the rate must not exceed 50 frames per second.
+   * - **End audio input (text frame)**: Send this after all audio is sent. Note: Do not close the connection after sending this frame. Continue to read downstream recognition, responses, and synthesized audio.
    * ```json
    * { "header": { "action": "finish-audio" }, "payload": {} }
    * ```
-   * - **主动取消本轮（文本帧）**：
+   * - **Actively cancel the current turn (text frame)**:
    * ```json
    * { "header": { "action": "cancel-task" }, "payload": {} }
    * ```
    * ---
-   * ## 4. 下行响应协议（服务端 → 客户端）
-   * 服务端推送 **UTF-8 JSON 事件帧** 与 **二进制 TTS 音频帧**。每次出现 `tts / sentence-synthesis` 事件后，紧跟的一帧 WebSocket **Binary 帧** 即为该句的音频字节（按 `tts.format` 与 `tts.sampleRate` 解码播放）。
-   * ### 4.1 事件字段说明
-   * | 字段 | 类型 | 出现时机 | 说明 |
+   * ## 4. Downstream response protocol (server to client)
+   * The server pushes **UTF-8 JSON event frames** and **binary TTS audio frames**. After each `tts / sentence-synthesis` event, the immediately following WebSocket **binary frame** contains the audio bytes for that sentence (decode and play according to `tts.format` and `tts.sampleRate`).
+   * ### 4.1 Event field descriptions
+   * | Field | Type | Occurrence | Description |
    * | :--- | :--- | :--- | :--- |
-   * | `header.event` | string | 总是 | 事件类型：`task-started`、`result-generated`、`heartbeat`、`task-finished`、`task-failed`、`task-canceled` |
-   * | `communication.requestId` | string | 已知合法请求号时 | 与本轮 `run-task` 中的 `requestId` 一致 |
-   * | `payload.stage` | string | `task-started` / `task-failed` / `task-canceled` | 当前/终止阶段：`request`、`asr`、`agent` 或 `tts` |
-   * | `payload.status` | string | `task-canceled` | 固定为 `"CANCELED"` |
-   * | `payload.retryable` | boolean | `task-failed` | 是否可新建连接重试（为 `true` 时也需重连并重新签名，不支持原任务续传） |
-   * | `payload.output.stage` | string | `result-generated` | 输出所属阶段：`asr`、`agent` 或 `tts` |
-   * | `payload.output.type` | string | `agent` / `tts` | `agent`：`response`（完整响应，推荐）或 `progress`（过程状态栏）；`tts`：`sentence-begin`、`sentence-synthesis`、`sentence-end` |
-   * | `payload.output.text` | string | `asr` 终稿 / `agent` 兼容终稿 | 最终语音识别文本或完整回答文本 |
-   * | `payload.output.delta` | string | `agent` 兼容增量 | 回答文字增量片段（如已消费 `type=response`，勿重复拼接） |
-   * | `payload.output.response` | object | `agent` (`type=response`) | 与 `Chat` 接口结构一致的业务响应对象（含 `data.messages` 等） |
-   * | `payload.output.sentence` | object | `tts` | 句子信息：`index`（句子序号），`sentence-begin` 时含该句 `text` |
-   * | `error` | object | `task-failed` | 错误详情，含 `code`、`message`、`requestId` |
-   * ### 4.2 典型下行事件示例
+   * | header.event | string | Always | The event type: `task-started`, `result-generated`, `heartbeat`, `task-finished`, `task-failed`, or `task-canceled`. |
+   * | communication.requestId | string | When a valid request ID is known | The same as the requestId in the `run-task` frame for the current turn. |
+   * | payload.stage | string | `task-started`, `task-failed`, or `task-canceled` | The current or terminated stage: `request`, `asr`, `agent`, or `tts`. |
+   * | payload.status | string | `task-canceled` | Fixed to `"CANCELED"`. |
+   * | payload.retryable | boolean | `task-failed` | Specifies whether you can retry by creating a new connection. Even if this is `true`, you must reconnect and re-sign the request. Resuming the original task is not supported. |
+   * | payload.output.stage | string | `result-generated` | The stage to which the output belongs: `asr`, `agent`, or `tts`. |
+   * | payload.output.type | string | `agent` or `tts` | For `agent`: `response` (complete response, recommended) or `progress` (progress status bar). For `tts`: `sentence-begin`, `sentence-synthesis`, or `sentence-end`. |
+   * | payload.output.text | string | Final `asr` transcript or `agent` compatible final text | The final speech recognition text or the complete response text. |
+   * | payload.output.delta | string | `agent` compatible incremental text | The incremental text fragment of the response. Do not concatenate this repeatedly if you have already consumed `type=response`. |
+   * | payload.output.response | object | `agent` (`type=response`) | The business response object with the same structure as the Chat API (including data.messages). |
+   * | payload.output.sentence | object | `tts` | The sentence information: `index` (sentence sequence number). Includes the `text` of the sentence during `sentence-begin`. |
+   * | error | object | `task-failed` | The error details, including `code`, `message`, and `requestId`. |
+   * ### 4.2 Typical downstream event examples
    * ```json
-   * // 1. 任务已受理（收到后开始上传二进制音频）
+   * // 1. Task accepted (start uploading binary audio after receiving this)
    * {"header":{"event":"task-started"},"communication":{"requestId":"voice-001"},"payload":{"stage":"asr"}}
-   * // 2. ASR 最终识别结果
-   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"asr","text":"杭州今天天气怎么样？","final":true}}}
-   * // 3. Agent 回答响应（推荐消费 type=response）
-   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"agent","type":"response","event":"message","response":{"communication":{"requestId":"voice-001","sessionId":"session-001","appId":"your-app","responseId":1},"data":{"messages":[{"mimeType":"multi_load/iframe","status":"processing","content":"杭州今天多云，气温 18°C。"}]}}}}}
-   * // 4. TTS 句首 → 合成头（紧跟一帧 Binary 音频）→ 句末
-   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"tts","type":"sentence-begin","sentence":{"index":0,"text":"杭州今天多云，气温 18°C。"}}}}
+   * // 2. Final ASR recognition result
+   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"asr","text":"How is the weather in Hangzhou today?","final":true}}}
+   * // 3. Agent response (recommended to consume type=response)
+   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"agent","type":"response","event":"message","response":{"communication":{"requestId":"voice-001","sessionId":"session-001","appId":"your-app","responseId":1},"data":{"messages":[{"mimeType":"multi_load/iframe","status":"processing","content":"It is cloudy in Hangzhou today, with a temperature of 18°C."}]}}}}}
+   * // 4. TTS sentence start -> synthesis header (followed immediately by a binary audio frame) -> sentence end
+   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"tts","type":"sentence-begin","sentence":{"index":0,"text":"It is cloudy in Hangzhou today, with a temperature of 18°C."}}}}
    * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"tts","type":"sentence-synthesis","sentence":{"index":0}}}}
-   * // [紧跟一帧 WebSocket Binary 音频数据]
+   * // [Followed immediately by a WebSocket binary audio data frame]
    * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"tts","type":"sentence-end","sentence":{"index":0}}}}
-   * // 5. 整轮完成（随后服务端关闭连接）
+   * // 5. Entire turn completed (the server then closes the connection)
    * {"header":{"event":"task-finished"},"communication":{"requestId":"voice-001"},"payload":{}}
-   * // 6. 整轮失败
-   * {"header":{"event":"task-failed"},"communication":{"requestId":"voice-001"},"payload":{"stage":"asr","retryable":false},"error":{"code":"INVALID_REQUEST_ERROR","message":"未识别到有效语音","requestId":"voice-001"}}
+   * // 6. Entire turn failed
+   * {"header":{"event":"task-failed"},"communication":{"requestId":"voice-001"},"payload":{"stage":"asr","retryable":false},"error":{"code":"INVALID_REQUEST_ERROR","message":"No valid speech recognized","requestId":"voice-001"}}
    * ```
    * ---
-   * ## 5. 错误码与连接约束
-   * ### 5.1 常见错误码（`task-failed`）
-   * | `error.code` | 常见原因 | 处理建议 |
+   * ## 5. Error codes and connection constraints.
+   * ### 5.1 Common error codes (`task-failed`)
+   * | error.code | Common cause | Solution |
    * | :--- | :--- | :--- |
-   * | `AUTHENTICATION_ERROR` | 身份校验失败 | 核对阿里云 AK/SK 或 STS 凭据及签名后重连 |
-   * | `INVALID_REQUEST_ERROR` | 参数/帧顺序错误、音频超限或超时、未识别到有效语音、内容审核拒绝 | 按 `payload.stage` 与 `error.message` 检查入参和音频数据 |
-   * | `PERMISSION_ERROR` | 未开通服务、未升级支持语音的套餐或无应用权限 | 检查 `OpenService` 及 `ManageAgentEntitlements` 权益状态 |
-   * | `QUOTA_EXCEED_ERROR` | 并发、速率或配额超限 | 降低并发速率并检查配额 |
-   * | `SERVER_ERROR` | ASR/Agent/TTS 处理异常 | 记录 `requestId` 与 `payload.stage`，按 `retryable` 决定是否重连重试 |
-   * > 握手阶段若未返回 `101`（如 `401`/`403`/`429`/`5xx`），请检查 HTTP 响应中的错误码与 `x-acs-request-id`。
-   * ### 5.2 超时与限额默认值
-   * | 约束项 | 默认规则 |
+   * | `AUTHENTICATION_ERROR` | Authentication failed | Verify your Alibaba Cloud AccessKey ID/AccessKey secret or STS credentials and signature, then reconnect. |
+   * | `INVALID_REQUEST_ERROR` | Incorrect parameters or frame sequence, audio exceeds limits or times out, no valid speech recognized, or content moderation rejected | Check the input parameters and audio data based on payload.stage and error.message. |
+   * | `PERMISSION_ERROR` | Service not activated, plan not upgraded to support voice, or no application permissions | Check the entitlement status in OpenService and ManageAgentEntitlements. |
+   * | `QUOTA_EXCEED_ERROR` | Concurrency, rate, or quota exceeded | Reduce the concurrency rate and check your quota. |
+   * | `SERVER_ERROR` | ASR, agent, or TTS processing exception | Record the requestId and payload.stage, and decide whether to reconnect and retry based on retryable. |
+   * > If the handshake phase does not return `101` (such as `401`, `403`, `429`, or `5xx`), check the error code and `x-acs-request-id` in the HTTP response.
+   * ### 5.2 Default timeout and quota values
+   * | Constraint | Default rule |
    * | :--- | :--- |
-   * | 握手后等待 `run-task` / `task-started` 后等待首帧音频 / 音频帧间隔 / 末帧至 `finish-audio` | 各 10 秒 |
-   * | 单帧上行音频大小 / 速率 | 最大 64 KiB / 最高 50 帧/秒 |
-   * | 单轮累计上行音频大小 | 默认最大 2.4 MB（且受约 75 秒估算字节上限限制） |
-   * | 单连接最长存活时间 | 默认 300 秒 |
-   * | 空闲心跳 | 约每 10 秒下发 `heartbeat` 文本帧（无需回复）；原生 WebSocket Ping 约每 20 秒（由客户端库自动回复 Pong） |
+   * | Waiting for `run-task` after handshake, waiting for the first audio frame after `task-started`, interval between audio frames, and time from the last frame to `finish-audio` | 10 seconds for each |
+   * | Upstream audio frame size and rate | Maximum 64 KiB per frame and up to 50 frames per second |
+   * | Cumulative upstream audio size per turn | Default maximum of 2.4 MB (also subject to an estimated byte limit of approximately 75 seconds) |
+   * | Maximum connection keep-alive time | Default 300 seconds |
+   * | Idle heartbeat | Sends a `heartbeat` text frame approximately every 10 seconds (no reply required). Native WebSocket Ping is sent approximately every 20 seconds (the client library automatically replies with Pong). |
    * 
    * @param request - StreamVoiceRequest
    * @param headers - map
@@ -503,63 +479,63 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文与多轮续聊。
+   * Uploads voice audio over WebSocket and receives recognized text, agent responses, and synthesized audio, supporting image and text auxiliary input, recognition context, and multi-turn conversations.
    * 
    * @remarks
-   * > **接入前必读**
-   * > 1. 本接口基于 **WebSocket** 协议（`wss://qwenb2bchat.cn-zhangjiakou.aliyuncs.com/v1/api/voice`），请在服务端使用支持自定义握手请求头的 WebSocket 客户端接入。OpenAPI 在线调试、普通 HTTP SDK 和浏览器原生 WebSocket 无法完成握手。
-   * > 2. 首次使用前，请先调用 `OpenService` 开通服务，并通过 `ManageAgentEntitlements` 确认已开通支持实时语音的套餐（`FLAGSHIP` 或 `PROFESSIONAL` 且 `effective=true`）。
-   * > 3. 每条 WebSocket 连接仅处理**一轮**语音交互；下一轮需重新建立连接并重新签名，复用 `communication.sessionId` 即可多轮续聊。
-   * ## 1. 接口基本信息
-   * | 项目 | 说明 |
+   * > **Read before you begin**
+   * > 1. This API is based on the **WebSocket** protocol (`wss://qwenb2bchat.cn-zhangjiakou.aliyuncs.com/v1/api/voice`). Use a WebSocket client that supports custom handshake request headers on the server side for integration. OpenAPI online debugging, standard HTTP SDKs, and native browser WebSocket cannot complete the handshake.
+   * > 2. Before using this API for the first time, invoke OpenService to activate the service, and use ManageAgentEntitlements to confirm that a plan supporting real-time voice (`FLAGSHIP` or `PROFESSIONAL` with `effective=true`) is activated.
+   * > 3. Each WebSocket connection processes only **one turn** of interactive voice response. For the next turn, you must re-establish the connection and re-sign the request. Reuse communication.sessionId to continue multi-turn conversations.
+   * ## 1. Basic API information
+   * | Item | Description |
    * | :--- | :--- |
-   * | 连接地址 | `wss://qwenb2bchat.cn-zhangjiakou.aliyuncs.com/v1/api/voice` |
-   * | 协议与方法 | `GET /v1/api/voice`（HTTP Upgrade 至 WebSocket，握手成功返回 `101 Switching Protocols`） |
-   * | API 名称 / 版本 | `StreamVoice` / `2026-12-19` |
-   * | RAM Action | `qwenb2bchat:StreamVoice` |
-   * | 上行帧类型 | UTF-8 JSON 文本控制帧（`run-task` / `finish-audio` / `cancel-task`）+ 二进制音频帧 |
-   * | 下行帧类型 | UTF-8 JSON 事件帧（`VoiceEvent`）+ 二进制 TTS 合成音频帧 |
-   * | 能力边界 | 依次完成最终 ASR 识别、Agent 回答/卡片/过程消息、按句 TTS 合成；不支持 ASR 中间结果（partial）、全双工打断、单连接多轮或断线续传 |
+   * | Connection endpoint | `wss://qwenb2bchat.cn-zhangjiakou.aliyuncs.com/v1/api/voice` |
+   * | Protocol and method | `GET /v1/api/voice` (HTTP Upgrade to WebSocket, returns `101 Switching Protocols` upon successful handshake) |
+   * | API name and version | StreamVoice / `2026-12-19` |
+   * | RAM action | `qwenb2bchat:StreamVoice` |
+   * | Upstream frame types | UTF-8 JSON text control frames (`run-task` / `finish-audio` / `cancel-task`) and binary audio frames |
+   * | Downstream frame types | UTF-8 JSON event frames (VoiceEvent) and binary TTS synthesized audio frames |
+   * | Capability boundaries | Sequentially completes final ASR recognition, agent responses, cards, and progress messages, and sentence-by-sentence TTS synthesis. Does not support partial ASR results, full-duplex interruption, multi-turn conversations over a single connection, or resumable transmission after disconnection. |
    * ---
-   * ## 2. 握手请求头与鉴权
-   * 握手阶段使用阿里云 OpenAPI **ACS3-HMAC-SHA256** 签名（无需业务网关签名），HTTP Body 为空字节串。
-   * | 请求头 | 类型 | 必填 | 说明 |
+   * ## 2. Handshake request headers and authentication
+   * The handshake phase uses the Alibaba Cloud OpenAPI **ACS3-HMAC-SHA256** signature (business gateway signature is not required). The HTTP body is an empty byte string.
+   * | Header | Type | Required | Description |
    * | :--- | :--- | :---: | :--- |
-   * | `Authorization` | string | 是 | 阿里云 POP ACS3 签名（`ACS3-HMAC-SHA256 Credential=...,SignedHeaders=...,Signature=...`） |
-   * | `x-acs-action` | string | 是 | 固定填 `StreamVoice` |
-   * | `x-acs-version` | string | 是 | 固定填 `2026-12-19` |
-   * | `x-acs-date` | string | 是 | UTC ISO 8601 时间，精确到秒，如 `2026-12-19T08:00:00Z` |
-   * | `x-acs-signature-nonce` | string | 是 | 每次握手唯一随机串（UUID 或随机十六进制串） |
-   * | `x-acs-content-sha256` | string | 是 | 空正文 SHA-256 摘要：`e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-   * | `x-acs-security-token` | string | 否 | 使用 STS 临时凭据时必填，需参与签名 |
+   * | Authorization | string | Yes | Alibaba Cloud POP ACS3 signature (`ACS3-HMAC-SHA256 Credential=...,SignedHeaders=...,Signature=...`). |
+   * | x-acs-action | string | Yes | Set to StreamVoice. |
+   * | x-acs-version | string | Yes | Set to `2026-12-19`. |
+   * | x-acs-date | string | Yes | UTC ISO 8601 time, accurate to seconds, such as `2026-12-19T08:00:00Z`. |
+   * | x-acs-signature-nonce | string | Yes | A unique random string for each handshake (UUID or random hexadecimal string). |
+   * | x-acs-content-sha256 | string | Yes | SHA-256 digest of an empty body: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. |
+   * | x-acs-security-token | string | No | Required when using STS temporary credentials. Must be included in the signature. |
    * ---
-   * ## 3. 上行帧协议（客户端 → 服务端）
-   * 一轮交互的标准上行顺序为：**① 发送 `run-task` 文本帧 → ② 收到 `task-started` 后持续发送二进制音频帧 → ③ 发送 `finish-audio` 文本帧**（如需中途取消可发送 `cancel-task`）。
-   * ### 3.1 `run-task`：开启一轮任务
-   * 握手成功后 **10 秒内**发送，每条连接仅允许发送一次。
-   * | 字段 | 类型 | 必填 | 默认值 | 说明 |
+   * ## 3. Upstream frame protocol (client to server)
+   * The standard upstream sequence for one turn of interaction is: **1. Send a `run-task` text frame -> 2. Continuously send binary audio frames after receiving `task-started` -> 3. Send a `finish-audio` text frame** (send `cancel-task` if you need to cancel midway).
+   * ### 3.1 `run-task`: Start a task
+   * Send within **10 seconds** after a successful handshake. Each connection allows only one such frame.
+   * | Field | Type | Required | Default value | Description |
    * | :--- | :--- | :---: | :---: | :--- |
-   * | `header.action` | string | 是 | — | 固定填 `"run-task"` |
-   * | `communication.appId` | string | 是 | — | 已授权的业务应用 ID（1–128 字符） |
-   * | `communication.sessionId` | string | 是 | — | 会话 ID（`[A-Za-z0-9._-]{1,128}`），多轮续聊时复用 |
-   * | `communication.requestId` | string | 是 | — | 本轮业务请求 ID（`[A-Za-z0-9._-]{1,128}`，不可用 `gw-ingress-` 前缀） |
-   * | `communication.historyOwner` | string | 是 | — | 会话历史托管方：`CLIENT` 或 `GATEWAY`。**仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储**；同一会话内不可切换 |
-   * | `communication.userId` | string | 否 | 匿名 | 应用内用户 ID（最多 256 字符） |
-   * | `params` | object | 否 | `{}` | 透传给 Agent 的业务参数（如已开通深度思考可传 `"deepthink": "true"`）；语音交互请勿传 `directAgent` |
-   * | `data.messages` | array | 否 | `[]` | 本轮附加的图文 `user` 消息（仅限 1 条，支持 `text`、`image_url` 等内容块，支持 URL 或 Base64 Data URL）；历史消息不要放这里 |
-   * | `payload.taskGroup` | string | 是 | — | 固定填 `"audio"` |
-   * | `payload.task` | string | 是 | — | 固定填 `"voice"` |
-   * | `payload.parameters.asr.format` | string | 是 | — | 输入二进制音频格式：`pcm`、`wav` 或 `opus` |
-   * | `payload.parameters.asr.sampleRate` | integer | 是 | — | 输入音频采样率（Hz），如 `16000` 或 `8000`，须与实际音频一致 |
-   * | `payload.parameters.asr.languageHints` | string[] | 否 | `[]` | 语言提示（最多 4 项），如 `["zh"]` |
-   * | `payload.parameters.tts.voice` | string | 否 | 服务默认音色 | 已开通的音色标识 |
-   * | `payload.parameters.tts.format` | string | 否 | `"mp3"` | 输出合成音频格式：`mp3` 或 `pcm` |
-   * | `payload.parameters.tts.sampleRate` | integer | 否 | `22050` | 输出采样率（Hz）：`8000`/`16000`/`22050`/`24000`/`44100`/`48000` |
-   * | `payload.parameters.tts.volume` | integer | 否 | `50` | 音量（`0`–`100`） |
-   * | `payload.parameters.tts.rate` | number | 否 | `1.0` | 语速倍率（`0.5`–`2.0`） |
-   * | `payload.input.context` | array | 否 | `[]` | ASR 识别上下文提示（人名、专业术语等），不作为 Agent 历史 |
-   * | `payload.input.history` | array | 否 | `[]` | 仅 `historyOwner=CLIENT` 时可传，填入此前完整的 `user`/`assistant` 问答对（不含本轮）；`GATEWAY` 模式下请省略 |
-   * **最小请求示例（`run-task`）**：
+   * | header.action | string | Yes | - | Set to `"run-task"`. |
+   * | communication.appId | string | Yes | - | The ID of the authorization business application (1 to 128 characters). |
+   * | communication.sessionId | string | Yes | - | The session ID (`[A-Za-z0-9._-]{1,128}`). Reuse this ID for multi-turn conversations. |
+   * | communication.requestId | string | Yes | - | The business request ID for the current turn (`[A-Za-z0-9._-]{1,128}`). The `gw-ingress-` prefix is not allowed. |
+   * | communication.historyOwner | string | Yes | - | The session information host: `CLIENT` or `GATEWAY`. **The Qwen service stores session information only when the Settings is `GATEWAY`. Otherwise, it does not store session information**. This value cannot be switched within the same session. |
+   * | communication.userId | string | No | anonymity | The user ID within the application (up to 256 characters). |
+   * | params | object | No | `{}` | The business parameters passed through to the agent (for example, pass `"deepthink": "true"` if deep thinking is enabled). Do not pass `directAgent` for interactive voice response. |
+   * | data.messages | array | No | `[]` | The additional image and text `user` messages for the current turn (limited to 1 message, supports content blocks such as `text` and `image_url`, and supports URLs or Base64 data URLs). Do not include historical messages here. |
+   * | payload.taskGroup | string | Yes | - | Set to `"audio"`. |
+   * | payload.task | string | Yes | - | Set to `"voice"`. |
+   * | payload.parameters.asr.format | string | Yes | - | The format of the input binary audio: `pcm`, `wav`, or `opus`. |
+   * | payload.parameters.asr.sampleRate | integer | Yes | - | The sampling rate of the input audio in Hz, such as `16000` or `8000`. This must match the actual audio. |
+   * | payload.parameters.asr.languageHints | string[] | No | `[]` | The language hints (up to 4 items), such as `["zh"]`. |
+   * | payload.parameters.tts.voice | string | No | Default voice of the service | The identity of the active voice. |
+   * | payload.parameters.tts.format | string | No | `"mp3"` | The format of the output synthesized audio: `mp3` or `pcm`. |
+   * | payload.parameters.tts.sampleRate | integer | No | `22050` | The output sampling rate in Hz: `8000`, `16000`, `22050`, `24000`, `44100`, or `48000`. |
+   * | payload.parameters.tts.volume | integer | No | `50` | The volume (`0` to `100`). |
+   * | payload.parameters.tts.rate | number | No | `1.0` | The speech rate multiplier (`0.5` to `2.0`). |
+   * | payload.input.context | array | No | `[]` | The ASR recognition context hints (such as names and Glossary). These are not used as agent history. |
+   * | payload.input.history | array | No | `[]` | Can be passed only when `historyOwner=CLIENT`. Include the complete previous `user`/`assistant` question-and-answer pairs (excluding the current turn). Omit this field in `GATEWAY` pattern. |
+   * **Minimum request example (`run-task`)**:
    * ```json
    * {
    *   "header": { "action": "run-task" },
@@ -579,71 +555,71 @@ export default class Client extends OpenApi {
    *   }
    * }
    * ```
-   * ### 3.2 上传音频帧与结束/取消控制帧
-   * - **音频上传（WebSocket Binary 帧）**：收到服务端 `task-started` 后，按约 100ms（16kHz 16-bit 单声道 PCM 约 3,200 字节）分片连续发送原始音频字节流（单帧不超过 64 KiB，速率不超过 50 帧/秒）。
-   * - **结束音频输入（文本帧）**：音频发送完毕后发送（注意：发送后不要关闭连接，继续读取下行识别、回答与合成音频）：
+   * ### 3.2 Upload audio frames and end/cancel control frames
+   * - **Audio upload (WebSocket binary frame)**: After receiving `task-started` from the server, continuously send raw audio byte streams in chunks of approximately 100 ms (about 3,200 bytes for 16 kHz 16-bit mono PCM). Each frame must not exceed 64 KiB, and the rate must not exceed 50 frames per second.
+   * - **End audio input (text frame)**: Send this after all audio is sent. Note: Do not close the connection after sending this frame. Continue to read downstream recognition, responses, and synthesized audio.
    * ```json
    * { "header": { "action": "finish-audio" }, "payload": {} }
    * ```
-   * - **主动取消本轮（文本帧）**：
+   * - **Actively cancel the current turn (text frame)**:
    * ```json
    * { "header": { "action": "cancel-task" }, "payload": {} }
    * ```
    * ---
-   * ## 4. 下行响应协议（服务端 → 客户端）
-   * 服务端推送 **UTF-8 JSON 事件帧** 与 **二进制 TTS 音频帧**。每次出现 `tts / sentence-synthesis` 事件后，紧跟的一帧 WebSocket **Binary 帧** 即为该句的音频字节（按 `tts.format` 与 `tts.sampleRate` 解码播放）。
-   * ### 4.1 事件字段说明
-   * | 字段 | 类型 | 出现时机 | 说明 |
+   * ## 4. Downstream response protocol (server to client)
+   * The server pushes **UTF-8 JSON event frames** and **binary TTS audio frames**. After each `tts / sentence-synthesis` event, the immediately following WebSocket **binary frame** contains the audio bytes for that sentence (decode and play according to `tts.format` and `tts.sampleRate`).
+   * ### 4.1 Event field descriptions
+   * | Field | Type | Occurrence | Description |
    * | :--- | :--- | :--- | :--- |
-   * | `header.event` | string | 总是 | 事件类型：`task-started`、`result-generated`、`heartbeat`、`task-finished`、`task-failed`、`task-canceled` |
-   * | `communication.requestId` | string | 已知合法请求号时 | 与本轮 `run-task` 中的 `requestId` 一致 |
-   * | `payload.stage` | string | `task-started` / `task-failed` / `task-canceled` | 当前/终止阶段：`request`、`asr`、`agent` 或 `tts` |
-   * | `payload.status` | string | `task-canceled` | 固定为 `"CANCELED"` |
-   * | `payload.retryable` | boolean | `task-failed` | 是否可新建连接重试（为 `true` 时也需重连并重新签名，不支持原任务续传） |
-   * | `payload.output.stage` | string | `result-generated` | 输出所属阶段：`asr`、`agent` 或 `tts` |
-   * | `payload.output.type` | string | `agent` / `tts` | `agent`：`response`（完整响应，推荐）或 `progress`（过程状态栏）；`tts`：`sentence-begin`、`sentence-synthesis`、`sentence-end` |
-   * | `payload.output.text` | string | `asr` 终稿 / `agent` 兼容终稿 | 最终语音识别文本或完整回答文本 |
-   * | `payload.output.delta` | string | `agent` 兼容增量 | 回答文字增量片段（如已消费 `type=response`，勿重复拼接） |
-   * | `payload.output.response` | object | `agent` (`type=response`) | 与 `Chat` 接口结构一致的业务响应对象（含 `data.messages` 等） |
-   * | `payload.output.sentence` | object | `tts` | 句子信息：`index`（句子序号），`sentence-begin` 时含该句 `text` |
-   * | `error` | object | `task-failed` | 错误详情，含 `code`、`message`、`requestId` |
-   * ### 4.2 典型下行事件示例
+   * | header.event | string | Always | The event type: `task-started`, `result-generated`, `heartbeat`, `task-finished`, `task-failed`, or `task-canceled`. |
+   * | communication.requestId | string | When a valid request ID is known | The same as the requestId in the `run-task` frame for the current turn. |
+   * | payload.stage | string | `task-started`, `task-failed`, or `task-canceled` | The current or terminated stage: `request`, `asr`, `agent`, or `tts`. |
+   * | payload.status | string | `task-canceled` | Fixed to `"CANCELED"`. |
+   * | payload.retryable | boolean | `task-failed` | Specifies whether you can retry by creating a new connection. Even if this is `true`, you must reconnect and re-sign the request. Resuming the original task is not supported. |
+   * | payload.output.stage | string | `result-generated` | The stage to which the output belongs: `asr`, `agent`, or `tts`. |
+   * | payload.output.type | string | `agent` or `tts` | For `agent`: `response` (complete response, recommended) or `progress` (progress status bar). For `tts`: `sentence-begin`, `sentence-synthesis`, or `sentence-end`. |
+   * | payload.output.text | string | Final `asr` transcript or `agent` compatible final text | The final speech recognition text or the complete response text. |
+   * | payload.output.delta | string | `agent` compatible incremental text | The incremental text fragment of the response. Do not concatenate this repeatedly if you have already consumed `type=response`. |
+   * | payload.output.response | object | `agent` (`type=response`) | The business response object with the same structure as the Chat API (including data.messages). |
+   * | payload.output.sentence | object | `tts` | The sentence information: `index` (sentence sequence number). Includes the `text` of the sentence during `sentence-begin`. |
+   * | error | object | `task-failed` | The error details, including `code`, `message`, and `requestId`. |
+   * ### 4.2 Typical downstream event examples
    * ```json
-   * // 1. 任务已受理（收到后开始上传二进制音频）
+   * // 1. Task accepted (start uploading binary audio after receiving this)
    * {"header":{"event":"task-started"},"communication":{"requestId":"voice-001"},"payload":{"stage":"asr"}}
-   * // 2. ASR 最终识别结果
-   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"asr","text":"杭州今天天气怎么样？","final":true}}}
-   * // 3. Agent 回答响应（推荐消费 type=response）
-   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"agent","type":"response","event":"message","response":{"communication":{"requestId":"voice-001","sessionId":"session-001","appId":"your-app","responseId":1},"data":{"messages":[{"mimeType":"multi_load/iframe","status":"processing","content":"杭州今天多云，气温 18°C。"}]}}}}}
-   * // 4. TTS 句首 → 合成头（紧跟一帧 Binary 音频）→ 句末
-   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"tts","type":"sentence-begin","sentence":{"index":0,"text":"杭州今天多云，气温 18°C。"}}}}
+   * // 2. Final ASR recognition result
+   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"asr","text":"How is the weather in Hangzhou today?","final":true}}}
+   * // 3. Agent response (recommended to consume type=response)
+   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"agent","type":"response","event":"message","response":{"communication":{"requestId":"voice-001","sessionId":"session-001","appId":"your-app","responseId":1},"data":{"messages":[{"mimeType":"multi_load/iframe","status":"processing","content":"It is cloudy in Hangzhou today, with a temperature of 18°C."}]}}}}}
+   * // 4. TTS sentence start -> synthesis header (followed immediately by a binary audio frame) -> sentence end
+   * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"tts","type":"sentence-begin","sentence":{"index":0,"text":"It is cloudy in Hangzhou today, with a temperature of 18°C."}}}}
    * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"tts","type":"sentence-synthesis","sentence":{"index":0}}}}
-   * // [紧跟一帧 WebSocket Binary 音频数据]
+   * // [Followed immediately by a WebSocket binary audio data frame]
    * {"header":{"event":"result-generated"},"communication":{"requestId":"voice-001"},"payload":{"output":{"stage":"tts","type":"sentence-end","sentence":{"index":0}}}}
-   * // 5. 整轮完成（随后服务端关闭连接）
+   * // 5. Entire turn completed (the server then closes the connection)
    * {"header":{"event":"task-finished"},"communication":{"requestId":"voice-001"},"payload":{}}
-   * // 6. 整轮失败
-   * {"header":{"event":"task-failed"},"communication":{"requestId":"voice-001"},"payload":{"stage":"asr","retryable":false},"error":{"code":"INVALID_REQUEST_ERROR","message":"未识别到有效语音","requestId":"voice-001"}}
+   * // 6. Entire turn failed
+   * {"header":{"event":"task-failed"},"communication":{"requestId":"voice-001"},"payload":{"stage":"asr","retryable":false},"error":{"code":"INVALID_REQUEST_ERROR","message":"No valid speech recognized","requestId":"voice-001"}}
    * ```
    * ---
-   * ## 5. 错误码与连接约束
-   * ### 5.1 常见错误码（`task-failed`）
-   * | `error.code` | 常见原因 | 处理建议 |
+   * ## 5. Error codes and connection constraints.
+   * ### 5.1 Common error codes (`task-failed`)
+   * | error.code | Common cause | Solution |
    * | :--- | :--- | :--- |
-   * | `AUTHENTICATION_ERROR` | 身份校验失败 | 核对阿里云 AK/SK 或 STS 凭据及签名后重连 |
-   * | `INVALID_REQUEST_ERROR` | 参数/帧顺序错误、音频超限或超时、未识别到有效语音、内容审核拒绝 | 按 `payload.stage` 与 `error.message` 检查入参和音频数据 |
-   * | `PERMISSION_ERROR` | 未开通服务、未升级支持语音的套餐或无应用权限 | 检查 `OpenService` 及 `ManageAgentEntitlements` 权益状态 |
-   * | `QUOTA_EXCEED_ERROR` | 并发、速率或配额超限 | 降低并发速率并检查配额 |
-   * | `SERVER_ERROR` | ASR/Agent/TTS 处理异常 | 记录 `requestId` 与 `payload.stage`，按 `retryable` 决定是否重连重试 |
-   * > 握手阶段若未返回 `101`（如 `401`/`403`/`429`/`5xx`），请检查 HTTP 响应中的错误码与 `x-acs-request-id`。
-   * ### 5.2 超时与限额默认值
-   * | 约束项 | 默认规则 |
+   * | `AUTHENTICATION_ERROR` | Authentication failed | Verify your Alibaba Cloud AccessKey ID/AccessKey secret or STS credentials and signature, then reconnect. |
+   * | `INVALID_REQUEST_ERROR` | Incorrect parameters or frame sequence, audio exceeds limits or times out, no valid speech recognized, or content moderation rejected | Check the input parameters and audio data based on payload.stage and error.message. |
+   * | `PERMISSION_ERROR` | Service not activated, plan not upgraded to support voice, or no application permissions | Check the entitlement status in OpenService and ManageAgentEntitlements. |
+   * | `QUOTA_EXCEED_ERROR` | Concurrency, rate, or quota exceeded | Reduce the concurrency rate and check your quota. |
+   * | `SERVER_ERROR` | ASR, agent, or TTS processing exception | Record the requestId and payload.stage, and decide whether to reconnect and retry based on retryable. |
+   * > If the handshake phase does not return `101` (such as `401`, `403`, `429`, or `5xx`), check the error code and `x-acs-request-id` in the HTTP response.
+   * ### 5.2 Default timeout and quota values
+   * | Constraint | Default rule |
    * | :--- | :--- |
-   * | 握手后等待 `run-task` / `task-started` 后等待首帧音频 / 音频帧间隔 / 末帧至 `finish-audio` | 各 10 秒 |
-   * | 单帧上行音频大小 / 速率 | 最大 64 KiB / 最高 50 帧/秒 |
-   * | 单轮累计上行音频大小 | 默认最大 2.4 MB（且受约 75 秒估算字节上限限制） |
-   * | 单连接最长存活时间 | 默认 300 秒 |
-   * | 空闲心跳 | 约每 10 秒下发 `heartbeat` 文本帧（无需回复）；原生 WebSocket Ping 约每 20 秒（由客户端库自动回复 Pong） |
+   * | Waiting for `run-task` after handshake, waiting for the first audio frame after `task-started`, interval between audio frames, and time from the last frame to `finish-audio` | 10 seconds for each |
+   * | Upstream audio frame size and rate | Maximum 64 KiB per frame and up to 50 frames per second |
+   * | Cumulative upstream audio size per turn | Default maximum of 2.4 MB (also subject to an estimated byte limit of approximately 75 seconds) |
+   * | Maximum connection keep-alive time | Default 300 seconds |
+   * | Idle heartbeat | Sends a `heartbeat` text frame approximately every 10 seconds (no reply required). Native WebSocket Ping is sent approximately every 20 seconds (the client library automatically replies with Pong). |
    * 
    * @param request - StreamVoiceRequest
    * @returns StreamVoiceResponse

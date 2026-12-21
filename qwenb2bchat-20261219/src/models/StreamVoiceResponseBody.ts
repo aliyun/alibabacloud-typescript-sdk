@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StreamVoiceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 仅描述 WebSocket 接入/握手的请求标识，不代表后续语音轮次或音频结果。成功连接后使用下文 VoiceEvent 文本事件和 VoiceOutputAudio 二进制帧，不能把整条 WSS 连接按单次 JSON 响应处理。
+   * The handshake request correlation ID.
    * 
    * @example
    * example-platform-request-id

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ManageAgentEntitlementsRequest extends $dara.Model {
   /**
    * @remarks
-   * 权益操作。QUERY 查询，UPGRADE 升级，DOWNGRADE 降级。
+   * The entitlement operation. Valid values: QUERY, UPGRADE, and DOWNGRADE.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ManageAgentEntitlementsRequest extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * 目标版本。升级和降级时必填。
+   * The target edition. This parameter is required for upgrades and downgrades.
    * 
    * @example
    * PROFESSIONAL
@@ -23,7 +23,7 @@ export class ManageAgentEntitlementsRequest extends $dara.Model {
   edition?: string;
   /**
    * @remarks
-   * 幂等标识。升降级时必填。同一操作重试沿用原值，格式为 1 至 64 位字母、数字或 ._-。
+   * The idempotency token. This parameter is required for upgrades and downgrades. Use the same value for retries of the same operation. The value must be 1 to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
    * 
    * @example
    * entitlement-change-001
