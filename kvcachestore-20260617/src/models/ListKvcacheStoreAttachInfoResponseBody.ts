@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListKVCacheStoreAttachInfoResponseBodyAttachInfos extends $dara.Model {
   /**
    * @remarks
-   * The time of the last mount operation in ISO 8601 format. If the instance is not mounted, the value is null.
+   * The time of the last mount operation. The time follows the ISO 8601 standard. If the instance is not mounted, null is returned.
    * 
    * @example
    * 2026-06-20T08:30:00Z
@@ -21,7 +21,7 @@ export class ListKVCacheStoreAttachInfoResponseBodyAttachInfos extends $dara.Mod
   capacity?: number;
   /**
    * @remarks
-   * The SN of the NVMe controller. This parameter is returned only when Protocol is set to nvme.
+   * The NVMe controller SN. This parameter is returned only when protocol is set to nvme.
    * 
    * @example
    * kvaaaaaaaaaaaaaaaa
@@ -53,7 +53,7 @@ export class ListKVCacheStoreAttachInfoResponseBodyAttachInfos extends $dara.Mod
   mountPointId?: string;
   /**
    * @remarks
-   * The NGUID of the NVMe channel device. This parameter is returned only when Protocol is set to nvme.
+   * The NGUID of the NVMe channel device. This parameter is returned only when protocol is set to nvme.
    * 
    * @example
    * 00000000-0000-0000-0000-000000000001
@@ -77,7 +77,7 @@ export class ListKVCacheStoreAttachInfoResponseBodyAttachInfos extends $dara.Mod
   regionId?: string;
   /**
    * @remarks
-   * The mount status. Valid values: Attaching, Attached, and Detaching. After the instance is unmounted, the record is deleted and not returned.
+   * The mount status. Valid values: Attaching, Attached, and Detaching. The record is deleted and not returned after the unmount operation is completed.
    * 
    * @example
    * Attached
@@ -93,7 +93,7 @@ export class ListKVCacheStoreAttachInfoResponseBodyAttachInfos extends $dara.Mod
   type?: string;
   /**
    * @remarks
-   * The ID of the compute-side VSC.
+   * The compute-side VSC ID.
    * 
    * @example
    * vsc-001
@@ -160,7 +160,7 @@ export class ListKVCacheStoreAttachInfoResponseBody extends $dara.Model {
   attachInfos?: ListKVCacheStoreAttachInfoResponseBodyAttachInfos[];
   /**
    * @remarks
-   * The query token, which is used to query the next batch of data.
+   * The query token. This token is used to query the next batch of data.
    * 
    * @example
    * AAAAARbaCuN6hiD08qrLdwJ9Fh3NUkN7qf+fcWj7joK8M6tU
@@ -192,7 +192,7 @@ export class ListKVCacheStoreAttachInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned for paging in a paged query.
+   * The total number of entries returned for paging.
    * 
    * @example
    * 2

@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListKVCacheStoreAttachInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of KvcsIds of the KVCacheStores to query. You can specify up to 100 KvcsIds.
+   * The compute instance ID.
+   * 
+   * @example
+   * i-dhag651dsda
+   */
+  instanceId?: string;
+  /**
+   * @remarks
+   * The list of KVCacheStore KvcsIds to query. You can specify up to 100 IDs.
    * 
    * This parameter is required.
    */
@@ -22,7 +30,7 @@ export class ListKVCacheStoreAttachInfoRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The query token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.
+   * The query token. Set the value to the NextToken value returned in the last call to this operation. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.
    * 
    * @example
    * your-client-token
@@ -30,7 +38,7 @@ export class ListKVCacheStoreAttachInfoRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The page number for paging. This parameter is used together with PageSize for a paged query. If the specified page number exceeds the total number of pages, the last page is returned.
+   * The page number for paging. This parameter is used together with PageSize. If the specified page number exceeds the total number of pages, the last page is returned.
    * 
    * @example
    * 6
@@ -38,7 +46,7 @@ export class ListKVCacheStoreAttachInfoRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The settings for the number of entries per page for paging in a paged query.
+   * The settings for the number of entries per page in paging.
    * 
    * @example
    * 20
@@ -46,7 +54,7 @@ export class ListKVCacheStoreAttachInfoRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region ID, such as cn-hangzhou.
+   * The region ID. Example: cn-hangzhou.
    * 
    * This parameter is required.
    * 
@@ -56,7 +64,7 @@ export class ListKVCacheStoreAttachInfoRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the compute-side VSC. If you specify this parameter, the mount records are filtered by the specified VSC.
+   * The compute-side VSC ID. If you specify this parameter, the mount records are filtered by the specified VSC.
    * 
    * @example
    * vsc-dhag651dsda
@@ -64,6 +72,7 @@ export class ListKVCacheStoreAttachInfoRequest extends $dara.Model {
   vscId?: string;
   static names(): { [key: string]: string } {
     return {
+      instanceId: 'InstanceId',
       kvcsIds: 'KvcsIds',
       maxResults: 'MaxResults',
       nextToken: 'NextToken',
@@ -76,6 +85,7 @@ export class ListKVCacheStoreAttachInfoRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      instanceId: 'string',
       kvcsIds: { 'type': 'array', 'itemType': 'string' },
       maxResults: 'number',
       nextToken: 'string',
