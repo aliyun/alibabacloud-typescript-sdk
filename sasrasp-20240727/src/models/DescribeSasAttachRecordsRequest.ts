@@ -15,7 +15,7 @@ export class DescribeSasAttachRecordsRequest extends $dara.Model {
   applicationId?: string;
   /**
    * @remarks
-   * The region ID of the onboarded asset.
+   * The region ID of the accessed asset.
    * 
    * @example
    * cn-hangzhou
@@ -24,11 +24,11 @@ export class DescribeSasAttachRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The accessed state of the RASP probe. Valid values:
-   * - 0: All onboarded.
-   * - 1: Partially onboarded.
-   * - 2: Onboarding failed.
-   * - 3: Onboarding.
-   * - 4: Not onboarded.
+   * - 0: All accessed.
+   * - 1: Partially accessed.
+   * - 2: Access failed.
+   * - 3: Accessing.
+   * - 4: Not accessed.
    * 
    * @example
    * 0
@@ -36,7 +36,7 @@ export class DescribeSasAttachRecordsRequest extends $dara.Model {
   attachState?: number;
   /**
    * @remarks
-   * The RASP probe onboarding switch. Valid values:
+   * The RASP probe access switch. Valid values:
    * - ON: Enabled.
    * - OFF: Disabled.
    * 
@@ -60,16 +60,16 @@ export class DescribeSasAttachRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The RASP probe installation status. The value is a numeric string and has the same meaning as the response parameter InstallState. Valid values:
-   * - 0: Installed.
+   * - 0: Installation succeeded.
    * - 1: Installing.
    * - 2: Installation failed.
    * - 3: Installation timed out.
-   * - 4: Uninstalled.
+   * - 4: Uninstallation succeeded.
    * - 5: Uninstalling.
    * - 6: Uninstallation failed.
    * - 7: Uninstallation timed out.
    * 
-   * The list and count of host onboarding records are filtered based on this parameter. The list of SAE onboarding records is not filtered based on this parameter. If SaeAppId is specified, the SAE count is filtered based on this parameter. If SaeAppId is not specified, neither the merged SAE list nor the count is filtered based on this parameter.
+   * The list and count of host access records are filtered by this parameter. The list of SAE access records is not filtered by this parameter. If SaeAppId is specified, the SAE count is filtered by this parameter. If SaeAppId is not specified, neither the merged SAE list nor the count is filtered by this parameter.
    * 
    * @example
    * 0
@@ -129,7 +129,7 @@ export class DescribeSasAttachRecordsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the Serverless App Engine (SAE) application under the current account. The application is not required to belong to the application group specified by ApplicationId.
+   * The application ID of Serverless App Engine (SAE) under the current account. The application is not required to belong to the application group specified by ApplicationId.
    * 
    * @example
    * 7171a6ca-d1cd-4928-8642-7d5cfe69****

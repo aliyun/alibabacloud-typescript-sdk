@@ -57,8 +57,8 @@ export class DescribeSasApplicationsRequest extends $dara.Model {
   /**
    * @remarks
    * The protection pattern. Valid values:
-   * - monitor: monitoring
-   * - block: blocking
+   * - monitor: Monitoring.
+   * - block: Blocking.
    * 
    * @example
    * block
@@ -85,11 +85,11 @@ export class DescribeSasApplicationsRequest extends $dara.Model {
   /**
    * @remarks
    * The sort field. Valid values:
-   * - authorizedProcess: the number of authorized processes
-   * - accessedProcess: the number of accessed processes
-   * - attackCount: attack statistics
+   * - authorizedProcess: The number of authorized processes.
+   * - accessedProcess: The number of accessed processes.
+   * - attackCount: The attack statistics.
    * 
-   * The number of processes is counted based on active instances. Attack statistics refer to the number of alerts in the last 30 days. If this parameter is not specified, the application groups are sorted in descending order of creation time, with the most recently created application groups displayed first. If a sort field is specified, a maximum of 10,000 matched application groups are sorted and paginated.
+   * The number of processes is counted based on active instances. The attack statistics indicate the number of alerts in the last 30 days. If this parameter is not specified, the application groups are sorted in descending order of creation time, with the most recently created application groups displayed first. If a sort field is specified, a maximum of 10,000 matched application groups are sorted and paginated.
    * 
    * @example
    * attackCount
@@ -98,8 +98,8 @@ export class DescribeSasApplicationsRequest extends $dara.Model {
   /**
    * @remarks
    * The sort order. Valid values:
-   * - asc: ascending order
-   * - desc: descending order
+   * - asc: Ascending order.
+   * - desc: Descending order.
    * 
    * Default value: desc.
    * 

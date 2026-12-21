@@ -15,7 +15,7 @@ export class DescribeSasEcsAttachMsgRequest extends $dara.Model {
   ecsUuID?: string;
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language of the returned information. Valid values:
    * - zh: Chinese.
    * - en: English.
    * 
@@ -27,7 +27,7 @@ export class DescribeSasEcsAttachMsgRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of the page to return. Pages start from page 1.
+   * The page number to query. Pages start from 1.
    * 
    * This parameter is required.
    * 

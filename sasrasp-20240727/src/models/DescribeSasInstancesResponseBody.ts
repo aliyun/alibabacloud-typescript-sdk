@@ -41,9 +41,9 @@ export class DescribeSasInstancesResponseBodyInstances extends $dara.Model {
   applicationName?: string;
   /**
    * @remarks
-   * Specifies whether circuit breaking for protection is triggered. Valid values:
-   * - true: Triggered.
-   * - false: Not triggered.
+   * Specifies whether protection circuit breaking is triggered. Valid values:
+   * - true: Circuit breaking is triggered.
+   * - false: Circuit breaking is not triggered.
    * 
    * @example
    * false
@@ -111,7 +111,7 @@ export class DescribeSasInstancesResponseBodyInstances extends $dara.Model {
   osVersion?: string;
   /**
    * @remarks
-   * The process identifier of the instance.
+   * The process ID of the instance.
    * 
    * @example
    * 12345

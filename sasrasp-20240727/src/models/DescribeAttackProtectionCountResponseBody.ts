@@ -29,7 +29,7 @@ export class DescribeAttackProtectionCountResponseBody extends $dara.Model {
   blockMediumCount?: number;
   /**
    * @remarks
-   * The number of monitored high-risk events.
+   * The number of monitored high-risk alerts.
    * 
    * @example
    * 0
@@ -37,7 +37,7 @@ export class DescribeAttackProtectionCountResponseBody extends $dara.Model {
   monitorHighCount?: number;
   /**
    * @remarks
-   * The number of monitored low-risk events.
+   * The number of monitored low-risk alerts.
    * 
    * @example
    * 0
@@ -45,7 +45,7 @@ export class DescribeAttackProtectionCountResponseBody extends $dara.Model {
   monitorLowCount?: number;
   /**
    * @remarks
-   * The number of monitored medium-risk events.
+   * The number of monitored medium-risk alerts.
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class DescribeAttackProtectionCountResponseBody extends $dara.Model {
   monitorMediumCount?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 400E8C8C-ADD3-5F25-9038-BDC057841D20

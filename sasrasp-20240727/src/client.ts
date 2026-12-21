@@ -34,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the attack prevention counters.
+   * Retrieves attack prevention counts.
    * 
    * @param request - DescribeAttackProtectionCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -73,7 +73,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the attack prevention counters.
+   * Retrieves attack prevention counts.
    * 
    * @param request - DescribeAttackProtectionCountRequest
    * @returns DescribeAttackProtectionCountResponse
@@ -204,7 +204,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.
+   * Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App DPI engine (SAE) application based on a list of pod IDs.
    * 
    * @param request - DescribeSaeMsgByPodListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -241,7 +241,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.
+   * Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App DPI engine (SAE) application based on a list of pod IDs.
    * 
    * @param request - DescribeSaeMsgByPodListRequest
    * @returns DescribeSaeMsgByPodListResponse
@@ -334,7 +334,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query on the RASP probe onboarding records of a specified application by using paging.
+   * Queries the RASP probe access records for a specified application by paging.
    * 
    * @param request - DescribeSasAttachRecordsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -423,7 +423,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query on the RASP probe onboarding records of a specified application by using paging.
+   * Queries the RASP probe access records for a specified application by paging.
    * 
    * @param request - DescribeSasAttachRecordsRequest
    * @returns DescribeSasAttachRecordsResponse
@@ -434,7 +434,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.
+   * Performs a paging query to retrieve the runtime application self-protection (RASP) onboarding details of a specified ECS asset.
    * 
    * @param request - DescribeSasEcsAttachMsgRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -479,7 +479,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.
+   * Performs a paging query to retrieve the runtime application self-protection (RASP) onboarding details of a specified ECS asset.
    * 
    * @param request - DescribeSasEcsAttachMsgRequest
    * @returns DescribeSasEcsAttachMsgResponse
@@ -490,7 +490,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.
+   * Queries application protection instances and their associated applications, hosts, and RASP agent information by paging.
    * 
    * @param request - DescribeSasInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -569,7 +569,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.
+   * Queries application protection instances and their associated applications, hosts, and RASP agent information by paging.
    * 
    * @param request - DescribeSasInstancesRequest
    * @returns DescribeSasInstancesResponse

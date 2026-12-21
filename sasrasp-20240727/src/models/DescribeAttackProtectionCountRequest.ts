@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAttackProtectionCountRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of agent to query.
+   * The type of agent to retrieve.
    * 
    * @example
    * sas
@@ -13,22 +13,22 @@ export class DescribeAttackProtectionCountRequest extends $dara.Model {
   agentType?: string;
   /**
    * @remarks
-   * The end time, in milliseconds (UNIX timestamp).
+   * The end time of the query, specified as a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 
    * @example
-   * 1767456000000
+   * 1796016150
    */
   endTimestamp?: number;
   /**
    * @remarks
-   * The start time, in milliseconds (UNIX timestamp).
+   * The start time of the query, specified as a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 
    * @example
-   * 1739289981765
+   * 1796012550
    */
   startTimestamp?: number;
   static names(): { [key: string]: string } {

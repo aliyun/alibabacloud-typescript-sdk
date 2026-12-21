@@ -8,7 +8,7 @@ export class DescribeSasEcsAttachMsgResponseBodyEcsAttachMsgList extends $dara.M
    * The RASP accessed state. Valid values:
    * - 0: Success.
    * - -1: Dynamic injection exception.
-   * - -2: No RASP instance exists for the specified PID.
+   * - -2: No RASP instance exists for the corresponding PID.
    * - -11: Dynamic installation timeout.
    * 
    * @example
@@ -33,7 +33,7 @@ export class DescribeSasEcsAttachMsgResponseBodyEcsAttachMsgList extends $dara.M
   cmdLine?: string;
   /**
    * @remarks
-   * The error message generated during the RASP onboarding process.
+   * The exception information during the RASP onboarding process.
    * 
    * @example
    * Manually onboarded

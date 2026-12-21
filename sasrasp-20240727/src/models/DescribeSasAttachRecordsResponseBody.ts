@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSasAttachRecordsResponseBodyAccessList extends $dara.Model {
   /**
    * @remarks
-   * The total number of onboarded assets.
+   * The total number of accessed assets.
    * 
    * @example
    * 1001
@@ -13,7 +13,7 @@ export class DescribeSasAttachRecordsResponseBodyAccessList extends $dara.Model 
   allAttachNum?: number;
   /**
    * @remarks
-   * The type of the onboarded asset. Valid values:
+   * The type of the accessed asset. Valid values:
    * - host: Host.
    * - sae: SAE application.
    * 
@@ -23,7 +23,7 @@ export class DescribeSasAttachRecordsResponseBodyAccessList extends $dara.Model 
   assetType?: string;
   /**
    * @remarks
-   * The region ID of the onboarded asset.
+   * The region ID of the accessed asset.
    * 
    * @example
    * cn-hangzhou
@@ -32,11 +32,11 @@ export class DescribeSasAttachRecordsResponseBodyAccessList extends $dara.Model 
   /**
    * @remarks
    * The accessed state of the RASP probe. Valid values:
-   * - 0: All onboarded.
-   * - 1: Partially onboarded.
-   * - 2: Onboarding failed.
-   * - 3: Onboarding.
-   * - 4: Not onboarded.
+   * - 0: All accessed.
+   * - 1: Partially accessed.
+   * - 2: Access failed.
+   * - 3: Accessing.
+   * - 4: Not accessed.
    * 
    * @example
    * 0
@@ -44,7 +44,7 @@ export class DescribeSasAttachRecordsResponseBodyAccessList extends $dara.Model 
   attachState?: number;
   /**
    * @remarks
-   * The RASP probe onboarding switch. Valid values:
+   * The RASP probe access switch. Valid values:
    * - ON: Enabled.
    * - OFF: Disabled.
    * 
@@ -63,11 +63,11 @@ export class DescribeSasAttachRecordsResponseBodyAccessList extends $dara.Model 
   /**
    * @remarks
    * The RASP probe installation status. Valid values:
-   * - 0: Installed.
+   * - 0: Installation succeeded.
    * - 1: Installing.
    * - 2: Installation failed.
    * - 3: Installation timed out.
-   * - 4: Uninstalled.
+   * - 4: Uninstallation succeeded.
    * - 5: Uninstalling.
    * - 6: Uninstallation failed.
    * - 7: Uninstallation timed out.
@@ -102,7 +102,7 @@ export class DescribeSasAttachRecordsResponseBodyAccessList extends $dara.Model 
   intranetIp?: string;
   /**
    * @remarks
-   * The number of successfully onboarded assets.
+   * The number of successfully accessed assets.
    * 
    * @example
    * 998
@@ -172,7 +172,7 @@ export class DescribeSasAttachRecordsResponseBodyAccessList extends $dara.Model 
 export class DescribeSasAttachRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of RASP probe onboarding records, which can include host or SAE application onboarding records.
+   * The list of RASP probe access records, which can include host or SAE application access records.
    */
   accessList?: DescribeSasAttachRecordsResponseBodyAccessList[];
   /**
@@ -185,7 +185,7 @@ export class DescribeSasAttachRecordsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of onboarding records. When SAE records are involved, the filtering and merging rules for the list and count are not completely consistent. This value is not guaranteed to be equal to the total number of entries counted based on the list rules.
+   * The total number of access records. When SAE records are involved, the filtering and merging rules for the list and count are not completely consistent. This value is not guaranteed to be equal to the total number of records counted according to the list rules.
    * 
    * @example
    * 50
