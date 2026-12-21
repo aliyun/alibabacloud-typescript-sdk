@@ -2,12 +2,10 @@
 import * as $dara from '@darabonba/typescript';
 
 
-/**
- */
 export class DetectAigcImageResponseBodyBody extends $dara.Model {
   /**
    * @remarks
-   * The confidence level. Value range: 0 to 1. A higher value indicates a higher probability.
+   * **Confidence score**. Valid values: 0 to 1. A larger value indicates a higher probability.
    * 
    * @example
    * 0.51
@@ -15,9 +13,9 @@ export class DetectAigcImageResponseBodyBody extends $dara.Model {
   confidence?: string;
   /**
    * @remarks
-   * The detection label. Valid values:
-   * - `ai_generated`: AI-generated.
-   * - `non_ai_generated`: Not AI-generated.
+   * **Detection label**. Valid values:
+   * - ai_generated: AI-generated.
+   * - non_ai_generated: Non-AI-generated.
    * 
    * @example
    * ai_generated
@@ -54,7 +52,7 @@ export class DetectAigcImageResponseBody extends $dara.Model {
   body?: DetectAigcImageResponseBodyBody[];
   /**
    * @remarks
-   * The business error code. The value `OK` is returned if the request was successful.
+   * The business error code. If the request is successful, OK is returned.
    * 
    * @example
    * OK
@@ -62,7 +60,7 @@ export class DetectAigcImageResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code. The value `200` is returned if the request was successful.
+   * The HTTP status code. If the request is successful, 200 is returned.
    * 
    * @example
    * 200
@@ -70,7 +68,7 @@ export class DetectAigcImageResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The additional information. The value `success` is returned if the request was successful.
+   * The additional information. If the request is successful, success is returned.
    * 
    * @example
    * success

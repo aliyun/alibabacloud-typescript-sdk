@@ -8,7 +8,7 @@ export class GetSensitiveScanResultResponseBodyResultOssObjectDetailRuleList ext
    * The category name of the rule.
    * 
    * @example
-   * 个人信息
+   * Personal information
    */
   categoryName?: string;
   /**
@@ -32,7 +32,7 @@ export class GetSensitiveScanResultResponseBodyResultOssObjectDetailRuleList ext
    * The rule name.
    * 
    * @example
-   * 身份证号
+   * ID card number
    */
   ruleName?: string;
   static names(): { [key: string]: string } {
@@ -65,7 +65,7 @@ export class GetSensitiveScanResultResponseBodyResultOssObjectDetailRuleList ext
 export class GetSensitiveScanResultResponseBodyResultOssObjectDetail extends $dara.Model {
   /**
    * @remarks
-   * The name of the bucket to which the object belongs.
+   * **The name of the bucket to which the object belongs.**
    * 
    * @example
    * aideepsign-bucket
@@ -73,15 +73,15 @@ export class GetSensitiveScanResultResponseBodyResultOssObjectDetail extends $da
   bucketName?: string;
   /**
    * @remarks
-   * The sensitive data category name.
+   * **The sensitive data category name.**
    * 
    * @example
-   * 个人信息
+   * Personal information
    */
   categoryName?: string;
   /**
    * @remarks
-   * The name of the scanned object.
+   * **The name of the scanned object.**
    * 
    * @example
    * abc12345.jpg
@@ -89,7 +89,7 @@ export class GetSensitiveScanResultResponseBodyResultOssObjectDetail extends $da
   name?: string;
   /**
    * @remarks
-   * The overall risk level name.
+   * **The overall risk level name.**
    * 
    * @example
    * S2
@@ -97,7 +97,7 @@ export class GetSensitiveScanResultResponseBodyResultOssObjectDetail extends $da
   riskLevelName?: string;
   /**
    * @remarks
-   * The list of sensitive data rules that are hit.
+   * The list of matched sensitive data rules.
    */
   ruleList?: GetSensitiveScanResultResponseBodyResultOssObjectDetailRuleList[];
   static names(): { [key: string]: string } {
@@ -135,7 +135,7 @@ export class GetSensitiveScanResultResponseBodyResultOssObjectDetail extends $da
 export class GetSensitiveScanResultResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The name of the scanned object.
+   * The scan object name.
    */
   ossObjectDetail?: GetSensitiveScanResultResponseBodyResultOssObjectDetail;
   static names(): { [key: string]: string } {
@@ -165,7 +165,7 @@ export class GetSensitiveScanResultResponseBodyResult extends $dara.Model {
 export class GetSensitiveScanResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. The value "OK" is returned when the request succeeds.
+   * The business error code. If the request is successful, "OK" is returned.
    * 
    * @example
    * OK
@@ -173,7 +173,7 @@ export class GetSensitiveScanResultResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code. The value 200 is returned when the request succeeds.
+   * The HTTP status code. If the request is successful, 200 is returned.
    * 
    * @example
    * 200
@@ -181,7 +181,7 @@ export class GetSensitiveScanResultResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The additional information. The value "success" is returned when the request succeeds.
+   * The additional information. If the request is successful, "success" is returned.
    * 
    * @example
    * success
@@ -197,15 +197,12 @@ export class GetSensitiveScanResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The scan result. This parameter is returned only when the status is completed.
+   * The scan results. This parameter is returned only when the task status is `completed`.
    */
   result?: GetSensitiveScanResultResponseBodyResult;
   /**
    * @remarks
-   * The task status. Valid values:
-   * - running: The task is running.
-   * - completed: The task is completed.
-   * - terminated: The task is terminated or failed.
+   * The task status. Valid values: `running` (running), `completed` (completed), and `terminated` (terminated or failed).
    * 
    * @example
    * completed
@@ -213,7 +210,7 @@ export class GetSensitiveScanResultResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

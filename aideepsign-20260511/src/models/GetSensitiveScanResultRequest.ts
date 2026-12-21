@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSensitiveScanResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The task ID returned by `CreateSensitiveScanTask`.
+   * The task ID, which is returned by `CreateSensitiveScanTask`.
    * 
    * This parameter is required.
    * 

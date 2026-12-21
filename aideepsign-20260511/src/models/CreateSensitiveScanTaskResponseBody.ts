@@ -47,7 +47,7 @@ export class CreateSensitiveScanTaskResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The task ID. You can use this ID to call the GetSensitiveScanResult operation to query the result.
+   * The task ID. You can use this ID to call `GetSensitiveScanResult` to query the result.
    * 
    * @example
    * f47ac10b-58cc-4372-a567-0e02b2c3d479

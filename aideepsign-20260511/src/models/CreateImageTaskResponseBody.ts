@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateImageTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. The value `OK` is returned if the request succeeds.
+   * The business error code. `OK` is returned if the request is successful.
    * 
    * @example
    * OK
@@ -13,7 +13,7 @@ export class CreateImageTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code. The value `200` is returned if the request succeeds.
+   * The HTTP status code. `200` is returned if the request is successful.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class CreateImageTaskResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The additional information. The value `success` is returned if the request succeeds.
+   * The additional information. `success` is returned if the request is successful.
    * 
    * @example
    * success
@@ -37,12 +37,12 @@ export class CreateImageTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values: true and false.
+   * Indicates whether the call was successful. Valid values: true: The call was successful. false: The call failed.
    */
   success?: boolean;
   /**
    * @remarks
-   * The task ID. Use this ID to call the GetImageTaskResult operation to query the results.
+   * The task ID, which is used to call the `GetImageTaskResult` operation to query the result.
    * 
    * @example
    * f47ac10b-58cc-4372-a567-0e02b2c3d479

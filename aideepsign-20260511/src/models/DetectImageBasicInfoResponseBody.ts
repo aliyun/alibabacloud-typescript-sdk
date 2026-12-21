@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DetectImageBasicInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. "OK" is returned if the request was successful.
+   * The business error code. Returns "OK" when the request succeeds.
    * 
    * @example
    * OK
@@ -13,7 +13,7 @@ export class DetectImageBasicInfoResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The image resolution (width × height), such as 1920 × 1080. This value is empty if the resolution cannot be identified.
+   * The image resolution (width × height), such as 1920 × 1080. Empty if the resolution cannot be identified.
    * 
    * @example
    * 2048 * 2048
@@ -21,7 +21,7 @@ export class DetectImageBasicInfoResponseBody extends $dara.Model {
   dpi?: string;
   /**
    * @remarks
-   * The HTTP status code. 200 is returned if the request was successful.
+   * The HTTP status code. Returns 200 when the request succeeds.
    * 
    * @example
    * 200
@@ -29,7 +29,7 @@ export class DetectImageBasicInfoResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The additional information. "success" is returned if the request was successful.
+   * The additional information. Returns "success" when the request succeeds.
    * 
    * @example
    * success
@@ -61,12 +61,12 @@ export class DetectImageBasicInfoResponseBody extends $dara.Model {
   size?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   /**
    * @remarks
-   * The image format, such as JPEG, PNG, GIF, or WEBP. UNKNOWN is returned if the format cannot be identified.
+   * The image format, such as JPEG, PNG, GIF, or WEBP. Returns `UNKNOWN` if the format cannot be identified.
    * 
    * @example
    * PNG

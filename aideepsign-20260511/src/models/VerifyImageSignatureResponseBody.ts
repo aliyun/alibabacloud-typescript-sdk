@@ -135,7 +135,7 @@ export class VerifyImageSignatureResponseBodyManifestSignatureInfo extends $dara
 export class VerifyImageSignatureResponseBodyManifest extends $dara.Model {
   /**
    * @remarks
-   * The list of assertions, which contains metadata such as the origin and editing history of the image.
+   * The list of assertions, which contains metadata such as the provenance and editing history of the image.
    */
   assertions?: VerifyImageSignatureResponseBodyManifestAssertions[];
   /**
@@ -196,7 +196,7 @@ export class VerifyImageSignatureResponseBody extends $dara.Model {
   issuer?: VerifyImageSignatureResponseBodyIssuer;
   /**
    * @remarks
-   * Indicates whether the issuer is trusted. A value of true indicates that the issuer certificate is issued by a trusted CA.
+   * Indicates whether the issuer is trusted. A value of true indicates that the issuer certificate is issued by a trusted certification authority (CA).
    */
   issuerTrusted?: boolean;
   /**
@@ -228,9 +228,10 @@ export class VerifyImageSignatureResponseBody extends $dara.Model {
   /**
    * @remarks
    * The signature verification status. Valid values:
-   * - Valid: The signature is valid.
-   * - Invalid: The signature is invalid or has been tampered with.
-   * - Trusted: The signature is valid and trusted.
+   * - Unsigned: The image does not contain C2PA data.
+   * - Invalid: The signature, data hash, or C2PA structure is invalid.
+   * - Valid: The signature and data hash are valid, but the issuer is not necessarily trusted.
+   * - Trusted: The signature is valid and the issuer certificate is trusted.
    * 
    * @example
    * Valid

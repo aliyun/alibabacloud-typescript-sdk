@@ -21,7 +21,7 @@ export class SignUserImageResponseBody extends $dara.Model {
   certificateSubject?: string;
   /**
    * @remarks
-   * The business error code. The value "OK" is returned if the request succeeds.
+   * The business error code. "OK" is returned if the request is successful.
    * 
    * @example
    * OK
@@ -29,7 +29,7 @@ export class SignUserImageResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code. The value 200 is returned if the request succeeds.
+   * The HTTP status code. 200 is returned if the request is successful.
    * 
    * @example
    * 200
@@ -37,7 +37,7 @@ export class SignUserImageResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The additional information. The value "success" is returned if the request succeeds.
+   * The additional information. "success" is returned if the request is successful.
    * 
    * @example
    * success
@@ -77,7 +77,7 @@ export class SignUserImageResponseBody extends $dara.Model {
   signedImageUrl?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {
