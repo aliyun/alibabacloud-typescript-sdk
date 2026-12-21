@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDataSetRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * An optional request token. This operation checks for duplicate records based on the primary key of the dataset.
+   * The optional request token. This operation detects duplicate records based on the primary key of the dataset.
    * 
    * @example
    * tf-t0-3-create-record
@@ -23,7 +23,7 @@ export class CreateDataSetRecordRequest extends $dara.Model {
   dataSetId?: string;
   /**
    * @remarks
-   * The JSON object string, which must contain the primary key field of the dataset and its value.
+   * The JSON object string that must contain the primary key field of the dataset and its value.
    * 
    * This parameter is required.
    * 

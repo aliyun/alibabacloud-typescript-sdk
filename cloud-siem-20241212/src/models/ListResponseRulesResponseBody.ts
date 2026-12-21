@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ListResponseRulesResponseBodyResponseRules extends $dara.Model {
   /**
    * @remarks
+   * The SHA-256 digest of the current version of the response rule, represented as a 64-character hexadecimal string. This value can be used to determine whether the rule configuration or status has changed.
+   * 
+   * @example
+   * f47ac10b58cc4372a5670e02b2c3d479d953f519dda84eddb5724607520171a3
+   */
+  contentHash?: string;
+  /**
+   * @remarks
    * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
@@ -41,6 +49,14 @@ export class ListResponseRulesResponseBodyResponseRules extends $dara.Model {
    * [{"left":{"value":"threat_level"},"operator":"equals","right":{"value":"suspicious"}}]
    */
   responseExecutionCondition?: string;
+  /**
+   * @remarks
+   * The execution mode of the response rule. EXECUTE indicates formal execution, and configured actions are executed when a match occurs. WATCH indicates observation only, where match results are recorded but no actions are executed. Legacy rules without a configured execution mode return EXECUTE.
+   * 
+   * @example
+   * WATCH
+   */
+  responseExecutionMode?: string;
   /**
    * @remarks
    * The ID of the automatic response rule.
@@ -114,10 +130,12 @@ export class ListResponseRulesResponseBodyResponseRules extends $dara.Model {
   updateTime?: number;
   static names(): { [key: string]: string } {
     return {
+      contentHash: 'ContentHash',
       createTime: 'CreateTime',
       responseActionConfig: 'ResponseActionConfig',
       responseActionType: 'ResponseActionType',
       responseExecutionCondition: 'ResponseExecutionCondition',
+      responseExecutionMode: 'ResponseExecutionMode',
       responseRuleId: 'ResponseRuleId',
       responseRuleName: 'ResponseRuleName',
       responseRulePriority: 'ResponseRulePriority',
@@ -131,10 +149,12 @@ export class ListResponseRulesResponseBodyResponseRules extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      contentHash: 'string',
       createTime: 'number',
       responseActionConfig: 'string',
       responseActionType: 'string',
       responseExecutionCondition: 'string',
+      responseExecutionMode: 'string',
       responseRuleId: 'string',
       responseRuleName: 'string',
       responseRulePriority: 'number',

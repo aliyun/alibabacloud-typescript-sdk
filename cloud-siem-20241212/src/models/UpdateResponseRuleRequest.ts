@@ -71,6 +71,14 @@ export class UpdateResponseRuleRequest extends $dara.Model {
   responseExecutionCondition?: string;
   /**
    * @remarks
+   * The execution mode of the response rule. EXECUTE indicates that the rule is executed. WATCH indicates that only matching results are recorded and no actions are executed. If this parameter is not specified, the original execution mode is retained. Disable the rule before you modify the rule content.
+   * 
+   * @example
+   * WATCH
+   */
+  responseExecutionMode?: string;
+  /**
+   * @remarks
    * The ID of the automated response rule.
    * 
    * @example
@@ -131,6 +139,7 @@ export class UpdateResponseRuleRequest extends $dara.Model {
       responseActionConfig: 'ResponseActionConfig',
       responseActionType: 'ResponseActionType',
       responseExecutionCondition: 'ResponseExecutionCondition',
+      responseExecutionMode: 'ResponseExecutionMode',
       responseRuleId: 'ResponseRuleId',
       responseRuleName: 'ResponseRuleName',
       responseRulePriority: 'ResponseRulePriority',
@@ -149,6 +158,7 @@ export class UpdateResponseRuleRequest extends $dara.Model {
       responseActionConfig: 'string',
       responseActionType: 'string',
       responseExecutionCondition: 'string',
+      responseExecutionMode: 'string',
       responseRuleId: 'string',
       responseRuleName: 'string',
       responseRulePriority: 'number',

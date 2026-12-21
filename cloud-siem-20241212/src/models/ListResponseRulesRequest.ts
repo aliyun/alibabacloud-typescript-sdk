@@ -53,6 +53,14 @@ export class ListResponseRulesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
+   * Specifies whether to query only saved response rules. A value of true indicates a read-only query that does not trigger the initialization of preset rules. A value of false indicates a regular query. Default value: false. If you specify ResponseRuleId, you must set this parameter to true.
+   * 
+   * @example
+   * true
+   */
+  readOnly?: boolean;
+  /**
+   * @remarks
    * The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
    * - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
    * - ap-southeast-1: Assets are located outside the Chinese mainland.
@@ -75,6 +83,22 @@ export class ListResponseRulesRequest extends $dara.Model {
    * doPlaybook
    */
   responseActionType?: string;
+  /**
+   * @remarks
+   * Filters response rules by execution mode. EXECUTE indicates formal execution and includes legacy rules that do not have an execution mode configured. WATCH indicates observation only. If this parameter is not specified, response rules are not filtered by execution mode.
+   * 
+   * @example
+   * WATCH
+   */
+  responseExecutionMode?: string;
+  /**
+   * @remarks
+   * The ID of the auto-response rule to query. The value must be a positive integer. If you specify this parameter, you must also set the ReadOnly Settings to true. If you do not specify this parameter, a paged query is performed based on other filter conditions by using paging.
+   * 
+   * @example
+   * 403235
+   */
+  responseRuleId?: number;
   /**
    * @remarks
    * The name of the automatic response rule.
@@ -139,8 +163,11 @@ export class ListResponseRulesRequest extends $dara.Model {
       nextToken: 'NextToken',
       pageNumber: 'PageNumber',
       pageSize: 'PageSize',
+      readOnly: 'ReadOnly',
       regionId: 'RegionId',
       responseActionType: 'ResponseActionType',
+      responseExecutionMode: 'ResponseExecutionMode',
+      responseRuleId: 'ResponseRuleId',
       responseRuleName: 'ResponseRuleName',
       responseRuleStatus: 'ResponseRuleStatus',
       responseRuleType: 'ResponseRuleType',
@@ -157,8 +184,11 @@ export class ListResponseRulesRequest extends $dara.Model {
       nextToken: 'string',
       pageNumber: 'number',
       pageSize: 'number',
+      readOnly: 'boolean',
       regionId: 'string',
       responseActionType: 'string',
+      responseExecutionMode: 'string',
+      responseRuleId: 'number',
       responseRuleName: 'string',
       responseRuleStatus: 'number',
       responseRuleType: 'string',

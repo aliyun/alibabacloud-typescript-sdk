@@ -23,7 +23,7 @@ export class CancelCopilotTurnResponseBodyTurn extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * The creation time in ISO 8601 format and the UTC time zone.
+   * The creation time in ISO 8601 format in the UTC time zone.
    * 
    * @example
    * 2026-08-23T02:13:49Z
@@ -71,7 +71,7 @@ export class CancelCopilotTurnResponseBodyTurn extends $dara.Model {
   reasoningTokens?: number;
   /**
    * @remarks
-   * Specifies whether retries are allowed.
+   * Indicates whether retries are allowed.
    */
   retryAllowed?: boolean;
   /**
@@ -134,7 +134,7 @@ export class CancelCopilotTurnResponseBodyTurn extends $dara.Model {
 export class CancelCopilotTurnResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The API version number, which is "1.0.0".
+   * The API version, which is "1.0.0".
    * 
    * @example
    * v1.2

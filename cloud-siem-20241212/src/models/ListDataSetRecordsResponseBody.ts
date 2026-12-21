@@ -87,7 +87,7 @@ export class ListDataSetRecordsResponseBody extends $dara.Model {
   dataSetRecords?: ListDataSetRecordsResponseBodyDataSetRecords[];
   /**
    * @remarks
-   * The maximum number of results to return per query when you use the NextToken parameter. Valid values: 1 to 100. Default value: 50.
+   * The maximum number of results to return for each query when the NextToken parameter is used. Valid values: 1 to 100. Default value: 50.
    * 
    * @example
    * 50

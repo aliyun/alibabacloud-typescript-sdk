@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDataConnectorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the data connector.
+   * The ID of the collector.
    * 
    * @example
    * dc-xxxxx

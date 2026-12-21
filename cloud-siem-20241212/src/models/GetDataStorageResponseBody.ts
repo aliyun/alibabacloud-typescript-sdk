@@ -81,7 +81,7 @@ export class GetDataStorageResponseBodyDataDeliverySettingsTypesExecutions exten
   errorCode?: string;
   /**
    * @remarks
-   * The last successfully saved log delivery status of the source account. RUNNING indicates running, and STOPPED indicates stopped. This status does not represent the real-time arrival of current logs.
+   * The last successfully saved log delivery status of the source account. RUNNING indicates that the delivery is running, and STOPPED indicates that the delivery is stopped. This status does not represent the real-time arrival of current logs.
    * 
    * @example
    * RUNNING
@@ -125,7 +125,7 @@ export class GetDataStorageResponseBodyDataDeliverySettingsTypesExecutions exten
 export class GetDataStorageResponseBodyDataDeliverySettingsTypes extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically include newly managed accounts in the delivery scope of this log type.
+   * Specifies whether to automatically include newly managed accounts in the delivery scope for this log type.
    * 
    * @example
    * true
@@ -247,7 +247,7 @@ export class GetDataStorageResponseBodyDataDeliverySettings extends $dara.Model 
   prerequisiteEnabled?: boolean;
   /**
    * @remarks
-   * The destination Simple Log Service project for multi-account log delivery.
+   * The target Simple Log Service project for multi-account log delivery.
    * 
    * @example
    * aliyun-cloudsiem-data-1234567890123456-cn-shanghai
@@ -255,7 +255,7 @@ export class GetDataStorageResponseBodyDataDeliverySettings extends $dara.Model 
   targetProject?: string;
   /**
    * @remarks
-   * The destination region ID for multi-account log delivery.
+   * The target region ID for multi-account log delivery.
    * 
    * @example
    * cn-shanghai
@@ -327,7 +327,7 @@ export class GetDataStorageResponseBodyDataDeliverySettings extends $dara.Model 
 export class GetDataStorageResponseBodyDataNormalizationLogStores extends $dara.Model {
   /**
    * @remarks
-   * The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If it cannot be read, null is returned.
+   * The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If the value cannot be read, null is returned.
    * 
    * @example
    * true
@@ -351,7 +351,7 @@ export class GetDataStorageResponseBodyDataNormalizationLogStores extends $dara.
   logStoreName?: string;
   /**
    * @remarks
-   * The storage duration for normalized data.
+   * The storage duration of normalized data.
    * 
    * @example
    * 180
@@ -429,7 +429,7 @@ export class GetDataStorageResponseBodyDataNormalizationLogViews extends $dara.M
   detectionRuleReferenceProductIds?: string[];
   /**
    * @remarks
-   * The query statement used to query log types in the normalized dataset.
+   * The query statement for querying log types in the normalized dataset.
    * 
    * @example
    * [{\"SCHEMA\":\"AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY\"}]
@@ -552,7 +552,7 @@ export class GetDataStorageResponseBodyDataRecordLogStores extends $dara.Model {
 export class GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries extends $dara.Model {
   /**
    * @remarks
-   * The UID of the source account.
+   * The UID of the log source account.
    * 
    * @example
    * 1234567890123456
@@ -560,7 +560,7 @@ export class GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries extends
   accountId?: number;
   /**
    * @remarks
-   * The name of the member account.
+   * The name of the member accounts.
    * 
    * @example
    * 1234567890123456
@@ -568,7 +568,7 @@ export class GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries extends
   accountName?: string;
   /**
    * @remarks
-   * Indicates whether the account is a delegated administrator (DA) or the main account.
+   * Indicates whether the account is a delegated administrator (DA) or the primary account.
    * 
    * @example
    * true
@@ -584,7 +584,7 @@ export class GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries extends
   logDeliveryStatus?: string;
   /**
    * @remarks
-   * The last update time of the delivery status.
+   * The time when the account delivery status was last updated. The time is in ISO 8601 format. For example, the Z in 2026-10-19T14:00:00Z indicates UTC.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -624,7 +624,7 @@ export class GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries extends
 export class GetDataStorageResponseBodyDataSasLogStores extends $dara.Model {
   /**
    * @remarks
-   * The multi-account SAS log delivery details.
+   * The details of multi-account Security Center log delivery.
    * 
    * @example
    * [{"AccountId":1234567890123456,"AccountName":"1234567890123456","LogDeliveryStatus":"enable","LogDeliveryUpdateTime":"2026-10-19T14:00:00Z","IsDaAccount":true}]
@@ -632,7 +632,7 @@ export class GetDataStorageResponseBodyDataSasLogStores extends $dara.Model {
   accountDeliveries?: GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries[];
   /**
    * @remarks
-   * The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If it cannot be read, null is returned.
+   * The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If the value cannot be read, null is returned.
    * 
    * @example
    * true
@@ -658,7 +658,7 @@ export class GetDataStorageResponseBodyDataSasLogStores extends $dara.Model {
   logDeliveryGroup?: string;
   /**
    * @remarks
-   * Specifies whether you are allowed to toggle the log delivery switch. Delivery is unavailable if the service is not purchased. Valid values:
+   * Specifies whether you are allowed to operate the log delivery switch. Log delivery is unavailable if the service is not purchased. Valid values:
    * - allow: Allowed.
    * - deny: Not allowed.
    * 
@@ -669,8 +669,8 @@ export class GetDataStorageResponseBodyDataSasLogStores extends $dara.Model {
   /**
    * @remarks
    * The log delivery status. Valid values:
-   * - enable: Delivery is enabled for the log.
-   * - disable: Delivery is disabled for the log.
+   * - enable: Log delivery is enabled.
+   * - disable: Log delivery is disabled.
    * 
    * @example
    * enable
@@ -686,7 +686,7 @@ export class GetDataStorageResponseBodyDataSasLogStores extends $dara.Model {
   logDeliveryUpdateTime?: string;
   /**
    * @remarks
-   * The log name.
+   * The name of the log.
    * 
    * @example
    * Process Snapshot
@@ -694,7 +694,7 @@ export class GetDataStorageResponseBodyDataSasLogStores extends $dara.Model {
   logName?: string;
   /**
    * @remarks
-   * The default log query conditions. When multiple logs are stored in a single Logstore, you must use log query conditions to query a specific log.
+   * The default log query conditions. When multiple logs are stored in the same Logstore, you must use query conditions to perform a single log query.
    * 
    * @example
    * [{\"__topic__\":\"sas-net-block\"}]
@@ -843,7 +843,7 @@ export class GetDataStorageResponseBodyData extends $dara.Model {
   coldStorageUsedCapacity?: number;
   /**
    * @remarks
-   * The storage region for user-side logs.
+   * The storage region of user-side logs.
    * 
    * @example
    * cn-shanghai
@@ -851,7 +851,7 @@ export class GetDataStorageResponseBodyData extends $dara.Model {
   dataStorageRegionId?: string;
   /**
    * @remarks
-   * Specifies whether the storage region can be modified. By default, the region cannot be modified. To reset the region, contact the product manager. The region can be reset only once. Valid values:
+   * Specifies whether the storage region can be modified. By default, the region cannot be modified. Contact the product manager to reset the region. The region can be reset only once. Valid values:
    * - allow: The region can be modified.
    * - deny: The region cannot be modified.
    * 
@@ -861,7 +861,7 @@ export class GetDataStorageResponseBodyData extends $dara.Model {
   dataStorageRegionPermission?: string;
   /**
    * @remarks
-   * The storage capacity purchased in subscription scenarios.
+   * The purchased storage capacity in subscription scenarios.
    * 
    * @example
    * 100
@@ -877,7 +877,7 @@ export class GetDataStorageResponseBodyData extends $dara.Model {
   dataStorageUsedCapacity?: number;
   /**
    * @remarks
-   * The storage usage details for the log management user.
+   * The details of storage used by the log management user.
    * 
    * @example
    * {\"purchasedHotStorageCapacity\":1000,\"usedHotStorageCapacity\":4.2,\"usedHotStorageCapacityDetail\":{\"ap-southeast-1\":4.2,\"cn-shenzhen\":0.0,\"cn-shanghai\":0.0}}
@@ -893,7 +893,7 @@ export class GetDataStorageResponseBodyData extends $dara.Model {
   deliverySettings?: GetDataStorageResponseBodyDataDeliverySettings;
   /**
    * @remarks
-   * The cause of the failure to read the multi-account delivery settings.
+   * The reason why the multi-account delivery settings failed to be read.
    * 
    * @example
    * DELIVERY_SETTINGS_UNAVAILABLE
@@ -917,7 +917,7 @@ export class GetDataStorageResponseBodyData extends $dara.Model {
   logProjectState?: string;
   /**
    * @remarks
-   * Indicates whether the status of the log project can be changed.
+   * Specifies whether the log project status can be changed.
    * 
    * @example
    * true
@@ -933,7 +933,7 @@ export class GetDataStorageResponseBodyData extends $dara.Model {
   logServiceDisabled?: boolean;
   /**
    * @remarks
-   * The Logstore details for normalized data.
+   * The Logstore details of normalized data.
    * 
    * @example
    * [{"LogStoreName":"host-activity","LogStoreTtl":180,"UsedCapacity":10.3}]
@@ -944,7 +944,7 @@ export class GetDataStorageResponseBodyData extends $dara.Model {
    * The details of normalized datasets.
    * 
    * @example
-   * [{"CategoryName":"Endpoint Security","ActivityName":"Host Activity","LogViewName":"host_activity","LogStoreName":"host-activity","DetectionRuleReferenceCount":1,"DetectionRuleReferenceProductIds":["sas"],"LogSearchConditions":"[{\"SCHEMA\":\"host-activity\"}]","LogViewExisted":true}]
+   * [{"CategoryName":"Endpoint security","ActivityName":"Host activity","LogViewName":"host_activity","LogStoreName":"host-activity","DetectionRuleReferenceCount":1,"DetectionRuleReferenceProductIds":["sas"],"LogSearchConditions":"[{\"SCHEMA\":\"host-activity\"}]","LogViewExisted":true}]
    */
   normalizationLogViews?: GetDataStorageResponseBodyDataNormalizationLogViews[];
   /**
@@ -957,15 +957,15 @@ export class GetDataStorageResponseBodyData extends $dara.Model {
   recordLogStores?: GetDataStorageResponseBodyDataRecordLogStores[];
   /**
    * @remarks
-   * The storage details of raw logs in Security Center.
+   * The storage details of raw logs from Security Center.
    * 
    * @example
-   * [{"LogName":"Client Events","LogStoreName":"aegis-log-client","LogDeliveryStatus":"enable","LogStoreTtl":180,"LogDeliveryUpdateTime":"2026-10-19T14:00:00","LogDeliveryPermission":"allow","LogDeliveryGroup":"host","LogSearchConditions":"[{\"__topic__\":\"aegis-log-client\"}]","LogCode":"aegis-log-client","LogStoreExisted":true,"UsedCapacity":10.3}]
+   * [{"LogName":"Client events","LogStoreName":"aegis-log-client","LogDeliveryStatus":"enable","LogStoreTtl":180,"LogDeliveryUpdateTime":"2026-10-19T14:00:00","LogDeliveryPermission":"allow","LogDeliveryGroup":"host","LogSearchConditions":"[{\"__topic__\":\"aegis-log-client\"}]","LogCode":"aegis-log-client","LogStoreExisted":true,"UsedCapacity":10.3}]
    */
   sasLogStores?: GetDataStorageResponseBodyDataSasLogStores[];
   /**
    * @remarks
-   * The list of SIEM V1 legacy Logstores.
+   * The list of legacy SIEM V1 Logstores.
    * 
    * @example
    * [{"LogStoreName":"cloud-siem","LogStoreTtl":180,"UsedCapacity":10.3}]
@@ -1048,7 +1048,7 @@ export class GetDataStorageResponseBody extends $dara.Model {
    * The detailed content of the response.
    * 
    * @example
-   * {"DataStorageRegionId":"cn-shanghai","DataStorageTotalCapacity":1000,"DataStorageUsedCapacity":41.2,"LogProject":"aliyun-cloudsiem-data-1234567890123456-cn-shanghai","SasLogStores":[{"LogName":"Client Events","LogStoreName":"aegis-log-client","LogDeliveryStatus":"enable","LogStoreTtl":180,"LogDeliveryUpdateTime":"2026-10-19T14:00:00","LogDeliveryPermission":"allow","LogDeliveryGroup":"host","LogSearchConditions":"[{\"__topic__\":\"aegis-log-client\"}]","LogCode":"aegis-log-client","LogStoreExisted":true,"UsedCapacity":10.3}],"NormalizationLogStores":[{"LogStoreName":"host-activity","LogStoreTtl":180,"UsedCapacity":10.3}],"UnusedLogStores":[{"LogStoreName":"cloud-siem","LogStoreTtl":180,"UsedCapacity":10.3}],"RecordLogStores":[{"LogStoreName":"alert-record","LogStoreTtl":180,"UsedCapacity":10.3}],"NormalizationLogViews":[{"CategoryName":"Endpoint Security","ActivityName":"Host Activity","LogViewName":"host_activity","LogStoreName":"host-activity","DetectionRuleReferenceCount":1,"DetectionRuleReferenceProductIds":["sas"],"LogSearchConditions":"[{\"SCHEMA\":\"host-activity\"}]","LogViewExisted":true}],"ColdStorageUsedCapacity":0,"DataStorageUsedCapacityDetail":"{\"purchasedHotStorageCapacity\":1000,\"usedHotStorageCapacity\":41.2,\"usedColdStorageCapacity\":0.0,\"usedHotStorageCapacityDetail\":{\"cn-shanghai\":41.2},\"usedColdStorageCapacityDetail\":{\"cn-shanghai\":0.0}}","DataStorageRegionPermission":"allow","LogServiceDisabled":false,"LogProjectStateChangeAllowed":true,"LogProjectState":"ACTIVE","DeliverySettings":{"PrerequisiteEnabled":true,"CanConfigure":true,"Enabled":true,"Initialized":true,"DaAccountId":"1234567890123456","TargetProject":"aliyun-cloudsiem-data-1234567890123456-cn-shanghai","TargetRegion":"cn-shanghai","ConfigurationVersion":1,"Accounts":[{"AccountId":"1234567890123456","AccountName":"1234567890123456","DaAccount":true,"Authorized":true}],"Types":[{"LogCode":"aegis-log-client","SelectedAccountIds":["1234567890123456"],"AutoIncludeNewAccounts":true,"Executions":[]}]}}
+   * {"DataStorageRegionId":"cn-shanghai","DataStorageTotalCapacity":1000,"DataStorageUsedCapacity":41.2,"LogProject":"aliyun-cloudsiem-data-1234567890123456-cn-shanghai","SasLogStores":[{"LogName":"Client events","LogStoreName":"aegis-log-client","LogDeliveryStatus":"enable","LogStoreTtl":180,"LogDeliveryUpdateTime":"2026-10-19T14:00:00","LogDeliveryPermission":"allow","LogDeliveryGroup":"host","LogSearchConditions":"[{\"__topic__\":\"aegis-log-client\"}]","LogCode":"aegis-log-client","LogStoreExisted":true,"UsedCapacity":10.3}],"NormalizationLogStores":[{"LogStoreName":"host-activity","LogStoreTtl":180,"UsedCapacity":10.3}],"UnusedLogStores":[{"LogStoreName":"cloud-siem","LogStoreTtl":180,"UsedCapacity":10.3}],"RecordLogStores":[{"LogStoreName":"alert-record","LogStoreTtl":180,"UsedCapacity":10.3}],"NormalizationLogViews":[{"CategoryName":"Endpoint security","ActivityName":"Host activity","LogViewName":"host_activity","LogStoreName":"host-activity","DetectionRuleReferenceCount":1,"DetectionRuleReferenceProductIds":["sas"],"LogSearchConditions":"[{\"SCHEMA\":\"host-activity\"}]","LogViewExisted":true}],"ColdStorageUsedCapacity":0,"DataStorageUsedCapacityDetail":"{\"purchasedHotStorageCapacity\":1000,\"usedHotStorageCapacity\":41.2,\"usedColdStorageCapacity\":0.0,\"usedHotStorageCapacityDetail\":{\"cn-shanghai\":41.2},\"usedColdStorageCapacityDetail\":{\"cn-shanghai\":0.0}}","DataStorageRegionPermission":"allow","LogServiceDisabled":false,"LogProjectStateChangeAllowed":true,"LogProjectState":"ACTIVE","DeliverySettings":{"PrerequisiteEnabled":true,"CanConfigure":true,"Enabled":true,"Initialized":true,"DaAccountId":"1234567890123456","TargetProject":"aliyun-cloudsiem-data-1234567890123456-cn-shanghai","TargetRegion":"cn-shanghai","ConfigurationVersion":1,"Accounts":[{"AccountId":"1234567890123456","AccountName":"1234567890123456","DaAccount":true,"Authorized":true}],"Types":[{"LogCode":"aegis-log-client","SelectedAccountIds":["1234567890123456"],"AutoIncludeNewAccounts":true,"Executions":[]}]}}
    */
   data?: GetDataStorageResponseBodyData;
   /**

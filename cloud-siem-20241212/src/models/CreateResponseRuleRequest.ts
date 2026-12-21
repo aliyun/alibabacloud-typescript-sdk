@@ -71,6 +71,14 @@ export class CreateResponseRuleRequest extends $dara.Model {
   responseExecutionCondition?: string;
   /**
    * @remarks
+   * The execution mode of the response rule. EXECUTE (default) indicates formal execution, where the configured action is performed when a match occurs after the rule is enabled. WATCH indicates observation only, where match results are recorded without performing any action.
+   * 
+   * @example
+   * WATCH
+   */
+  responseExecutionMode?: string;
+  /**
+   * @remarks
    * The name of the automated response rule.
    * 
    * @example
@@ -131,6 +139,7 @@ export class CreateResponseRuleRequest extends $dara.Model {
       responseActionConfig: 'ResponseActionConfig',
       responseActionType: 'ResponseActionType',
       responseExecutionCondition: 'ResponseExecutionCondition',
+      responseExecutionMode: 'ResponseExecutionMode',
       responseRuleName: 'ResponseRuleName',
       responseRulePriority: 'ResponseRulePriority',
       responseRuleRemark: 'ResponseRuleRemark',
@@ -149,6 +158,7 @@ export class CreateResponseRuleRequest extends $dara.Model {
       responseActionConfig: 'string',
       responseActionType: 'string',
       responseExecutionCondition: 'string',
+      responseExecutionMode: 'string',
       responseRuleName: 'string',
       responseRulePriority: 'string',
       responseRuleRemark: 'string',

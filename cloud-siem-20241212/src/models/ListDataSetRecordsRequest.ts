@@ -18,12 +18,12 @@ export class ListDataSetRecordsRequest extends $dara.Model {
    * The ID of the dataset record.
    * 
    * @example
-   * tf-t0-3-record
+   * record-demo
    */
   dataSetRecordId?: string;
   /**
    * @remarks
-   * The fuzzy match filter for fields. The value is a JSON string. Example:
+   * The fuzzy match condition for fields, specified as a JSON string. Example:
    * {"field1":"value1","field2":"value2"}
    * 
    * @example
@@ -42,7 +42,7 @@ export class ListDataSetRecordsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of results to return per query when you use the NextToken parameter. Valid values: 1 to 100. Default value: 50.
+   * The maximum number of results to return for each query when the NextToken parameter is used. Valid values: 1 to 100. Default value: 50.
    * 
    * @example
    * 50
@@ -58,9 +58,9 @@ export class ListDataSetRecordsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The sort direction. Valid values:
-   * - desc (default)
-   * - asc
+   * The sort order. Valid values:
+   * - desc (default): Descending order.
+   * - asc: Ascending order.
    * 
    * @example
    * desc
@@ -69,8 +69,8 @@ export class ListDataSetRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The field by which to sort the results. Valid values:
-   * - updatetime (default)
-   * - createtime
+   * - updatetime (default): Update time.
+   * - createtime: Creation time.
    * 
    * @example
    * updatetime
@@ -94,9 +94,9 @@ export class ListDataSetRecordsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-   * - cn-hangzhou: Assets are located in the Chinese mainland.
-   * - ap-southeast-1: Assets are located outside China.
+   * The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are deployed. Valid values:
+   * - cn-hangzhou: The assets are located in the Chinese mainland.
+   * - ap-southeast-1: The assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou

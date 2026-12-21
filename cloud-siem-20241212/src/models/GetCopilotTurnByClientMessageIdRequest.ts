@@ -25,7 +25,7 @@ export class GetCopilotTurnByClientMessageIdRequest extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * The language of the returned message. Valid values:
+   * The language of the response message. Valid values:
    * - **zh** (default): Chinese.
    * - **en**: English.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDataConnectorRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the configuration item for the Kafka or S3 instance connected to the data connector in the multi-cloud configuration.
+   * The ID of the configuration item for the Kafka or S3 instance connected to the collector in the multi-cloud configuration.
    * 
    * @example
    * kafkaconsumer-ap-guangzhou.cls.tencentyun.com:9095_xxxxx
@@ -29,7 +29,7 @@ export class CreateDataConnectorRequest extends $dara.Model {
   authConfigVendor?: string;
   /**
    * @remarks
-   * The configuration information of the data connector.
+   * The configuration information of the collector.
    * 
    * This parameter is required.
    * 
@@ -39,11 +39,11 @@ export class CreateDataConnectorRequest extends $dara.Model {
   dataConnectorConfig?: string;
   /**
    * @remarks
-   * The enabling status. Valid values:
-   * - "enabled"
-   * - "disabled"
+   * The enabled status. Valid values:
+   * - enabled
+   * - disabled
    * 
-   * Default value: "enabled".
+   * Default value: enabled.
    * 
    * @example
    * enabled
@@ -51,10 +51,10 @@ export class CreateDataConnectorRequest extends $dara.Model {
   dataConnectorStatus?: string;
   /**
    * @remarks
-   * The type of the data connector. Valid values:
-   * ● "oss"
-   * ● "s3"
-   * ● "kafka"
+   * The type of the collector. Valid values:
+   * - oss
+   * - s3
+   * - kafka
    * 
    * This parameter is required.
    * 
@@ -114,9 +114,9 @@ export class CreateDataConnectorRequest extends $dara.Model {
   logStoreName?: string;
   /**
    * @remarks
-   * The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
-   * - cn-hangzhou: The assets are located in the Chinese mainland.
-   * - ap-southeast-1: The assets are located outside the Chinese mainland.
+   * The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland.
+   * - ap-southeast-1: Assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -133,9 +133,9 @@ export class CreateDataConnectorRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the source data source. Examples:
-   * - "oss"
-   * - "kafka"
-   * - "s3"
+   * - oss
+   * - kafka
+   * - s3
    * 
    * This parameter is required.
    * 

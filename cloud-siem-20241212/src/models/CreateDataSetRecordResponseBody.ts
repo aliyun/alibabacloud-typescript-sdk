@@ -13,7 +13,7 @@ export class CreateDataSetRecordResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The unique identifier of the request.
+   * The ID of the request.
    * 
    * @example
    * B32A6AC4-9D33-4A2B-89D4-9116B51E7F50

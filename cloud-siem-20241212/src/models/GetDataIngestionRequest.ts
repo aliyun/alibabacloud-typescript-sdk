@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDataIngestionRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the data ingestion to query.
+   * The ID of the data ingestion that you want to query.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,9 @@ export class GetDataIngestionRequest extends $dara.Model {
   dataIngestionId?: string;
   /**
    * @remarks
-   * The display language of the response. Valid values: zh: Chinese. en: English.
+   * The display language of the returned content. Valid values:
+   * - zh: Chinese.
+   * - en: English.
    * 
    * @example
    * zh
@@ -31,7 +33,7 @@ export class GetDataIngestionRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID of the member.
+   * The user ID for the member perspective.
    * 
    * @example
    * 173326****

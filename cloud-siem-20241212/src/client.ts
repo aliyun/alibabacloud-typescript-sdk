@@ -34,10 +34,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels a specified conversation turn of the security operations agent and returns the status of the turn after the cancellation request is processed.
+   * Cancels a specified conversation turn of the security operations agent and returns the turn status after the cancellation request is processed.
    * 
    * @remarks
-   * Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId, and then call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.
+   * Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId. Then, call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.
    * 
    * @param request - CancelCopilotTurnRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -84,10 +84,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels a specified conversation turn of the security operations agent and returns the status of the turn after the cancellation request is processed.
+   * Cancels a specified conversation turn of the security operations agent and returns the turn status after the cancellation request is processed.
    * 
    * @remarks
-   * Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId, and then call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.
+   * Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId. Then, call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.
    * 
    * @param request - CancelCopilotTurnRequest
    * @returns CancelCopilotTurnResponse
@@ -526,11 +526,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a data connector.
+   * Creates a collector.
    * 
    * @remarks
-   * Notifications are subject to frequency and time limits.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
    * 
    * @param request - CreateDataConnectorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -613,11 +612,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a data connector.
+   * Creates a collector.
    * 
    * @remarks
-   * Notifications are subject to frequency and time limits.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
    * 
    * @param request - CreateDataConnectorRequest
    * @returns CreateDataConnectorResponse
@@ -1660,6 +1658,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.responseExecutionCondition)) {
       body["ResponseExecutionCondition"] = request.responseExecutionCondition;
+    }
+
+    if (!$dara.isNull(request.responseExecutionMode)) {
+      body["ResponseExecutionMode"] = request.responseExecutionMode;
     }
 
     if (!$dara.isNull(request.responseRuleName)) {
@@ -3097,10 +3099,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the conversation turn status of the Security Operations agent.
+   * Retrieves the status of a security operations agent conversation turn.
    * 
    * @remarks
-   * Queries a specified Security Operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.
+   * Queries a specified security operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.
    * 
    * @param request - GetCopilotTurnRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3147,10 +3149,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the conversation turn status of the Security Operations agent.
+   * Retrieves the status of a security operations agent conversation turn.
    * 
    * @remarks
-   * Queries a specified Security Operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.
+   * Queries a specified security operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.
    * 
    * @param request - GetCopilotTurnRequest
    * @returns GetCopilotTurnResponse
@@ -3164,7 +3166,7 @@ export default class Client extends OpenApi {
    * Queries the details of the security operations agent conversation turn based on the conversation ID and client message ID.
    * 
    * @remarks
-   * Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate a conversation. The ClientMessageId is specified by the client when initiating the conversation.
+   * Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate the conversation. The ClientMessageId is specified by the client when initiating the conversation.
    * 
    * @param request - GetCopilotTurnByClientMessageIdRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3214,7 +3216,7 @@ export default class Client extends OpenApi {
    * Queries the details of the security operations agent conversation turn based on the conversation ID and client message ID.
    * 
    * @remarks
-   * Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate a conversation. The ClientMessageId is specified by the client when initiating the conversation.
+   * Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate the conversation. The ClientMessageId is specified by the client when initiating the conversation.
    * 
    * @param request - GetCopilotTurnByClientMessageIdRequest
    * @returns GetCopilotTurnByClientMessageIdResponse
@@ -3284,7 +3286,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a data connector.
    * 
    * @remarks
-   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
    * 
    * @param request - GetDataConnectorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3334,7 +3336,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a data connector.
    * 
    * @remarks
-   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
    * 
    * @param request - GetDataConnectorRequest
    * @returns GetDataConnectorResponse
@@ -3345,10 +3347,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries data ingestion details.
+   * Queries the details of a data ingestion.
    * 
    * @remarks
-   * Queries data ingestion details based on the data ingestion ID.
+   * Queries the details of a data ingestion based on the data ingestion ID.
    * 
    * @param request - GetDataIngestionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3391,10 +3393,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries data ingestion details.
+   * Queries the details of a data ingestion.
    * 
    * @remarks
-   * Queries data ingestion details based on the data ingestion ID.
+   * Queries the details of a data ingestion based on the data ingestion ID.
    * 
    * @param request - GetDataIngestionRequest
    * @returns GetDataIngestionResponse
@@ -3405,10 +3407,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of user logs in Log Management.
+   * Retrieves the details of user logs in log management.
    * 
    * @remarks
-   * Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.
+   * Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API as is. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is a string. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.
    * 
    * @param request - GetDataStorageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3451,10 +3453,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of user logs in Log Management.
+   * Retrieves the details of user logs in log management.
    * 
    * @remarks
-   * Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.
+   * Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API as is. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is a string. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.
    * 
    * @param request - GetDataStorageRequest
    * @returns GetDataStorageResponse
@@ -6437,12 +6439,24 @@ export default class Client extends OpenApi {
       body["PageSize"] = request.pageSize;
     }
 
+    if (!$dara.isNull(request.readOnly)) {
+      body["ReadOnly"] = request.readOnly;
+    }
+
     if (!$dara.isNull(request.regionId)) {
       body["RegionId"] = request.regionId;
     }
 
     if (!$dara.isNull(request.responseActionType)) {
       body["ResponseActionType"] = request.responseActionType;
+    }
+
+    if (!$dara.isNull(request.responseExecutionMode)) {
+      body["ResponseExecutionMode"] = request.responseExecutionMode;
+    }
+
+    if (!$dara.isNull(request.responseRuleId)) {
+      body["ResponseRuleId"] = request.responseRuleId;
     }
 
     if (!$dara.isNull(request.responseRuleName)) {
@@ -8727,6 +8741,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.responseExecutionCondition)) {
       body["ResponseExecutionCondition"] = request.responseExecutionCondition;
+    }
+
+    if (!$dara.isNull(request.responseExecutionMode)) {
+      body["ResponseExecutionMode"] = request.responseExecutionMode;
     }
 
     if (!$dara.isNull(request.responseRuleId)) {

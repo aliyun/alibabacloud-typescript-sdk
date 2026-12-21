@@ -39,7 +39,7 @@ export class GetDataIngestionResponseBodyDataIngestion extends $dara.Model {
    * @remarks
    * The data ingestion mode. Valid values:
    * - realtime
-   * - scan.
+   * - scan
    * 
    * @example
    * realtime
@@ -58,7 +58,7 @@ export class GetDataIngestionResponseBodyDataIngestion extends $dara.Model {
    * The data ingestion state. Valid values:
    * - ingested
    * - uningested
-   * - abnormal.
+   * - abnormal
    * 
    * @example
    * ingested
@@ -66,7 +66,7 @@ export class GetDataIngestionResponseBodyDataIngestion extends $dara.Model {
   dataIngestionState?: string;
   /**
    * @remarks
-   * The status code for the abnormal data ingestion state.
+   * The state code for the abnormal data ingestion.
    * 
    * @example
    * UserUnauthorized
@@ -94,7 +94,7 @@ export class GetDataIngestionResponseBodyDataIngestion extends $dara.Model {
    * @remarks
    * The data ingestion type. Valid values:
    * - preset
-   * - custom.
+   * - custom
    * 
    * @example
    * preset
