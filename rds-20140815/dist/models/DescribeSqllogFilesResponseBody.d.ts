@@ -50,7 +50,7 @@ export declare class DescribeSQLLogFilesResponseBody extends $dara.Model {
     pageRecordCount?: number;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 1AD222E9-E606-4A42-BF6D-8A4442913CEF

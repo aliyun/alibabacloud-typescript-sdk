@@ -15,7 +15,7 @@ export class DescribeDBProxyRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * Deprecated. You do not need to configure this parameter.
+   * This parameter is deprecated. You do not need to configure it.
    * 
    * @example
    * normal

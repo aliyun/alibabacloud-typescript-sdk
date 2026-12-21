@@ -2869,10 +2869,10 @@ export default class Client extends OpenApi {
      */
     descibeImportsFromDatabase(request: $_model.DescibeImportsFromDatabaseRequest): Promise<$_model.DescibeImportsFromDatabaseResponse>;
     /**
-     * Queries the Active Directory (AD) domain information of the current instance, including the domain join status, domain name, and associated account.
+     * Queries the Active Directory (AD) domain information of the instance, including the domain join status, domain name, and associated account.
      *
      * @remarks
-     * ### Supported engines
+     * ### Applicable engines
      * - ApsaraDB RDS for SQL Server
      *
      * @param request - DescribeADInfoRequest
@@ -2881,10 +2881,10 @@ export default class Client extends OpenApi {
      */
     describeADInfoWithOptions(request: $_model.DescribeADInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeADInfoResponse>;
     /**
-     * Queries the Active Directory (AD) domain information of the current instance, including the domain join status, domain name, and associated account.
+     * Queries the Active Directory (AD) domain information of the instance, including the domain join status, domain name, and associated account.
      *
      * @remarks
-     * ### Supported engines
+     * ### Applicable engines
      * - ApsaraDB RDS for SQL Server
      *
      * @param request - DescribeADInfoRequest
@@ -3207,10 +3207,10 @@ export default class Client extends OpenApi {
      * Queries the list price of log storage, the latest storage usage, and the estimated cost assuming constant capacity for an ApsaraDB RDS for MySQL instance.
      *
      * @remarks
-     * Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
-     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage capacity from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+     * Use the RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the international site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
+     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage volume from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage volume (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage volume remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
      * If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the pricing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if no capacity is specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
-     * The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.
+     * The API operation verifies instance ownership based on the identity of the caller. You do not need to pass callerUid or callerBid.
      *
      * @param request - DescribeAuditStoragePriceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3221,10 +3221,10 @@ export default class Client extends OpenApi {
      * Queries the list price of log storage, the latest storage usage, and the estimated cost assuming constant capacity for an ApsaraDB RDS for MySQL instance.
      *
      * @remarks
-     * Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
-     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage capacity from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+     * Use the RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the international site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
+     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage volume from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage volume (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage volume remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
      * If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the pricing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if no capacity is specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
-     * The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.
+     * The API operation verifies instance ownership based on the identity of the caller. You do not need to pass callerUid or callerBid.
      *
      * @param request - DescribeAuditStoragePriceRequest
      * @returns DescribeAuditStoragePriceResponse
@@ -4299,11 +4299,11 @@ export default class Client extends OpenApi {
      * Queries the performance data of an instance.
      *
      * @remarks
-     * ### Supported engines
-     * - RDS MySQL
-     * - RDS PostgreSQL
-     * - RDS SQL Server
-     * - RDS MariaDB
+     * ### Applicable engines
+     * - ApsaraDB RDS for MySQL
+     * - ApsaraDB RDS for PostgreSQL
+     * - ApsaraDB RDS for SQL Server
+     * - ApsaraDB RDS for MariaDB
      *
      * @param request - DescribeDBInstancePerformanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4314,11 +4314,11 @@ export default class Client extends OpenApi {
      * Queries the performance data of an instance.
      *
      * @remarks
-     * ### Supported engines
-     * - RDS MySQL
-     * - RDS PostgreSQL
-     * - RDS SQL Server
-     * - RDS MariaDB
+     * ### Applicable engines
+     * - ApsaraDB RDS for MySQL
+     * - ApsaraDB RDS for PostgreSQL
+     * - ApsaraDB RDS for SQL Server
+     * - ApsaraDB RDS for MariaDB
      *
      * @param request - DescribeDBInstancePerformanceRequest
      * @returns DescribeDBInstancePerformanceResponse
@@ -4728,11 +4728,11 @@ export default class Client extends OpenApi {
      * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * - ApsaraDB RDS for PostgreSQL
-     * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see [Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node](https://help.aliyun.com/document_detail/2555466.html).
+     * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy node in each unit. For more information, see [Promotion: Free dedicated dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
      * ### Related feature documentation
-     * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
-     * - [View monitoring data of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/194241.html)
-     * - [View monitoring data of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418275.html)
+     * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.
+     * - [View monitoring data for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/194241.html)
+     * - [View monitoring data for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418275.html)
      *
      * @param request - DescribeDBProxyPerformanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4746,11 +4746,11 @@ export default class Client extends OpenApi {
      * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * - ApsaraDB RDS for PostgreSQL
-     * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see [Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node](https://help.aliyun.com/document_detail/2555466.html).
+     * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy node in each unit. For more information, see [Promotion: Free dedicated dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
      * ### Related feature documentation
-     * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
-     * - [View monitoring data of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/194241.html)
-     * - [View monitoring data of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418275.html)
+     * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.
+     * - [View monitoring data for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/194241.html)
+     * - [View monitoring data for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418275.html)
      *
      * @param request - DescribeDBProxyPerformanceRequest
      * @returns DescribeDBProxyPerformanceResponse
@@ -5146,13 +5146,13 @@ export default class Client extends OpenApi {
      * ### Before you begin
      * - The ApsaraDB RDS instance must meet the following requirements:
      *   - Region: This feature is supported in all regions except China (Zhangjiakou).
-     *   - Instance edition: Basic Edition, High Availability Edition (SQL Server 2012 or later), and Cluster Edition.
-     *   - Instance type: General-purpose and dedicated instance types. Shared instance types are not supported.
-     *   - Network type: VPC. To change the network type, see [Change the network type](https://help.aliyun.com/document_detail/95707.html).
-     *   - Creation time: High Availability Edition and Cluster Edition instances must be created on or after January 1, 2021. Basic Edition instances must be created on or after September 2, 2022. You can view the **creation time** of an instance in the **Running Status** section of the **Basic Information** page.
+     *   - Instance edition: Basic Edition, High-availability Edition (2012 or later), and Cluster Edition.
+     *   - Instance type: general-purpose and dedicated. Shared instances are not supported.
+     *   - Network type: VPC. To change the network type, refer to [Change the network type](https://help.aliyun.com/document_detail/95707.html).
+     *   - Creation time: Instances of the High-availability Edition and Cluster Edition must be created on or after January 1, 2021. Instances of the Basic Edition must be created on or after September 2, 2022. You can view the **creation time** of an instance in the **Running Status** section of the **Basic Information** page.
      * - The logon account must be an **Alibaba Cloud account**.
      * ### Related documentation
-     * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+     * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
      * [Create a host account and log on](https://help.aliyun.com/document_detail/354862.html)
      *
      * @param request - DescribeHostWebShellRequest
@@ -5169,13 +5169,13 @@ export default class Client extends OpenApi {
      * ### Before you begin
      * - The ApsaraDB RDS instance must meet the following requirements:
      *   - Region: This feature is supported in all regions except China (Zhangjiakou).
-     *   - Instance edition: Basic Edition, High Availability Edition (SQL Server 2012 or later), and Cluster Edition.
-     *   - Instance type: General-purpose and dedicated instance types. Shared instance types are not supported.
-     *   - Network type: VPC. To change the network type, see [Change the network type](https://help.aliyun.com/document_detail/95707.html).
-     *   - Creation time: High Availability Edition and Cluster Edition instances must be created on or after January 1, 2021. Basic Edition instances must be created on or after September 2, 2022. You can view the **creation time** of an instance in the **Running Status** section of the **Basic Information** page.
+     *   - Instance edition: Basic Edition, High-availability Edition (2012 or later), and Cluster Edition.
+     *   - Instance type: general-purpose and dedicated. Shared instances are not supported.
+     *   - Network type: VPC. To change the network type, refer to [Change the network type](https://help.aliyun.com/document_detail/95707.html).
+     *   - Creation time: Instances of the High-availability Edition and Cluster Edition must be created on or after January 1, 2021. Instances of the Basic Edition must be created on or after September 2, 2022. You can view the **creation time** of an instance in the **Running Status** section of the **Basic Information** page.
      * - The logon account must be an **Alibaba Cloud account**.
      * ### Related documentation
-     * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+     * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
      * [Create a host account and log on](https://help.aliyun.com/document_detail/354862.html)
      *
      * @param request - DescribeHostWebShellRequest
@@ -5589,8 +5589,8 @@ export default class Client extends OpenApi {
      * Queries the modification records of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
      *
      * @remarks
-     * ### Applicable engines
-     * RDS PostgreSQL.
+     * ### Applicable engine
+     * ApsaraDB RDS for PostgreSQL.
      *
      * @param request - DescribeModifyPGHbaConfigLogRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5601,8 +5601,8 @@ export default class Client extends OpenApi {
      * Queries the modification records of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
      *
      * @remarks
-     * ### Applicable engines
-     * RDS PostgreSQL.
+     * ### Applicable engine
+     * ApsaraDB RDS for PostgreSQL.
      *
      * @param request - DescribeModifyPGHbaConfigLogRequest
      * @returns DescribeModifyPGHbaConfigLogResponse
@@ -6673,10 +6673,10 @@ export default class Client extends OpenApi {
      */
     describeSQLCatalogTemplates(request: $_model.DescribeSQLCatalogTemplatesRequest): Promise<$_model.DescribeSQLCatalogTemplatesResponse>;
     /**
-     * Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.
+     * Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but can still be called.
      *
      * @remarks
-     * This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
+     * This API operation is deprecated. It can still be called, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) API operation instead.
      *
      * @param request - DescribeSQLCollectorPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6684,10 +6684,10 @@ export default class Client extends OpenApi {
      */
     describeSQLCollectorPolicyWithOptions(request: $_model.DescribeSQLCollectorPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSQLCollectorPolicyResponse>;
     /**
-     * Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.
+     * Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but can still be called.
      *
      * @remarks
-     * This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
+     * This API operation is deprecated. It can still be called, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) API operation instead.
      *
      * @param request - DescribeSQLCollectorPolicyRequest
      * @returns DescribeSQLCollectorPolicyResponse
@@ -6718,16 +6718,16 @@ export default class Client extends OpenApi {
      * Queries the list of exported files for SQL Explorer (SQL Audit). This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the DescribeSQLLogRecords operation with the Form request parameter set to File.
      *
      * @remarks
-     * ### Supported engines
+     * ### Supported database engines
      * - ApsaraDB RDS for MySQL
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
      *   > Only SQL Server 2008 R2 is supported.
      * ### Precautions
-     * - This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.
+     * - This operation does not support querying the SQL Explorer list for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.
      * - This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the [DescribeSQLLogRecords](https://help.aliyun.com/document_detail/610533.html) operation with the **Form** request parameter set to **File**.
-     * - Files exported by using this operation are retained for only 2 days.
-     *   > If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
+     * - Exported files are retained for only 2 days.
+     *   > If DAS Enterprise Edition V2 or Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
      *
      * @param request - DescribeSQLLogFilesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6738,29 +6738,29 @@ export default class Client extends OpenApi {
      * Queries the list of exported files for SQL Explorer (SQL Audit). This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the DescribeSQLLogRecords operation with the Form request parameter set to File.
      *
      * @remarks
-     * ### Supported engines
+     * ### Supported database engines
      * - ApsaraDB RDS for MySQL
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
      *   > Only SQL Server 2008 R2 is supported.
      * ### Precautions
-     * - This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.
+     * - This operation does not support querying the SQL Explorer list for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.
      * - This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the [DescribeSQLLogRecords](https://help.aliyun.com/document_detail/610533.html) operation with the **Form** request parameter set to **File**.
-     * - Files exported by using this operation are retained for only 2 days.
-     *   > If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
+     * - Exported files are retained for only 2 days.
+     *   > If DAS Enterprise Edition V2 or Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
      *
      * @param request - DescribeSQLLogFilesRequest
      * @returns DescribeSQLLogFilesResponse
      */
     describeSQLLogFiles(request: $_model.DescribeSQLLogFilesRequest): Promise<$_model.DescribeSQLLogFilesResponse>;
     /**
-     * Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.
+     * *[Deprecated]** Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.
      *
      * @remarks
-     * Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) API operation.
+     * This API operation has stopped maintenance: Normal invocation of this API operation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) operation instead.
      * ### Precautions
-     * - Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.
-     * - This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.
+     * - You can invoke this API operation up to 1,000 times per minute per user (including the Alibaba Cloud account and Resource Access Management (RAM) users), regardless of whether the invocation succeeded or failed.
+     * - This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of MySQL instances.
      * - When this API operation generates an audit file (the **Form** request parameter is set to **File**), it records up to 1 million log entries and does not support filtering logs by keyword.
      *
      * @param request - DescribeSQLLogRecordsRequest
@@ -6769,13 +6769,13 @@ export default class Client extends OpenApi {
      */
     describeSQLLogRecordsWithOptions(request: $_model.DescribeSQLLogRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSQLLogRecordsResponse>;
     /**
-     * Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.
+     * *[Deprecated]** Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.
      *
      * @remarks
-     * Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) API operation.
+     * This API operation has stopped maintenance: Normal invocation of this API operation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) operation instead.
      * ### Precautions
-     * - Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.
-     * - This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.
+     * - You can invoke this API operation up to 1,000 times per minute per user (including the Alibaba Cloud account and Resource Access Management (RAM) users), regardless of whether the invocation succeeded or failed.
+     * - This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of MySQL instances.
      * - When this API operation generates an audit file (the **Form** request parameter is set to **File**), it records up to 1 million log entries and does not support filtering logs by keyword.
      *
      * @param request - DescribeSQLLogRecordsRequest
@@ -6918,18 +6918,18 @@ export default class Client extends OpenApi {
      */
     describeSlots(request: $_model.DescribeSlotsRequest): Promise<$_model.DescribeSlotsResponse>;
     /**
-     * Queries the slow query log details of an instance.
+     * Queries the details of slow query logs for an instance.
      *
      * @remarks
      * ### Supported engines
-     * - ApsaraDB RDS for MySQL
-     * - ApsaraDB RDS for PostgreSQL
-     * - ApsaraDB RDS for SQL Server
-     * - ApsaraDB RDS for MariaDB
+     * - RDS MySQL
+     * - RDS PostgreSQL
+     * - RDS SQL Server
+     * - RDS MariaDB
      * ### Precautions
      * - The response parameters of this API operation are updated every minute.
-     * - There may be a delay when you call this API operation to retrieve data. Wait for the response.
-     * - Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this operation. For more information, see [Notice: Optimization of the SQL template algorithm for slow SQL queries](https://help.aliyun.com/document_detail/2845725.html).
+     * - A delay may occur when you call this API operation to retrieve data. Wait patiently for the response.
+     * - Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this API operation. For more information, see [Notice: Optimization of the SQL template algorithm for slow SQL queries](https://help.aliyun.com/document_detail/2845725.html).
      *
      * @param request - DescribeSlowLogRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6937,18 +6937,18 @@ export default class Client extends OpenApi {
      */
     describeSlowLogRecordsWithOptions(request: $_model.DescribeSlowLogRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSlowLogRecordsResponse>;
     /**
-     * Queries the slow query log details of an instance.
+     * Queries the details of slow query logs for an instance.
      *
      * @remarks
      * ### Supported engines
-     * - ApsaraDB RDS for MySQL
-     * - ApsaraDB RDS for PostgreSQL
-     * - ApsaraDB RDS for SQL Server
-     * - ApsaraDB RDS for MariaDB
+     * - RDS MySQL
+     * - RDS PostgreSQL
+     * - RDS SQL Server
+     * - RDS MariaDB
      * ### Precautions
      * - The response parameters of this API operation are updated every minute.
-     * - There may be a delay when you call this API operation to retrieve data. Wait for the response.
-     * - Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this operation. For more information, see [Notice: Optimization of the SQL template algorithm for slow SQL queries](https://help.aliyun.com/document_detail/2845725.html).
+     * - A delay may occur when you call this API operation to retrieve data. Wait patiently for the response.
+     * - Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this API operation. For more information, see [Notice: Optimization of the SQL template algorithm for slow SQL queries](https://help.aliyun.com/document_detail/2845725.html).
      *
      * @param request - DescribeSlowLogRecordsRequest
      * @returns DescribeSlowLogRecordsResponse
@@ -6967,7 +6967,9 @@ export default class Client extends OpenApi {
      * ### Precautions
      * - Slow query log statistics are not collected in real time. A delay of 6 to 8 hours may occur.
      * - If the response is empty, check whether the StartTime and EndTime parameters meet the UTC format requirements. If they do, no slow query logs exist within the specified time range.
-     * - Starting September 1, 2024, the value of the **SQLHash** field will change when you call this operation due to the optimization of the SQL template algorithm. For more information, see [Notice: Optimization of the SQL template algorithm](https://help.aliyun.com/document_detail/2845725.html).
+     * - Starting September 1, 2024, the values of the **SQLHash** field will change due to the optimization of the SQL template algorithm when you call this operation. For more information, see [[Notice] Optimization of the SQL template algorithm](~~2845725~~).
+     * [[Notice] Optimization of the SQL template algorithm](~~2845725~~)
+     * [【通知】SQL模板化算法优化](https://help.aliyun.com/document_detail/2845725.html)
      *
      * @param request - DescribeSlowLogsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6987,7 +6989,9 @@ export default class Client extends OpenApi {
      * ### Precautions
      * - Slow query log statistics are not collected in real time. A delay of 6 to 8 hours may occur.
      * - If the response is empty, check whether the StartTime and EndTime parameters meet the UTC format requirements. If they do, no slow query logs exist within the specified time range.
-     * - Starting September 1, 2024, the value of the **SQLHash** field will change when you call this operation due to the optimization of the SQL template algorithm. For more information, see [Notice: Optimization of the SQL template algorithm](https://help.aliyun.com/document_detail/2845725.html).
+     * - Starting September 1, 2024, the values of the **SQLHash** field will change due to the optimization of the SQL template algorithm when you call this operation. For more information, see [[Notice] Optimization of the SQL template algorithm](~~2845725~~).
+     * [[Notice] Optimization of the SQL template algorithm](~~2845725~~)
+     * [【通知】SQL模板化算法优化](https://help.aliyun.com/document_detail/2845725.html)
      *
      * @param request - DescribeSlowLogsRequest
      * @returns DescribeSlowLogsResponse
@@ -10147,7 +10151,7 @@ export default class Client extends OpenApi {
      */
     modifySQLCatalogProfile(request: $_model.ModifySQLCatalogProfileRequest): Promise<$_model.ModifySQLCatalogProfileResponse>;
     /**
-     * Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.
+     * Enables or disables the SQL Explorer (SQL Audit) feature for an instance. **[Deprecated]** This operation is no longer maintained, but you can still call it.
      *
      * @remarks
      * This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
@@ -10158,7 +10162,7 @@ export default class Client extends OpenApi {
      */
     modifySQLCollectorPolicyWithOptions(request: $_model.ModifySQLCollectorPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifySQLCollectorPolicyResponse>;
     /**
-     * Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.
+     * Enables or disables the SQL Explorer (SQL Audit) feature for an instance. **[Deprecated]** This operation is no longer maintained, but you can still call it.
      *
      * @remarks
      * This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.

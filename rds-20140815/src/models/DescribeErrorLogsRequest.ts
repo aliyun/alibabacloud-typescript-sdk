@@ -27,7 +27,7 @@ export class DescribeErrorLogsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type.
+   * The page number. Valid values: an integer greater than 0 and up to the maximum value of the Integer type.
    * 
    * Default value: **1**.
    * 

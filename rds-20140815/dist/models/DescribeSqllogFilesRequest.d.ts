@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeSQLLogFilesRequest extends $dara.Model {
     /**
      * @remarks
-     * The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
+     * The ID of the instance. You can call the DescribeDBInstances operation to obtain the instance ID.
      *
      * This parameter is required.
      *
@@ -22,7 +22,7 @@ export declare class DescribeSQLLogFilesRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The page number. Valid values: **1 to 100000**.
+     * The page number. Valid values: **1** to **100000**.
      * Default value: **1**.
      *
      * @example
@@ -31,7 +31,7 @@ export declare class DescribeSQLLogFilesRequest extends $dara.Model {
     pageNumber?: number;
     /**
      * @remarks
-     * The number of entries per page. Valid values: **30 to 200**. Default value: **30**.
+     * The number of entries per page. Valid values: **30** to **200**. Default value: **30**.
      *
      * @example
      * 30

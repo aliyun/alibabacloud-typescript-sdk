@@ -8,7 +8,7 @@ export class DescribeHostWebShellResponseBody extends $dara.Model {
    * The WebShell logon URL.
    * 
    * @example
-   * ****
+   * https://example.com/webshell?ticket=sample
    */
   loginUrl?: string;
   /**

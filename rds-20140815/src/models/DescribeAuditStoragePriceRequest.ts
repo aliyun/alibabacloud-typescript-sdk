@@ -13,9 +13,15 @@ export class DescribeAuditStoragePriceRequest extends $dara.Model {
   assumedStorageGB?: number;
   /**
    * @remarks
-   * The instance ID. It must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the access domain name. Example: rm-example.
+   * The commodity code of the ApsaraDB RDS instance to be purchased. This parameter and DBInstanceId are mutually exclusive. For the China site, supported values include rds, bards, rords, rds_rordspre_public_cn, and rds_serverless_public_cn. For the international site, the corresponding _intl commodities are supported. Use the actual commodity from the buy page. The account site is determined by the gateway identity.
    * 
-   * This parameter is required.
+   * @example
+   * bards
+   */
+  commodityCode?: string;
+  /**
+   * @remarks
+   * The ID of the instance. The instance must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the access domain name. Example: rm-example.
    * 
    * @example
    * rm-example
@@ -32,6 +38,7 @@ export class DescribeAuditStoragePriceRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       assumedStorageGB: 'AssumedStorageGB',
+      commodityCode: 'CommodityCode',
       DBInstanceId: 'DBInstanceId',
       estimateHours: 'EstimateHours',
     };
@@ -40,6 +47,7 @@ export class DescribeAuditStoragePriceRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       assumedStorageGB: 'number',
+      commodityCode: 'string',
       DBInstanceId: 'string',
       estimateHours: 'number',
     };

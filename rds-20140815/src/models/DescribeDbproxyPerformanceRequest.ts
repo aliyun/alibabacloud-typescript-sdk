@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDBProxyPerformanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID. You can call the DescribeDBInstances operation to query the ID.
+   * The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeDBProxyPerformanceRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The reserved parameter. You do not need to configure this parameter.
+   * A reserved parameter. No configuration is required.
    * 
    * @example
    * normal
@@ -33,12 +33,13 @@ export class DescribeDBProxyPerformanceRequest extends $dara.Model {
   DBProxyInstanceType?: string;
   /**
    * @remarks
-   * The aggregation dimension. Valid values:
-   * - service: aggregates monitoring metrics by proxy endpoint.
-   * - node: aggregates monitoring metrics by proxy node.
-   * - server: aggregates monitoring metrics by database node.
+   * The aggregation dimension. You cannot specify both service and server at the same time. Valid values:
    * 
-   * You cannot specify both service and server at the same time.
+   * - service: aggregates monitoring metrics by proxy endpoint.
+   * 
+   * - node: aggregates monitoring metrics by proxy node.
+   * 
+   * - server: aggregates monitoring metrics by database node.
    * 
    * @example
    * service,node
@@ -58,7 +59,7 @@ export class DescribeDBProxyPerformanceRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The performance metric.
+   * The performance metrics.
    * 
    * ApsaraDB RDS for MySQL supports only **Maxscale_CpuUsage**: CPU utilization.
    * 
@@ -83,7 +84,7 @@ export class DescribeDBProxyPerformanceRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID. You can call the DescribeRegions operation to query the ID.
+   * The region ID. You can call the DescribeRegions operation to obtain the region ID.
    * 
    * This parameter is required.
    * 

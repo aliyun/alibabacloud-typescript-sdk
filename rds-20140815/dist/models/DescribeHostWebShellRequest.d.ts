@@ -17,7 +17,7 @@ export declare class DescribeHostWebShellRequest extends $dara.Model {
      * This parameter is required.
      *
      * @example
-     * ****
+     * Example****Passw0rd!
      */
     accountPassword?: string;
     /**

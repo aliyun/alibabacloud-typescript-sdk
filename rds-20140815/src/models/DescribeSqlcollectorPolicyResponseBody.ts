@@ -14,8 +14,8 @@ export class DescribeSQLCollectorPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status of the SQL Explorer (SQL Audit) feature. Valid values:
-   * * **Enable**: Enabled.
-   * * **Disabled**: Disabled.
+   * * **Enable**: The feature is enabled.
+   * * **Disabled**: The feature is disabled.
    * 
    * @example
    * Enable
@@ -23,7 +23,7 @@ export class DescribeSQLCollectorPolicyResponseBody extends $dara.Model {
   SQLCollectorStatus?: string;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
    * 
    * @example
    * 0

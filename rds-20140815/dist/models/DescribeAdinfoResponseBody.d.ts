@@ -32,7 +32,7 @@ export declare class DescribeADInfoResponseBody extends $dara.Model {
      * The cause of the exception.
      *
      * @example
-     * ****
+     * Directory connection failed
      */
     abnormalReason?: string;
     /**
@@ -45,7 +45,7 @@ export declare class DescribeADInfoResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * The username for the AD domain.
+     * The username of the AD domain.
      *
      * @example
      * test_01

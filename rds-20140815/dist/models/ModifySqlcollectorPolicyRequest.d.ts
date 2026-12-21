@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ModifySQLCollectorPolicyRequest extends $dara.Model {
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
+     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
      *
      * This parameter is required.
      *
@@ -14,7 +14,7 @@ export declare class ModifySQLCollectorPolicyRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the ID.
+     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.
      *
      * @example
      * rg-acfmx****
@@ -24,7 +24,7 @@ export declare class ModifySQLCollectorPolicyRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * Specifies whether to enable or disable the SQL Explorer (SQL Audit) feature. Valid values:
+     * Specifies whether to enable or disable SQL Explorer (SQL Audit). Valid values:
      * - **Enable**
      * - **Disabled**
      *

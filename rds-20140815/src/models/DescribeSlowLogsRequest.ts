@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSlowLogsRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
+   * Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
    * 
    * This parameter is required.
    * 
@@ -23,9 +23,9 @@ export class DescribeSlowLogsRequest extends $dara.Model {
   DBName?: string;
   /**
    * @remarks
-   * The end date of the query. The end date cannot be earlier than the start date, and the interval between the start date and the end date cannot exceed 31 days. Format: <i>yyyy-MM-dd</i>Z (UTC).
+   * The end date of the query. The end date cannot be earlier than the start date, and the interval between the start date and the end date cannot exceed 31 days. Format: <i>yyyy-MM-dd</i>Z (UTC time).
    * 
-   * > If the end date is the same as the start date, the query starts from 08:00 on the start date by default, and slow query log statistics for up to 24 hours are queried.
+   * > If the end date is the same as the start date, the query starts from 08:00 on the start date by default, and slow query log statistics for a maximum of 24 hours are queried.
    * 
    * This parameter is required.
    * 
@@ -37,7 +37,7 @@ export class DescribeSlowLogsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. Valid values: any positive integer up to the maximum value of the Integer type.
+   * The page number. Valid values: greater than 0 and less than or equal to the maximum value of the Integer type.
    * 
    * Default value: **1**.
    * 
@@ -58,10 +58,10 @@ export class DescribeSlowLogsRequest extends $dara.Model {
   /**
    * @remarks
    * The sorting criterion. Valid values:
-   * * **TotalExecutionCounts**: total number of executions
-   * * **TotalQueryTimes**: total execution time
-   * * **TotalLogicalReads**: total number of logical reads
-   * * **TotalPhysicalReads**: total number of physical reads
+   * * **TotalExecutionCounts**: Most total executions.
+   * * **TotalQueryTimes**: Most total execution time.
+   * * **TotalLogicalReads**: Most total logical reads.
+   * * **TotalPhysicalReads**: Most total physical reads.
    * 
    * > This parameter is supported only for ApsaraDB RDS for SQL Server 2008 R2 instances.
    * 
@@ -71,7 +71,7 @@ export class DescribeSlowLogsRequest extends $dara.Model {
   sortKey?: string;
   /**
    * @remarks
-   * The start date of the query. Format: <i>yyyy-MM-dd</i>Z (UTC).
+   * The start date of the query. Format: <i>yyyy-MM-dd</i>Z (UTC time).
    * 
    * This parameter is required.
    * 

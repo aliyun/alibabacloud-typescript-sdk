@@ -147,10 +147,6 @@ export declare class DescribeDBProxyResponseBody extends $dara.Model {
      * 1.13.12
      */
     DBProxyInstanceLatestMinorVersion?: string;
-    /**
-     * @example
-     * ["2.25.9_20251028"]
-     */
     DBProxyInstanceMinorVersions?: DescribeDBProxyResponseBodyDBProxyInstanceMinorVersions;
     /**
      * @remarks
@@ -162,7 +158,7 @@ export declare class DescribeDBProxyResponseBody extends $dara.Model {
     DBProxyInstanceName?: string;
     /**
      * @remarks
-     * The number of proxy instances that are enabled.
+     * The number of enabled proxy instances.
      *
      * @example
      * 1
@@ -170,7 +166,7 @@ export declare class DescribeDBProxyResponseBody extends $dara.Model {
     DBProxyInstanceNum?: number;
     /**
      * @remarks
-     * This parameter is supported only by ApsaraDB RDS for PostgreSQL. The actual specifications of the proxy instance.
+     * This parameter is supported only by ApsaraDB RDS for PostgreSQL. It indicates the actual specifications of the proxy instance.
      *
      * Format: `CPU cores/Memory`.
      *
@@ -195,11 +191,11 @@ export declare class DescribeDBProxyResponseBody extends $dara.Model {
     /**
      * @remarks
      * The type of the proxy service. Valid values:
-     * - 1: Shared proxy.
-     * - 2: Dedicated proxy.
-     * - 3: General-purpose database proxy.
+     * - 1: shared database proxy
+     * - 2: dedicated database proxy
+     * - 3: general-purpose database proxy
      *
-     * > ApsaraDB RDS for PostgreSQL does not support shared proxies.
+     * > ApsaraDB RDS for PostgreSQL does not support shared database proxies.
      *
      * @example
      * 2
@@ -217,9 +213,9 @@ export declare class DescribeDBProxyResponseBody extends $dara.Model {
     /**
      * @remarks
      * The connection keep-alive status. Valid values:
-     * - **Enabled**: Enabled.
-     * - **Disabled**: Disabled.
-     * - **Unsupported**: The instance does not support connection keep-alive.
+     * - **Enabled**: The feature is enabled.
+     * - **Disabled**: The feature is disabled.
+     * - **Unsupported**: The instance does not support the connection keep-alive feature.
      *
      * @example
      * Disabled
@@ -228,8 +224,8 @@ export declare class DescribeDBProxyResponseBody extends $dara.Model {
     /**
      * @remarks
      * The status of the database proxy feature. Valid values:
-     * - Shutdown: Disabled.
-     * - Startup: Enabled.
+     * - Shutdown: The feature is disabled.
+     * - Startup: The feature is enabled.
      *
      * @example
      * Startup
@@ -238,7 +234,7 @@ export declare class DescribeDBProxyResponseBody extends $dara.Model {
     dbProxyEndpointItems?: DescribeDBProxyResponseBodyDbProxyEndpointItems;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 909A69EE-71C8-4417-A0B9-FF085407E1E3

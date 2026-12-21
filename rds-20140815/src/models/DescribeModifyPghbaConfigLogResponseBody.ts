@@ -212,7 +212,7 @@ export class DescribeModifyPGHbaConfigLogResponseBodyHbaLogItems extends $dara.M
 export class DescribeModifyPGHbaConfigLogResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the instance.
    * 
    * @example
    * pgm-bp1lymyn1v3i****
@@ -229,7 +229,7 @@ export class DescribeModifyPGHbaConfigLogResponseBody extends $dara.Model {
   logItemCount?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 6D797E6B-E157-510C-A27F-6F9E6DA40633

@@ -132,7 +132,7 @@ export class DescribeDBProxyPerformanceResponseBody extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The internal parameter. You can ignore this parameter.
+   * An internal parameter. You can ignore this parameter.
    * 
    * @example
    * normal

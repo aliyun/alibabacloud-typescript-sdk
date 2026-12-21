@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeModifyPGHbaConfigLogRequest extends $dara.Model {
     /**
      * @remarks
-     * The reserved parameter. You do not need to configure this parameter.
+     * A reserved parameter. No configuration is required.
      *
      * @example
      * 1
@@ -10,7 +10,7 @@ export declare class DescribeModifyPGHbaConfigLogRequest extends $dara.Model {
     clientToken?: string;
     /**
      * @remarks
-     * The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
      *
      * This parameter is required.
      *
@@ -30,7 +30,7 @@ export declare class DescribeModifyPGHbaConfigLogRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The resource group ID.
+     * The ID of the resource group.
      *
      * @example
      * rg-acfmy****
