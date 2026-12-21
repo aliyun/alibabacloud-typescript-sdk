@@ -191,6 +191,139 @@ export class GetConsumerAccessOverviewResponseBodyDataImpacts extends $dara.Mode
   }
 }
 
+export class GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups extends $dara.Model {
+  /**
+   * @remarks
+   * The maximum number of concurrent requests on this model for each member of the group.
+   * 
+   * @example
+   * 300
+   */
+  concurrency?: number;
+  /**
+   * @remarks
+   * The stable consumer group ID corresponding to the inherited rule.
+   * 
+   * @example
+   * csg-example01
+   */
+  consumerGroupId?: string;
+  /**
+   * @remarks
+   * The current name of the consumer group.
+   * 
+   * @example
+   * team-apps
+   */
+  name?: string;
+  static names(): { [key: string]: string } {
+    return {
+      concurrency: 'concurrency',
+      consumerGroupId: 'consumerGroupId',
+      name: 'name',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      concurrency: 'number',
+      consumerGroupId: 'string',
+      name: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits extends $dara.Model {
+  /**
+   * @remarks
+   * The maximum number of concurrent requests for the current consumer to use this model. Returned only when a rule is configured for this consumer.
+   * 
+   * @example
+   * 300
+   */
+  consumerConcurrency?: number;
+  /**
+   * @remarks
+   * The groups to which the current consumer belongs and that have configured limits on this model.
+   * 
+   * @example
+   * [{"consumerGroupId":"csg-example01","name":"team-apps","concurrency":300}]
+   */
+  consumerGroups?: GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups[];
+  /**
+   * @remarks
+   * The lowest concurrency limit among the individual and effective group rules. The global model limit takes effect independently.
+   * 
+   * @example
+   * 300
+   */
+  effectiveConcurrency?: number;
+  /**
+   * @remarks
+   * The maximum number of concurrent requests shared by all consumers for this model within the instance. Returned only when a global limit is configured for the model.
+   * 
+   * @example
+   * 1800
+   */
+  globalConcurrency?: number;
+  /**
+   * @remarks
+   * The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
+   * 
+   * @example
+   * msc-example01
+   */
+  modelId?: string;
+  /**
+   * @remarks
+   * Specifies whether the concurrency rules for this model are pending deployment. When true, only the model ID and this flag are returned, including cases where rules are cleared but not yet deployed. Omitted when deployment is confirmed.
+   * 
+   * @example
+   * true
+   */
+  pending?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      consumerConcurrency: 'consumerConcurrency',
+      consumerGroups: 'consumerGroups',
+      effectiveConcurrency: 'effectiveConcurrency',
+      globalConcurrency: 'globalConcurrency',
+      modelId: 'modelId',
+      pending: 'pending',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      consumerConcurrency: 'number',
+      consumerGroups: { 'type': 'array', 'itemType': GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups },
+      effectiveConcurrency: 'number',
+      globalConcurrency: 'number',
+      modelId: 'string',
+      pending: 'boolean',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.consumerGroups)) {
+      $dara.Model.validateArray(this.consumerGroups);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGroups extends $dara.Model {
   /**
    * @remarks
@@ -1036,6 +1169,14 @@ export class GetConsumerAccessOverviewResponseBodyData extends $dara.Model {
   impacts?: GetConsumerAccessOverviewResponseBodyDataImpacts[];
   /**
    * @remarks
+   * The list of models in the target dedicated instance that have a configured global limit, consumer limit, or pending concurrency rules. Returned when includeModelConcurrency=true is requested. An empty array is returned if no matching models are found.
+   * 
+   * @example
+   * [{"modelId":"msc-example01","consumerConcurrency":300,"globalConcurrency":1800}]
+   */
+  modelConcurrencyLimits?: GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits[];
+  /**
+   * @remarks
    * The list of models in the target dedicated instance that have a global limit or a current consumer limit configured. This list is returned when includeModelRpm is set to true in the request, and is an empty array if no matching models are found.
    * 
    * @example
@@ -1072,6 +1213,7 @@ export class GetConsumerAccessOverviewResponseBodyData extends $dara.Model {
       gateway: 'gateway',
       identityDescription: 'identityDescription',
       impacts: 'impacts',
+      modelConcurrencyLimits: 'modelConcurrencyLimits',
       modelRpmLimits: 'modelRpmLimits',
       modelTpmLimits: 'modelTpmLimits',
       quotas: 'quotas',
@@ -1085,6 +1227,7 @@ export class GetConsumerAccessOverviewResponseBodyData extends $dara.Model {
       gateway: GetConsumerAccessOverviewResponseBodyDataGateway,
       identityDescription: 'string',
       impacts: { 'type': 'array', 'itemType': GetConsumerAccessOverviewResponseBodyDataImpacts },
+      modelConcurrencyLimits: { 'type': 'array', 'itemType': GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits },
       modelRpmLimits: { 'type': 'array', 'itemType': GetConsumerAccessOverviewResponseBodyDataModelRpmLimits },
       modelTpmLimits: { 'type': 'array', 'itemType': GetConsumerAccessOverviewResponseBodyDataModelTpmLimits },
       quotas: { 'type': 'array', 'itemType': GetConsumerAccessOverviewResponseBodyDataQuotas },
@@ -1098,6 +1241,9 @@ export class GetConsumerAccessOverviewResponseBodyData extends $dara.Model {
     }
     if(Array.isArray(this.impacts)) {
       $dara.Model.validateArray(this.impacts);
+    }
+    if(Array.isArray(this.modelConcurrencyLimits)) {
+      $dara.Model.validateArray(this.modelConcurrencyLimits);
     }
     if(Array.isArray(this.modelRpmLimits)) {
       $dara.Model.validateArray(this.modelRpmLimits);

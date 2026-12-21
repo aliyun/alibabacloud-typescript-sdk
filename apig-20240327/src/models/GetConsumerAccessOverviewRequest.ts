@@ -15,6 +15,14 @@ export class GetConsumerAccessOverviewRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
+   * Specifies whether to query the model concurrency limits. Default value: false. When set to true, modelConcurrencyLimits is returned for dedicated instances.
+   * 
+   * @example
+   * true
+   */
+  includeModelConcurrency?: boolean;
+  /**
+   * @remarks
    * Specifies whether to also query the model RPM limits. Default value: false. If set to true, modelRpmLimits is returned for dedicated instances.
    * 
    * @example
@@ -32,6 +40,7 @@ export class GetConsumerAccessOverviewRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       gatewayId: 'gatewayId',
+      includeModelConcurrency: 'includeModelConcurrency',
       includeModelRpm: 'includeModelRpm',
       includeModelTpm: 'includeModelTpm',
     };
@@ -40,6 +49,7 @@ export class GetConsumerAccessOverviewRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       gatewayId: 'string',
+      includeModelConcurrency: 'boolean',
       includeModelRpm: 'boolean',
       includeModelTpm: 'boolean',
     };

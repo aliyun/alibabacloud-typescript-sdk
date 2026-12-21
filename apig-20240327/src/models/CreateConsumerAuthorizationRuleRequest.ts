@@ -11,7 +11,7 @@ export class CreateConsumerAuthorizationRuleRequest extends $dara.Model {
   authorizationResourceInfos?: AuthorizationResourceInfo[];
   /**
    * @remarks
-   * The expiration mode. Valid values: LongTerm, ShortTerm.
+   * The expiration mode. Valid values: LongTerm and ShortTerm.
    * 
    * @example
    * LongTerm
@@ -19,7 +19,7 @@ export class CreateConsumerAuthorizationRuleRequest extends $dara.Model {
   expireMode?: string;
   /**
    * @remarks
-   * The expiration timestamp.
+   * The expiration time.
    * 
    * @example
    * 1750852089975

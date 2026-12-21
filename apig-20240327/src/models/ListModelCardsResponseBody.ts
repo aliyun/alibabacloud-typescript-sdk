@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import { DataPricingPerMillionTokensValue } from "./DataPricingPerMillionTokensValue";
 
 
 export class ListModelCardsResponseBodyDataAvailablePaths extends $dara.Model {
@@ -13,7 +14,7 @@ export class ListModelCardsResponseBodyDataAvailablePaths extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The type identifier of the availablePaths record. The set of valid values is not declared in the API definition.
+   * The type identifier of the available path record. The set of valid values is not declared in the API definition.
    * 
    * @example
    * type-xxxxxxxx
@@ -75,12 +76,12 @@ export class ListModelCardsResponseBodyDataMeta extends $dara.Model {
 export class ListModelCardsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The availablePaths list of the model card. Each element consists of the path and type members. The criteria for availability are not specified in the API definition.
+   * The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
    */
   availablePaths?: ListModelCardsResponseBodyDataAvailablePaths[];
   /**
    * @remarks
-   * The feature configuration (features) of the model card, which is a map (key-value pair) structure. The set of keys is not declared in the API definition.
+   * The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
    * 
    * @example
    * {"functionCall":true}
@@ -88,7 +89,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   features?: { [key: string]: any };
   /**
    * @remarks
-   * The metadata container (meta) of the model card. Only the description member is declared in the API definition.
+   * The metadata container of the model card. The API definition in this document declares only the description member.
    */
   meta?: ListModelCardsResponseBodyDataMeta;
   /**
@@ -101,12 +102,19 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The pricing information (pricing) of the model card, which is a map (key-value pair) structure. The set of keys and billing criteria are not declared in the API definition.
+   * The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
    * 
    * @example
    * {"input":0.004,"output":0.012}
+   * 
+   * @deprecated
    */
   pricing?: { [key: string]: any };
+  /**
+   * @remarks
+   * The default credits pricing per million tokens, grouped by CNY and USD. The pricing for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is specified. Unquoted items are omitted, and 0 indicates free of charge.
+   */
+  pricingPerMillionTokens?: { [key: string]: DataPricingPerMillionTokensValue };
   /**
    * @remarks
    * The model provider identifier corresponding to the model card.
@@ -117,7 +125,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   provider?: string;
   /**
    * @remarks
-   * The snapshots list of the model card. Array items are map structures with undeclared members. The snapshot content and generation rules are not specified in the API definition.
+   * The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
    */
   snapshots?: { [key: string]: any }[];
   /**
@@ -135,6 +143,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
       meta: 'meta',
       modelName: 'modelName',
       pricing: 'pricing',
+      pricingPerMillionTokens: 'pricingPerMillionTokens',
       provider: 'provider',
       snapshots: 'snapshots',
       source: 'source',
@@ -148,6 +157,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
       meta: ListModelCardsResponseBodyDataMeta,
       modelName: 'string',
       pricing: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      pricingPerMillionTokens: { 'type': 'map', 'keyType': 'string', 'valueType': DataPricingPerMillionTokensValue },
       provider: 'string',
       snapshots: { 'type': 'array', 'itemType': { 'type': 'map', 'keyType': 'string', 'valueType': 'any' } },
       source: 'string',
@@ -166,6 +176,9 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
     }
     if(this.pricing) {
       $dara.Model.validateMap(this.pricing);
+    }
+    if(this.pricingPerMillionTokens) {
+      $dara.Model.validateMap(this.pricingPerMillionTokens);
     }
     if(Array.isArray(this.snapshots)) {
       $dara.Model.validateArray(this.snapshots);

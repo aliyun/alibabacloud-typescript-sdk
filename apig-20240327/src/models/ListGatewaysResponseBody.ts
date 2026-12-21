@@ -16,8 +16,8 @@ export class ListGatewaysResponseBodyDataItemsLoadBalancersPorts extends $dara.M
   /**
    * @remarks
    * The protocol. Valid values:
-   * - TCP.
-   * - UDP.
+   * - TCP
+   * - UDP
    * 
    * @example
    * TCP
@@ -67,7 +67,7 @@ export class ListGatewaysResponseBodyDataItemsLoadBalancers extends $dara.Model 
   addressIpVersion?: string;
   /**
    * @remarks
-   * The address type of the load balancing. Valid values:
+   * The load balancing address type. Valid values:
    * - Internet: Internet.
    * - Intranet: Private network.
    * 
@@ -77,7 +77,7 @@ export class ListGatewaysResponseBodyDataItemsLoadBalancers extends $dara.Model 
   addressType?: string;
   /**
    * @remarks
-   * Indicates whether the address is the default access address for the gateway.
+   * Indicates whether this is the default entry address of the gateway.
    * 
    * @example
    * true
@@ -103,7 +103,7 @@ export class ListGatewaysResponseBodyDataItemsLoadBalancers extends $dara.Model 
   loadBalancerId?: string;
   /**
    * @remarks
-   * The load balancing pattern of the gateway. Valid values:
+   * The load balancing provision pattern of the gateway. Valid values:
    * - Managed: Managed by Cloud-native API Gateway.
    * 
    * @example
@@ -112,7 +112,7 @@ export class ListGatewaysResponseBodyDataItemsLoadBalancers extends $dara.Model 
   mode?: string;
   /**
    * @remarks
-   * The list of listened ports.
+   * The list of listening ports.
    */
   ports?: ListGatewaysResponseBodyDataItemsLoadBalancersPorts[];
   /**
@@ -128,7 +128,7 @@ export class ListGatewaysResponseBodyDataItemsLoadBalancers extends $dara.Model 
   /**
    * @remarks
    * The load balancing type of the gateway. Valid values:
-   * - NLB: Network load balancing.
+   * - NLB: Network load balancing (NLB).
    * - CLB: Classic load balancing.
    * 
    * @example
@@ -196,7 +196,7 @@ export class ListGatewaysResponseBodyDataItemsNetworkAccessConfig extends $dara.
   endpointSecurityGroupId?: string;
   /**
    * @remarks
-   * The access endpoint type of the gateway.
+   * The access type of the gateway.
    * 
    * @example
    * UnionSearchMCP
@@ -308,7 +308,7 @@ export class ListGatewaysResponseBodyDataItemsPrivateLink extends $dara.Model {
   endpointStatus?: string;
   /**
    * @remarks
-   * The error code of the most recent fault that occurred during the create or delete procedure for the private network access. This field is not returned if no error message is available.
+   * The error code of the most recent fault that occurred during the creation or delete procedure of the private network access. This parameter is not returned if no error message is available.
    * 
    * @example
    * Forbidden.RAM
@@ -316,7 +316,7 @@ export class ListGatewaysResponseBodyDataItemsPrivateLink extends $dara.Model {
   lastErrorCode?: string;
   /**
    * @remarks
-   * The description of the most recent fault that occurred during the create or delete procedure for the private network access. You can use this description together with the error code to troubleshoot the issue. This field is not returned if no error message is available.
+   * The description of the most recent fault that occurred during the creation or delete procedure of the private network access. You can use this description together with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
    * 
    * @example
    * private ingress CheckProductOpen failed (Forbidden.RAM)
@@ -324,7 +324,7 @@ export class ListGatewaysResponseBodyDataItemsPrivateLink extends $dara.Model {
   lastErrorMessage?: string;
   /**
    * @remarks
-   * The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format, such as 2026-11-02T10:00:00Z. This field is not returned if the status has not been obtained.
+   * The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format, such as 2026-11-02T10:00:00Z. This parameter is not returned if the status has not been obtained.
    * 
    * @example
    * 2026-11-02T10:00:00Z
@@ -332,7 +332,7 @@ export class ListGatewaysResponseBodyDataItemsPrivateLink extends $dara.Model {
   observedAt?: string;
   /**
    * @remarks
-   * Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. Actual charges are subject to the bill.
+   * Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. The actual charges are subject to the bill.
    * 
    * @example
    * true
@@ -340,7 +340,7 @@ export class ListGatewaysResponseBodyDataItemsPrivateLink extends $dara.Model {
   resourceMayBeCharged?: boolean;
   /**
    * @remarks
-   * The current processing stage of the private endpoint. A value of Ready indicates that the private endpoint is ready.
+   * The current processing stage of the private access. A value of Ready indicates that the private access is ready.
    * 
    * @example
    * Ready
@@ -348,7 +348,7 @@ export class ListGatewaysResponseBodyDataItemsPrivateLink extends $dara.Model {
   stage?: string;
   /**
    * @remarks
-   * The zone names.
+   * The zones.
    */
   zones?: ListGatewaysResponseBodyDataItemsPrivateLinkZones[];
   static names(): { [key: string]: string } {
@@ -626,7 +626,7 @@ export class ListGatewaysResponseBodyDataItems extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or missing indicates that the status is unknown. This field is for query and display purposes only.
+   * Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or missing indicates that the status is unknown. This parameter is for query and display purposes only.
    * 
    * @example
    * false
@@ -634,7 +634,7 @@ export class ListGatewaysResponseBodyDataItems extends $dara.Model {
   elasticEnabled?: boolean;
   /**
    * @remarks
-   * The expiration timestamp for subscription instances. Unit: milliseconds.
+   * The expiration timestamp for subscription resources. Unit: milliseconds.
    * 
    * @example
    * 172086834548
@@ -642,7 +642,7 @@ export class ListGatewaysResponseBodyDataItems extends $dara.Model {
   expireTimestamp?: number;
   /**
    * @remarks
-   * The gateway instance edition:
+   * The gateway instance edition. Valid values:
    * 
    * - Regular instance: Professional
    * 
@@ -662,7 +662,7 @@ export class ListGatewaysResponseBodyDataItems extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The operation mode of the AI MultiTenantServerless gateway. Valid values: ENTERPRISE (Enterprise Edition) and STANDARD (Standard Edition). This parameter is returned only for AI MultiTenantServerless gateways.
+   * The running mode of the AI MultiTenantServerless gateway. Valid values: ENTERPRISE (Enterprise Edition) and STANDARD (Standard Edition). This parameter is returned only for AI MultiTenantServerless gateways.
    * 
    * @example
    * ENTERPRISE
@@ -691,6 +691,19 @@ export class ListGatewaysResponseBodyDataItems extends $dara.Model {
   loadBalancers?: ListGatewaysResponseBodyDataItemsLoadBalancers[];
   /**
    * @remarks
+   * The default reference currency for new model cards. Valid values: CNY and USD. This parameter only affects subsequently created cards. This parameter is not returned when the currency cannot be determined.
+   * 
+   * @example
+   * CNY
+   */
+  modelCardDefaultCurrency?: string;
+  /**
+   * @remarks
+   * Indicates whether dual-currency model card pricing is enabled in the current region. When this parameter is set to true, the unit price for new cards is displayed in the reference currency of the instance, and the currency can be modified.
+   */
+  modelCardDualCurrencyPricingEnabled?: boolean;
+  /**
+   * @remarks
    * The gateway name.
    * 
    * @example
@@ -699,17 +712,17 @@ export class ListGatewaysResponseBodyDataItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.
+   * The network access configuration of the gateway, including the access type and the security group used by the private endpoint. This parameter is returned only when a private access type is configured for the gateway.
    */
   networkAccessConfig?: ListGatewaysResponseBodyDataItemsNetworkAccessConfig;
   /**
    * @remarks
-   * Indicates whether the current region and instance allow submitting new network access changes. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored to their original identity.
+   * Indicates whether the current region and instance allow submitting new network access changes. If this parameter is null or set to false, new operations are not allowed. Accepted operations can still be queried and restored based on the original identity.
    */
   networkAccessMutationEnabled?: boolean;
   /**
    * @remarks
-   * The summary of the current or most recent network access change. This field is not returned if no changes have been executed.
+   * The summary of the current or most recent network access change. This parameter is not returned if no changes have been performed.
    */
   networkAccessOperation?: GatewayNetworkAccessOperation;
   /**
@@ -735,7 +748,7 @@ export class ListGatewaysResponseBodyDataItems extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The security group information of the gateway.
+   * The security group information for the gateway.
    */
   securityGroup?: ListGatewaysResponseBodyDataItemsSecurityGroup;
   /**
@@ -805,12 +818,12 @@ export class ListGatewaysResponseBodyDataItems extends $dara.Model {
   version?: string;
   /**
    * @remarks
-   * The VPC information of the gateway.
+   * The VPC information for the gateway.
    */
   vpc?: ListGatewaysResponseBodyDataItemsVpc;
   /**
    * @remarks
-   * The zone information of the gateway.
+   * The zone information for the gateway.
    */
   zones?: ListGatewaysResponseBodyDataItemsZones[];
   static names(): { [key: string]: string } {
@@ -826,6 +839,8 @@ export class ListGatewaysResponseBodyDataItems extends $dara.Model {
       gatewayType: 'gatewayType',
       legacy: 'legacy',
       loadBalancers: 'loadBalancers',
+      modelCardDefaultCurrency: 'modelCardDefaultCurrency',
+      modelCardDualCurrencyPricingEnabled: 'modelCardDualCurrencyPricingEnabled',
       name: 'name',
       networkAccessConfig: 'networkAccessConfig',
       networkAccessMutationEnabled: 'networkAccessMutationEnabled',
@@ -860,6 +875,8 @@ export class ListGatewaysResponseBodyDataItems extends $dara.Model {
       gatewayType: 'string',
       legacy: 'boolean',
       loadBalancers: { 'type': 'array', 'itemType': ListGatewaysResponseBodyDataItemsLoadBalancers },
+      modelCardDefaultCurrency: 'string',
+      modelCardDualCurrencyPricingEnabled: 'boolean',
       name: 'string',
       networkAccessConfig: ListGatewaysResponseBodyDataItemsNetworkAccessConfig,
       networkAccessMutationEnabled: 'boolean',

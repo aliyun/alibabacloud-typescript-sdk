@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListGatewaysShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The gateway ID for exact match.
+   * The gateway ID for exact match queries.
    * 
    * @example
    * gw-cpv4sqdl****
@@ -21,7 +21,7 @@ export class ListGatewaysShrinkRequest extends $dara.Model {
   gatewayType?: string;
   /**
    * @remarks
-   * The keyword for exact match search. The search is case-insensitive.
+   * The keyword for case-insensitive full match searches.
    * 
    * @example
    * dev
@@ -29,7 +29,7 @@ export class ListGatewaysShrinkRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The gateway name for exact match.
+   * The gateway name for exact match queries.
    * 
    * @example
    * itemcenter-gateway
@@ -53,7 +53,7 @@ export class ListGatewaysShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The resource group.
+   * The ID of the resource group.
    * 
    * @example
    * rg-aekzq6bzz5uyg2q

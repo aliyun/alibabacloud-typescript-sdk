@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateConsumerAuthorizationRuleResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Filters the API list based on a specific consumer authorization rule ID. The API list in the response contains only authorized APIs.
+   * The consumer authorization rule ID. This ID is used to filter the API list. The API list in the response contains only authorized APIs.
    * 
    * @example
    * car-d06p196m1hkg9ukum5pg
