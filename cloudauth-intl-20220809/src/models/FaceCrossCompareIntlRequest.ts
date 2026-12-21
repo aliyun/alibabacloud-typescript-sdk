@@ -6,8 +6,8 @@ export class FaceCrossCompareIntlRequest extends $dara.Model {
   /**
    * @remarks
    * The comparison mode. Valid values:
-   * - 0: chained comparison (default). A to B and B to C.
-   * - 1: circular comparison. A to B, B to C, and C to A.
+   * - 0: chained comparison (default). Compares A with B, and B with C.
+   * - 1: circular comparison. Compares A with B, B with C, and C with A.
    * 
    * @example
    * 0
@@ -15,15 +15,15 @@ export class FaceCrossCompareIntlRequest extends $dara.Model {
   compareModel?: string;
   /**
    * @remarks
-   * The face matching threshold. This parameter is reserved for the system and does not support custom values.
+   * The face matching threshold. This parameter is reserved for the system and cannot be customized.
    * 
    * @example
-   * -
+   * 0.5
    */
   faceVerifyThreshold?: string;
   /**
    * @remarks
-   * The custom unique business identifier used for subsequent troubleshooting. It supports a combination of up to 32 letters and digits. Make sure that the value is unique.
+   * The custom unique business identifier used for subsequent troubleshooting. The value can be up to 32 characters in length and contain only letters and digits. Make sure that the value is unique.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class FaceCrossCompareIntlRequest extends $dara.Model {
   merchantBizId?: string;
   /**
    * @remarks
-   * The product solution to integrate. Valid values:
+   * The product solution to be integrated. Valid values:
    * FACE_CROSS_COMPARE.
    * 
    * This parameter is required.
@@ -52,7 +52,7 @@ export class FaceCrossCompareIntlRequest extends $dara.Model {
   sceneCode?: string;
   /**
    * @remarks
-   * The Base64-encoded facial photo.
+   * The Base64-encoded portrait photo.
    * 
    * @example
    * base64
@@ -60,7 +60,7 @@ export class FaceCrossCompareIntlRequest extends $dara.Model {
   sourceAFacePicture?: string;
   /**
    * @remarks
-   * The URL of the facial image. The URL must be a publicly accessible HTTP or HTTPS link.
+   * The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.
    * 
    * @example
    * https://www.xxx.com/1.jpg
@@ -68,7 +68,7 @@ export class FaceCrossCompareIntlRequest extends $dara.Model {
   sourceAFacePictureUrl?: string;
   /**
    * @remarks
-   * The Base64-encoded facial photo.
+   * The Base64-encoded portrait photo.
    * 
    * @example
    * base64
@@ -76,7 +76,7 @@ export class FaceCrossCompareIntlRequest extends $dara.Model {
   sourceBFacePicture?: string;
   /**
    * @remarks
-   * The URL of the facial image. The URL must be a publicly accessible HTTP or HTTPS link.
+   * The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.
    * 
    * @example
    * https://www.xxx.com/1.jpg
@@ -84,7 +84,7 @@ export class FaceCrossCompareIntlRequest extends $dara.Model {
   sourceBFacePictureUrl?: string;
   /**
    * @remarks
-   * The Base64-encoded facial photo.
+   * The Base64-encoded portrait photo.
    * 
    * @example
    * base64
@@ -92,7 +92,7 @@ export class FaceCrossCompareIntlRequest extends $dara.Model {
   sourceCFacePicture?: string;
   /**
    * @remarks
-   * The URL of the facial image. The URL must be a publicly accessible HTTP or HTTPS link.
+   * The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.
    * 
    * @example
    * https://www.xxx.com/1.jpg

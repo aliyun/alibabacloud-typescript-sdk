@@ -8,14 +8,14 @@ export class InitializeResponseBodyResult extends $dara.Model {
    * The client configuration.
    * 
    * @example
-   * ***
+   * eyJ6aW1JZCI6ImVkNDZkOWQxZDM************
    */
   clientCfg?: string;
   /**
    * @remarks
    * The standard encryption protocol for authentication.
    * 
-   * > This field is required for H5 web access when iframe embedded integration is selected.
+   * > This field is required for H5 web access when using embedded iframe integration.
    * 
    * @example
    * hksb7ba1b28130d24e015d*********
@@ -75,7 +75,7 @@ export class InitializeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message.
+   * The return message.
    * 
    * @example
    * success
@@ -91,7 +91,7 @@ export class InitializeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The response result.
+   * The return result.
    */
   result?: InitializeResponseBodyResult;
   static names(): { [key: string]: string } {

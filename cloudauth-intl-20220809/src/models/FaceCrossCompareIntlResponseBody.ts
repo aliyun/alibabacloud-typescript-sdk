@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class FaceCrossCompareIntlResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The comparison score between A and B. Valid values: 0 to 1.
+   * The comparison score of A against B. Valid values: 0 to 1.
    * 
    * @example
    * 0.9999999999999999
@@ -13,7 +13,7 @@ export class FaceCrossCompareIntlResponseBodyResult extends $dara.Model {
   faceComparisonScoreA2B?: number;
   /**
    * @remarks
-   * The comparison score between B and C. Valid values: 0 to 1.
+   * The comparison score of B against C. Valid values: 0 to 1.
    * 
    * @example
    * 0.9999999999999999
@@ -21,7 +21,7 @@ export class FaceCrossCompareIntlResponseBodyResult extends $dara.Model {
   faceComparisonScoreB2C?: number;
   /**
    * @remarks
-   * The comparison score between C and A. Valid values: 0 to 1.
+   * The comparison score of C against A. Valid values: 0 to 1.
    * 
    * @example
    * 0.9999999999999999
@@ -85,7 +85,7 @@ export class FaceCrossCompareIntlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The return message.
+   * The returned message.
    * 
    * @example
    * success
@@ -101,7 +101,7 @@ export class FaceCrossCompareIntlResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The return result.
+   * The returned result.
    */
   result?: FaceCrossCompareIntlResponseBodyResult;
   static names(): { [key: string]: string } {

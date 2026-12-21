@@ -89,7 +89,7 @@ export class FaceQualityCheckResponseBodyResult extends $dara.Model {
   extFaceInfo?: FaceQualityCheckResponseBodyResultExtFaceInfo;
   /**
    * @remarks
-   * Indicates whether the verification is passed. Valid values:
+   * Indicates whether the authentication is passed. Valid values:
    * - Y: Passed.
    * - N: Failed.
    * 
@@ -99,7 +99,7 @@ export class FaceQualityCheckResponseBodyResult extends $dara.Model {
   passed?: string;
   /**
    * @remarks
-   * The description of the verification result.
+   * The description of the authentication result.
    * 
    * @example
    * 200
@@ -107,7 +107,7 @@ export class FaceQualityCheckResponseBodyResult extends $dara.Model {
   subCode?: string;
   /**
    * @remarks
-   * The unique identifier of the verification request.
+   * The unique identifier of the authentication request.
    * 
    * @example
    * shsf35a86887d3c3e937a2fed304764e
@@ -154,7 +154,7 @@ export class FaceQualityCheckResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The return message.
+   * The returned message.
    * 
    * @example
    * success
@@ -170,10 +170,21 @@ export class FaceQualityCheckResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The return result.
+   * The returned result.
    * 
    * @example
-   * {\"SubCode\": \"200\", \"ExtFaceInfo\": \"***\", \"Passed\": \"Y\"}
+   * {
+   *     "Passed": "Y",
+   *     "ExtFaceInfo": {
+   *       "FaceQualityScore": 74.39,
+   *       "SharpnessScore": 79.59,
+   *       "KaOcclusionScore": 100,
+   *       "OcclusionScore": 99.99,
+   *       "IlluminationScore": 79.3
+   *     },
+   *     "SubCode": "200",
+   *     "TransactionId": "shsf35a86887d3c3e9**********"
+   *   }
    */
   result?: FaceQualityCheckResponseBodyResult;
   static names(): { [key: string]: string } {

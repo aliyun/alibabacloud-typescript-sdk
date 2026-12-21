@@ -8,12 +8,12 @@ export class TempAccessTokenIntlResponseBodyData extends $dara.Model {
    * The AccessKey ID of the temporary credential for file upload.
    * 
    * @example
-   * ***
+   * LTAI***************
    */
   accessKeyId?: string;
   /**
    * @remarks
-   * The AccessKey Secret of the temporary credential.
+   * The temporary authorization secret.
    * 
    * @example
    * 3hxuRpEJ3Jv2Rtzyg4HooFCYqps762XcNtzhn19wQymk
@@ -48,7 +48,7 @@ export class TempAccessTokenIntlResponseBodyData extends $dara.Model {
    * The security token of the temporary credential for file upload.
    * 
    * @example
-   * ***
+   * CAISzgJ1q6Ft5B********************
    */
   securityToken?: string;
   static names(): { [key: string]: string } {

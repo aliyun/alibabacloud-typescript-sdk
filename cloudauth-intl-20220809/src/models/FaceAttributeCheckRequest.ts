@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class FaceAttributeCheckRequest extends $dara.Model {
   /**
    * @remarks
-   * The custom user ID or another identifier that identifies a specific user, such as a phone number or email address. Mask the value of this field in advance, such as by hashing the value.
+   * The custom user ID or another identifier that can identify a specific user, such as a phone number or email address. Desensitize the value of this field in advance, for example, by hashing the value.
    * 
    * @example
    * 123456789
@@ -13,7 +13,7 @@ export class FaceAttributeCheckRequest extends $dara.Model {
   merchantUserId?: string;
   /**
    * @remarks
-   * The Base64-encoded image. If you pass the face image by using Base64 encoding, check the image size and do not pass oversized images.
+   * The Base64-encoded string of the image. If you pass the face image as a Base64-encoded string, check the image size and do not upload an excessively large image.
    * 
    * @example
    * base64
@@ -21,7 +21,7 @@ export class FaceAttributeCheckRequest extends $dara.Model {
   sourceFacePicture?: string;
   /**
    * @remarks
-   * The portrait image, transmitted as a file stream.
+   * The face image transmitted as a file stream.
    * 
    * @example
    * InputStream
@@ -29,7 +29,7 @@ export class FaceAttributeCheckRequest extends $dara.Model {
   sourceFacePictureFile?: string;
   /**
    * @remarks
-   * The URL of the portrait image, which must be an HTTP or HTTPS link accessible over the Internet.
+   * The URL of the face image. The URL must be a publicly accessible HTTP or HTTPS link.
    * 
    * @example
    * https://***face1.jpeg

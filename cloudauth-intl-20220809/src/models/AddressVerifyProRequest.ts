@@ -4,16 +4,25 @@ import * as $dara from '@darabonba/typescript';
 
 export class AddressVerifyProRequest extends $dara.Model {
   /**
+   * @remarks
+   * The list of allowed countries and regions. Only PHL (Philippines) is supported.
+   * 
    * @example
    * PHL
    */
   allowedCountry?: string;
   /**
+   * @remarks
+   * The device token collected by the client SDK.
+   * 
    * @example
    * Tk9SSUQuMS*****************ZDNmNWY5NzQxOW1o
    */
   deviceToken?: string;
   /**
+   * @remarks
+   * The product solution to be integrated. Valid values: ADD_VERIFY_PRO.
+   * 
    * @example
    * ADD_VERIFY_PRO
    */

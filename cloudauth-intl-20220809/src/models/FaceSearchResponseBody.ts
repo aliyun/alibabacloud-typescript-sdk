@@ -77,9 +77,9 @@ export class FaceSearchResponseBodyResult extends $dara.Model {
    * @remarks
    * The duplicate face search result. This parameter is returned when a similar face is retrieved.
    * 
-   * The following fields are returned:
+   * The returned fields are defined as follows:
    * 
-   * - faceGroupCode: the code of the face database to which the similar face belongs.
+   * - faceGroupCode: the code of the face library to which the similar face belongs.
    * - faceId: the ID of the similar face.
    * - merchantUserId: the unique user ID of the similar face.
    * - score: the similarity score of the similar face.
@@ -110,10 +110,10 @@ export class FaceSearchResponseBodyResult extends $dara.Model {
   extFaceInfo?: FaceSearchResponseBodyResultExtFaceInfo;
   /**
    * @remarks
-   * Indicates whether the authentication is passed. Valid values:
+   * Indicates whether the authentication is passed.
    * 
-   * - Y: passed
-   * - N: failed
+   * - Y: passed.
+   * - N: not passed.
    * 
    * @example
    * Y
@@ -197,7 +197,18 @@ export class FaceSearchResponseBody extends $dara.Model {
    * The returned result.
    * 
    * @example
-   * {\"SubCode\": \"200\", \"ExtFaceInfo\": \"***\", \"Passed\": \"Y\"}
+   * {
+   *     "Passed": "Y",
+   *     "ExtFaceInfo": {
+   *       "FaceQualityScore": 74.39,
+   *       "SharpnessScore": 79.59,
+   *       "KaOcclusionScore": 100,
+   *       "OcclusionScore": 99.99,
+   *       "IlluminationScore": 79.3
+   *     },
+   *     "SubCode": "200",
+   *     "TransactionId": "hksb7ba1b28130d24e015d694361****"
+   *   }
    */
   result?: FaceSearchResponseBodyResult;
   static names(): { [key: string]: string } {

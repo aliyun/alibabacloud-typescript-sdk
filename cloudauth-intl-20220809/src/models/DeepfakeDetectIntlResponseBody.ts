@@ -18,6 +18,14 @@ export class DeepfakeDetectIntlResponseBodyResultObject extends $dara.Model {
   /**
    * @remarks
    * The map of risk scores.
+   * 
+   * @example
+   * {
+   *  "SuspectPSFace": "0.9796",
+   *  "SuspectRemake": "0.0000",
+   *  "SuspectDeepForgery": "0.9500",
+   *  "SuspectAIGCFace": "0.0001"
+   *  }
    */
   riskScore?: { [key: string]: string };
   /**
@@ -28,13 +36,20 @@ export class DeepfakeDetectIntlResponseBodyResultObject extends $dara.Model {
    * - **SuspectPSFace**: Suspected synthetic attack.  
    * - **SuspectWarterMark**: Suspected watermark.  
    * - **SuspectTemple**: Suspected template attack.  
-   * - **SuspectAIGCFace**: Suspected AIGC-generated face.  
+   * - **SuspectAIGCFace**: Suspected AI-generated face.  
    * - **SuspectRemake**: Suspected recaptured face.
    * 
    * @example
    * SuspectDeepForgery,SuspectWarterMark
    */
   riskTag?: string;
+  /**
+   * @remarks
+   * The unique identifier of the authentication request.
+   * 
+   * @example
+   * hksb7ba1b28130d24e015d69********
+   */
   transactionId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -93,7 +108,7 @@ export class DeepfakeDetectIntlResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned result information.
+   * The returned result.
    */
   resultObject?: DeepfakeDetectIntlResponseBodyResultObject;
   static names(): { [key: string]: string } {

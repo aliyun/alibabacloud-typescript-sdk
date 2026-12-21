@@ -25,8 +25,8 @@ export class CredentialRecognitionIntlResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * The extraction result. Valid values:
-   * - S: success.
-   * - F: failure.
+   * - S: Success.
+   * - F: Failure.
    * 
    * @example
    * S

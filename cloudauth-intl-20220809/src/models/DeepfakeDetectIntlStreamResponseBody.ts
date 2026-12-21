@@ -6,6 +6,7 @@ export class DeepfakeDetectIntlStreamResponseBodyResultObject extends $dara.Mode
   /**
    * @remarks
    * The risk result. Valid values:
+   * 
    * - **0**: low risk.
    * - **1**: high risk.
    * - **2**: suspicious.
@@ -17,11 +18,20 @@ export class DeepfakeDetectIntlStreamResponseBodyResultObject extends $dara.Mode
   /**
    * @remarks
    * The risk score map.
+   * 
+   * @example
+   * {
+   *  "SuspectPSFace": "0.9796",
+   *  "SuspectRemake": "0.0000",
+   *  "SuspectDeepForgery": "0.9500",
+   *  "SuspectAIGCFace": "0.0001"
+   *  }
    */
   riskScore?: { [key: string]: string };
   /**
    * @remarks
-   * The risk tags. Multiple tags are separated by commas (,). Valid values:
+   * The risk tags. Multiple tags are separated by commas (,), including:
+   * 
    * - SuspectDeepForgery: suspected deepfake.
    * - SuspectPSFace: suspected synthetic attack.
    * - SuspectTemple: suspected template attack.
@@ -72,7 +82,7 @@ export class DeepfakeDetectIntlStreamResponseBodyResultObject extends $dara.Mode
 export class DeepfakeDetectIntlStreamResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code.
+   * The response code.
    * 
    * @example
    * Success
@@ -80,7 +90,7 @@ export class DeepfakeDetectIntlStreamResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The return message.
+   * The response message.
    * 
    * @example
    * success
@@ -96,7 +106,7 @@ export class DeepfakeDetectIntlStreamResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The result information.
+   * The returned result information.
    */
   resultObject?: DeepfakeDetectIntlStreamResponseBodyResultObject;
   static names(): { [key: string]: string } {

@@ -9,15 +9,15 @@ export class CredentialSubmitIntlRequest extends $dara.Model {
    * 
    * @example
    * {
-   * 	"address_rule": "Includes Adrress Hangzhou***",
-   * 	"name_rule": "Includes Name  Zhang*",
-   * 	"date_of_issue_rule": "Whthin 2026.05.20"
+   * 	"address_rule": "Includes Address Hangzhou***",
+   * 	"name_rule": "Includes Name Zhang*",
+   * 	"date_of_issue_rule": "Within 2026.05.20"
    * }
    */
   checkRuleConfig?: string;
   /**
    * @remarks
-   * The Base64-encoded image. If you choose this method to upload the image, check the image size and do not upload an excessively large image.
+   * The Base64-encoded image. If you choose to pass the photo in this way, check the photo size and do not pass an excessively large photo.
    * 
    * @example
    * base64
@@ -25,7 +25,7 @@ export class CredentialSubmitIntlRequest extends $dara.Model {
   credentialOcrPictureBase64?: string;
   /**
    * @remarks
-   * The image URL, which must be a publicly accessible HTTP or HTTPS link.
+   * The image URL, which must be an HTTP or HTTPS link accessible over the Internet.
    * 
    * @example
    * https://***
@@ -68,7 +68,9 @@ export class CredentialSubmitIntlRequest extends $dara.Model {
   fraudCheck?: string;
   /**
    * @remarks
-   * Specifies whether to enable quality detection. Valid values: Y: Enabled. N: Disabled.
+   * Specifies whether to enable quality check. Valid values:
+   * - Y: Enabled.
+   * - N: Disabled.
    * 
    * @example
    * Y
@@ -76,7 +78,7 @@ export class CredentialSubmitIntlRequest extends $dara.Model {
   idQuality?: string;
   /**
    * @remarks
-   * The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The identifier can be up to 32 characters in length and can contain letters and digits. Make sure that the identifier is unique.
+   * The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.
    * 
    * This parameter is required.
    * 
@@ -98,7 +100,9 @@ export class CredentialSubmitIntlRequest extends $dara.Model {
   ocrArea?: string;
   /**
    * @remarks
-   * Specifies whether to enable translation. Valid values: 0: Disabled. 1: Enabled.
+   * Specifies whether to enable translation. Valid values:
+   * - 0: Disabled.
+   * - 1: Enabled.
    * 
    * @example
    * 1
@@ -106,7 +110,9 @@ export class CredentialSubmitIntlRequest extends $dara.Model {
   ocrTranslation?: string;
   /**
    * @remarks
-   * Specifies whether to enable OCR result standardization. Valid values: 0: Disabled. 1: Enabled.
+   * Specifies whether to enable OCR result standardization. Valid values:
+   * - 0: Disabled.
+   * - 1: Enabled.
    * 
    * @example
    * 1
@@ -124,7 +130,7 @@ export class CredentialSubmitIntlRequest extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * The custom authentication scene ID, which is used to query related records in the console. The ID can be up to 10 characters in length and can contain letters, digits, and underscores (_).
+   * The custom authentication scene ID, which is used to query related records by entering this scene ID in the console. The value can be up to 10 characters in length and can contain letters, digits, and underscores.
    * 
    * This parameter is required.
    * 

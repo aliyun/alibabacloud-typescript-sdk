@@ -10,14 +10,14 @@ export class CredentialRecognitionIntlRequest extends $dara.Model {
    * @example
    * {
    * 	"address_rule": "Includes Adrress Hangzhou***",
-   * 	"name_rule": "Includes Name Zhang*",
+   * 	"name_rule": "Includes Name  Zhang*",
    * 	"date_of_issue_rule": "Whthin 2026.05.20"
    * }
    */
   checkRuleConfig?: string;
   /**
    * @remarks
-   * The Base64-encoded image. If you use the IdOcrPictureBase64 parameter to pass the Base64-encoded photo, check the photo size and do not pass oversized photos.
+   * The Base64-encoded image. If you use IdOcrPictureBase64 to pass the photo, check the photo size and do not upload excessively large photos.
    * 
    * @example
    * base64
@@ -25,7 +25,7 @@ export class CredentialRecognitionIntlRequest extends $dara.Model {
   credentialOcrPictureBase64?: string;
   /**
    * @remarks
-   * The URL of the image. The URL must be a publicly accessible HTTP or HTTPS link.
+   * The image URL. The URL must be a publicly accessible HTTP or HTTPS link.
    * 
    * @example
    * https://***
@@ -34,7 +34,7 @@ export class CredentialRecognitionIntlRequest extends $dara.Model {
   /**
    * @remarks
    * The credential type. Valid values:
-   * - 01: transaction credentials, including electronic bills for utilities such as water, electricity, and gas, as well as credit card statements.
+   * - 01: transaction credential, including electronic bill images for utilities and credit cards
    * 
    * This parameter is required.
    * 
@@ -45,7 +45,7 @@ export class CredentialRecognitionIntlRequest extends $dara.Model {
   /**
    * @remarks
    * The material input type. Valid values:
-   * - IMAGE: image. This is the default value.
+   * - IMAGE: Image. This is the default value.
    * - PDF: PDF format.
    * 
    * @example
@@ -54,9 +54,9 @@ export class CredentialRecognitionIntlRequest extends $dara.Model {
   fileInputType?: string;
   /**
    * @remarks
-   * Specifies whether to enable tampering detection. Valid values:
-   * - true: enabled.
-   * - false: disabled.
+   * Specifies whether to enable tamper detection. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * This parameter is required.
    * 
@@ -67,8 +67,8 @@ export class CredentialRecognitionIntlRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable the quality check. Valid values:
-   * - Y: enabled.
-   * - N: disabled.
+   * - Y: Enabled.
+   * - N: Disabled.
    * 
    * @example
    * Y
@@ -88,8 +88,8 @@ export class CredentialRecognitionIntlRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable translation. Valid values:
-   * - 0: disabled.
-   * - 1: enabled.
+   * - 0: Disabled.
+   * - 1: Enabled.
    * 
    * @example
    * 1
@@ -98,8 +98,8 @@ export class CredentialRecognitionIntlRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable OCR result standardization. Valid values:
-   * - 0: disabled.
-   * - 1: enabled.
+   * - 0: Disabled.
+   * - 1: Enabled.
    * 
    * @example
    * 1
@@ -107,7 +107,7 @@ export class CredentialRecognitionIntlRequest extends $dara.Model {
   ocrValueStandard?: string;
   /**
    * @remarks
-   * The product solution to be integrated. Valid value: CREDENTIAL_RECOGNITION.
+   * The product solution to be integrated. Valid values: CREDENTIAL_RECOGNITION.
    * 
    * This parameter is required.
    * 

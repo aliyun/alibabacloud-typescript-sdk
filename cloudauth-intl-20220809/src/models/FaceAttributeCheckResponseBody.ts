@@ -5,29 +5,29 @@ import * as $dara from '@darabonba/typescript';
 export class FaceAttributeCheckResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * Detects the facial attributes of the primary face in the input image. The primary face is the one closest to the camera, with the largest facial area, and in clear focus. The detection result is returned as a string for downstream decision-making.
+   * Detects the facial attributes of the primary face in the uploaded image. The primary face is the one closest to the camera, with the largest facial area, and clearly visible. The detection result is returned as a string for decision-making.
    * 
    * The returned fields are defined as follows:
    * 
-   * **gender**: the gender of the primary person. A value of 1 indicates male, and a value of 0 indicates female.
+   * **gender**: The gender of the primary person. A value of 1 indicates male, and 0 indicates female.
    * 
-   * **glasses**: whether the primary person is wearing glasses. A value of 1 indicates that glasses are detected, and a value of 0 indicates that no glasses are detected.
+   * **glasses**: Indicates whether the primary person is wearing glasses. A value of 1 indicates that glasses are detected, and 0 indicates that no glasses are detected.
    * 
-   * **hat**: whether the primary person is wearing a hat, including scenarios with headscarves or veils. A value of 1 indicates that a hat is detected, and a value of 0 indicates that no hat is detected.
+   * **hat**: Indicates whether the primary person is wearing a hat, including a headscarf or veil. A value of 1 indicates that a hat is detected, and 0 indicates that no hat is detected.
    * 
-   * **mask**: whether the primary person is wearing a mask. A value of 1 indicates that a mask is detected, and a value of 0 indicates that no mask is detected.
+   * **mask**: Indicates whether the primary person is wearing a mask. A value of 1 indicates that a mask is detected, and 0 indicates that no mask is detected.
    * 
-   * **tattoo**: whether the primary person has visible tattoos. A value of 1 indicates that visible tattoos are detected, and a value of 0 indicates that no visible tattoos are detected.
+   * **tattoo**: Indicates whether the primary person has a visible tattoo. A value of 1 indicates that a tattoo is detected, and 0 indicates that no tattoo is detected.
    * 
-   * **smoking**: whether the primary person is smoking. A value of 1 indicates that smoking is detected, and a value of 0 indicates that no smoking is detected.
+   * **smoking**: Indicates whether the primary person is smoking. A value of 1 indicates that smoking is detected, and 0 indicates that no smoking is detected.
    * 
-   * **others**: whether other people appear in the image besides the primary person. A value of 1 indicates that other people are detected, and a value of 0 indicates that no other people are detected.
+   * **others**: Indicates whether other people appear in the image besides the primary person. A value of 1 indicates that other people are detected, and 0 indicates that no other people are detected.
    * 
-   * **env**: the environment where the primary person is located, such as an office, factory, hospital, or inside a vehicle. Valid values: office, hospital, factory, vehical, and other.
+   * **env**: The environment where the primary person is located, such as an office, factory, hospital, or inside a vehicle. Valid values: office, hospital, factory, vehical, and other.
    * 
-   * **expression**: whether the primary person has an exaggerated expression, which refers to a strong facial expression that is significantly different from a natural or calm state. A value of 1 indicates that an exaggerated expression is detected, and a value of 0 indicates that no exaggerated expression is detected.
+   * **expression**: Indicates whether the primary person has an exaggerated expression, which refers to a strong facial expression that significantly differs from a natural or calm state. A value of 1 indicates that an exaggerated expression is detected, and 0 indicates that no exaggerated expression is detected.
    * 
-   * **age**: the actual age in years of the primary person.
+   * **age**: The actual age in years of the primary person.
    * 
    * @example
    * {
@@ -46,9 +46,10 @@ export class FaceAttributeCheckResponseBodyResult extends $dara.Model {
   faceAttributeInfo?: string;
   /**
    * @remarks
-   * Indicates whether the authentication passed. Valid values:
+   * Indicates whether the authentication is passed. Valid values:
+   * 
    * - Y: Passed.
-   * - N: Failed.
+   * - N: Not passed.
    * 
    * @example
    * Y
@@ -108,7 +109,7 @@ export class FaceAttributeCheckResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The return message.
    * 
    * @example
    * success
@@ -124,10 +125,15 @@ export class FaceAttributeCheckResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned result.
+   * The return result.
    * 
    * @example
-   * {\"SubCode\": \"200\", \"FaceAttributeInfo\": \"***\", \"Passed\": \"Y\"}
+   * {
+   *     "Passed": "Y",
+   *     "FaceAttributeInfo": "{\"glasses\":0,\"tattoo\":0,\"expression\":0,\"gender\":1,\"smoking\":0,\"hat\":0,\"env\":\"other\",\"age\":37,\"others\":0,\"mask\":0}",
+   *     "SubCode": "200",
+   *     "TransactionId": "hk573be80f944d95ac812e0*******"
+   *   }
    */
   result?: FaceAttributeCheckResponseBodyResult;
   static names(): { [key: string]: string } {

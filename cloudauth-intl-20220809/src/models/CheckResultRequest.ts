@@ -8,7 +8,7 @@ export class CheckResultRequest extends $dara.Model {
    * The additional information to return.
    * 
    * @example
-   * ***
+   * {"extInfo":"****"}
    */
   extraImageControlList?: string;
   /**
@@ -23,7 +23,7 @@ export class CheckResultRequest extends $dara.Model {
   isReturnImage?: string;
   /**
    * @remarks
-   * The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the identifier is unique.
+   * The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the value is unique.
    * 
    * @example
    * djs20d***9-dsskc

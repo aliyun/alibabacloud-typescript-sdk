@@ -8,7 +8,7 @@ export class InitializeShrinkRequest extends $dara.Model {
    * <warning>This feature is not supported by the **Web SDK**. To use this feature, refer to the App SDK integration guide.</warning>
    * 
    * Specifies whether to enable strict face quality detection. Valid values:
-   * - Y: Enable. This is the default value.
+   * - Y: Enable (default).
    * - N: Disable.
    * 
    * @example
@@ -17,7 +17,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   appQualityCheck?: string;
   /**
    * @remarks
-   * Specifies whether to enable authoritative identity verification. This parameter is currently applicable only to second-generation ID cards in the Chinese mainland and is used for IDV products.
+   * Specifies whether to enable authoritative identity verification. Currently, this feature applies only to second-generation ID cards in the Chinese mainland. This parameter is an input parameter for IDV products.
    * 
    * @example
    * Y
@@ -25,7 +25,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   authorize?: string;
   /**
    * @remarks
-   * The automatic document page classification configuration. This parameter takes effect only when DocType is set to a country or region code. You can specify the pages to be captured based on the specific document type code. For documents that are not configured, only the front page is captured.
+   * The automatic document page classification configuration. This configuration takes effect only when DocType is a country or region code. You can specify the capture pages based on the specific document type code. For documents that are not configured, only the front side is captured.
    * 
    * @example
    * {"BRA01001":"01","BRA01002":"01,02"}
@@ -49,7 +49,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   callbackToken?: string;
   /**
    * @remarks
-   * The callback URL for authentication result notifications. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls back this URL and automatically adds the transactionId, passed, and subcode fields.
+   * The callback notification URL for authentication results. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls back this URL and automatically adds the transactionId, passed, and subcode fields.
    * 
    * @example
    * https://www.aliyun.com?callbackToken=1000004826&transactionId=shaxxxx&passed=Y&subCode=200
@@ -67,7 +67,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   chameleonFrameEnable?: string;
   /**
    * @remarks
-   * Specifies whether to crop the image. This parameter is applicable to IDV products.
+   * Specifies whether to crop the image. This parameter is an input parameter for IDV products.
    * 
    * @example
    * N
@@ -77,20 +77,20 @@ export class InitializeShrinkRequest extends $dara.Model {
    * @remarks
    * The date of birth on the document, in the format of YYMMDD (6 digits).
    * 
-   * This parameter is required when **MRTDInput** is set to **2**.
+   * Required when **MRTDInput = 2**.
    * 
    * @example
-   * -
+   * 900101
    */
   dateOfBirth?: string;
   /**
    * @remarks
    * The expiration date on the document, in the format of YYMMDD (6 digits).
    * 
-   * This parameter is required when **MRTDInput** is set to **2**.
+   * Required when **MRTDInput = 2**.
    * 
    * @example
-   * -
+   * 300101
    */
   dateOfExpiry?: string;
   /**
@@ -119,7 +119,7 @@ export class InitializeShrinkRequest extends $dara.Model {
    * The photo capture mode for document collection. Valid values:
    * 
    * - manual: Manual capture.
-   * - auto: Automatic capture. This is the default value.
+   * - auto: Automatic capture (default).
    * 
    * @example
    * manual
@@ -127,10 +127,10 @@ export class InitializeShrinkRequest extends $dara.Model {
   docScanMode?: string;
   /**
    * @remarks
-   * The type of the identity document.
+   * The document type.
    * >For the eKYC_PRO and ID_OCR_MAX solutions, see the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr
    * 
-   * >For the ID_OCR, eKYC, and eYKC_MIN solutions, see the identity document type list in the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7
+   * >For the ID_OCR, eKYC, and eYKC_MIN solutions, see the document type list in the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7
    * 
    * @example
    * 00000001
@@ -138,13 +138,13 @@ export class InitializeShrinkRequest extends $dara.Model {
   docType?: string;
   /**
    * @remarks
-   * Specifies whether to store a video for evidence. Valid values:
+   * Specifies whether to store the evidence video. Valid values:
    * 
-   * - N: Not required. This is the default value.
+   * - N: Not required (default).
    * 
    * - Y: A video of the user\"s face scanning process (a 1 to 2-second video file) is captured during the authentication process and returned through the query API.
    * 
-   * > Because video files are large, the system discards video files when the network is unstable to prioritize the transmission of images required for authentication.
+   * > Because video files are large, the system drops video files when the network is unstable to prioritize the transmission of images required for authentication.
    * 
    * @example
    * N
@@ -154,10 +154,10 @@ export class InitializeShrinkRequest extends $dara.Model {
    * @remarks
    * The document number.
    * 
-   * This parameter is required when **MRTDInput** is set to **2**.
+   * Required when **MRTDInput = 2**.
    * 
    * @example
-   * -
+   * 610112********0012
    */
   documentNumber?: string;
   /**
@@ -166,7 +166,7 @@ export class InitializeShrinkRequest extends $dara.Model {
    * 
    * - **0**: Not editable.
    * 
-   * - **1**: Editable. This is the default value.
+   * - **1** (default): Editable.
    * 
    * @example
    * 0
@@ -193,9 +193,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   experienceCode?: string;
   /**
    * @remarks
-   * Specifies whether to return additional face attribute information. Valid values:
-   * - N: Do not return. This is the default value.
-   * - Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.
+   * Specifies whether to return additional face attribute information. Valid values: N: Do not return (default). Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.
    * 
    * @example
    * N
@@ -203,7 +201,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   faceAttributeCheck?: string;
   /**
    * @remarks
-   * The face databases to be compared.
+   * The face databases for comparison.
    * 
    * @example
    * 0e0c34a77f
@@ -211,7 +209,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   faceGroupCodes?: string;
   /**
    * @remarks
-   * The Base64-encoded string of the photo. If you choose to pass the face photo by using the FacePictureBase64 parameter, check the photo size and do not pass an oversized photo.
+   * The Base64-encoded photo. If you choose to pass the face photo by using FacePictureBase64, check the photo size and do not pass an oversized photo.
    * 
    * @example
    * Base64
@@ -222,7 +220,7 @@ export class InitializeShrinkRequest extends $dara.Model {
    * The URL of the face photo. The URL must be a publicly accessible HTTP or HTTPS link.
    * 
    * @example
-   * ***
+   * https://****.jpeg
    */
   facePictureUrl?: string;
   /**
@@ -235,7 +233,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   faceRegisterGroupCode?: string;
   /**
    * @remarks
-   * The threshold for face verification.
+   * The face verification threshold.
    * 
    * @example
    * 0.5
@@ -243,7 +241,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   faceVerifyThreshold?: string;
   /**
    * @remarks
-   * The quality of the face image. This parameter is applicable to IDV products.
+   * The quality of the face image. This parameter is an input parameter for IDV products.
    * 
    * @example
    * Y
@@ -251,7 +249,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   idFaceQuality?: string;
   /**
    * @remarks
-   * Specifies whether to enable document anti-spoofing detection. This parameter is applicable to IDV products.
+   * Specifies whether to enable document anti-spoofing detection. This parameter is an input parameter for IDV products.
    * 
    * @example
    * Y
@@ -259,11 +257,11 @@ export class InitializeShrinkRequest extends $dara.Model {
   idSpoof?: string;
   /**
    * @remarks
-   * The custom threshold mode for OCR quality detection. Valid values:
+   * The custom OCR quality detection threshold mode. Valid values:
    * - **0**: Standard mode.
    * - **1**: Strict mode.
    * - **2**: Loose mode.
-   * - **3**: Quality detection disabled. This is the default value.
+   * - **3** (default): Disable quality detection.
    * 
    * @example
    * 0
@@ -274,7 +272,7 @@ export class InitializeShrinkRequest extends $dara.Model {
    * The forced centering configuration. Specifies whether to intercept when an off-center face is detected on the client. Valid values:
    * 
    * - Y: Intercept. The client prompts the user to scan their face again.
-   * - N: Do not intercept. This is the default value. The largest face in the scanning screen is sent to the server for security detection.
+   * - N (default): Do not intercept. The largest face in the scanning frame is sent to the server for security detection.
    * 
    * @example
    * Y
@@ -282,7 +280,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   isForceFaceCentered?: string;
   /**
    * @remarks
-   * The language configuration. This parameter is applicable to IDV products.
+   * The language configuration. This parameter is an input parameter for IDV products.
    * 
    * @example
    * en
@@ -290,7 +288,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   languageConfig?: string;
   /**
    * @remarks
-   * The input source of the MRTD verification parameter. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:
+   * The input source for MRTD verification parameters. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:
    * 
    * - **0**: User input.
    * 
@@ -304,7 +302,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   MRTDInput?: string;
   /**
    * @remarks
-   * The custom unique business identifier on the merchant side, used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Ensure that the value is unique.
+   * The custom unique business identifier on the merchant side, used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure the value is unique.
    * 
    * @example
    * e0c34a***353888
@@ -312,7 +310,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   merchantBizId?: string;
   /**
    * @remarks
-   * The custom user ID or another identifier that can identify a specific user, such as a mobile phone number or email address. It is highly recommended to desensitize the value of this field in advance, for example, by hashing the value.
+   * A custom user ID or another identifier that can identify a specific user, such as a phone number or email address. Desensitize the value of this field in advance, such as by hashing the value.
    * 
    * @example
    * 1221****6543
@@ -328,7 +326,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   metaInfo?: string;
   /**
    * @remarks
-   * The Indonesian phone number. The format must be verified, starting with +62 followed by 9 to 11 digits. This field takes effect only when Authorize is set to T.
+   * The Indonesian phone number. The format must be verified (starting with +62, followed by 9 to 11 digits). This field takes effect only when Authorize is set to T.
    * 
    * > 
    * > - This field is required only when the Indonesian data source is enabled.
@@ -339,9 +337,9 @@ export class InitializeShrinkRequest extends $dara.Model {
   mobile?: string;
   /**
    * @remarks
-   * The type of liveness detection to be performed. Valid values:
+   * The type of liveness detection to perform. Valid values:
    * 
-   * - **LIVENESS**: Blink liveness detection. This is the default value.
+   * - **LIVENESS** (default): Blink liveness detection.
    * 
    * - **PHOTINUS_LIVENESS**: Dual detection of blink liveness and photinus liveness.
    * 
@@ -358,7 +356,7 @@ export class InitializeShrinkRequest extends $dara.Model {
    * Specifies whether to intercept when multiple faces are detected on the client. Valid values:
    * 
    * - Y: Intercept. The client prompts the user to scan their face again.
-   * - N: Do not intercept. This is the default value. The largest face in the scanning screen is sent to the server for security detection.
+   * - N (default): Do not intercept. The largest face in the scanning frame is sent to the server for security detection.
    * 
    * @example
    * Y
@@ -366,7 +364,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   needMultiFaceCheck?: string;
   /**
    * @remarks
-   * Specifies whether to enable OCR. This parameter is applicable to IDV products.
+   * Specifies whether to enable OCR. This parameter is an input parameter for IDV products.
    * 
    * @example
    * Y
@@ -376,7 +374,7 @@ export class InitializeShrinkRequest extends $dara.Model {
    * @remarks
    * Specifies whether to return additional standardized format fields for OCR recognition. Valid values:
    * 
-   * - 0: No. This is the default value.
+   * - 0: No (default).
    * 
    * - 1: Yes.
    * 
@@ -386,12 +384,12 @@ export class InitializeShrinkRequest extends $dara.Model {
   ocrValueStandard?: string;
   /**
    * @remarks
-   * The configuration of the pages to be captured. Separate multiple pages with commas (,). Valid values:
-   * - **01**: The portrait side of the identity document.
+   * The capture page configuration. Separate multiple pages with commas. Valid values:
+   * - **01**: The portrait side of the document.
    * 
-   * - **01,02**: The portrait side and the back side of the identity document.
+   * - **01,02**: The portrait side and the back side of the document.
    * 
-   * > When this value is set to 01,02, only Chinese ID cards and Vietnamese ID cards are supported.
+   * > When this value is set to 01,02, only Chinese ID cards and Vietnamese ID cards are currently supported.
    * 
    * @example
    * 01
@@ -401,14 +399,14 @@ export class InitializeShrinkRequest extends $dara.Model {
    * @remarks
    * Specifies whether to allow degraded processing when compatibility issues occur during mobile H5 authentication. Valid values:
    * 
-   * - **url**: Degradation supported. This is the default value. The page displays the authentication URL, and the user can copy the URL to open it or switch browsers to continue the authentication flow.
+   * - **url** (default): Degradation is supported. The page displays the authentication URL. Users can copy the URL to open it or switch browsers to continue authentication.
    * 
-   * - **keep**: Degradation not supported. The error cause is directly returned, and the authentication flow ends.
+   * - **keep**: Degradation is not supported. The system directly returns the error cause and ends the authentication flow.
    * 
    * 
    * > 
    * > - This switch is not supported on the PC client.
-   * > - If the business application scenario is to complete authentication in a web page embedded in an app, we recommend that you set this parameter to keep to disable URL degradation.
+   * > - If the business scenario uses an embedded web page in an app for authentication, set this parameter to keep to disable URL degradation.
    * 
    * @example
    * url
@@ -425,10 +423,10 @@ export class InitializeShrinkRequest extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * The sequence of document and face verification. Valid values:
+   * The sequence orchestration for document and face verification. Valid values:
    * 
-   * - DOC_FACE: Document first, then face. This is the default value.
-   * - FACE_DOC: Face first, then document.
+   * - DOC_FACE (default)
+   * - FACE_DOC
    * 
    * Note: This parameter is required only when ProductCode is set to KYC_GLOBAL.
    * 
@@ -454,7 +452,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   returnUrl?: string;
   /**
    * @remarks
-   * Specifies whether to save the face photo.
+   * Specifies whether to save the face picture.
    * 
    * @example
    * 0
@@ -462,7 +460,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   saveFacePicture?: string;
   /**
    * @remarks
-   * The scene code. This parameter is applicable to IDV products.
+   * The scenario code. This parameter is an input parameter for IDV products.
    * 
    * @example
    * 123****123
@@ -472,8 +470,8 @@ export class InitializeShrinkRequest extends $dara.Model {
    * @remarks
    * The pattern that represents different security levels of the authentication flow. Valid values:
    * 
-   * - 01: Normal pattern. This is the default value.
-   * - 02: safe mode. This is a relatively strict pattern and is active in high-risk scenarios. This parameter is applicable to IDV products.
+   * - 01: Normal pattern (default).
+   * - 02: safe mode. A relatively strict pattern that is active in high-risk scenarios. This parameter is an input parameter for IDV products.
    * 
    * @example
    * 01
@@ -483,7 +481,7 @@ export class InitializeShrinkRequest extends $dara.Model {
    * @remarks
    * Specifies whether to display the album upload entry during the document OCR recognition phase. Valid values:
    * 
-   * - **1**: Display. This is the default value.
+   * - **1**: Display (default).
    * 
    * - **0**: Do not display.
    * 
@@ -495,7 +493,7 @@ export class InitializeShrinkRequest extends $dara.Model {
    * @remarks
    * Specifies whether to display the guide page. Valid values:
    * 
-   * - **1**: Display. This is the default value.
+   * - **1**: Display (default).
    * 
    * - **0**: Do not display.
    * 
@@ -507,7 +505,7 @@ export class InitializeShrinkRequest extends $dara.Model {
    * @remarks
    * Specifies whether to display the recognition result page during the document OCR recognition phase. Valid values:
    * 
-   * - **1**: Display. This is the default value.
+   * - **1**: Display (default).
    * 
    * - **0**: Do not display.
    * 
@@ -517,7 +515,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   showOcrResult?: string;
   /**
    * @remarks
-   * The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template and pass it through this parameter. For more information, see [Customize IDV UI styles](https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60).
+   * The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template, and pass it through this API. For more information, see [Customize IDV UI styles](https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60).
    * 
    * @example
    * {
@@ -530,7 +528,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   styleConfig?: string;
   /**
    * @remarks
-   * The Base64-encoded string of the portrait photo.
+   * The Base64-encoded portrait photo.
    * 
    * @example
    * base64
@@ -546,7 +544,10 @@ export class InitializeShrinkRequest extends $dara.Model {
   targetFacePictureUrl?: string;
   /**
    * @remarks
-   * The custom action pool configuration for liveness detection. This parameter is required when Model is set to TEMPLATE. Configuration rules: Separate multiple action codes with commas (,). Best Practices: Include at least one frontal face action (such as blinking), and the total number of actions should not exceed 3. Action code lookup table:
+   * The custom action pool configuration for liveness detection.
+   * This parameter is required when Model is set to TEMPLATE.
+   * Configuration rules: Separate multiple action codes with commas. Best Practices: Include at least one frontal face action (such as blinking), and keep the total number of actions to a maximum of 3.
+   * Action code lookup table:
    * 
    * - Blink: 01
    * - Open Mouth: 02
@@ -562,7 +563,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   templateConfig?: string;
   /**
    * @remarks
-   * **[Deprecated]** The random mode is no longer recommended, and this field is deprecated.
+   * **[Deprecated]** Random mode is no longer recommended. This field is deprecated.
    * 
    * @example
    * 2
@@ -570,7 +571,8 @@ export class InitializeShrinkRequest extends $dara.Model {
   templateRanCount?: string;
   /**
    * @remarks
-   * The execution sequence of liveness detection actions in TemplateConfig. This parameter is required when Model is set to TEMPLATE. Valid values:
+   * The execution sequence of liveness detection actions in TemplateConfig.
+   * This parameter is required when Model is set to TEMPLATE.
    * 
    * - Seq: Execute from left to right in the sequence configured in TemplateConfig.
    * 
@@ -580,9 +582,7 @@ export class InitializeShrinkRequest extends $dara.Model {
   templateType?: string;
   /**
    * @remarks
-   * Specifies whether to use the current face to overwrite the existing face when MerchantUserId already exists during automatic registration. Valid values:
-   * - Y: Overwrite.
-   * - N: Do not overwrite and return that the UserId already exists.
+   * Specifies whether to use the current face to overwrite the existing face when MerchantUserId already exists during automatic registration. Valid values: Y: Overwrite. N: Do not overwrite and return that the UserId already exists.
    * 
    * @example
    * N

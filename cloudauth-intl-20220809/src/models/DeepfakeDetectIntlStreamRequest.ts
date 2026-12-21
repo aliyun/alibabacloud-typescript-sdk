@@ -13,19 +13,21 @@ export class DeepfakeDetectIntlStreamRequest extends $dara.Model {
   faceBase64?: string;
   /**
    * @remarks
-   * The input stream of the image.
+   * The file stream of the face image.
    * 
    * @example
-   * -
+   * InputStream
    */
   faceFile?: string;
   /**
    * @remarks
    * The input type of the face material. Valid values:
-   * - IMAGE: face image. This is the default value.
+   * 
+   * - IMAGE (default): face image.
    * - VIDEO: face video.
    * 
-   * Note: Video processing takes a long time. Set the timeout period to a value greater than 3 seconds.
+   * Note
+   * Video processing takes a long time. Set the timeout period to a value greater than 3 seconds.
    * 
    * @example
    * IMAGE
@@ -41,7 +43,9 @@ export class DeepfakeDetectIntlStreamRequest extends $dara.Model {
   faceUrl?: string;
   /**
    * @remarks
-   * The unique identifier of the merchant request. The value is a 32-character alphanumeric string. The first few characters consist of a custom merchant abbreviation, the middle part can contain a time period, and the latter part can be a random or incremental sequence.
+   * The unique identifier of the merchant request. The value is a 32-character alphanumeric string.
+   * 
+   * The prefix consists of a custom merchant abbreviation, the middle part can contain a timestamp, and the suffix can be a random or incremental sequence.
    * 
    * @example
    * e0c34a***353888
@@ -49,7 +53,7 @@ export class DeepfakeDetectIntlStreamRequest extends $dara.Model {
   merchantBizId?: string;
   /**
    * @remarks
-   * The product solution to be integrated. Valid values: FACE_DEEPFAKE.
+   * The product solution to integrate. Valid value: FACE_DEEPFAKE.
    * 
    * @example
    * FACE_DEEPFAKE
@@ -57,7 +61,9 @@ export class DeepfakeDetectIntlStreamRequest extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * The custom authentication scenario ID, which is used to query related records by entering this scenario ID in the console. The value must be 10 characters in length and can contain letters, digits, and underscores.
+   * The custom authentication scene ID. You can use this ID to query related records in the console.
+   * 
+   * The value must be a 10-character string that consists of letters, digits, and underscores.
    * 
    * @example
    * 123****123
