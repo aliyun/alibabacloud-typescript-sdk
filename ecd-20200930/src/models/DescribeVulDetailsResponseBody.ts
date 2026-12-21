@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVulDetailsResponseBodyCves extends $dara.Model {
   /**
    * @remarks
-   * The CVE ID.
+   * The vulnerability ID.
    * 
    * @example
    * CVE-2017-6***
@@ -13,7 +13,7 @@ export class DescribeVulDetailsResponseBodyCves extends $dara.Model {
   cveId?: string;
   /**
    * @remarks
-   * The Common Vulnerability Scoring System (CVSS) score of the vulnerability, which evaluates the severity of the vulnerability. A higher score indicates a more severe vulnerability. Valid values: 0 to 10.
+   * The CVSS impact score of the vulnerability, which is used to evaluate the severity of the vulnerability. A higher score indicates a more severe vulnerability. Valid values: 0 to 10.
    * 
    * @example
    * 9.1
@@ -24,7 +24,7 @@ export class DescribeVulDetailsResponseBodyCves extends $dara.Model {
    * The vulnerability summary.
    * 
    * @example
-   * This update makes quality improvements to the servicing stack, which is the component that installs Windows updates. Servicing stack updates (SSUs) ensure that you have a robust and reliable servicing stack so that your devices can receive and install Microsoft updates
+   * This update includes quality improvements to the servicing stack, which is the component that installs Windows updates. Servicing stack updates (SSUs) ensure that you have a robust and reliable servicing stack so that your devices can receive and install Microsoft updates
    */
   summary?: string;
   /**

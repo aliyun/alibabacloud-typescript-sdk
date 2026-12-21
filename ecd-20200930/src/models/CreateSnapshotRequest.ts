@@ -13,7 +13,7 @@ export class CreateSnapshotRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the cloud computer.
+   * The ID of the cloud desktop.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class CreateSnapshotRequest extends $dara.Model {
   desktopId?: string;
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the most recent region list.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by Elastic Desktop Service.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,15 @@ export class CreateSnapshotRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The name of the snapshot. The name must be 2 to 127 characters in length. The name must start with a letter. The name can contain letters, digits, underscores (_), and hyphens (-). The name cannot start with `auto` because snapshots whose names start with auto are recognized as automatic snapshots.
+   * The number of days for which the snapshot is retained. Valid values: 1 to 180. If you do not specify this parameter, the original retention behavior applies.
+   * 
+   * @example
+   * 7
+   */
+  retentionDays?: number;
+  /**
+   * @remarks
+   * The display name of the snapshot. The name must be 2 to 127 characters in length and start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-). To prevent name conflicts with automatic snapshots, the name cannot start with `auto`.
    * 
    * This parameter is required.
    * 
@@ -44,24 +52,6 @@ export class CreateSnapshotRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the disk for which you want to create a snapshot.
-   * 
-   * Valid values:
-   * 
-   * - system: system disk
-   * 
-   *   <!-- -->
-   * 
-   *   <!-- -->
-   * 
-   *   <!-- -->
-   * 
-   * - data: data disk
-   * 
-   *   <!-- -->
-   * 
-   *   <!-- -->
-   * 
-   *   <!-- -->
    * 
    * This parameter is required.
    * 
@@ -74,6 +64,7 @@ export class CreateSnapshotRequest extends $dara.Model {
       description: 'Description',
       desktopId: 'DesktopId',
       regionId: 'RegionId',
+      retentionDays: 'RetentionDays',
       snapshotName: 'SnapshotName',
       sourceDiskType: 'SourceDiskType',
     };
@@ -84,6 +75,7 @@ export class CreateSnapshotRequest extends $dara.Model {
       description: 'string',
       desktopId: 'string',
       regionId: 'string',
+      retentionDays: 'number',
       snapshotName: 'string',
       sourceDiskType: 'string',
     };

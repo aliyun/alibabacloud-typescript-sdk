@@ -10,7 +10,7 @@ export class ModifyDesktopChargeTypeResponseBody extends $dara.Model {
   desktopId?: string[];
   /**
    * @remarks
-   * The ID of the order.
+   * The order ID.
    * 
    * @example
    * 123456789
@@ -18,7 +18,7 @@ export class ModifyDesktopChargeTypeResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
@@ -26,7 +26,7 @@ export class ModifyDesktopChargeTypeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the file transfer task.
+   * The file transfer task ID.
    * 
    * @example
    * task_abc123

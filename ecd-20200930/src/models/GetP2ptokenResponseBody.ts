@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetP2PTokenResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The short-lived P2P token, which is valid for 10 minutes.
+   * The short-lived P2P credential, which is valid for 10 minutes.
    * 
    * @example
    * 0123456789abcdef0123456789abcdef

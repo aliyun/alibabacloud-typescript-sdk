@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSnapshotResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the region.
+   * The ID of the request.
    * 
    * @example
    * 3EB7FCEE-D731-4948-85A3-4B2C341CA983

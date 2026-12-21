@@ -57,9 +57,6 @@ export class DescribePolicyGroupsRequest extends $dara.Model {
   /**
    * @remarks
    * The IDs of the cloud desktop policies.
-   * 
-   * @example
-   * system-all-enabled-policy
    */
   policyGroupId?: string[];
   /**

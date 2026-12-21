@@ -726,6 +726,30 @@ export class CreateCenterPolicyRequest extends $dara.Model {
   appScreenshotBuckets?: CreateCenterPolicyRequestAppScreenshotBuckets[];
   /**
    * @remarks
+   * The color of the mobile screenshot reminder prompt text in hexadecimal format.
+   * 
+   * @example
+   * #000000
+   */
+  appScreenshotNoticeColor?: string;
+  /**
+   * @remarks
+   * The English prompt text for mobile screenshot reminders.
+   * 
+   * @example
+   * Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.
+   */
+  appScreenshotNoticeEn?: string;
+  /**
+   * @remarks
+   * The Chinese prompt text for mobile screenshot reminders.
+   * 
+   * @example
+   * Taking screenshots or recording the screen of a cloud desktop is prohibited. Your screenshot and screen recording activities, along with the captured content, are reported to the administrator in real time and logged for auditing. Violations will be penalized in accordance with company policies.
+   */
+  appScreenshotNoticeZh?: string;
+  /**
+   * @remarks
    * The client IP address whitelist. After this parameter is configured, only IP addresses in the whitelisted CIDR blocks can access the cloud desktop.
    */
   authorizeAccessPolicyRule?: CreateCenterPolicyRequestAuthorizeAccessPolicyRule[];
@@ -823,7 +847,7 @@ export class CreateCenterPolicyRequest extends $dara.Model {
    * The clipboard scope.
    * 
    * @example
-   * GLOBAL
+   * global
    */
   clipboardScope?: string;
   /**
@@ -1228,6 +1252,14 @@ export class CreateCenterPolicyRequest extends $dara.Model {
    * 40
    */
   memorySingleRateLimit?: number;
+  /**
+   * @remarks
+   * The MindCenter policy configuration.
+   * 
+   * @example
+   * {\"items\":[\"English\",1],\"enabled\":true}
+   */
+  mindCenterConfig?: string;
   /**
    * @remarks
    * Specifies whether to provide a restart button in the floating ball of the cloud computer when you connect to the cloud computer from a mobile client (Android client<props="china"> and iOS client).
@@ -1876,6 +1908,9 @@ export class CreateCenterPolicyRequest extends $dara.Model {
       adminKeyboardOnWindows: 'AdminKeyboardOnWindows',
       appContentProtection: 'AppContentProtection',
       appScreenshotBuckets: 'AppScreenshotBuckets',
+      appScreenshotNoticeColor: 'AppScreenshotNoticeColor',
+      appScreenshotNoticeEn: 'AppScreenshotNoticeEn',
+      appScreenshotNoticeZh: 'AppScreenshotNoticeZh',
       authorizeAccessPolicyRule: 'AuthorizeAccessPolicyRule',
       authorizeSecurityPolicyRule: 'AuthorizeSecurityPolicyRule',
       autoReconnect: 'AutoReconnect',
@@ -1938,6 +1973,7 @@ export class CreateCenterPolicyRequest extends $dara.Model {
       memoryRateLimit: 'MemoryRateLimit',
       memorySampleDuration: 'MemorySampleDuration',
       memorySingleRateLimit: 'MemorySingleRateLimit',
+      mindCenterConfig: 'MindCenterConfig',
       mobileRestart: 'MobileRestart',
       mobileSafeMenu: 'MobileSafeMenu',
       mobileShutdown: 'MobileShutdown',
@@ -2027,6 +2063,9 @@ export class CreateCenterPolicyRequest extends $dara.Model {
       adminKeyboardOnWindows: 'string',
       appContentProtection: 'string',
       appScreenshotBuckets: { 'type': 'array', 'itemType': CreateCenterPolicyRequestAppScreenshotBuckets },
+      appScreenshotNoticeColor: 'string',
+      appScreenshotNoticeEn: 'string',
+      appScreenshotNoticeZh: 'string',
       authorizeAccessPolicyRule: { 'type': 'array', 'itemType': CreateCenterPolicyRequestAuthorizeAccessPolicyRule },
       authorizeSecurityPolicyRule: { 'type': 'array', 'itemType': CreateCenterPolicyRequestAuthorizeSecurityPolicyRule },
       autoReconnect: 'string',
@@ -2089,6 +2128,7 @@ export class CreateCenterPolicyRequest extends $dara.Model {
       memoryRateLimit: 'number',
       memorySampleDuration: 'number',
       memorySingleRateLimit: 'number',
+      mindCenterConfig: 'string',
       mobileRestart: 'string',
       mobileSafeMenu: 'string',
       mobileShutdown: 'string',

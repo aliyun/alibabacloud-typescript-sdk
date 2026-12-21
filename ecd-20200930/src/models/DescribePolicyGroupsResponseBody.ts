@@ -632,6 +632,30 @@ export class DescribePolicyGroupsResponseBodyDescribePolicyGroups extends $dara.
   appScreenshotBuckets?: DescribePolicyGroupsResponseBodyDescribePolicyGroupsAppScreenshotBuckets[];
   /**
    * @remarks
+   * The color of the mobile screenshot reminder text in hexadecimal format.
+   * 
+   * @example
+   * #000000
+   */
+  appScreenshotNoticeColor?: string;
+  /**
+   * @remarks
+   * The mobile screenshot reminder text in English.
+   * 
+   * @example
+   * Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.
+   */
+  appScreenshotNoticeEn?: string;
+  /**
+   * @remarks
+   * The mobile screenshot reminder text in Chinese.
+   * 
+   * @example
+   * Taking screenshots or recording the screen of cloud computers is prohibited. Your screenshot and screen recording activities, along with the captured content, are reported to the administrator in real time and recorded for auditing. Violations will be penalized according to company policies
+   */
+  appScreenshotNoticeZh?: string;
+  /**
+   * @remarks
    * The list of client IP address whitelists. Only IP addresses in the whitelisted CIDR blocks can access the cloud computer.
    */
   authorizeAccessPolicyRules?: DescribePolicyGroupsResponseBodyDescribePolicyGroupsAuthorizeAccessPolicyRules[];
@@ -1190,6 +1214,14 @@ export class DescribePolicyGroupsResponseBodyDescribePolicyGroups extends $dara.
    * 30
    */
   memorySingleRateLimit?: number;
+  /**
+   * @remarks
+   * The MindCenter policy configuration.
+   * 
+   * @example
+   * {\"items\":[\"English\",1],\"enabled\":true}
+   */
+  mindCenterConfig?: string;
   /**
    * @remarks
    * Specifies whether to provide a restart button in the floating menu of the cloud desktop when you connect to the cloud desktop from a mobile client, including Android and iOS clients.
@@ -1863,6 +1895,9 @@ export class DescribePolicyGroupsResponseBodyDescribePolicyGroups extends $dara.
       adminKeyboardOnWindows: 'AdminKeyboardOnWindows',
       appContentProtection: 'AppContentProtection',
       appScreenshotBuckets: 'AppScreenshotBuckets',
+      appScreenshotNoticeColor: 'AppScreenshotNoticeColor',
+      appScreenshotNoticeEn: 'AppScreenshotNoticeEn',
+      appScreenshotNoticeZh: 'AppScreenshotNoticeZh',
       authorizeAccessPolicyRules: 'AuthorizeAccessPolicyRules',
       authorizeSecurityPolicyRules: 'AuthorizeSecurityPolicyRules',
       autoReconnect: 'AutoReconnect',
@@ -1931,6 +1966,7 @@ export class DescribePolicyGroupsResponseBodyDescribePolicyGroups extends $dara.
       memoryRateLimit: 'MemoryRateLimit',
       memorySampleDuration: 'MemorySampleDuration',
       memorySingleRateLimit: 'MemorySingleRateLimit',
+      mindCenterConfig: 'MindCenterConfig',
       mobileRestart: 'MobileRestart',
       mobileSafeMenu: 'MobileSafeMenu',
       mobileShutdown: 'MobileShutdown',
@@ -2024,6 +2060,9 @@ export class DescribePolicyGroupsResponseBodyDescribePolicyGroups extends $dara.
       adminKeyboardOnWindows: 'string',
       appContentProtection: 'string',
       appScreenshotBuckets: { 'type': 'array', 'itemType': DescribePolicyGroupsResponseBodyDescribePolicyGroupsAppScreenshotBuckets },
+      appScreenshotNoticeColor: 'string',
+      appScreenshotNoticeEn: 'string',
+      appScreenshotNoticeZh: 'string',
       authorizeAccessPolicyRules: { 'type': 'array', 'itemType': DescribePolicyGroupsResponseBodyDescribePolicyGroupsAuthorizeAccessPolicyRules },
       authorizeSecurityPolicyRules: { 'type': 'array', 'itemType': DescribePolicyGroupsResponseBodyDescribePolicyGroupsAuthorizeSecurityPolicyRules },
       autoReconnect: 'string',
@@ -2092,6 +2131,7 @@ export class DescribePolicyGroupsResponseBodyDescribePolicyGroups extends $dara.
       memoryRateLimit: 'number',
       memorySampleDuration: 'number',
       memorySingleRateLimit: 'number',
+      mindCenterConfig: 'string',
       mobileRestart: 'string',
       mobileSafeMenu: 'string',
       mobileShutdown: 'string',

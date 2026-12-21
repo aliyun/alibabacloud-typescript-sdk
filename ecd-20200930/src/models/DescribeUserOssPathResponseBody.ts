@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUserOssPathResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The OSS path associated with the current user by Elastic Desktop Service.
+   * The OSS path associated with the current user by Wuying Workspace.
    * 
    * @example
    * oss://example-bucket

@@ -6,6 +6,9 @@ export class Permission extends $dara.Model {
   /**
    * @remarks
    * The creation time.
+   * 
+   * @example
+   * 2018-12-12T07:28:38Z
    */
   createTime?: string;
   /**
@@ -13,7 +16,7 @@ export class Permission extends $dara.Model {
    * The description.
    * 
    * @example
-   * 示例安全组规则
+   * Sample security group rule
    */
   description?: string;
   /**
@@ -27,26 +30,41 @@ export class Permission extends $dara.Model {
   /**
    * @remarks
    * The protocol type.
+   * 
+   * @example
+   * TCP
    */
   ipProtocol?: string;
   /**
    * @remarks
    * The NIC type.
+   * 
+   * @example
+   * intranet
    */
   nicType?: string;
   /**
    * @remarks
    * The policy.
+   * 
+   * @example
+   * Accept
    */
   policy?: string;
   /**
    * @remarks
    * The port range.
+   * 
+   * @example
+   * 80/80
    */
   portRange?: string;
   /**
    * @remarks
    * The priority.
+   * 
+   * @example
+   * 1
    */
   priority?: string;
   /**
@@ -60,6 +78,9 @@ export class Permission extends $dara.Model {
   /**
    * @remarks
    * The source port range.
+   * 
+   * @example
+   * 80/80
    */
   sourcePortRange?: string;
   static names(): { [key: string]: string } {

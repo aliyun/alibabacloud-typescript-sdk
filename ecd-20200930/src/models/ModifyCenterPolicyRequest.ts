@@ -861,6 +861,30 @@ export class ModifyCenterPolicyRequest extends $dara.Model {
   appScreenshotBuckets?: ModifyCenterPolicyRequestAppScreenshotBuckets[];
   /**
    * @remarks
+   * The color of the mobile screenshot reminder text in hexadecimal format.
+   * 
+   * @example
+   * #000000
+   */
+  appScreenshotNoticeColor?: string;
+  /**
+   * @remarks
+   * The mobile screenshot reminder text (English).
+   * 
+   * @example
+   * Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.
+   */
+  appScreenshotNoticeEn?: string;
+  /**
+   * @remarks
+   * The mobile screenshot reminder text (Chinese).
+   * 
+   * @example
+   * 禁止对云电脑进行截屏、录屏。您的截屏/录屏动作及截屏/录屏的内容已实时上报管理员并纳入审计，违规行为将按公司相关规定予以处罚
+   */
+  appScreenshotNoticeZh?: string;
+  /**
+   * @remarks
    * The list of client IP address whitelists to add.
    */
   authorizeAccessPolicyRule?: ModifyCenterPolicyRequestAuthorizeAccessPolicyRule[];
@@ -958,7 +982,7 @@ export class ModifyCenterPolicyRequest extends $dara.Model {
    * The effective scope of the clipboard.
    * 
    * @example
-   * GLOBAL
+   * global
    */
   clipboardScope?: string;
   /**
@@ -1352,6 +1376,14 @@ export class ModifyCenterPolicyRequest extends $dara.Model {
    * 40
    */
   memorySingleRateLimit?: number;
+  /**
+   * @remarks
+   * The MindCenter policy configuration.
+   * 
+   * @example
+   * {\"items\":[\"English\",1],\"enabled\":true}
+   */
+  mindCenterConfig?: string;
   /**
    * @remarks
    * Specifies whether to provide a restart button in the floating ball of the cloud desktop when you connect to the cloud desktop from a mobile client (Android client<props="china"> and iOS client).
@@ -2017,6 +2049,9 @@ export class ModifyCenterPolicyRequest extends $dara.Model {
       adminKeyboardOnWindows: 'AdminKeyboardOnWindows',
       appContentProtection: 'AppContentProtection',
       appScreenshotBuckets: 'AppScreenshotBuckets',
+      appScreenshotNoticeColor: 'AppScreenshotNoticeColor',
+      appScreenshotNoticeEn: 'AppScreenshotNoticeEn',
+      appScreenshotNoticeZh: 'AppScreenshotNoticeZh',
       authorizeAccessPolicyRule: 'AuthorizeAccessPolicyRule',
       authorizeSecurityPolicyRule: 'AuthorizeSecurityPolicyRule',
       autoReconnect: 'AutoReconnect',
@@ -2078,6 +2113,7 @@ export class ModifyCenterPolicyRequest extends $dara.Model {
       memoryRateLimit: 'MemoryRateLimit',
       memorySampleDuration: 'MemorySampleDuration',
       memorySingleRateLimit: 'MemorySingleRateLimit',
+      mindCenterConfig: 'MindCenterConfig',
       mobileRestart: 'MobileRestart',
       mobileSafeMenu: 'MobileSafeMenu',
       mobileShutdown: 'MobileShutdown',
@@ -2170,6 +2206,9 @@ export class ModifyCenterPolicyRequest extends $dara.Model {
       adminKeyboardOnWindows: 'string',
       appContentProtection: 'string',
       appScreenshotBuckets: { 'type': 'array', 'itemType': ModifyCenterPolicyRequestAppScreenshotBuckets },
+      appScreenshotNoticeColor: 'string',
+      appScreenshotNoticeEn: 'string',
+      appScreenshotNoticeZh: 'string',
       authorizeAccessPolicyRule: { 'type': 'array', 'itemType': ModifyCenterPolicyRequestAuthorizeAccessPolicyRule },
       authorizeSecurityPolicyRule: { 'type': 'array', 'itemType': ModifyCenterPolicyRequestAuthorizeSecurityPolicyRule },
       autoReconnect: 'string',
@@ -2231,6 +2270,7 @@ export class ModifyCenterPolicyRequest extends $dara.Model {
       memoryRateLimit: 'number',
       memorySampleDuration: 'number',
       memorySingleRateLimit: 'number',
+      mindCenterConfig: 'string',
       mobileRestart: 'string',
       mobileSafeMenu: 'string',
       mobileShutdown: 'string',

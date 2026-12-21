@@ -578,6 +578,30 @@ export class DescribeCenterPolicyListResponseBodyDescribePolicyGroups extends $d
   appScreenshotBuckets?: DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAppScreenshotBuckets[];
   /**
    * @remarks
+   * The color of the mobile screenshot reminder text in hexadecimal format.
+   * 
+   * @example
+   * #000000
+   */
+  appScreenshotNoticeColor?: string;
+  /**
+   * @remarks
+   * The mobile screenshot reminder text in English.
+   * 
+   * @example
+   * Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.
+   */
+  appScreenshotNoticeEn?: string;
+  /**
+   * @remarks
+   * The mobile screenshot reminder text in Chinese.
+   * 
+   * @example
+   * 禁止对云电脑进行截屏、录屏。您的截屏/录屏动作及截屏/录屏的内容已实时上报管理员并纳入审计，违规行为将按公司相关规定予以处罚
+   */
+  appScreenshotNoticeZh?: string;
+  /**
+   * @remarks
    * The IP address whitelist for client access.
    */
   authorizeAccessPolicyRules?: DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAuthorizeAccessPolicyRules[];
@@ -1148,6 +1172,14 @@ export class DescribeCenterPolicyListResponseBodyDescribePolicyGroups extends $d
    * 30
    */
   memorySingleRateLimit?: number;
+  /**
+   * @remarks
+   * The MindCenter policy configuration.
+   * 
+   * @example
+   * {\"items\":[\"English\",1],\"enabled\":true}
+   */
+  mindCenterConfig?: string;
   /**
    * @remarks
    * Specifies whether to provide a restart button on the floating ball when you connect to a cloud desktop from a mobile client (Android client<props="china"> and iOS client).
@@ -1805,6 +1837,9 @@ export class DescribeCenterPolicyListResponseBodyDescribePolicyGroups extends $d
       adminMonitor: 'AdminMonitor',
       appContentProtection: 'AppContentProtection',
       appScreenshotBuckets: 'AppScreenshotBuckets',
+      appScreenshotNoticeColor: 'AppScreenshotNoticeColor',
+      appScreenshotNoticeEn: 'AppScreenshotNoticeEn',
+      appScreenshotNoticeZh: 'AppScreenshotNoticeZh',
       authorizeAccessPolicyRules: 'AuthorizeAccessPolicyRules',
       authorizeSecurityPolicyRules: 'AuthorizeSecurityPolicyRules',
       autoReconnect: 'AutoReconnect',
@@ -1874,6 +1909,7 @@ export class DescribeCenterPolicyListResponseBodyDescribePolicyGroups extends $d
       memoryRateLimit: 'MemoryRateLimit',
       memorySampleDuration: 'MemorySampleDuration',
       memorySingleRateLimit: 'MemorySingleRateLimit',
+      mindCenterConfig: 'MindCenterConfig',
       mobileRestart: 'MobileRestart',
       mobileSafeMenu: 'MobileSafeMenu',
       mobileShutdown: 'MobileShutdown',
@@ -1965,6 +2001,9 @@ export class DescribeCenterPolicyListResponseBodyDescribePolicyGroups extends $d
       adminMonitor: 'number',
       appContentProtection: 'string',
       appScreenshotBuckets: { 'type': 'array', 'itemType': DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAppScreenshotBuckets },
+      appScreenshotNoticeColor: 'string',
+      appScreenshotNoticeEn: 'string',
+      appScreenshotNoticeZh: 'string',
       authorizeAccessPolicyRules: { 'type': 'array', 'itemType': DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAuthorizeAccessPolicyRules },
       authorizeSecurityPolicyRules: { 'type': 'array', 'itemType': DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAuthorizeSecurityPolicyRules },
       autoReconnect: 'string',
@@ -2034,6 +2073,7 @@ export class DescribeCenterPolicyListResponseBodyDescribePolicyGroups extends $d
       memoryRateLimit: 'number',
       memorySampleDuration: 'number',
       memorySingleRateLimit: 'number',
+      mindCenterConfig: 'string',
       mobileRestart: 'string',
       mobileSafeMenu: 'string',
       mobileShutdown: 'string',

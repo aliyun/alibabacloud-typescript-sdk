@@ -13,10 +13,10 @@ export class DescribeVulDetailsRequest extends $dara.Model {
   aliasName?: string;
   /**
    * @remarks
-   * The language of the request and response. Valid values:
+   * The language of the request and response messages. Valid values:
    * 
-   * - zh: Chinese
-   * - en: English
+   * - zh: Chinese.
+   * - en: English.
    * 
    * @example
    * zh
@@ -24,7 +24,7 @@ export class DescribeVulDetailsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The RPM name. You can call [DescribeVulList](https://help.aliyun.com/document_detail/223907.html) to obtain this value.
+   * The RPM name.
    * 
    * This parameter is required.
    * 
@@ -46,8 +46,8 @@ export class DescribeVulDetailsRequest extends $dara.Model {
    * @remarks
    * The vulnerability type. Valid values:
    * 
-   * - cve: Linux software vulnerability
-   * - sys: Windows system vulnerability
+   * - cve: Linux software vulnerability.
+   * - sys: Windows system vulnerability.
    * 
    * This parameter is required.
    * 
