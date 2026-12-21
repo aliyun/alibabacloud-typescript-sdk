@@ -25,7 +25,7 @@ export class PushMessageToAndroidRequest extends $dara.Model {
   body?: string;
   /**
    * @remarks
-   * A custom ID for the push task. If \\`JobKey\\` is not empty, this field is included in the receipt logs. For more information, see [Receipt logs](https://help.aliyun.com/document_detail/434651.html).
+   * A custom ID for the push task. If \`JobKey\` is not empty, this field is included in the receipt logs. For more information, see [Receipt logs](https://help.aliyun.com/document_detail/434651.html).
    * 
    * @example
    * 123
@@ -63,17 +63,17 @@ export class PushMessageToAndroidRequest extends $dara.Model {
   target?: string;
   /**
    * @remarks
-   * Set this parameter based on the value of \\`Target\\`. Use commas (,) to separate multiple values. If you exceed the limit, send the pushes in batches.
+   * Set this parameter based on the value of \`Target\`. Use commas (,) to separate multiple values. If you exceed the limit, send the pushes in batches.
    * 
-   * - If \\`Target\\` is set to \\`DEVICE\\`, specify device IDs. Example: `deviceid111,deviceid1111`. You can specify up to 1,000 device IDs.
+   * - If \`Target\` is set to \`DEVICE\`, specify device IDs. Example: `deviceid111,deviceid1111`. You can specify up to 1,000 device IDs.
    * 
-   * - If \\`Target\\` is set to \\`ACCOUNT\\`, specify account IDs. Example: `account111,account222`. You can specify up to 1,000 account IDs.
+   * - If \`Target\` is set to \`ACCOUNT\`, specify account IDs. Example: `account111,account222`. You can specify up to 1,000 account IDs.
    * 
-   * - If \\`Target\\` is set to \\`ALIAS\\`, specify aliases. Example: `alias111,alias222`. You can specify up to 1,000 aliases.
+   * - If \`Target\` is set to \`ALIAS\`, specify aliases. Example: `alias111,alias222`. You can specify up to 1,000 aliases.
    * 
-   * - If \\`Target\\` is set to \\`TAG\\`, you can specify one or more tags. For more information about the format, see [Tag format](https://help.aliyun.com/document_detail/434847.html).
+   * - If \`Target\` is set to \`TAG\`, you can specify one or more tags. For more information about the format, see [Tag format](https://help.aliyun.com/document_detail/434847.html).
    * 
-   * - If \\`Target\\` is set to \\`ALL\\`, set the value to **all**.
+   * - If \`Target\` is set to \`ALL\`, set the value to **all**.
    * 
    * This parameter is required.
    * 

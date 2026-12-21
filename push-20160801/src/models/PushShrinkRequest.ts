@@ -1334,7 +1334,7 @@ export class PushShrinkRequest extends $dara.Model {
   iOSNotificationThreadId?: string;
   /**
    * @remarks
-   * The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1\\].
+   * The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1\].
    * 
    * @example
    * 0.01
@@ -1371,7 +1371,7 @@ export class PushShrinkRequest extends $dara.Model {
    * The subtitle of the iOS notification (iOS 10 and later).
    * 
    * @example
-   * su\\"b
+   * su\"b
    */
   iOSSubtitle?: string;
   static names(): { [key: string]: string } {

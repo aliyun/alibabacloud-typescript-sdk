@@ -37,7 +37,7 @@ export class QueryDeviceStatRequest extends $dara.Model {
    * @remarks
    * The end time of the query. The time format follows the ISO8601 standard and uses UTC time, in the format YYYY-MM-DDThh:mm:ssZ.
    * 
-   * > The statistics end date is the end time\\"s day.
+   * > The statistics end date is the end time\"s day.
    * 
    * This parameter is required.
    * 
@@ -63,7 +63,7 @@ export class QueryDeviceStatRequest extends $dara.Model {
    * @remarks
    * The start time of the query. The time format follows the ISO8601 standard and uses UTC time, in the format YYYY-MM-DDThh:mm:ssZ.
    * 
-   * > The statistics start date is 00:00 UTC+8 on the start time\\"s day.
+   * > The statistics start date is 00:00 UTC+8 on the start time\"s day.
    * 
    * This parameter is required.
    * 

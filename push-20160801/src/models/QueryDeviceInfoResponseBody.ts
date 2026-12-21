@@ -22,6 +22,9 @@ export class QueryDeviceInfoResponseBodyDeviceInfo extends $dara.Model {
   /**
    * @remarks
    * The device brand.
+   * 
+   * @example
+   * HUAWEI
    */
   brand?: string;
   /**
@@ -59,6 +62,9 @@ export class QueryDeviceInfoResponseBodyDeviceInfo extends $dara.Model {
   /**
    * @remarks
    * The device model.
+   * 
+   * @example
+   * VOG-AL00
    */
   model?: string;
   /**
