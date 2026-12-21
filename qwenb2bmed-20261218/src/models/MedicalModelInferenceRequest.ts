@@ -2,10 +2,10 @@
 import * as $dara from '@darabonba/typescript';
 
 
-export class MedicalModelInferenceRequestUserInfo extends $dara.Model {
+export class MedicalModelInferenceRequestCommunicationUserInfo extends $dara.Model {
   /**
    * @remarks
-   * 可选字符串，最多 256 个 UTF-16 代码单元；媒体请求实际填写时须非空白且不含控制字符。
+   * Optional string. The value can be up to 256 UTF-16 code units in length. For media requests, the value must be non-empty and cannot contain control characters.
    * 
    * @example
    * device-001
@@ -13,7 +13,7 @@ export class MedicalModelInferenceRequestUserInfo extends $dara.Model {
   deviceId?: string;
   /**
    * @remarks
-   * 可选，非空且最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。
+   * Optional. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.
    * 
    * @example
    * user-001
@@ -21,7 +21,7 @@ export class MedicalModelInferenceRequestUserInfo extends $dara.Model {
   userId?: string;
   /**
    * @remarks
-   * 可选字符串，省略不补值。
+   * Optional string. If omitted, no default value is added.
    * 
    * @example
    * 192.0.2.10
@@ -29,10 +29,10 @@ export class MedicalModelInferenceRequestUserInfo extends $dara.Model {
   userIp?: string;
   /**
    * @remarks
-   * 可选字符串，省略不补值。
+   * Optional string. If omitted, no default value is added.
    * 
    * @example
-   * 示例用户
+   * SampleUser
    */
   userName?: string;
   static names(): { [key: string]: string } {
@@ -62,20 +62,106 @@ export class MedicalModelInferenceRequestUserInfo extends $dara.Model {
   }
 }
 
-export class MedicalModelInferenceRequestMessages extends $dara.Model {
+export class MedicalModelInferenceRequestCommunication extends $dara.Model {
   /**
    * @remarks
-   * 必填。首次调试可传非空文本，其他内容类型须符合所选服务的授权和格式要求。
+   * Conditionally required. If the credential is bound to a fixed application, you can omit this parameter. If you specify this parameter, the value must be the same as the bound value. This parameter is required if the credential is not bound to an application. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can specify a custom name. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.
+   * 
+   * @example
+   * my-app
+   */
+  appId?: string;
+  /**
+   * @remarks
+   * Optional string. If omitted, no default value is added and the parameter is passed as is. This parameter is not used for authentication.
+   * 
+   * @example
+   * medical-qa
+   */
+  appScene?: string;
+  /**
+   * @remarks
+   * Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. To ensure session persistence, keep the value consistent within the same session.
    * 
    * This parameter is required.
    * 
    * @example
-   * 体检报告中的血红蛋白这一项是什么意思？
+   * GATEWAY
+   */
+  historyOwner?: string;
+  /**
+   * @remarks
+   * Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * med-model-text-001
+   */
+  requestId?: string;
+  /**
+   * @remarks
+   * Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * med-model-text-001-session
+   */
+  sessionId?: string;
+  /**
+   * @remarks
+   * Optional object. If omitted, the user identity remains anonymous. If explicitly provided, the value is verified based on the credential rules.
+   */
+  userInfo?: MedicalModelInferenceRequestCommunicationUserInfo;
+  static names(): { [key: string]: string } {
+    return {
+      appId: 'appId',
+      appScene: 'appScene',
+      historyOwner: 'historyOwner',
+      requestId: 'requestId',
+      sessionId: 'sessionId',
+      userInfo: 'userInfo',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      appId: 'string',
+      appScene: 'string',
+      historyOwner: 'string',
+      requestId: 'string',
+      sessionId: 'string',
+      userInfo: MedicalModelInferenceRequestCommunicationUserInfo,
+    };
+  }
+
+  validate() {
+    if(this.userInfo && typeof (this.userInfo as any).validate === 'function') {
+      (this.userInfo as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class MedicalModelInferenceRequestDataMessages extends $dara.Model {
+  /**
+   * @remarks
+   * Required. For initial debugging, you can pass non-empty text. Other content types must meet the authorization and format requirements of the selected service.
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * What does the hemoglobin item in the physical examination report mean?
    */
   content?: any;
   /**
    * @remarks
-   * 必填。本轮消息填 user，历史消息按对话顺序填写 user 或 assistant。
+   * Required. Set this parameter to user for the current message. For historical messages, set this parameter to user or assistant in conversation order.
    * 
    * This parameter is required.
    * 
@@ -106,68 +192,42 @@ export class MedicalModelInferenceRequestMessages extends $dara.Model {
   }
 }
 
-export class MedicalModelInferenceRequest extends $dara.Model {
+export class MedicalModelInferenceRequestData extends $dara.Model {
   /**
    * @remarks
-   * 条件必填。凭据已绑定固定应用时可省略，填写时须与绑定值一致。未绑定时必填。若凭据限制了可用应用，请填写已获授权的应用标识，否则可自行命名。使用非空字符串，最长 256 个 UTF-16 代码单元，首尾不能有空白字符，不能含控制字符。
-   * 
-   * @example
-   * my-app
-   */
-  appId?: string;
-  /**
-   * @remarks
-   * 可选字符串，省略不补值，原样传递；不作为鉴权身份。
-   * 
-   * @example
-   * medical-qa
-   */
-  appScene?: string;
-  /**
-   * @remarks
-   * 必填。GATEWAY 表示服务管理历史，CLIENT 表示您自行提供历史。同一会话保持一致。
-   * 
-   * This parameter is required.
-   * 
-   * @example
-   * GATEWAY
-   */
-  historyOwner?: string;
-  /**
-   * @remarks
-   * 必填。与请求头 X-Request-Id 使用同一个值。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。不能以 gw-ingress- 开头。
-   * 
-   * This parameter is required.
-   * 
-   * @example
-   * med-model-text-001
-   */
-  requestId?: string;
-  /**
-   * @remarks
-   * 必填。首次调用自行生成，同一会话续聊时复用。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。
-   * 
-   * This parameter is required.
-   * 
-   * @example
-   * med-model-text-001-session
-   */
-  sessionId?: string;
-  /**
-   * @remarks
-   * 可选对象，省略用户身份保持匿名；显式提供时按凭据规则校验。
-   */
-  userInfo?: MedicalModelInferenceRequestUserInfo;
-  /**
-   * @remarks
-   * 必填。按对话顺序提供非空消息数组，每项包含 role 和 content，最后一条为本轮 user 消息。
+   * Required. Provide a non-empty array of messages in conversation order. Each item must contain role and content. The last message must be the user message for the current turn.
    * 
    * This parameter is required.
    */
-  messages?: MedicalModelInferenceRequestMessages[];
+  messages?: MedicalModelInferenceRequestDataMessages[];
+  static names(): { [key: string]: string } {
+    return {
+      messages: 'messages',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      messages: { 'type': 'array', 'itemType': MedicalModelInferenceRequestDataMessages },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.messages)) {
+      $dara.Model.validateArray(this.messages);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class MedicalModelInferenceRequestParams extends $dara.Model {
   /**
    * @remarks
-   * 必填。Plus 填 med_qwen4-vl-125，Flash 填 qwen3-vl-32-fec7xzpvec。每次请求选择一个已开通的模型。取值区分大小写，首尾不能有空白字符。
+   * Required. Set this parameter to med_qwen4-vl-125 for Plus or qwen3-vl-32-fec7xzpvec for Flash. Select one activated model for each request. The value is case-sensitive and cannot contain leading or trailing whitespace characters.
    * 
    * This parameter is required.
    * 
@@ -177,12 +237,12 @@ export class MedicalModelInferenceRequest extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * 可选。开通语音输出后，传布尔值 true 朗读回答。传 false 或省略时不请求音频。
+   * Optional. After you enable voice output, set this parameter to the Boolean value true to read the response aloud. If you set this parameter to false or omit it, audio is not requested.
    */
   outputAudio?: boolean;
   /**
    * @remarks
-   * 建议显式填写 JSON 布尔值。false 返回完整 JSON，true 返回 SSE。省略时，若服务收到的 Accept 包含 text/event-stream 或 X-DashScope-SSE 为 enable，则返回 SSE，否则返回完整 JSON。
+   * We recommend that you explicitly specify a JSON Boolean value. A value of false returns a complete JSON object, and a value of true returns an SSE stream. If omitted, the service returns an SSE stream if the received Accept header contains text/event-stream or X-DashScope-SSE is set to enable. Otherwise, the service returns a complete JSON object.
    * 
    * @example
    * false
@@ -190,13 +250,6 @@ export class MedicalModelInferenceRequest extends $dara.Model {
   responseStreaming?: boolean;
   static names(): { [key: string]: string } {
     return {
-      appId: 'appId',
-      appScene: 'appScene',
-      historyOwner: 'historyOwner',
-      requestId: 'requestId',
-      sessionId: 'sessionId',
-      userInfo: 'userInfo',
-      messages: 'messages',
       modelName: 'modelName',
       outputAudio: 'outputAudio',
       responseStreaming: 'responseStreaming',
@@ -205,13 +258,6 @@ export class MedicalModelInferenceRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
-      appId: 'string',
-      appScene: 'string',
-      historyOwner: 'string',
-      requestId: 'string',
-      sessionId: 'string',
-      userInfo: MedicalModelInferenceRequestUserInfo,
-      messages: { 'type': 'array', 'itemType': MedicalModelInferenceRequestMessages },
       modelName: 'string',
       outputAudio: 'boolean',
       responseStreaming: 'boolean',
@@ -219,11 +265,61 @@ export class MedicalModelInferenceRequest extends $dara.Model {
   }
 
   validate() {
-    if(this.userInfo && typeof (this.userInfo as any).validate === 'function') {
-      (this.userInfo as any).validate();
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class MedicalModelInferenceRequest extends $dara.Model {
+  /**
+   * @remarks
+   * Required. Specify requestId, sessionId, and historyOwner. If the credential is not bound to a fixed application, you must also specify appId.
+   * 
+   * This parameter is required.
+   */
+  communication?: MedicalModelInferenceRequestCommunication;
+  /**
+   * @remarks
+   * Required. Specify an object that contains messages.
+   * 
+   * This parameter is required.
+   */
+  data?: MedicalModelInferenceRequestData;
+  /**
+   * @remarks
+   * Required. Specify modelName. We recommend that you explicitly specify the Boolean value for responseStreaming.
+   * 
+   * This parameter is required.
+   */
+  params?: MedicalModelInferenceRequestParams;
+  static names(): { [key: string]: string } {
+    return {
+      communication: 'communication',
+      data: 'data',
+      params: 'params',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      communication: MedicalModelInferenceRequestCommunication,
+      data: MedicalModelInferenceRequestData,
+      params: MedicalModelInferenceRequestParams,
+    };
+  }
+
+  validate() {
+    if(this.communication && typeof (this.communication as any).validate === 'function') {
+      (this.communication as any).validate();
     }
-    if(Array.isArray(this.messages)) {
-      $dara.Model.validateArray(this.messages);
+    if(this.data && typeof (this.data as any).validate === 'function') {
+      (this.data as any).validate();
+    }
+    if(this.params && typeof (this.params as any).validate === 'function') {
+      (this.params as any).validate();
     }
     super.validate();
   }

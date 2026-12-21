@@ -1,5 +1,8 @@
-export { MedicalAgentChatRequestUserInfo } from './MedicalAgentChatRequest';
-export { MedicalAgentChatRequestMessages } from './MedicalAgentChatRequest';
+export { MedicalAgentChatRequestCommunicationUserInfo } from './MedicalAgentChatRequest';
+export { MedicalAgentChatRequestCommunication } from './MedicalAgentChatRequest';
+export { MedicalAgentChatRequestDataMessages } from './MedicalAgentChatRequest';
+export { MedicalAgentChatRequestData } from './MedicalAgentChatRequest';
+export { MedicalAgentChatRequestParams } from './MedicalAgentChatRequest';
 export { MedicalAgentChatResponseBodyAudioFrames } from './MedicalAgentChatResponseBody';
 export { MedicalAgentChatResponseBodyCommunication } from './MedicalAgentChatResponseBody';
 export { MedicalAgentChatResponseBodyDataExtraInfoInputResources } from './MedicalAgentChatResponseBody';
@@ -9,8 +12,11 @@ export { MedicalAgentChatResponseBodyDataMessagesMetaData } from './MedicalAgent
 export { MedicalAgentChatResponseBodyDataMessages } from './MedicalAgentChatResponseBody';
 export { MedicalAgentChatResponseBodyData } from './MedicalAgentChatResponseBody';
 export { MedicalAgentChatResponseBodyError } from './MedicalAgentChatResponseBody';
-export { MedicalModelInferenceRequestUserInfo } from './MedicalModelInferenceRequest';
-export { MedicalModelInferenceRequestMessages } from './MedicalModelInferenceRequest';
+export { MedicalModelInferenceRequestCommunicationUserInfo } from './MedicalModelInferenceRequest';
+export { MedicalModelInferenceRequestCommunication } from './MedicalModelInferenceRequest';
+export { MedicalModelInferenceRequestDataMessages } from './MedicalModelInferenceRequest';
+export { MedicalModelInferenceRequestData } from './MedicalModelInferenceRequest';
+export { MedicalModelInferenceRequestParams } from './MedicalModelInferenceRequest';
 export { MedicalModelInferenceResponseBodyAudioFrames } from './MedicalModelInferenceResponseBody';
 export { MedicalModelInferenceResponseBodyCommunication } from './MedicalModelInferenceResponseBody';
 export { MedicalModelInferenceResponseBodyDataExtraInfoInputResources } from './MedicalModelInferenceResponseBody';

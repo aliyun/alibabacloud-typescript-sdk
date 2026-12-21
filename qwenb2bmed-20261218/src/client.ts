@@ -34,16 +34,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 向千问医疗 Agent 提问并获取回答
+   * Sends a query to the Qwen medical agent and retrieves the response.
    * 
    * @remarks
-   * ## 请求说明
-   * - 本接口面向千问健康 Agent，支持医疗健康问答及体检报告解读，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。
-   * - 调用前需先通过 `QwenB2BMed / OpenService` 开通千问健康服务。
-   * ## 关键参数要点
-   * - **直达医疗 Agent**：`params.directAgent` 必填，支持 `med_qa`（医疗问答）以及已授权账号下的 `medical_report`（体检报告解读，支持图片/PDF 输入）。
-   * - **流式与深度思考**：`params.responseStreaming` 设为 `true` 可开启 SSE 流式返回（以 `complete` / `error` 事件结束）；`params.deepthink` 控制深度思考。
-   * - **会话与身份**：`communication.appId` 请填写业务应用标识，`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`（仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 `communication.requestId` 唯一，便于排查。
+   * ## Request description
+   * - This operation is designed for the Qwen health agent and supports medical and health Q&A and physical examination report interpretation. It uses Alibaba Cloud OpenAPI for authentication, and both requests and responses are in JSON format.
+   * - Before calling this operation, activate the Qwen health service through `QwenB2BMed / OpenService`.
+   * ## Key parameter guidelines
+   * - **Direct access to the medical agent**: `params.directAgent` is required. Valid values: `med_qa` for medical Q&A, and `medical_report` for physical examination report interpretation (supports image and PDF input) for accounts with authorization.
+   * - **Streaming and deep thinking**: Set `params.responseStreaming` to `true` to enable Server-Sent Events (SSE) streaming responses (which end with a `complete` or `error` event). Use `params.deepthink` to control deep thinking.
+   * - **Session and identity**: Specify the business application ID in `communication.appId`. `communication.historyOwner` supports `CLIENT` or `GATEWAY`. The Qwen service stores historical session information only when it is set to `GATEWAY`. Ensure the `communication.requestId` is unique for each request to facilitate troubleshooting.
    * 
    * @param request - MedicalAgentChatRequest
    * @param headers - map
@@ -53,28 +53,16 @@ export default class Client extends OpenApi {
   async *medicalAgentChatWithSSE(request: $_model.MedicalAgentChatRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): AsyncGenerator<$_model.MedicalAgentChatResponse, any, unknown> {
     request.validate();
     let body : {[key: string ]: any} = { };
-    if (!$dara.isNull(request.appId)) {
-      body["appId"] = request.appId;
+    if (!$dara.isNull(request.communication)) {
+      body["communication"] = request.communication;
     }
 
-    if (!$dara.isNull(request.appScene)) {
-      body["appScene"] = request.appScene;
+    if (!$dara.isNull(request.data)) {
+      body["data"] = request.data;
     }
 
-    if (!$dara.isNull(request.historyOwner)) {
-      body["historyOwner"] = request.historyOwner;
-    }
-
-    if (!$dara.isNull(request.requestId)) {
-      body["requestId"] = request.requestId;
-    }
-
-    if (!$dara.isNull(request.sessionId)) {
-      body["sessionId"] = request.sessionId;
-    }
-
-    if (!$dara.isNull(request.userInfo)) {
-      body["userInfo"] = request.userInfo;
+    if (!$dara.isNull(request.params)) {
+      body["params"] = request.params;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -110,16 +98,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 向千问医疗 Agent 提问并获取回答
+   * Sends a query to the Qwen medical agent and retrieves the response.
    * 
    * @remarks
-   * ## 请求说明
-   * - 本接口面向千问健康 Agent，支持医疗健康问答及体检报告解读，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。
-   * - 调用前需先通过 `QwenB2BMed / OpenService` 开通千问健康服务。
-   * ## 关键参数要点
-   * - **直达医疗 Agent**：`params.directAgent` 必填，支持 `med_qa`（医疗问答）以及已授权账号下的 `medical_report`（体检报告解读，支持图片/PDF 输入）。
-   * - **流式与深度思考**：`params.responseStreaming` 设为 `true` 可开启 SSE 流式返回（以 `complete` / `error` 事件结束）；`params.deepthink` 控制深度思考。
-   * - **会话与身份**：`communication.appId` 请填写业务应用标识，`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`（仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 `communication.requestId` 唯一，便于排查。
+   * ## Request description
+   * - This operation is designed for the Qwen health agent and supports medical and health Q&A and physical examination report interpretation. It uses Alibaba Cloud OpenAPI for authentication, and both requests and responses are in JSON format.
+   * - Before calling this operation, activate the Qwen health service through `QwenB2BMed / OpenService`.
+   * ## Key parameter guidelines
+   * - **Direct access to the medical agent**: `params.directAgent` is required. Valid values: `med_qa` for medical Q&A, and `medical_report` for physical examination report interpretation (supports image and PDF input) for accounts with authorization.
+   * - **Streaming and deep thinking**: Set `params.responseStreaming` to `true` to enable Server-Sent Events (SSE) streaming responses (which end with a `complete` or `error` event). Use `params.deepthink` to control deep thinking.
+   * - **Session and identity**: Specify the business application ID in `communication.appId`. `communication.historyOwner` supports `CLIENT` or `GATEWAY`. The Qwen service stores historical session information only when it is set to `GATEWAY`. Ensure the `communication.requestId` is unique for each request to facilitate troubleshooting.
    * 
    * @param request - MedicalAgentChatRequest
    * @param headers - map
@@ -129,28 +117,16 @@ export default class Client extends OpenApi {
   async medicalAgentChatWithOptions(request: $_model.MedicalAgentChatRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.MedicalAgentChatResponse> {
     request.validate();
     let body : {[key: string ]: any} = { };
-    if (!$dara.isNull(request.appId)) {
-      body["appId"] = request.appId;
+    if (!$dara.isNull(request.communication)) {
+      body["communication"] = request.communication;
     }
 
-    if (!$dara.isNull(request.appScene)) {
-      body["appScene"] = request.appScene;
+    if (!$dara.isNull(request.data)) {
+      body["data"] = request.data;
     }
 
-    if (!$dara.isNull(request.historyOwner)) {
-      body["historyOwner"] = request.historyOwner;
-    }
-
-    if (!$dara.isNull(request.requestId)) {
-      body["requestId"] = request.requestId;
-    }
-
-    if (!$dara.isNull(request.sessionId)) {
-      body["sessionId"] = request.sessionId;
-    }
-
-    if (!$dara.isNull(request.userInfo)) {
-      body["userInfo"] = request.userInfo;
+    if (!$dara.isNull(request.params)) {
+      body["params"] = request.params;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -172,16 +148,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 向千问医疗 Agent 提问并获取回答
+   * Sends a query to the Qwen medical agent and retrieves the response.
    * 
    * @remarks
-   * ## 请求说明
-   * - 本接口面向千问健康 Agent，支持医疗健康问答及体检报告解读，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。
-   * - 调用前需先通过 `QwenB2BMed / OpenService` 开通千问健康服务。
-   * ## 关键参数要点
-   * - **直达医疗 Agent**：`params.directAgent` 必填，支持 `med_qa`（医疗问答）以及已授权账号下的 `medical_report`（体检报告解读，支持图片/PDF 输入）。
-   * - **流式与深度思考**：`params.responseStreaming` 设为 `true` 可开启 SSE 流式返回（以 `complete` / `error` 事件结束）；`params.deepthink` 控制深度思考。
-   * - **会话与身份**：`communication.appId` 请填写业务应用标识，`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`（仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 `communication.requestId` 唯一，便于排查。
+   * ## Request description
+   * - This operation is designed for the Qwen health agent and supports medical and health Q&A and physical examination report interpretation. It uses Alibaba Cloud OpenAPI for authentication, and both requests and responses are in JSON format.
+   * - Before calling this operation, activate the Qwen health service through `QwenB2BMed / OpenService`.
+   * ## Key parameter guidelines
+   * - **Direct access to the medical agent**: `params.directAgent` is required. Valid values: `med_qa` for medical Q&A, and `medical_report` for physical examination report interpretation (supports image and PDF input) for accounts with authorization.
+   * - **Streaming and deep thinking**: Set `params.responseStreaming` to `true` to enable Server-Sent Events (SSE) streaming responses (which end with a `complete` or `error` event). Use `params.deepthink` to control deep thinking.
+   * - **Session and identity**: Specify the business application ID in `communication.appId`. `communication.historyOwner` supports `CLIENT` or `GATEWAY`. The Qwen service stores historical session information only when it is set to `GATEWAY`. Ensure the `communication.requestId` is unique for each request to facilitate troubleshooting.
    * 
    * @param request - MedicalAgentChatRequest
    * @returns MedicalAgentChatResponse
@@ -193,16 +169,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 指定医疗模型进行推理
+   * Performs inference by using a specified medical model.
    * 
    * @remarks
-   * ## 请求说明
-   * - 本接口用于直接调用千问健康医疗大模型进行文本或图文推理，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。
-   * - 调用前需先通过 `QwenB2BMed / OpenService` 开通千问健康服务。
-   * ## 关键参数要点
-   * - **模型选择**：`params.modelName` 必填，请传入已授权的精确模型名（例如 `med_qwen4-vl-125`、`qwen3-vl-32-fec7xzpvec`），字段需严格使用小驼峰命名。
-   * - **流式与多模态**：`params.responseStreaming` 设为 `true` 可开启 SSE 流式返回（以 `complete` / `error` 事件结束）；`data.messages[].content` 支持纯文本或图文内容块（HTTPS URL / Base64 图片）。
-   * - **会话与身份**：`communication.appId` 请填写业务应用标识，`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`（仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 `communication.requestId` 唯一，便于排查。
+   * ## Request description
+   * - This operation directly invokes the Qwen Health medical large language model for text or image-text inference. It uses Alibaba Cloud OpenAPI authentication. Both requests and responses use the JSON format.
+   * - Before you call this operation, you must activate the Qwen Health service by using `QwenB2BMed / OpenService`.
+   * ## Key parameter guidelines
+   * - **Model selection**: `params.modelName` is required. Specify an authorized exact model name, such as `med_qwen4-vl-125` or `qwen3-vl-32-fec7xzpvec`. The field must strictly use lower camel case.
+   * - **Streaming and multimodality**: Set `params.responseStreaming` to `true` to enable Server-Sent Events (SSE) streaming responses, which end with a `complete` or `error` event. `data.messages[].content` supports plain text or image-text content blocks, such as HTTPS URLs or Base64-encoded images.
+   * - **Session and identity**: Specify the business application ID in `communication.appId`. `communication.historyOwner` supports `CLIENT` or `GATEWAY`. The Qwen service stores historical session information only when this parameter is set to `GATEWAY`. We recommend that you ensure the `communication.requestId` of each request is unique to facilitate troubleshooting.
    * 
    * @param request - MedicalModelInferenceRequest
    * @param headers - map
@@ -212,28 +188,16 @@ export default class Client extends OpenApi {
   async *medicalModelInferenceWithSSE(request: $_model.MedicalModelInferenceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): AsyncGenerator<$_model.MedicalModelInferenceResponse, any, unknown> {
     request.validate();
     let body : {[key: string ]: any} = { };
-    if (!$dara.isNull(request.appId)) {
-      body["appId"] = request.appId;
+    if (!$dara.isNull(request.communication)) {
+      body["communication"] = request.communication;
     }
 
-    if (!$dara.isNull(request.appScene)) {
-      body["appScene"] = request.appScene;
+    if (!$dara.isNull(request.data)) {
+      body["data"] = request.data;
     }
 
-    if (!$dara.isNull(request.historyOwner)) {
-      body["historyOwner"] = request.historyOwner;
-    }
-
-    if (!$dara.isNull(request.requestId)) {
-      body["requestId"] = request.requestId;
-    }
-
-    if (!$dara.isNull(request.sessionId)) {
-      body["sessionId"] = request.sessionId;
-    }
-
-    if (!$dara.isNull(request.userInfo)) {
-      body["userInfo"] = request.userInfo;
+    if (!$dara.isNull(request.params)) {
+      body["params"] = request.params;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -269,16 +233,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 指定医疗模型进行推理
+   * Performs inference by using a specified medical model.
    * 
    * @remarks
-   * ## 请求说明
-   * - 本接口用于直接调用千问健康医疗大模型进行文本或图文推理，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。
-   * - 调用前需先通过 `QwenB2BMed / OpenService` 开通千问健康服务。
-   * ## 关键参数要点
-   * - **模型选择**：`params.modelName` 必填，请传入已授权的精确模型名（例如 `med_qwen4-vl-125`、`qwen3-vl-32-fec7xzpvec`），字段需严格使用小驼峰命名。
-   * - **流式与多模态**：`params.responseStreaming` 设为 `true` 可开启 SSE 流式返回（以 `complete` / `error` 事件结束）；`data.messages[].content` 支持纯文本或图文内容块（HTTPS URL / Base64 图片）。
-   * - **会话与身份**：`communication.appId` 请填写业务应用标识，`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`（仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 `communication.requestId` 唯一，便于排查。
+   * ## Request description
+   * - This operation directly invokes the Qwen Health medical large language model for text or image-text inference. It uses Alibaba Cloud OpenAPI authentication. Both requests and responses use the JSON format.
+   * - Before you call this operation, you must activate the Qwen Health service by using `QwenB2BMed / OpenService`.
+   * ## Key parameter guidelines
+   * - **Model selection**: `params.modelName` is required. Specify an authorized exact model name, such as `med_qwen4-vl-125` or `qwen3-vl-32-fec7xzpvec`. The field must strictly use lower camel case.
+   * - **Streaming and multimodality**: Set `params.responseStreaming` to `true` to enable Server-Sent Events (SSE) streaming responses, which end with a `complete` or `error` event. `data.messages[].content` supports plain text or image-text content blocks, such as HTTPS URLs or Base64-encoded images.
+   * - **Session and identity**: Specify the business application ID in `communication.appId`. `communication.historyOwner` supports `CLIENT` or `GATEWAY`. The Qwen service stores historical session information only when this parameter is set to `GATEWAY`. We recommend that you ensure the `communication.requestId` of each request is unique to facilitate troubleshooting.
    * 
    * @param request - MedicalModelInferenceRequest
    * @param headers - map
@@ -288,28 +252,16 @@ export default class Client extends OpenApi {
   async medicalModelInferenceWithOptions(request: $_model.MedicalModelInferenceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.MedicalModelInferenceResponse> {
     request.validate();
     let body : {[key: string ]: any} = { };
-    if (!$dara.isNull(request.appId)) {
-      body["appId"] = request.appId;
+    if (!$dara.isNull(request.communication)) {
+      body["communication"] = request.communication;
     }
 
-    if (!$dara.isNull(request.appScene)) {
-      body["appScene"] = request.appScene;
+    if (!$dara.isNull(request.data)) {
+      body["data"] = request.data;
     }
 
-    if (!$dara.isNull(request.historyOwner)) {
-      body["historyOwner"] = request.historyOwner;
-    }
-
-    if (!$dara.isNull(request.requestId)) {
-      body["requestId"] = request.requestId;
-    }
-
-    if (!$dara.isNull(request.sessionId)) {
-      body["sessionId"] = request.sessionId;
-    }
-
-    if (!$dara.isNull(request.userInfo)) {
-      body["userInfo"] = request.userInfo;
+    if (!$dara.isNull(request.params)) {
+      body["params"] = request.params;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -331,16 +283,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 指定医疗模型进行推理
+   * Performs inference by using a specified medical model.
    * 
    * @remarks
-   * ## 请求说明
-   * - 本接口用于直接调用千问健康医疗大模型进行文本或图文推理，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。
-   * - 调用前需先通过 `QwenB2BMed / OpenService` 开通千问健康服务。
-   * ## 关键参数要点
-   * - **模型选择**：`params.modelName` 必填，请传入已授权的精确模型名（例如 `med_qwen4-vl-125`、`qwen3-vl-32-fec7xzpvec`），字段需严格使用小驼峰命名。
-   * - **流式与多模态**：`params.responseStreaming` 设为 `true` 可开启 SSE 流式返回（以 `complete` / `error` 事件结束）；`data.messages[].content` 支持纯文本或图文内容块（HTTPS URL / Base64 图片）。
-   * - **会话与身份**：`communication.appId` 请填写业务应用标识，`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`（仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 `communication.requestId` 唯一，便于排查。
+   * ## Request description
+   * - This operation directly invokes the Qwen Health medical large language model for text or image-text inference. It uses Alibaba Cloud OpenAPI authentication. Both requests and responses use the JSON format.
+   * - Before you call this operation, you must activate the Qwen Health service by using `QwenB2BMed / OpenService`.
+   * ## Key parameter guidelines
+   * - **Model selection**: `params.modelName` is required. Specify an authorized exact model name, such as `med_qwen4-vl-125` or `qwen3-vl-32-fec7xzpvec`. The field must strictly use lower camel case.
+   * - **Streaming and multimodality**: Set `params.responseStreaming` to `true` to enable Server-Sent Events (SSE) streaming responses, which end with a `complete` or `error` event. `data.messages[].content` supports plain text or image-text content blocks, such as HTTPS URLs or Base64-encoded images.
+   * - **Session and identity**: Specify the business application ID in `communication.appId`. `communication.historyOwner` supports `CLIENT` or `GATEWAY`. The Qwen service stores historical session information only when this parameter is set to `GATEWAY`. We recommend that you ensure the `communication.requestId` of each request is unique to facilitate troubleshooting.
    * 
    * @param request - MedicalModelInferenceRequest
    * @returns MedicalModelInferenceResponse
@@ -352,18 +304,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 为当前阿里云主账号申请开通千问健康服务。
+   * Submits an activation request for the Qwen Health service for the current Alibaba Cloud account.
    * 
    * @remarks
-   * ## 使用说明
-   * - 本接口用于为当前阿里云主账号申请开通千问健康服务。
-   * - 仅需使用阿里云 OpenAPI 鉴权（`qwenb2bmed:OpenService`），支持阿里云主账号或 RAM 用户调用（**不支持 STS 临时角色**），无需额外业务凭据。
-   * - 发送空正文的 HTTPS POST 请求（或仅传空 JSON 对象 `{}`），无需传入业务参数；**调用即提交开通申请**。
-   * - 返回 `OPENING` 表示已受理，`ACTIVE` / `ALREADY_OPENED` 表示已开通。
-   * ## 常见业务错误
-   * - `400 INVALID_REQUEST`：请保持请求正文留空或 `{}`，勿传多余字段。
-   * - `403 NANTIANMEN_ACCOUNT_UNVERIFIED`：请使用主账号或获授权 RAM 用户，勿使用 STS 临时角色。
-   * - `409 NANTIANMEN_ACCOUNT_ALREADY_BOUND` / `NANTIANMEN_ORDER_OWNERSHIP_CONFLICT`：当前账号或订单存在归属冲突，请提供请求号联系支持。
+   * ## Usage notes
+   * - This operation submits an activation request for the Qwen Health service for the current Alibaba Cloud account.
+   * - Only Alibaba Cloud OpenAPI authentication (`qwenb2bmed:OpenService`) is required. This operation can be called by an Alibaba Cloud account or a RAM user (**STS temporary roles are not supported**). No additional business credentials are required.
+   * - Send an HTTPS POST request with an empty body (or only an empty JSON object `{}`). No business parameters are required. **Calling this operation submits the activation request**.
+   * - A return value of `OPENING` indicates that the request is accepted. `ACTIVE` or `ALREADY_OPENED` indicates that the service is activated.
+   * ## Common business errors
+   * - `400 INVALID_REQUEST`: Keep the request body empty or set it to `{}`. Do not pass extra fields.
+   * - `403 NANTIANMEN_ACCOUNT_UNVERIFIED`: Use an Alibaba Cloud account or an authorized RAM user. Do not use an STS temporary role.
+   * - `409 NANTIANMEN_ACCOUNT_ALREADY_BOUND` / `NANTIANMEN_ORDER_OWNERSHIP_CONFLICT`: An ownership conflict exists for the current account or order. Provide the request ID and contact support.
    * 
    * @param request - OpenServiceRequest
    * @param headers - map
@@ -390,18 +342,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 为当前阿里云主账号申请开通千问健康服务。
+   * Submits an activation request for the Qwen Health service for the current Alibaba Cloud account.
    * 
    * @remarks
-   * ## 使用说明
-   * - 本接口用于为当前阿里云主账号申请开通千问健康服务。
-   * - 仅需使用阿里云 OpenAPI 鉴权（`qwenb2bmed:OpenService`），支持阿里云主账号或 RAM 用户调用（**不支持 STS 临时角色**），无需额外业务凭据。
-   * - 发送空正文的 HTTPS POST 请求（或仅传空 JSON 对象 `{}`），无需传入业务参数；**调用即提交开通申请**。
-   * - 返回 `OPENING` 表示已受理，`ACTIVE` / `ALREADY_OPENED` 表示已开通。
-   * ## 常见业务错误
-   * - `400 INVALID_REQUEST`：请保持请求正文留空或 `{}`，勿传多余字段。
-   * - `403 NANTIANMEN_ACCOUNT_UNVERIFIED`：请使用主账号或获授权 RAM 用户，勿使用 STS 临时角色。
-   * - `409 NANTIANMEN_ACCOUNT_ALREADY_BOUND` / `NANTIANMEN_ORDER_OWNERSHIP_CONFLICT`：当前账号或订单存在归属冲突，请提供请求号联系支持。
+   * ## Usage notes
+   * - This operation submits an activation request for the Qwen Health service for the current Alibaba Cloud account.
+   * - Only Alibaba Cloud OpenAPI authentication (`qwenb2bmed:OpenService`) is required. This operation can be called by an Alibaba Cloud account or a RAM user (**STS temporary roles are not supported**). No additional business credentials are required.
+   * - Send an HTTPS POST request with an empty body (or only an empty JSON object `{}`). No business parameters are required. **Calling this operation submits the activation request**.
+   * - A return value of `OPENING` indicates that the request is accepted. `ACTIVE` or `ALREADY_OPENED` indicates that the service is activated.
+   * ## Common business errors
+   * - `400 INVALID_REQUEST`: Keep the request body empty or set it to `{}`. Do not pass extra fields.
+   * - `403 NANTIANMEN_ACCOUNT_UNVERIFIED`: Use an Alibaba Cloud account or an authorized RAM user. Do not use an STS temporary role.
+   * - `409 NANTIANMEN_ACCOUNT_ALREADY_BOUND` / `NANTIANMEN_ORDER_OWNERSHIP_CONFLICT`: An ownership conflict exists for the current account or order. Provide the request ID and contact support.
    * 
    * @param request - OpenServiceRequest
    * @returns OpenServiceResponse
