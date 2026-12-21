@@ -109,7 +109,7 @@ export class DescribeMetricDataForAlertPreviewRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The playback threshold.
+   * The replay threshold.
    * 
    * @example
    * 1000

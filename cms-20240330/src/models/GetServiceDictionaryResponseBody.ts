@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetServiceDictionaryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The dictionary query result. The outer key is the application ID (PID), the inner key is the dictionary code, and the inner value is the text corresponding to the code.
+   * The dictionary query results. The outer key is the application ID (PID), the inner key is the dictionary code, and the inner value is the text corresponding to the code.
    * 
    * @example
    * {"app1":{"exc1":"NullPointerException"}}
@@ -13,7 +13,7 @@ export class GetServiceDictionaryResponseBody extends $dara.Model {
   data?: { [key: string]: any };
   /**
    * @remarks
-   * The ID of the request. You can use the request ID to locate and troubleshoot issues.
+   * The ID of the request, which can be used to locate and troubleshoot issues.
    * 
    * @example
    * 7c23e9a4-cd4b-4d9d-8fef-83d628fdc5a1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryEntityPortraitRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the cognitive dimension to restrict the search. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
+   * Restricts retrieval to a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
    * 
    * @example
    * infrastructure
@@ -29,7 +29,7 @@ export class QueryEntityPortraitRequest extends $dara.Model {
   needRawEvidence?: boolean;
   /**
    * @remarks
-   * Specifies whether to truncate results by time. If set to true, results are truncated by time. By default, only time-based sorting and weighting are applied.
+   * Specifies whether to truncate results by time. If set to true, results are truncated by time. By default, results are only weighted by time sorting.
    * 
    * @example
    * false
@@ -37,12 +37,12 @@ export class QueryEntityPortraitRequest extends $dara.Model {
   strictTimeFilter?: boolean;
   /**
    * @remarks
-   * The observed anomaly or issue to verify.
+   * The observed anomaly or issue to investigate.
    * 
    * This parameter is required.
    * 
    * @example
-   * Pods remain in the Pending state after the node pool scales out
+   * Pods remain in the Pending state after the node pool is elastically scaled out
    */
   symptom?: string;
   /**

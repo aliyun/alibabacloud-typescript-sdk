@@ -7,7 +7,7 @@ import { AlertRuleNotificationFilter } from "./AlertRuleNotificationFilter";
 export class CountAlertHistoriesByFieldsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the alert rule used to filter the alert history.
+   * The ID of the alert rule used to filter alert history records.
    * 
    * @example
    * rule-abc123
@@ -15,7 +15,7 @@ export class CountAlertHistoriesByFieldsRequest extends $dara.Model {
   alertRuleId?: string;
   /**
    * @remarks
-   * The business source, such as CI--CloudInsight.
+   * The business source, such as CI for CloudInsight.
    * 
    * @example
    * ecs
@@ -37,7 +37,7 @@ export class CountAlertHistoriesByFieldsRequest extends $dara.Model {
   fieldList?: string[];
   /**
    * @remarks
-   * The unique identifier of the alert object.
+   * The unique identifier of the alerted object.
    * 
    * @example
    * i-bp1234567890abcdef
@@ -50,7 +50,7 @@ export class CountAlertHistoriesByFieldsRequest extends $dara.Model {
   labelFilter?: AlertRuleLabelFilter;
   /**
    * @remarks
-   * The latest alert level of the alert record.
+   * The latest alert level of the alert history records.
    * 
    * @example
    * WARNING
@@ -58,7 +58,7 @@ export class CountAlertHistoriesByFieldsRequest extends $dara.Model {
   latestLevel?: string;
   /**
    * @remarks
-   * The maximum alert level of the alert record.
+   * The maximum alert level of the alert history records.
    * 
    * @example
    * CRITICAL
@@ -66,20 +66,19 @@ export class CountAlertHistoriesByFieldsRequest extends $dara.Model {
   maxLevel?: string;
   /**
    * @remarks
-   * Filters the alert rule list. Only rules that contain at least one notification recipient specified in notifyTargets are included in the result list.
+   * The notification filter used to filter the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.
    */
   notificationFilter?: AlertRuleNotificationFilter;
   /**
    * @remarks
-   * Specifies whether to filter the alert history by the global monitoring scope. Valid values:
-   * - true: Counts only the alert history within the global monitoring scope and ignores observeResourceInstanceId.
-   * - false: Filters by instance. You must also specify observeResourceInstanceId.
-   * You must explicitly specify this parameter when specifying an instance ID.
+   * Specifies whether to filter alert history records based on the global monitoring scope. Valid values:
+   * - true: Counts only alert history records within the global monitoring scope and ignores observeResourceInstanceId.
+   * - false: Filters by instance. You must also specify observeResourceInstanceId. When you specify an instance ID, you must explicitly pass this parameter.
    */
   observeResourceGlobalScope?: boolean;
   /**
    * @remarks
-   * The IDs of the resource instances used to filter the alert history. Separate multiple IDs with commas (,). When you specify this parameter, you must explicitly specify observeResourceGlobalScope. If observeResourceGlobalScope is set to false, the alert history is filtered by instance. If observeResourceGlobalScope is set to true, this parameter is ignored.
+   * The IDs of the resource instances used to filter alert history records. Separate multiple IDs with commas (,). When you specify this parameter, you must explicitly specify observeResourceGlobalScope. If observeResourceGlobalScope is set to false, the records are filtered by instance. If observeResourceGlobalScope is set to true, this parameter is ignored.
    * 
    * @example
    * demoapp123@demo
@@ -87,7 +86,7 @@ export class CountAlertHistoriesByFieldsRequest extends $dara.Model {
   observeResourceInstanceId?: string;
   /**
    * @remarks
-   * The observable resource type used to filter the alert history. For example, apm.service indicates the application monitoring service.
+   * The type of the observable resource used to filter alert history records. For example, apm.service indicates the application monitoring service.
    * 
    * @example
    * apm.service
@@ -95,7 +94,7 @@ export class CountAlertHistoriesByFieldsRequest extends $dara.Model {
   observeResourceType?: string;
   /**
    * @remarks
-   * The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is 30 days ago.
+   * The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is 30 days ago.
    * 
    * @example
    * 1739866071668
@@ -103,7 +102,7 @@ export class CountAlertHistoriesByFieldsRequest extends $dara.Model {
   startTimeFrom?: number;
   /**
    * @remarks
-   * The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is the current time.
+   * The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the current time.
    * 
    * @example
    * 1739866071668
@@ -111,7 +110,7 @@ export class CountAlertHistoriesByFieldsRequest extends $dara.Model {
   startTimeTo?: number;
   /**
    * @remarks
-   * The status used to filter the alert history.
+   * The status used to filter alert history records.
    * 
    * @example
    * ALARM

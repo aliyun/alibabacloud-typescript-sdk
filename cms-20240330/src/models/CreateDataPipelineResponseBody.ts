@@ -85,7 +85,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigProjec
 export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the prefix to retain.
+   * The length of the retained prefix.
    * 
    * @example
    * 2
@@ -93,7 +93,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules 
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the suffix to retain.
+   * The length of the retained suffix.
    * 
    * @example
    * 2
@@ -441,7 +441,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigSelect
 export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
    * 
    * @example
    * target-license-key
@@ -457,7 +457,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget
   regionId?: string;
   /**
    * @remarks
-   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
    * 
    * @example
    * 1234567890123456
@@ -684,7 +684,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessors extends $da
 export class CreateDataPipelineResponseBodyPipelineOutputs extends $dara.Model {
   /**
    * @remarks
-   * The name of the output.
+   * The output name.
    * 
    * @example
    * checkout_route
@@ -804,7 +804,7 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfigProjections e
 export class CreateDataPipelineResponseBodyPipelineProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the prefix to retain.
+   * The length of the retained prefix.
    * 
    * @example
    * 2
@@ -812,7 +812,7 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfigRules extends
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the suffix to retain.
+   * The length of the retained suffix.
    * 
    * @example
    * 2
@@ -1160,7 +1160,7 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfigSelector exte
 export class CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
    * 
    * @example
    * target-license-key
@@ -1176,7 +1176,7 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget extend
   regionId?: string;
   /**
    * @remarks
-   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
    * 
    * @example
    * 1234567890123456
@@ -1603,7 +1603,7 @@ export class CreateDataPipelineResponseBodyPipelineSource extends $dara.Model {
 export class CreateDataPipelineResponseBodyPipeline extends $dara.Model {
   /**
    * @remarks
-   * The creation time in ISO 8601 format in UTC, such as 2026-08-10T05:00:00Z.
+   * The creation time in UTC format based on the ISO 8601 standard, such as 2026-08-10T05:00:00Z.
    * 
    * This parameter is required.
    * 
@@ -1699,7 +1699,7 @@ export class CreateDataPipelineResponseBodyPipeline extends $dara.Model {
   statusMessage?: string;
   /**
    * @remarks
-   * The update time in ISO 8601 format in UTC, such as 2026-08-10T05:10:00Z.
+   * The update time in UTC format based on the ISO 8601 standard, such as 2026-08-10T05:10:00Z.
    * 
    * This parameter is required.
    * 

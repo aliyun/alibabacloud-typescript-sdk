@@ -317,7 +317,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Counts the number of alert history records grouped by field values.
+   * Counts the number of alert history records grouped by specified field values.
    * 
    * @param tmpReq - CountAlertHistoriesByFieldsRequest
    * @param headers - map
@@ -424,7 +424,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Counts the number of alert history records grouped by field values.
+   * Counts the number of alert history records grouped by specified field values.
    * 
    * @param request - CountAlertHistoriesByFieldsRequest
    * @returns CountAlertHistoriesByFieldsResponse
@@ -720,6 +720,58 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.createAlertActionWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates an integration.
+   * 
+   * @remarks
+   * This operation creates an event integration.
+   * 
+   * @param request - CreateAlertEventIntegrationPolicyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateAlertEventIntegrationPolicyResponse
+   */
+  async createAlertEventIntegrationPolicyWithOptions(request: $_model.CreateAlertEventIntegrationPolicyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAlertEventIntegrationPolicyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateAlertEventIntegrationPolicy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertEventIntegrationPolicies`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateAlertEventIntegrationPolicyResponse>(await this.callApi(params, req, runtime), new $_model.CreateAlertEventIntegrationPolicyResponse({}));
+  }
+
+  /**
+   * Creates an integration.
+   * 
+   * @remarks
+   * This operation creates an event integration.
+   * 
+   * @param request - CreateAlertEventIntegrationPolicyRequest
+   * @returns CreateAlertEventIntegrationPolicyResponse
+   */
+  async createAlertEventIntegrationPolicy(request: $_model.CreateAlertEventIntegrationPolicyRequest): Promise<$_model.CreateAlertEventIntegrationPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createAlertEventIntegrationPolicyWithOptions(request, headers, runtime);
   }
 
   /**
@@ -3621,10 +3673,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a DataPipeline.
+   * Deletes a data pipeline.
    * 
    * @remarks
-   * Deletes a data pipeline from a specified workspace.
+   * Deletes a data pipeline in a specified workspace.
    * 
    * @param request - DeleteDataPipelineRequest
    * @param headers - map
@@ -3651,10 +3703,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a DataPipeline.
+   * Deletes a data pipeline.
    * 
    * @remarks
-   * Deletes a data pipeline from a specified workspace.
+   * Deletes a data pipeline in a specified workspace.
    * 
    * @param request - DeleteDataPipelineRequest
    * @returns DeleteDataPipelineResponse
@@ -3834,10 +3886,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an architecture document from the entity portrait.
+   * Deletes an architecture document from the entity profile.
    * 
    * @remarks
-   * Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+   * Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.
    * 
    * @param request - DeleteEntityPortraitRequest
    * @param headers - map
@@ -3864,10 +3916,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an architecture document from the entity portrait.
+   * Deletes an architecture document from the entity profile.
    * 
    * @remarks
-   * Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+   * Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.
    * 
    * @param request - DeleteEntityPortraitRequest
    * @returns DeleteEntityPortraitResponse
@@ -4014,10 +4066,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+   * Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
    * 
    * @remarks
-   * Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+   * Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
    * 
    * @param request - DeleteManagedCollectorRequest
    * @param headers - map
@@ -4044,10 +4096,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+   * Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
    * 
    * @remarks
-   * Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+   * Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
    * 
    * @param request - DeleteManagedCollectorRequest
    * @returns DeleteManagedCollectorResponse
@@ -4474,7 +4526,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the RUM symbol files.
+   * Deletes RUM symbol files.
    * 
    * @param request - DeleteRumSymbolFilesRequest
    * @param headers - map
@@ -4515,7 +4567,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the RUM symbol files.
+   * Deletes RUM symbol files.
    * 
    * @param request - DeleteRumSymbolFilesRequest
    * @returns DeleteRumSymbolFilesResponse
@@ -6702,10 +6754,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the profile of an entity.
+   * Retrieves the cognitive profile of an entity.
    * 
    * @remarks
-   * Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+   * Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.
    * 
    * @param request - GetEntityPortraitRequest
    * @param headers - map
@@ -6738,10 +6790,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the profile of an entity.
+   * Retrieves the cognitive profile of an entity.
    * 
    * @remarks
-   * Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+   * Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.
    * 
    * @param request - GetEntityPortraitRequest
    * @returns GetEntityPortraitResponse
@@ -6753,10 +6805,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the fact graph of an entity profile.
+   * Retrieves the fact graph for an entity portrait.
    * 
    * @remarks
-   * Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+   * Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
    * 
    * @param request - GetEntityPortraitGraphRequest
    * @param headers - map
@@ -6801,10 +6853,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the fact graph of an entity profile.
+   * Retrieves the fact graph for an entity portrait.
    * 
    * @remarks
-   * Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+   * Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
    * 
    * @param request - GetEntityPortraitGraphRequest
    * @returns GetEntityPortraitGraphResponse
@@ -6819,7 +6871,7 @@ export default class Client extends OpenApi {
    * Retrieves the status of an entity portrait.
    * 
    * @remarks
-   * Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+   * Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.
    * 
    * @param request - GetEntityPortraitStatusRequest
    * @param headers - map
@@ -6849,7 +6901,7 @@ export default class Client extends OpenApi {
    * Retrieves the status of an entity portrait.
    * 
    * @remarks
-   * Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+   * Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.
    * 
    * @param request - GetEntityPortraitStatusRequest
    * @returns GetEntityPortraitStatusResponse
@@ -7158,10 +7210,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+   * Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
    * 
    * @remarks
-   * Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+   * Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
    * 
    * @param request - GetManagedCollectorRequest
    * @param headers - map
@@ -7194,10 +7246,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+   * Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
    * 
    * @remarks
-   * Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+   * Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
    * 
    * @param request - GetManagedCollectorRequest
    * @returns GetManagedCollectorResponse
@@ -8980,7 +9032,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the alert metric groups of CloudMonitor 2.0.
+   * Queries the alert metric groups in CloudMonitor 2.0.
    * 
    * @param request - ListAlertMetricGroupsRequest
    * @param headers - map
@@ -9037,7 +9089,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the alert metric groups of CloudMonitor 2.0.
+   * Queries the alert metric groups in CloudMonitor 2.0.
    * 
    * @param request - ListAlertMetricGroupsRequest
    * @returns ListAlertMetricGroupsResponse
@@ -9049,7 +9101,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the alert metrics for CloudMonitor 2.0.
+   * Queries the list of alert metrics for CloudMonitor 2.0.
    * 
    * @param request - ListAlertMetricsRequest
    * @param headers - map
@@ -9102,7 +9154,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the alert metrics for CloudMonitor 2.0.
+   * Queries the list of alert metrics for CloudMonitor 2.0.
    * 
    * @param request - ListAlertMetricsRequest
    * @returns ListAlertMetricsResponse
@@ -9719,7 +9771,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of DataPipelines.
+   * Queries the list of data pipelines.
    * 
    * @remarks
    * Queries data pipelines in a specified workspace by using paging.
@@ -9759,7 +9811,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of DataPipelines.
+   * Queries the list of data pipelines.
    * 
    * @remarks
    * Queries data pipelines in a specified workspace by using paging.
@@ -10633,6 +10685,65 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the resource information of the access center policy.
+   * 
+   * @param tmpReq - ListIntegrationPolicyResourcesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListIntegrationPolicyResourcesResponse
+   */
+  async listIntegrationPolicyResourcesWithOptions(policyId: string, tmpReq: $_model.ListIntegrationPolicyResourcesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListIntegrationPolicyResourcesResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListIntegrationPolicyResourcesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.labelSelectors)) {
+      request.labelSelectorsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.labelSelectors, "labelSelectors", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.kind)) {
+      query["kind"] = request.kind;
+    }
+
+    if (!$dara.isNull(request.labelSelectorsShrink)) {
+      query["labelSelectors"] = request.labelSelectorsShrink;
+    }
+
+    if (!$dara.isNull(request.namespace)) {
+      query["namespace"] = request.namespace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListIntegrationPolicyResources",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/integration-policies/${$dara.URL.percentEncode(policyId)}/resources`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListIntegrationPolicyResourcesResponse>(await this.callApi(params, req, runtime), new $_model.ListIntegrationPolicyResourcesResponse({}));
+  }
+
+  /**
+   * Retrieves the resource information of the access center policy.
+   * 
+   * @param request - ListIntegrationPolicyResourcesRequest
+   * @returns ListIntegrationPolicyResourcesResponse
+   */
+  async listIntegrationPolicyResources(policyId: string, request: $_model.ListIntegrationPolicyResourcesRequest): Promise<$_model.ListIntegrationPolicyResourcesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listIntegrationPolicyResourcesWithOptions(policyId, request, headers, runtime);
+  }
+
+  /**
    * Retrieves the ServiceMonitor information of an Integration Center policy.
    * 
    * @param request - ListIntegrationPolicyServiceMonitorsRequest
@@ -10830,10 +10941,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+   * Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
    * 
    * @remarks
-   * Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+   * Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
    * 
    * @param request - ListManagedCollectorRuntimeVersionsRequest
    * @param headers - map
@@ -10870,10 +10981,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+   * Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
    * 
    * @remarks
-   * Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+   * Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
    * 
    * @param request - ListManagedCollectorRuntimeVersionsRequest
    * @returns ListManagedCollectorRuntimeVersionsResponse
@@ -10885,10 +10996,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.
+   * Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
    * 
    * @remarks
-   * Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.
+   * Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
    * 
    * @param request - ListManagedCollectorsRequest
    * @param headers - map
@@ -10937,10 +11048,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.
+   * Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
    * 
    * @remarks
-   * Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.
+   * Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
    * 
    * @param request - ListManagedCollectorsRequest
    * @returns ListManagedCollectorsResponse
@@ -12185,7 +12296,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
+   * Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
    * 
    * @remarks
    * Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
@@ -12239,7 +12350,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
+   * Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
    * 
    * @remarks
    * Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
@@ -12436,7 +12547,7 @@ export default class Client extends OpenApi {
    * Previews a data pipeline.
    * 
    * @remarks
-   * Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.
+   * Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.
    * 
    * @param request - PreviewDataPipelineRequest
    * @param headers - map
@@ -12504,7 +12615,7 @@ export default class Client extends OpenApi {
    * Previews a data pipeline.
    * 
    * @remarks
-   * Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.
+   * Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.
    * 
    * @param request - PreviewDataPipelineRequest
    * @returns PreviewDataPipelineResponse
@@ -12716,7 +12827,7 @@ export default class Client extends OpenApi {
    * Queries evidence for an entity profile.
    * 
    * @remarks
-   * Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+   * Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.
    * 
    * @param request - QueryEntityPortraitRequest
    * @param headers - map
@@ -12772,7 +12883,7 @@ export default class Client extends OpenApi {
    * Queries evidence for an entity profile.
    * 
    * @remarks
-   * Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+   * Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.
    * 
    * @param request - QueryEntityPortraitRequest
    * @returns QueryEntityPortraitResponse
@@ -12784,10 +12895,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs inference based on an entity profile.
+   * Performs inference based on an entity portrait.
    * 
    * @remarks
-   * Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+   * Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.
    * 
    * @param request - ReflectEntityPortraitRequest
    * @param headers - map
@@ -12832,10 +12943,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs inference based on an entity profile.
+   * Performs inference based on an entity portrait.
    * 
    * @remarks
-   * Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+   * Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.
    * 
    * @param request - ReflectEntityPortraitRequest
    * @returns ReflectEntityPortraitResponse
@@ -14168,7 +14279,7 @@ export default class Client extends OpenApi {
    * Updates a data pipeline.
    * 
    * @remarks
-   * Updates the specified data pipeline with the full candidate configuration.
+   * Modifies the specified data pipeline by using a full candidate configuration.
    * 
    * @param request - UpdateDataPipelineRequest
    * @param headers - map
@@ -14228,7 +14339,7 @@ export default class Client extends OpenApi {
    * Updates a data pipeline.
    * 
    * @remarks
-   * Updates the specified data pipeline with the full candidate configuration.
+   * Modifies the specified data pipeline by using a full candidate configuration.
    * 
    * @param request - UpdateDataPipelineRequest
    * @returns UpdateDataPipelineResponse
@@ -14540,10 +14651,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+   * Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
    * 
    * @remarks
-   * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+   * Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
    * 
    * @param request - UpdateManagedCollectorRequest
    * @param headers - map
@@ -14608,10 +14719,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+   * Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
    * 
    * @remarks
-   * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+   * Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
    * 
    * @param request - UpdateManagedCollectorRequest
    * @returns UpdateManagedCollectorResponse
@@ -15380,7 +15491,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adjusts the execution order of event processing flows.
+   * Modifies the execution order of an event processing flow.
    * 
    * @param request - UpdateTransformerSortIdRequest
    * @param headers - map
@@ -15417,7 +15528,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adjusts the execution order of event processing flows.
+   * Modifies the execution order of an event processing flow.
    * 
    * @param request - UpdateTransformerSortIdRequest
    * @returns UpdateTransformerSortIdResponse
@@ -15643,10 +15754,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Writes entity profile materials.
+   * Writes materials to an entity profile.
    * 
    * @remarks
-   * Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+   * Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.
    * 
    * @param request - WriteEntityPortraitRequest
    * @param headers - map
@@ -15707,10 +15818,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Writes entity profile materials.
+   * Writes materials to an entity profile.
    * 
    * @remarks
-   * Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+   * Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.
    * 
    * @param request - WriteEntityPortraitRequest
    * @returns WriteEntityPortraitResponse

@@ -13,7 +13,7 @@ export class ListAlertMetricGroupsRequest extends $dara.Model {
   alertMetricGroupId?: string;
   /**
    * @remarks
-   * Filters alert metric groups by the prefix of the group ID. If a non-empty value is specified, only groups whose IDs start with this value are returned.
+   * Filters the results by the prefix of the alert metric group ID. If a non-empty value is specified, only groups whose IDs start with this value are returned.
    * 
    * @example
    * group-
@@ -37,7 +37,7 @@ export class ListAlertMetricGroupsRequest extends $dara.Model {
   includeDetails?: boolean;
   /**
    * @remarks
-   * Specifies the display language for the alert metric group content. If `en` is specified, the English version of the group content is queried. The value `en` is case-insensitive.
+   * Specifies the display language for the alert metric group content. If you specify `en`, the English version of the group content is queried. The value `en` is case-insensitive.
    * 
    * @example
    * en

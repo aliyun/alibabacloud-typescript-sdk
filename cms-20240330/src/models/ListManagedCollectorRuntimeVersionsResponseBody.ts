@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListManagedCollectorRuntimeVersionsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The open-source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.
+   * The open-source version number of the Collector. The available values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.
    * 
    * @example
    * 0.165.0
@@ -21,7 +21,7 @@ export class ListManagedCollectorRuntimeVersionsResponseBodyItems extends $dara.
   components?: string[];
   /**
    * @remarks
-   * The initial native YAML example for this version. Before creating an instance, adjust the example based on the actual receiving protocol and data processing requirements, and submit it as configYaml.
+   * The initial native YAML example for this version. Before you create an instance, adjust the example based on the actual receiving protocol and data processing requirements, and submit it as configYaml.
    * 
    * @example
    * receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n
@@ -29,7 +29,7 @@ export class ListManagedCollectorRuntimeVersionsResponseBodyItems extends $dara.
   exampleYaml?: string;
   /**
    * @remarks
-   * Specifies whether the Collector version is recommended in the current region. A value of true indicates that the version is recommended. A value of false indicates other available versions.
+   * Specifies whether the Collector version is recommended in the current region. A value of true indicates that the version is recommended. A value of false indicates that the version is available but not recommended.
    * 
    * @example
    * true
@@ -68,7 +68,7 @@ export class ListManagedCollectorRuntimeVersionsResponseBodyItems extends $dara.
 export class ListManagedCollectorRuntimeVersionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The query results on the current page. To query the next page, use the nextToken value in the response.
+   * The query results on the current page. To query the next page, use the nextToken value returned in the response.
    */
   items?: ListManagedCollectorRuntimeVersionsResponseBodyItems[];
   /**
@@ -81,7 +81,7 @@ export class ListManagedCollectorRuntimeVersionsResponseBody extends $dara.Model
   maxResults?: number;
   /**
    * @remarks
-   * An empty value indicates that no more pages are available.
+   * The pagination token for the next page. An empty value indicates that no more pages are available.
    * 
    * @example
    * MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDowLjE2NS4w
@@ -89,7 +89,7 @@ export class ListManagedCollectorRuntimeVersionsResponseBody extends $dara.Model
   nextToken?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
+   * The unique identifier of the request. You can use this ID to locate the request on the server and troubleshoot issues.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetEntityPortraitStatusResponseBodyDimensions extends $dara.Model {
   /**
    * @remarks
-   * The dimension ID.
+   * The dimension identifier.
    * 
    * @example
    * infrastructure
@@ -13,7 +13,7 @@ export class GetEntityPortraitStatusResponseBodyDimensions extends $dara.Model {
   dimension?: string;
   /**
    * @remarks
-   * Indicates whether the portrait is stale.
+   * Specifies whether the portrait is stale.
    * 
    * @example
    * false
@@ -21,7 +21,7 @@ export class GetEntityPortraitStatusResponseBodyDimensions extends $dara.Model {
   isStale?: boolean;
   /**
    * @remarks
-   * The last refresh failure time. This value is null if there are no failure records.
+   * The time of the last refresh failure. The value is null if there are no failure records.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -32,7 +32,7 @@ export class GetEntityPortraitStatusResponseBodyDimensions extends $dara.Model {
   lastRefreshFailedAt?: string;
   /**
    * @remarks
-   * The last refresh time. This value is null if the portrait has not been refreshed.
+   * The time of the last refresh. The value is null if the portrait has not been refreshed.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -87,7 +87,7 @@ export class GetEntityPortraitStatusResponseBody extends $dara.Model {
   failedOperations?: number;
   /**
    * @remarks
-   * Indicates whether a refresh failure alert exists.
+   * Specifies whether a refresh failure alert exists.
    * 
    * @example
    * false
@@ -95,7 +95,7 @@ export class GetEntityPortraitStatusResponseBody extends $dara.Model {
   hasRefreshAlert?: boolean;
   /**
    * @remarks
-   * Indicates whether the portrait template is ready.
+   * Specifies whether the portrait template is ready.
    * 
    * @example
    * true

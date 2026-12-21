@@ -441,7 +441,7 @@ export class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigSelector 
 export class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.
    * 
    * @example
    * target-license-key
@@ -457,7 +457,7 @@ export class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget ex
   regionId?: string;
   /**
    * @remarks
-   * The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+   * The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.
    * 
    * @example
    * 1234567890123456
@@ -1160,7 +1160,7 @@ export class GetDataPipelineResponseBodyPipelineProcessorsConfigSelector extends
 export class GetDataPipelineResponseBodyPipelineProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.
    * 
    * @example
    * target-license-key
@@ -1176,7 +1176,7 @@ export class GetDataPipelineResponseBodyPipelineProcessorsConfigTarget extends $
   regionId?: string;
   /**
    * @remarks
-   * The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+   * The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.
    * 
    * @example
    * 1234567890123456
@@ -1261,7 +1261,7 @@ export class GetDataPipelineResponseBodyPipelineProcessorsConfig extends $dara.M
   rules?: GetDataPipelineResponseBodyPipelineProcessorsConfigRules[];
   /**
    * @remarks
-   * The effective scope of the pipeline processing.
+   * The effective scope of pipeline processing.
    */
   scope?: GetDataPipelineResponseBodyPipelineProcessorsConfigScope;
   /**
@@ -1603,7 +1603,7 @@ export class GetDataPipelineResponseBodyPipelineSource extends $dara.Model {
 export class GetDataPipelineResponseBodyPipeline extends $dara.Model {
   /**
    * @remarks
-   * The creation time in ISO 8601 format in UTC, for example, 2026-08-10T05:00:00Z.
+   * The creation time in UTC format compliant with ISO 8601, such as 2026-08-10T05:00:00Z.
    * 
    * This parameter is required.
    * 
@@ -1667,7 +1667,7 @@ export class GetDataPipelineResponseBodyPipeline extends $dara.Model {
   signalType?: string;
   /**
    * @remarks
-   * The output destinations.
+   * The output destination.
    * 
    * This parameter is required.
    */
@@ -1699,7 +1699,7 @@ export class GetDataPipelineResponseBodyPipeline extends $dara.Model {
   statusMessage?: string;
   /**
    * @remarks
-   * The update time in ISO 8601 format in UTC, for example, 2026-08-10T05:10:00Z.
+   * The update time in UTC format compliant with ISO 8601, such as 2026-08-10T05:10:00Z.
    * 
    * This parameter is required.
    * 

@@ -93,7 +93,7 @@ export class GetEntityPortraitGraphResponseBodyNodes extends $dara.Model {
   context?: string;
   /**
    * @remarks
-   * The time when the fact was written. This value is null if the write time is not available.
+   * The time when the fact was written in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ). This value is null if the write time is not available.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -112,7 +112,7 @@ export class GetEntityPortraitGraphResponseBodyNodes extends $dara.Model {
   entities?: string;
   /**
    * @remarks
-   * The event date of the fact. This value is null if the event date is not available.
+   * The event date of the fact in the YYYY-MM-DD HH:mm format. This value is null if the event date is not available.
    * 
    * @example
    * 2026-12-01 06:00
@@ -150,7 +150,7 @@ export class GetEntityPortraitGraphResponseBodyNodes extends $dara.Model {
   label?: string;
   /**
    * @remarks
-   * The time when the fact was mentioned. This value is null if the mentioned time is not available.
+   * The time when the fact was mentioned. This value is null if the mention time is not available.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -254,7 +254,7 @@ export class GetEntityPortraitGraphResponseBody extends $dara.Model {
   edges?: GetEntityPortraitGraphResponseBodyEdges[];
   /**
    * @remarks
-   * The maximum number of nodes actually returned in the current request.
+   * The actual maximum number of nodes returned in the current request.
    * 
    * @example
    * 1000
@@ -265,7 +265,7 @@ export class GetEntityPortraitGraphResponseBody extends $dara.Model {
    * The fact nodes.
    * 
    * @example
-   * [{"id":"mem_01","label":"world","text":"节点池使用按量付费弹性节点。","factType":"world","context":"节点池使用按量付费弹性节点。","entities":"nodepool","tags":["infrastructure"],"occurredStart":"2026-12-01T06:00:00Z","mentionedAt":"2026-12-01T06:00:00Z"}]
+   * [{"id":"mem_01","label":"world","text":"The node pool uses pay-as-you-go elastic nodes.","factType":"world","context":"The node pool uses pay-as-you-go elastic nodes.","entities":"nodepool","tags":["infrastructure"],"occurredStart":"2026-12-01T06:00:00Z","mentionedAt":"2026-12-01T06:00:00Z"}]
    */
   nodes?: GetEntityPortraitGraphResponseBodyNodes[];
   /**

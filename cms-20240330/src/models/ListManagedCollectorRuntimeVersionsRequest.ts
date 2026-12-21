@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListManagedCollectorRuntimeVersionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of versions to return on the current page. Default value: 20. If the value is 0, the default value is used. If the value is greater than 100, a maximum of 100 versions are returned.
+   * The maximum number of versions to return on the current page. Default value: 20. If you set this parameter to 0, the default value is used. If you set this parameter to a value greater than 100, a maximum of 100 versions are returned.
    * 
    * @example
    * 20

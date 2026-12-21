@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetEntityPortraitResponseBodySectionsSourceDocuments extends $dara.Model {
   /**
    * @remarks
-   * The original architecture text at the time of writing.
+   * The original text of the architecture document at the time of writing.
    * 
    * @example
    * The node pool uses pay-as-you-go elastic nodes
@@ -21,7 +21,7 @@ export class GetEntityPortraitResponseBodySectionsSourceDocuments extends $dara.
   docSlug?: string;
   /**
    * @remarks
-   * The source of the architecture document. This is null if no source is provided.
+   * The source of the architecture document. If no source is provided, this parameter is null.
    * 
    * @example
    * gitops
@@ -32,7 +32,7 @@ export class GetEntityPortraitResponseBodySectionsSourceDocuments extends $dara.
   source?: string;
   /**
    * @remarks
-   * The title of the architecture document. This is null if no title is provided.
+   * The title of the architecture document. If no title is provided, this parameter is null.
    * 
    * @example
    * Production cluster VPC planning
@@ -71,7 +71,7 @@ export class GetEntityPortraitResponseBodySectionsSourceDocuments extends $dara.
 export class GetEntityPortraitResponseBodySections extends $dara.Model {
   /**
    * @remarks
-   * The profile content, which is the same text as the context.
+   * The main profile text, which is identical to the context.
    * 
    * @example
    * The node pool uses pay-as-you-go elastic nodes
@@ -79,7 +79,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The profile context after extraction and summarization. This is an empty string if the summary has not been generated.
+   * The profile context after summary extraction. If the summary has not been generated, this parameter is an empty string.
    * 
    * @example
    * The node pool uses pay-as-you-go elastic nodes
@@ -87,7 +87,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   context?: string;
   /**
    * @remarks
-   * The dimension identifier.
+   * The dimension ID.
    * 
    * @example
    * infrastructure
@@ -95,12 +95,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   dimension?: string;
   /**
    * @remarks
-   * The extraction progress. Valid values:
-   * - none: No original architecture text is available.
-   * - pending: The original text is saved, but fact extraction is not complete.
-   * - extracting: Facts are extracted, but the summary is not up to date.
-   * - ready: The summary is up to date.
-   * - failed: The most recent summary refresh failed.
+   * The extraction progress. Valid values: none (no architecture source text is available), pending (the source text is saved but fact extraction is incomplete), extracting (facts are extracted but the summary is not up to date), ready (the summary is up to date), and failed (the most recent summary refresh failed).
    * 
    * @example
    * ready
@@ -108,7 +103,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   extractionStatus?: string;
   /**
    * @remarks
-   * The fact types read for this dimension.
+   * The types of facts read for this dimension.
    * 
    * @example
    * ["observation"]
@@ -116,7 +111,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   factTypes?: string[];
   /**
    * @remarks
-   * Specifies whether the profile is stale.
+   * Indicates whether the profile is stale.
    * 
    * @example
    * false
@@ -124,7 +119,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   isStale?: boolean;
   /**
    * @remarks
-   * The memory watermark read by the profile. This is null if the profile has not been refreshed.
+   * The memory watermark read by the profile. If the profile has not been refreshed, this parameter is null.
    * 
    * @example
    * 2026-12-01T11:51:00Z
@@ -135,7 +130,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   lastMemorySeenAt?: string;
   /**
    * @remarks
-   * The time of the last refresh. This is null if the profile has not been refreshed.
+   * The time of the most recent refresh. If the profile has not been refreshed, this parameter is null.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -154,7 +149,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether the profile refresh is paused.
+   * Indicates whether the profile refresh is paused.
    * 
    * @example
    * false
@@ -162,7 +157,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   refreshPaused?: boolean;
   /**
    * @remarks
-   * The original architecture documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.
+   * The architecture source documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.
    * 
    * @example
    * [{"docSlug":"vpc-plan","title":"生产集群 VPC 规划","source":"gitops","content":"节点池使用按量付费弹性节点。"}]
@@ -170,7 +165,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   sourceDocuments?: GetEntityPortraitResponseBodySectionsSourceDocuments[];
   /**
    * @remarks
-   * The structured output. This is null if no structured results are available.
+   * The structured output. If no structured result is available, this parameter is null.
    * 
    * @example
    * {"nodePool":"spot"}
@@ -260,7 +255,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
 export class GetEntityPortraitResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The entity identifier.
+   * The entity ID.
    * 
    * @example
    * c1a2b3c4d5e6f7890
@@ -276,7 +271,7 @@ export class GetEntityPortraitResponseBody extends $dara.Model {
   entityType?: string;
   /**
    * @remarks
-   * The profile sections returned by cognitive dimension. Each section includes the original architecture text, extraction progress, and summary context. The original inspection text is not included here and can be obtained by querying evidence or reasoning.
+   * The profile sections grouped by cognitive dimension. Each section includes the architecture source text, extraction progress, and summary context. Inspection source text is not included here and can be obtained by querying evidence or reasoning.
    * 
    * @example
    * [{"dimension":"infrastructure","name":"基础设施与运行底座","content":"节点池使用按量付费弹性节点。","context":"节点池使用按量付费弹性节点。","sourceDocuments":[{"docSlug":"vpc-plan","title":"生产集群 VPC 规划","source":"gitops","content":"节点池使用按量付费弹性节点。"}],"extractionStatus":"ready","structuredOutput":{"nodePool":"spot"},"isStale":false,"refreshPaused":false,"lastRefreshedAt":"2026-12-01T06:00:00Z","unconsolidatedUpdates":[]}]

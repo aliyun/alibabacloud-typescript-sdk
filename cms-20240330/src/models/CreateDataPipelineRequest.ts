@@ -85,7 +85,7 @@ export class CreateDataPipelineRequestOutputsProcessorsConfigProjections extends
 export class CreateDataPipelineRequestOutputsProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the prefix to retain.
+   * The length of the retained prefix.
    * 
    * @example
    * 2
@@ -93,7 +93,7 @@ export class CreateDataPipelineRequestOutputsProcessorsConfigRules extends $dara
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the suffix to retain.
+   * The length of the retained suffix.
    * 
    * @example
    * 2
@@ -441,7 +441,7 @@ export class CreateDataPipelineRequestOutputsProcessorsConfigSelector extends $d
 export class CreateDataPipelineRequestOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
    * 
    * @example
    * target-license-key
@@ -457,7 +457,7 @@ export class CreateDataPipelineRequestOutputsProcessorsConfigTarget extends $dar
   regionId?: string;
   /**
    * @remarks
-   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
    * 
    * @example
    * 1234567890123456
@@ -684,7 +684,7 @@ export class CreateDataPipelineRequestOutputsProcessors extends $dara.Model {
 export class CreateDataPipelineRequestOutputs extends $dara.Model {
   /**
    * @remarks
-   * The name of the output.
+   * The output name.
    * 
    * @example
    * checkout_route
@@ -804,7 +804,7 @@ export class CreateDataPipelineRequestProcessorsConfigProjections extends $dara.
 export class CreateDataPipelineRequestProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the prefix to retain.
+   * The length of the retained prefix.
    * 
    * @example
    * 2
@@ -812,7 +812,7 @@ export class CreateDataPipelineRequestProcessorsConfigRules extends $dara.Model 
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the suffix to retain.
+   * The length of the retained suffix.
    * 
    * @example
    * 2
@@ -1160,7 +1160,7 @@ export class CreateDataPipelineRequestProcessorsConfigSelector extends $dara.Mod
 export class CreateDataPipelineRequestProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
    * 
    * @example
    * target-license-key
@@ -1176,7 +1176,7 @@ export class CreateDataPipelineRequestProcessorsConfigTarget extends $dara.Model
   regionId?: string;
   /**
    * @remarks
-   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
    * 
    * @example
    * 1234567890123456

@@ -10,7 +10,7 @@ export class ListArtifactsResponseBodyArtifacts extends $dara.Model {
   isDirectory?: boolean;
   /**
    * @remarks
-   * The last modification time of the current artifact entry.
+   * The last modified time of the current artifact entry.
    * 
    * @example
    * 2026-04-30T16:03:54Z
@@ -67,7 +67,7 @@ export class ListArtifactsResponseBody extends $dara.Model {
   artifacts?: ListArtifactsResponseBodyArtifacts[];
   /**
    * @remarks
-   * The maximum number of results used in this paging query.
+   * The maximum number of results used in this paged query.
    * 
    * @example
    * 10

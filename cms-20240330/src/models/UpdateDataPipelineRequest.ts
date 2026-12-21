@@ -230,7 +230,7 @@ export class UpdateDataPipelineRequestOutputsProcessorsConfigScopeConditions ext
   field?: UpdateDataPipelineRequestOutputsProcessorsConfigScopeConditionsField;
   /**
    * @remarks
-   * The match type.
+   * The matching method.
    * 
    * @example
    * EXACT
@@ -275,7 +275,7 @@ export class UpdateDataPipelineRequestOutputsProcessorsConfigScopeConditions ext
 export class UpdateDataPipelineRequestOutputsProcessorsConfigScopeMetricName extends $dara.Model {
   /**
    * @remarks
-   * The match type.
+   * The matching method.
    * 
    * @example
    * EXACT
@@ -318,7 +318,7 @@ export class UpdateDataPipelineRequestOutputsProcessorsConfigScopeMetricName ext
 export class UpdateDataPipelineRequestOutputsProcessorsConfigScopeServiceName extends $dara.Model {
   /**
    * @remarks
-   * The match type.
+   * The matching method.
    * 
    * @example
    * GLOB
@@ -363,7 +363,7 @@ export class UpdateDataPipelineRequestOutputsProcessorsConfigScope extends $dara
   conditions?: UpdateDataPipelineRequestOutputsProcessorsConfigScopeConditions[];
   /**
    * @remarks
-   * The scope of the metric name.
+   * The scope of metric names.
    */
   metricName?: UpdateDataPipelineRequestOutputsProcessorsConfigScopeMetricName;
   /**
@@ -441,7 +441,7 @@ export class UpdateDataPipelineRequestOutputsProcessorsConfigSelector extends $d
 export class UpdateDataPipelineRequestOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
    * 
    * @example
    * target-license-key
@@ -449,7 +449,7 @@ export class UpdateDataPipelineRequestOutputsProcessorsConfigTarget extends $dar
   licenseKey?: string;
   /**
    * @remarks
-   * The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
    * 
    * @example
    * cn-beijing
@@ -457,7 +457,7 @@ export class UpdateDataPipelineRequestOutputsProcessorsConfigTarget extends $dar
   regionId?: string;
   /**
    * @remarks
-   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.
    * 
    * @example
    * 1234567890123456
@@ -542,7 +542,7 @@ export class UpdateDataPipelineRequestOutputsProcessorsConfig extends $dara.Mode
   rules?: UpdateDataPipelineRequestOutputsProcessorsConfigRules[];
   /**
    * @remarks
-   * The scope of pipeline processing.
+   * The effective scope of pipeline processing.
    */
   scope?: UpdateDataPipelineRequestOutputsProcessorsConfigScope;
   /**
@@ -949,7 +949,7 @@ export class UpdateDataPipelineRequestProcessorsConfigScopeConditions extends $d
   field?: UpdateDataPipelineRequestProcessorsConfigScopeConditionsField;
   /**
    * @remarks
-   * The match type.
+   * The matching method.
    * 
    * @example
    * GLOB
@@ -994,7 +994,7 @@ export class UpdateDataPipelineRequestProcessorsConfigScopeConditions extends $d
 export class UpdateDataPipelineRequestProcessorsConfigScopeMetricName extends $dara.Model {
   /**
    * @remarks
-   * The match type.
+   * The matching method.
    * 
    * @example
    * EXACT
@@ -1037,7 +1037,7 @@ export class UpdateDataPipelineRequestProcessorsConfigScopeMetricName extends $d
 export class UpdateDataPipelineRequestProcessorsConfigScopeServiceName extends $dara.Model {
   /**
    * @remarks
-   * The match type.
+   * The matching method.
    * 
    * @example
    * EXACT
@@ -1082,7 +1082,7 @@ export class UpdateDataPipelineRequestProcessorsConfigScope extends $dara.Model 
   conditions?: UpdateDataPipelineRequestProcessorsConfigScopeConditions[];
   /**
    * @remarks
-   * The scope of the metric name.
+   * The scope of metric names.
    */
   metricName?: UpdateDataPipelineRequestProcessorsConfigScopeMetricName;
   /**
@@ -1160,7 +1160,7 @@ export class UpdateDataPipelineRequestProcessorsConfigSelector extends $dara.Mod
 export class UpdateDataPipelineRequestProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
    * 
    * @example
    * target-license-key
@@ -1168,7 +1168,7 @@ export class UpdateDataPipelineRequestProcessorsConfigTarget extends $dara.Model
   licenseKey?: string;
   /**
    * @remarks
-   * The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
    * 
    * @example
    * cn-beijing
@@ -1176,7 +1176,7 @@ export class UpdateDataPipelineRequestProcessorsConfigTarget extends $dara.Model
   regionId?: string;
   /**
    * @remarks
-   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.
    * 
    * @example
    * 1234567890123456
@@ -1521,7 +1521,7 @@ export class UpdateDataPipelineRequestSourceConfig extends $dara.Model {
   runMode?: string;
   /**
    * @remarks
-   * The read start point.
+   * The start position.
    * 
    * @example
    * latest
@@ -1637,7 +1637,7 @@ export class UpdateDataPipelineRequest extends $dara.Model {
   processors?: UpdateDataPipelineRequestProcessors[];
   /**
    * @remarks
-   * The output destination.
+   * The output destinations.
    */
   sinks?: UpdateDataPipelineRequestSinks[];
   /**

@@ -132,9 +132,9 @@ export class ListAlertMetricsResponseBodyData extends $dara.Model {
   exprTemplate?: ListAlertMetricsResponseBodyDataExprTemplate;
   /**
    * @remarks
-   * The extended properties related to business scenarios:
-   * - previewPromContent: Used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.
-   * - previewPromLabel: Used to generate label filter options in the preview chart.
+   * Contains extended properties related to business scenarios:
+   * - previewPromContent: used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.
+   * - previewPromLabel: used to generate label filter options in the preview chart.
    * 
    * @example
    * {"previewPromLabel":"[]","previewPromContent":"{\"previewPromQL\":\"100 - avg by(instance, ecs_instance_id, ecs_instance_name, ecs_vpc_id, ecs_zone_id, region_id) (rate(node_cpu_seconds_total{mode=\\\"idle\\\"}[2m])) * 100 \",\"unit\":\"%\",\"lines\":[]}"}
@@ -155,8 +155,7 @@ export class ListAlertMetricsResponseBodyData extends $dara.Model {
   group?: string;
   /**
    * @remarks
-   * The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level.
-   * - If a parameter value references other parameters, the referenced parameters must be defined first.
+   * The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.
    */
   params?: AlertRuleAlertMetricParamDef[];
   /**
@@ -248,7 +247,7 @@ export class ListAlertMetricsResponseBody extends $dara.Model {
   data?: ListAlertMetricsResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of results to return.
+   * The maximum number of results returned.
    * 
    * @example
    * 30

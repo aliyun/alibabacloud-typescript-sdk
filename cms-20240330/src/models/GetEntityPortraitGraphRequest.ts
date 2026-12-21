@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetEntityPortraitGraphRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters facts by a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
+   * Filters facts within a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
    * 
    * @example
    * infrastructure
@@ -29,7 +29,7 @@ export class GetEntityPortraitGraphRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The text used to filter facts.
+   * Filters facts by text.
    * 
    * @example
    * Node pool

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries extends $dara.Model {
   /**
    * @remarks
-   * The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
+   * The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
    * 
    * @example
    * acs.ecs.instance
@@ -13,7 +13,7 @@ export class ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries extends
   entityType?: string;
   /**
    * @remarks
-   * The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.
+   * The SPL query for this entity type. Filter conditions are retained in this statement.
    * 
    * @example
    * .entity with(type=\"acs.ecs.instance\")
@@ -211,7 +211,7 @@ export class ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus extend
   interURL?: string;
   /**
    * @remarks
-   * The internal network access endpoint of the storage instance.
+   * The internal access endpoint of the storage instance.
    * 
    * @example
    * https://cn-hangzhou-intranet.arms.aliyuncs.com
@@ -227,7 +227,7 @@ export class ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus extend
   name?: string;
   /**
    * @remarks
-   * The actual project to which data is written.
+   * The project to which data is actually written.
    * 
    * @example
    * cms-project
@@ -404,7 +404,7 @@ export class ListWorkspaceAddonReleasesResponseBodyReleases extends $dara.Model 
   envType?: string;
   /**
    * @remarks
-   * The ID of the integration policy used to install this release.
+   * The ID of the access policy used to install this release.
    * 
    * @example
    * env-0123456789abcdef
@@ -436,7 +436,7 @@ export class ListWorkspaceAddonReleasesResponseBodyReleases extends $dara.Model 
   releaseName?: string;
   /**
    * @remarks
-   * The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.
+   * The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.
    * 
    * @example
    * Ready

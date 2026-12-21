@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSubscriptionAndNotifyStrategiesRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries to return per page. If you do not specify this parameter or specify a value less than or equal to 0, the default value 20 is used. If you specify a value greater than 100, the value 100 is used.
+   * The maximum number of entries to return per page. If you do not specify this parameter or specify a value less than or equal to 0, the default value 20 is used. If you specify a value greater than 100, the value is processed as 100.
    * 
    * @example
    * 20
@@ -13,7 +13,7 @@ export class ListSubscriptionAndNotifyStrategiesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The search keyword for the subscription and notification policy name. Fuzzy matching is supported.
+   * The search keyword for the subscription and notification policy name. Fuzzy match is supported.
    * 
    * @example
    * Core
@@ -21,7 +21,7 @@ export class ListSubscriptionAndNotifyStrategiesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The pagination token. This parameter is optional when you query the first page. To query the next page, pass the `nextToken` value returned in the previous response.
+   * The pagination token. You can leave this parameter empty when you query the first page. To query the next page, pass the nextToken value returned in the previous response.
    * 
    * @example
    * eyJwIjoyLCJzIjoyMH0
@@ -29,7 +29,7 @@ export class ListSubscriptionAndNotifyStrategiesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The field used to sort the results. `createTime` sorts the results by creation time, and `updateTime` sorts the results by update time. If this parameter is not specified, the results are sorted by creation time.
+   * The field used for sorting. createTime sorts by creation time, and updateTime sorts by update time. If you do not specify this parameter, the entries are sorted by creation time.
    * 
    * @example
    * updateTime
@@ -37,7 +37,7 @@ export class ListSubscriptionAndNotifyStrategiesRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The sort order. `asc` indicates ascending order, and `desc` indicates descending order. If this parameter is not specified, the results are sorted in descending order.
+   * The sort order. asc indicates ascending order, and desc indicates descending order. If you do not specify this parameter, the entries are sorted in descending order.
    * 
    * @example
    * asc
@@ -45,7 +45,7 @@ export class ListSubscriptionAndNotifyStrategiesRequest extends $dara.Model {
   orderDesc?: string;
   /**
    * @remarks
-   * The identifier of the workspace.
+   * The ID of the workspace to query.
    * 
    * This parameter is required.
    * 

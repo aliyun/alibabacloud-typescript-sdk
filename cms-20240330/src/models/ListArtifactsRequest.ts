@@ -23,7 +23,7 @@ export class ListArtifactsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token used to query the next page. Use the nextToken value from the previous response.
+   * The token used to query the next page. Use the `nextToken` value from the previous response.
    * 
    * @example
    * agents/1234567890123456/de-report-demo/home/starops/missions/mission-report-demo/artifacts/summary.md

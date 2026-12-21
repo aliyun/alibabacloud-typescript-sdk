@@ -85,7 +85,7 @@ export class PreviewDataPipelineRequestOutputsProcessorsConfigProjections extend
 export class PreviewDataPipelineRequestOutputsProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the retained prefix.
+   * The length of the prefix to retain.
    * 
    * @example
    * 2
@@ -93,7 +93,7 @@ export class PreviewDataPipelineRequestOutputsProcessorsConfigRules extends $dar
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the retained suffix.
+   * The length of the suffix to retain.
    * 
    * @example
    * 2
@@ -122,7 +122,7 @@ export class PreviewDataPipelineRequestOutputsProcessorsConfigRules extends $dar
   mode?: string;
   /**
    * @remarks
-   * The built-in sensitive types.
+   * The built-in sensitive data types.
    */
   types?: string[];
   static names(): { [key: string]: string } {
@@ -441,7 +441,7 @@ export class PreviewDataPipelineRequestOutputsProcessorsConfigSelector extends $
 export class PreviewDataPipelineRequestOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
    * 
    * @example
    * target-license-key
@@ -804,7 +804,7 @@ export class PreviewDataPipelineRequestProcessorsConfigProjections extends $dara
 export class PreviewDataPipelineRequestProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the retained prefix.
+   * The length of the prefix to retain.
    * 
    * @example
    * 2
@@ -812,7 +812,7 @@ export class PreviewDataPipelineRequestProcessorsConfigRules extends $dara.Model
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the retained suffix.
+   * The length of the suffix to retain.
    * 
    * @example
    * 2
@@ -841,7 +841,7 @@ export class PreviewDataPipelineRequestProcessorsConfigRules extends $dara.Model
   mode?: string;
   /**
    * @remarks
-   * The built-in sensitive types.
+   * The built-in sensitive data types.
    */
   types?: string[];
   static names(): { [key: string]: string } {
@@ -1160,7 +1160,7 @@ export class PreviewDataPipelineRequestProcessorsConfigSelector extends $dara.Mo
 export class PreviewDataPipelineRequestProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
    * 
    * @example
    * target-license-key

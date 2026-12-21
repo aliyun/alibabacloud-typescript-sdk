@@ -122,7 +122,7 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigRules 
   mode?: string;
   /**
    * @remarks
-   * The built-in sensitive data types.
+   * The built-in sensitive types.
    */
   types?: string[];
   static names(): { [key: string]: string } {
@@ -441,7 +441,7 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigSelect
 export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * The LicenseKey of the target workspace. Specify this parameter together with userId. If omitted, the system configures the credentials for the same account.
    * 
    * @example
    * target-license-key
@@ -449,7 +449,7 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget
   licenseKey?: string;
   /**
    * @remarks
-   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+   * The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
    * 
    * @example
    * cn-beijing
@@ -457,7 +457,7 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget
   regionId?: string;
   /**
    * @remarks
-   * The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+   * The UID of the target account. Specify this parameter and licenseKey when exporting data across accounts. Omit this parameter when exporting data within the same account.
    * 
    * @example
    * 1234567890123456
@@ -542,7 +542,7 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig exten
   rules?: ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigRules[];
   /**
    * @remarks
-   * The effective scope of pipeline processing.
+   * The effective scope of the pipeline processing.
    */
   scope?: ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigScope;
   /**
@@ -634,7 +634,7 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig exten
 export class ListDataPipelinesResponseBodyPipelinesOutputsProcessors extends $dara.Model {
   /**
    * @remarks
-   * The configuration of the processor.
+   * The processor configuration.
    */
   config?: ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig;
   /**
@@ -841,7 +841,7 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfigRules extends
   mode?: string;
   /**
    * @remarks
-   * The built-in sensitive data types.
+   * The built-in sensitive types.
    */
   types?: string[];
   static names(): { [key: string]: string } {
@@ -1160,7 +1160,7 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfigSelector exte
 export class ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
-   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * The LicenseKey of the target workspace. Specify this parameter together with userId. If omitted, the system configures the credentials for the same account.
    * 
    * @example
    * target-license-key
@@ -1168,7 +1168,7 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget extend
   licenseKey?: string;
   /**
    * @remarks
-   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+   * The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
    * 
    * @example
    * cn-beijing
@@ -1176,7 +1176,7 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget extend
   regionId?: string;
   /**
    * @remarks
-   * The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+   * The UID of the target account. Specify this parameter and licenseKey when exporting data across accounts. Omit this parameter when exporting data within the same account.
    * 
    * @example
    * 1234567890123456
@@ -1353,7 +1353,7 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfig extends $dar
 export class ListDataPipelinesResponseBodyPipelinesProcessors extends $dara.Model {
   /**
    * @remarks
-   * The configuration of the processor.
+   * The processor configuration.
    */
   config?: ListDataPipelinesResponseBodyPipelinesProcessorsConfig;
   /**
@@ -1521,7 +1521,7 @@ export class ListDataPipelinesResponseBodyPipelinesSourceConfig extends $dara.Mo
   runMode?: string;
   /**
    * @remarks
-   * The start point for reading.
+   * The read start point.
    * 
    * @example
    * latest
@@ -1529,7 +1529,7 @@ export class ListDataPipelinesResponseBodyPipelinesSourceConfig extends $dara.Mo
   startFrom?: string;
   /**
    * @remarks
-   * The time range for backfilling.
+   * The backfill time range.
    */
   timeRange?: ListDataPipelinesResponseBodyPipelinesSourceConfigTimeRange;
   static names(): { [key: string]: string } {
@@ -1603,7 +1603,7 @@ export class ListDataPipelinesResponseBodyPipelinesSource extends $dara.Model {
 export class ListDataPipelinesResponseBodyPipelines extends $dara.Model {
   /**
    * @remarks
-   * The creation time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
+   * The creation time in UTC that follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
    * 
    * This parameter is required.
    * 
@@ -1699,7 +1699,7 @@ export class ListDataPipelinesResponseBodyPipelines extends $dara.Model {
   statusMessage?: string;
   /**
    * @remarks
-   * The update time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
+   * The update time in UTC that follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
    * 
    * This parameter is required.
    * 
@@ -1779,7 +1779,7 @@ export class ListDataPipelinesResponseBodyPipelines extends $dara.Model {
 export class ListDataPipelinesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results per page.
+   * The maximum number of items per page.
    * 
    * @example
    * 20
@@ -1787,7 +1787,7 @@ export class ListDataPipelinesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The next page token.
+   * The token for the next page.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ==

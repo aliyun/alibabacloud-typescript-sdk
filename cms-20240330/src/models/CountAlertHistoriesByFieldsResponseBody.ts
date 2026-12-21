@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CountAlertHistoriesByFieldsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The aggregation data. The key is the name of the field used for grouping.
+   * The key is the name of the field used for grouping.
    * 
    * @example
    * {"workspace":{"test2":15}}

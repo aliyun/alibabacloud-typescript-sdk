@@ -7,7 +7,7 @@ import { AlertRuleAlertMetricParamDef } from "./AlertRuleAlertMetricParamDef";
 export class ListAlertMetricGroupsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the alert metric group. You can use a period (.) as a separator to distinguish the hierarchical structure.
+   * The unique ID of the alert metric group. You can use a period (.) as a separator to distinguish the structure.
    * 
    * @example
    * group-ecs
@@ -42,7 +42,7 @@ export class ListAlertMetricGroupsResponseBodyData extends $dara.Model {
    * The Chinese display name.
    * 
    * @example
-   * ECS instance monitoring
+   * ECS实例监控
    */
   displayNameCn?: string;
   /**
@@ -68,7 +68,7 @@ export class ListAlertMetricGroupsResponseBodyData extends $dara.Model {
   orderIndex?: number;
   /**
    * @remarks
-   * The shared parameters for the group, which are automatically inherited by all metrics. Only read-only text parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.
+   * The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.
    */
   params?: AlertRuleAlertMetricParamDef[];
   static names(): { [key: string]: string } {

@@ -29,7 +29,7 @@ export class ListAlertMetricsRequest extends $dara.Model {
   includeDetails?: boolean;
   /**
    * @remarks
-   * Specifies the language for the alert metric text. If you pass `en` (case-insensitive), English metric data is used. If you omit this parameter or pass other values, the default metric data is used.
+   * Specifies the language for the alert metric text. If you pass `en` (case-insensitive), the English metric data is used. If you omit this parameter or pass other values, the default metric data is used.
    * 
    * @example
    * en

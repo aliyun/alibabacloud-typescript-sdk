@@ -13,7 +13,7 @@ export class GetServiceDictionaryRequest extends $dara.Model {
   metaKeys?: { [key: string]: any };
   /**
    * @remarks
-   * The type of the dictionary to query. Valid values: `exception` (exception), `exceptionType` (exception type), `exceptionMessage` (exception message), `sql` (SQL), and `api` (API).
+   * The type of the dictionary to query. Valid values: `exception` (exception), `exceptionType` (exception type), `exceptionMessage` (exception message), `sql` (SQL statement), and `api` (API operation).
    * 
    * This parameter is required.
    * 

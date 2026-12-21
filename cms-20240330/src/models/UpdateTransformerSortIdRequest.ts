@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateTransformerSortIdRequest extends $dara.Model {
   /**
    * @remarks
-   * The execution sort order.
+   * The execution sort ID.
    * 
    * @example
    * 1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteRumSymbolFilesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of objects that are successfully deleted.
+   * The number of objects that were successfully deleted.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DeleteRumSymbolFilesResponseBody extends $dara.Model {
   deletedObjectCount?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * request-1
@@ -37,7 +37,7 @@ export class DeleteRumSymbolFilesResponseBody extends $dara.Model {
   requestedObjectCount?: number;
   /**
    * @remarks
-   * Indicates whether all deletion operations are successful. Returns true only when all deduplicated objects to be deleted are successfully deleted. If partial deletion fails or an exception occurs, the API directly returns an error.
+   * Indicates whether all delete operations are successful. A value of true is returned only when all deduplicated objects to be deleted are successfully deleted. If a partial deletion fails or an exception occurs, the API directly returns an error.
    * 
    * @example
    * true

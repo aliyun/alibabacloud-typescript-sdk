@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateManagedCollectorResponseBodyValidation extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether this change involves listener adjustments for the private network receiver protocols. Valid values:
-   * - true: Adjustment is required.
-   * - false: Adjustment is not required.
+   * Specifies whether the current change involves listener adjustments for the private network receiving protocols. Valid values:
+   * - true: Required.
+   * - false: Not required.
    * 
    * @example
    * false
@@ -15,9 +15,9 @@ export class UpdateManagedCollectorResponseBodyValidation extends $dara.Model {
   listenersChange?: boolean;
   /**
    * @remarks
-   * Specifies whether this change involves workload replacement. Valid values:
-   * - true: Replacement is required.
-   * - false: Replacement is not required.
+   * Specifies whether the current change involves workload replacement. Valid values:
+   * - true: Required.
+   * - false: Not required.
    * 
    * @example
    * true
@@ -25,7 +25,7 @@ export class UpdateManagedCollectorResponseBodyValidation extends $dara.Model {
   podReplacement?: boolean;
   /**
    * @remarks
-   * Specifies whether the control plane dry run is passed. A value of true indicates that the dry run is passed. The dry run does not start the Collector or replace the configuration compatibility verification after the target open-source version runs.
+   * Specifies whether the current control plane dry run is passed. A value of true indicates that the validation is passed. The dry run does not start the Collector and does not replace the configuration compatibility verification after the target open-source version is running.
    * 
    * @example
    * true
@@ -59,7 +59,7 @@ export class UpdateManagedCollectorResponseBodyValidation extends $dara.Model {
 export class UpdateManagedCollectorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
+   * The managed Collector instance identity. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
    * 
    * @example
    * mc-0123456789abcdef0123456789abcdef
@@ -67,7 +67,7 @@ export class UpdateManagedCollectorResponseBody extends $dara.Model {
   collectorId?: string;
   /**
    * @remarks
-   * The unique ID of the request, which is used to locate server-side requests and troubleshoot issues.
+   * The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -75,7 +75,7 @@ export class UpdateManagedCollectorResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The instance revision number, which indicates the instance change revision accepted by the control plane. Pass the current value obtained from a query to expectedVersion when you update the instance.
+   * The instance revision number, which indicates the instance change revision accepted by the control plane. When updating, pass the current value obtained from the query to expectedVersion.
    * 
    * @example
    * 1
@@ -83,7 +83,7 @@ export class UpdateManagedCollectorResponseBody extends $dara.Model {
   revision?: number;
   /**
    * @remarks
-   * Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
+   * The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. The status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
    * 
    * @example
    * Updating
@@ -91,7 +91,7 @@ export class UpdateManagedCollectorResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The control plane dry run result. This parameter is returned only for dry run requests and does not start the Collector.
+   * The control plane dry run results. This is returned only for dry run requests and does not start the Collector.
    */
   validation?: UpdateManagedCollectorResponseBodyValidation;
   static names(): { [key: string]: string } {

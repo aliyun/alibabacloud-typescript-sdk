@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataPipelinesRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results per page.
+   * The maximum number of items per page.
    * 
    * @example
    * 20
@@ -13,7 +13,7 @@ export class ListDataPipelinesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The next page token.
+   * The token for the next page.
    * 
    * @example
    * eyJvZmZzZXQiOjEwfQ==
