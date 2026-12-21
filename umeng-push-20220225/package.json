@@ -1,6 +1,6 @@
 {
   "name": "@alicloud/umeng-push20220225",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "description": "",
   "main": "dist/client.js",
   "scripts": {
@@ -20,7 +20,8 @@
   },
   "dependencies": {
     "@darabonba/typescript": "^1.0.0",
-    "@alicloud/openapi-core": "^1.0.8"
+    "@alicloud/gateway-pop": "^0.0.8",
+    "@alicloud/openapi-core": "^1.0.11"
   },
   "files": [
     "dist",

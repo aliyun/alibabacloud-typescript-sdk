@@ -16,6 +16,11 @@ export class ChannelProperties extends $dara.Model {
   mainActivity?: string;
   oppoCategory?: string;
   oppoChannelId?: string;
+  /**
+   * @example
+   * {"private_msg_template_id":"oppo_template_id","private_title_parameters":{"city":"北京"},"private_content_parameters":{"cityCode":123,"userName":"Tome"}}
+   */
+  oppoMsgTemplate?: { [key: string]: any };
   oppoNotifyLevel?: string;
   /**
    * @example
@@ -45,6 +50,11 @@ export class ChannelProperties extends $dara.Model {
    */
   vivoTemplateParams?: { [key: string]: any };
   xiaomiChannelId?: string;
+  /**
+   * @example
+   * {"template_id":"abc","template_param":{"name":"lily"}}
+   */
+  xiaomiExtraProperties?: { [key: string]: any };
   static names(): { [key: string]: string } {
     return {
       channelActivity: 'channelActivity',
@@ -56,6 +66,7 @@ export class ChannelProperties extends $dara.Model {
       mainActivity: 'mainActivity',
       oppoCategory: 'oppoCategory',
       oppoChannelId: 'oppoChannelId',
+      oppoMsgTemplate: 'oppoMsgTemplate',
       oppoNotifyLevel: 'oppoNotifyLevel',
       useHuaweiMessage: 'useHuaweiMessage',
       useHuaweiPlainMessage: 'useHuaweiPlainMessage',
@@ -65,6 +76,7 @@ export class ChannelProperties extends $dara.Model {
       vivoTemplateId: 'vivoTemplateId',
       vivoTemplateParams: 'vivoTemplateParams',
       xiaomiChannelId: 'xiaomiChannelId',
+      xiaomiExtraProperties: 'xiaomiExtraProperties',
     };
   }
 
@@ -79,6 +91,7 @@ export class ChannelProperties extends $dara.Model {
       mainActivity: 'string',
       oppoCategory: 'string',
       oppoChannelId: 'string',
+      oppoMsgTemplate: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       oppoNotifyLevel: 'string',
       useHuaweiMessage: 'string',
       useHuaweiPlainMessage: 'string',
@@ -88,12 +101,19 @@ export class ChannelProperties extends $dara.Model {
       vivoTemplateId: 'string',
       vivoTemplateParams: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       xiaomiChannelId: 'string',
+      xiaomiExtraProperties: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
     };
   }
 
   validate() {
+    if(this.oppoMsgTemplate) {
+      $dara.Model.validateMap(this.oppoMsgTemplate);
+    }
     if(this.vivoTemplateParams) {
       $dara.Model.validateMap(this.vivoTemplateParams);
+    }
+    if(this.xiaomiExtraProperties) {
+      $dara.Model.validateMap(this.xiaomiExtraProperties);
     }
     super.validate();
   }
