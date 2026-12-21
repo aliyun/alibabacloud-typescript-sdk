@@ -380,7 +380,7 @@ export class GetImageDetectionTaskResultResponseBodyTamper extends $dara.Model {
    * The metadata AI identifier. This parameter is always returned.
    * 
    * @example
-   * 高风险
+   * high risk
    */
   metadataAiFlag?: string;
   /**
@@ -396,7 +396,7 @@ export class GetImageDetectionTaskResultResponseBodyTamper extends $dara.Model {
    * **Determination result**. This parameter is always returned.
    * 
    * @example
-   * 高风险
+   * high risk
    */
   riskLevel?: string;
   static names(): { [key: string]: string } {

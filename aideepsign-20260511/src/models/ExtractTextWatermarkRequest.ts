@@ -13,7 +13,15 @@ export class ExtractTextWatermarkRequest extends $dara.Model {
   fromStart?: boolean;
   /**
    * @remarks
-   * The Base64-encoded UTF-8 text to be detected. The maximum size is 260 KiB based on the decoded raw UTF-8 byte count.
+   * The optional custom key. The key must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If this parameter is not specified, the server automatically assigns a key based on the tenant. The same key must be used for embedding and extraction to detect the watermark.
+   * 
+   * @example
+   * my-team-key-01
+   */
+  subkey?: string;
+  /**
+   * @remarks
+   * The Base64-encoded UTF-8 text to check. The maximum size is 260 KiB based on the decoded raw UTF-8 byte count.
    * 
    * This parameter is required.
    * 
@@ -24,6 +32,7 @@ export class ExtractTextWatermarkRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       fromStart: 'FromStart',
+      subkey: 'Subkey',
       text: 'Text',
     };
   }
@@ -31,6 +40,7 @@ export class ExtractTextWatermarkRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       fromStart: 'boolean',
+      subkey: 'string',
       text: 'string',
     };
   }

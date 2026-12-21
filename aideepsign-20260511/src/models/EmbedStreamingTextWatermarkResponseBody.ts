@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EmbedStreamingTextWatermarkResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. A value of "OK" is returned if the request is successful.
+   * The business error code. "OK" is returned if the request is successful.
    * 
    * @example
    * OK
@@ -13,7 +13,7 @@ export class EmbedStreamingTextWatermarkResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The cumulative watermarked body text, encoded in Base64. Use this text to completely replace the published text.
+   * The cumulative watermarked body text, encoded in Base64. Use this value to entirely replace the published text.
    * 
    * @example
    * ...

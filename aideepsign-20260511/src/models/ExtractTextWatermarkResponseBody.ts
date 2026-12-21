@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ExtractTextWatermarkResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the request is successful. "OK" is returned if the request is successful.
+   * Indicates whether the request is successful. The value OK is returned if the request is successful.
    * 
    * @example
    * OK

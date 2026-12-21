@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EmbedStreamingTextWatermarkRequest extends $dara.Model {
   /**
    * @remarks
-   * The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and `ReasoningContent` must be non-empty. The total size of all decoded text must not exceed 256 KiB.
+   * The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and ReasoningContent must be non-empty. The total size of all decoded text must be less than or equal to 256 KiB.
    * 
    * @example
    * 5paH5q2j...
@@ -21,7 +21,7 @@ export class EmbedStreamingTextWatermarkRequest extends $dara.Model {
   contentCommittedBytes?: number;
   /**
    * @remarks
-   * Specifies whether the current frame is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.
+   * Specifies whether this is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class EmbedStreamingTextWatermarkRequest extends $dara.Model {
   isFinal?: boolean;
   /**
    * @remarks
-   * The prompt, encoded in Base64. The size must not exceed 64 KiB. The value must be identical to that of the first frame in every subsequent frame.
+   * The prompt, encoded in Base64. The size must be less than or equal to 64 KiB. The value must be identical to the first frame in every subsequent frame.
    * 
    * @example
    * 6K+35L2c...
@@ -37,7 +37,7 @@ export class EmbedStreamingTextWatermarkRequest extends $dara.Model {
   prompt?: string;
   /**
    * @remarks
-   * Specifies whether the reasoning channel was finalized in the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.
+   * The reasoning finalization flag from the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.
    * 
    * @example
    * false
@@ -61,7 +61,15 @@ export class EmbedStreamingTextWatermarkRequest extends $dara.Model {
   reasoningContent?: string;
   /**
    * @remarks
-   * The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must not exceed 260 KiB.
+   * The optional custom subkey. The key must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If you do not specify this parameter, the server automatically assigns a key based on the tenant. You must use the same key for embedding and extraction to successfully detect the watermark.
+   * 
+   * @example
+   * my-team-key-01
+   */
+  subkey?: string;
+  /**
+   * @remarks
+   * The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must be less than or equal to 260 KiB.
    * 
    * @example
    * ...
@@ -84,6 +92,7 @@ export class EmbedStreamingTextWatermarkRequest extends $dara.Model {
       reasoningClosed: 'ReasoningClosed',
       reasoningCommittedBytes: 'ReasoningCommittedBytes',
       reasoningContent: 'ReasoningContent',
+      subkey: 'Subkey',
       watermarkedContent: 'WatermarkedContent',
       watermarkedReasoningContent: 'WatermarkedReasoningContent',
     };
@@ -98,6 +107,7 @@ export class EmbedStreamingTextWatermarkRequest extends $dara.Model {
       reasoningClosed: 'boolean',
       reasoningCommittedBytes: 'number',
       reasoningContent: 'string',
+      subkey: 'string',
       watermarkedContent: 'string',
       watermarkedReasoningContent: 'string',
     };

@@ -27,11 +27,20 @@ export class EmbedMultiChannelTextWatermarkRequest extends $dara.Model {
    * 5oCn6YeP...
    */
   reasoningContent?: string;
+  /**
+   * @remarks
+   * The optional custom key, which must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If this parameter is not specified, the server automatically assigns a key based on the tenant. The same key must be used for embedding and extraction to successfully detect the watermark.
+   * 
+   * @example
+   * my-team-key-01
+   */
+  subkey?: string;
   static names(): { [key: string]: string } {
     return {
       content: 'Content',
       prompt: 'Prompt',
       reasoningContent: 'ReasoningContent',
+      subkey: 'Subkey',
     };
   }
 
@@ -40,6 +49,7 @@ export class EmbedMultiChannelTextWatermarkRequest extends $dara.Model {
       content: 'string',
       prompt: 'string',
       reasoningContent: 'string',
+      subkey: 'string',
     };
   }
 

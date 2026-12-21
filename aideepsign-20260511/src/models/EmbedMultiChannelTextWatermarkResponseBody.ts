@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EmbedMultiChannelTextWatermarkResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. A value of "OK" is returned if the request is successful.
+   * The business error code. "OK" is returned if the request is successful.
    * 
    * @example
    * OK
@@ -13,7 +13,7 @@ export class EmbedMultiChannelTextWatermarkResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The watermarked content channel. The text is Base64-encoded UTF-8 and must be decoded before publishing.
+   * The watermarked content channel. The value is Base64-encoded UTF-8 text and must be decoded before publishing.
    * 
    * @example
    * 5paH5q2j...
@@ -45,7 +45,7 @@ export class EmbedMultiChannelTextWatermarkResponseBody extends $dara.Model {
   httpStatusCode?: string;
   /**
    * @remarks
-   * The request-level description or error cause. For extraction operations, this provides the determination description upon success.
+   * The request-level description or error cause. For extraction operations, this provides the determination description when the request is successful.
    * 
    * @example
    * success
@@ -61,7 +61,7 @@ export class EmbedMultiChannelTextWatermarkResponseBody extends $dara.Model {
   reasoningCommittedBytes?: number;
   /**
    * @remarks
-   * The watermarked reasoning channel. The text is Base64-encoded UTF-8.
+   * The watermarked reasoning channel. The value is Base64-encoded UTF-8 text.
    * 
    * @example
    * 5oCn6YeP...
@@ -85,7 +85,7 @@ export class EmbedMultiChannelTextWatermarkResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * **Indicates whether the request was successful**.
+   * **Indicates whether the request is successful**.
    * 
    * @example
    * true
