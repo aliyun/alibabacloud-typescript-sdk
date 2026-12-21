@@ -3,6 +3,10 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ListAssetCleanConfigRequest extends $dara.Model {
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

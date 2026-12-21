@@ -3,6 +3,10 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class UpdateCommonSwitchConfigRequest extends $dara.Model {
+  /**
+   * @example
+   * 1766185894104675
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

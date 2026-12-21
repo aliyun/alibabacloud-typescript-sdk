@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ExportCspmAiReportRequest extends $dara.Model {
   /**
    * @remarks
-   * **Specifies whether to forcibly re-export.** Default value: `false`.
+   * Specifies whether to forcibly re-export the report. Default value: `false`.
    */
   force?: boolean;
   /**
    * @remarks
-   * **The idempotency key.**
+   * The idempotency key.
    * 
    * @example
    * export-rpt-202605190001-001
@@ -18,7 +18,7 @@ export class ExportCspmAiReportRequest extends $dara.Model {
   idempotentKey?: string;
   /**
    * @remarks
-   * **The CSPM AI report task ID.**
+   * The task ID of the CSPM AI report.
    * 
    * This parameter is required.
    * 

@@ -10,7 +10,7 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
   alertLevels?: number[];
   /**
    * @remarks
-   * The timestamp of the end time.
+   * The end time. The value is a UNIX timestamp.
    * 
    * @example
    * 1650470399999
@@ -23,7 +23,7 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
   excludeIdList?: number[];
   /**
    * @remarks
-   * The file path.
+   * The path of the file.
    * 
    * @example
    * /etc/pam****
@@ -69,6 +69,7 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
   /**
    * @remarks
    * The new status. Valid values:
+   * 
    * - **0**: Unhandled.
    * - **1**: Handled.
    * - **2**: Whitelisted.
@@ -89,7 +90,7 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The process path.
+   * The path of the process.
    * 
    * @example
    * /root/1111/****
@@ -97,7 +98,9 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
   procPath?: string;
   /**
    * @remarks
-   * The remark. This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
+   * The remark.
+   * 
+   * This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
    */
   remark?: string[];
   /**

@@ -5,13 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSasAssetStatisticsColumnRequest extends $dara.Model {
   /**
    * @remarks
-   * ```
-   * http(s)://[Endpoint]/?Action=DescribeSasAssetStatisticsColumn
-   * &<Common request parameters>
-   * ```
+   * The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.
    * 
    * @example
-   * 1.2.3.4
+   * 1.2.XXX.XXX
    */
   sourceIp?: string;
   static names(): { [key: string]: string } {

@@ -145,7 +145,7 @@ export class ModifySasContainerWebDefenseRuleRequestPathConfDTOList extends $dar
 export class ModifySasContainerWebDefenseRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of defense paths for the rule.
+   * The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.
    */
   pathConfDTOList?: ModifySasContainerWebDefenseRuleRequestPathConfDTOList[];
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFileDetectCustomRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number. Default value: 1.
+   * The page number. Default value: 1.
    * 
    * @example
    * 1
@@ -39,11 +39,11 @@ export class ListFileDetectCustomRuleRequest extends $dara.Model {
    * @remarks
    * The risk level. Valid values:
    * 
-   * - **high**: High-risk.
+   * - **high**: high risk
    * 
-   * - **medium**: Medium-risk.
+   * - **medium**: medium risk
    * 
-   * - **low**: Low-risk.
+   * - **low**: low risk
    * 
    * @example
    * high
@@ -52,9 +52,9 @@ export class ListFileDetectCustomRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The product type for which the rule takes effect. Valid values:
-   * - **OSS**: Object Storage Service (OSS) file detection.
-   * - **NAS**: File Storage NAS file detection.
-   * If this parameter is not specified, rules are not filtered by product.
+   * - **OSS**: Object Storage Service (OSS) file detection
+   * - **NAS**: File Storage NAS file detection
+   * If you do not specify this parameter, the rules are not filtered by product type.
    * 
    * @example
    * OSS
@@ -64,9 +64,9 @@ export class ListFileDetectCustomRuleRequest extends $dara.Model {
    * @remarks
    * The enabling status. Valid values:
    * 
-   * - **0**: Disabled.
+   * - **0**: disabled
    * 
-   * - **1**: Enabled.
+   * - **1**: enabled
    * 
    * @example
    * 0

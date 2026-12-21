@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateUniBackupPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The username of the database account.
+   * The name of the database account.
    * 
    * @example
    * admin
@@ -23,8 +23,8 @@ export class CreateUniBackupPolicyRequest extends $dara.Model {
    * @remarks
    * Specifies whether the database is manually added by the user. Valid values:
    * 
-   * - **true**: The database is manually added.
-   * - **false**: The database is not manually added.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -49,9 +49,9 @@ export class CreateUniBackupPolicyRequest extends $dara.Model {
    * The full backup policy. The value is in JSON format and contains the following fields:
    * 
    * - **start**: the start time of the backup.
-   * - **interval**: the interval between backups.
+   * - **interval**: the interval.
    * - **type**: the unit of the interval.
-   * - **days**: the days of the week on which backups are performed.
+   * - **days**: the days of the week on which the backup is executed.
    * 
    * This parameter is required.
    * 
@@ -63,9 +63,9 @@ export class CreateUniBackupPolicyRequest extends $dara.Model {
    * @remarks
    * The incremental backup policy. The value is in JSON format and contains the following fields:
    * - **start**: the start time of the backup.
-   * - **interval**: the interval between backups.
+   * - **interval**: the interval.
    * - **type**: the unit of the interval.
-   * - **days**: the days of the week on which backups are performed.
+   * - **days**: the days of the week on which the backup is executed.
    * 
    * This parameter is required.
    * 
@@ -76,7 +76,7 @@ export class CreateUniBackupPolicyRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the ECS instance.
-   * >You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
+   * > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -96,7 +96,7 @@ export class CreateUniBackupPolicyRequest extends $dara.Model {
   policyName?: string;
   /**
    * @remarks
-   * The number of days for which backup data is retained.
+   * The number of days for which backups are retained.
    * 
    * This parameter is required.
    * 
@@ -106,7 +106,7 @@ export class CreateUniBackupPolicyRequest extends $dara.Model {
   retention?: number;
   /**
    * @remarks
-   * The network bandwidth throttling for backup network bandwidth. Unit: bytes.
+   * The network bandwidth limit for backups. Unit: bytes.
    * 
    * This parameter is required.
    * 
@@ -116,7 +116,7 @@ export class CreateUniBackupPolicyRequest extends $dara.Model {
   speedLimiter?: number;
   /**
    * @remarks
-   * The region in which the server protected by the backup policy resides.
+   * The region where the server protected by the backup policy resides.
    * 
    * This parameter is required.
    * 

@@ -15,7 +15,7 @@ export class ModifyCustomBlockRecordRequest extends $dara.Model {
   blockIp?: string;
   /**
    * @remarks
-   * The direction of the IP address blocked by the server policy to prevent brute-force attacks. Valid values:
+   * The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:
    * - **in**: Inbound.
    * - **out**: Outbound.
    * 

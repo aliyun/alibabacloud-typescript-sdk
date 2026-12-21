@@ -13,6 +13,10 @@ export class OperateSuspiciousTargetConfigRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @example
+   * 1766185894104675
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

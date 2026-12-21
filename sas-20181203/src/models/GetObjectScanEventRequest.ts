@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetObjectScanEventRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the alert event.
+   * The event ID.
    * 
    * @example
    * 81****
@@ -13,10 +13,9 @@ export class GetObjectScanEventRequest extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The language of the content in the request and response. Default value: **zh**. Valid values:
+   * Specifies the language for the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese.
-   * 
    * - **en**: English.
    * 
    * @example

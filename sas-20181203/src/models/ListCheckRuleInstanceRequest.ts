@@ -66,6 +66,10 @@ export class ListCheckRuleInstanceRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

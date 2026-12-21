@@ -92,6 +92,10 @@ export class ListOperationCheckRequest extends $dara.Model {
    * This parameter is required.
    */
   operationTaskInstances?: ListOperationCheckRequestOperationTaskInstances[];
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

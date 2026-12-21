@@ -37,7 +37,7 @@ export class ListObjectScanEventResponseBodyDataDetails extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The display value of the detail item.
+   * The displayed value of the detail item.
    * 
    * @example
    * http://gcx.cn-hangzhou.aliyuncs.com/****
@@ -75,14 +75,14 @@ export class ListObjectScanEventResponseBodyDataDetails extends $dara.Model {
 export class ListObjectScanEventResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the alert was detected by AI. Valid values:
-   * - true: The alert was detected by AI.
-   * - false: The alert was not detected by AI.
+   * Specifies whether AI detection is used. Valid values:
+   * - true: yes
+   * - false: no
    */
   aiDetect?: boolean;
   /**
    * @remarks
-   * The bucket name.
+   * The name of the bucket.
    * 
    * @example
    * hz-new01****
@@ -90,15 +90,23 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The detailed information of the check item.
+   * The deep analysis status of the file, subject to the Chinese report. Valid values: NONE (no accepted analysis), ANALYZING (analysis in progress), ANALYSIS_FAILED (analysis failed), EXPORTING (report generation in progress), EXPORT_FAILED (report generation failed), and READY (the report is ready).
+   * 
+   * @example
+   * READY
+   */
+  deepAnalyzeStatus?: string;
+  /**
+   * @remarks
+   * The detailed information about the check items.
    */
   details?: ListObjectScanEventResponseBodyDataDetails[];
   /**
    * @remarks
-   * Indicates whether cloud sandbox detection is supported. Valid values:
+   * Specifies whether cloud sandbox detection is supported. Valid values:
    * 
-   * - **true**: Supported.
-   * - **false**: Not supported.
+   * - **true**: supported.
+   * - **false**: not supported.
    * 
    * @example
    * true
@@ -122,7 +130,7 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
   eventId?: number;
   /**
    * @remarks
-   * The alert name.
+   * The name of the alert item.
    * 
    * @example
    * WebShell
@@ -138,7 +146,7 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
   filePath?: string;
   /**
    * @remarks
-   * The timestamp when the alert first occurred.
+   * The timestamp of the first occurrence.
    * 
    * @example
    * 1694576692000
@@ -146,9 +154,9 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
   firstTime?: number;
   /**
    * @remarks
-   * Indicates whether alerts exist for sub-files within a compressed archive. Valid values:
-   * - **true**: Yes. You can obtain the corresponding **EventId** value and call this operation again with the **EventId** value passed to **ParentEventId** to view the alert events for the sub-files within the compressed archive.
-   * - **false**: No.
+   * Specifies whether alert events exist for subfiles in the compressed package. Valid values:
+   * - **true**: yes. You can view the corresponding **EventId** value, call this operation again, and pass the **EventId** value to **ParentEventId** to view the alert events for the subfiles in the compressed package.
+   * - **false**: no.
    * 
    * @example
    * true
@@ -156,7 +164,7 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
   hasSubEvent?: boolean;
   /**
    * @remarks
-   * The timestamp when the alert was last detected.
+   * The timestamp of the latest discovery.
    * 
    * @example
    * 1694576692000
@@ -172,7 +180,7 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
   matchedWhiteListRuleI18nStr?: string;
   /**
    * @remarks
-   * The MD5 hash of the file.
+   * The MD5 hash value of the file.
    * 
    * @example
    * 5b394b54ca632fe51c4ab4a6dbaf****
@@ -196,7 +204,7 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
   ossKey?: string;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * test
@@ -206,9 +214,9 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
    * @remarks
    * The risk level of the detected alert. Valid values:
    * 
-   * - **high**: High risk.
-   * - **medium**: Medium risk.
-   * - **low**: Low risk.
+   * - **high**: high risk.
+   * - **medium**: medium risk.
+   * - **low**: low risk.
    * 
    * @example
    * medium
@@ -216,7 +224,7 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
   riskLevel?: string;
   /**
    * @remarks
-   * The SHA-1 hash of the file.
+   * The SHA-1 hash value of the file.
    * 
    * @example
    * 3c01bdbb26f358bab27f267924aa2c9a03fc****
@@ -224,7 +232,7 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
   sha1?: string;
   /**
    * @remarks
-   * The SHA-256 hash of the file.
+   * The SHA-256 hash value of the file.
    * 
    * @example
    * 3a6fed5fc11392b3ee9f81caf017b48640d7458766a8eb0382899a605b41****
@@ -233,8 +241,8 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The data source. Valid values:
-   * - **API**: API-based detection.
-   * - **OSS**: OSS-based detection.
+   * - **API**: API detection
+   * - **OSS**: OSS detection
    * 
    * @example
    * OSS
@@ -242,13 +250,13 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The event status. Valid values:
+   * The status of the event. Valid values:
    * 
-   * - 0: Unhandled. 
-   * - 1: Manually handled.
-   * - 2: Whitelisted.
-   * - 3: Ignored.
-   * - 4: Access blocked.
+   * - 0: unhandled 
+   * - 1: manually handled
+   * - 2: whitelisted
+   * - 3: ignored
+   * - 4: access denied
    * 
    * @example
    * 0
@@ -258,6 +266,7 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
     return {
       aiDetect: 'AiDetect',
       bucketName: 'BucketName',
+      deepAnalyzeStatus: 'DeepAnalyzeStatus',
       details: 'Details',
       displaySandboxResult: 'DisplaySandboxResult',
       errorMsg: 'ErrorMsg',
@@ -284,6 +293,7 @@ export class ListObjectScanEventResponseBodyData extends $dara.Model {
     return {
       aiDetect: 'boolean',
       bucketName: 'string',
+      deepAnalyzeStatus: 'string',
       details: { 'type': 'array', 'itemType': ListObjectScanEventResponseBodyDataDetails },
       displaySandboxResult: 'string',
       errorMsg: 'string',
@@ -376,12 +386,12 @@ export class ListObjectScanEventResponseBody extends $dara.Model {
   data?: ListObjectScanEventResponseBodyData[];
   /**
    * @remarks
-   * The paging information for the paging query.
+   * The page information for a paging query.
    */
   pageInfo?: ListObjectScanEventResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for this request. You can use it to troubleshoot issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 7BC55C8F-226E-5AF5-9A2C-2EC43864****

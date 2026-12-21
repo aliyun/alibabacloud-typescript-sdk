@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCspmAiReportExportInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The signed OSS download URL of the report PDF file. This is the value saved in the export record and points to the cspm-ai-report/{aliUid}/{reportId}.pdf object. This URL is available when ExportStatus is set to SUCCESS. If the export fails, an empty string is returned. This operation does not regenerate the URL. If the URL expires, you must call ExportCspmAiReport again.
+   * The signed OSS download URL of the report PDF file. This is the value saved in the export record and points to the cspm-ai-report/{aliUid}/{reportId}.pdf object. This parameter is available when ExportStatus is set to SUCCESS. If the export fails, an empty string is returned. This operation does not regenerate the URL. If the URL expires, you must call ExportCspmAiReport again.
    * 
    * @example
    * https://example-bucket.oss-cn-hangzhou.aliyuncs.com/cspm-ai-report/1234567890/e25d171bf21a487b819a96d607641e36.pdf?Expires=1779182000&OSSAccessKeyId=****&Signature=****
@@ -21,7 +21,7 @@ export class GetCspmAiReportExportInfoResponseBody extends $dara.Model {
   exportDate?: string;
   /**
    * @remarks
-   * The ID of the export task. The value is a 32-character hexadecimal string. This value is the same as the ExportId in the request.
+   * The ID of the export task. The value is a 32-character hexadecimal string and echoes the ExportId in the request.
    * 
    * @example
    * a3f5c9d2e7b1486092d4f6a8c0e2b4d6
@@ -32,7 +32,7 @@ export class GetCspmAiReportExportInfoResponseBody extends $dara.Model {
    * The export status. Valid values:
    * - **PENDING**: Pending. This is a reserved value and is not returned in the current version.
    * - **PROCESSING**: Processing. This is a reserved value and is not returned in the current version.
-   * - **SUCCESS**: The export is successful and the report is available for download.
+   * - **SUCCESS**: The export succeeded and the report is available for download.
    * - **FAILED**: The export failed.
    * The current export process is synchronous. Only SUCCESS or FAILED is returned.
    * 
@@ -58,7 +58,7 @@ export class GetCspmAiReportExportInfoResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the associated report. The value is a 32-character hexadecimal string. Obtain the value from the ReportId parameter returned by the SubmitCspmAiReport operation or from the ListCspmAiReportHistory list.
+   * The ID of the associated report. The value is a 32-character hexadecimal string and is the same as the ReportId parameter returned by the SubmitCspmAiReport operation or included in the ListCspmAiReportHistory response.
    * 
    * @example
    * e25d171bf21a487b819a96d607641e36
@@ -74,7 +74,7 @@ export class GetCspmAiReportExportInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The expiration time of the download URL. The value is a UNIX timestamp in milliseconds. This corresponds to the url_expire_time field in the export record, which is calculated by adding the validity period in seconds × 1,000 to the time when the signature is generated. For example, the validity period can be configured as 3,600 seconds. If the URL expires, you must call ExportCspmAiReport again to refresh the download URL.
+   * The expiration time of the download URL. The value is a UNIX timestamp in milliseconds. This corresponds to the url_expire_time field in the export record, which is calculated by adding the validity period in seconds multiplied by 1,000 to the time when the signature is generated. For example, the validity period can be configured as 3,600 seconds. If the URL expires, you must call ExportCspmAiReport again to refresh the download URL.
    * 
    * @example
    * 1779182000000

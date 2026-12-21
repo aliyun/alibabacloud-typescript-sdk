@@ -40,6 +40,10 @@ export class OperateCommonOverallConfigRequest extends $dara.Model {
    * true
    */
   noTargetAsOn?: boolean;
+  /**
+   * @example
+   * 1766185894104675
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

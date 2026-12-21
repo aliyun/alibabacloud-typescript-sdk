@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUserClawInstanceResponseBodyInstances extends $dara.Model {
   /**
    * @remarks
-   * A reserved field. This field is not populated in the list API and is always empty. Only the masked value in ApiKeyMasked is returned.
+   * A reserved field. This field is not populated in the list operation and is always empty. Only the masked value in the ApiKeyMasked field is returned.
    * 
    * @example
    * sk-demo****
@@ -13,7 +13,7 @@ export class ListUserClawInstanceResponseBodyInstances extends $dara.Model {
   apiKey?: string;
   /**
    * @remarks
-   * The masked API key. The format is **** followed by the last 8 characters of the plaintext key.
+   * The masked API key. The format is **** followed by the last eight characters of the plaintext API key.
    * 
    * @example
    * ****abcd1234
@@ -21,7 +21,7 @@ export class ListUserClawInstanceResponseBodyInstances extends $dara.Model {
   apiKeyMasked?: string;
   /**
    * @remarks
-   * The unique ID of the instance. It is a 32-character hexadecimal string without hyphens, based on a UUID.
+   * The unique ID of the instance. The value is a 32-character hexadecimal UUID without hyphens.
    * 
    * @example
    * b7e2f9a4c1d84e6f9a0b3c5d7e8f1a2b
@@ -37,7 +37,7 @@ export class ListUserClawInstanceResponseBodyInstances extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The description or remark of the instance. The default value is - when the instance is created. You can modify it by calling UpdateUserClaw.
+   * The description of the instance. The default value is - when the instance is created. You can modify this value by calling the UpdateUserClaw operation.
    * 
    * @example
    * demo-description
@@ -45,7 +45,7 @@ export class ListUserClawInstanceResponseBodyInstances extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the model used by the instance. You can specify the model when you create the instance. If it is left empty, the default model of the server is used.
+   * The name of the model used by the instance. You can specify the model when you create the instance. If you leave this parameter empty, the default server model is used.
    * 
    * @example
    * qwen-plus
@@ -82,8 +82,8 @@ export class ListUserClawInstanceResponseBodyInstances extends $dara.Model {
    * - **RUNNING**: The instance is running.
    * - **DELETING**: The instance is being deleted.
    * - **CREATE_FAILED**: The instance failed to be created.
-   * - **DETETE_FAILED**: The instance failed to be deleted. Note the original spelling in the code.
-   * The list does not include DELETED instances.
+   * - **DETETE_FAILED**: The instance failed to be deleted. This is the original spelling in the code.
+   * The list does not include instances in the DELETED state.
    * 
    * @example
    * RUNNING
@@ -91,7 +91,7 @@ export class ListUserClawInstanceResponseBodyInstances extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The chat access token of the instance. It is a 32-character hexadecimal string without hyphens, based on a UUID, and is rotated periodically. This is a sensitive field.
+   * The chat access token of the instance. The value is a 32-character hexadecimal UUID without hyphens. The token is rotated on a regular basis. This is a sensitive field.
    * 
    * @example
    * 9a8b7c6d5e4f3a2b1c0d9e8f7a6b****
@@ -99,7 +99,7 @@ export class ListUserClawInstanceResponseBodyInstances extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * The access URL of the instance. The format is Public EIP:8000. This field is populated after the instance enters the RUNNING state.
+   * The access URL of the instance. The format is public EIP:8000. This value is populated after the instance enters the RUNNING state.
    * 
    * @example
    * 116.12.XX.XX:8000
@@ -107,7 +107,7 @@ export class ListUserClawInstanceResponseBodyInstances extends $dara.Model {
   url?: string;
   /**
    * @remarks
-   * The source CIDR block in the security group whitelist, which is used to allow access to the instance from the source IP address. It is specified during creation. Default value: an empty string.
+   * The source CIDR block in the security group whitelist. This CIDR block is used to allow access to the instance from the source IP addresses. You can specify this parameter when you create the instance. Default value: an empty string.
    * 
    * @example
    * 1.2.XX.XX
@@ -161,7 +161,7 @@ export class ListUserClawInstanceResponseBodyInstances extends $dara.Model {
 export class ListUserClawInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The current page number. This value is echoed from the request. Default value: 1.
+   * The current page number. The value is echoed from the request. Default value: 1.
    * 
    * @example
    * 1
@@ -169,12 +169,12 @@ export class ListUserClawInstanceResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The list of SasClaw instances. Each item represents a user instance.
+   * The SasClaw instances. Each item represents a user instance.
    */
   instances?: ListUserClawInstanceResponseBodyInstances[];
   /**
    * @remarks
-   * The number of entries per page. This value is echoed from the request. Default value: 20. The server does not currently paginate the list.
+   * The number of entries per page. The value is echoed from the request. Default value: 20. The server does not currently paginate the list.
    * 
    * @example
    * 20
@@ -182,7 +182,7 @@ export class ListUserClawInstanceResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+   * The ID of the request. This ID is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 32A73759-4C0F-4801-BE98-901223ACEE9A
@@ -190,7 +190,7 @@ export class ListUserClawInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of instances that meet the conditions.
+   * The total number of instances that meet the specified conditions.
    * 
    * @example
    * 1

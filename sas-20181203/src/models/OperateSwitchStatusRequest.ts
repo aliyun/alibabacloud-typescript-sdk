@@ -6,7 +6,7 @@ export class OperateSwitchStatusRequest extends $dara.Model {
   /**
    * @remarks
    * The rule ID.
-   * > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to retrieve the value of this parameter.
+   * > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

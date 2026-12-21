@@ -68,6 +68,10 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
    * cn-qingdao
    */
   regionIdKey?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

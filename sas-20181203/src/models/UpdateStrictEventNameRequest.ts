@@ -34,6 +34,10 @@ export class UpdateStrictEventNameRequest extends $dara.Model {
    * on
    */
   operator?: string;
+  /**
+   * @example
+   * 1766185894104675
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

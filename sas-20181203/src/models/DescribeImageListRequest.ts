@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageListRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page. Pages start from 1. Default value: 1.
+   * The page number of the page to return. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeImageListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The name of the image repository. This parameter supports exact match filtering. If you do not specify this parameter, no filter is applied.
+   * The name of the image repository. Exact match filtering is applied. If you do not specify this parameter, no filter is applied.
    * 
    * @example
    * opa-test
@@ -30,8 +30,8 @@ export class DescribeImageListRequest extends $dara.Model {
   /**
    * @remarks
    * The risk status of the image for exact match filtering. Valid values:
-   * - **YES**: Risks exist.
-   * - **NO**: No risks exist.
+   * - **YES**: The image has risks.
+   * - **NO**: The image has no risks.
    * 
    * @example
    * YES

@@ -2,10 +2,90 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetObjectScanEventResponseBodyDataDeepAnalyzeInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The time when the engine reported the analysis result, in the format of a Unix timestamp in milliseconds. If the engine does not provide a time, the server receipt time is used.
+   * 
+   * @example
+   * 1796646482017
+   */
+  analyzedAt?: number;
+  /**
+   * @remarks
+   * The AI conclusion of the file deep analysis.
+   * 
+   * @example
+   * The sample can pull and execute subsequent scripts through PowerShell, potentially causing external code to run on the endpoint
+   */
+  conclusion?: string;
+  /**
+   * @remarks
+   * The duration of the file deep analysis, in milliseconds.
+   * 
+   * @example
+   * 100657
+   */
+  durationMs?: number;
+  /**
+   * @remarks
+   * The temporary access URL for the deep analysis report in the current language. You can call this operation again to obtain a new URL after the link expires.
+   * 
+   * @example
+   * https://example.com/report.html
+   */
+  reportUrl?: string;
+  /**
+   * @remarks
+   * The analysis and report status for the current language. ANALYZING indicates that the analysis is in progress, ANALYSIS_FAILED indicates that the analysis failed, EXPORTING indicates that the report is being generated, EXPORT_FAILED indicates that the report generation failed, and READY indicates that the report is generated.
+   * 
+   * @example
+   * READY
+   */
+  status?: string;
+  /**
+   * @remarks
+   * The remediation suggestions for the file deep analysis. English requests prioritize English suggestions and fall back to the original text if no translation is available. This field is empty when the engine provides no suggestions.
+   * 
+   * @example
+   * Verify the script execution records and corresponding external network access on the endpoint
+   */
+  suggestion?: string;
+  static names(): { [key: string]: string } {
+    return {
+      analyzedAt: 'AnalyzedAt',
+      conclusion: 'Conclusion',
+      durationMs: 'DurationMs',
+      reportUrl: 'ReportUrl',
+      status: 'Status',
+      suggestion: 'Suggestion',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      analyzedAt: 'number',
+      conclusion: 'string',
+      durationMs: 'number',
+      reportUrl: 'string',
+      status: 'string',
+      suggestion: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetObjectScanEventResponseBodyDataDetails extends $dara.Model {
   /**
    * @remarks
-   * The type of the item.
+   * The type of the detail item.
    * 
    * @example
    * html
@@ -13,7 +93,7 @@ export class GetObjectScanEventResponseBodyDataDetails extends $dara.Model {
   infoType?: string;
   /**
    * @remarks
-   * The name of the item.
+   * The name of the detail item.
    * 
    * @example
    * DownloadUrl。
@@ -21,7 +101,7 @@ export class GetObjectScanEventResponseBodyDataDetails extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The display name of the item.
+   * The display name of the detail item.
    * 
    * @example
    * DownloadUrl。
@@ -29,7 +109,7 @@ export class GetObjectScanEventResponseBodyDataDetails extends $dara.Model {
   nameDisplay?: string;
   /**
    * @remarks
-   * The type of the item.
+   * The type of the detail item.
    * 
    * @example
    * html
@@ -37,7 +117,7 @@ export class GetObjectScanEventResponseBodyDataDetails extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The value of the item.
+   * The value of the detail item.
    * 
    * @example
    * http://****
@@ -45,7 +125,7 @@ export class GetObjectScanEventResponseBodyDataDetails extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The display value of the item.
+   * The displayed value of the detail item.
    * 
    * @example
    * http://****
@@ -85,12 +165,25 @@ export class GetObjectScanEventResponseBodyDataDetails extends $dara.Model {
 export class GetObjectScanEventResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The details of the alert event.
+   * The file deep analysis information. This field may be empty if no analysis records exist or the query fails.
+   */
+  deepAnalyzeInfo?: GetObjectScanEventResponseBodyDataDeepAnalyzeInfo;
+  /**
+   * @remarks
+   * The file deep analysis status, based on the Chinese report. NONE indicates that no analysis has been accepted, ANALYZING indicates that the analysis is in progress, ANALYSIS_FAILED indicates that the analysis failed, EXPORTING indicates that the report is being generated, EXPORT_FAILED indicates that the report generation failed, and READY indicates that the report is ready.
+   * 
+   * @example
+   * READY
+   */
+  deepAnalyzeStatus?: string;
+  /**
+   * @remarks
+   * The details.
    */
   details?: GetObjectScanEventResponseBodyDataDetails[];
   /**
    * @remarks
-   * The name of the alert item.
+   * The name of the alert metric.
    * 
    * @example
    * WebShell
@@ -98,7 +191,7 @@ export class GetObjectScanEventResponseBodyData extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The name of the object.
+   * The file name.
    * 
    * @example
    * sca_2023****
@@ -106,7 +199,7 @@ export class GetObjectScanEventResponseBodyData extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The MD5 hash value of the object.
+   * The MD5 hash of the file.
    * 
    * @example
    * 0552c44e243abdea1729d4507bce****
@@ -114,6 +207,8 @@ export class GetObjectScanEventResponseBodyData extends $dara.Model {
   md5?: string;
   static names(): { [key: string]: string } {
     return {
+      deepAnalyzeInfo: 'DeepAnalyzeInfo',
+      deepAnalyzeStatus: 'DeepAnalyzeStatus',
       details: 'Details',
       eventName: 'EventName',
       fileName: 'FileName',
@@ -123,6 +218,8 @@ export class GetObjectScanEventResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      deepAnalyzeInfo: GetObjectScanEventResponseBodyDataDeepAnalyzeInfo,
+      deepAnalyzeStatus: 'string',
       details: { 'type': 'array', 'itemType': GetObjectScanEventResponseBodyDataDetails },
       eventName: 'string',
       fileName: 'string',
@@ -131,6 +228,9 @@ export class GetObjectScanEventResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(this.deepAnalyzeInfo && typeof (this.deepAnalyzeInfo as any).validate === 'function') {
+      (this.deepAnalyzeInfo as any).validate();
+    }
     if(Array.isArray(this.details)) {
       $dara.Model.validateArray(this.details);
     }
@@ -145,12 +245,12 @@ export class GetObjectScanEventResponseBodyData extends $dara.Model {
 export class GetObjectScanEventResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response parameters.
+   * The data details.
    */
   data?: GetObjectScanEventResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request. The ID is generated by Alibaba Cloud to uniquely identify the request and can be used for troubleshooting.
    * 
    * @example
    * 30CBF632-109F-596F-97F2-451C8B2A****

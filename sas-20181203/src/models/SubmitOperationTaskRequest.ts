@@ -150,6 +150,10 @@ export class SubmitOperationTaskRequest extends $dara.Model {
    * The temporary parameters required for the remediation task.
    */
   repairTempParam?: SubmitOperationTaskRequestRepairTempParam[];
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

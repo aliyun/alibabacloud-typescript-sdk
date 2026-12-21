@@ -136,6 +136,10 @@ export class VerifyCheckCustomConfigShrinkRequest extends $dara.Model {
    * The repair parameters supported by the repair feature of the check item.
    */
   repairConfigs?: VerifyCheckCustomConfigShrinkRequestRepairConfigs[];
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

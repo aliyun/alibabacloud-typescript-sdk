@@ -49,7 +49,7 @@ export class SubmitCspmAiReportRequest extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The report name. This parameter is optional. If you do not specify this parameter or leave it empty, the server automatically generates a name in the cspm_report_<13-digit millisecond timestamp> format.
+   * The name of the report. This parameter is optional. If you do not specify this parameter or leave it empty, the server automatically generates a name in the cspm_report_<13-digit millisecond timestamp> format.
    * 
    * @example
    * CSPM AI intelligent report
@@ -73,7 +73,7 @@ export class SubmitCspmAiReportRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The list of cloud vendors covered by the report. This parameter is required and cannot be an empty list. Otherwise, the system returns InvalidParam. Representative values:
+   * The list of cloud vendors covered by the report. This parameter is required and cannot be an empty list. Otherwise, the system returns InvalidParam. Representative valid values:
    * - **ALIYUN**: Alibaba Cloud
    * - **TENCENT**: Tencent Cloud
    * - **HUAWEICLOUD**: Huawei Cloud

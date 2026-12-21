@@ -5,18 +5,18 @@ import * as $dara from '@darabonba/typescript';
 export class ListObjectScanEventRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the alert was detected by AI. Valid values:
-   * - true: The alert was detected by AI.
-   * - false: The alert was not detected by AI.
+   * Specifies whether AI detection is used. Valid values:
+   * - true: yes
+   * - false: no
    */
   aiDetect?: boolean;
   /**
    * @remarks
-   * The batch operation type. Valid values:
+   * The type of batch operation. Valid values:
    * 
-   * - **sha256**: same file content.
+   * - **sha256**: same file content
    * 
-   * - **eventName**: same alerting type.
+   * - **eventName**: same alerting type
    * 
    * @example
    * sha256
@@ -24,7 +24,7 @@ export class ListObjectScanEventRequest extends $dara.Model {
   batchType?: string;
   /**
    * @remarks
-   * The bucket name.
+   * The name of the bucket.
    * 
    * @example
    * ltrbuck****
@@ -42,6 +42,14 @@ export class ListObjectScanEventRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
+   * The deep analysis status of the file, subject to the Chinese report. Valid values: NONE (no accepted analysis), ANALYZING (analysis in progress), ANALYSIS_FAILED (analysis failed), EXPORTING (report generation in progress), EXPORT_FAILED (report generation failed), and READY (the report is ready). If this parameter is not specified, no filter is applied. To filter for reports analyzed by the agent, set this parameter to READY.
+   * 
+   * @example
+   * READY
+   */
+  deepAnalyzeStatus?: string;
+  /**
+   * @remarks
    * The event ID.
    * 
    * @example
@@ -50,7 +58,7 @@ export class ListObjectScanEventRequest extends $dara.Model {
   eventId?: number;
   /**
    * @remarks
-   * The alert name.
+   * The name of the alert.
    * 
    * @example
    * WebShell
@@ -59,8 +67,8 @@ export class ListObjectScanEventRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -68,7 +76,7 @@ export class ListObjectScanEventRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The MD5 hash of the file.
+   * The MD5 hash value of the file.
    * 
    * @example
    * 0552c44e243abdea1729d4507bce****
@@ -94,12 +102,12 @@ export class ListObjectScanEventRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * If the file is a sub-file within a compressed archive, **ParentEventId** specifies the event ID of the alert for the compressed archive itself.
+   * If the file is a subfile in a compressed package, **ParentEventId** indicates the event ID of the alert for the compressed package itself.
    * 
-   * To retrieve and query alert events for sub-files within a compressed archive:
+   * Procedure to obtain and query alert events for subfiles in a compressed package:
    * 
-   * 1. Call this operation and check the **HasSubEvent** response parameter. If the value is **true**, the corresponding **EventId** is the event ID of the alert for the compressed archive itself.
-   * 2. Call this operation again and pass the **EventId** value to **ParentEventId** to view the alert events for the sub-files within the compressed archive.
+   * 1. Call this operation first and check the **HasSubEvent** response parameter. If the value is **true**, the corresponding **EventId** is the event ID of the alert for the compressed package itself.
+   * 2. Call this operation again and pass the **EventId** value to **ParentEventId** to view the alert events for the subfiles in the compressed package.
    * 
    * @example
    * 1
@@ -109,11 +117,11 @@ export class ListObjectScanEventRequest extends $dara.Model {
    * @remarks
    * The risk level. Valid values:
    * 
-   * - **high**: High risk.
+   * - **high**: high risk
    * 
-   * - **medium**: Medium risk.
+   * - **medium**: medium risk
    * 
-   * - **low**: Low risk.
+   * - **low**: low risk
    * 
    * @example
    * low
@@ -122,8 +130,8 @@ export class ListObjectScanEventRequest extends $dara.Model {
   /**
    * @remarks
    * The data source. Valid values:
-   * - **API**: API-based detection.
-   * - **OSS**: OSS-based detection.
+   * - **API**: API detection
+   * - **OSS**: OSS detection
    * 
    * @example
    * OSS
@@ -131,13 +139,13 @@ export class ListObjectScanEventRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The event status. Valid values:
+   * The status of the event. Valid values:
    * 
-   * - 0: Unhandled. 
-   * - 1: Manually handled.
-   * - 2: Whitelisted.
-   * - 3: Ignored.
-   * - 4: Access blocked.
+   * - 0: unhandled 
+   * - 1: manually handled
+   * - 2: whitelisted
+   * - 3: ignored
+   * - 4: access denied
    * 
    * @example
    * 0
@@ -145,7 +153,7 @@ export class ListObjectScanEventRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The end time of the time range during which the anomalous event occurred.
+   * The end time of the anomalous event. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1683862286000
@@ -153,7 +161,7 @@ export class ListObjectScanEventRequest extends $dara.Model {
   timeEnd?: number;
   /**
    * @remarks
-   * The start time of the time range during which the anomalous event occurred.
+   * The start time of the anomalous event. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1683603086000
@@ -165,6 +173,7 @@ export class ListObjectScanEventRequest extends $dara.Model {
       batchType: 'BatchType',
       bucketName: 'BucketName',
       currentPage: 'CurrentPage',
+      deepAnalyzeStatus: 'DeepAnalyzeStatus',
       eventId: 'EventId',
       eventName: 'EventName',
       lang: 'Lang',
@@ -186,6 +195,7 @@ export class ListObjectScanEventRequest extends $dara.Model {
       batchType: 'string',
       bucketName: 'string',
       currentPage: 'number',
+      deepAnalyzeStatus: 'string',
       eventId: 'number',
       eventName: 'string',
       lang: 'string',

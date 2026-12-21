@@ -53,9 +53,6 @@ export class CreateFileDetectUploadUrlRequest extends $dara.Model {
    * @remarks
    * The unique identifier of the file. You can specify up to 100 elements in the list.
    * > **HashKeyList** and **HashKeyContextList** cannot be empty at the same time.
-   * 
-   * @example
-   * CreateFileDetectUploadUrl
    */
   hashKeyList?: string[];
   /**

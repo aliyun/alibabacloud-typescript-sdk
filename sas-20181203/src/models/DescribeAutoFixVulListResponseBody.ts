@@ -13,7 +13,7 @@ export class DescribeAutoFixVulListResponseBodyDataPageInfo extends $dara.Model 
   count?: number;
   /**
    * @remarks
-   * The page number of the current page. Pages start from 1. Default value: 1. The value is 0 in scenarios with empty results, such as no matching vulnerability IDs.
+   * The page number of the current page. Pages start from 1. Default value: 1. The value is 0 in empty result scenarios, such as when no matching vulnerability IDs are found.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeAutoFixVulListResponseBodyDataPageInfo extends $dara.Model 
   currentPage?: number;
   /**
    * @remarks
-   * The token for the next page. It is returned when the current page is full and is the DES-encrypted ciphertext (in hexadecimal format) of the ID (PrimaryId) of the last vulnerability record on the current page. An empty value is returned if the page is not full or the list is empty. Note: The NextToken request parameter of this API is reserved and not consumed. This output value cannot be used for further pagination in this API. Use CurrentPage and PageSize for pagination.
+   * The token for the next page. This token is returned when the current page is full and is the DES-encrypted ciphertext (in hexadecimal format) of the ID (PrimaryId) of the last vulnerability record on the current page. An empty value is returned if the page is not full or the list is empty. Note: The NextToken request parameter for this API is reserved and not consumed. This output value cannot be used for further pagination in this API. Use CurrentPage and PageSize for pagination.
    * 
    * @example
    * E17B501887A2D3AA5E8360A6EFA3B***
@@ -29,7 +29,7 @@ export class DescribeAutoFixVulListResponseBodyDataPageInfo extends $dara.Model 
   nextToken?: string;
   /**
    * @remarks
-   * The number of vulnerability entries displayed per page during paging in a paged query. Default value: 20. Maximum value: 1000.
+   * The number of vulnerability entries displayed per page during a paging query. Default value: 20. Maximum value: 1000.
    * 
    * @example
    * 20
@@ -86,7 +86,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonNe
   assetsFactor?: string;
   /**
    * @remarks
-   * The CVSS factor, which is the CVSS3 base score (0 to 10) of the associated CVE that participates in the maximum product calculation. The CVE that maximizes the product of the CVSS3 score and the disclosure decay factor is selected.
+   * The CVSS factor. This is the CVSS3 base score (0 to 10) of the associated CVE that participates in the maximum product calculation. The CVE that maximizes the product of the CVSS3 score and the disclosure decay factor is selected.
    * 
    * @example
    * 7.8
@@ -94,7 +94,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonNe
   cvssFactor?: string;
   /**
    * @remarks
-   * The environment factor. Default value: 1.0. The value is 1.5 if the machine has Internet connections (the number of connections is greater than 0).
+   * The environment factor. Default value: 1.0. The value is 1.5 if the server has Internet connections (the number of connections is greater than 0).
    * 
    * @example
    * 1.0
@@ -124,7 +124,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonNe
   status?: string;
   /**
    * @remarks
-   * The disclosure decay factor of the vulnerability. It is calculated based on the number of days from the vulnerability disclosure date and the PoC publication date to the current date, using a combination of sigmoid and Weibull formulas. If both dates are available, the average is used. If only one date is available, the single value is used. If neither is available, no calculation is performed.
+   * The disclosure decay factor of the vulnerability. This factor is calculated based on the number of days from the vulnerability disclosure date and the PoC publication date to the current date. A combined sigmoid and Weibull formula is used. If both dates are available, the average is used. If only one date is available, the single value is used. If neither date is available, no calculation is performed.
    * 
    * @example
    * 1.0
@@ -132,7 +132,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonNe
   timeFactor?: string;
   /**
    * @remarks
-   * The urgency score for fixing the vulnerability, calculated as max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor. Grading: If the score is greater than or equal to the high threshold, the level is asap (high, fix as soon as possible). If the score is greater than or equal to the low threshold, the level is later (medium, can be delayed). Otherwise, the level is nntf (low, not required for now). The thresholds can be adjusted by server configuration. When the score is stored in the database, it is multiplied by 100 for actual risk determination. A score of 1350 or higher, which corresponds to 13.5, indicates an actual risk.
+   * The urgency score for fixing the vulnerability. The score is calculated as follows: max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor. Grading: If the score is greater than or equal to the high threshold, the priority is asap (high-priority vulnerability). If the score is greater than or equal to the low threshold, the priority is later (medium-priority vulnerability). Otherwise, the priority is nntf (low-priority vulnerability). The thresholds can be adjusted through server configurations. When the score is stored in the database, it is multiplied by 100 for actual risk determination. A score of 1350 or higher, which corresponds to 13.5, indicates an actual risk.
    * 
    * @example
    * 7.8
@@ -174,7 +174,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonNe
 export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRpmEntityList extends $dara.Model {
   /**
    * @remarks
-   * The container name, which is an extended key reported by the collection agent and is common in application or component vulnerability scenarios. This key is usually not output for CVE records in this API.
+   * The container name. This is an extended key reported by the collection agent and is common in application and component vulnerability scenarios. This key is typically not output for CVE records in this API.
    * 
    * @example
    * k8s_67895c4_xxx
@@ -182,7 +182,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRp
   containerName?: string;
   /**
    * @remarks
-   * The extended information of the vulnerable package, which is a JSON string containing component detection tags reported by the collection agent, such as log4j detection items. This key is usually not output for CVE records in this API.
+   * The extended information of the vulnerable package. This is a JSON string containing component detection flags reported by the collection agent, such as log4j check items. This key is typically not output for CVE records in this API.
    * 
    * @example
    * {"msg_no_lookups_configured_CVE_2021_44228": "false", "jndi_class_not_exist": "false"}
@@ -190,7 +190,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRp
   extendField?: string;
   /**
    * @remarks
-   * The full version number of the package, including the release number, such as the el7 suffix.
+   * The full version number of the package, including the release number such as the el7 suffix.
    * 
    * @example
    * 3.10.0-693.2.2.el7
@@ -198,7 +198,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRp
   fullVersion?: string;
   /**
    * @remarks
-   * The image name, which is an extended key reported by the collection agent and is common in container or image scanning scenarios. This key is usually not output for CVE records in this API.
+   * The image name. This is an extended key reported by the collection agent and is common in container and image scanning scenarios. This key is typically not output for CVE records in this API.
    * 
    * @example
    * registry_387ytb_xxx
@@ -214,7 +214,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRp
   matchDetail?: string;
   /**
    * @remarks
-   * The list of rule hits (a deduplicated set of character strings).
+   * The list of rule hits, which is a deduplicated set of character strings.
    */
   matchList?: string[];
   /**
@@ -235,7 +235,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRp
   path?: string;
   /**
    * @remarks
-   * The process ID, which is an extended key reported by the collection agent and is common in application or component vulnerability scenarios. This key is usually not output for CVE records in this API.
+   * The process ID. This is an extended key reported by the collection agent and is common in application and component vulnerability scenarios. This key is typically not output for CVE records in this API.
    * 
    * @example
    * 8664
@@ -243,7 +243,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRp
   pid?: string;
   /**
    * @remarks
-   * The fix command, which is the package upgrade command in the format of yum update package_name. For Ubuntu systems with tag=oval, the server regenerates this command when the switch is enabled.
+   * The fix command, which is the package upgrade command. The format is similar to yum update <package_name>. For Ubuntu systems with tag=oval, the server regenerates this command when the switch is enabled.
    * 
    * @example
    * *** update python-perf
@@ -251,7 +251,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRp
   updateCmd?: string;
   /**
    * @remarks
-   * The version number of the vulnerable package, which is the major version and differs from the full version in FullVersion.
+   * The version number of the vulnerable package. This is the major version, which is different from the full version in FullVersion.
    * 
    * @example
    * 3.10.0
@@ -304,7 +304,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRp
 export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson extends $dara.Model {
   /**
    * @remarks
-   * The absolute path of the package or file related to the vulnerability, which is used for Web-CMS or application vulnerability fix records. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+   * The absolute path of the package or file related to the vulnerability. This is used for Web-CMS and application vulnerability fix records. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
    * 
    * @example
    * /roo/www/web
@@ -312,7 +312,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson e
   absolutePath?: string;
   /**
    * @remarks
-   * The name or alias of the vulnerability in the extended information. The semantics are the same as VulRecords.AliasName. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+   * The name or alias of the vulnerability within the extended information. The semantics are the same as those of VulRecords.AliasName. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
    * 
    * @example
    * RHSA-2019:0230-Important: polkit security update
@@ -320,12 +320,12 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson e
   aliasName?: string;
   /**
    * @remarks
-   * The list of CVE IDs associated with the vulnerability, which are used as input for calculating the fix necessity.
+   * The list of CVE IDs associated with the vulnerability. These are the CVE inputs used to calculate the fix necessity.
    */
   cveList?: string[];
   /**
    * @remarks
-   * The description text of the vulnerability, such as the kernel version description. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+   * The description text of the vulnerability, such as the kernel version description. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
    * 
    * @example
    * kernel version:5.10.84-10.2.al8.x86_64
@@ -333,7 +333,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson e
   description?: string;
   /**
    * @remarks
-   * The verification signature or PoC echo text for emergency vulnerabilities. Shared schema key for emergency or application vulnerability scenarios: This key is usually not output for CVE records in this API.
+   * The verification signature or PoC echo text for emergency vulnerabilities. Shared schema key for emergency and application vulnerability scenarios: This key is typically not output for CVE records in this API.
    * 
    * @example
    * com.xxl.rpc.util.XxlRpcException: xxl-rpc request data is empty.\n\tat com.xxl.rpc.remoting.net.impl.servlet.serve"
@@ -341,7 +341,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson e
   emgProof?: string;
   /**
    * @remarks
-   * The public IP address of the asset associated with the vulnerability, which is the original IP address reported by the collection agent. Shared schema key for application vulnerability scenarios: This key is usually not output for CVE records in this API.
+   * The public IP address of the asset associated with the vulnerability, which is the original IP address reported by the collection agent. Shared schema key for application vulnerability scenarios: This key is typically not output for CVE records in this API.
    * 
    * @example
    * 1.2.XX.XX
@@ -349,7 +349,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson e
   ip?: string;
   /**
    * @remarks
-   * The timestamp when the vulnerability was last detected. This is a redundant field in the extended information, and the semantics are the same as VulRecords.LastTs. Unit: milliseconds. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+   * The timestamp when the vulnerability was last detected. This is a redundant field within the extended information, and the semantics are the same as those of VulRecords.LastTs. The value is in milliseconds. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
    * 
    * @example
    * 1620404763000
@@ -357,7 +357,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson e
   lastTs?: number;
   /**
    * @remarks
-   * The score factor object for the vulnerability fix necessity. The total score is calculated as TotalScore = max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor.
+   * The score factor object for the vulnerability fix necessity. The total score is calculated as follows: TotalScore = max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor.
    */
   necessity?: DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonNecessity;
   /**
@@ -378,7 +378,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson e
   osRelease?: string;
   /**
    * @remarks
-   * The ID of the vulnerability record, which is the redundant primary key in the extended information. The semantics are the same as VulRecords.PrimaryId. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+   * The ID of the vulnerability record, which is a redundant primary key within the extended information. The semantics are the same as those of VulRecords.PrimaryId. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
    * 
    * @example
    * 111
@@ -391,7 +391,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson e
   rpmEntityList?: DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRpmEntityList[];
   /**
    * @remarks
-   * The vulnerability status in string format. The enumeration semantics are the same as VulRecords.Status. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+   * The vulnerability status in string format. The enumeration semantics are the same as those of VulRecords.Status. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
    * 
    * @example
    * 1
@@ -399,7 +399,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson e
   status?: string;
   /**
    * @remarks
-   * The vulnerability tag in the extended information. The semantics are the same as VulRecords.Tag (oval or custom). Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+   * The vulnerability tag within the extended information. The semantics are the same as those of VulRecords.Tag (oval or custom). Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
    * 
    * @example
    * oval
@@ -407,7 +407,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson e
   tag?: string;
   /**
    * @remarks
-   * The vulnerability address, which is the target URL for application vulnerabilities. Shared schema key for application vulnerability scenarios: This key is usually not output for CVE records in this API.
+   * The vulnerability address, which is the target URL for application vulnerabilities. Shared schema key for application vulnerability scenarios: This key is typically not output for CVE records in this API.
    * 
    * @example
    * http://39.99.XX.XX:30005/toLogin
@@ -474,7 +474,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson e
 export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Model {
   /**
    * @remarks
-   * The alias of the vulnerability (title of the Security notices). If the requested language is Chinese (zh) and a Chinese risk description exists, the Chinese description overwrites this field. If no notice is available, the backoff is the "CVE ID: title" format.
+   * The alias of the vulnerability, which is the title of the Security notices. If the requested language is Chinese (zh) and a Chinese risk description exists, the Chinese description overwrites this field. If no advisory is available, the value backoffs to the "CVE ID: title" format.
    * 
    * @example
    * RHSA-2019:0230-Important: polkit security update
@@ -482,14 +482,14 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   aliasName?: string;
   /**
    * @remarks
-   * The Security Center authorization version bound to the asset. Valid values:
+   * The Security Center authorization edition bound to the asset. Valid values:
    * - **1**: Free Edition.
    * - **6**: Anti-virus Edition.
-   * - **5**: Advanced Edition.
+   * - **5**: Premium Edition.
    * - **3**: Enterprise Edition.
    * - **7**: Ultimate Edition.
    * - **8**: Multi-edition.
-   * - **10**: Value-added service edition (purchased separately).
+   * - **10**: Value-added Service Edition.
    * - **33**: Free Enterprise Edition.
    * 
    * @example
@@ -500,7 +500,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
    * @remarks
    * Indicates whether the asset is bound to an authorization. Valid values:
    * - **true**: Bound.
-   * - **false**: Not bound. The authorization is not purchased.
+   * - **false**: Unbound. The authorization is not purchased.
    */
   bind?: boolean;
   /**
@@ -526,7 +526,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   groupId?: number;
   /**
    * @remarks
-   * The image information (image repository address:tag). This field is not populated and remains empty for the CVE (host Linux software vulnerability) path of this API. The example is provided only for reference of the field format.
+   * The image information in the format of image repository address:tag. This field is not populated for the CVE (host Linux software vulnerability) path of this API and is always empty. The example is provided only for reference of the field format.
    * 
    * @example
    * registry-cn-**-vpc.ack.**.com/acs/ack-node-problem-detector:v0.8.16-8ed7053-**
@@ -622,7 +622,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   modifyTs?: number;
   /**
    * @remarks
-   * The vulnerability name, which is the OVAL definition ID, in the format of oval:com.redhat.rhsa:def:YYYYNNNN.
+   * The vulnerability name, which is the OVAL definition ID. The format is similar to oval:com.redhat.rhsa:def:YYYYNNNN.
    * 
    * @example
    * oval:com.redhat.rhsa:def:20170574
@@ -630,7 +630,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   name?: string;
   /**
    * @remarks
-   * The namespace (image or Kubernetes module vulnerability scenarios). This field is not populated and remains empty for the CVE (host Linux software vulnerability) path of this API. The example is provided only for reference of the field format.
+   * The namespace in image or Kubernetes module vulnerability scenarios. This field is not populated for the CVE (host Linux software vulnerability) path of this API and is always empty. The example is provided only for reference of the field format.
    * 
    * @example
    * kube-system
@@ -639,9 +639,9 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   /**
    * @remarks
    * The necessity level for fixing the vulnerability. Valid values:
-   * - **asap**: High. Fix the vulnerability as soon as possible.
-   * - **later**: Medium. The fix can be delayed.
-   * - **nntf**: Low. The fix is not required for now.
+   * - **asap**: High-priority vulnerability.
+   * - **later**: Medium-priority vulnerability.
+   * - **nntf**: Low-priority vulnerability.
    * 
    * @example
    * asap
@@ -656,7 +656,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   online?: boolean;
   /**
    * @remarks
-   * The name of the operating system of the asset, such as CentOS 7.2 64-bit.
+   * The name of the asset operating system, such as CentOS 7.2 64-bit.
    * 
    * @example
    * CentOS 7.2 64-bit
@@ -682,7 +682,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   primaryId?: number;
   /**
    * @remarks
-   * The percentage of the vulnerability fix progress. Valid values: 0 to 100. The value is 0 when the status is Fixing or Verifying (status 4 or 6) and an active fix batch exists. Otherwise, the value increases linearly from 0 to 99 in 8-minute windows starting from the time the status was modified. The value is always 100 for other statuses.
+   * The percentage of the vulnerability fix progress. Valid values range from 0 to 100. The value is 0 when the status is Fixing or Verifying (status 4 or 6) and an active fix batch exists. Otherwise, the value increases linearly from 0 to 99 in 8-minute windows starting from the time the status was modified. The value is always 100 for other statuses.
    * 
    * @example
    * 100
@@ -701,12 +701,12 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   raspDefend?: number;
   /**
    * @remarks
-   * The real-time Defense mode pattern of the RASP client. Valid values:
+   * The real-time Defense mode of the RASP client. Valid values:
    * - **0**: Unprotected.
-   * - **1**: monitoring.
+   * - **1**: Monitoring.
    * - **2**: Block.
    * - **3**: Disabled.
-   * This field has no padding for the CVE (host Linux software vulnerability) path in this API and is always empty. The example is provided only for reference of the field format.
+   * No padding is applied to this field for the CVE (host Linux software vulnerability) path in this API, and it is always empty. The example is provided only for reference of the field pattern.
    * 
    * @example
    * 1
@@ -737,7 +737,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   related?: string;
   /**
    * @remarks
-   * The timestamp when the vulnerability was fixed. The value is a UNIX timestamp in milliseconds. This field is available only when the fix is initiated from the console.
+   * The timestamp when the vulnerability was fixed. The value is a UNIX timestamp in milliseconds. This field is populated only when the fix is initiated from the console.
    * 
    * @example
    * 1541207563000
@@ -745,7 +745,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   repairTs?: number;
   /**
    * @remarks
-   * The return code of the fix operation. A value of **0** indicates a successful fix. A non-zero value indicates a failure code. Known failure codes: 202 (check timeout), 8038 or 9003 (version mismatch), 9000 (incomplete fix information), 9001 (package not ready), 9002 (execution timeout), 9004 (communication failure), 9005 (system version too low), 9006 (fix exception), 9007 (retry timeout), and 9008 (RPM collection timeout). The pre-check success code is 8888. The pre_ prefix is removed during display.
+   * The return code of the fix operation. A value of **0** indicates a successful fix. A non-zero value indicates a failure code. Known failure codes include: 202 (check timeout), 8038 or 9003 (version mismatch), 9000 (incomplete fix information), 9001 (package not ready), 9002 (execution timeout), 9004 (communication failure), 9005 (system version too low), 9006 (fix exception), 9007 (retry timeout), and 9008 (RPM collection timeout). The pre-check success code is 8888. The pre_ prefix is removed during display.
    * 
    * @example
    * 0
@@ -753,7 +753,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   resultCode?: string;
   /**
    * @remarks
-   * The return message of the fix operation, which corresponds to ResultCode, such as timeout.
+   * The return message of the fix operation, which corresponds to the ResultCode. Example: timeout.
    * 
    * @example
    * timeout
@@ -761,7 +761,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   resultMessage?: string;
   /**
    * @remarks
-   * The vulnerability rule tag, such as **AI** (AI component vulnerabilities). This field is not populated and remains empty for the CVE (host Linux software vulnerability) path of this API. The example is provided only for reference of the field format.
+   * The vulnerability rule tag, such as **AI** (AI component vulnerabilities). This field is not populated for the CVE (host Linux software vulnerability) path of this API and is always empty. The example is provided only for reference of the field format.
    * 
    * @example
    * AI
@@ -783,10 +783,10 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   status?: number;
   /**
    * @remarks
-   * The vulnerability label (source of the matching pattern). Valid values:
-   * - **oval**: system vulnerability matched by the OVAL pattern.
-   * - **custom**: Vulnerabilities matched by the custom pattern.
-   * This field can be empty for other sources or historical data.
+   * The vulnerability label, which indicates the source of the matching pattern. Valid values:
+   * - **oval**: system vulnerability matched by using the OVAL pattern.
+   * - **custom**: Vulnerabilities matched by using the custom pattern.
+   * This field can be empty for vulnerabilities from other sources or historical data.
    * 
    * @example
    * oval
@@ -794,7 +794,7 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
   tag?: string;
   /**
    * @remarks
-   * The vulnerability type. This API always returns **cve** (Linux software vulnerability).
+   * The vulnerability type. This value is fixed as **cve** (Linux software vulnerability) for this API.
    * 
    * @example
    * cve
@@ -911,12 +911,12 @@ export class DescribeAutoFixVulListResponseBodyDataVulRecords extends $dara.Mode
 export class DescribeAutoFixVulListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The pagination information object. Fields may be empty in scenarios with empty results, such as no matching batches or an empty Uuid.
+   * The pagination information object. Fields may be empty in scenarios with no results, such as when no matching batches are found or the Uuid is empty.
    */
   pageInfo?: DescribeAutoFixVulListResponseBodyDataPageInfo;
   /**
    * @remarks
-   * The list of vulnerability records. Each item represents a CVE (Linux software) vulnerability record for the server, including the status, fix progress, fix necessity, extended information, and machine and container information. It only includes vulnerabilities covered by automatic fix batches and with a status of 1, 2, 4, 6, 7, or 8.
+   * The list of vulnerability records. Each item represents a CVE (Linux software) vulnerability record for the server, including the status, fix progress, fix necessity, extended information, and server and container information. This list includes only vulnerabilities covered by automatic fix batches and with a status of 1, 2, 4, 6, 7, or 8.
    */
   vulRecords?: DescribeAutoFixVulListResponseBodyDataVulRecords[];
   static names(): { [key: string]: string } {
@@ -951,7 +951,7 @@ export class DescribeAutoFixVulListResponseBodyData extends $dara.Model {
 export class DescribeAutoFixVulListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, and any other value indicates failure. You can use this field to determine the cause of the failure.
+   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
    * 
    * @example
    * 200
@@ -959,12 +959,12 @@ export class DescribeAutoFixVulListResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data object, which contains pagination information (PageInfo) and a list of vulnerability records (VulRecords).
+   * The data object returned in the response, which includes pagination information (PageInfo) and a list of vulnerability records (VulRecords).
    */
   data?: DescribeAutoFixVulListResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+   * The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 2F26AB2A-1075-488F-8472-40E5DB486ACC

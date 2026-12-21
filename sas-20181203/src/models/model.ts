@@ -712,6 +712,7 @@ export { GetModuleConfigStatusResponseBodyDataModuleConfigResults } from './GetM
 export { GetModuleConfigStatusResponseBodyData } from './GetModuleConfigStatusResponseBody';
 export { GetModuleTrialAuthInfoResponseBodyDataTrialRecordList } from './GetModuleTrialAuthInfoResponseBody';
 export { GetModuleTrialAuthInfoResponseBodyData } from './GetModuleTrialAuthInfoResponseBody';
+export { GetObjectScanEventResponseBodyDataDeepAnalyzeInfo } from './GetObjectScanEventResponseBody';
 export { GetObjectScanEventResponseBodyDataDetails } from './GetObjectScanEventResponseBody';
 export { GetObjectScanEventResponseBodyData } from './GetObjectScanEventResponseBody';
 export { GetOnceTaskResultInfoResponseBodyTaskInfo } from './GetOnceTaskResultInfoResponseBody';

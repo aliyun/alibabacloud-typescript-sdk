@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class InstallHybridProxyRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
+   * 
+   * This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
    * 
    * @example
    * proxy-test
@@ -13,7 +15,9 @@ export class InstallHybridProxyRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The installation code.
+   * The client installation code.
+   * 
+   * This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
    * 
    * @example
    * Z9c8SA
@@ -21,7 +25,9 @@ export class InstallHybridProxyRequest extends $dara.Model {
   installCode?: string;
   /**
    * @remarks
-   * The UUIDs of the proxy servers.
+   * The list of UUIDs for the proxy machines.
+   * 
+   * This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
    */
   yundunUuids?: string[];
   static names(): { [key: string]: string } {

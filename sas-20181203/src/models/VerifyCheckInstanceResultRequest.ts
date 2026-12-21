@@ -40,6 +40,10 @@ export class VerifyCheckInstanceResultRequest extends $dara.Model {
    * Note: This parameter is actually required. If it is not provided, the API returns a 400 error (Code: -101).
    */
   instanceIds?: string[];
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

@@ -7,11 +7,11 @@ export class ListFileDetectCustomRuleResponseBodyDataRuleContent extends $dara.M
    * @remarks
    * The type of the matching item. Valid values:
    * 
-   * - **MD5**: The MD5 hash of the file.
+   * - **MD5**: file MD5 hash
    * 
-   * - **SHA256**: The SHA-256 hash of the file.
+   * - **SHA256**: file SHA-256 hash
    * 
-   * - **PATH**: The file path.
+   * - **PATH**: file path
    * 
    * @example
    * PATH
@@ -29,15 +29,15 @@ export class ListFileDetectCustomRuleResponseBodyDataRuleContent extends $dara.M
    * @remarks
    * The matching operator. Valid values:
    * 
-   * - **str_equal**: Equal to.
+   * - **str_equal**: string equal
    * 
-   * - **str_not_equal**: Not equal to.
+   * - **str_not_equal**: string not equal
    * 
-   * - **contains**: Contains.
+   * - **contains**: contains
    * 
-   * - **not_contains**: Does not contain.
+   * - **not_contains**: not contains
    * 
-   * - **regex**: Regular expression match.
+   * - **regex**: regular expression match
    * 
    * @example
    * str_equal
@@ -73,7 +73,7 @@ export class ListFileDetectCustomRuleResponseBodyData extends $dara.Model {
    * @remarks
    * The selected asset scope. Valid values:
    * 
-   * - **all_bucket**: All buckets.
+   * - **all_bucket**: all buckets
    * 
    * @example
    * all_bucket
@@ -81,7 +81,7 @@ export class ListFileDetectCustomRuleResponseBodyData extends $dara.Model {
   assetSelectionFlag?: string;
   /**
    * @remarks
-   * The list of buckets where the rule takes effect.
+   * The list of buckets to which the rule applies.
    */
   bucketList?: string[];
   /**
@@ -128,9 +128,11 @@ export class ListFileDetectCustomRuleResponseBodyData extends $dara.Model {
    * @remarks
    * The risk level. Valid values:
    * 
-   * - **high**: High-risk.
-   * - **medium**: Medium-risk.
-   * - **low**: Low-risk.
+   * - **high**: high risk
+   * 
+   * - **medium**: medium risk
+   * 
+   * - **low**: low risk
    * 
    * @example
    * medium
@@ -144,8 +146,8 @@ export class ListFileDetectCustomRuleResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The product type for which the rule takes effect. Valid values:
-   * - **OSS**: Object Storage Service (OSS).
-   * - **NAS**: File Storage NAS.
+   * - **OSS**: Object Storage Service (OSS)
+   * - **NAS**: File Storage NAS
    * This parameter may be empty for historical rules.
    * 
    * @example
@@ -154,11 +156,11 @@ export class ListFileDetectCustomRuleResponseBodyData extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The status of the rule. Valid values:
+   * The rule status. Valid values:
    * 
-   * - **0**: Disabled.
+   * - **0**: disabled
    * 
-   * - **1**: Enabled.
+   * - **1**: enabled
    * 
    * @example
    * 0
@@ -222,7 +224,7 @@ export class ListFileDetectCustomRuleResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The current page number of the returned result.
+   * The current page number.
    * 
    * @example
    * 1
@@ -230,7 +232,7 @@ export class ListFileDetectCustomRuleResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned per page in a paging query.
+   * The maximum number of entries returned per page during paging in a paged query.
    * 
    * @example
    * 20

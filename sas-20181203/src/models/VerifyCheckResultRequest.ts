@@ -21,6 +21,10 @@ export class VerifyCheckResultRequest extends $dara.Model {
    * The list of instance IDs for the assets of the check items.
    */
   instanceIds?: string[];
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

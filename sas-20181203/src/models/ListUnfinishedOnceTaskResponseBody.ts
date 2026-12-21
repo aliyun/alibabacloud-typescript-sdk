@@ -13,7 +13,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo extends $d
   appName?: string;
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
    * a765ba1435e7f9446065370e9a41****
@@ -21,7 +21,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo extends $d
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name. This parameter is required to query the instance list of a specific cluster under the service.
+   * The parameter required to query the list of instances in a cluster under the service.
    * 
    * @example
    * ACK-test-****
@@ -45,7 +45,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo extends $d
   image?: string;
   /**
    * @remarks
-   * The node instance ID.
+   * The instance ID of the node.
    * 
    * @example
    * i-0xi5mxvtmfw9****
@@ -53,7 +53,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo extends $d
   nodeInstanceId?: string;
   /**
    * @remarks
-   * The node IP address.
+   * The IP address of the node.
    * 
    * @example
    * 172.18.XXX.XXX
@@ -61,7 +61,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo extends $d
   nodeIp?: string;
   /**
    * @remarks
-   * The node name.
+   * The name of the node.
    * 
    * @example
    * pztest****
@@ -69,7 +69,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo extends $d
   nodeName?: string;
   /**
    * @remarks
-   * The image pod information.
+   * The pod information of the image.
    * 
    * @example
    * expoit-law-****
@@ -77,7 +77,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo extends $d
   pod?: string;
   /**
    * @remarks
-   * The region where the server image resides.
+   * The region where the server image is located.
    * 
    * @example
    * cn-hangzhou
@@ -85,7 +85,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo extends $d
   regionId?: string;
   /**
    * @remarks
-   * The image repository ID.
+   * The ID of the image repository.
    * 
    * @example
    * crr-r88w2vryp8m****
@@ -93,7 +93,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo extends $d
   repoId?: string;
   /**
    * @remarks
-   * The image repository name.
+   * The name of the image repository.
    * 
    * @example
    * testyyy
@@ -101,7 +101,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo extends $d
   repoName?: string;
   /**
    * @remarks
-   * The image namespace.
+   * The namespace of the image.
    * 
    * @example
    * bitn***
@@ -183,7 +183,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasks extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * Indicates whether the task is completed.
+   * Indicates whether the task is completed. Valid values:
    * - **0**: Not completed.
    * - **1**: Completed.
    * 
@@ -201,7 +201,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasks extends $dara.Model {
   finishCount?: number;
   /**
    * @remarks
-   * The export progress percentage (%).
+   * The export progress in percentage.
    * 
    * @example
    * 75
@@ -261,7 +261,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasks extends $dara.Model {
   target?: string;
   /**
    * @remarks
-   * The scan object type. Valid values:
+   * The scanned object type. Valid values:
    * - **IMAGE_REPO**: Image repository.
    * - **IMAGE**: Image.
    * 
@@ -279,7 +279,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasks extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The image scan information.
+   * The information related to the image scan.
    */
   taskImageInfo?: ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo;
   /**
@@ -300,7 +300,7 @@ export class ListUnfinishedOnceTaskResponseBodyOnceTasks extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The total count. This parameter takes effect during paged query with paging.
+   * The total count. This parameter takes effect during paging in a paged query.
    * 
    * @example
    * 30
@@ -368,7 +368,7 @@ export class ListUnfinishedOnceTaskResponseBody extends $dara.Model {
   onceTasks?: ListUnfinishedOnceTaskResponseBodyOnceTasks[];
   /**
    * @remarks
-   * The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * F5CF78A7-30AA-59DB-847F-13EE3AE7****

@@ -3,6 +3,10 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ModifyClientConfStrategyRequest extends $dara.Model {
+  /**
+   * @example
+   * 1766185894104675
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

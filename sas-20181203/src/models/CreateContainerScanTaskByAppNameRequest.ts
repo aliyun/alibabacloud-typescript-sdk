@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateContainerScanTaskByAppNameRequest extends $dara.Model {
   /**
    * @remarks
-   * The container application names.
+   * The names of the container applications.
    * 
    * @example
    * app-centos-01

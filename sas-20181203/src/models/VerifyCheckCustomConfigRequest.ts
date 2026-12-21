@@ -274,6 +274,10 @@ export class VerifyCheckCustomConfigRequest extends $dara.Model {
    * The repair parameters supported by the repair feature of the check item.
    */
   repairConfigs?: VerifyCheckCustomConfigRequestRepairConfigs[];
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

@@ -16,6 +16,10 @@ export class RemoveCheckInstanceResultWhiteListRequest extends $dara.Model {
    * The instance IDs to query. Separate multiple instance IDs with commas (,).
    */
   instanceIds?: string[];
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

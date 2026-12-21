@@ -38,6 +38,10 @@ export class OperateSuspiciousOverallConfigRequest extends $dara.Model {
    * true
    */
   noTargetAsOn?: boolean;
+  /**
+   * @example
+   * 1766185894104675
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

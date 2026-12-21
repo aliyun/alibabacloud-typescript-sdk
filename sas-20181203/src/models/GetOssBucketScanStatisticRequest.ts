@@ -11,8 +11,8 @@ export class GetOssBucketScanStatisticRequest extends $dara.Model {
   /**
    * @remarks
    * The data source. Valid values:
-   * - **API**: API-based scan.
-   * - **OSS**: OSS-based scan.
+   * - **API**: API detection.
+   * - **OSS**: OSS detection.
    * 
    * @example
    * API

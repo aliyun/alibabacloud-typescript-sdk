@@ -37,7 +37,7 @@ export class DescribeContainerServiceK8sClusterKritisStatusResponseBodyKritisSta
 export class DescribeContainerServiceK8sClusterKritisStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The Kritis status information of the Container Service for Kubernetes cluster.
+   * The Kritis status information of the ACK cluster.
    */
   kritisStatus?: DescribeContainerServiceK8sClusterKritisStatusResponseBodyKritisStatus;
   /**

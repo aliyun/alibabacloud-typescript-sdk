@@ -85,9 +85,6 @@ export class CreateBackupPolicyRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies the UUIDs of the servers to protect.
-   * 
-   * @example
-   * ["3bb30859-b3b5-4f28-868f-b0892c98****", "3bb30859-b3b5-4f28-868f-b0892c98****"]
    */
   uuidList?: string[];
   static names(): { [key: string]: string } {

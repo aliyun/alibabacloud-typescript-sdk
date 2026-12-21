@@ -13,6 +13,10 @@ export class UpdateClientAlertModeRequest extends $dara.Model {
    * balance
    */
   mode?: string;
+  /**
+   * @example
+   * 1766185894104675
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

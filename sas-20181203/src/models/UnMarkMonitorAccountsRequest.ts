@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class UnMarkMonitorAccountsRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the member accounts.
-   * > You can invoke the [ListAccountsInResourceDirectory](~~ListAccountsInResourceDirectory~~) operation to obtain the IDs of the member accounts.
+   * The list of IDs of member accounts.
+   * > You can invoke the [ListAccountsInResourceDirectory](~~ListAccountsInResourceDirectory~~) operation to obtain the IDs of member accounts.
    * 
    * This parameter is required.
    * 

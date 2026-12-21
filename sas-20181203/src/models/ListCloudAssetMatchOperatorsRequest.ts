@@ -14,6 +14,10 @@ export class ListCloudAssetMatchOperatorsRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

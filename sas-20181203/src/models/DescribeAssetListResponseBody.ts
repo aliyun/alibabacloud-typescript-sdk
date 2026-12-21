@@ -5,21 +5,21 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAssetListResponseBodyAssetList extends $dara.Model {
   /**
    * @remarks
-   * The encoding of the asset type, which is the machine_type encoding in character string format. Valid values:
-   * - **0**: ECS cloud server
+   * The encoding of the asset type, which is the machine_type encoding in string format. Valid values:
+   * - **0**: ECS server
    * - **1**: SLB load balancing
    * - **2**: NAT gateway
    * - **3**: ApsaraDB RDS instance
    * - **4**: ApsaraDB for MongoDB instance
    * - **5**: ApsaraDB for Redis instance
-   * - **6**: container image
-   * - **7**: container
+   * - **6**: Container image
+   * - **7**: Container
    * - **8**: ACK cluster
    * - **9**: VPC
    * - **11**: ActionTrail
-   * - **12**: Alibaba Cloud CDN
+   * - **12**: CDN
    * - **13**: SSL Certificates Service
-   * - **14**: Apsara DevOps
+   * - **14**: Yunxiao
    * - **15**: RAM
    * - **16**: Anti-DDoS
    * - **17**: WAF
@@ -37,9 +37,9 @@ export class DescribeAssetListResponseBodyAssetList extends $dara.Model {
   assetType?: string;
   /**
    * @remarks
-   * The status of the agent. Valid values:
-   * - **online**: The agent is online and protected.
-   * - **offline**: The agent is offline and unprotected.
+   * The status of the client (agent). Valid values:
+   * - **online**: The client is online and protected.
+   * - **offline**: The client is offline and unprotected.
    * - **pause**: Protection is paused.
    * 
    * @example
@@ -72,7 +72,7 @@ export class DescribeAssetListResponseBodyAssetList extends $dara.Model {
   intranetIp?: string;
   /**
    * @remarks
-   * The IP address of the asset. The IP address can be a public or private IP address based on the IP address type.
+   * The IP address of the asset. The IP address is a public or private IP address based on the IP address type.
    * 
    * @example
    * 1.2.XX.XX
@@ -98,7 +98,7 @@ export class DescribeAssetListResponseBodyAssetList extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The name of the region. The name is rendered in the language specified by the Lang parameter.
+   * The name of the region. The name is rendered based on the language specified by the Lang parameter.
    * 
    * @example
    * China (Hangzhou)
@@ -159,7 +159,7 @@ export class DescribeAssetListResponseBody extends $dara.Model {
   assetList?: DescribeAssetListResponseBodyAssetList[];
   /**
    * @remarks
-   * The page number of the current page. Pages start from 1.
+   * The page number of the current page. Pages start from page 1.
    * 
    * @example
    * 1
@@ -183,7 +183,7 @@ export class DescribeAssetListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of assets that meet the filter conditions.
+   * The total number of assets that meet the query conditions.
    * 
    * @example
    * 50

@@ -6,7 +6,7 @@ export class ModifyAccessKeyLeakDealRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the AccessKey leak record.
-   * > You can call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter. This parameter and the **IdList** parameter cannot both be empty.
+   * >You can call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter. This parameter and the **IdList** parameter cannot both be empty.
    * 
    * @example
    * 123
@@ -14,12 +14,12 @@ export class ModifyAccessKeyLeakDealRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The list of AccessKey leak record IDs.
+   * The IDs of the AccessKey leak records.
    */
   idList?: number[];
   /**
    * @remarks
-   * The remarks for processing the AccessKey leak record.
+   * The remarks for handling the AccessKey leak record.
    * 
    * @example
    * disabled.
@@ -27,10 +27,10 @@ export class ModifyAccessKeyLeakDealRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The method used to process the AccessKey leak information. Valid values:
-   * - **manual**: Manually processes the record.
-   * - **disable**: Disables the AccessKey.
-   * - **add-whitelist**: Adds the AccessKey to the whitelist.
+   * The method used to process AccessKey leak information. Valid values:
+   * - **manual**: Manual processing.
+   * - **disable**: Disable.
+   * - **add-whitelist**: Add to the whitelist.
    * 
    * This parameter is required.
    * 

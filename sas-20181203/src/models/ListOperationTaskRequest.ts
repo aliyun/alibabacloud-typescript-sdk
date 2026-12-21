@@ -95,6 +95,10 @@ export class ListOperationTaskRequest extends $dara.Model {
    * 10
    */
   pageSize?: number;
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

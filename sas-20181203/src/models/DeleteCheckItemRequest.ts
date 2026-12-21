@@ -10,6 +10,10 @@ export class DeleteCheckItemRequest extends $dara.Model {
    * This parameter is required.
    */
   checkIds?: number[];
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
