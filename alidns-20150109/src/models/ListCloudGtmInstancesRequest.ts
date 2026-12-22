@@ -7,22 +7,25 @@ export class ListCloudGtmInstancesRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * - zh-CN: Chinese.
+   * - zh-CN: Chinese
    * 
-   * - en-US: English.
+   * - en-US: English
    * 
    * @example
    * en-US
    */
   acceptLanguage?: string;
   /**
+   * @remarks
+   * The billing method of the instance.
+   * 
    * @example
    * postpay/prepay
    */
   chargeType?: string;
   /**
    * @remarks
-   * A client token that is used to ensure the idempotence of the request. Generate a unique value on the client. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * 1ae05db4-10e7-11ef-b126-00163e24****
@@ -30,7 +33,7 @@ export class ListCloudGtmInstancesRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The ID of the GTM instance.
+   * The GTM instance ID.
    * 
    * @example
    * gtm-cn-jmp3qnw****
@@ -38,7 +41,7 @@ export class ListCloudGtmInstancesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the instance. This helps you identify the business purpose of the instance.
+   * The name of the instance, which helps identify the business purpose of the instance.
    * 
    * @example
    * test
@@ -46,7 +49,7 @@ export class ListCloudGtmInstancesRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The page number. The value starts from **1**. The default value is **1**.
+   * The page number. Starting value: **1**. Default value: **1**.
    * 
    * This parameter is required.
    * 
@@ -56,7 +59,7 @@ export class ListCloudGtmInstancesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. The maximum value is **100**. The default value is **20**.
+   * The paging Settings for a paged query specify the number of entries per page. Maximum value: **100**. Default value: **20**.
    * 
    * This parameter is required.
    * 

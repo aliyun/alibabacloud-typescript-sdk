@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReplaceCloudGtmInstanceConfigAddressPoolResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the request.
+   * The ID of the request.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382
@@ -13,11 +13,9 @@ export class ReplaceCloudGtmInstanceConfigAddressPoolResponseBody extends $dara.
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
-   * 
-   * - true: The operation was successful.
-   * 
-   * - false: The operation failed.
+   * Indicates whether the operation is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

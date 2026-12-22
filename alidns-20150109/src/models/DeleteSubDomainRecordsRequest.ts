@@ -30,7 +30,7 @@ export class DeleteSubDomainRecordsRequest extends $dara.Model {
    * @remarks
    * The host record.
    * 
-   * To resolve @.example.com, set the host record to \\"@\\" instead of leaving it empty.
+   * To resolve @.example.com, set the host record to \"@\" instead of leaving it empty.
    * 
    * This parameter is required.
    * 

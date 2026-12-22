@@ -78,7 +78,7 @@ export class DescribeCloudGtmSystemLinesResponseBody extends $dara.Model {
    * The data of the system lines in a tree structure. The complete data is not listed due to its large size.
    * 
    * @example
-   * "SystemLinesTree":"[{\\"displayName\\":\\"默认\\",\\"id\\":\\"default\\",\\"isAvailable\\":true,\\"name\\":\\"默认\\",\\"parentId\\":\\"\\"}
+   * "SystemLinesTree":"[{\"displayName\":\"默认\",\"id\":\"default\",\"isAvailable\":true,\"name\":\"默认\",\"parentId\":\"\"}
    */
   systemLinesTree?: string;
   static names(): { [key: string]: string } {

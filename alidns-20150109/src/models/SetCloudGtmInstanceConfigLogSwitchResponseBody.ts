@@ -13,11 +13,9 @@ export class SetCloudGtmInstanceConfigLogSwitchResponseBody extends $dara.Model 
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful:
-   * 
-   * - **true**: The operation was successful.
-   * 
-   * - **false**: The operation failed.
+   * Indicates whether the operation was successful. Valid values:
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

@@ -74,7 +74,7 @@ export class DescribeRecordLogsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of logs returned on the current page.
+   * The number of log entries returned in the current query.
    * 
    * @example
    * 2
@@ -91,7 +91,7 @@ export class DescribeRecordLogsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of logs.
+   * The total number of log entries.
    * 
    * @example
    * 2

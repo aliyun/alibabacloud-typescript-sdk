@@ -15,7 +15,7 @@ export class DescribeDomainStatisticsSummaryRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The keyword. The search is performed in \\`%KeyWord%\\` mode and is case-insensitive.
+   * The keyword. The search is performed in \`%KeyWord%\` mode and is case-insensitive.
    * 
    * @example
    * test

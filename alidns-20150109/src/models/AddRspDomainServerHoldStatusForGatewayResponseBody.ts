@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddRspDomainServerHoldStatusForGatewayResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that was attempted.
    * 
    * @example
    * AddRspDomainServerHoldStatusForGateway
@@ -13,7 +13,7 @@ export class AddRspDomainServerHoldStatusForGatewayResponseBodyAccessDeniedDetai
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorized entity.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class AddRspDomainServerHoldStatusForGatewayResponseBodyAccessDeniedDetai
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The ID of the owner of the authorized entity.
+   * The ID of the owner of the authorized principal.
    * 
    * @example
    * 1046973331XXXX
@@ -37,7 +37,7 @@ export class AddRspDomainServerHoldStatusForGatewayResponseBodyAccessDeniedDetai
   authPrincipalType?: string;
   /**
    * @remarks
-   * The complete diagnostic information after encryption.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
@@ -45,11 +45,9 @@ export class AddRspDomainServerHoldStatusForGatewayResponseBodyAccessDeniedDetai
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason why the authorization failed. Valid values:
-   * 
-   * - ExplicitDeny: The access is explicitly denied.
-   * 
-   * - ImplicitDeny: The access is implicitly denied.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicitly denied.
+   * - ImplicitDeny: Implicitly denied.
    * 
    * @example
    * ImplicitDeny
@@ -129,17 +127,19 @@ export class AddRspDomainServerHoldStatusForGatewayResponseBodyData extends $dar
 export class AddRspDomainServerHoldStatusForGatewayResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial. This field is returned only when Resource Access Management (RAM) verification fails.
+   * The details of the access denial. This field is returned only when RAM authentication fails.
    */
   accessDeniedDetail?: AddRspDomainServerHoldStatusForGatewayResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The returned data list.
+   * The list of returned data.
    */
   data?: AddRspDomainServerHoldStatusForGatewayResponseBodyData;
   /**
    * @remarks
-   * Indicates whether you can retry the request if it fails. A value of `true` indicates that you can retry. A value of `false` indicates that you cannot.
+   * Indicates whether the request can be retried if it fails. Valid values:
+   * - true: The request can be retried.
+   * - false: The request cannot be retried.
    * 
    * @example
    * true
@@ -155,7 +155,9 @@ export class AddRspDomainServerHoldStatusForGatewayResponseBody extends $dara.Mo
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. A value of `true` indicates success. A value of `false` indicates failure.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

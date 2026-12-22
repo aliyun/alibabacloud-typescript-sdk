@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ListCloudGtmInstanceConfigsRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language of the returned values. Valid values:
    * 
-   * - zh-CN: Chinese
+   * - zh-CN: Chinese.
    * 
-   * - en-US (default): English
+   * - en-US: English. This is the default value.
    * 
    * @example
    * en-US
@@ -17,7 +17,7 @@ export class ListCloudGtmInstanceConfigsRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. Generate a unique token for each request. The token can contain a maximum of 64 ASCII characters.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters.
    * 
    * @example
    * 1ae05db4-10e7-11ef-b126-00163e24****
@@ -25,11 +25,11 @@ export class ListCloudGtmInstanceConfigsRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The status of the domain name instance:
+   * The enable status of the domain name instance. Valid values:
    * 
-   * - enable: The GTM instance uses intelligent scheduling policies.
+   * - enable: Enabled. The intelligent scheduling policy of the GTM instance takes effect.
    * 
-   * - disable: The intelligent scheduling policies of the GTM instance are unavailable.
+   * - disable: Disabled. The intelligent scheduling policy of the GTM instance is unavailable.
    * 
    * @example
    * enable
@@ -37,7 +37,7 @@ export class ListCloudGtmInstanceConfigsRequest extends $dara.Model {
   enableStatus?: string;
   /**
    * @remarks
-   * The ID of the Global Traffic Manager (GTM) 3.0 instance.
+   * The instance ID of the Global Traffic Manager (GTM) 3.0.
    * 
    * @example
    * gtm-cn-wwo3a3h****
@@ -45,7 +45,7 @@ export class ListCloudGtmInstanceConfigsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The page number. The value starts from **1**. Default value: **1**.
+   * The page number. Starting value: **1**. Default value: **1**.
    * 
    * This parameter is required.
    * 
@@ -55,7 +55,7 @@ export class ListCloudGtmInstanceConfigsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page for a paged query. Maximum value: **100**. Default value: **20**.
+   * The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * This parameter is required.
    * 
@@ -73,7 +73,7 @@ export class ListCloudGtmInstanceConfigsRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The GTM access domain name. The domain name is a combination of the host record (ScheduleHostname) and the root or subdomain (ScheduleZoneName).
+   * The GTM access domain name. The format is the host record of the access domain name (the value of the ScheduleHostname parameter) followed by the root domain or subdomain (the value of the ScheduleZoneName parameter).
    * 
    * @example
    * www.example.com
@@ -81,7 +81,7 @@ export class ListCloudGtmInstanceConfigsRequest extends $dara.Model {
   scheduleDomainName?: string;
   /**
    * @remarks
-   * The root domain, such as example.com, or subdomain, such as a.example.com, of the GTM access domain name. This is typically a domain name that is hosted in an authoritative zone in the Alibaba Cloud DNS console and belongs to the same account as the GTM instance.
+   * The root domain (such as example.com) or subdomain (such as a.example.com) of the GTM access domain name. In most cases, this is a domain name hosted in the authoritative resolution feature of the Alibaba Cloud DNS console to parse and manage under the account to which the GTM instance belongs.
    * 
    * @example
    * example.com

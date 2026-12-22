@@ -51,7 +51,7 @@ export class DescribeRecordStatisticsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The host record. For example, to resolve www\\.example.com, set this parameter to www.
+   * The host record. For example, to resolve www\.example.com, set this parameter to www.
    * 
    * This parameter is required.
    * 

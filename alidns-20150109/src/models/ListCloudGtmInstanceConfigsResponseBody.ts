@@ -251,7 +251,7 @@ export class ListCloudGtmInstanceConfigsResponseBody extends $dara.Model {
   instanceConfigs?: ListCloudGtmInstanceConfigsResponseBodyInstanceConfigs;
   /**
    * @remarks
-   * The page number. The value starts from **1**. Default value: **1**.
+   * The page number. Starting value: **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -259,7 +259,7 @@ export class ListCloudGtmInstanceConfigsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: 100. Default value: 20.
+   * The number of entries returned per page in a paging query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20

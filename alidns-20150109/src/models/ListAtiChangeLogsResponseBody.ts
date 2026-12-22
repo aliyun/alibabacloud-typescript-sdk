@@ -21,7 +21,7 @@ export class ListAtiChangeLogsResponseBodyAccessDeniedDetail extends $dara.Model
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authorization principal.
+   * The ID of the owner of the authorization principal.
    * 
    * @example
    * 10469733312XXX
@@ -37,7 +37,7 @@ export class ListAtiChangeLogsResponseBodyAccessDeniedDetail extends $dara.Model
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted complete diagnostic message.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==
@@ -45,9 +45,9 @@ export class ListAtiChangeLogsResponseBodyAccessDeniedDetail extends $dara.Model
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
-   * - ExplicitDeny: explicit deny
-   * - ImplicitDeny: implicit deny
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicit denial.
+   * - ImplicitDeny: Implicit denial.
    * 
    * @example
    * ImplicitDeny
@@ -194,7 +194,7 @@ export class ListAtiChangeLogsResponseBody extends $dara.Model {
   logs?: ListAtiChangeLogsResponseBodyLogs;
   /**
    * @remarks
-   * The current page number. Minimum value: 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -218,7 +218,7 @@ export class ListAtiChangeLogsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries in the address list.
+   * The total number of addresses in the address list.
    * 
    * @example
    * 15

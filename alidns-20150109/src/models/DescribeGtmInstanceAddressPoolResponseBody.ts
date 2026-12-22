@@ -78,7 +78,7 @@ export class DescribeGtmInstanceAddressPoolResponseBodyAddrs extends $dara.Model
 export class DescribeGtmInstanceAddressPoolResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of addresses in the address pool.
+   * The number of addresses.
    * 
    * @example
    * 2
@@ -95,7 +95,7 @@ export class DescribeGtmInstanceAddressPoolResponseBody extends $dara.Model {
   addrs?: DescribeGtmInstanceAddressPoolResponseBodyAddrs;
   /**
    * @remarks
-   * The time when the address pool was created.
+   * The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2017-12-28T13:08Z
@@ -103,7 +103,7 @@ export class DescribeGtmInstanceAddressPoolResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The time when the address pool was created. This is a UNIX timestamp.
+   * The creation timestamp.
    * 
    * @example
    * 1527690629357
@@ -128,12 +128,9 @@ export class DescribeGtmInstanceAddressPoolResponseBody extends $dara.Model {
   /**
    * @remarks
    * The monitoring status. Valid values:
-   * 
-   * - **OPEN**: Enabled
-   * 
-   * - **CLOSE**: Disabled
-   * 
-   * - **UNCONFIGURED**: Not configured
+   * - **OPEN**: Enabled.
+   * - **CLOSE**: Disabled.
+   * - **UNCONFIGURED**: Unconfigured.
    * 
    * @example
    * OPEN
@@ -144,12 +141,12 @@ export class DescribeGtmInstanceAddressPoolResponseBody extends $dara.Model {
    * The name of the address pool.
    * 
    * @example
-   * 名称
+   * Name
    */
   name?: string;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 6856BCF6-11D6-4D7E-AC53-FD579933522B
@@ -159,9 +156,8 @@ export class DescribeGtmInstanceAddressPoolResponseBody extends $dara.Model {
    * @remarks
    * The availability status of the address pool. Valid values:
    * 
-   * - **AVAILABLE**: The address pool is available.
-   * 
-   * - **NOT_AVAILABLE**: The address pool is unavailable.
+   * - **AVAILABLE**: Available.
+   * - **NOT_AVAILABLE**: Unavailable.
    * 
    * @example
    * AVAILABLE
@@ -171,9 +167,8 @@ export class DescribeGtmInstanceAddressPoolResponseBody extends $dara.Model {
    * @remarks
    * The type of the address pool. Valid values:
    * 
-   * - **IP**: IP address
-   * 
-   * - **DOMAIN**: Domain name
+   * - **IP**: IP address.
+   * - **DOMAIN**: Domain name.
    * 
    * @example
    * IP
@@ -181,7 +176,7 @@ export class DescribeGtmInstanceAddressPoolResponseBody extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The time when the address pool was last updated.
+   * The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2017-12-28T13:08Z
@@ -189,7 +184,7 @@ export class DescribeGtmInstanceAddressPoolResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The time when the address pool was last updated. This is a UNIX timestamp.
+   * The update timestamp.
    * 
    * @example
    * 1527690629357

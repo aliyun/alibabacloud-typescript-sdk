@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SearchAtiAgentRegisterInfoMarketResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that was attempted.
    * 
    * @example
    * CreateUser
@@ -13,7 +13,7 @@ export class SearchAtiAgentRegisterInfoMarketResponseBodyAccessDeniedDetail exte
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class SearchAtiAgentRegisterInfoMarketResponseBodyAccessDeniedDetail exte
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authorization principal.
+   * The ID of the authorized principal owner.
    * 
    * @example
    * 10469733312XXX
@@ -37,7 +37,7 @@ export class SearchAtiAgentRegisterInfoMarketResponseBodyAccessDeniedDetail exte
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted diagnostic message.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==
@@ -45,9 +45,9 @@ export class SearchAtiAgentRegisterInfoMarketResponseBodyAccessDeniedDetail exte
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
-   * - ExplicitDeny: explicit deny.
-   * - ImplicitDeny: implicit deny.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: explicit denial
+   * - ImplicitDeny: implicit denial
    * 
    * @example
    * ImplicitDeny
@@ -211,7 +211,7 @@ export class SearchAtiAgentRegisterInfoMarketResponseBody extends $dara.Model {
   agents?: SearchAtiAgentRegisterInfoMarketResponseBodyAgents;
   /**
    * @remarks
-   * The number of entries per batch query.
+   * The number of entries to return per query.
    * 
    * @example
    * 500
@@ -219,7 +219,7 @@ export class SearchAtiAgentRegisterInfoMarketResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query.
+   * The token used to start the next query.
    * 
    * @example
    * 4698691
@@ -227,7 +227,7 @@ export class SearchAtiAgentRegisterInfoMarketResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The current page number. Minimum value: **1**. Default value: **1**.
+   * The page number. Pages start from page **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -235,7 +235,7 @@ export class SearchAtiAgentRegisterInfoMarketResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for the paged query. Settings: maximum value: **100**. Default value: **20**. This parameter controls paging behavior.
+   * The paging Settings for the number of entries returned per page in a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -243,7 +243,7 @@ export class SearchAtiAgentRegisterInfoMarketResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 6856BCF6-11D6-4D7E-AC53-FD579933522B

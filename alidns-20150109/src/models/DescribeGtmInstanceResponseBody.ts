@@ -21,10 +21,10 @@ export class DescribeGtmInstanceResponseBody extends $dara.Model {
   addressPoolNum?: number;
   /**
    * @remarks
-   * The alert contact group.
+   * The alert group.
    * 
    * @example
-   * [\\"日常测试-研发组\\"]
+   * ["Daily Test-R&D Team"]
    */
   alertGroup?: string;
   /**
@@ -37,11 +37,10 @@ export class DescribeGtmInstanceResponseBody extends $dara.Model {
   cname?: string;
   /**
    * @remarks
-   * The CNAME access mode. Valid values:
+   * The access mode. Valid values:
    * 
-   * - **SYSTEM_ASSIGN**: The system assigns a domain name.
-   * 
-   * - **CUSTOM**: You use a custom domain name.
+   * - **SYSTEM_ASSIGN**: System-assigned.
+   * - **CUSTOM**: Custom.
    * 
    * @example
    * CUSTOM
@@ -49,7 +48,7 @@ export class DescribeGtmInstanceResponseBody extends $dara.Model {
   cnameMode?: string;
   /**
    * @remarks
-   * The time when the instance was created.
+   * The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
    * 
    * @example
    * 2018-06-06T11:34Z
@@ -57,7 +56,7 @@ export class DescribeGtmInstanceResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The time when the instance was created. This is a UNIX timestamp.
+   * The creation time of the instance. The value is a UNIX timestamp.
    * 
    * @example
    * 1528284856000
@@ -65,7 +64,7 @@ export class DescribeGtmInstanceResponseBody extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * The time when the instance expires.
+   * The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
    * 
    * @example
    * 2018-06-06T11:34Z
@@ -73,7 +72,7 @@ export class DescribeGtmInstanceResponseBody extends $dara.Model {
   expireTime?: string;
   /**
    * @remarks
-   * The expiration time of the instance. This is a UNIX timestamp.
+   * The time when the instance expires. The value is a UNIX timestamp.
    * 
    * @example
    * 1528284856000
@@ -81,7 +80,7 @@ export class DescribeGtmInstanceResponseBody extends $dara.Model {
   expireTimestamp?: number;
   /**
    * @remarks
-   * The ID of the GTM instance.
+   * The GTM instance ID.
    * 
    * @example
    * gtm-cn-wwo3a3hbz**
@@ -97,11 +96,9 @@ export class DescribeGtmInstanceResponseBody extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The load balancing policy.
-   * 
-   * - **ALL_RR**: round-robin
-   * 
-   * - **RATIO**: weighted round-robin
+   * The load balancing policy. Valid values:
+   * - **ALL_RR**: Round-robin.
+   * - **RATIO**: Weighted round-robin.
    * 
    * @example
    * RATIO
@@ -125,7 +122,7 @@ export class DescribeGtmInstanceResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The global TTL.
+   * The global time-to-live (TTL).
    * 
    * @example
    * 60
@@ -133,7 +130,7 @@ export class DescribeGtmInstanceResponseBody extends $dara.Model {
   ttl?: number;
   /**
    * @remarks
-   * The custom domain name.
+   * The user domain name.
    * 
    * @example
    * dns-example.top

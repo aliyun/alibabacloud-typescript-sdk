@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRecordLogsRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain name.<props="china">You can call the [DescribeDomains](https://help.aliyun.com/document_detail/29751.html) operation to obtain the domain name.<props="intl">You can call the [DescribeDomains](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains) operation to obtain the domain name.
+   * The domain name. <props="china">You can call the [DescribeDomains](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains) operation to query domain names.
+   * <props="intl">You can call the [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to query domain names.
    * 
    * This parameter is required.
    * 
@@ -15,7 +16,7 @@ export class DescribeRecordLogsRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The keyword. The system searches for the keyword in the "%KeyWord%" pattern. The search is not case-sensitive.
+   * The keyword. The search is performed in the `%KeyWord%` format and is case-insensitive.
    * 
    * @example
    * test
@@ -23,10 +24,8 @@ export class DescribeRecordLogsRequest extends $dara.Model {
   keyWord?: string;
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
-   * 
+   * Specifies the language for the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * 
    * - **en**: English
    * 
    * @example
@@ -35,7 +34,7 @@ export class DescribeRecordLogsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The page number. The value starts from **1**. Default value: **1**.
+   * The number of the current page. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -43,7 +42,7 @@ export class DescribeRecordLogsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. The maximum value is **100**. Default value: **20**.
+   * The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -51,7 +50,7 @@ export class DescribeRecordLogsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start of the time range to query. The format is **YYYY-MM-DD**.
+   * The start time of the query. Format: **YYYY-MM-DD**.
    * 
    * @example
    * 2015-12-12
@@ -59,7 +58,7 @@ export class DescribeRecordLogsRequest extends $dara.Model {
   startDate?: string;
   /**
    * @remarks
-   * The client IP address.
+   * The IP address of the client.
    * 
    * @example
    * 192.0.2.1
@@ -67,7 +66,7 @@ export class DescribeRecordLogsRequest extends $dara.Model {
   userClientIp?: string;
   /**
    * @remarks
-   * The end of the time range to query. The format is **YYYY-MM-DD**.
+   * The end time of the query. Format: **YYYY-MM-DD**.
    * 
    * @example
    * 2015-12-12

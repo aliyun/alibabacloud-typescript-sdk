@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class AddDomainRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain name. Call the [DescribeDomains](https://www.alibabacloud.com/help/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to query the domain name.
+   * The domain name. <props="china">You can call the [DescribeDomains](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains) operation to query domain names.
+   * <props="intl">You can call the [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to query domain names.
    * 
    * This parameter is required.
    * 
@@ -15,12 +16,10 @@ export class AddDomainRecordRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The language of the request and response. Valid values:
-   * 
-   * - **zh**: Chinese
-   * 
-   * - **en**: English
-   *   The default value is **zh**.
+   * Specifies the language of the request and response. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
+   * Default value: **zh**.
    * 
    * @example
    * en
@@ -28,17 +27,11 @@ export class AddDomainRecordRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The DNS resolution line. The default value is **default**. For more information, see [DNS resolution lines](https://www.alibabacloud.com/help/doc-detail/29807.htm).
+   * The DNS line. Default value: **default**. For more information, see:
    * 
-   * <props="china">
+   * <props="china">[DNS lines](https://help.aliyun.com/document_detail/29807.html)
    * 
-   * [Resolution line enumeration](https://help.aliyun.com/document_detail/29807.html)
-   * 
-   * 
-   * 
-   * <props="intl">
-   * 
-   * [Resolution Line Enumeration](https://www.alibabacloud.com/help/zh/doc-detail/29807.htm)
+   * <props="intl">[DNS lines](https://www.alibabacloud.com/help/zh/doc-detail/29807.htm)
    * 
    * @example
    * default
@@ -48,7 +41,7 @@ export class AddDomainRecordRequest extends $dara.Model {
    * @remarks
    * The priority of the MX record. Valid values: `[1,50]`.
    * 
-   * This parameter is required if the record type is MX. A smaller value indicates a higher priority.
+   * This parameter is required when the record type is MX. A lower value indicates a higher priority.
    * 
    * @example
    * 1
@@ -68,17 +61,11 @@ export class AddDomainRecordRequest extends $dara.Model {
   RR?: string;
   /**
    * @remarks
-   * The time to live (TTL) value of the Domain Name System (DNS) record. Default value: 600. Unit: seconds. For more information, see the following topic:
+   * The effective period of the parse. Default value: 600 seconds (10 minutes). For more information, see:
    * 
-   * <props="china">
+   * <props="china">[TTL definition](https://help.aliyun.com/document_detail/29806.html)
    * 
-   * [TTL overview](https://help.aliyun.com/document_detail/29806.html)
-   * 
-   * 
-   * 
-   * <props="intl">
-   * 
-   * The time to live (TTL) of the DNS record. The default value is 600 seconds. For more information, see [TTL](https://www.alibabacloud.com/help/doc-detail/29806.htm).
+   * <props="intl">[TTL definition](https://www.alibabacloud.com/help/zh/doc-detail/29806.htm)
    * 
    * @example
    * 600
@@ -86,17 +73,13 @@ export class AddDomainRecordRequest extends $dara.Model {
   TTL?: number;
   /**
    * @remarks
-   * The type of the DNS record. For more information, see
-   * 
-   * <props="china">
-   * 
-   * [DNS record type format](https://help.aliyun.com/document_detail/29805.html)
+   * The DNS record type. For more information, see:
    * 
    * 
+   * <props="china">[DNS record types](https://help.aliyun.com/document_detail/29805.html)
    * 
-   * <props="intl">
    * 
-   * The type of the DNS record. For more information, see [DNS record types](https://www.alibabacloud.com/help/doc-detail/29805.htm).
+   * <props="intl">[DNS record types](https://www.alibabacloud.com/help/zh/doc-detail/29805.htm)
    * 
    * This parameter is required.
    * 
@@ -106,7 +89,7 @@ export class AddDomainRecordRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The IP address of the client.
+   * The client IP address.
    * 
    * @example
    * 192.0.2.1

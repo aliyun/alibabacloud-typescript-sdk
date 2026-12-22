@@ -21,7 +21,7 @@ export class AddDnsGtmAddressPoolResponseBody extends $dara.Model {
   monitorConfigId?: string;
   /**
    * @remarks
-   * The unique request ID.
+   * The unique ID of the request.
    * 
    * @example
    * 6856BCF6-11D6-4D7E-AC53-FD5799335**B

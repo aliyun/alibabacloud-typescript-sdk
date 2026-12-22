@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCloudGtmInstanceConfigAlertRequestAlertConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable DingTalk notifications. Valid values:
+   * Specifies whether to configure DingTalk alert notifications. Valid values:
    * 
-   * - true: Enabled. When an alert is triggered, a DingTalk message is sent.
+   * - true: Configured. A DingTalk notification is sent when an alert event occurs.
    * 
-   * - false: Disabled.
+   * - false: Not configured.
    * 
    * @example
    * true
@@ -17,11 +17,11 @@ export class UpdateCloudGtmInstanceConfigAlertRequestAlertConfig extends $dara.M
   dingtalkNotice?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable email notifications. Valid values:
+   * Specifies whether to configure email alert notifications. Valid values:
    * 
-   * - true: Enabled. When an alert is triggered, an email is sent.
+   * - true: Configured. An email notification is sent when an alert event occurs.
    * 
-   * - false: Disabled.
+   * - false: Not configured.
    * 
    * @example
    * true
@@ -29,15 +29,15 @@ export class UpdateCloudGtmInstanceConfigAlertRequestAlertConfig extends $dara.M
   emailNotice?: boolean;
   /**
    * @remarks
-   * The type of alert event. Valid values:
+   * The alert event type. Valid values:
    * 
    * - addr_alert: The address is unavailable.
    * 
-   * - addr_resume: The address has recovered.
+   * - addr_resume: The address recovers to active.
    * 
-   * - addr_pool_unavailable: The address pool is unavailable.
+   * - addr_pool_unavailable: The IPAM pool is unavailable.
    * 
-   * - addr_pool_available: The address pool has recovered.
+   * - addr_pool_available: The IPAM pool recovers to active.
    * 
    * @example
    * addr_alert
@@ -45,13 +45,13 @@ export class UpdateCloudGtmInstanceConfigAlertRequestAlertConfig extends $dara.M
   noticeType?: string;
   /**
    * @remarks
-   * Specifies whether to enable text message notifications. Valid values:
+   * Specifies whether to configure SMS alert notifications. Valid values:
    * 
-   * - true: Enabled. When an alert is triggered, a text message is sent.
+   * - true: Configured. An SMS notification is sent when an alert event occurs.
    * 
-   * - false: Disabled.
+   * - false: Not configured.
    * 
-   * Note: Text message notifications are supported only on the China site (aliyun.com).
+   * SMS notifications are supported only on the China site and are not supported on the International site.
    * 
    * @example
    * true
@@ -89,9 +89,8 @@ export class UpdateCloudGtmInstanceConfigAlertRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * - zh-CN: Chinese
-   * 
-   * - en-US: English
+   * - zh-CN: Chinese.
+   * - en-US: English.
    * 
    * @example
    * zh-CN
@@ -99,21 +98,21 @@ export class UpdateCloudGtmInstanceConfigAlertRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * A list of alert configurations.
+   * The list of alert configurations.
    */
   alertConfig?: UpdateCloudGtmInstanceConfigAlertRequestAlertConfig[];
   /**
    * @remarks
-   * A list of alert notification groups.
+   * The list of alert notification groups.
    */
   alertGroup?: string[];
   /**
    * @remarks
-   * The alert configuration mode for the instance. Valid values:
+   * The alert configuration mode of the instance. Valid values:
    * 
-   * - global: The instance inherits the global alert configuration.
+   * - global: Inherits the instance alert configuration. The instance uses the instance alert configuration.
    * 
-   * - instance_config: The instance uses a custom alert configuration.
+   * - instance_config: Uses a custom alert configuration.
    * 
    * @example
    * global
@@ -121,7 +120,7 @@ export class UpdateCloudGtmInstanceConfigAlertRequest extends $dara.Model {
   alertMode?: string;
   /**
    * @remarks
-   * A client-generated token that ensures the idempotence of the request. The client must generate a unique value for this parameter. The token can contain a maximum of 64 ASCII characters.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token. Make sure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.
    * 
    * @example
    * 1ae05db4-10e7-11ef-b126-00163e24**22
@@ -129,7 +128,7 @@ export class UpdateCloudGtmInstanceConfigAlertRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The ID of the domain name instance configuration. A GTM instance can have two configurations for the same access domain name if you configure both A and AAAA records. The ConfigId uniquely identifies a configuration.
+   * The ID of the domain name instance configuration. You can configure both A and AAAA records for the same access domain name and GTM instance. In this case, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.
    * 
    * @example
    * Config-000**11

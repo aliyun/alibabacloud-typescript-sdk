@@ -72,7 +72,7 @@ export class UpdateCloudGtmMonitorTemplateShrinkRequest extends $dara.Model {
    *   packetLossRate: The packet loss rate that triggers an alarm. For each ping health check, the system calculates the packet loss rate. Packet loss rate = (Number of lost packets / Total number of sent ICMP packets) × 100%. An alarm is triggered if the packet loss rate reaches this threshold. Valid values: 10, 30, 40, 80, 90, and 100.
    * 
    * @example
-   * {\\"code\\":200,\\"path\\":\\"\\\\index.htm\\",\\"host\\":\\"aliyun.com\\"}
+   * {\"code\":200,\"path\":\"\\index.htm\",\"host\":\"aliyun.com\"}
    */
   extendInfo?: string;
   /**

@@ -94,7 +94,7 @@ export class UpdateDnsGtmInstanceGlobalConfigRequest extends $dara.Model {
   alertConfig?: UpdateDnsGtmInstanceGlobalConfigRequestAlertConfig[];
   /**
    * @remarks
-   * The alert contact group. The value is a JSON-formatted \\`List\\<string>\\`.
+   * The alert contact group. The value is a JSON-formatted \`List\<string>\`.
    * 
    * @example
    * ["test1","test2"]

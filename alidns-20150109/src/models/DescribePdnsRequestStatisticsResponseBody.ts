@@ -45,7 +45,7 @@ export class DescribePdnsRequestStatisticsResponseBodyDataThreatInfo extends $da
 export class DescribePdnsRequestStatisticsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The total number of DoH requests. This includes the total number of HTTP and HTTPS requests.
+   * The total number of DoH requests. The total number of DoH requests includes the total number of HTTP and HTTPS requests.
    * 
    * @example
    * 0
@@ -69,7 +69,7 @@ export class DescribePdnsRequestStatisticsResponseBodyData extends $dara.Model {
   httpCount?: number;
   /**
    * @remarks
-   * The number of HTTPS requests. On the Traffic Analysis tab of the Public DNS console, this parameter includes the number of DNS over HTTPS (DoH) requests. Therefore, the number of DoH requests is not separately displayed in the console.
+   * The number of HTTPS requests. However, on the network traffic analysis tab of the Public DNS console, this parameter includes the number of DNS over HTTPS (DoH) requests. Therefore, the number of DoH requests is not displayed separately in the console.
    * 
    * @example
    * 0
@@ -93,7 +93,7 @@ export class DescribePdnsRequestStatisticsResponseBodyData extends $dara.Model {
   maxThreatLevel?: string;
   /**
    * @remarks
-   * The subdomain.
+   * The subdomain name.
    * 
    * @example
    * www.example.com
@@ -235,12 +235,12 @@ export class DescribePdnsRequestStatisticsResponseBodyData extends $dara.Model {
 export class DescribePdnsRequestStatisticsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of request statistics.
+   * The list of request volume data.
    */
   data?: DescribePdnsRequestStatisticsResponseBodyData[];
   /**
    * @remarks
-   * The page number. The value starts from **1**. The default value is **1**.
+   * The page number. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -248,7 +248,7 @@ export class DescribePdnsRequestStatisticsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page. The maximum value is **100**. The default value is **20**.
+   * The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 10
@@ -256,7 +256,7 @@ export class DescribePdnsRequestStatisticsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The request ID.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382
@@ -264,7 +264,7 @@ export class DescribePdnsRequestStatisticsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of entries returned.
    * 
    * @example
    * 49

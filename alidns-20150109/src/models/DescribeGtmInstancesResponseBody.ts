@@ -100,7 +100,7 @@ export class DescribeGtmInstancesResponseBody extends $dara.Model {
   gtmInstances?: DescribeGtmInstancesResponseBodyGtmInstances;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -108,7 +108,7 @@ export class DescribeGtmInstancesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page.
+   * The paging settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -116,7 +116,7 @@ export class DescribeGtmInstancesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique request ID.
    * 
    * @example
    * 193B0163-7F93-42DF-AB05-ACEEB7D22707
@@ -124,7 +124,7 @@ export class DescribeGtmInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of items.
+   * The total number of entries.
    * 
    * @example
    * 1

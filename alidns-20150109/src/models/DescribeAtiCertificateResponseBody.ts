@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAtiCertificateResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that was attempted.
    * 
    * @example
    * CreateUser
@@ -13,7 +13,7 @@ export class DescribeAtiCertificateResponseBodyAccessDeniedDetail extends $dara.
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the authenticated principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class DescribeAtiCertificateResponseBodyAccessDeniedDetail extends $dara.
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authorization principal.
+   * The ID of the owner of the authenticated principal.
    * 
    * @example
    * 10469733312XXX
@@ -37,7 +37,7 @@ export class DescribeAtiCertificateResponseBodyAccessDeniedDetail extends $dara.
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted complete diagnostic message.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
@@ -45,9 +45,9 @@ export class DescribeAtiCertificateResponseBodyAccessDeniedDetail extends $dara.
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
-   * - ExplicitDeny: Explicit deny.
-   * - ImplicitDeny: Implicit deny.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: explicit deny
+   * - ImplicitDeny: implicit deny
    * 
    * @example
    * ImplicitDeny
@@ -97,12 +97,12 @@ export class DescribeAtiCertificateResponseBodyAccessDeniedDetail extends $dara.
 export class DescribeAtiCertificateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denied details. This field is returned only when RAM authentication fails.
+   * The details of the access denied error. This field is returned only when RAM authentication fails.
    */
   accessDeniedDetail?: DescribeAtiCertificateResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The agent host address.
+   * The host address of the agent.
    * 
    * @example
    * www.example.com
@@ -110,7 +110,7 @@ export class DescribeAtiCertificateResponseBody extends $dara.Model {
   agentHost?: string;
   /**
    * @remarks
-   * The agent ID. After CNNIC real-name authentication, CNNIC assigns a unified agent ID. The agent ID serves as the unique identifier that binds the agent to the real-name authenticated registrant.
+   * The agent ID. After real-name verification by CNNIC, the agent ID is uniformly allocated by CNNIC. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.
    * 
    * @example
    * csp01860716@5e0964fd-951c-4e45-b518-d09d4d2db8ca
@@ -131,7 +131,7 @@ export class DescribeAtiCertificateResponseBody extends $dara.Model {
    * @example
    * -----BEGIN CERTIFICATE-----
    * MIIDrzCCApegAwIBAgIQCDvgVpBCRrGhdWrJWZHHSjANBgkqhkiG9w0BAQUFAD...
-   * （中间是一长串经过 Base64 编码的数据）
+   * (A long string of Base64-encoded data in the middle)
    * ...
    * -----END CERTIFICATE-----
    */
@@ -139,8 +139,8 @@ export class DescribeAtiCertificateResponseBody extends $dara.Model {
   /**
    * @remarks
    * The certificate type. Valid values:
-   * - Server: server certificate.
-   * - Identity: identity certificate.
+   * - Server: server certificate
+   * - Identity: identity certificate
    * 
    * @example
    * Server
@@ -156,7 +156,7 @@ export class DescribeAtiCertificateResponseBody extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * The issuer information of the certificate, identified in Distinguished Names (DN) format.
+   * The issuer information of the certificate, which is identified by a distinguished name (DN).
    * 
    * @example
    * DigiCert Inc
@@ -180,7 +180,7 @@ export class DescribeAtiCertificateResponseBody extends $dara.Model {
   notBefore?: string;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 29D0F8F8-5499-4F6C-9FDC-1EE13BF55925
@@ -188,7 +188,7 @@ export class DescribeAtiCertificateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The Subject Alternative Name (SAN), which specifies additional identities for the certificate subject.
+   * The subject alternative name (SAN) of the certificate.
    * 
    * @example
    * "dNSName: example.com, dNSName: www.example.com",
@@ -196,7 +196,7 @@ export class DescribeAtiCertificateResponseBody extends $dara.Model {
   san?: string;
   /**
    * @remarks
-   * The serial number that indicates the priority of the returned address. A smaller value indicates a higher priority.
+   * The sequence number, which indicates the priority of the returned address. A smaller value indicates a higher priority.
    * 
    * @example
    * 1
@@ -204,7 +204,7 @@ export class DescribeAtiCertificateResponseBody extends $dara.Model {
   serialNumber?: string;
   /**
    * @remarks
-   * The certificate source.
+   * The source of the certificate.
    * 
    * @example
    * BYOC
@@ -223,7 +223,7 @@ export class DescribeAtiCertificateResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The certificate subject (owner), identified in DN format.
+   * The subject (owner) of the certificate, which is identified by a DN.
    * 
    * @example
    * acs:eventbridge:cn-hangzhou:1825725063814405:eventstreaming/dsadsad123213-trigger1
@@ -231,7 +231,7 @@ export class DescribeAtiCertificateResponseBody extends $dara.Model {
   subject?: string;
   /**
    * @remarks
-   * The DNS TLSA record value that stores the certificate public key fingerprint.
+   * The DNS TLSA record value that stores the public key fingerprint of the certificate.
    * 
    * @example
    * 3 1 1 2ea103e8c5ba3466ff7f94cc28336b40ce7432e55a2fc37e86b65e55737c45662

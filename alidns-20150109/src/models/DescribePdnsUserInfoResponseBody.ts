@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePdnsUserInfoResponseBodyUserInfo extends $dara.Model {
   /**
    * @remarks
-   * The enabled secure access type. INSECURE indicates non-encrypted access. SECURE indicates encrypted access.
+   * The enabled access security types. INSECURE indicates unencrypted access, and SECURE indicates encrypted access.
    * 
    * @example
    * SECURE
@@ -13,7 +13,7 @@ export class DescribePdnsUserInfoResponseBodyUserInfo extends $dara.Model {
   availableAccessSecurityType?: string;
   /**
    * @remarks
-   * The public recursive DNS services that are enabled.
+   * The enabled Public DNS services.
    * 
    * @example
    * HTTP,HTTPS
@@ -21,7 +21,7 @@ export class DescribePdnsUserInfoResponseBodyUserInfo extends $dara.Model {
   availableService?: string;
   /**
    * @remarks
-   * The ID of the dedicated configuration for public recursive DNS.
+   * The dedicated configuration ID for Public DNS.
    * 
    * @example
    * 1***1
@@ -29,7 +29,7 @@ export class DescribePdnsUserInfoResponseBodyUserInfo extends $dara.Model {
   pdnsId?: number;
   /**
    * @remarks
-   * The SecretKey for configuring the UDP access IP address segment.
+   * The SecretKey for configuring the IP address range for UDP access.
    * 
    * @example
    * 1c09*******
@@ -37,7 +37,7 @@ export class DescribePdnsUserInfoResponseBodyUserInfo extends $dara.Model {
   secretKey?: string;
   /**
    * @remarks
-   * The type of the public recursive DNS service.
+   * The service type of Public DNS.
    * 
    * @example
    * normal
@@ -45,7 +45,7 @@ export class DescribePdnsUserInfoResponseBodyUserInfo extends $dara.Model {
   serviceType?: string;
   /**
    * @remarks
-   * The status of the public recursive DNS service.
+   * The service status of Public DNS.
    * 
    * @example
    * AVAILABLE
@@ -53,7 +53,7 @@ export class DescribePdnsUserInfoResponseBodyUserInfo extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The status of the switch for public recursive DNS traffic analysis.
+   * The status of the network traffic analysis switch for public recursion.
    * 
    * @example
    * CLOSED
@@ -61,7 +61,10 @@ export class DescribePdnsUserInfoResponseBodyUserInfo extends $dara.Model {
   statisticSwitchStatus?: string;
   /**
    * @remarks
-   * The public recursive DNS services that are shut down.
+   * The disabled Public DNS services.
+   * 
+   * @example
+   * ALL
    */
   stoppedService?: string;
   static names(): { [key: string]: string } {
@@ -102,7 +105,7 @@ export class DescribePdnsUserInfoResponseBodyUserInfo extends $dara.Model {
 export class DescribePdnsUserInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique request ID.
    * 
    * @example
    * FD552816-FCC8-4832-B4A2-2DA0C2BA1688

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInterAuthStatisticsGlobalOverviewResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The average success ratio.
+   * The average success rate.
    * 
    * @example
    * 72
@@ -13,7 +13,7 @@ export class DescribeInterAuthStatisticsGlobalOverviewResponseBodyData extends $
   avgSuccessRatio?: number;
   /**
    * @remarks
-   * The change in the average success ratio compared to the previous statistical period.
+   * The trend of the average success rate.
    * 
    * @example
    * 75
@@ -21,7 +21,7 @@ export class DescribeInterAuthStatisticsGlobalOverviewResponseBodyData extends $
   avgSuccessRatioTrend?: number;
   /**
    * @remarks
-   * The total resolve count.
+   * The total number of resolutions.
    * 
    * @example
    * 18349
@@ -29,7 +29,7 @@ export class DescribeInterAuthStatisticsGlobalOverviewResponseBodyData extends $
   totalResolveCount?: number;
   /**
    * @remarks
-   * The change in the total resolve count compared to the previous statistical period.
+   * The trend of the total number of resolutions.
    * 
    * @example
    * 2341
@@ -65,12 +65,12 @@ export class DescribeInterAuthStatisticsGlobalOverviewResponseBodyData extends $
 export class DescribeInterAuthStatisticsGlobalOverviewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The statistical data.
+   * The list of request volume data.
    */
   data?: DescribeInterAuthStatisticsGlobalOverviewResponseBodyData;
   /**
    * @remarks
-   * The ID of the request.
+   * Id of the request
    * 
    * @example
    * 389DFFA3-77A5-4A9E-BF3D-147C6F98A5BA

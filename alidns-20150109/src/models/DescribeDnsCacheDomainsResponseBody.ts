@@ -13,7 +13,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomainsSourceDnsServers extends 
   host?: string;
   /**
    * @remarks
-   * The port of the origin DNS server.
+   * The Server Port of the origin DNS server.
    * 
    * @example
    * 53
@@ -45,7 +45,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomainsSourceDnsServers extends 
 export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   /**
    * @remarks
-   * The maximum Time to Live (TTL) for cached data retrieved from the origin server. The value ranges from 30 to 86400.
+   * The maximum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.
    * 
    * @example
    * 86400
@@ -53,7 +53,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   cacheTtlMax?: number;
   /**
    * @remarks
-   * The minimum TTL for cached data retrieved from the origin server. The value ranges from 30 to 86400.
+   * The minimum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.
    * 
    * @example
    * 30
@@ -61,7 +61,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   cacheTtlMin?: number;
   /**
    * @remarks
-   * The time when the domain name was added.
+   * The time when the domain name was added. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
    * 
    * @example
    * 2022-10-17T06:13Z
@@ -69,7 +69,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The timestamp that indicates when the domain name was added.
+   * The time when the domain name was added (timestamp).
    * 
    * @example
    * 1660546144000
@@ -77,7 +77,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * The ID of the authoritative proxy domain.
+   * The ID of the authoritative proxy domain name.
    * 
    * @example
    * 00efd71a-770e-*****************
@@ -85,7 +85,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   domainId?: string;
   /**
    * @remarks
-   * The name of the authoritative proxy domain.
+   * The name of the authoritative proxy domain name.
    * 
    * @example
    * example.com
@@ -93,7 +93,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The expiration time of the instance.
+   * The expiration time of the instance. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
    * 
    * @example
    * 2022-12-02T16:00Z
@@ -101,7 +101,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   expireTime?: string;
   /**
    * @remarks
-   * The timestamp that indicates when the instance expires.
+   * The expiration time of the instance (timestamp).
    * 
    * @example
    * 1692374400000
@@ -109,7 +109,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   expireTimestamp?: number;
   /**
    * @remarks
-   * The ID of the authoritative proxy domain instance.
+   * The instance ID of the authoritative proxy domain name.
    * 
    * @example
    * i-7***
@@ -117,7 +117,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * remark
@@ -130,7 +130,9 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   sourceDnsServers?: DescribeDnsCacheDomainsResponseBodyDomainsSourceDnsServers[];
   /**
    * @remarks
-   * Indicates whether the origin server supports Extension Mechanisms for DNS (EDNS). Valid values: NOT_SUPPORT and SUPPORT.
+   * Specifies whether the origin server supports EDNS. Valid values:
+   * - NOT_SUPPORT: Not supported.
+   * - SUPPORT: Supported.
    * 
    * @example
    * SUPPORT
@@ -138,7 +140,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   sourceEdns?: string;
   /**
    * @remarks
-   * The origin protocol. Valid values: TCP and UDP. The default value is UDP.
+   * The back-to-origin protocol. Valid values: TCP and UDP. Default value: UDP.
    * 
    * @example
    * UDP
@@ -146,7 +148,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   sourceProtocol?: string;
   /**
    * @remarks
-   * The time when the domain name was last updated.
+   * The last update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
    * 
    * @example
    * 2023-05-22T03:40Z
@@ -154,7 +156,7 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The timestamp that indicates when the domain name was last updated.
+   * The last update time (timestamp).
    * 
    * @example
    * 1671690491000
@@ -225,12 +227,12 @@ export class DescribeDnsCacheDomainsResponseBodyDomains extends $dara.Model {
 export class DescribeDnsCacheDomainsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of domain names returned.
+   * The list of domain names retrieved in this request.
    */
   domains?: DescribeDnsCacheDomainsResponseBodyDomains[];
   /**
    * @remarks
-   * The page number. The value starts from **1**. The default value is **1**.
+   * The page number. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -238,7 +240,7 @@ export class DescribeDnsCacheDomainsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. The maximum value is 100. The default value is 20.
+   * The paging Settings for the number of entries per page during a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20

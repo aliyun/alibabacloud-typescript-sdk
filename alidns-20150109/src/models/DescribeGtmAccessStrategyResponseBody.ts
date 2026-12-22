@@ -63,13 +63,11 @@ export class DescribeGtmAccessStrategyResponseBodyLines extends $dara.Model {
 export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The switchover policy for the address pool groups:
+   * The switchover policy for address pool groups. Valid values:
    * 
-   * - **AUTO**: Automatic switchover
-   * 
-   * - **DEFAULT**: Primary address pool group
-   * 
-   * - **FAILOVER**: Secondary address pool group
+   * - **AUTO**: automatic switchover
+   * - **DEFAULT**: primary address pool group
+   * - **FAILOVER**: secondary address pool group
    * 
    * @example
    * AUTO
@@ -79,9 +77,8 @@ export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
    * @remarks
    * The access status. Valid values:
    * 
-   * - **DEFAULT**: Normal. Access requests are routed to the primary address pool group.
-   * 
-   * - **FAILOVER**: Abnormal. Access requests are routed to the secondary address pool group.
+   * - **DEFAULT**: Accesses the primary address pool group, which indicates a normal status.
+   * - **FAILOVER**: Accesses the secondary address pool group, which indicates an abnormal status.
    * 
    * @example
    * DEFAULT
@@ -91,11 +88,9 @@ export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
    * @remarks
    * The health check status of the primary address pool group. Valid values:
    * 
-   * - **OPEN**: Enabled
-   * 
-   * - **CLOSE**: Disabled
-   * 
-   * - **UNCONFIGURED**: Not configured
+   * - **OPEN**: enabled
+   * - **CLOSE**: disabled
+   * - **UNCONFIGURED**: not configured
    * 
    * @example
    * OPEN
@@ -106,16 +101,15 @@ export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
    * The name of the primary address pool group.
    * 
    * @example
-   * 地址池1
+   * Address pool 1
    */
   defaultAddrPoolName?: string;
   /**
    * @remarks
    * The availability status of the primary address pool group. Valid values:
    * 
-   * - **AVAILABLE**: The address pool group is available.
-   * 
-   * - **NOT_AVAILABLE**: The address pool group is unavailable.
+   * - **AVAILABLE**: available
+   * - **NOT_AVAILABLE**: unavailable
    * 
    * @example
    * AVAILABLE
@@ -123,7 +117,7 @@ export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
   defaultAddrPoolStatus?: string;
   /**
    * @remarks
-   * The ID of the primary address pool group.
+   * The ID of the secondary address pool group.
    * 
    * @example
    * hra0i1
@@ -131,7 +125,7 @@ export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
   defultAddrPoolId?: string;
   /**
    * @remarks
-   * The ID of the secondary address pool group. If no secondary address pool group is configured, **EMPTY** is returned.
+   * The ID of the secondary address pool group. If no secondary address pool group is configured, the value **EMPTY** is returned.
    * 
    * @example
    * hra0i2
@@ -141,11 +135,9 @@ export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
    * @remarks
    * The health check status of the secondary address pool group. Valid values:
    * 
-   * - **OPEN**: Enabled
-   * 
-   * - **CLOSE**: Disabled
-   * 
-   * - **UNCONFIGURED**: Not configured
+   * - **OPEN**: enabled
+   * - **CLOSE**: disabled
+   * - **UNCONFIGURED**: not configured
    * 
    * @example
    * OPEN
@@ -156,16 +148,15 @@ export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
    * The name of the secondary address pool group.
    * 
    * @example
-   * 地址池2
+   * Address pool 2
    */
   failoverAddrPoolName?: string;
   /**
    * @remarks
    * The availability status of the secondary address pool group. Valid values:
    * 
-   * - **AVAILABLE**: The address pool group is available.
-   * 
-   * - **NOT_AVAILABLE**: The address pool group is unavailable.
+   * - **AVAILABLE**: available
+   * - **NOT_AVAILABLE**: unavailable
    * 
    * @example
    * AVAILABLE
@@ -173,7 +164,7 @@ export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
   failoverAddrPoolStatus?: string;
   /**
    * @remarks
-   * The ID of the associated Global Traffic Manager (GTM) instance.
+   * The associated GTM instance ID.
    * 
    * @example
    * gtm-cn-wwo3a3hbz**
@@ -182,7 +173,7 @@ export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
   lines?: DescribeGtmAccessStrategyResponseBodyLines;
   /**
    * @remarks
-   * The unique request ID.
+   * The request ID.
    * 
    * @example
    * BA1608CA-834C-4E63-8682-8AF0B11ED72D
@@ -198,7 +189,9 @@ export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
   strategyId?: string;
   /**
    * @remarks
-   * The policy mode. SELF_DEFINED indicates a custom policy.
+   * The policy mode. Valid values:
+   * 
+   * - **SELF_DEFINED**: custom
    * 
    * @example
    * SELF_DEFINED
@@ -206,10 +199,10 @@ export class DescribeGtmAccessStrategyResponseBody extends $dara.Model {
   strategyMode?: string;
   /**
    * @remarks
-   * The name of the access policy.
+   * The access policy name.
    * 
    * @example
-   * 全局
+   * Global
    */
   strategyName?: string;
   static names(): { [key: string]: string } {

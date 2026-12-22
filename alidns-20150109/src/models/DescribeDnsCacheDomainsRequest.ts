@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDnsCacheDomainsRequest extends $dara.Model {
   /**
    * @remarks
-   * The keyword. The search is performed in the \\`%Keyword%\\` format. The search is case-insensitive.
+   * The keyword. The search is performed in the "%Keyword%" pattern and is case-insensitive.
    * 
    * @example
    * a
@@ -13,12 +13,10 @@ export class DescribeDnsCacheDomainsRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The language of the request and response. Valid values:
-   * 
-   * - **zh**: Chinese
-   * 
-   * - **en**: English
-   *   The default value is **zh**.
+   * Specifies the language type for requests and responses. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
+   * Default value: **zh**.
    * 
    * @example
    * zh
@@ -26,7 +24,7 @@ export class DescribeDnsCacheDomainsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The page number. The value starts from 1. The default value is 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -34,7 +32,7 @@ export class DescribeDnsCacheDomainsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for paged queries. The maximum value is **100**. The default value is **20**.
+   * The paging Settings for the number of entries per page during a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20

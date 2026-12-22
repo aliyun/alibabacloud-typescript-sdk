@@ -10,7 +10,7 @@ export class UpdateGtmInstanceGlobalConfigRequest extends $dara.Model {
    * > This parameter is required when you update the instance for the first time. It is optional for subsequent updates.
    * 
    * @example
-   * [\\"研发组\\"]
+   * [\"研发组\"]
    */
   alertGroup?: string;
   /**

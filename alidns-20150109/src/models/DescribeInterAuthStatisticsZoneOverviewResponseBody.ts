@@ -55,12 +55,12 @@ export class DescribeInterAuthStatisticsZoneOverviewResponseBodyData extends $da
 export class DescribeInterAuthStatisticsZoneOverviewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The overview data for the zone.
+   * The list of returned data.
    */
   data?: DescribeInterAuthStatisticsZoneOverviewResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * Id of the request
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCloudGtmGlobalAlertResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * B57C121B-A45F-44D8-A9B2-13E5A5044195
@@ -13,11 +13,9 @@ export class UpdateCloudGtmGlobalAlertResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the global alert configuration was successfully updated. Valid values:
-   * 
-   * - `true`: The update was successful.
-   * 
-   * - `false`: The update failed.
+   * Indicates whether the global alert configuration was updated. Valid values:
+   * - true: The operation was successful.
+   * - false: The operation failed.
    * 
    * @example
    * true

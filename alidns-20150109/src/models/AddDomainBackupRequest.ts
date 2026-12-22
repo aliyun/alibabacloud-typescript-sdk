@@ -16,12 +16,10 @@ export class AddDomainBackupRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the response. Valid values:
+   * - zh: Chinese.
+   * - en: English.
    * 
-   * - zh: Chinese
-   * 
-   * - en: English
-   * 
-   * Default value: en
+   * Default value: en.
    * 
    * @example
    * en
@@ -31,9 +29,8 @@ export class AddDomainBackupRequest extends $dara.Model {
    * @remarks
    * The backup cycle. Valid values:
    * 
-   * - DAY: Backs up the domain once a day.
-   * 
-   * - HOUR: Backs up the domain once an hour.
+   * - DAY: Once a day.
+   * - HOUR: Once an hour.
    * 
    * This parameter is required.
    * 

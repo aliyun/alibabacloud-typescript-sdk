@@ -64,7 +64,7 @@ export class DescribeDnsGtmInstanceResponseBodyConfig extends $dara.Model {
   alertConfig?: DescribeDnsGtmInstanceResponseBodyConfigAlertConfig;
   /**
    * @remarks
-   * The alert contact group. The value is a \\`List\\<string>\\` in JSON format.
+   * The alert group, formatted as a JSON array of strings.
    * 
    * @example
    * ["test1","test2"]
@@ -72,9 +72,9 @@ export class DescribeDnsGtmInstanceResponseBodyConfig extends $dara.Model {
   alertGroup?: string;
   /**
    * @remarks
-   * The type of the CNAME domain name used for access.
+   * The CNAME access domain name type. Valid values:
    * 
-   * - PUBLIC: Internet-facing
+   * - PUBLIC: Internet.
    * 
    * @example
    * PUBLIC
@@ -90,7 +90,7 @@ export class DescribeDnsGtmInstanceResponseBodyConfig extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The public access domain name.
+   * The Internet access domain name.
    * 
    * @example
    * gtm-cn-wwo3a3hbz**.example.com
@@ -98,11 +98,10 @@ export class DescribeDnsGtmInstanceResponseBodyConfig extends $dara.Model {
   pubicZoneName?: string;
   /**
    * @remarks
-   * The access method for the public CNAME.
+   * The Internet CNAME access method. Valid values:
    * 
-   * - CUSTOM: custom
-   * 
-   * - SYSTEM_ASSIGN: system-assigned. This feature is disabled.
+   * - CUSTOM: Custom.
+   * - SYSTEM_ASSIGN: System-assigned. This feature is disabled.
    * 
    * @example
    * CUSTOM
@@ -110,7 +109,7 @@ export class DescribeDnsGtmInstanceResponseBodyConfig extends $dara.Model {
   publicCnameMode?: string;
   /**
    * @remarks
-   * The hostname for public access.
+   * The Internet access hostname.
    * 
    * @example
    * test.rr
@@ -118,7 +117,7 @@ export class DescribeDnsGtmInstanceResponseBodyConfig extends $dara.Model {
   publicRr?: string;
   /**
    * @remarks
-   * The user\\"s public service domain name.
+   * The Internet business domain name.
    * 
    * @example
    * example.com
@@ -126,11 +125,10 @@ export class DescribeDnsGtmInstanceResponseBodyConfig extends $dara.Model {
   publicUserDomainName?: string;
   /**
    * @remarks
-   * The access policy mode.
+   * The access policy mode. Valid values:
    * 
-   * - LATENCY: latency-based
-   * 
-   * - GEO: geography-based
+   * - LATENCY: Latency-based.
+   * - GEO: Geolocation-based.
    * 
    * @example
    * GEO
@@ -138,7 +136,7 @@ export class DescribeDnsGtmInstanceResponseBodyConfig extends $dara.Model {
   strategyMode?: string;
   /**
    * @remarks
-   * The global TTL.
+   * The global time-to-live (TTL).
    * 
    * @example
    * 60
@@ -189,7 +187,7 @@ export class DescribeDnsGtmInstanceResponseBodyConfig extends $dara.Model {
 export class DescribeDnsGtmInstanceResponseBodyUsedQuota extends $dara.Model {
   /**
    * @remarks
-   * The number of DingTalk notifications that were sent.
+   * The total number of DingTalk messages sent.
    * 
    * @example
    * 123
@@ -197,7 +195,7 @@ export class DescribeDnsGtmInstanceResponseBodyUsedQuota extends $dara.Model {
   dingtalkUsedCount?: number;
   /**
    * @remarks
-   * The number of email notifications that were sent.
+   * The total number of emails sent.
    * 
    * @example
    * 123
@@ -205,7 +203,7 @@ export class DescribeDnsGtmInstanceResponseBodyUsedQuota extends $dara.Model {
   emailUsedCount?: number;
   /**
    * @remarks
-   * The number of text messages that were sent.
+   * The total number of SMS messages sent.
    * 
    * @example
    * 123
@@ -213,7 +211,7 @@ export class DescribeDnsGtmInstanceResponseBodyUsedQuota extends $dara.Model {
   smsUsedCount?: number;
   /**
    * @remarks
-   * The number of health check tasks that were created.
+   * The number of health check tasks created.
    * 
    * @example
    * 123
@@ -249,12 +247,12 @@ export class DescribeDnsGtmInstanceResponseBodyUsedQuota extends $dara.Model {
 export class DescribeDnsGtmInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The instance configuration.
+   * The configuration of the instance.
    */
   config?: DescribeDnsGtmInstanceResponseBodyConfig;
   /**
    * @remarks
-   * The time when the instance was created.
+   * The time when the instance was created. The time is in UTC and formatted as YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2020-10-14T06:58Z
@@ -262,7 +260,7 @@ export class DescribeDnsGtmInstanceResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The UNIX timestamp when the instance was created.
+   * The creation timestamp of the instance.
    * 
    * @example
    * 1602656937000
@@ -270,7 +268,7 @@ export class DescribeDnsGtmInstanceResponseBody extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * The expiration date.
+   * The time when the instance expires. The time is in UTC and formatted as YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2020-10-14T06:58Z
@@ -278,7 +276,7 @@ export class DescribeDnsGtmInstanceResponseBody extends $dara.Model {
   expireTime?: string;
   /**
    * @remarks
-   * The UNIX timestamp when the instance expires.
+   * The time when the instance expires. The time is a UNIX timestamp.
    * 
    * @example
    * 1602656937000
@@ -294,9 +292,9 @@ export class DescribeDnsGtmInstanceResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The billing method.
+   * The billing method. Valid values:
    * 
-   * - Subscription: subscription
+   * - Subscription: Subscription.
    * 
    * @example
    * Subscription
@@ -304,7 +302,7 @@ export class DescribeDnsGtmInstanceResponseBody extends $dara.Model {
   paymentType?: string;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 84314904-D047-4176-A0EC-256D7F68C7F5
@@ -320,7 +318,7 @@ export class DescribeDnsGtmInstanceResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The quota on the number of text message notifications.
+   * The total number of SMS notifications.
    * 
    * @example
    * 100
@@ -328,7 +326,7 @@ export class DescribeDnsGtmInstanceResponseBody extends $dara.Model {
   smsQuota?: number;
   /**
    * @remarks
-   * The quota on the number of health check tasks.
+   * The total number of health check tasks.
    * 
    * @example
    * 100

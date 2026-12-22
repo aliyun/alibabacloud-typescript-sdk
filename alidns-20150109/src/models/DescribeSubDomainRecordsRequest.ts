@@ -13,11 +13,9 @@ export class DescribeSubDomainRecordsRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
-   * 
-   * - **zh**: Chinese
-   * 
-   * - **en**: English
+   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * en
@@ -33,7 +31,7 @@ export class DescribeSubDomainRecordsRequest extends $dara.Model {
   line?: string;
   /**
    * @remarks
-   * The page number. The value starts from **1**. Default value: **1**.
+   * The page number. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -41,7 +39,7 @@ export class DescribeSubDomainRecordsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Maximum value: **100**. Default value: **20**.
+   * The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -49,13 +47,11 @@ export class DescribeSubDomainRecordsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * For example, if you set SubDomain to a.www\\.example.com:
+   * `For example, if the SubDomain parameter is set to "a.www.example.com":`
    * 
-   * If you do not specify DomainName, the system queries the DNS records for the hostname a.www of the domain name example.com.
-   * 
-   * If you set DomainName to www\\.example.com, the system queries the DNS records for the hostname a of the domain name www\\.example.com.
-   * 
-   * If you set DomainName to "a.www\\.example.com", the system queries the DNS records for the hostname @ of the domain name a.www\\.example.com.
+   * `If the DomainName parameter is left empty, the DNS records for the domain name example.com and the host record "a.www" are queried.`
+   * `If the DomainName parameter is set to "www.example.com", the DNS records for the domain name "www.example.com" and the host record "a" are queried.`
+   * `If the DomainName parameter is set to "a.www.example.com", the DNS records for the domain name "a.www.example.com" and the host record "@" are queried.`
    * 
    * This parameter is required.
    * 
@@ -65,9 +61,9 @@ export class DescribeSubDomainRecordsRequest extends $dara.Model {
   subDomain?: string;
   /**
    * @remarks
-   * The type of the DNS record. If you do not specify this parameter, all types of DNS records for the subdomain are returned.
+   * The type of the DNS record. If you do not specify this parameter, all DNS record types for the subdomain are returned.
    * 
-   * The record types are case-insensitive and include the following: **A, MX, CNAME, TXT, REDIRECT_URL, FORWARD_URL, NS, AAAA, and SRV**.
+   * Valid DNS record types (case-insensitive): **A, MX, CNAME, TXT, REDIRECT_URL, FORWORD_URL, NS, AAAA, and SRV**.
    * 
    * @example
    * MX
@@ -75,7 +71,7 @@ export class DescribeSubDomainRecordsRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The client IP address.
+   * The IP address of the client.
    * 
    * @example
    * 192.0.2.0

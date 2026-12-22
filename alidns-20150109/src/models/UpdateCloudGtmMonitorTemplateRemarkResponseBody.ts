@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCloudGtmMonitorTemplateRemarkResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique request ID.
    * 
    * @example
    * 6856BCF6-11D6-4D7E-AC53-FD579933522B
@@ -13,9 +13,9 @@ export class UpdateCloudGtmMonitorTemplateRemarkResponseBody extends $dara.Model
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
+   * Indicates whether the operation to modify the remark of the health check template was successful. Valid values:
    * 
-   * - true: The operation was successful.
+   * - true: The operation succeeded.
    * 
    * - false: The operation failed.
    * 

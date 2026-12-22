@@ -13,7 +13,7 @@ export class UpdateAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class UpdateAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authorization principal.
+   * The ID of the owner of the authorized principal.
    * 
    * @example
    * 10469733312XXX
@@ -37,7 +37,7 @@ export class UpdateAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encoded diagnostic message.
+   * The encoded full diagnostic message.
    * 
    * @example
    * AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
@@ -45,9 +45,9 @@ export class UpdateAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason why the authentication failed. Valid values:
-   * - ExplicitDeny: Explicit denial.
-   * - ImplicitDeny: Implicit denial.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicitly denied.
+   * - ImplicitDeny: Implicitly denied.
    * 
    * @example
    * ImplicitDeny
@@ -97,12 +97,12 @@ export class UpdateAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
 export class UpdateAtiAgentRegisterInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details. This field is returned only when RAM authentication fails.
+   * The detailed information about the access denial. This field is returned only when RAM authentication fails.
    */
   accessDeniedDetail?: UpdateAtiAgentRegisterInfoResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382
@@ -110,7 +110,7 @@ export class UpdateAtiAgentRegisterInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * - true: Successful.
    * - false: Failed.
    * 

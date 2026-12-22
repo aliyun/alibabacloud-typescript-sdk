@@ -7,14 +7,18 @@ export class ListCloudGtmMonitorNodesRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * - **zh-CN**: Chinese
+   * - **zh-CN**: Chinese.
    * 
-   * - **en-US** (default): English
+   * - **en-US** (default): English.
    * 
    * @example
    * zh-CN
    */
   acceptLanguage?: string;
+  /**
+   * @remarks
+   * Specifies whether the result list includes disabled nodes.
+   */
   showDisabledNodes?: boolean;
   static names(): { [key: string]: string } {
     return {

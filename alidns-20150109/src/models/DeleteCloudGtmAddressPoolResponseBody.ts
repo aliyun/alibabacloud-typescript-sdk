@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCloudGtmAddressPoolResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the address pool.
+   * The ID of the IPAM pool.
    * 
    * @example
    * pool-89528023225442****
@@ -13,7 +13,7 @@ export class DeleteCloudGtmAddressPoolResponseBody extends $dara.Model {
   addressPoolId?: string;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The ID of the request.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382
@@ -21,11 +21,9 @@ export class DeleteCloudGtmAddressPoolResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful.
-   * 
-   * - true: The operation was successful.
-   * 
-   * - false: The operation failed.
+   * Indicates whether the IPAM pool deletion operation is successful. Valid values:
+   * - true: The operation is successful.
+   * - false: The operation fails.
    * 
    * @example
    * true

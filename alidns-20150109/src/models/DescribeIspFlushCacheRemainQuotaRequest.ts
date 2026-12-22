@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeIspFlushCacheRemainQuotaRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The language of the response. Valid values: zh for Chinese, en for English.
+   * 
+   * @example
+   * zh
+   */
   lang?: string;
   static names(): { [key: string]: string } {
     return {

@@ -174,7 +174,7 @@ export class SearchRecursionZonesResponseBodyZones extends $dara.Model {
 export class SearchRecursionZonesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of items to return for this request.
+   * The number of entries to return per query.
    * 
    * @example
    * 20
@@ -182,7 +182,7 @@ export class SearchRecursionZonesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token used to retrieve the next page of results.
+   * The token for the next query.
    * 
    * @example
    * 4698691
@@ -190,7 +190,7 @@ export class SearchRecursionZonesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The page number. Pages start from **1**. The default is **1**.
+   * The page number. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -198,7 +198,7 @@ export class SearchRecursionZonesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of items returned on each page.
+   * The size of each page in the paging Settings for a paged query.
    * 
    * @example
    * 20
@@ -206,7 +206,7 @@ export class SearchRecursionZonesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382
@@ -214,7 +214,7 @@ export class SearchRecursionZonesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of items.
+   * The total number of entries.
    * 
    * @example
    * 11

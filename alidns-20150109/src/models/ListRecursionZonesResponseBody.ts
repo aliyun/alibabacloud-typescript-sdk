@@ -174,7 +174,7 @@ export class ListRecursionZonesResponseBodyZones extends $dara.Model {
 export class ListRecursionZonesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned for this request.
+   * The maximum number of entries to return for the current request.
    * 
    * @example
    * 100
@@ -182,7 +182,7 @@ export class ListRecursionZonesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token to start the next query.
+   * The token used to start the next query.
    * 
    * @example
    * 4698691
@@ -190,7 +190,7 @@ export class ListRecursionZonesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The current page number. The value starts from **1**. The default value is **1**.
+   * The page number. Pages start from page **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -214,7 +214,7 @@ export class ListRecursionZonesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of addresses in the address list.
+   * The total number of addresses in the retrieved address list.
    * 
    * @example
    * 1

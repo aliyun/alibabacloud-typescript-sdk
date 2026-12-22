@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInternetDnsLogsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Public DNS configuration.
+   * The ID of the dedicated configuration for Public DNS.
    * 
    * @example
    * 51**4
@@ -21,8 +21,8 @@ export class DescribeInternetDnsLogsRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The end of the time range to query. This is a UNIX timestamp in milliseconds.
-   * >Warning: If you specify a wide time range, many logs may be returned. This can cause a query timeout or inaccurate results.
+   * The end time of the query. The value is a timestamp in milliseconds.
+   * >Warning: If the query time span is large and the volume of DNS resolution logs for the queried domain name is excessive, the query may time out or return inaccurate results.
    * 
    * @example
    * 1741526400000
@@ -30,10 +30,8 @@ export class DescribeInternetDnsLogsRequest extends $dara.Model {
   endTimestamp?: number;
   /**
    * @remarks
-   * The language of the response. Valid values:
-   * 
+   * The language of the returned value. Valid values:
    * - zh: Chinese
-   * 
    * - en: English
    * 
    * Default value: en.
@@ -44,11 +42,9 @@ export class DescribeInternetDnsLogsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The module type.
-   * 
-   * - AUTHORITY (default): public authoritative DNS
-   * 
-   * - RECURSION: public recursive DNS
+   * The module type. Valid values:
+   * - AUTHORITY: Internet authoritative DNS (default).
+   * - RECURSION: Internet recursive DNS.
    * 
    * @example
    * AUTHORITY
@@ -64,37 +60,44 @@ export class DescribeInternetDnsLogsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The page size for paging in a paged query.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * Specifies whether to enable precise sorting. The performance of imprecise sorting is higher than that of precise sorting. Default value: FALSE. Valid values:
+   * - FALSE: Imprecise sorting.
+   * - TRUE: Precise sorting.
+   */
   preciseSort?: boolean;
   /**
    * @remarks
-   * The query parameters.
-   * 
-   * - sourceIp: the source IP address
-   * 
-   * - queryNameFuzzy: the domain name (fuzzy match)
-   * 
-   * - queryType: the record type
-   * 
-   * - value: the resolution result
-   * 
-   * - status: the status
-   * 
-   * - serverIp: the IP address of the resolution server
+   * The query parameters. Valid values:
+   * - sourceIp: The source IP address.
+   * - queryNameFuzzy: The domain name (fuzzy match).
+   * - queryType: The record type.
+   * - value: The DNS resolution result.
+   * - status: The status.
+   * - serverIp: The IP address of the DNS server.
    * 
    * @example
    * {"sourceIp":"59.82.XX.XX","queryType":"A"}
    */
   queryCondition?: string;
+  /**
+   * @remarks
+   * The access protocol type for Internet recursive DNS resolution. Valid values: HTTPDNS and UDP.
+   * 
+   * @example
+   * HTTPDNS
+   */
   recursionProtocolType?: string;
   /**
    * @remarks
-   * The start of the time range to query. This is a UNIX timestamp in milliseconds.
+   * The start time of the query. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1738848000000

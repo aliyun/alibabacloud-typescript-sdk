@@ -163,7 +163,7 @@ export class DescribeGtmAccessStrategiesResponseBodyStrategies extends $dara.Mod
 export class DescribeGtmAccessStrategiesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -171,7 +171,7 @@ export class DescribeGtmAccessStrategiesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page.
+   * The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20
@@ -179,7 +179,7 @@ export class DescribeGtmAccessStrategiesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The request ID.
    * 
    * @example
    * 0CCC9971-CEC9-4132-824B-4AE611C07623

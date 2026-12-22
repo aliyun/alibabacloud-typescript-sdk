@@ -13,7 +13,7 @@ export class AddRecursionRecordResponseBody extends $dara.Model {
   recordId?: string;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The ID of the request.
    * 
    * @example
    * 29D0F8F8-5499-4F6C-9FDC-1EE13BF55925
@@ -21,11 +21,10 @@ export class AddRecursionRecordResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: The operation was successful.
-   * 
-   * - false: The operation failed.
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

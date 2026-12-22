@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInterAuthStatisticsHistoryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The request count.
+   * The number of requests.
    * 
    * @example
    * 20
@@ -16,12 +16,12 @@ export class DescribeInterAuthStatisticsHistoryResponseBodyData extends $dara.Mo
    * The domain name.
    * 
    * @example
-   * example.com
+   * www.example.com
    */
   domainName?: string;
   /**
    * @remarks
-   * The DNS query protocol.
+   * The protocol type of the DNS resolution query request:
    * 
    * - UDP
    * 
@@ -33,7 +33,7 @@ export class DescribeInterAuthStatisticsHistoryResponseBodyData extends $dara.Mo
   protocol?: string;
   /**
    * @remarks
-   * The query type.
+   * The request record type.
    * 
    * @example
    * A
@@ -41,7 +41,7 @@ export class DescribeInterAuthStatisticsHistoryResponseBodyData extends $dara.Mo
   qtype?: string;
   /**
    * @remarks
-   * The success rate or ratio.
+   * The success rate or proportion.
    * 
    * @example
    * 100
@@ -49,7 +49,7 @@ export class DescribeInterAuthStatisticsHistoryResponseBodyData extends $dara.Mo
   ratio?: number;
   /**
    * @remarks
-   * The timestamp of the data point in milliseconds.
+   * The statistical timestamp. Unit: milliseconds.
    * 
    * @example
    * 1706716800000
@@ -60,7 +60,7 @@ export class DescribeInterAuthStatisticsHistoryResponseBodyData extends $dara.Mo
    * The zone name.
    * 
    * @example
-   * mt2.cn
+   * example.com
    */
   zoneName?: string;
   static names(): { [key: string]: string } {
@@ -99,12 +99,12 @@ export class DescribeInterAuthStatisticsHistoryResponseBodyData extends $dara.Mo
 export class DescribeInterAuthStatisticsHistoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * An array of data objects.
+   * The list of returned data.
    */
   data?: DescribeInterAuthStatisticsHistoryResponseBodyData[];
   /**
    * @remarks
-   * The ID of the request.
+   * Id of the request
    * 
    * @example
    * 6856BCF6-11D6-4D7E-AC53-FD579933522B

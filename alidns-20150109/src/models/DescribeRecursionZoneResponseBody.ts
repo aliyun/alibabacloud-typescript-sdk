@@ -86,7 +86,7 @@ export class DescribeRecursionZoneResponseBodyEffectiveScopes extends $dara.Mode
 export class DescribeRecursionZoneResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the zone was created.
+   * The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2018-06-06T11:34Z
@@ -94,7 +94,7 @@ export class DescribeRecursionZoneResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The UNIX timestamp that indicates when the zone was created.
+   * The creation timestamp.
    * 
    * @example
    * 1533773400000
@@ -127,10 +127,10 @@ export class DescribeRecursionZoneResponseBody extends $dara.Model {
   effectiveScopes?: DescribeRecursionZoneResponseBodyEffectiveScopes;
   /**
    * @remarks
-   * Indicates whether recursive proxy for subdomains is enabled. Valid values:
+   * Specifies whether recursive proxy for subdomains is enabled. Valid values:
    * 
-   * zone: Disabled. If a non-existent subdomain is requested, an NXDOMAIN response is returned to indicate that the subdomain does not exist.
-   * record: Enabled. If a non-existent subdomain is requested, the system queries the forwarding and recursion modules in sequence. The final query result is used to respond to the DNS request.
+   * zone: Disabled. When a query is made for a non-existent subdomain under this domain name, NXDOMAIN is returned directly to indicate that the subdomain does not exist.
+   * record: Enabled. When a query is made for a non-existent subdomain under this domain name, the system sequentially queries the forwarding and recursion modules, and responds to the DNS query with the final resolution result.
    * 
    * @example
    * record
@@ -146,7 +146,7 @@ export class DescribeRecursionZoneResponseBody extends $dara.Model {
   recordCount?: number;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * test
@@ -154,7 +154,7 @@ export class DescribeRecursionZoneResponseBody extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * 6856BCF6-11D6-4D7E-AC53-FD579933522B
@@ -162,7 +162,7 @@ export class DescribeRecursionZoneResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The time when the zone was last updated.
+   * The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2018-01-03T08:57Z
@@ -170,7 +170,7 @@ export class DescribeRecursionZoneResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The UNIX timestamp that indicates when the zone was last updated.
+   * The update timestamp.
    * 
    * @example
    * 1527690629357
@@ -186,7 +186,7 @@ export class DescribeRecursionZoneResponseBody extends $dara.Model {
   userId?: string;
   /**
    * @remarks
-   * The zone ID. This is the unique identifier of the zone.
+   * The zone ID, which uniquely identifies the zone.
    * 
    * @example
    * 169438909000011
@@ -194,7 +194,7 @@ export class DescribeRecursionZoneResponseBody extends $dara.Model {
   zoneId?: string;
   /**
    * @remarks
-   * The name of the zone.
+   * The zone name.
    * 
    * @example
    * cheng.suow.cc

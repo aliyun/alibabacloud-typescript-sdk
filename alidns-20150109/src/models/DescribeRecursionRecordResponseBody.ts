@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRecursionRecordResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the record was created.
+   * The creation time in UTC in the YYYY-MM-DDTHH:mmZ format.
    * 
    * @example
    * 2024-03-23T13:09Z
@@ -13,7 +13,7 @@ export class DescribeRecursionRecordResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The timestamp that indicates when the record was created.
+   * The creation timestamp.
    * 
    * @example
    * 1527690629357
@@ -21,7 +21,7 @@ export class DescribeRecursionRecordResponseBody extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * The priority of the Mail Exchange (MX) record.
+   * The priority of the MX record.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribeRecursionRecordResponseBody extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The record ID.
+   * record ID
    * 
    * @example
    * 1903634198947606528
@@ -37,7 +37,7 @@ export class DescribeRecursionRecordResponseBody extends $dara.Model {
   recordId?: string;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * test
@@ -61,7 +61,7 @@ export class DescribeRecursionRecordResponseBody extends $dara.Model {
   rr?: string;
   /**
    * @remarks
-   * The Time to Live (TTL).
+   * ttl
    * 
    * @example
    * 60
@@ -69,7 +69,7 @@ export class DescribeRecursionRecordResponseBody extends $dara.Model {
   ttl?: number;
   /**
    * @remarks
-   * The type of the DNS record.
+   * The DNS record type.
    * 
    * @example
    * A
@@ -77,7 +77,7 @@ export class DescribeRecursionRecordResponseBody extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The time when the record was last updated.
+   * The update time in UTC in the YYYY-MM-DDTHH:mmZ format.
    * 
    * @example
    * 2024-03-29T13:20Z
@@ -85,7 +85,7 @@ export class DescribeRecursionRecordResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The timestamp that indicates when the record was last updated.
+   * The update timestamp.
    * 
    * @example
    * 1527690629357
@@ -93,7 +93,7 @@ export class DescribeRecursionRecordResponseBody extends $dara.Model {
   updateTimestamp?: number;
   /**
    * @remarks
-   * The value of the DNS record.
+   * The DNS record value.
    * 
    * @example
    * 1.1.XX.XX
@@ -109,7 +109,7 @@ export class DescribeRecursionRecordResponseBody extends $dara.Model {
   weight?: number;
   /**
    * @remarks
-   * The zone ID.
+   * zone ID
    * 
    * @example
    * 172635074000011

@@ -15,7 +15,7 @@ export class AddDnsCacheDomainRequestSourceDnsServer extends $dara.Model {
   host?: string;
   /**
    * @remarks
-   * The port of the origin DNS server.
+   * The server port of the origin DNS server.
    * 
    * This parameter is required.
    * 
@@ -49,7 +49,7 @@ export class AddDnsCacheDomainRequestSourceDnsServer extends $dara.Model {
 export class AddDnsCacheDomainRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum TTL for cached data from an origin fetch. The value must be an integer from 30 to 86400.
+   * The maximum time-to-live (TTL) for back-to-origin cached data. Valid values: 30 to 86400.
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class AddDnsCacheDomainRequest extends $dara.Model {
   cacheTtlMax?: number;
   /**
    * @remarks
-   * The minimum time-to-live (TTL) for cached data from an origin fetch. The value must be an integer from 30 to 86400.
+   * The minimum time-to-live (TTL) for back-to-origin cached data. Valid values: 30 to 86400.
    * 
    * This parameter is required.
    * 
@@ -69,8 +69,8 @@ export class AddDnsCacheDomainRequest extends $dara.Model {
   cacheTtlMin?: number;
   /**
    * @remarks
-   * The domain name.<props="china"> Call the [DescribeDomains](https://help.aliyun.com/en/dns/api-alidns-2015-01-09-describedomains) operation to query the domain name.
-   * <props="intl">Call the [DescribeDomains](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains) operation to query the domain name.
+   * The domain name. <props="china">You can call [DescribeDomains](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains) to obtain the domain name.
+   * <props="intl">You can call [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) to obtain the domain name.
    * 
    * This parameter is required.
    * 
@@ -80,8 +80,8 @@ export class AddDnsCacheDomainRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The ID of the authoritative proxy instance.<props="china"> Call the [ListCloudGtmInstances](https://help.aliyun.com/en/dns/api-alidns-2015-01-09-listcloudgtminstances) operation to query the instance ID.
-   * <props="intl">Call the [ListCloudGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-listcloudgtminstances) operation to query the instance ID.
+   * The ID of the authoritative DNS proxy domain name instance. <props="china">You can call [ListCloudGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-listcloudgtminstances) to obtain the instance ID.
+   * <props="intl">You can call [ListCloudGtmInstances](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0) to obtain the instance ID.
    * 
    * This parameter is required.
    * 
@@ -91,11 +91,10 @@ export class AddDnsCacheDomainRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The language of the request and response. The default value is zh. Valid values:
-   * 
-   * - **zh**: Chinese
-   * 
-   * - **en**: English
+   * Specifies the language of the request and response. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
+   * Default value: **zh**.
    * 
    * @example
    * en
@@ -103,7 +102,7 @@ export class AddDnsCacheDomainRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * test
@@ -111,14 +110,16 @@ export class AddDnsCacheDomainRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * A list of origin DNS servers. You can specify up to 10 servers.
+   * The list of origin DNS servers. A maximum of 10 records are supported.
    * 
    * This parameter is required.
    */
   sourceDnsServer?: AddDnsCacheDomainRequestSourceDnsServer[];
   /**
    * @remarks
-   * SUPPORT: The origin server supports EDNS.
+   * Specifies whether the origin server supports EDNS. Valid values:
+   * - NOT_SUPPORT: Not supported.
+   * - SUPPORT: Supported.
    * 
    * This parameter is required.
    * 
@@ -128,7 +129,7 @@ export class AddDnsCacheDomainRequest extends $dara.Model {
   sourceEdns?: string;
   /**
    * @remarks
-   * The protocol used for origin fetch. Valid values: TCP and UDP. The default value is UDP.
+   * The back-to-origin protocol. Valid values: TCP and UDP. Default value: UDP.
    * 
    * This parameter is required.
    * 

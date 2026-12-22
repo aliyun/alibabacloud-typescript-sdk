@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCloudGtmGlobalAlertShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language in which the response is returned. Valid values:
    * 
-   * - `zh-CN`: Chinese
+   * - zh-CN: Chinese.
    * 
-   * - `en-US`: English
+   * - en-US: English.
    * 
    * @example
    * en-US
@@ -17,17 +17,17 @@ export class UpdateCloudGtmGlobalAlertShrinkRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * A list of alert configurations.
+   * The list of alert configurations.
    */
   alertConfigShrink?: string;
   /**
    * @remarks
-   * A list of alert notification groups.
+   * The list of alert notification groups.
    */
   alertGroupShrink?: string;
   /**
    * @remarks
-   * A client-generated token to ensure request idempotence. This token must be unique for each request, contain only ASCII characters, and be no more than 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can customize the value of this parameter, but you must ensure that it is unique among different requests. The value can be up to 64 ASCII characters in length.
    * 
    * @example
    * 1ae05db4-10e7-11ef-b126-00163e24**22

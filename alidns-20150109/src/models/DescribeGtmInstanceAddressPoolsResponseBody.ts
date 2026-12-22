@@ -88,7 +88,7 @@ export class DescribeGtmInstanceAddressPoolsResponseBody extends $dara.Model {
   addrPools?: DescribeGtmInstanceAddressPoolsResponseBodyAddrPools;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -96,7 +96,7 @@ export class DescribeGtmInstanceAddressPoolsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The paging Settings that specify the number of entries per page for a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -104,7 +104,7 @@ export class DescribeGtmInstanceAddressPoolsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 6856BCF6-11D6-4D7E-AC53-FD579933522B
@@ -112,7 +112,7 @@ export class DescribeGtmInstanceAddressPoolsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 2
@@ -120,7 +120,7 @@ export class DescribeGtmInstanceAddressPoolsResponseBody extends $dara.Model {
   totalItems?: number;
   /**
    * @remarks
-   * The total number of pages returned.
+   * The total number of pages.
    * 
    * @example
    * 1

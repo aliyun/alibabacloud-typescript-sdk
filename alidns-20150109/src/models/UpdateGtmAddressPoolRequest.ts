@@ -14,12 +14,9 @@ export class UpdateGtmAddressPoolRequestAddr extends $dara.Model {
   /**
    * @remarks
    * The mode. Valid values:
-   * 
-   * - **SMART**: Intelligent return
-   * 
-   * - **ONLINE**: Always online
-   * 
-   * - **OFFLINE**: Always offline
+   * - **SMART**: intelligent return
+   * - **ONLINE**: always online
+   * - **OFFLINE**: always offline
    * 
    * @example
    * SMART
@@ -27,7 +24,7 @@ export class UpdateGtmAddressPoolRequestAddr extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The address.
+   * The address in the address pool.
    * 
    * @example
    * 1.1.XX.XX
@@ -86,7 +83,7 @@ export class UpdateGtmAddressPoolRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The minimum number of active addresses in the address pool.
+   * The minimum number of available addresses.
    * 
    * @example
    * 2
@@ -97,16 +94,15 @@ export class UpdateGtmAddressPoolRequest extends $dara.Model {
    * The name of the address pool.
    * 
    * @example
-   * 名称
+   * Name
    */
   name?: string;
   /**
    * @remarks
    * The type of the address pool. Valid values:
    * 
-   * - IP: IPv4 addresses
-   * 
-   * - DOMAIN: Domain names
+   * - IP: IPv4 address
+   * - DOMAIN: domain name
    * 
    * This parameter is required.
    * 

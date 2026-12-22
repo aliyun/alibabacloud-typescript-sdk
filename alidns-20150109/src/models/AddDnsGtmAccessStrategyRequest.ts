@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddDnsGtmAccessStrategyRequestDefaultAddrPool extends $dara.Model {
   /**
    * @remarks
-   * The ID of the address pool.
+   * The ID of the address pool in the primary address pool group list.
    * 
    * @example
    * pool1
@@ -13,7 +13,7 @@ export class AddDnsGtmAccessStrategyRequestDefaultAddrPool extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The weight of the address pool.
+   * The weight in the primary address pool group list.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class AddDnsGtmAccessStrategyRequestDefaultAddrPool extends $dara.Model {
 export class AddDnsGtmAccessStrategyRequestFailoverAddrPool extends $dara.Model {
   /**
    * @remarks
-   * The ID of the address pool.
+   * The ID of the address pool in the secondary address pool group list.
    * 
    * @example
    * pool1
@@ -53,7 +53,7 @@ export class AddDnsGtmAccessStrategyRequestFailoverAddrPool extends $dara.Model 
   id?: string;
   /**
    * @remarks
-   * The weight of the address pool.
+   * The weight in the secondary address pool group list.
    * 
    * @example
    * 1
@@ -85,19 +85,16 @@ export class AddDnsGtmAccessStrategyRequestFailoverAddrPool extends $dara.Model 
 export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The collection of primary address pools.
+   * The primary address pool group list.
    * 
    * This parameter is required.
    */
   defaultAddrPool?: AddDnsGtmAccessStrategyRequestDefaultAddrPool[];
   /**
    * @remarks
-   * The type of the primary address pool.
-   * 
+   * The type of the primary address pool. Valid values:
    * - IPV4
-   * 
    * - IPV6
-   * 
    * - DOMAIN
    * 
    * This parameter is required.
@@ -108,11 +105,9 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   defaultAddrPoolType?: string;
   /**
    * @remarks
-   * The latency-based scheduling optimization for the primary address pool collection.
-   * 
-   * - OPEN: enabled
-   * 
-   * - CLOSE: disabled
+   * The latency-based resolution scheduling optimization for the primary address pool group. Valid values:
+   * - OPEN: Enabled.
+   * - CLOSE: Disabled.
    * 
    * @example
    * OPEN
@@ -120,11 +115,9 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   defaultLatencyOptimization?: string;
   /**
    * @remarks
-   * The load balancing policy for the primary address pool collection.
-   * 
-   * - ALL_RR: returns all addresses.
-   * 
-   * - RATIO: returns addresses by weight.
+   * The load balancing policy of the primary address pool group. Valid values:
+   * - ALL_RR: Returns all addresses.
+   * - RATIO: Returns addresses based on weights.
    * 
    * @example
    * ALL_RR
@@ -132,7 +125,7 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   defaultLbaStrategy?: string;
   /**
    * @remarks
-   * The maximum number of addresses returned from the primary address pool collection.
+   * The maximum number of addresses returned by the primary address pool group.
    * 
    * @example
    * 3
@@ -140,7 +133,7 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   defaultMaxReturnAddrNum?: number;
   /**
    * @remarks
-   * The minimum number of active addresses in the primary address pool collection.
+   * The minimum number of available addresses in the primary address pool group.
    * 
    * This parameter is required.
    * 
@@ -150,17 +143,14 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   defaultMinAvailableAddrNum?: number;
   /**
    * @remarks
-   * The collection of failover address pools. If a failover address pool collection is not configured, enter "EMPTY".
+   * The secondary address pool group. If no secondary address pool group is configured, enter EMPTY.
    */
   failoverAddrPool?: AddDnsGtmAccessStrategyRequestFailoverAddrPool[];
   /**
    * @remarks
-   * The type of the failover address pool.
-   * 
+   * The type of the secondary address pool. Valid values:
    * - IPV4
-   * 
    * - IPV6
-   * 
    * - DOMAIN
    * 
    * @example
@@ -169,11 +159,9 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   failoverAddrPoolType?: string;
   /**
    * @remarks
-   * The latency-based scheduling optimization for the failover address pool collection.
-   * 
-   * - OPEN: enabled
-   * 
-   * - CLOSE: disabled
+   * The latency-based resolution scheduling optimization for the secondary address pool group. Valid values:
+   * - OPEN: Enabled.
+   * - CLOSE: Disabled.
    * 
    * @example
    * OPEN
@@ -181,11 +169,9 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   failoverLatencyOptimization?: string;
   /**
    * @remarks
-   * The load balancing policy for the failover address pool collection.
-   * 
-   * - ALL_RR: returns all addresses.
-   * 
-   * - RATIO: returns addresses by weight.
+   * The load balancing policy of the secondary address pool group. Valid values:
+   * - ALL_RR: Returns all addresses.
+   * - RATIO: Returns addresses based on weights.
    * 
    * @example
    * ALL_RR
@@ -193,7 +179,7 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   failoverLbaStrategy?: string;
   /**
    * @remarks
-   * The maximum number of addresses returned from the failover address pool collection.
+   * The maximum number of addresses returned by the secondary address pool group.
    * 
    * @example
    * 1
@@ -201,7 +187,7 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   failoverMaxReturnAddrNum?: number;
   /**
    * @remarks
-   * The minimum number of active addresses in the failover address pool collection.
+   * The minimum number of available addresses in the secondary address pool group.
    * 
    * @example
    * 1
@@ -219,7 +205,7 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The language of some returned parameters. Default value: en. Valid values: en, zh, and ja.
+   * The language of some response parameters. Default value: en. Valid values: en, zh, and ja.
    * 
    * @example
    * en
@@ -227,7 +213,7 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The source of the DNS request. For example, `["default", "drpeng"]` indicates a global policy and Dr. Peng Group.
+   * The source of the resolution request. Example: `["default", "drpeng"]`, which indicates the global policy and Dr. Peng.
    * 
    * @example
    * ["default", "drpeng"]
@@ -235,11 +221,9 @@ export class AddDnsGtmAccessStrategyRequest extends $dara.Model {
   lines?: string;
   /**
    * @remarks
-   * The type of the access policy.
-   * 
-   * - GEO: a location-based access policy.
-   * 
-   * - LATENCY: a latency-based access policy.
+   * The type of the access policy. Valid values:
+   * - GEO: Geo-based access policy.
+   * - LATENCY: Latency-based access policy.
    * 
    * This parameter is required.
    * 

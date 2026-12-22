@@ -151,11 +151,11 @@ export class DescribeDnsProductInstancesResponseBody extends $dara.Model {
   dnsProducts?: DescribeDnsProductInstancesResponseBodyDnsProducts;
   /**
    * @remarks
-   * The type of the domain name. Valid values:
+   * The domain name type. Valid values:
    * 
-   * - PUBLIC: authoritative domain name (default)
+   * - PUBLIC: authoritative hosted domain name. Default value.
    * 
-   * - CACHE: authoritative proxy domain name
+   * - CACHE: authoritative proxy domain name.
    * 
    * @example
    * PUBLIC
@@ -163,7 +163,7 @@ export class DescribeDnsProductInstancesResponseBody extends $dara.Model {
   domainType?: string;
   /**
    * @remarks
-   * The page number.
+   * The page number. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -171,7 +171,7 @@ export class DescribeDnsProductInstancesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries on the current page.
+   * The number of domain names returned by this query.
    * 
    * @example
    * 2
@@ -179,7 +179,7 @@ export class DescribeDnsProductInstancesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The unique ID of the request.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38xxxxx
@@ -187,7 +187,7 @@ export class DescribeDnsProductInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of instances that match the query.
+   * The number of paid DNS product instances returned by the query.
    * 
    * @example
    * 2

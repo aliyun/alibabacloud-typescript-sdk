@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDomainResolveStatisticsSummaryResponseBodyStatistics extends $dara.Model {
   /**
    * @remarks
-   * The number of requests.
+   * The request volume.
    * 
    * @example
    * 35509014
@@ -21,11 +21,9 @@ export class DescribeDomainResolveStatisticsSummaryResponseBodyStatistics extend
   domainName?: string;
   /**
    * @remarks
-   * The type of the domain name.
-   * 
-   * - PUBLIC: Authoritative domain name
-   * 
-   * - CACHE: Authoritative proxy domain name
+   * The domain name type. Valid values:
+   * - PUBLIC: authoritative hosted domain name.
+   * - CACHE: authoritative proxy domain name.
    * 
    * @example
    * CACHE
@@ -59,7 +57,7 @@ export class DescribeDomainResolveStatisticsSummaryResponseBodyStatistics extend
 export class DescribeDomainResolveStatisticsSummaryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number. The value starts from 1. The default value is 1.
+   * The page number. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -67,7 +65,7 @@ export class DescribeDomainResolveStatisticsSummaryResponseBody extends $dara.Mo
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page. The maximum value is 100. The default value is 20.
+   * The number of entries per page in the paging Settings for a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -75,7 +73,7 @@ export class DescribeDomainResolveStatisticsSummaryResponseBody extends $dara.Mo
   pageSize?: number;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The request ID.
    * 
    * @example
    * 6856BCF6-11D6-4D7E-AC53-FD579933522B

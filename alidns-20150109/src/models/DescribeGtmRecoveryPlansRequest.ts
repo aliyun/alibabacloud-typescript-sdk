@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGtmRecoveryPlansRequest extends $dara.Model {
   /**
    * @remarks
-   * The keyword for the query. This parameter supports a fuzzy search by disaster recovery plan name.
+   * The search keyword. Supports fuzzy matching for disaster recovery plan names.
    * 
    * @example
    * test
@@ -13,11 +13,11 @@ export class DescribeGtmRecoveryPlansRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The language of the response. Valid values are `en` for English and `zh` for Chinese. The default value is `zh`.
+   * The language of the response. Valid values:
    * 
-   * en: English.
+   * - zh: Chinese
    * 
-   * en: English
+   * - en: English
    * 
    * Default value: zh.
    * 
@@ -27,7 +27,7 @@ export class DescribeGtmRecoveryPlansRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of the page to return. Pages start from **1**. The default value is **1**.
+   * The current page number. The starting value is **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -35,7 +35,7 @@ export class DescribeGtmRecoveryPlansRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. The maximum value is **100**. The default value is **20**.
+   * The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20

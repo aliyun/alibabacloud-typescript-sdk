@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddGtmRecoveryPlanRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the faulty address pools.
+   * The list of fault address pool IDs.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AddGtmRecoveryPlanRequest extends $dara.Model {
   faultAddrPool?: string;
   /**
    * @remarks
-   * The language of the user.
+   * The user language.
    * 
    * @example
    * en

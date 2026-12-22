@@ -76,7 +76,7 @@ export class DescribeDnsGtmLogsResponseBody extends $dara.Model {
   logs?: DescribeDnsGtmLogsResponseBodyLogs;
   /**
    * @remarks
-   * The page number. The value starts from 1. The default value is 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -84,7 +84,7 @@ export class DescribeDnsGtmLogsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page. The maximum value is 100. The default value is 20.
+   * The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20
@@ -92,7 +92,7 @@ export class DescribeDnsGtmLogsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The request ID.
    * 
    * @example
    * 50C60A29-2E93-425A-ABA8-068686E28873

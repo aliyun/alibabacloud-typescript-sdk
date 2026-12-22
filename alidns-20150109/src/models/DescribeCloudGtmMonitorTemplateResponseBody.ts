@@ -138,7 +138,7 @@ export class DescribeCloudGtmMonitorTemplateResponseBody extends $dara.Model {
    *   **packetLossRate**: The packet loss rate threshold. For each ping health check, the system calculates the packet loss rate. If the packet loss rate reaches the threshold, an alert is triggered. Packet loss rate = (Number of lost packets / Total number of sent ICMP packets) × 100%. Valid values for the packet loss rate are 10, 30, 40, 80, 90, and 100.
    * 
    * @example
-   * {\\"code\\":200,\\"path\\":\\"\\\\index.htm\\",\\"host\\":\\"aliyun.com\\"}
+   * {\"code\":200,\"path\":\"\\index.htm\",\"host\":\"aliyun.com\"}
    */
   extendInfo?: string;
   /**

@@ -88,7 +88,7 @@ export class DescribeSubDomainRecordsResponseBody extends $dara.Model {
   domainRecords?: DescribeSubDomainRecordsResponseBodyDomainRecords;
   /**
    * @remarks
-   * The page number. The value starts from **1**. Default value: **1**.
+   * The page number. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -96,7 +96,7 @@ export class DescribeSubDomainRecordsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of records returned on the current page.
+   * The number of DNS records returned in this query.
    * 
    * @example
    * 2

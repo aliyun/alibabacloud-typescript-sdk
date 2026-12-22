@@ -202,7 +202,7 @@ export class DescribeDomainsResponseBody extends $dara.Model {
   domains?: DescribeDomainsResponseBodyDomains;
   /**
    * @remarks
-   * The page number. The value starts from 1. The default value is 1.
+   * The number of the current page. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -210,7 +210,7 @@ export class DescribeDomainsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. The maximum value is **100**. The default value is **20**.
+   * The Settings for the number of entries per page in a paged query. The maximum value for paging is **100**. Default value: **20**.
    * 
    * @example
    * 2
@@ -226,7 +226,7 @@ export class DescribeDomainsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of domain names.
+   * The total number of domain names in the list.
    * 
    * @example
    * 2

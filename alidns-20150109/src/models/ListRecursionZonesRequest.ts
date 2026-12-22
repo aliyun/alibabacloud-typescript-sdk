@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRecursionZonesRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries to return for this request.
+   * The maximum number of entries to return for the current request.
    * 
    * @example
    * 100
@@ -13,7 +13,7 @@ export class ListRecursionZonesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token to start the next query.
+   * The token used to start the next query.
    * 
    * @example
    * 4698691
@@ -21,7 +21,7 @@ export class ListRecursionZonesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The current page number. The value starts from **1**. The default value is **1**.
+   * The page number. Pages start from page **1**. Default value: **1**.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class ListRecursionZonesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page for a paged query. The maximum value is 100. The default value is 20.
+   * The number of entries per page in the paging settings for a paged query. Maximum value: 100. Default value: 20.
    * 
    * This parameter is required.
    * 
@@ -41,7 +41,7 @@ export class ListRecursionZonesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * test
@@ -49,10 +49,10 @@ export class ListRecursionZonesRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The name of the zone.
+   * The name of the domain name zone.
    * 
    * @example
-   * lisheng999.com
+   * example.com
    */
   zoneName?: string;
   static names(): { [key: string]: string } {

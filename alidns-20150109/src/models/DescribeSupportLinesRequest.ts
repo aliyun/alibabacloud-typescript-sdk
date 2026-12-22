@@ -13,11 +13,9 @@ export class DescribeSupportLinesRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
-   * 
-   * - **zh**: Chinese
-   * 
-   * - **en**: English
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * en

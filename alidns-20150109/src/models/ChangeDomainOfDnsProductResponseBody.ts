@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeDomainOfDnsProductResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The domain name that was originally attached. If this parameter is empty, it indicates that this is the first time a domain name is attached to the product.
+   * The originally bound domain name. If this value is empty, it indicates the first binding.
    * 
    * @example
    * www.example.com
@@ -13,7 +13,7 @@ export class ChangeDomainOfDnsProductResponseBody extends $dara.Model {
   originalDomain?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382

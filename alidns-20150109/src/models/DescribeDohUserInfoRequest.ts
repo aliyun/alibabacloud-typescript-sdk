@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDohUserInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The end date of the query. Use the \\`YYYY-MM-DD\\` format.
+   * The end date of the query. Use the \`YYYY-MM-DD\` format.
    * 
    * If you do not specify this parameter, the current date is used.
    * 
@@ -23,7 +23,7 @@ export class DescribeDohUserInfoRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The start date of the query. Use the \\`YYYY-MM-DD\\` format.
+   * The start date of the query. Use the \`YYYY-MM-DD\` format.
    * 
    * You can query data from the last 90 days. The date must be within the last 90 days.
    * 

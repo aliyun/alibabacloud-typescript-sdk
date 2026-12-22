@@ -103,7 +103,7 @@ export class DescribeCloudGtmInstanceConfigAlertResponseBody extends $dara.Model
   alertMode?: string;
   /**
    * @remarks
-   * The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \\`ConfigId\\` uniquely identifies an instance configuration.
+   * The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \`ConfigId\` uniquely identifies an instance configuration.
    * 
    * @example
    * Config-000**11

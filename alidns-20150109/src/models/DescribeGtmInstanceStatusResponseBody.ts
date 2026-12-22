@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGtmInstanceStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of unavailable addresses.
+   * The number of faulty addresses.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DescribeGtmInstanceStatusResponseBody extends $dara.Model {
   addrPoolNotAvailableNum?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 389DFFA3-77A5-4A9E-BF3D-147C6F98A5BA
@@ -29,10 +29,8 @@ export class DescribeGtmInstanceStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the instance. Valid values:
-   * 
+   * The instance status. Valid values:
    * - ALLOW: Operations are allowed.
-   * 
    * - DENY: Operations are denied.
    * 
    * @example
@@ -41,10 +39,8 @@ export class DescribeGtmInstanceStatusResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * A list of reasons for the instance status. Valid values:
-   * 
-   * - INSTANCE_OPERATE_BLACK_LIST: The instance is in a blacklist.
-   * 
+   * The list of reasons for the instance status. Valid values:
+   * - INSTANCE_OPERATE_BLACK_LIST: The instance is blacklisted.
    * - BETA_INSTANCE: The instance is in public preview.
    * 
    * @example
@@ -53,7 +49,7 @@ export class DescribeGtmInstanceStatusResponseBody extends $dara.Model {
   statusReason?: string;
   /**
    * @remarks
-   * The number of access policies for which the active address pool is unavailable.
+   * The number of access policies whose currently effective address pools are unavailable.
    * 
    * @example
    * 10
@@ -61,7 +57,7 @@ export class DescribeGtmInstanceStatusResponseBody extends $dara.Model {
   strategyNotAvailableNum?: number;
   /**
    * @remarks
-   * The number of access policies that are switched to the failover address pool.
+   * The number of access policies that are switched to the secondary address pool.
    * 
    * @example
    * 10

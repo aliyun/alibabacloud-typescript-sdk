@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RevokeAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that was attempted.
    * 
    * @example
    * UpdateRspDomainServerProhibitStatusForGatewayOte
@@ -13,7 +13,7 @@ export class RevokeAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class RevokeAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The ID of the authorization principal owner.
+   * The ID of the owner of the principal.
    * 
    * @example
    * 1046973331XXXX
@@ -37,7 +37,7 @@ export class RevokeAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted complete diagnostic message.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==
@@ -45,10 +45,9 @@ export class RevokeAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
-   * 
-   * - ExplicitDeny: explicit deny.
-   * - ImplicitDeny: implicit deny.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicit denial.
+   * - ImplicitDeny: Implicit denial.
    * 
    * @example
    * ImplicitDeny
@@ -98,12 +97,12 @@ export class RevokeAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
 export class RevokeAtiRegistrantResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial. This parameter is returned only when the RAM authentication fails.
+   * The details of the access denial. This field is returned only when RAM authentication fails.
    */
   accessDeniedDetail?: RevokeAtiRegistrantResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 29D0F8F8-5499-4F6C-9FDC-1EE13BF55925
@@ -112,7 +111,6 @@ export class RevokeAtiRegistrantResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the operation was successful. Valid values:
-   * 
    * - **true**: The call was successful.
    * - **false**: The call failed.
    * 

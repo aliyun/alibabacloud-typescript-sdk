@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that was attempted.
    * 
    * @example
    * RemoveRspDomainServerHoldStatusForGatewayOte
@@ -13,7 +13,7 @@ export class RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authorization principal.
+   * The ID of the principal owner.
    * 
    * @example
    * 10469733312XXX
@@ -37,7 +37,7 @@ export class RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted complete diagnostic message.
+   * The encoded full diagnostic message.
    * 
    * @example
    * AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
@@ -45,7 +45,7 @@ export class RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
+   * The cause of the authentication failure. Valid values:
    * - ExplicitDeny: Explicit deny.
    * - ImplicitDeny: Implicit deny.
    * 
@@ -97,7 +97,7 @@ export class RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
 export class RevokeAtiAgentRegisterInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial. This field is returned only when RAM authentication fails.
+   * The details of the access denial. This field is returned only when RAM authentication fails.
    */
   accessDeniedDetail?: RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail;
   /**
@@ -110,7 +110,9 @@ export class RevokeAtiAgentRegisterInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values: `true`: The request was successful. `false`: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

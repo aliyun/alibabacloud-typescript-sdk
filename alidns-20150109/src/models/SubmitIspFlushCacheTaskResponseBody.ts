@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class SubmitIspFlushCacheTaskResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The unique request ID.
+   * 
+   * @example
+   * 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+   */
   requestId?: string;
   static names(): { [key: string]: string } {
     return {

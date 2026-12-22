@@ -16,10 +16,8 @@ export class AddDomainGroupRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the response. Valid values:
-   * 
-   * - zh: Chinese
-   * 
-   * - en: English
+   * - zh: Chinese.
+   * - en: English.
    * 
    * Default value: en.
    * 

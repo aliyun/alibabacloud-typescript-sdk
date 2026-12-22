@@ -3,7 +3,21 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ResumePdnsServiceRequest extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies the language of the request and response. Valid values: zh: Chinese. en: English. Default value: zh.
+   * 
+   * @example
+   * zh
+   */
   lang?: string;
+  /**
+   * @remarks
+   * The type of the public DNS service. Valid values: UDP_TCP, HTTP, HTTPS, and DOH_DOT.
+   * 
+   * @example
+   * HTTP
+   */
   serviceType?: string;
   static names(): { [key: string]: string } {
     return {

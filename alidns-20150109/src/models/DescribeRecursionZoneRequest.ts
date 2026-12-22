@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRecursionZoneRequest extends $dara.Model {
   /**
    * @remarks
-   * The zone ID. This is the unique identifier of the zone.
+   * The zone ID, which uniquely identifies the zone.
    * 
    * This parameter is required.
    * 

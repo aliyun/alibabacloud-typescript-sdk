@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateGtmAccessStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The source of the DNS requests.
+   * The source of the resolution request.
    * 
    * @example
    * ["default", "mobile"]
@@ -13,7 +13,7 @@ export class UpdateGtmAccessStrategyRequest extends $dara.Model {
   accessLines?: string;
   /**
    * @remarks
-   * The ID of the primary address pool collection.
+   * The ID of the primary address pool set.
    * 
    * @example
    * hrsix
@@ -21,7 +21,7 @@ export class UpdateGtmAccessStrategyRequest extends $dara.Model {
   defaultAddrPoolId?: string;
   /**
    * @remarks
-   * The ID of the failover address pool collection.
+   * The ID of the failover address pool set.
    * 
    * @example
    * hrsyw
@@ -37,7 +37,7 @@ export class UpdateGtmAccessStrategyRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The ID of the access policy.
+   * The policy ID.
    * 
    * This parameter is required.
    * 
@@ -47,10 +47,10 @@ export class UpdateGtmAccessStrategyRequest extends $dara.Model {
   strategyId?: string;
   /**
    * @remarks
-   * The name of the access policy.
+   * The policy name.
    * 
    * @example
-   * 访问策略测试
+   * Access policy test
    */
   strategyName?: string;
   static names(): { [key: string]: string } {

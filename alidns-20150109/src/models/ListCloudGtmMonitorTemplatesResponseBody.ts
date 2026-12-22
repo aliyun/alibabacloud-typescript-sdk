@@ -169,7 +169,7 @@ export class ListCloudGtmMonitorTemplatesResponseBodyTemplates extends $dara.Mod
 export class ListCloudGtmMonitorTemplatesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of the returned page. Pages start from 1. Default value: 1.
+   * The current page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -177,7 +177,7 @@ export class ListCloudGtmMonitorTemplatesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page. Maximum value: 100. Default value: 20.
+   * The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20
@@ -194,7 +194,7 @@ export class ListCloudGtmMonitorTemplatesResponseBody extends $dara.Model {
   templates?: ListCloudGtmMonitorTemplatesResponseBodyTemplates;
   /**
    * @remarks
-   * The total number of health check templates.
+   * The total number of health probe templates returned.
    * 
    * @example
    * 30

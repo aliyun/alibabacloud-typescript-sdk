@@ -57,7 +57,7 @@ export class DescribeRecordStatisticsSummaryResponseBodyStatistics extends $dara
 export class DescribeRecordStatisticsSummaryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number. The value starts from **1**. The default value is **1**.
+   * The current page number. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -65,7 +65,7 @@ export class DescribeRecordStatisticsSummaryResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page. The maximum value is **100**. The default value is **20**.
+   * The number of entries per page in the paging Settings for a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -73,7 +73,7 @@ export class DescribeRecordStatisticsSummaryResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique request ID.
    * 
    * @example
    * E49F0023-4A98-486F-8BA3-6003D5664105

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstanceDomainsResponseBodyInstanceDomains extends $dara.Model {
   /**
    * @remarks
-   * The time when the instance was created.
+   * The time when the instance was created. The time is in UTC and follows the YYYY-MM-DDTHH:mmZ format.
    * 
    * @example
    * 2020-03-09T02:15Z
@@ -13,7 +13,7 @@ export class DescribeInstanceDomainsResponseBodyInstanceDomains extends $dara.Mo
   createTime?: string;
   /**
    * @remarks
-   * The UNIX timestamp that indicates when the instance was created.
+   * The time when the instance was created. The value is a UNIX timestamp.
    * 
    * @example
    * 1583720154000
@@ -55,12 +55,12 @@ export class DescribeInstanceDomainsResponseBodyInstanceDomains extends $dara.Mo
 export class DescribeInstanceDomainsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A list of domain names attached to the instance.
+   * The list of domain names bound to the instance.
    */
   instanceDomains?: DescribeInstanceDomainsResponseBodyInstanceDomains[];
   /**
    * @remarks
-   * The page number. The value starts from **1**. Default: **1**.
+   * The page number. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -68,7 +68,7 @@ export class DescribeInstanceDomainsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: **100**. Default value: **20**.
+   * The Settings for the number of entries per page in a paging query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 2
@@ -76,7 +76,7 @@ export class DescribeInstanceDomainsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The request ID.
    * 
    * @example
    * 68386699-8B9E-4D5B-BC4C-75A28F6C2A00

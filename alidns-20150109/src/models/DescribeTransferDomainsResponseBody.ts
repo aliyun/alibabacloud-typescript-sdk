@@ -70,7 +70,7 @@ export class DescribeTransferDomainsResponseBody extends $dara.Model {
   domainTransfers?: DescribeTransferDomainsResponseBodyDomainTransfers;
   /**
    * @remarks
-   * The page number. The value starts from **1**. The default value is **1**.
+   * The number of the current page. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -78,7 +78,7 @@ export class DescribeTransferDomainsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. The maximum value is 100. The default value is 20.
+   * The Settings for the number of entries per page during paging in a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20
@@ -86,7 +86,7 @@ export class DescribeTransferDomainsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The unique ID of the request.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382
@@ -94,7 +94,7 @@ export class DescribeTransferDomainsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of entries returned.
    * 
    * @example
    * 1

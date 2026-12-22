@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that was attempted.
    * 
    * @example
    * UpdateRspDomainServerProhibitStatusForGatewayOte
@@ -13,7 +13,7 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessD
   authAction?: string;
   /**
    * @remarks
-   * Display name of the authenticated entity.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessD
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * Owner ID of the authenticated entity.
+   * The ID of the owner of the authorized principal.
    * 
    * @example
    * 10469733312XXX
@@ -29,7 +29,7 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessD
   authPrincipalOwnerId?: string;
   /**
    * @remarks
-   * Identity type.
+   * The identity type.
    * 
    * @example
    * SubUser
@@ -37,7 +37,7 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessD
   authPrincipalType?: string;
   /**
    * @remarks
-   * Encrypted diagnostic message.
+   * The encoded full diagnostic message.
    * 
    * @example
    * AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==
@@ -45,11 +45,9 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessD
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * Reason for authentication failure. Valid values:
-   * 
-   * - ExplicitDeny
-   * 
-   * - ImplicitDeny
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicitly denied.
+   * - ImplicitDeny: Implicitly denied.
    * 
    * @example
    * ImplicitDeny
@@ -57,7 +55,7 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessD
   noPermissionType?: string;
   /**
    * @remarks
-   * Policy type.
+   * The policy type.
    * 
    * @example
    * DlpSend
@@ -99,7 +97,7 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessD
 export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyDataStatusList extends $dara.Model {
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * @example
    * example.com
@@ -107,7 +105,7 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyDataSta
   domainName?: string;
   /**
    * @remarks
-   * Current domain name status.
+   * The current domain status.
    * 
    * @example
    * serverUpdateProhibited
@@ -115,10 +113,10 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyDataSta
   status?: string;
   /**
    * @remarks
-   * Description of the domain name status.
+   * The domain status message.
    * 
    * @example
-   * 实名认证未通过，增加serverUpdateProhibited状态
+   * Real-name verification failed, add the serverUpdateProhibited status
    */
   statusMsg?: string;
   static names(): { [key: string]: string } {
@@ -149,7 +147,7 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyDataSta
 export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * @example
    * example.com
@@ -157,7 +155,7 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyData ex
   domainName?: string;
   /**
    * @remarks
-   * Status information for the task
+   * The task status information.
    */
   statusList?: UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyDataStatusList[];
   static names(): { [key: string]: string } {
@@ -189,17 +187,19 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyData ex
 export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Detailed access-denied information. This field appears only when RAM authentication fails.
+   * The details of the access denial. This field is returned only when RAM authentication fails.
    */
   accessDeniedDetail?: UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * List of returned data items.
+   * The returned data.
    */
   data?: UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyData;
   /**
    * @remarks
-   * Indicates whether you can retry the request after failure. `true`: retry is allowed. `false`: retry is not allowed.
+   * Indicates whether the request can be retried if it fails. Valid values:
+   * - true: The request can be retried.
+   * - false: The request cannot be retried.
    * 
    * @example
    * true
@@ -207,7 +207,7 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
   recoverableError?: boolean;
   /**
    * @remarks
-   * Unique ID of the request.
+   * The unique ID of the request.
    * 
    * @example
    * 0629502C-6224-5DC9-A8ED-2ED73A2E3931
@@ -215,7 +215,9 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded. `true`: succeeded. `false`: failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

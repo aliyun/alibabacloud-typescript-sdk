@@ -43,7 +43,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   autoRenewal?: boolean;
   /**
    * @remarks
-   * The number of times the domain name can be changed for the paid DNS instance. This parameter is available for the Custom Edition.
+   * The number of times the domain name bound to the paid DNS instance can be changed. This parameter is applicable to users of the Custom Edition.
    * 
    * @example
    * 3
@@ -51,7 +51,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   bindCount?: number;
   /**
    * @remarks
-   * The number of domain names that can be attached to the paid DNS instance. This parameter is available for the Personal and Ultimate editions.
+   * The number of domain names that can be bound to the paid DNS instance. This parameter is applicable to users of the Personal Edition and Enterprise Ultimate Edition.
    * 
    * @example
    * 5
@@ -59,7 +59,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   bindDomainCount?: number;
   /**
    * @remarks
-   * The number of domain names that are attached to the paid DNS instance. This parameter is available for the Personal and Ultimate editions.
+   * The number of domain names that are bound to the paid DNS instance. This parameter is applicable to users of the Personal Edition and Enterprise Ultimate Edition.
    * 
    * @example
    * 3
@@ -67,7 +67,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   bindDomainUsedCount?: number;
   /**
    * @remarks
-   * The number of times the domain name has been changed for the paid DNS instance. This parameter is available for the Custom Edition.
+   * The number of times the domain name bound to the paid DNS instance has been changed. This parameter is applicable to users of the Custom Edition.
    * 
    * @example
    * 1
@@ -75,7 +75,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   bindUsedCount?: number;
   /**
    * @remarks
-   * The DDoS protection bandwidth. Unit: Gbit/s.
+   * The DNS protection traffic. Unit: Gbit/s.
    * 
    * @example
    * 50
@@ -83,7 +83,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   DDosDefendFlow?: number;
   /**
    * @remarks
-   * The DDoS protection capacity in queries per second (QPS). The unit is 10,000 QPS. This parameter is available for the Custom Edition.
+   * The DNS protection queries per second (QPS). Unit: 10,000 QPS. This parameter is applicable to users of the Custom Edition.
    * 
    * @example
    * 50
@@ -91,7 +91,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   DDosDefendQuery?: number;
   /**
    * @remarks
-   * The Server Load Balancer (SLB) capacity. This is the number of IP addresses that can be configured for a domain name on a single line.
+   * The load balancing capacity, which indicates the number of IP addresses supported for a single domain name and a single line.
    * 
    * @example
    * 15
@@ -100,12 +100,9 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
    * The DNS security level. Valid values:
-   * 
-   * - no: Not required
-   * 
-   * - basic: Basic DNS attack protection
-   * 
-   * - advanced: Advanced DNS attack protection
+   * - no: None.
+   * - basic: Basic protection against DNS attacks.
+   * - advanced: Best-effort protection against DNS attacks.
    * 
    * @example
    * advanced
@@ -114,9 +111,9 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   dnsServers?: DescribeDnsProductInstanceResponseBodyDnsServers;
   /**
    * @remarks
-   * The attached domain name.
+   * The bound domain name.
    * 
-   * If this parameter is empty, no domain name is attached.
+   * If this parameter is empty, no domain name is bound.
    * 
    * @example
    * example.com
@@ -124,11 +121,9 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * The type of the instance:
-   * 
-   * - PUBLIC: An instance for an authoritative domain name.
-   * 
-   * - CACHE: An instance for a recursive DNS proxy.
+   * The instance type. Valid values:
+   * - PUBLIC: authoritative hosted domain name instance
+   * - CACHE: authoritative proxy domain name instance
    * 
    * @example
    * PUBLIC
@@ -136,7 +131,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   domainType?: string;
   /**
    * @remarks
-   * The time when the instance expires.
+   * The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
    * 
    * @example
    * 2015-12-12T09:23Z
@@ -144,7 +139,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The time when the instance expires. This is a UNIX timestamp.
+   * The time when the instance expires. The value is a UNIX timestamp.
    * 
    * @example
    * 1474335170000
@@ -152,11 +147,11 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   endTimestamp?: number;
   /**
    * @remarks
-   * Indicates whether Global Server Load Balancer (GSLB) is allowed.
+   * Indicates whether Global Server Load Balancing (GSLB) is enabled.
    * 
-   * - true: Allowed
+   * - true: GSLB is enabled.
    * 
-   * - false: Not allowed
+   * - false: GSLB is disabled.
    * 
    * @example
    * true
@@ -164,47 +159,38 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   gslb?: boolean;
   /**
    * @remarks
-   * The carrier line from which the DNS request was initiated. Valid values:
+   * The list of ISP lines for DNS resolution requests.
    * 
    * - China Telecom
-   * 
    * - China Mobile
-   * 
    * - China Unicom
-   * 
-   * - China Education and Research Network
-   * 
-   * - China Broadcasting Network
-   * 
-   * - Dr. Peng Group
+   * - China Education and Research Network (CERNET)
+   * - China Broadnet
+   * - Dr. Peng Telecom&Media Group
    * 
    * @example
-   * 中国电信
+   * China Telecom
    */
   ISPLines?: string;
   /**
    * @remarks
-   * The carrier line and province from which the DNS request was initiated. Valid values:
-   * 
-   * - China Telecom (by province)
-   * 
-   * - China Mobile (by province)
-   * 
-   * - China Unicom (by province)
-   * 
-   * - China Education and Research Network (by province)
+   * The list of ISP regional lines for DNS resolution requests.
+   * - China Telecom (province)
+   * - China Mobile (province)
+   * - China Unicom (province)
+   * - CERNET (province)
    * 
    * @example
-   * 电信_浙江
+   * China Telecom_Zhejiang
    */
   ISPRegionLines?: string;
   /**
    * @remarks
-   * Indicates whether the domain name is in a blackhole filtering status.
+   * The blackhole filtering status of the domain name.
    * 
-   * - true: The domain name is in a blackhole filtering status.
+   * - true: The domain name is under blackhole filtering.
    * 
-   * - false: The domain name is not in a blackhole filtering status.
+   * - false: The domain name is not under blackhole filtering.
    * 
    * @example
    * false
@@ -212,11 +198,9 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   inBlackHole?: boolean;
   /**
    * @remarks
-   * Indicates whether the domain name is undergoing traffic scrubbing.
-   * 
-   * - true: Traffic scrubbing is in progress.
-   * 
-   * - false: Traffic scrubbing is not in progress.
+   * The traffic scrubbing status of the domain name.
+   * - true: The domain name is under traffic scrubbing.
+   * - false: The domain name is not under traffic scrubbing.
    * 
    * @example
    * false
@@ -248,7 +232,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   monitorNodeCount?: number;
   /**
    * @remarks
-   * The number of monitoring jobs.
+   * The number of monitoring tasks.
    * 
    * @example
    * 2
@@ -256,7 +240,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   monitorTaskCount?: number;
   /**
    * @remarks
-   * The DDoS protection bandwidth for regions outside China. Unit: Gbit/s.
+   * The overseas DNS protection traffic. Unit: Gbit/s.
    * 
    * @example
    * 1
@@ -264,10 +248,10 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   overseaDDosDefendFlow?: number;
   /**
    * @remarks
-   * The line for regions outside China.
+   * The overseas lines.
    * 
    * @example
-   * 海外大洲
+   * Overseas continents
    */
   overseaLine?: string;
   /**
@@ -280,11 +264,11 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   paymentType?: string;
   /**
    * @remarks
-   * Indicates whether regional lines are used.
+   * Indicates whether regional lines are supported.
    * 
-   * - true: Regional lines are used.
+   * - true: Regional lines are supported.
    * 
-   * - false: Regional lines are not used.
+   * - false: Regional lines are not supported.
    * 
    * @example
    * true
@@ -292,7 +276,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   regionLines?: boolean;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique request ID.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-xxxxxxx
@@ -300,23 +284,19 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The search engine line. Valid values:
-   * 
+   * The list of search engine lines for DNS resolution requests.
    * - Google
-   * 
    * - Baidu
-   * 
    * - Bing
-   * 
    * - Youdao
    * 
    * @example
-   * 谷歌
+   * Google
    */
   searchEngineLines?: string;
   /**
    * @remarks
-   * The time when the instance was purchased.
+   * The purchase time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
    * 
    * @example
    * 2015-12-12T09:23Z
@@ -324,7 +304,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The time when the instance was purchased. This is a UNIX timestamp.
+   * The purchase time of the instance. The value is a timestamp.
    * 
    * @example
    * 1474335170000
@@ -332,7 +312,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   startTimestamp?: number;
   /**
    * @remarks
-   * The number of subdomain levels.
+   * The subdomain level.
    * 
    * @example
    * 6
@@ -340,7 +320,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   subDomainLevel?: number;
   /**
    * @remarks
-   * The minimum Time to Live (TTL) value. Unit: seconds.
+   * The minimum time-to-live (TTL) value. Unit: seconds.
    * 
    * @example
    * 10
@@ -348,7 +328,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
   TTLMinValue?: number;
   /**
    * @remarks
-   * The number of URL forwards.
+   * The number of URL forwarding records.
    * 
    * @example
    * 20
@@ -367,7 +347,7 @@ export class DescribeDnsProductInstanceResponseBody extends $dara.Model {
    * The name of the Alibaba Cloud DNS edition.
    * 
    * @example
-   * 企业旗舰版
+   * Enterprise Ultimate Edition
    */
   versionName?: string;
   static names(): { [key: string]: string } {

@@ -3,10 +3,45 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribePdnsThreatLogsResponseBodyLogs extends $dara.Model {
+  /**
+   * @remarks
+   * The source IP address of the threat request.
+   * 
+   * @example
+   * 192.168.1.1
+   */
   sourceIp?: string;
+  /**
+   * @remarks
+   * The accessed threat subdomain.
+   * 
+   * @example
+   * sub.test.com
+   */
   subDomain?: string;
+  /**
+   * @remarks
+   * The identified threat level.
+   * 
+   * @example
+   * HIGH
+   */
   threatLevel?: string;
+  /**
+   * @remarks
+   * The time when the threat request occurred. The time is displayed in UTC+8. Format: yyyy-MM-dd HH:mm:ss.
+   * 
+   * @example
+   * 2024-06-14 08:00:00
+   */
   threatTime?: string;
+  /**
+   * @remarks
+   * The identified threat type.
+   * 
+   * @example
+   * MALWARE
+   */
   threatType?: string;
   static names(): { [key: string]: string } {
     return {
@@ -38,10 +73,42 @@ export class DescribePdnsThreatLogsResponseBodyLogs extends $dara.Model {
 }
 
 export class DescribePdnsThreatLogsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The list of public DNS threat logs.
+   */
   logs?: DescribePdnsThreatLogsResponseBodyLogs[];
+  /**
+   * @remarks
+   * The page number of the returned results.
+   * 
+   * @example
+   * 1
+   */
   pageNumber?: number;
+  /**
+   * @remarks
+   * The number of entries returned per page.
+   * 
+   * @example
+   * 10
+   */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the request.
+   * 
+   * @example
+   * 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * The total number of entries that match the query conditions.
+   * 
+   * @example
+   * 49
+   */
   totalCount?: number;
   static names(): { [key: string]: string } {
     return {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAtiCertificateRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the certificate to query. Call the ListAtiCertificates operation to query the target certificate information and obtain the ID from the response.
+   * The ID of the certificate to query. To obtain the certificate ID, call the ListAtiCertificates operation to query the target certificate information and obtain the ID from the response.
    * 
    * @example
    * 2074041094504542210
@@ -15,9 +15,9 @@ export class DescribeAtiCertificateRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * Generate a parameter value from your client to ensure that the value is unique among different requests. ClientToken supports only ASCII characters.
+   * You can generate the parameter value on your client. Make sure that the token is unique among different requests. The ClientToken parameter supports only ASCII characters.
    * 
-   * > If you do not specify this parameter, the system uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is different.
+   * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
    * 
    * @example
    * eyJhbGciOiJIUzI1NiIsInR5cC.....

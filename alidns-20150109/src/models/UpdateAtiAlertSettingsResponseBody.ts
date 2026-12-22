@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that was attempted.
    * 
    * @example
    * RemoveRspDomainServerHoldStatusForGateway
@@ -13,7 +13,7 @@ export class UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail extends $dara.
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail extends $dara.
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The ID of the authorization principal owner.
+   * The ID of the owner of the authorized principal.
    * 
    * @example
    * 10469733312XXX
@@ -37,7 +37,7 @@ export class UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail extends $dara.
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encoded diagnostic message.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
@@ -45,9 +45,9 @@ export class UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail extends $dara.
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
-   * - ExplicitDeny: explicit deny.
-   * - ImplicitDeny: implicit deny.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicit denial.
+   * - ImplicitDeny: Implicit denial.
    * 
    * @example
    * ImplicitDeny
@@ -97,12 +97,12 @@ export class UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail extends $dara.
 export class UpdateAtiAlertSettingsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial. This parameter is returned only when RAM authentication fails.
+   * The detailed information about the access denial. This field is returned only when RAM authentication fails.
    */
   accessDeniedDetail?: UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382

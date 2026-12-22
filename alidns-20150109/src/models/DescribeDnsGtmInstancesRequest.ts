@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDnsGtmInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The keyword for the query. Fuzzy search by instance ID and instance name is supported.
+   * The search keyword. Fuzzy match is supported for instance IDs and instance names.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class DescribeDnsGtmInstancesRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The language of the response. Default value: en. Valid values: en, zh, and ja.
+   * The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.
    * 
    * @example
    * en
@@ -21,7 +21,7 @@ export class DescribeDnsGtmInstancesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of the page to return. The value starts from **1**. Default value: **1**.
+   * The number of the current page. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribeDnsGtmInstancesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: **100**. Default value: **20**.
+   * The number of entries per page in a paging query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 1

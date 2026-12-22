@@ -21,9 +21,9 @@ export class UpdateAtiRegistrantRequest extends $dara.Model {
   city?: string;
   /**
    * @remarks
-   * Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
-   * If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.
+   * If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
    * 
    * @example
    * eyJhbGciOiJIUzI1NiIsInR5cC.....
@@ -31,7 +31,7 @@ export class UpdateAtiRegistrantRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The document number of the registrant. The number cannot exceed 50 characters in length.
+   * The identity document number of the registrant. The number cannot exceed 50 characters in length.
    * 
    * @example
    * 11011239900307663x
@@ -39,15 +39,15 @@ export class UpdateAtiRegistrantRequest extends $dara.Model {
   documentCode?: string;
   /**
    * @remarks
-   * The document image of the registrant (Base64-encoded). The original file size must be between 50 KB and 3 MB.
+   * The Base64-encoded image of the identity document of the registrant. The original file size must be 50 KB to 3 MB.
    * 
    * @example
-   * Document image
+   * Identity document image
    */
   documentImage?: string;
   /**
    * @remarks
-   * The document type of the registrant. For more information, see the appendix on document types.
+   * The type of the identity document of the registrant. For more information, see the appendix for identity document types.
    * 
    * @example
    * SFZ
@@ -55,7 +55,7 @@ export class UpdateAtiRegistrantRequest extends $dara.Model {
   documentType?: string;
   /**
    * @remarks
-   * The email address. The address cannot exceed 300 characters in length.
+   * The email address. The email address cannot exceed 300 characters in length.
    * 
    * @example
    * example@example.com
@@ -66,12 +66,12 @@ export class UpdateAtiRegistrantRequest extends $dara.Model {
    * The name of the registrant. The name cannot exceed 255 characters in length.
    * 
    * @example
-   * Zhang XX
+   * John Doe
    */
   name?: string;
   /**
    * @remarks
-   * The phone number of the registrant. The number cannot exceed 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.
+   * The phone number of the registrant. The phone number cannot exceed 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.
    * 
    * @example
    * 13112345678
@@ -87,15 +87,15 @@ export class UpdateAtiRegistrantRequest extends $dara.Model {
   registrantId?: string;
   /**
    * @remarks
-   * The state or province.
+   * The state.
    * 
    * @example
-   * Zhejiang
+   * Zhejiang Province
    */
   state?: string;
   /**
    * @remarks
-   * The street address.
+   * The street.
    * 
    * @example
    * XX District, XX Street

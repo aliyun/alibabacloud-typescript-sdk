@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAtiRegistrantsResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that was attempted.
    * 
    * @example
    * AddRspDomainServerHoldStatusForGatewayOte
@@ -13,7 +13,7 @@ export class ListAtiRegistrantsResponseBodyAccessDeniedDetail extends $dara.Mode
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class ListAtiRegistrantsResponseBodyAccessDeniedDetail extends $dara.Mode
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authorization principal.
+   * The ID of the owner of the authorized principal.
    * 
    * @example
    * 10469733312XXX
@@ -37,7 +37,7 @@ export class ListAtiRegistrantsResponseBodyAccessDeniedDetail extends $dara.Mode
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted complete diagnostic message.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
@@ -45,9 +45,9 @@ export class ListAtiRegistrantsResponseBodyAccessDeniedDetail extends $dara.Mode
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
-   * - ExplicitDeny: explicit deny.
-   * - ImplicitDeny: implicit deny.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicit denial.
+   * - ImplicitDeny: Implicit denial.
    * 
    * @example
    * ImplicitDeny
@@ -181,7 +181,7 @@ export class ListAtiRegistrantsResponseBody extends $dara.Model {
   accessDeniedDetail?: ListAtiRegistrantsResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The maximum number of records to return in this request.
+   * The maximum number of entries to return for the current request.
    * 
    * @example
    * 500
@@ -197,7 +197,7 @@ export class ListAtiRegistrantsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The current page number. Minimum value: 1. Default value: 1.
+   * The current page number. Pages start from page 1. Default value: 1.
    * 
    * @example
    * 1
@@ -205,7 +205,7 @@ export class ListAtiRegistrantsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of rows per page in a paged query. Maximum value: 100. Default value: 20.
+   * The paging Settings for the number of entries to return on each page during a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 2
@@ -222,7 +222,7 @@ export class ListAtiRegistrantsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 224

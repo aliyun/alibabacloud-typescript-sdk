@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDnsGtmAccessStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of some returned parameters. The default value is en. Valid values: en, zh, and ja.
+   * The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.
    * 
    * @example
    * en
@@ -13,7 +13,7 @@ export class DescribeDnsGtmAccessStrategyRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The ID of the access policy. For more information, see [DescribeDnsGtmAccessStrategies](https://help.aliyun.com/document_detail/2357191.html).
+   * The ID of the access policy. You can call the [DescribeDnsGtmAccessStrategies](https://help.aliyun.com/document_detail/2357191.html) operation to obtain the ID.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAtiAgentRegisterInfosRequest extends $dara.Model {
   /**
    * @remarks
-   * The display name of the Agent.
+   * The display name of the agent.
    * 
    * @example
    * TestAgent
@@ -13,7 +13,7 @@ export class ListAtiAgentRegisterInfosRequest extends $dara.Model {
   agentDisplayName?: string;
   /**
    * @remarks
-   * The host address of the Agent.
+   * The host address of the agent.
    * 
    * @example
    * www.example.com
@@ -21,7 +21,7 @@ export class ListAtiAgentRegisterInfosRequest extends $dara.Model {
   agentHost?: string;
   /**
    * @remarks
-   * The Agent ID, which is uniformly assigned by CNNIC after real-name verification. The AgentID serves as the unique identifier that binds the Agent to the verified registrant.
+   * The agent ID. The ID is assigned by China Internet Network Information Center (CNNIC) after real-name verification. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.
    * 
    * @example
    * liuq@azt400
@@ -29,7 +29,7 @@ export class ListAtiAgentRegisterInfosRequest extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The version of the Agent.
+   * The version of the agent.
    * 
    * @example
    * 1.0.0
@@ -37,7 +37,7 @@ export class ListAtiAgentRegisterInfosRequest extends $dara.Model {
   agentVersion?: string;
   /**
    * @remarks
-   * Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * eyJhbGciOiJIUzI1NiIsInR5cC.....
@@ -45,7 +45,7 @@ export class ListAtiAgentRegisterInfosRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The maximum number of records to return in this request.
+   * The maximum number of entries to return for the current request.
    * 
    * @example
    * 100
@@ -53,7 +53,7 @@ export class ListAtiAgentRegisterInfosRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query.
+   * The token that is used to start the next query.
    * 
    * @example
    * 4698691
@@ -61,7 +61,7 @@ export class ListAtiAgentRegisterInfosRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The current page number. The start value is 1. Default value: 1.
+   * The number of the page to return. Pages start from page 1. Default value: 1.
    * 
    * This parameter is required.
    * 
@@ -71,7 +71,7 @@ export class ListAtiAgentRegisterInfosRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size for the paging query.
+   * The paging size of the paged query.
    * 
    * This parameter is required.
    * 
@@ -81,7 +81,7 @@ export class ListAtiAgentRegisterInfosRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The status of the Agent.
+   * The status of the agent.
    * 
    * @example
    * Active

@@ -79,7 +79,7 @@ export class DescribeGtmLogsResponseBody extends $dara.Model {
   logs?: DescribeGtmLogsResponseBodyLogs;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number.
    * 
    * @example
    * 1
@@ -87,7 +87,7 @@ export class DescribeGtmLogsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The page size.
    * 
    * @example
    * 20
@@ -95,7 +95,7 @@ export class DescribeGtmLogsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 50C60A29-2E93-425A-ABA8-068686E28873
@@ -103,7 +103,7 @@ export class DescribeGtmLogsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 224
@@ -111,7 +111,7 @@ export class DescribeGtmLogsResponseBody extends $dara.Model {
   totalItems?: number;
   /**
    * @remarks
-   * The total number of pages returned.
+   * The total number of pages.
    * 
    * @example
    * 224

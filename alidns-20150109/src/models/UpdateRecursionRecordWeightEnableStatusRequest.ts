@@ -13,7 +13,7 @@ export class UpdateRecursionRecordWeightEnableStatusRequest extends $dara.Model 
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to enable the weight algorithm. Valid values: \\*\\*enable\\*\\* and \\*\\*disable\\*\\*.
+   * Specifies whether to enable the weight algorithm. Valid values: \*\*enable\*\* and \*\*disable\*\*.
    * 
    * @example
    * enable
@@ -47,7 +47,7 @@ export class UpdateRecursionRecordWeightEnableStatusRequest extends $dara.Model 
   rr?: string;
   /**
    * @remarks
-   * The type of the DNS record. The following types are supported: \\*\\*A\\*\\*, which maps a domain name to an IPv4 address. \\*\\*AAAA\\*\\*, which maps a domain name to an IPv6 address. \\*\\*CNAME\\*\\*, an alias record that points a domain name to another domain name. \\*\\*MX\\*\\*, a mail exchanger record that points a domain name to a mail server address. \\*\\*TXT\\*\\*, an arbitrary, human-readable text DNS record. \\*\\*SRV\\*\\*, a service record that identifies a server that provides a specific service, commonly used for directory management in Microsoft systems.
+   * The type of the DNS record. The following types are supported: \*\*A\*\*, which maps a domain name to an IPv4 address. \*\*AAAA\*\*, which maps a domain name to an IPv6 address. \*\*CNAME\*\*, an alias record that points a domain name to another domain name. \*\*MX\*\*, a mail exchanger record that points a domain name to a mail server address. \*\*TXT\*\*, an arbitrary, human-readable text DNS record. \*\*SRV\*\*, a service record that identifies a server that provides a specific service, commonly used for directory management in Microsoft systems.
    * 
    * @example
    * A

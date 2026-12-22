@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class SearchRecursionZonesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The sort order. Valid values: `asc`: ascending. `desc`: descending.
+   * The sort order. Valid values:
+   * - asc: ascending order.
+   * - desc: descending order.
    * 
    * @example
    * asc
@@ -18,7 +20,7 @@ export class SearchRecursionZonesShrinkRequest extends $dara.Model {
   effectiveScopesShrink?: string;
   /**
    * @remarks
-   * The maximum number of entries to return. Valid values: **1** to **100**. Default value: **20**.
+   * The number of entries to return per query. Valid values: **1** to **100**. Default value: **20**.
    * 
    * @example
    * 50
@@ -26,7 +28,7 @@ export class SearchRecursionZonesShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token to retrieve the next page of results.
+   * The token for the next query.
    * 
    * @example
    * 4698691
@@ -34,7 +36,9 @@ export class SearchRecursionZonesShrinkRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The sort field. Valid values: `UpdateTime`: the update time of the zone. `RecordCount`: the number of DNS records.
+   * The field by which to sort the results. Valid values:
+   * - UpdateTime: update time.
+   * - RecordCount: number of DNS records.
    * 
    * @example
    * default
@@ -42,7 +46,7 @@ export class SearchRecursionZonesShrinkRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The page number. Pages start at **1**. Default value: **1**.
+   * The page number. Pages start from **1**. Default value: **1**.
    * 
    * This parameter is required.
    * 
@@ -52,7 +56,7 @@ export class SearchRecursionZonesShrinkRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return per page. Valid values: 1 to 100. Default value: 20.
+   * The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.
    * 
    * This parameter is required.
    * 
@@ -62,7 +66,7 @@ export class SearchRecursionZonesShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The remark for the zone. Fuzzy search is supported.
+   * The description of the address pool. Fuzzy search is supported for the description.
    * 
    * @example
    * test
@@ -70,7 +74,7 @@ export class SearchRecursionZonesShrinkRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The name of the zone.
+   * The domain name (zone name).
    * 
    * @example
    * cheng.suow.cc

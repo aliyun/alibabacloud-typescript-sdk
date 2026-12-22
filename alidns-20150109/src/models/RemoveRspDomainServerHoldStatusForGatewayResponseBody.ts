@@ -107,7 +107,7 @@ export class RemoveRspDomainServerHoldStatusForGatewayResponseBodyData extends $
   domainName?: string;
   /**
    * @remarks
-   * The domain\\"s serverHold status.
+   * The domain\"s serverHold status.
    * 
    * @example
    * enable

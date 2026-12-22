@@ -125,7 +125,7 @@ export class DescribeInternetDnsLogsResponseBodyLogs extends $dara.Model {
 export class DescribeInternetDnsLogsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the DNS resolution log query is precise.
+   * Indicates whether the DNS resolution log query is accurate.
    * 
    * @example
    * true
@@ -142,7 +142,7 @@ export class DescribeInternetDnsLogsResponseBody extends $dara.Model {
   logs?: DescribeInternetDnsLogsResponseBodyLogs;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The page size for paging in a paged query.
    * 
    * @example
    * 10
@@ -150,7 +150,7 @@ export class DescribeInternetDnsLogsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique request ID.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382

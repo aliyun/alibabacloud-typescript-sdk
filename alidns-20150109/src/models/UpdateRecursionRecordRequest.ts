@@ -49,7 +49,7 @@ export class UpdateRecursionRecordRequest extends $dara.Model {
   requestSource?: string;
   /**
    * @remarks
-   * The host record. This is the prefix of a domain name. Common prefixes are www, @, \\* for wildcard DNS, and mail for mailboxes.
+   * The host record. This is the prefix of a domain name. Common prefixes are www, @, \* for wildcard DNS, and mail for mailboxes.
    * 
    * For example, to resolve @.example.com, set the host record to "@". Do not leave it empty.
    * 

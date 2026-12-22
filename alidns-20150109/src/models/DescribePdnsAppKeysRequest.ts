@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribePdnsAppKeysRequest extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies the language for the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
+   * 
+   * @example
+   * zh
+   */
   lang?: string;
   static names(): { [key: string]: string } {
     return {

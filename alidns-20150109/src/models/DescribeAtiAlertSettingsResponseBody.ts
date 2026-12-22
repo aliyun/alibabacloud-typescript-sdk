@@ -13,7 +13,7 @@ export class DescribeAtiAlertSettingsResponseBodyAccessDeniedDetail extends $dar
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class DescribeAtiAlertSettingsResponseBodyAccessDeniedDetail extends $dar
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The ID of the authorization principal owner.
+   * The ID of the owner of the authorized principal.
    * 
    * @example
    * 10469733312XXX
@@ -37,7 +37,7 @@ export class DescribeAtiAlertSettingsResponseBodyAccessDeniedDetail extends $dar
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted diagnostic message.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
@@ -45,9 +45,9 @@ export class DescribeAtiAlertSettingsResponseBodyAccessDeniedDetail extends $dar
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
-   * - ExplicitDeny: explicit deny.
-   * - ImplicitDeny: implicit deny.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicitly denied.
+   * - ImplicitDeny: Implicitly denied.
    * 
    * @example
    * ImplicitDeny
@@ -181,14 +181,14 @@ export class DescribeAtiAlertSettingsResponseBodyAlertGroup extends $dara.Model 
 export class DescribeAtiAlertSettingsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial. This field is returned only when the RAM authentication fails.
+   * The details of the access denial. This field is returned only when RAM authentication fails.
    */
   accessDeniedDetail?: DescribeAtiAlertSettingsResponseBodyAccessDeniedDetail;
   alertConfig?: DescribeAtiAlertSettingsResponseBodyAlertConfig;
   alertGroup?: DescribeAtiAlertSettingsResponseBodyAlertGroup;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 29D0F8F8-5499-4F6C-9FDC-1EE13BF55925

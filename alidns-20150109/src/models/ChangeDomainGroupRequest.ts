@@ -24,7 +24,7 @@ export class ChangeDomainGroupRequest extends $dara.Model {
    * 
    * - If GroupId is defaultGroup, the domain name is moved to the default group.
    * 
-   * - If GroupId is a different value, the system checks if the group exists. If the group exists, the domain name\\"s group is updated. If the group does not exist, the group is not updated.
+   * - If GroupId is a different value, the system checks if the group exists. If the group exists, the domain name\"s group is updated. If the group does not exist, the group is not updated.
    * 
    * @example
    * 60bb3ef15ace449082cf914ed3ea****

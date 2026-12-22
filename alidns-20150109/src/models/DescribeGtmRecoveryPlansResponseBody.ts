@@ -90,7 +90,7 @@ export class DescribeGtmRecoveryPlansResponseBodyRecoveryPlans extends $dara.Mod
 export class DescribeGtmRecoveryPlansResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned page. Pages start from **1**. The default value is **1**.
+   * The current page number. The starting value is **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -98,7 +98,7 @@ export class DescribeGtmRecoveryPlansResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page. The maximum value is **100**. The default value is **20**.
+   * The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -107,7 +107,7 @@ export class DescribeGtmRecoveryPlansResponseBody extends $dara.Model {
   recoveryPlans?: DescribeGtmRecoveryPlansResponseBodyRecoveryPlans;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 2BA072CF-CA21-4A34-B6C2-227BE2C58079
@@ -115,7 +115,7 @@ export class DescribeGtmRecoveryPlansResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of items.
    * 
    * @example
    * 10

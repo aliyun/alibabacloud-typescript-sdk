@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAtiAgentRegisterInfoRequestEndpoints extends $dara.Model {
   /**
    * @remarks
-   * The actual service address of the agent endpoint, which is the HTTPS entry point where the agent runs online. This is a required field with a maximum of 500 characters.
+   * The actual service address of the agent endpoint, which is the HTTPS entry point for the online agent. This field is required and can be up to 500 characters in length.
+   * - Example: https://my-agent.example.com/mcp
    * 
-   * Example: https://my-agent.example.com/mcp
-   * 
-   * After a caller discovers this agent through DNS, it can use this URL to initiate a connection directly. This is the address where the agent is actually online.
+   * Purpose: After a caller discovers the agent through DNS, the caller can use this URL to initiate a connection directly. This is the actual online address of the agent.
    * 
    * @example
    * https://www.example.com/mcp
@@ -17,8 +16,8 @@ export class CreateAtiAgentRegisterInfoRequestEndpoints extends $dara.Model {
   agentUrl?: string;
   /**
    * @remarks
-   * An optional URL that points to the metadata description file of the agent (typically in JSON format). This allows other agents or clients to automatically discover the agent capabilities before connecting, including:
-   * - Functions supported by the agent
+   * An optional URL that points to the metadata description file of the agent, which is typically in JSON format. Purpose: This URL allows other agents or clients to automatically discover the capability descriptions of the agent before connecting, including:
+   * - Features supported by the agent
    * - Input/output formats
    * - Version information
    * - Other capability declarations
@@ -26,18 +25,18 @@ export class CreateAtiAgentRegisterInfoRequestEndpoints extends $dara.Model {
    * @example
    * // https://my-agent.example.com/.well-known/agent.json
    * {
-   *   "name": "智能客服助手",
+   *   "name": "Smart Customer Service Assistant",
    *   "version": "1.2.0",
    *   "protocol": "MCP",
-   *   "description": "提供产品咨询、订单查询、售后服务的智能客服Agent",
+   *   "description": "An intelligent customer service agent that provides product consultation, order inquiry, and after-sales services.",
    *   "capabilities": {
    *     "tools": [
-   *       { "name": "order_query", "description": "查询订单状态" },
-   *       { "name": "product_search", "description": "搜索产品信息" },
-   *       { "name": "refund_request", "description": "发起退款申请" }
+   *       { "name": "order_query", "description": "Query order status" },
+   *       { "name": "product_search", "description": "Search product information" },
+   *       { "name": "refund_request", "description": "Initiate a refund request" }
    *     ],
    *     "resources": [
-   *       { "uri": "faq://knowledge-base", "description": "FAQ知识库" }
+   *       { "uri": "faq://knowledge-base", "description": "FAQ knowledge base" }
    *     ]
    *   },
    *   "endpoint": {
@@ -53,14 +52,13 @@ export class CreateAtiAgentRegisterInfoRequestEndpoints extends $dara.Model {
   metadataUrl?: string;
   /**
    * @remarks
-   * The communication protocol standard that the agent endpoint follows. This determines how the invoker interacts with the agent.
-   * 
-   * Valid values:
-   * - MCP: Model Context Protocol, an agent tool invocation protocol developed by Anthropic.
-   * - A2A: Agent-to-Agent Protocol, a cross-agent communication protocol developed by Google.
+   * Specifies the communication protocol standard that the agent endpoint follows, which determines how callers interact with the agent:
+   * Protocol | Description
+   * - MCP: Model Context Protocol, an agent tool calling protocol introduced by Anthropic.
+   * - A2A: Agent-to-Agent Protocol, a cross-agent communication protocol introduced by Google.
    * - OpenAPI: Standard RESTful API specification (Swagger/OpenAPI).
    * 
-   * When other agents or clients see this protocol identity, they know which method to use to communicate with the agent. For example, MCP uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.
+   * Purpose: Other agents or clients use this protocol identifier to determine how to communicate with the agent. For example, the MCP protocol uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.
    * 
    * @example
    * A2A
@@ -68,10 +66,10 @@ export class CreateAtiAgentRegisterInfoRequestEndpoints extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The transport methods.
+   * The transport method.
    * 
    * @example
-   * STREAMABLE-HTTP
+   * ["STREAMABLE-HTTP"]
    */
   transports?: string[];
   static names(): { [key: string]: string } {
@@ -110,7 +108,7 @@ export class CreateAtiAgentRegisterInfoRequest extends $dara.Model {
    * The description of the agent capabilities.
    * 
    * @example
-   * 支付服务
+   * Payment service
    */
   agentDescription?: string;
   /**
@@ -120,12 +118,12 @@ export class CreateAtiAgentRegisterInfoRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 测试Agent
+   * TestAgent
    */
   agentDisplayName?: string;
   /**
    * @remarks
-   * The endpoint domain name through which the agent provides services.
+   * The domain name of the endpoint that the agent uses to provide external services.
    * 
    * This parameter is required.
    * 
@@ -133,6 +131,13 @@ export class CreateAtiAgentRegisterInfoRequest extends $dara.Model {
    * example.com
    */
   agentHost?: string;
+  /**
+   * @remarks
+   * The subdomain of the agent endpoint. This is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.
+   * 
+   * @example
+   * agent.example.com
+   */
   agentSubHost?: string;
   /**
    * @remarks
@@ -146,12 +151,19 @@ export class CreateAtiAgentRegisterInfoRequest extends $dara.Model {
   agentVersion?: string;
   /**
    * @remarks
-   * Provides idempotency. Within 3 minutes, the same value takes effect only once.
+   * Ensures idempotency. The same value takes effect only once within 3 minutes.
    * 
    * @example
    * eyJhbGciOiJIUzI1NiIsInR5cC.....
    */
   clientToken?: string;
+  /**
+   * @remarks
+   * The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.
+   * 
+   * @example
+   * INDEPENDENT
+   */
   domainMode?: string;
   /**
    * @remarks
@@ -160,12 +172,12 @@ export class CreateAtiAgentRegisterInfoRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * [{\\"EndpointValue\\":\\"http://www.baidu.com\\",\\"EndpointType\\":\\"http\\"}]
+   * [{"AgentUrl":"https://www.example.com/mcp","Protocol":"A2A","Transports":["STREAMABLE-HTTP"]}]
    */
   endpoints?: CreateAtiAgentRegisterInfoRequestEndpoints[];
   /**
    * @remarks
-   * The ID of the verified registrant. Obtain this ID by invoking the identity verification API operation or from the ATS console.
+   * The ID of the real-name verified registrant. Obtain this ID by calling the real-name verification API operation or from the ATS console.
    * 
    * This parameter is required.
    * 

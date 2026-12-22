@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGtmAccessStrategiesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * gtm-cn-wwo3a3hbz**
@@ -13,7 +13,7 @@ export class DescribeGtmAccessStrategiesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The language of the response.
+   * The language.
    * 
    * @example
    * en
@@ -21,7 +21,7 @@ export class DescribeGtmAccessStrategiesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The page number. The value starts from 1. The default value is 1.
+   * The current page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribeGtmAccessStrategiesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Maximum value: 100. Default value: 20.
+   * The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20

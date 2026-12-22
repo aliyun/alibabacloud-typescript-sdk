@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGtmAvailableAlertGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The available alert contact groups.
+   * The available alert groups.
    * 
    * @example
-   * [\\"研发组\\",\\"GTM测试组\\"]
+   * ["R&D Group","GTM Test Group"]
    */
   availableAlertGroup?: string;
   /**

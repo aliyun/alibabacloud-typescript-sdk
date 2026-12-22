@@ -13,7 +13,7 @@ export class ListAtiAgentRegisterInfosResponseBodyAccessDeniedDetail extends $da
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class ListAtiAgentRegisterInfosResponseBodyAccessDeniedDetail extends $da
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authorization principal.
+   * The ID of the owner of the authorized principal.
    * 
    * @example
    * 1046973331XXXX
@@ -37,7 +37,7 @@ export class ListAtiAgentRegisterInfosResponseBodyAccessDeniedDetail extends $da
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted complete diagnostic message.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==
@@ -45,7 +45,7 @@ export class ListAtiAgentRegisterInfosResponseBodyAccessDeniedDetail extends $da
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
+   * The cause of the authentication failure. Valid values:
    * - ExplicitDeny: explicit denial.
    * - ImplicitDeny: implicit denial.
    * 
@@ -228,13 +228,13 @@ export class ListAtiAgentRegisterInfosResponseBodyAgentRegisterInfos extends $da
 export class ListAtiAgentRegisterInfosResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial. This field is returned only when RAM authentication fails.
+   * The details of the access denial. This field is returned only when RAM authentication fails.
    */
   accessDeniedDetail?: ListAtiAgentRegisterInfosResponseBodyAccessDeniedDetail;
   agentRegisterInfos?: ListAtiAgentRegisterInfosResponseBodyAgentRegisterInfos;
   /**
    * @remarks
-   * The maximum number of records to return in this request.
+   * The maximum number of entries to return for the current request.
    * 
    * @example
    * 500
@@ -242,7 +242,7 @@ export class ListAtiAgentRegisterInfosResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query.
+   * The token that is used to start the next query.
    * 
    * @example
    * 4698691
@@ -250,7 +250,7 @@ export class ListAtiAgentRegisterInfosResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The current page number. The start value is 1. Default value: 1.
+   * The number of the page to return. Pages start from page 1. Default value: 1.
    * 
    * @example
    * 1
@@ -258,7 +258,7 @@ export class ListAtiAgentRegisterInfosResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in the Settings for the paging query. Maximum value: **100**. Default value: **20**.
+   * The number of entries returned per page during paging in a paged query. Settings: Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -266,7 +266,7 @@ export class ListAtiAgentRegisterInfosResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382
@@ -274,7 +274,7 @@ export class ListAtiAgentRegisterInfosResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 11

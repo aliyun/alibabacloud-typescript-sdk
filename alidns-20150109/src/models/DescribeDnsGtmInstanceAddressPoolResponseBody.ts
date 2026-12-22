@@ -89,7 +89,7 @@ export class DescribeDnsGtmInstanceAddressPoolResponseBody extends $dara.Model {
   addrCount?: number;
   /**
    * @remarks
-   * The ID of the address pool.
+   * The address pool ID.
    * 
    * @example
    * test*****
@@ -98,7 +98,7 @@ export class DescribeDnsGtmInstanceAddressPoolResponseBody extends $dara.Model {
   addrs?: DescribeDnsGtmInstanceAddressPoolResponseBodyAddrs;
   /**
    * @remarks
-   * The time when the address pool was created.
+   * The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2017-12-28T13:08Z
@@ -106,7 +106,7 @@ export class DescribeDnsGtmInstanceAddressPoolResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The time when the address pool was created. This value is a UNIX timestamp.
+   * The creation timestamp.
    * 
    * @example
    * 1527690629357
@@ -114,11 +114,10 @@ export class DescribeDnsGtmInstanceAddressPoolResponseBody extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * The load balancing policy.
+   * The load balancing policy. Valid values:
    * 
    * - ALL_RR: Returns all addresses.
-   * 
-   * - RATIO: Returns addresses by weight.
+   * - RATIO: Returns addresses based on weights.
    * 
    * @example
    * ALL_RR
@@ -126,7 +125,7 @@ export class DescribeDnsGtmInstanceAddressPoolResponseBody extends $dara.Model {
   lbaStrategy?: string;
   /**
    * @remarks
-   * The ID of the health check configuration.
+   * The monitoring configuration ID.
    * 
    * @example
    * test1
@@ -134,13 +133,11 @@ export class DescribeDnsGtmInstanceAddressPoolResponseBody extends $dara.Model {
   monitorConfigId?: string;
   /**
    * @remarks
-   * The health check status of the address pool.
+   * The monitoring status. Valid values:
    * 
-   * - OPEN: Enabled
-   * 
-   * - CLOSE: Disabled
-   * 
-   * - UNCONFIGURED: Not configured
+   * - OPEN: Enabled.
+   * - CLOSE: Disabled.
+   * - UNCONFIGURED: Unconfigured.
    * 
    * @example
    * OPEN
@@ -164,13 +161,11 @@ export class DescribeDnsGtmInstanceAddressPoolResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The type of the address pool.
+   * The type of the address pool. Valid values:
    * 
-   * - IPV4: IPv4 address
-   * 
-   * - IPV6: IPv6 address
-   * 
-   * - DOMAIN: Domain name
+   * - IPV4: IPv4 address.
+   * - IPV6: IPv6 address.
+   * - DOMAIN: Domain name.
    * 
    * @example
    * IPV4
@@ -178,7 +173,7 @@ export class DescribeDnsGtmInstanceAddressPoolResponseBody extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The time when the address pool was last updated.
+   * The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2017-12-28T13:08Z
@@ -186,7 +181,7 @@ export class DescribeDnsGtmInstanceAddressPoolResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The time when the address pool was last updated. This value is a UNIX timestamp.
+   * The update timestamp.
    * 
    * @example
    * 1527690629357

@@ -141,7 +141,7 @@ export class UpdateDnsGtmMonitorRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * {\\"code\\":200,\\"path\\":\\"\\\\index.htm\\",\\"host\\":\\"aliyun.com\\"}
+   * {\"code\":200,\"path\":\"\\index.htm\",\"host\":\"aliyun.com\"}
    */
   monitorExtendInfo?: string;
   /**

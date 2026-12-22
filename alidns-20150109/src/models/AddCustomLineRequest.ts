@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddCustomLineRequestIpSegment extends $dara.Model {
   /**
    * @remarks
-   * The end IP address of the segment.
+   * The end IP address of the IP address segment.
    * 
    * @example
    * 192.0.2.254
@@ -15,7 +15,7 @@ export class AddCustomLineRequestIpSegment extends $dara.Model {
   endIp?: string;
   /**
    * @remarks
-   * The start IP address of the segment.
+   * The start IP address of the IP address segment.
    * 
    * @example
    * 192.0.2.0
@@ -47,7 +47,8 @@ export class AddCustomLineRequestIpSegment extends $dara.Model {
 export class AddCustomLineRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain name.<props="china">Call the [DescribeDomains](https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c4g.11186623.help-menu-search-29697.d_0) operation to obtain the domain name.<props="intl">Call the [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to obtain the domain name.
+   * The domain name. <props="china">You can call the [DescribeDomains](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains) operation to query domain names.
+   * <props="intl">You can call the [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to query domain names.
    * 
    * This parameter is required.
    * 
@@ -64,10 +65,8 @@ export class AddCustomLineRequest extends $dara.Model {
   ipSegment?: AddCustomLineRequestIpSegment[];
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
-   * 
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * 
    * - **en**: English
    * 
    * @example
@@ -81,7 +80,7 @@ export class AddCustomLineRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 北京线路
+   * Beijing line
    */
   lineName?: string;
   static names(): { [key: string]: string } {

@@ -251,7 +251,7 @@ export class SearchCloudGtmInstanceConfigsResponseBody extends $dara.Model {
   instanceConfigs?: SearchCloudGtmInstanceConfigsResponseBodyInstanceConfigs;
   /**
    * @remarks
-   * The page number. The start value is 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -259,7 +259,7 @@ export class SearchCloudGtmInstanceConfigsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Maximum value: **100**. Default value: **20**.
+   * The number of entries returned per page in the paging settings of a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -275,7 +275,7 @@ export class SearchCloudGtmInstanceConfigsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of instance configurations.
+   * The total number of entries in the instance configuration list.
    * 
    * @example
    * 15

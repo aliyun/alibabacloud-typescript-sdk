@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTransferDomainsRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain name. Use this parameter to query the transfer records of a specific domain name.
+   * The domain name. Specify a domain name to query its transfer records.
    * 
    * @example
    * example.top
@@ -13,7 +13,7 @@ export class DescribeTransferDomainsRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The ID of the source account. Use this parameter to query the list of domain names transferred from this account to the current account.
+   * The ID of the source account. Specify this parameter to view the list of domain names transferred from the specified account to the current account.
    * 
    * @example
    * 1*******
@@ -21,15 +21,10 @@ export class DescribeTransferDomainsRequest extends $dara.Model {
   fromUserId?: number;
   /**
    * @remarks
-   * The language of the response.
-   * 
-   * Valid values:
-   * 
-   * zh: Chinese
-   * 
-   * en: English
-   * 
-   * The default value is zh.
+   * The language of the request and response. Valid values:
+   * - zh: Chinese.
+   * - en: English.
+   * Default value: zh.
    * 
    * @example
    * en
@@ -37,7 +32,7 @@ export class DescribeTransferDomainsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The page number. The value starts from 1. The default value is 1.
+   * The number of the current page. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -45,7 +40,7 @@ export class DescribeTransferDomainsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. The maximum value is 100. The default value is 20.
+   * The Settings for the number of entries per page during paging in a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20
@@ -53,7 +48,7 @@ export class DescribeTransferDomainsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the destination account. Use this parameter to query the list of domain names transferred from the current account to this account.
+   * The ID of the destination account. Specify this parameter to view the list of domain names transferred from the current account to the specified account.
    * 
    * @example
    * 1*******
@@ -61,11 +56,9 @@ export class DescribeTransferDomainsRequest extends $dara.Model {
   targetUserId?: number;
   /**
    * @remarks
-   * The type of transfer. Valid values:
-   * 
-   * - IN: The list of domain names transferred to the current account.
-   * 
-   * - OUT: The list of domain names transferred from the current account.
+   * The transfer type. Valid values:
+   * - IN: domain names transferred to the current account.
+   * - OUT: domain names transferred from the current account.
    * 
    * This parameter is required.
    * 

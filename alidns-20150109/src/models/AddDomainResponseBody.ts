@@ -64,7 +64,7 @@ export class AddDomainResponseBody extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The Punycode for the Chinese domain name. This parameter is returned only for Chinese domain names.
+   * The Punycode of the domain name. This parameter is returned only for Chinese domain names.
    * 
    * @example
    * xn--fsq270a.com

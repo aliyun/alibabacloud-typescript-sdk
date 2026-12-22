@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that was attempted.
    * 
    * @example
    * RemoveRspDomainServerHoldStatusForGatewayOte
@@ -13,7 +13,7 @@ export class DescribeAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.M
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class DescribeAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.M
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authorization principal.
+   * The ID of the owner of the authorized principal.
    * 
    * @example
    * 10469733312XXX
@@ -37,7 +37,7 @@ export class DescribeAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.M
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted complete diagnostic message.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
@@ -45,9 +45,9 @@ export class DescribeAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.M
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
-   * - ExplicitDeny: explicit deny.
-   * - ImplicitDeny: implicit deny.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicit denial.
+   * - ImplicitDeny: Implicit denial.
    * 
    * @example
    * ImplicitDeny
@@ -118,7 +118,7 @@ export class DescribeAtiRegistrantResponseBody extends $dara.Model {
   city?: string;
   /**
    * @remarks
-   * The creation time (UNIX timestamp).
+   * The creation time (timestamp).
    * 
    * @example
    * 1533773400000
@@ -126,7 +126,7 @@ export class DescribeAtiRegistrantResponseBody extends $dara.Model {
   createTimestamp?: string;
   /**
    * @remarks
-   * The document number of the registrant. The number can be up to 50 characters in length.
+   * The identity document number of the registrant. The number can be up to 50 characters in length.
    * 
    * @example
    * 110123456789122341
@@ -134,7 +134,7 @@ export class DescribeAtiRegistrantResponseBody extends $dara.Model {
   documentCode?: string;
   /**
    * @remarks
-   * The document type of the registrant. For more information, see the appendix on document types.
+   * The type of the identity document of the registrant. For more information, see the appendix for identity document types.
    * 
    * @example
    * SFZ
@@ -142,7 +142,7 @@ export class DescribeAtiRegistrantResponseBody extends $dara.Model {
   documentType?: string;
   /**
    * @remarks
-   * The email address. The address can be up to 300 characters in length.
+   * The email address. The email address can be up to 300 characters in length.
    * 
    * @example
    * example@example.com
@@ -158,7 +158,7 @@ export class DescribeAtiRegistrantResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The phone number of the registrant. The number can be up to 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.
+   * The phone number of the registrant. The phone number can be up to 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.
    * 
    * @example
    * 13112345678
@@ -174,7 +174,7 @@ export class DescribeAtiRegistrantResponseBody extends $dara.Model {
   registrantId?: string;
   /**
    * @remarks
-   * The reason why the real-name verification was rejected.
+   * The reason for real-name verification rejection.
    * 
    * @example
    * Subject to the actual response
@@ -190,19 +190,19 @@ export class DescribeAtiRegistrantResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The state or province.
+   * The province or state.
    * 
    * @example
-   * Zhejiang
+   * Zhejiang Province
    */
   state?: string;
   /**
    * @remarks
-   * The real-name verification status. Valid values:
+   * The real-name verification review status. Valid values:
    * 
-   * - Approved.
-   * - Under review.
-   * - Rejected.
+   * - Approved
+   * - Under review
+   * - Rejected
    * 
    * @example
    * Approved
@@ -210,7 +210,7 @@ export class DescribeAtiRegistrantResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The street address.
+   * The street.
    * 
    * @example
    * xx District, xx Street
@@ -218,7 +218,7 @@ export class DescribeAtiRegistrantResponseBody extends $dara.Model {
   street?: string;
   /**
    * @remarks
-   * The update time (UNIX timestamp).
+   * The update time (timestamp).
    * 
    * @example
    * 1527690629357

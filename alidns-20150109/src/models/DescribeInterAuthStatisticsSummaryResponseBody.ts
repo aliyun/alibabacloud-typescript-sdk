@@ -21,7 +21,7 @@ export class DescribeInterAuthStatisticsSummaryResponseBodyPageData extends $dar
   count?: number;
   /**
    * @remarks
-   * The domain name. Queries the transfer records of the specified domain name.
+   * The domain name, used to query the transfer records of a specified domain name.
    * 
    * @example
    * nervermsf.com
@@ -53,14 +53,14 @@ export class DescribeInterAuthStatisticsSummaryResponseBodyPageData extends $dar
   previousCount?: number;
   /**
    * @remarks
-   * The protocol type of the DNS resolution query request. Valid values:
+   * The protocol type of the DNS query request. Valid values:
    * 
    * - UDP
    * 
-   * - TCP.
+   * - TCP
    * 
    * @example
-   * TCP%DF\\"
+   * TCP%DF\"
    */
   protocol?: string;
   /**
@@ -105,7 +105,7 @@ export class DescribeInterAuthStatisticsSummaryResponseBodyPageData extends $dar
   sourceIsp?: string;
   /**
    * @remarks
-   * The source region for copying the image. If not specified, a random region is selected.
+   * The source region of the image to be copied. If this parameter is not specified, a region is randomly selected.
    * 
    * @example
    * cn-shenzhen
@@ -177,7 +177,7 @@ export class DescribeInterAuthStatisticsSummaryResponseBody extends $dara.Model 
   curPage?: number;
   /**
    * @remarks
-   * The paginated data.
+   * The paged data.
    */
   pageData?: DescribeInterAuthStatisticsSummaryResponseBodyPageData[];
   /**

@@ -6,10 +6,8 @@ export class DescribeDnsProductInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * The sorting order. Valid values:
-   * 
-   * - DESC: Descending order. This is the default value.
-   * 
-   * - ASC: Ascending order.
+   * - DESC: descending order. If this parameter is left empty, the instances are sorted in descending order by default. 
+   * - ASC: ascending order.
    * 
    * @example
    * DESC
@@ -17,11 +15,11 @@ export class DescribeDnsProductInstancesRequest extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * The type of the domain name. This parameter is not case-sensitive. Valid values:
+   * The domain name type. This parameter is not case-sensitive. Valid values:
    * 
-   * - PUBLIC: authoritative domain name (default)
+   * - PUBLIC: authoritative hosted domain name. Default value.
    * 
-   * - CACHE: authoritative proxy domain name
+   * - CACHE: authoritative proxy domain name.
    * 
    * @example
    * PUBLIC
@@ -30,12 +28,10 @@ export class DescribeDnsProductInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the response. Valid values:
+   * - zh: Chinese.
+   * - en: English.
    * 
-   * - zh: Chinese
-   * 
-   * - en: English
-   * 
-   * Default value: en
+   * Default value: en.
    * 
    * @example
    * en
@@ -43,11 +39,9 @@ export class DescribeDnsProductInstancesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The field to sort the results by. Valid values:
-   * 
-   * - createDate: Sorts the results by creation time. This is the default value.
-   * 
-   * - expireDate: Sorts the results by expiration time.
+   * The sorting parameter. Valid values:
+   * - createDate: sorts by creation time. If this parameter is left empty, the instances are sorted by creation time by default.
+   * - expireDate: sorts by expiration time.
    * 
    * @example
    * createDate
@@ -63,7 +57,7 @@ export class DescribeDnsProductInstancesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Maximum value: **100**. Default value: **20**.
+   * The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -71,7 +65,7 @@ export class DescribeDnsProductInstancesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The client\\"s IP address.
+   * The IP address of the client.
    * 
    * @example
    * 192.0.2.0
@@ -79,7 +73,7 @@ export class DescribeDnsProductInstancesRequest extends $dara.Model {
   userClientIp?: string;
   /**
    * @remarks
-   * The edition code of the Alibaba Cloud DNS instance.
+   * The code of the Alibaba Cloud DNS product.
    * 
    * @example
    * version1

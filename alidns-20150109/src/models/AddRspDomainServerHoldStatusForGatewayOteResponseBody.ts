@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * Unauthorized operation attempted
+   * The unauthorized action that was attempted.
    * 
    * @example
    * AddRspDomainServerHoldStatusForGatewayOte
@@ -13,7 +13,7 @@ export class AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDe
   authAction?: string;
   /**
    * @remarks
-   * Display name of the authenticated entity
+   * The display name of the principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDe
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * Owner ID of the authenticated entity
+   * The owner ID of the principal.
    * 
    * @example
    * 10469733312XXX
@@ -29,7 +29,7 @@ export class AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDe
   authPrincipalOwnerId?: string;
   /**
    * @remarks
-   * Identity type
+   * The identity type.
    * 
    * @example
    * SubUser
@@ -37,7 +37,7 @@ export class AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDe
   authPrincipalType?: string;
   /**
    * @remarks
-   * Encrypted diagnostic message
+   * The encoded full diagnostic message.
    * 
    * @example
    * AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==
@@ -45,11 +45,9 @@ export class AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDe
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * Reason for authentication failure. Valid values:
-   * 
-   * - ExplicitDeny: explicit deny
-   * 
-   * - ImplicitDeny: implicit deny
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicitly denied.
+   * - ImplicitDeny: Implicitly denied.
    * 
    * @example
    * ImplicitDeny
@@ -57,7 +55,7 @@ export class AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDe
   noPermissionType?: string;
   /**
    * @remarks
-   * Policy type
+   * The policy type.
    * 
    * @example
    * DlpSend
@@ -99,7 +97,7 @@ export class AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDe
 export class AddRspDomainServerHoldStatusForGatewayOteResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Domain name
+   * The domain name.
    * 
    * @example
    * example.com
@@ -129,17 +127,19 @@ export class AddRspDomainServerHoldStatusForGatewayOteResponseBodyData extends $
 export class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Detailed access-denied information. This field appears only when RAM authentication fails.
+   * The details of the access denial. This field is returned only when RAM authentication fails.
    */
   accessDeniedDetail?: AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * List of returned data
+   * The list of returned data.
    */
   data?: AddRspDomainServerHoldStatusForGatewayOteResponseBodyData;
   /**
    * @remarks
-   * Indicates whether you can retry the request. `true`: retry allowed. `false`: retry not allowed
+   * Indicates whether the request can be retried if it fails. Valid values:
+   * - true: The request can be retried.
+   * - false: The request cannot be retried.
    * 
    * @example
    * true
@@ -147,7 +147,7 @@ export class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends $dara
   recoverableError?: boolean;
   /**
    * @remarks
-   * Unique request identifier
+   * The unique ID of the request.
    * 
    * @example
    * 0629502C-6224-5DC9-A8ED-2ED73A2E3931
@@ -155,7 +155,9 @@ export class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends $dara
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded. `true`: succeeded. `false`: failed
+   * Indicates whether the request is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that is attempted.
    * 
    * @example
    * AddRspDomainServerHoldStatusForGateway
@@ -13,7 +13,7 @@ export class UpdateAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class UpdateAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authorization principal.
+   * The ID of the owner of the authorized principal.
    * 
    * @example
    * 10469733312XXX
@@ -45,9 +45,9 @@ export class UpdateAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
-   * - ExplicitDeny: explicit deny.
-   * - ImplicitDeny: implicit deny.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicitly denied.
+   * - ImplicitDeny: Implicitly denied.
    * 
    * @example
    * ImplicitDeny
@@ -110,9 +110,9 @@ export class UpdateAtiRegistrantResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * Specifies whether the operation is successful. Valid values:
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
    * 
    * @example
    * true

@@ -21,7 +21,7 @@ export class AddDomainBackupResponseBody extends $dara.Model {
   periodType?: string;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique request ID.
    * 
    * @example
    * FD552816-FCC8-4832-B4A2-2DA0C2BA1688

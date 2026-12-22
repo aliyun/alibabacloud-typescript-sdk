@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that was attempted.
    * 
    * @example
    * RemoveRspDomainServerHoldStatusForGateway
@@ -13,7 +13,7 @@ export class DeleteAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class DeleteAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authorization principal.
+   * The ID of the owner of the authorized principal.
    * 
    * @example
    * 10469733312XXX
@@ -37,7 +37,7 @@ export class DeleteAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encoded diagnostic message.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==
@@ -45,9 +45,9 @@ export class DeleteAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
-   * - ExplicitDeny: explicit deny.
-   * - ImplicitDeny: implicit deny.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicitly denied.
+   * - ImplicitDeny: Implicitly denied.
    * 
    * @example
    * ImplicitDeny
@@ -97,7 +97,7 @@ export class DeleteAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends $d
 export class DeleteAtiAgentRegisterInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial. This field is returned only when RAM authentication fails.
+   * The details of the access denied error. This field is returned only when RAM authentication fails.
    */
   accessDeniedDetail?: DeleteAtiAgentRegisterInfoResponseBodyAccessDeniedDetail;
   /**
@@ -110,11 +110,11 @@ export class DeleteAtiAgentRegisterInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful:
+   * Indicates whether the address pool deletion operation is successful. Valid values:
    * 
-   * - true: The operation was successful.
+   * - true: The operation is successful.
    * 
-   * - false: The operation failed.
+   * - false: The operation fails.
    * 
    * @example
    * true

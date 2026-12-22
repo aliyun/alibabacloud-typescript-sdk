@@ -121,7 +121,7 @@ export class DescribeGtmRecoveryPlanResponseBodyFaultAddrPools extends $dara.Mod
 export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the disaster recovery plan was created.
+   * The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2019-08-11T05:04Z
@@ -129,7 +129,7 @@ export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The time when the disaster recovery plan was created. This value is a UNIX timestamp.
+   * The timestamp of the creation.
    * 
    * @example
    * 1565499867000
@@ -137,7 +137,7 @@ export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * The number of abnormal address pools.
+   * The number of faulty address pools.
    * 
    * @example
    * 2
@@ -146,7 +146,7 @@ export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   faultAddrPools?: DescribeGtmRecoveryPlanResponseBodyFaultAddrPools;
   /**
    * @remarks
-   * The time when the disaster recovery plan was last executed.
+   * The last execution time in UTC. The format is YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2019-08-11T05:04Z
@@ -154,7 +154,7 @@ export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   lastExecuteTime?: string;
   /**
    * @remarks
-   * The time when the disaster recovery plan was last executed. This value is a UNIX timestamp.
+   * The timestamp of the last execution.
    * 
    * @example
    * 1565505898000
@@ -162,7 +162,7 @@ export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   lastExecuteTimestamp?: number;
   /**
    * @remarks
-   * The time when the disaster recovery plan was last rolled back. The value is a string that represents a UNIX timestamp.
+   * The timestamp of the last rollback.
    * 
    * @example
    * 1565505919000
@@ -170,7 +170,7 @@ export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   lastRollbackTime?: string;
   /**
    * @remarks
-   * The time when the disaster recovery plan was last rolled back. This value is a UNIX timestamp.
+   * The timestamp of the last rollback.
    * 
    * @example
    * 1565505898000
@@ -194,7 +194,7 @@ export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   recoveryPlanId?: number;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * remark-example
@@ -202,7 +202,7 @@ export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 0A5F4315-D6E8-435E-82DF-24F4C97D6999
@@ -210,13 +210,13 @@ export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the disaster recovery plan:
+   * The status of the disaster recovery plan. Valid values:
    * 
-   * - UNEXECUTED: The disaster recovery plan is not executed.
+   * - UNEXECUTED: The disaster recovery domain name is not executed.
    * 
-   * - EXECUTED: The disaster recovery plan is being executed.
+   * - EXECUTED: The disaster recovery domain name is executed.
    * 
-   * - ROLLED_BACK: The disaster recovery plan is being rolled back.
+   * - ROLLED_BACK: The disaster recovery plan is rolled back.
    * 
    * @example
    * UNEXECUTED
@@ -224,7 +224,7 @@ export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the disaster recovery plan was last updated.
+   * The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2024-03-29T13:20Z
@@ -232,7 +232,7 @@ export class DescribeGtmRecoveryPlanResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The time when the disaster recovery plan was last updated. This value is a UNIX timestamp.
+   * The timestamp of the update.
    * 
    * @example
    * 1565505898000

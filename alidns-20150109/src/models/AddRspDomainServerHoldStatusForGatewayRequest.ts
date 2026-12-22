@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddRspDomainServerHoldStatusForGatewayRequest extends $dara.Model {
   /**
    * @remarks
-   * An idempotency parameter.
+   * The idempotency parameter.
    * 
    * This parameter is required.
    * 
@@ -30,7 +30,7 @@ export class AddRspDomainServerHoldStatusForGatewayRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 实名认证通过，解除serverHold状态
+   * Real-name verification passed, serverHold status removed
    */
   statusMsg?: string;
   static names(): { [key: string]: string } {

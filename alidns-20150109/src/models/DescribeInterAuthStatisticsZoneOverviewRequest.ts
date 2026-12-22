@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInterAuthStatisticsZoneOverviewRequest extends $dara.Model {
   /**
    * @remarks
-   * The statistical period. Valid values: DAY, WEEK, and MONTH.
+   * The statistical period.
    * 
    * @example
    * DAY、WEEK、MONTH
@@ -13,7 +13,7 @@ export class DescribeInterAuthStatisticsZoneOverviewRequest extends $dara.Model 
   overviewPeriod?: string;
   /**
    * @remarks
-   * The region.
+   * The service region.
    * 
    * @example
    * DescribeInterAuthStatisticsZoneOverview
@@ -21,7 +21,7 @@ export class DescribeInterAuthStatisticsZoneOverviewRequest extends $dara.Model 
   serverRegion?: string;
   /**
    * @remarks
-   * The name of the zone.
+   * The zone name.
    * 
    * @example
    * cheng.suow.cc

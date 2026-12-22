@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCloudGtmSummaryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The total number of instances in your account.
+   * The total number of instances under the current account.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class DescribeCloudGtmSummaryResponseBody extends $dara.Model {
   instanceTotalCount?: number;
   /**
    * @remarks
-   * The total number of configured health check tasks.
+   * The total number of monitoring tasks configured by the user.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class DescribeCloudGtmSummaryResponseBody extends $dara.Model {
   monitorTaskTotalCount?: number;
   /**
    * @remarks
-   * The quota on the number of health check tasks.
+   * The quota for the number of monitoring tasks.
    * 
    * @example
    * 101
@@ -29,7 +29,7 @@ export class DescribeCloudGtmSummaryResponseBody extends $dara.Model {
   monitorTaskTotalQuota?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 199C3699-9A7B-41A1-BB5A-F1E862D3CB38

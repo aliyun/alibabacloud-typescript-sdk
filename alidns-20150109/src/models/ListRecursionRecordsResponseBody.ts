@@ -105,7 +105,7 @@ export class ListRecursionRecordsResponseBodyRecords extends $dara.Model {
 export class ListRecursionRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records returned for the current request.
+   * The maximum number of entries to return for the request.
    * 
    * @example
    * 500
@@ -113,7 +113,7 @@ export class ListRecursionRecordsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token used to start the next query.
+   * The token for the next query.
    * 
    * @example
    * 4698691
@@ -121,7 +121,7 @@ export class ListRecursionRecordsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The current page number. The value starts from 1. The default value is 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -129,7 +129,7 @@ export class ListRecursionRecordsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page. Maximum value: 100. Default value: 20.
+   * The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20
@@ -146,7 +146,7 @@ export class ListRecursionRecordsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 100

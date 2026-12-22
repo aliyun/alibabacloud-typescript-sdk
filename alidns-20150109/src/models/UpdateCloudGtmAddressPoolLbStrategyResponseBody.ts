@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCloudGtmAddressPoolLbStrategyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the address pool.
+   * The ID of the address pool.
    * 
    * @example
    * pool-89528023225442****
@@ -13,7 +13,7 @@ export class UpdateCloudGtmAddressPoolLbStrategyResponseBody extends $dara.Model
   addressPoolId?: string;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The ID of the request.
    * 
    * @example
    * B57C121B-A45F-44D8-A9B2-13E5A5044195
@@ -21,11 +21,11 @@ export class UpdateCloudGtmAddressPoolLbStrategyResponseBody extends $dara.Model
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the update operation was successful. Valid values:
    * 
-   * - true: The request was successful.
+   * - true: The operation was successful.
    * 
-   * - false: The request failed.
+   * - false: The operation failed.
    * 
    * @example
    * true

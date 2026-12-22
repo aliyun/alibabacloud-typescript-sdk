@@ -5,10 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAtiAgentRegisterInfoRequestEndpoints extends $dara.Model {
   /**
    * @remarks
-   * The actual service address of the Agent endpoint, which is the HTTPS entry point where the Agent runs online. This is a required field with a maximum of 500 characters.
-   * 
-   * Example: https://my-agent.example.com/mcp
-   * Purpose: After a caller discovers this Agent through DNS, the caller can use this URL to initiate a connection directly. This is the address where the Agent is actually online.
+   * The actual service address of the agent endpoint, which is the HTTPS entry point where the agent runs online. This parameter is required and can be up to 500 characters in length. Example: https://my-agent.example.com/mcp. Purpose: After a caller discovers the agent through DNS, the caller can use this URL to directly initiate a connection. This is the actual online address of the agent.
    * 
    * @example
    * https://my-agent.example.com/mcp
@@ -16,23 +13,23 @@ export class UpdateAtiAgentRegisterInfoRequestEndpoints extends $dara.Model {
   agentUrl?: string;
   /**
    * @remarks
-   * An optional URL that points to the metadata description file of the Agent, typically in JSON format. Purpose: This URL allows other Agents or clients to automatically discover the capability description of the Agent before connecting, including the functions supported by the Agent, input/output formats, version information, and other capability declarations.
+   * An optional URL that points to the metadata description file of the agent, which is usually in JSON format. Purpose: This URL allows other agents or clients to automatically discover the capability descriptions of the agent before connecting, including the features supported by the agent, input/output formats, version information, and other capability declarations.
    * 
    * @example
    * // https://my-agent.example.com/.well-known/agent.json
    * {
-   *   "name": "智能客服助手",
+   *   "name": "Intelligent Customer Service Assistant",
    *   "version": "1.2.0",
    *   "protocol": "MCP",
-   *   "description": "提供产品咨询、订单查询、售后服务的智能客服Agent",
+   *   "description": "An intelligent customer service agent that provides product consultation, order inquiry, and after-sales services",
    *   "capabilities": {
    *     "tools": [
-   *       { "name": "order_query", "description": "查询订单状态" },
-   *       { "name": "product_search", "description": "搜索产品信息" },
-   *       { "name": "refund_request", "description": "发起退款申请" }
+   *       { "name": "order_query", "description": "Query order status" },
+   *       { "name": "product_search", "description": "Search product information" },
+   *       { "name": "refund_request", "description": "Initiate a refund request" }
    *     ],
    *     "resources": [
-   *       { "uri": "faq://knowledge-base", "description": "FAQ知识库" }
+   *       { "uri": "faq://knowledge-base", "description": "FAQ knowledge base" }
    *     ]
    *   },
    *   "endpoint": {
@@ -48,14 +45,11 @@ export class UpdateAtiAgentRegisterInfoRequestEndpoints extends $dara.Model {
   metadataUrl?: string;
   /**
    * @remarks
-   * The communication protocol standard that the Agent endpoint follows, which determines how callers interact with the Agent.
-   * 
-   * Valid values:
-   * - MCP: Model Context Protocol, an Agent tool calling protocol introduced by Anthropic.
-   * - A2A: Agent-to-Agent Protocol, a cross-Agent communication protocol introduced by Google.
-   * - OpenAPI: standard RESTful API specification (Swagger/OpenAPI).
-   * 
-   * Purpose: When other Agents or clients see this protocol identity, they know which method to use to invoke the Agent. For example, MCP protocol uses MCP SDK, A2A uses A2A SDK, and OpenAPI uses standard HTTP requests.
+   * The communication protocol standard followed by the agent endpoint, which determines how callers interact with the agent. Protocol descriptions:
+   * - MCP: Model Context Protocol, an agent tool calling protocol introduced by Anthropic.
+   * - A2A: Agent-to-Agent Protocol, a cross-agent communication protocol introduced by Google.
+   * - OpenAPI: Standard RESTful API specification (Swagger/OpenAPI).
+   * Purpose: After other agents or clients see this protocol identifier, they know how to communicate with the agent. For example, the MCP protocol uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.
    * 
    * @example
    * mcp
@@ -99,23 +93,23 @@ export class UpdateAtiAgentRegisterInfoRequestEndpoints extends $dara.Model {
 export class UpdateAtiAgentRegisterInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The capability description of the Agent.
+   * The capability description of the agent.
    * 
    * @example
-   * 支付服务
+   * Payment service
    */
   agentDescription?: string;
   /**
    * @remarks
-   * The display name of the Agent.
+   * The display name of the agent.
    * 
    * @example
-   * 测试Agent
+   * Test Agent
    */
   agentDisplayName?: string;
   /**
    * @remarks
-   * The host address of the Agent.
+   * The host address of the agent.
    * 
    * @example
    * example.com
@@ -123,16 +117,23 @@ export class UpdateAtiAgentRegisterInfoRequest extends $dara.Model {
   agentHost?: string;
   /**
    * @remarks
-   * The Agent registration ID. This ID is automatically generated by the Alibaba Cloud ATS platform and is globally unique within the platform. The ID is automatically generated during the Agent registration process. In API-based registration and query workflows, this ID must be included throughout the entire process. Call the ListAtiAgentRegisterInfos operation to query the target Agent and obtain the AgentRegisterInfoId from the response.
+   * The agent registration ID. This ID is automatically generated by the Alibaba Cloud ATS platform and is globally unique within the platform. It is generated during the agent registration process. You must include this ID in all API registration and query operations. To obtain the AgentRegisterInfoId, call the ListAtiAgentRegisterInfos operation to query the target agent and retrieve the ID from the response.
    * 
    * @example
    * 2074753647748672512
    */
   agentRegisterInfoId?: string;
+  /**
+   * @remarks
+   * The subdomain of the agent endpoint. This parameter is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.
+   * 
+   * @example
+   * agent.example.com
+   */
   agentSubHost?: string;
   /**
    * @remarks
-   * The version of the Agent.
+   * The version of the agent.
    * 
    * @example
    * 1.0.0
@@ -140,21 +141,26 @@ export class UpdateAtiAgentRegisterInfoRequest extends $dara.Model {
   agentVersion?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
-   * 
-   * If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may be different for each API request.
+   * Ensures the idempotence of the request. You can generate a client token on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length. If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may be different for each API request.
    * 
    * @example
    * eyJhbGciOiJIUzI1NiIsInR5cC.....
    */
   clientToken?: string;
+  /**
+   * @remarks
+   * The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.
+   * 
+   * @example
+   * INDEPENDENT
+   */
   domainMode?: string;
   /**
    * @remarks
-   * The endpoints for each protocol.
+   * The endpoints for various protocols.
    * 
    * @example
-   * https://example.com/mcp
+   * [{"AgentUrl":"https://my-agent.example.com/mcp","Protocol":"MCP","Transports":["STREAMABLE-HTTP"]}]
    */
   endpoints?: UpdateAtiAgentRegisterInfoRequestEndpoints[];
   /**

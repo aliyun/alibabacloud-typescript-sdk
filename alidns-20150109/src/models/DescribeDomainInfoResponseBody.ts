@@ -115,7 +115,7 @@ export class DescribeDomainInfoResponseBodyRecordLines extends $dara.Model {
 export class DescribeDomainInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the domain name was registered with Alibaba Cloud.
+   * Indicates whether the domain name is an Alibaba Cloud domain name.
    * 
    * @example
    * true
@@ -124,7 +124,7 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   availableTtls?: DescribeDomainInfoResponseBodyAvailableTtls;
   /**
    * @remarks
-   * The time when the domain name was created.
+   * The creation time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mmZ.
    * 
    * @example
    * 2015-12-12T09:23Z
@@ -141,11 +141,11 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   domainId?: string;
   /**
    * @remarks
-   * The status of the logging feature.
+   * The status of the log switch.
    * 
    * @example
-   * CLOSE：关闭状态
-   * OPEN：开启状态
+   * CLOSE: Disabled status
+   * OPEN: Enabling status
    */
   domainLoggingSwitchStatus?: string;
   /**
@@ -174,7 +174,7 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * Indicates whether blackhole filtering is activated for the domain name.
+   * Indicates whether the domain name is under blackhole filtering.
    * 
    * @example
    * false
@@ -182,12 +182,20 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   inBlackHole?: boolean;
   /**
    * @remarks
-   * Indicates whether the domain name is being scrubbed.
+   * Indicates whether the domain name is under traffic scrubbing.
    * 
    * @example
    * false
    */
   inClean?: boolean;
+  /**
+   * @remarks
+   * The time when the subscription instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
+   * 
+   * @example
+   * 2015-12-12T09:23Z
+   */
+  instanceEndTime?: string;
   /**
    * @remarks
    * The ID of the Alibaba Cloud DNS instance.
@@ -198,7 +206,7 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The type of the DNS request source line.
+   * The type of the source line for DNS resolution requests.
    * 
    * @example
    * region_province
@@ -214,7 +222,7 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   minTtl?: number;
   /**
    * @remarks
-   * The Punycode for the Chinese domain name.
+   * The Punycode of the domain name. This parameter is returned only for Chinese domain names.
    * 
    * @example
    * example.com
@@ -222,7 +230,7 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   punyCode?: string;
   /**
    * @remarks
-   * The list of DNS request source lines in a tree structure.
+   * The tree-structured list of source lines for DNS resolution requests.
    * 
    * @example
    * {"default":{},"unicom":{},"telecom":{},"mobile":{},"edu":{},"oversea":{},"baidu":{},"biying":{},"google":{}}
@@ -239,7 +247,7 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   regionLines?: boolean;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * remark
@@ -263,7 +271,7 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Indicates whether secondary DNS is supported.
+   * Indicates whether secondary DNS is allowed.
    * 
    * @example
    * true
@@ -271,10 +279,8 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   slaveDns?: boolean;
   /**
    * @remarks
-   * Indicates whether the queried domain is a hosted subdomain. Valid values:
-   * 
+   * Indicates whether the queried domain name is a hosted subdomain. Valid values:
    * - true
-   * 
    * - false
    * 
    * @example
@@ -284,12 +290,9 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   /**
    * @remarks
    * The edition ID of Alibaba Cloud DNS. Valid values:
-   * 
-   * - version_enterprise_advanced: Ultimate Edition
-   * 
-   * - version_personal: Personal Edition
-   * 
-   * - mianfei: Free Edition
+   * - version_enterprise_advanced: Enterprise Ultimate Edition.
+   * - version_personal: Personal Edition.
+   * - mianfei: Free Edition.
    * 
    * @example
    * mianfei
@@ -297,10 +300,10 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
   versionCode?: string;
   /**
    * @remarks
-   * The name of the Alibaba Cloud DNS edition.
+   * The edition name of Alibaba Cloud DNS.
    * 
    * @example
-   * 企业旗舰版
+   * Enterprise Ultimate Edition
    */
   versionName?: string;
   static names(): { [key: string]: string } {
@@ -316,6 +319,7 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
       groupName: 'GroupName',
       inBlackHole: 'InBlackHole',
       inClean: 'InClean',
+      instanceEndTime: 'InstanceEndTime',
       instanceId: 'InstanceId',
       lineType: 'LineType',
       minTtl: 'MinTtl',
@@ -346,6 +350,7 @@ export class DescribeDomainInfoResponseBody extends $dara.Model {
       groupName: 'string',
       inBlackHole: 'boolean',
       inClean: 'boolean',
+      instanceEndTime: 'string',
       instanceId: 'string',
       lineType: 'string',
       minTtl: 'number',

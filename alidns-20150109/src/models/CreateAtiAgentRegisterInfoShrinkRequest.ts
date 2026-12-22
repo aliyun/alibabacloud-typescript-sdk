@@ -8,7 +8,7 @@ export class CreateAtiAgentRegisterInfoShrinkRequest extends $dara.Model {
    * The description of the agent capabilities.
    * 
    * @example
-   * 支付服务
+   * Payment service
    */
   agentDescription?: string;
   /**
@@ -18,12 +18,12 @@ export class CreateAtiAgentRegisterInfoShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 测试Agent
+   * TestAgent
    */
   agentDisplayName?: string;
   /**
    * @remarks
-   * The endpoint domain name through which the agent provides services.
+   * The domain name of the endpoint that the agent uses to provide external services.
    * 
    * This parameter is required.
    * 
@@ -31,6 +31,13 @@ export class CreateAtiAgentRegisterInfoShrinkRequest extends $dara.Model {
    * example.com
    */
   agentHost?: string;
+  /**
+   * @remarks
+   * The subdomain of the agent endpoint. This is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.
+   * 
+   * @example
+   * agent.example.com
+   */
   agentSubHost?: string;
   /**
    * @remarks
@@ -44,12 +51,19 @@ export class CreateAtiAgentRegisterInfoShrinkRequest extends $dara.Model {
   agentVersion?: string;
   /**
    * @remarks
-   * Provides idempotency. Within 3 minutes, the same value takes effect only once.
+   * Ensures idempotency. The same value takes effect only once within 3 minutes.
    * 
    * @example
    * eyJhbGciOiJIUzI1NiIsInR5cC.....
    */
   clientToken?: string;
+  /**
+   * @remarks
+   * The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.
+   * 
+   * @example
+   * INDEPENDENT
+   */
   domainMode?: string;
   /**
    * @remarks
@@ -58,12 +72,12 @@ export class CreateAtiAgentRegisterInfoShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * [{\\"EndpointValue\\":\\"http://www.baidu.com\\",\\"EndpointType\\":\\"http\\"}]
+   * [{"AgentUrl":"https://www.example.com/mcp","Protocol":"A2A","Transports":["STREAMABLE-HTTP"]}]
    */
   endpointsShrink?: string;
   /**
    * @remarks
-   * The ID of the verified registrant. Obtain this ID by invoking the identity verification API operation or from the ATS console.
+   * The ID of the real-name verified registrant. Obtain this ID by calling the real-name verification API operation or from the ATS console.
    * 
    * This parameter is required.
    * 

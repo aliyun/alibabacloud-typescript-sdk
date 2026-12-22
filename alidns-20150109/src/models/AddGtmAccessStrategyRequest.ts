@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddGtmAccessStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The source of the DNS requests.
+   * The source of the resolution request.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AddGtmAccessStrategyRequest extends $dara.Model {
   accessLines?: string;
   /**
    * @remarks
-   * The ID of the primary address pool collection.
+   * The ID of the primary address pool set.
    * 
    * This parameter is required.
    * 
@@ -25,9 +25,7 @@ export class AddGtmAccessStrategyRequest extends $dara.Model {
   defaultAddrPoolId?: string;
   /**
    * @remarks
-   * The ID of the failover address pool collection.
-   * 
-   * If a failover address pool collection is not configured, set this parameter to **EMPTY**.
+   * The ID of the failover address pool set. If no failover address pool set is configured, set this parameter to **EMPTY**.
    * 
    * This parameter is required.
    * 
@@ -60,7 +58,7 @@ export class AddGtmAccessStrategyRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 访问策略测试
+   * Access policy test
    */
   strategyName?: string;
   static names(): { [key: string]: string } {

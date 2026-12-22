@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The unauthorized operation that was attempted.
+   * The unauthorized action that is attempted.
    * 
    * @example
    * CreateUser
@@ -13,7 +13,7 @@ export class CreateAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authorization principal.
+   * The display name of the authorized principal.
    * 
    * @example
    * 2015555733387XXXX
@@ -21,7 +21,7 @@ export class CreateAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authorization principal.
+   * The ID of the owner of the authorized principal.
    * 
    * @example
    * 10469733312XXX
@@ -37,7 +37,7 @@ export class CreateAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted diagnostic message.
+   * The encoded diagnostic message.
    * 
    * @example
    * AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
@@ -45,9 +45,9 @@ export class CreateAtiRegistrantResponseBodyAccessDeniedDetail extends $dara.Mod
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The reason for the authentication failure. Valid values:
-   * - ExplicitDeny: explicit deny.
-   * - ImplicitDeny: implicit deny.
+   * The cause of the authentication failure. Valid values:
+   * - ExplicitDeny: Explicitly denied.
+   * - ImplicitDeny: Implicitly denied.
    * 
    * @example
    * ImplicitDeny
@@ -102,7 +102,7 @@ export class CreateAtiRegistrantResponseBody extends $dara.Model {
   accessDeniedDetail?: CreateAtiRegistrantResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The creation time (timestamp).
+   * The creation time. The value is a UNIX timestamp.
    * 
    * @example
    * 1527690629357
@@ -110,15 +110,15 @@ export class CreateAtiRegistrantResponseBody extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * The name of the real-name registrant.
+   * The name of the real-name verified registrant.
    * 
    * @example
-   * Zhang XX
+   * John Doe
    */
   name?: string;
   /**
    * @remarks
-   * The ID of the real-name registrant.
+   * The ID of the real-name verified registrant.
    * 
    * @example
    * 2072277378616354816
@@ -126,7 +126,7 @@ export class CreateAtiRegistrantResponseBody extends $dara.Model {
   registrantId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 536E9CAD-DB30-4647-AC87-AA5CC38C5382
@@ -136,9 +136,9 @@ export class CreateAtiRegistrantResponseBody extends $dara.Model {
    * @remarks
    * The real-name verification status. Valid values:
    * 
-   * - Approved.
-   * - Pending review.
-   * - Rejected.
+   * - Approved
+   * - Under review
+   * - Rejected
    * 
    * @example
    * Approved

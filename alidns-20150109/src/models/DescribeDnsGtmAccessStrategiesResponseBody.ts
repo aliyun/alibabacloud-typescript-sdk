@@ -200,7 +200,7 @@ export class DescribeDnsGtmAccessStrategiesResponseBodyStrategies extends $dara.
 export class DescribeDnsGtmAccessStrategiesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned page. The value starts from **1**. Default value: **1**.
+   * The page number. Default value: **1**. Pages start from **1**.
    * 
    * @example
    * 1
@@ -208,7 +208,7 @@ export class DescribeDnsGtmAccessStrategiesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page. Maximum value: 100. Default value: 20.
+   * The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 1
@@ -216,7 +216,7 @@ export class DescribeDnsGtmAccessStrategiesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 0CCC9971-CEC9-4132-824B-4AE611C07623
@@ -225,7 +225,7 @@ export class DescribeDnsGtmAccessStrategiesResponseBody extends $dara.Model {
   strategies?: DescribeDnsGtmAccessStrategiesResponseBodyStrategies;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 11
@@ -233,7 +233,7 @@ export class DescribeDnsGtmAccessStrategiesResponseBody extends $dara.Model {
   totalItems?: number;
   /**
    * @remarks
-   * The total number of pages returned.
+   * The total number of pages.
    * 
    * @example
    * 11

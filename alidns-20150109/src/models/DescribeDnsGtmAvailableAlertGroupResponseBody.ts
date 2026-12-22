@@ -8,7 +8,7 @@ export class DescribeDnsGtmAvailableAlertGroupResponseBody extends $dara.Model {
    * The available alert contact groups.
    * 
    * @example
-   * [\\"测试报警组\\",\\"研发报警组\\"]
+   * [\"测试报警组\",\"研发报警组\"]
    */
   availableAlertGroup?: string;
   /**

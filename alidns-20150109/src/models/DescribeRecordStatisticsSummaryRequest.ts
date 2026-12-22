@@ -15,11 +15,11 @@ export class DescribeRecordStatisticsSummaryRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The type of the domain name. This parameter is not case-sensitive. Valid values:
+   * The domain name type. This parameter is case-insensitive. Valid values: 
    * 
-   * - PUBLIC: authoritative domain name (default)
+   * - PUBLIC: authoritative hosted domain name (default).
    * 
-   * - CACHE: proxy domain name
+   * - CACHE: authoritative proxy domain name.
    * 
    * @example
    * PUBLIC
@@ -27,9 +27,9 @@ export class DescribeRecordStatisticsSummaryRequest extends $dara.Model {
   domainType?: string;
   /**
    * @remarks
-   * The end date of the query. The format is **YYYY-MM-DD**.
+   * The end time of the query. Format: **YYYY-MM-DD**.
    * 
-   * The default value is the current day.
+   * Default value: the current day.
    * 
    * @example
    * 2019-07-04
@@ -37,7 +37,7 @@ export class DescribeRecordStatisticsSummaryRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The keyword. The search is performed in the %KeyWord% format and is not case-sensitive.
+   * The keyword. The search is performed in the "%Keyword%" pattern and is case-insensitive.
    * 
    * @example
    * test
@@ -45,13 +45,11 @@ export class DescribeRecordStatisticsSummaryRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language of the returned values. Valid values:
+   * - zh: Chinese.
+   * - en: English.
    * 
-   * - zh: Chinese
-   * 
-   * - en: English
-   * 
-   * The default value is en.
+   * Default value: en.
    * 
    * @example
    * en
@@ -59,7 +57,7 @@ export class DescribeRecordStatisticsSummaryRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The page number. The value starts from **1**. The default value is **1**.
+   * The current page number. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -67,7 +65,7 @@ export class DescribeRecordStatisticsSummaryRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. The maximum value is **100**, the minimum value is **1**, and the default value is **20**.
+   * The number of entries per page in the paging Settings for a paged query. Maximum value: **100**. Minimum value: **1**. Default value: **20**.
    * 
    * @example
    * 20
@@ -75,11 +73,10 @@ export class DescribeRecordStatisticsSummaryRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The search mode for the keyword. Valid values:
+   * The search mode for keywords. Valid values:
    * 
-   * - **LIKE**: fuzzy search (default)
-   * 
-   * - **EXACT**: exact match
+   * - **LIKE**: fuzzy search (default).
+   * - **EXACT**: exact search.
    * 
    * @example
    * EXACT
@@ -87,9 +84,9 @@ export class DescribeRecordStatisticsSummaryRequest extends $dara.Model {
   searchMode?: string;
   /**
    * @remarks
-   * The start date of the query. The format is **YYYY-MM-DD**.
+   * The start time of the query. Format: **YYYY-MM-DD**.
    * 
-   * You can query data only from the last 90 days. The value of `StartDate` must be greater than or equal to the current date minus 90 days.
+   * You can only query records from the last 90 days. That is, StartDate >= Now - 90.
    * 
    * This parameter is required.
    * 
@@ -99,13 +96,10 @@ export class DescribeRecordStatisticsSummaryRequest extends $dara.Model {
   startDate?: string;
   /**
    * @remarks
-   * The threshold for the number of DNS requests. This operation returns data for subdomains whose request count is less than or equal to this value.
-   * 
-   * - If you set this parameter to 100, subdomains with a request count from 1 to 100 are returned.
-   * 
-   * - If you leave this parameter empty, all subdomains that have DNS requests are returned.
-   * 
-   * - If you set this parameter to 0, subdomains with no DNS requests are returned. If a domain name is added on the current day and has no requests, you can query its data on the next day.
+   * The threshold for the number of DNS resolution requests. This parameter is used to query domain names whose number of resolution requests is less than or equal to the specified threshold. The value must be an integer greater than or equal to 0. Examples:
+   * - If you set this parameter to 100, the system queries domain names that have 100 or fewer resolution requests within the specified time period.
+   * - If you leave this parameter empty, the system queries all domain names that have resolution requests within the specified time period.
+   * - If you set this parameter to 0, the system queries domain names that have no resolution requests within the specified time period. If a domain name is added on the current day and has no requests, you can query it the next day.
    * 
    * @example
    * 12

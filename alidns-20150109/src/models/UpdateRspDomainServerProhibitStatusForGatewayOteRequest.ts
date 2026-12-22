@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateRspDomainServerProhibitStatusForGatewayOteRequestAddStatusList extends $dara.Model {
   /**
    * @remarks
-   * Domain name status.
+   * The domain status.
    * 
    * @example
    * serverDeleteProhibited
@@ -13,10 +13,10 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteRequestAddStatusLis
   status?: string;
   /**
    * @remarks
-   * Description of the status.
+   * The status description.
    * 
    * @example
-   * 实名认证未通过，增加serverUpdateProhibited状态
+   * Real-name verification failed, add the serverUpdateProhibited status
    */
   statusMsg?: string;
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteRequestAddStatusLis
 export class UpdateRspDomainServerProhibitStatusForGatewayOteRequestDeleteStatusList extends $dara.Model {
   /**
    * @remarks
-   * Domain name status.
+   * The domain status.
    * 
    * @example
    * serverDeleteProhibited
@@ -53,10 +53,10 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteRequestDeleteStatus
   status?: string;
   /**
    * @remarks
-   * Description of the status.
+   * The status description.
    * 
    * @example
-   * 实名认证通过，删除serverUpdateProhibited状态
+   * Real-name verification passed, delete the serverUpdateProhibited status
    */
   statusMsg?: string;
   static names(): { [key: string]: string } {
@@ -85,12 +85,12 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteRequestDeleteStatus
 export class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends $dara.Model {
   /**
    * @remarks
-   * List of domain name statuses to add.
+   * The list of domain statuses to add.
    */
   addStatusList?: UpdateRspDomainServerProhibitStatusForGatewayOteRequestAddStatusList[];
   /**
    * @remarks
-   * Idempotency token.
+   * The idempotency parameter.
    * 
    * This parameter is required.
    * 
@@ -100,12 +100,12 @@ export class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends $da
   clientToken?: string;
   /**
    * @remarks
-   * List of domain name statuses to remove.
+   * The list of domain statuses to delete.
    */
   deleteStatusList?: UpdateRspDomainServerProhibitStatusForGatewayOteRequestDeleteStatusList[];
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * This parameter is required.
    * 

@@ -181,11 +181,9 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
    * @remarks
    * The switchover policy for the address pool group. Valid values:
    * 
-   * - AUTO: automatic switchover.
-   * 
-   * - DEFAULT: the primary address pool group.
-   * 
-   * - FAILOVER: the secondary address pool group.
+   * - AUTO: automatic switchover
+   * - DEFAULT: primary address pool group
+   * - FAILOVER: failover address pool group
    * 
    * @example
    * AUTO
@@ -193,7 +191,7 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   accessMode?: string;
   /**
    * @remarks
-   * The time when the access policy was created.
+   * The creation time in the YYYY-MM-DDTHH:mmZ format. The time is displayed in UTC.
    * 
    * @example
    * 2018-08-09T00:10Z
@@ -201,7 +199,7 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The time when the access policy was created. This value is a UNIX timestamp.
+   * The creation time in the UNIX timestamp format.
    * 
    * @example
    * 1533773400000
@@ -211,9 +209,8 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
    * @remarks
    * The status of the primary address pool group. Valid values:
    * 
-   * - AVAILABLE
-   * 
-   * - NOT_AVAILABLE
+   * - AVAILABLE: Available.
+   * - NOT_AVAILABLE: Unavailable.
    * 
    * @example
    * AVAILABLE
@@ -224,9 +221,7 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
    * The type of the primary address pool. Valid values:
    * 
    * - IPV4
-   * 
    * - IPV6
-   * 
    * - DOMAIN
    * 
    * @example
@@ -236,7 +231,7 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   defaultAddrPools?: DescribeDnsGtmAccessStrategyResponseBodyDefaultAddrPools;
   /**
    * @remarks
-   * The number of available addresses in the primary address pool.
+   * The current number of available addresses in the primary address pool.
    * 
    * @example
    * 1
@@ -244,11 +239,10 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   defaultAvailableAddrNum?: number;
   /**
    * @remarks
-   * Indicates whether latency-based scheduling is enabled for the primary address pool group. Valid values:
+   * Specifies whether latency-based resolution scheduling optimization is enabled for the primary address pool group. Valid values:
    * 
-   * - OPEN: enabled.
-   * 
-   * - CLOSE: disabled.
+   * - OPEN: Enabled.
+   * - CLOSE: Disabled.
    * 
    * @example
    * OPEN
@@ -256,11 +250,10 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   defaultLatencyOptimization?: string;
   /**
    * @remarks
-   * The load balancing policy for the primary address pool group. Valid values:
+   * The load balancing policy of the primary address pool group. Valid values:
    * 
-   * - ALL_RR: returns all addresses.
-   * 
-   * - RATIO: returns addresses by weight.
+   * - ALL_RR: Returns all addresses.
+   * - RATIO: Returns addresses based on weights.
    * 
    * @example
    * ALL_RR
@@ -268,7 +261,7 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   defaultLbaStrategy?: string;
   /**
    * @remarks
-   * The maximum number of addresses that can be returned from the primary address pool group.
+   * The maximum number of addresses returned from the primary address pool group.
    * 
    * @example
    * 1
@@ -284,11 +277,10 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   defaultMinAvailableAddrNum?: number;
   /**
    * @remarks
-   * The type of the address pool group that is currently in effect. Valid values:
+   * The type of the currently effective address pool group. Valid values:
    * 
-   * - DEFAULT: the primary address pool group.
-   * 
-   * - FAILOVER: the secondary address pool group.
+   * - DEFAULT: primary address pool group
+   * - FAILOVER: failover address pool group
    * 
    * @example
    * DEFAULT
@@ -296,11 +288,10 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   effectiveAddrPoolGroupType?: string;
   /**
    * @remarks
-   * The status of the secondary address pool group. Valid values:
+   * The status of the failover address pool group. Valid values:
    * 
-   * - AVAILABLE
-   * 
-   * - NOT_AVAILABLE
+   * - AVAILABLE: Available.
+   * - NOT_AVAILABLE: Unavailable.
    * 
    * @example
    * AVAILABLE
@@ -308,12 +299,10 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   failoverAddrPoolGroupStatus?: string;
   /**
    * @remarks
-   * The type of the secondary address pool. Valid values:
+   * The type of the failover address pool. Valid values:
    * 
    * - IPV4
-   * 
    * - IPV6
-   * 
    * - DOMAIN
    * 
    * @example
@@ -323,7 +312,7 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   failoverAddrPools?: DescribeDnsGtmAccessStrategyResponseBodyFailoverAddrPools;
   /**
    * @remarks
-   * The number of available addresses in the secondary address pool.
+   * The current number of available addresses in the failover address pool.
    * 
    * @example
    * 1
@@ -331,11 +320,10 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   failoverAvailableAddrNum?: number;
   /**
    * @remarks
-   * Indicates whether latency-based scheduling is enabled for the secondary address pool group. Valid values:
+   * Specifies whether latency-based resolution scheduling optimization is enabled for the failover address pool group. Valid values:
    * 
-   * - OPEN: enabled.
-   * 
-   * - CLOSE: disabled.
+   * - OPEN: Enabled.
+   * - CLOSE: Disabled.
    * 
    * @example
    * OPEN
@@ -343,11 +331,10 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   failoverLatencyOptimization?: string;
   /**
    * @remarks
-   * The load balancing policy for the secondary address pool group. Valid values:
+   * The load balancing policy of the failover address pool group. Valid values:
    * 
-   * - ALL_RR: returns all addresses.
-   * 
-   * - RATIO: returns addresses by weight.
+   * - ALL_RR: Returns all addresses.
+   * - RATIO: Returns addresses based on weights.
    * 
    * @example
    * ALL_RR
@@ -355,7 +342,7 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   failoverLbaStrategy?: string;
   /**
    * @remarks
-   * The maximum number of addresses that can be returned from the secondary address pool group.
+   * The maximum number of addresses returned from the failover address pool group.
    * 
    * @example
    * 1
@@ -363,7 +350,7 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   failoverMaxReturnAddrNum?: number;
   /**
    * @remarks
-   * The minimum number of available addresses in the secondary address pool group.
+   * The minimum number of available addresses in the failover address pool group.
    * 
    * @example
    * 1
@@ -380,7 +367,7 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   lines?: DescribeDnsGtmAccessStrategyResponseBodyLines;
   /**
    * @remarks
-   * The unique request ID.
+   * The unique ID of the request.
    * 
    * @example
    * BA1608CA-834C-4E63-8682-8AF0B11ED72D
@@ -398,9 +385,8 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
    * @remarks
    * The type of the access policy. Valid values:
    * 
-   * - GEO: a geolocation-based access policy.
-   * 
-   * - LATENCY: a latency-based access policy.
+   * - GEO: geo-based access policy
+   * - LATENCY: latency-based access policy
    * 
    * @example
    * GEO
@@ -408,7 +394,7 @@ export class DescribeDnsGtmAccessStrategyResponseBody extends $dara.Model {
   strategyMode?: string;
   /**
    * @remarks
-   * The name of the access policy.
+   * The access policy name.
    * 
    * @example
    * strategyName1

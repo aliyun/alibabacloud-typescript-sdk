@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDomainLogsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the domain name group. If you do not specify this parameter, all groups are queried.
+   * The ID of the domain name group. If this parameter is left empty, all groups are queried.
    * 
    * @example
    * 2****
@@ -13,7 +13,7 @@ export class DescribeDomainLogsRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The keyword for the query. A case-insensitive \\`contains\\` search is performed.
+   * The keyword. The search is performed in the "%KeyWord%" format and is case-insensitive.
    * 
    * @example
    * test
@@ -21,13 +21,11 @@ export class DescribeDomainLogsRequest extends $dara.Model {
   keyWord?: string;
   /**
    * @remarks
-   * The language of the request and response.
-   * 
+   * The language of the request and response messages.
    * - **zh**: Chinese
-   * 
    * - **en**: English
    * 
-   * The default value is **zh**.
+   * Default value: **zh**.
    * 
    * @example
    * en
@@ -35,7 +33,7 @@ export class DescribeDomainLogsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of the page to return. The value starts from **1**. The default value is **1**.
+   * The page number. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -43,7 +41,7 @@ export class DescribeDomainLogsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. The maximum value is **100**. The default value is **20**.
+   * The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -51,7 +49,7 @@ export class DescribeDomainLogsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start date. The format is **YYYY-MM-DD**.
+   * The start time. Format: **YYYY-MM-DD**.
    * 
    * @example
    * 2019-07-04
@@ -59,13 +57,12 @@ export class DescribeDomainLogsRequest extends $dara.Model {
   startDate?: string;
   /**
    * @remarks
-   * The type of content to query.
+   * The content type to query.
    * 
-   * - domain: domain name
+   * - domain: Domain name
+   * - slavedns: Secondary DNS
    * 
-   * - slavedns: secondary DNS
-   * 
-   * If you do not specify this parameter, all types are queried.
+   * If this parameter is left empty, all types are queried.
    * 
    * @example
    * domain
@@ -73,7 +70,7 @@ export class DescribeDomainLogsRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The end date. The format is **YYYY-MM-DD**.
+   * The end time. Format: **YYYY-MM-DD**.
    * 
    * @example
    * 2019-07-04
