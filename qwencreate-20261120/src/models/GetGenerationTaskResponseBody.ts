@@ -52,6 +52,86 @@ export class GetGenerationTaskResponseBodyDataResults extends $dara.Model {
   }
 }
 
+export class GetGenerationTaskResponseBodyDataUsage extends $dara.Model {
+  /**
+   * @remarks
+   * The sum of the input video duration and the output video duration, in seconds.
+   * 
+   * @example
+   * 10.75
+   */
+  duration?: number;
+  /**
+   * @remarks
+   * The total duration of the input videos, in seconds. For viral video replication, only the main video is counted.
+   * 
+   * @example
+   * 5.23
+   */
+  inputVideoDuration?: number;
+  /**
+   * @remarks
+   * The total duration of the actually generated videos, in seconds.
+   * 
+   * @example
+   * 5.52
+   */
+  outputVideoDuration?: number;
+  /**
+   * @remarks
+   * The aspect ratio of the output video.
+   * 
+   * @example
+   * 16:9
+   */
+  ratio?: string;
+  /**
+   * @remarks
+   * The output resolution tier. For example, 720 indicates 720p.
+   * 
+   * @example
+   * 720
+   */
+  sr?: number;
+  /**
+   * @remarks
+   * The number of generated videos.
+   * 
+   * @example
+   * 1
+   */
+  videoCount?: number;
+  static names(): { [key: string]: string } {
+    return {
+      duration: 'duration',
+      inputVideoDuration: 'inputVideoDuration',
+      outputVideoDuration: 'outputVideoDuration',
+      ratio: 'ratio',
+      sr: 'sr',
+      videoCount: 'videoCount',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      duration: 'number',
+      inputVideoDuration: 'number',
+      outputVideoDuration: 'number',
+      ratio: 'string',
+      sr: 'number',
+      videoCount: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetGenerationTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
@@ -114,6 +194,11 @@ export class GetGenerationTaskResponseBodyData extends $dara.Model {
    * VIDEO_GENERATION
    */
   taskType?: string;
+  /**
+   * @remarks
+   * The usage information returned after a video is generated or a viral video is successfully replicated. Durations are rounded to two decimal places, and fields that cannot be retrieved are omitted.
+   */
+  usage?: GetGenerationTaskResponseBodyDataUsage;
   static names(): { [key: string]: string } {
     return {
       code: 'code',
@@ -124,6 +209,7 @@ export class GetGenerationTaskResponseBodyData extends $dara.Model {
       taskId: 'taskId',
       taskStatus: 'taskStatus',
       taskType: 'taskType',
+      usage: 'usage',
     };
   }
 
@@ -137,12 +223,16 @@ export class GetGenerationTaskResponseBodyData extends $dara.Model {
       taskId: 'string',
       taskStatus: 'string',
       taskType: 'string',
+      usage: GetGenerationTaskResponseBodyDataUsage,
     };
   }
 
   validate() {
     if(Array.isArray(this.results)) {
       $dara.Model.validateArray(this.results);
+    }
+    if(this.usage && typeof (this.usage as any).validate === 'function') {
+      (this.usage as any).validate();
     }
     super.validate();
   }

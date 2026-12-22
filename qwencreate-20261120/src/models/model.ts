@@ -11,6 +11,7 @@ export { CreateViralReplicaTaskRequestInput } from './CreateViralReplicaTaskRequ
 export { CreateViralReplicaTaskRequestParameters } from './CreateViralReplicaTaskRequest';
 export { CreateViralReplicaTaskResponseBodyData } from './CreateViralReplicaTaskResponseBody';
 export { GetGenerationTaskResponseBodyDataResults } from './GetGenerationTaskResponseBody';
+export { GetGenerationTaskResponseBodyDataUsage } from './GetGenerationTaskResponseBody';
 export { GetGenerationTaskResponseBodyData } from './GetGenerationTaskResponseBody';
 export { ActivateQwenCreateApiRequest } from './ActivateQwenCreateApiRequest';
 export { ActivateQwenCreateApiResponseBody } from './ActivateQwenCreateApiResponseBody';

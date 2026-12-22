@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateVideoTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The error code when the task execution fails, which is used to locate the cause of the task failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.
+   * The error code when the task execution fails, which is used to locate the cause of the failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.
    * 
    * @example
    * InvalidParameter
@@ -37,7 +37,7 @@ export class CreateVideoTaskResponseBodyData extends $dara.Model {
   submitTime?: string;
   /**
    * @remarks
-   * The task ID. When you call GetGenerationTask, pass this value as taskId to query the task progress and generation results.
+   * The task ID. When calling GetGenerationTask, pass this value as taskId to query the task progress and generation results.
    * 
    * @example
    * tsk_8a7247f39b2c4d80a6e51c70fd93b142
@@ -116,7 +116,7 @@ export class CreateVideoTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.
+   * The request ID of the API call. Provide this value when troubleshooting call issues. To query the task progress, use data.taskId.
    * 
    * @example
    * demo-request-001
