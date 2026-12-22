@@ -35,9 +35,6 @@ export class DeleteDBNodesRequest extends $dara.Model {
    * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/185342.html) operation to query the details of all clusters under your account, including the node IDs.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * ["pi-************"]
    */
   DBNodeId?: string[];
   /**

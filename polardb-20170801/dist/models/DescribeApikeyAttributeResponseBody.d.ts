@@ -10,7 +10,31 @@ export declare class DescribeApikeyAttributeResponseBodyItemsConsumer extends $d
     apiKey?: string;
     /**
      * @remarks
-     * The user group ID.
+     * The total quota of the current API key, in points. This parameter is not returned if the API key does not have an independent quota or the quota cannot be queried.
+     *
+     * @example
+     * 12345
+     */
+    budgetLimit?: number;
+    /**
+     * @remarks
+     * The remaining quota of the current API key, in points. The remaining quota is calculated by subtracting the used quota from the total quota, with a minimum value of 0. This parameter is not returned if any quota is unknown.
+     *
+     * @example
+     * 12074
+     */
+    budgetRemaining?: number;
+    /**
+     * @remarks
+     * The used quota of the current API key, in points. Quota control takes effect asynchronously, so the used quota may exceed the total quota. This parameter is not returned if the quota cannot be queried.
+     *
+     * @example
+     * 271
+     */
+    budgetUsed?: number;
+    /**
+     * @remarks
+     * The ID of the consumer group.
      *
      * @example
      * cg-bq6rcdjp02vt
@@ -26,7 +50,7 @@ export declare class DescribeApikeyAttributeResponseBodyItemsConsumer extends $d
     consumerId?: string;
     /**
      * @remarks
-     * The consumer tag.
+     * The tag of the consumer.
      *
      * @example
      * test
@@ -34,12 +58,20 @@ export declare class DescribeApikeyAttributeResponseBodyItemsConsumer extends $d
     consumerTag?: string;
     /**
      * @remarks
-     * The creation time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).
+     * The time when the consumer was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
      *
      * @example
      * 2021-07-18T07:32:30Z
      */
     createTime?: string;
+    /**
+     * @remarks
+     * The expiration time of the prepaid API key. The time follows the ISO 8601 standard and includes the time zone. This parameter is not returned if the expiration time is not set or cannot be queried.
+     *
+     * @example
+     * 2026-12-21T09:42:13Z
+     */
+    expireTime?: string;
     /**
      * @remarks
      * The gateway instance ID.
@@ -50,7 +82,7 @@ export declare class DescribeApikeyAttributeResponseBodyItemsConsumer extends $d
     gwClusterId?: string;
     /**
      * @remarks
-     * The last modification time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).
+     * The time when the consumer was last updated. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
      *
      * @example
      * 2026-04-10T01:48:25Z
@@ -58,7 +90,7 @@ export declare class DescribeApikeyAttributeResponseBodyItemsConsumer extends $d
     modifyTime?: string;
     /**
      * @remarks
-     * The consumer name.
+     * The name of the consumer.
      *
      * @example
      * test
@@ -66,7 +98,7 @@ export declare class DescribeApikeyAttributeResponseBodyItemsConsumer extends $d
     name?: string;
     /**
      * @remarks
-     * The consumer status.
+     * The status of the consumer.
      *
      * @example
      * Enabled
@@ -94,7 +126,7 @@ export declare class DescribeApikeyAttributeResponseBodyItemsUsageStatistics ext
     dimensionRefId?: string;
     /**
      * @remarks
-     * The statistical dimension. Typically, the value is Consumer.
+     * The statistical dimension, which is typically Consumer.
      *
      * @example
      * Consumer
@@ -110,7 +142,7 @@ export declare class DescribeApikeyAttributeResponseBodyItemsUsageStatistics ext
     gwClusterId?: string;
     /**
      * @remarks
-     * The number of cached tokens for the current month.
+     * The number of cached tokens in the current month.
      *
      * @example
      * 10
@@ -118,7 +150,7 @@ export declare class DescribeApikeyAttributeResponseBodyItemsUsageStatistics ext
     monthlyCacheToken?: string;
     /**
      * @remarks
-     * The number of consumed points for the current month.
+     * The number of consumed points in the current month.
      *
      * @example
      * 10
@@ -126,7 +158,7 @@ export declare class DescribeApikeyAttributeResponseBodyItemsUsageStatistics ext
     monthlyCostPoints?: string;
     /**
      * @remarks
-     * The number of input tokens for the current month.
+     * The number of input tokens in the current month.
      *
      * @example
      * 10
@@ -134,7 +166,7 @@ export declare class DescribeApikeyAttributeResponseBodyItemsUsageStatistics ext
     monthlyInputToken?: string;
     /**
      * @remarks
-     * The number of output tokens for the current month.
+     * The number of output tokens in the current month.
      *
      * @example
      * 10
@@ -142,7 +174,7 @@ export declare class DescribeApikeyAttributeResponseBodyItemsUsageStatistics ext
     monthlyOutputToken?: string;
     /**
      * @remarks
-     * The number of tokens for the current month.
+     * The number of tokens in the current month.
      *
      * @example
      * 10
@@ -203,11 +235,17 @@ export declare class DescribeApikeyAttributeResponseBodyItems extends $dara.Mode
     /**
      * @remarks
      * The consumer information.
+     *
+     * @example
+     * {"consumerId":"c-2ze3x6i1d7g5rto28","gwClusterId":"pg-example","name":"campaign-user-1","consumerGroupId":"cg-example","consumerTag":"campaign-user-1","apiKey":"sk-****","status":"Active","gmtCreated":"2026-12-15 10:00:00","gmtModified":"2026-12-15 10:00:00","expireTime":"2026-12-21T09:42:13Z","budgetLimit":12345,"budgetUsed":271,"budgetRemaining":12074}
      */
     consumer?: DescribeApikeyAttributeResponseBodyItemsConsumer;
     /**
      * @remarks
-     * The usage statistics records for the consumer.
+     * The usage statistics records of the consumer.
+     *
+     * @example
+     * [{"gwClusterId":"pg-example","dimensionType":"Consumer","dimensionRefId":"c-2ze3x6i1d7g5rto28","totalInputToken":"1200","totalOutputToken":"300","totalCacheToken":"0","totalCostPoints":"271","monthlyInputToken":"1200","monthlyOutputToken":"300","monthlyCacheToken":"0","monthlyCostPoints":"271","totalToken":"1500","monthlyToken":"1500"}]
      */
     usageStatistics?: DescribeApikeyAttributeResponseBodyItemsUsageStatistics[];
     static names(): {
@@ -225,6 +263,9 @@ export declare class DescribeApikeyAttributeResponseBody extends $dara.Model {
     /**
      * @remarks
      * The list of consumer objects.
+     *
+     * @example
+     * [{"consumer":{"consumerId":"c-2ze3x6i1d7g5rto28","gwClusterId":"pg-example","name":"campaign-user-1","consumerGroupId":"cg-example","consumerTag":"campaign-user-1","apiKey":"sk-****","status":"Active","gmtCreated":"2026-12-15 10:00:00","gmtModified":"2026-12-15 10:00:00","expireTime":"2026-12-21T09:42:13Z","budgetLimit":12345,"budgetUsed":271,"budgetRemaining":12074},"usageStatistics":[{"gwClusterId":"pg-example","dimensionType":"Consumer","dimensionRefId":"c-2ze3x6i1d7g5rto28","totalInputToken":"1200","totalOutputToken":"300","totalCacheToken":"0","totalCostPoints":"271","monthlyInputToken":"1200","monthlyOutputToken":"300","monthlyCacheToken":"0","monthlyCostPoints":"271","totalToken":"1500","monthlyToken":"1500"}]}]
      */
     items?: DescribeApikeyAttributeResponseBodyItems[];
     /**

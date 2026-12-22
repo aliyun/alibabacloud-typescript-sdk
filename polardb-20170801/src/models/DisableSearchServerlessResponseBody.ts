@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DisableSearchServerlessResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the request, which is used to locate the request. This is not a background task ID.
+   * The unique identifier of the request. It is used to locate the request and is not a background task ID.
    * 
    * @example
    * 5E71541A-6007-4DCC-A38A-F872C31FEB45

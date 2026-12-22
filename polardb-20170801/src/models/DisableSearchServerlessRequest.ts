@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DisableSearchServerlessRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the parent PolarDB primary cluster, which is used to locate the associated Search cluster. This is not the Search cluster ID. This operation affects only Search and does not affect DB Serverless.
+   * The ID of the parent PolarDB primary cluster. It is used to locate the associated Search cluster and is not the Search cluster ID. This operation only manages Search and does not affect DB Serverless.
    * 
    * This parameter is required.
    * 

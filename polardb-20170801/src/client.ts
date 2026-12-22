@@ -26033,9 +26033,9 @@ export default class Client extends OpenApi {
    * Disables the Serverless capability of the associated Search cluster.
    * 
    * @remarks
-   * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+   * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. DBClusterId does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
    * The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
-   * This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.
+   * This operation only disables Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter of DescribeSearchServerlessConf.
    * 
    * @param request - DisableSearchServerlessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26069,9 +26069,9 @@ export default class Client extends OpenApi {
    * Disables the Serverless capability of the associated Search cluster.
    * 
    * @remarks
-   * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+   * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. DBClusterId does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
    * The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
-   * This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.
+   * This operation only disables Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter of DescribeSearchServerlessConf.
    * 
    * @param request - DisableSearchServerlessRequest
    * @returns DisableSearchServerlessResponse
@@ -34603,11 +34603,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
-   * Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.
+   * Before you call this operation, you can determine the enabling status by checking the Switchs parameter returned by DescribeSearchServerlessConf. You cannot determine the status based only on the ScaleMin and ScaleMax parameters returned by the query.
    * - Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.
    * - Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.
-   * - When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
-   * The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+   * - When the feature is enabled, the sensitivity and CPU scale-up and scale-down thresholds specified in the current request are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+   * The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not mean shutdown. If the console requires synchronization of the advanced configurations between the database and Search, you must invoke the two sets of operations separately and specify the same values. This operation does not perform automatic synchronization for the database.
    * A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.
    * 
    * @param request - ModifySearchServerlessConfRequest
@@ -34663,11 +34663,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
-   * Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.
+   * Before you call this operation, you can determine the enabling status by checking the Switchs parameter returned by DescribeSearchServerlessConf. You cannot determine the status based only on the ScaleMin and ScaleMax parameters returned by the query.
    * - Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.
    * - Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.
-   * - When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
-   * The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+   * - When the feature is enabled, the sensitivity and CPU scale-up and scale-down thresholds specified in the current request are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+   * The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not mean shutdown. If the console requires synchronization of the advanced configurations between the database and Search, you must invoke the two sets of operations separately and specify the same values. This operation does not perform automatic synchronization for the database.
    * A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.
    * 
    * @param request - ModifySearchServerlessConfRequest

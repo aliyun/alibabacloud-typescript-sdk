@@ -170,17 +170,6 @@ export class DescribeDBClusterAccessWhitelistResponseBodyProjectItems extends $d
 export class DescribeDBClusterAccessWhitelistResponseBody extends $dara.Model {
   DBClusterSecurityGroups?: DescribeDBClusterAccessWhitelistResponseBodyDBClusterSecurityGroups;
   items?: DescribeDBClusterAccessWhitelistResponseBodyItems;
-  /**
-   * @example
-   * [
-   *     {
-   *       "ProjectId": "proj-xxxxxxxxxxxxxxxxxxxxxxxxxx",
-   *       "SecurityIps": "192.168.1.1,192.168.2.0/24",
-   *       "DefaultOpen": false,
-   *       "Revision": 3
-   *     }
-   *   ]
-   */
   projectItems?: DescribeDBClusterAccessWhitelistResponseBodyProjectItems;
   /**
    * @remarks

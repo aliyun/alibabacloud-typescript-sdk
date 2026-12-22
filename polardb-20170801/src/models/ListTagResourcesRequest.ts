@@ -72,9 +72,6 @@ export class ListTagResourcesRequest extends $dara.Model {
    * 
    * > * You must specify at least one of the ResourceId.N and Tag.N.Key parameters.
    * > * If you specify the ResourceId.N parameter, you can add up to 50 cluster IDs at a time.
-   * 
-   * @example
-   * ["pc-***************"]
    */
   resourceId?: string[];
   resourceOwnerAccount?: string;

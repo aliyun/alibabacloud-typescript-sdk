@@ -34,9 +34,6 @@ export class UntagResourcesRequest extends $dara.Model {
    * The ID of the cluster.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * ["pc-***************"]
    */
   resourceId?: string[];
   resourceOwnerAccount?: string;
@@ -54,9 +51,6 @@ export class UntagResourcesRequest extends $dara.Model {
   /**
    * @remarks
    * The tag key.
-   * 
-   * @example
-   * ["type"]
    */
   tagKey?: string[];
   static names(): { [key: string]: string } {

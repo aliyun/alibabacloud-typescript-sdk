@@ -49,9 +49,6 @@ export declare class TagResourcesRequest extends $dara.Model {
      * The ID of the target cluster.
      *
      * This parameter is required.
-     *
-     * @example
-     * ["pc-***************"]
      */
     resourceId?: string[];
     resourceOwnerAccount?: string;

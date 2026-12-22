@@ -30,10 +30,14 @@ class DescribeApikeyAttributeResponseBodyItemsConsumer extends $dara.Model {
     static names() {
         return {
             apiKey: 'ApiKey',
+            budgetLimit: 'BudgetLimit',
+            budgetRemaining: 'BudgetRemaining',
+            budgetUsed: 'BudgetUsed',
             consumerGroupId: 'ConsumerGroupId',
             consumerId: 'ConsumerId',
             consumerTag: 'ConsumerTag',
             createTime: 'CreateTime',
+            expireTime: 'ExpireTime',
             gwClusterId: 'GwClusterId',
             modifyTime: 'ModifyTime',
             name: 'Name',
@@ -43,10 +47,14 @@ class DescribeApikeyAttributeResponseBodyItemsConsumer extends $dara.Model {
     static types() {
         return {
             apiKey: 'string',
+            budgetLimit: 'number',
+            budgetRemaining: 'number',
+            budgetUsed: 'number',
             consumerGroupId: 'string',
             consumerId: 'string',
             consumerTag: 'string',
             createTime: 'string',
+            expireTime: 'string',
             gwClusterId: 'string',
             modifyTime: 'string',
             name: 'string',
