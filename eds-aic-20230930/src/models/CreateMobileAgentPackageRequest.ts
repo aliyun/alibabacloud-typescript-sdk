@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMobileAgentPackageRequestDisplayConfig extends $dara.Model {
   /**
    * @remarks
-   * The display density. Unit: DPI. Valid values: 120 to 600. The value must be an integer. This parameter is supported only for the matrix (CPS) form. If this parameter is specified for the instance group (VM) form, InvalidDpi is returned and no order is generated. For the VM form, the display density is derived from the resolution.
+   * The display density, in dpi. Valid values: 120 to 600 (inclusive). The value must be an integer. This parameter is supported only for the matrix (CPS) form. If this parameter is specified for the instance group (VM) form, InvalidDpi is returned and no order is generated. The display density for the VM form is derived from the resolution.
    * 
    * @example
    * 480
@@ -13,7 +13,7 @@ export class CreateMobileAgentPackageRequestDisplayConfig extends $dara.Model {
   dpi?: number;
   /**
    * @remarks
-   * The resolution height. Unit: pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionWidth. The width and height are validated separately. There is no limit on the aspect ratio or the size relationship between width and height.
+   * The resolution height, in pixels. The value must be an even number. The valid value range varies based on the fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionWidth. The width and height are validated separately, and there are no restrictions on the aspect ratio or the size relationship between the width and height.
    * 
    * @example
    * 1920
@@ -21,7 +21,7 @@ export class CreateMobileAgentPackageRequestDisplayConfig extends $dara.Model {
   resolutionHeight?: number;
   /**
    * @remarks
-   * The resolution width. Unit: pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionHeight. If only one of them is specified, InvalidDisplayConfig is returned. If the value exceeds the valid range for the corresponding form, InvalidDisplayConfig is returned and no order is generated.
+   * The resolution width, in pixels. The value must be an even number. The valid value range varies based on the fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionHeight. If only one of them is specified, InvalidDisplayConfig is returned. If the value exceeds the valid range for the corresponding form, InvalidDisplayConfig is also returned and no order is generated.
    * 
    * @example
    * 1080
@@ -95,7 +95,7 @@ export class CreateMobileAgentPackageRequestTag extends $dara.Model {
 export class CreateMobileAgentPackageRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of packages.
+   * The number of resource plans.
    * 
    * @example
    * 1
@@ -106,9 +106,9 @@ export class CreateMobileAgentPackageRequest extends $dara.Model {
    * Specifies whether to enable automatic payment. Valid values:
    * 
    * - **true**: Automatic payment is enabled. Make sure that your account balance is sufficient.
-   * - **false** (default): Only an order is generated and no payment is deducted.
+   * - **false** (default): An order is generated but no payment is deducted.
    * 
-   * > If your payment method has an insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.
+   * > If the balance of your payment method is insufficient, you can set this parameter to false. In this case, an unpaid order is generated. You can log on to the WUYING Cloud Phone console to complete the payment.
    * >
    * 
    * @example
@@ -119,8 +119,8 @@ export class CreateMobileAgentPackageRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable auto-renewal for the instance. Valid values:
    * 
-   * - **true**: Yes.
-   * - **false** (default): No.
+   * * **true**: Yes.
+   * * **false** (default): No.
    * 
    * @example
    * false
@@ -143,6 +143,9 @@ export class CreateMobileAgentPackageRequest extends $dara.Model {
    */
   bizRegionId?: string;
   /**
+   * @remarks
+   * The channel cookie, which is passed through to the sales system when an order is placed.
+   * 
    * @example
    * JYL02g1WNiOzMFtNd0wapOUP6zbrMSJxjY1qmGvwNI4Z****5M6ApO6PeZBRMsj1JY1QMgv4ni4zmFTndmW6pO%3E%3R
    */
@@ -157,7 +160,7 @@ export class CreateMobileAgentPackageRequest extends $dara.Model {
   cloudPhoneType?: string;
   /**
    * @remarks
-   * The credit quota.
+   * The credit amount.
    * 
    * @example
    * 10000.0
@@ -173,7 +176,7 @@ export class CreateMobileAgentPackageRequest extends $dara.Model {
   creditConfig?: string;
   /**
    * @remarks
-   * The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned. For the VM form, the display density is derived from the resolution.
+   * The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned because the display density for this form is derived from the resolution.
    */
   displayConfig?: CreateMobileAgentPackageRequestDisplayConfig;
   /**
@@ -194,12 +197,19 @@ export class CreateMobileAgentPackageRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The specification of the package.
+   * The specification of the resource plan.
    * 
    * @example
    * advanced
    */
   mobileAgentPackageSpec?: string;
+  /**
+   * @remarks
+   * **[Deprecated]** This parameter is deprecated. You do not need to specify this parameter.
+   * 
+   * @example
+   * 2
+   */
   packageSpecId?: number;
   /**
    * @remarks
@@ -211,7 +221,7 @@ export class CreateMobileAgentPackageRequest extends $dara.Model {
   paidCallbackUrl?: string;
   /**
    * @remarks
-   * The subscription duration of the resource. The unit is specified by PeriodUnit.
+   * The subscription period of the resource. The unit is specified by PeriodUnit.
    * 
    * @example
    * 1
@@ -219,7 +229,7 @@ export class CreateMobileAgentPackageRequest extends $dara.Model {
   period?: number;
   /**
    * @remarks
-   * The unit of the subscription duration of the resource. Valid values:
+   * The unit of the subscription period of the resource. Valid values:
    * - **Month**: Month.
    * - **Year**: Year.
    * 
@@ -237,7 +247,7 @@ export class CreateMobileAgentPackageRequest extends $dara.Model {
   promotionId?: string;
   /**
    * @remarks
-   * The tag.
+   * The tags.
    */
   tag?: CreateMobileAgentPackageRequestTag[];
   /**

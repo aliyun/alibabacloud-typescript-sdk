@@ -122,7 +122,7 @@ export class CreateAndroidInstanceGroupShrinkRequest extends $dara.Model {
    * > This parameter is not available to the public.
    * 
    * @example
-   * null
+   * false
    */
   enableIpv6?: boolean;
   /**
@@ -147,15 +147,15 @@ export class CreateAndroidInstanceGroupShrinkRequest extends $dara.Model {
    * @remarks
    * The name of the instance group.
    * 
-   * > The name can be up to 30 characters in length. It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`. It can contain only Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
+   * > The name can be up to 30 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain only Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
    * 
    * @example
-   * Cloud Phone A
+   * CloudPhoneA
    */
   instanceGroupName?: string;
   /**
    * @remarks
-   * The specifications of the instance group. You can call the [DescribeSpec](~~DescribeSpec~~) operation to query the available specifications for cloud phones.
+   * The instance group specifications. You can call the [DescribeSpec](~~DescribeSpec~~) operation to query the specifications available for cloud phones.
    * 
    * This parameter is required.
    * 
@@ -165,7 +165,7 @@ export class CreateAndroidInstanceGroupShrinkRequest extends $dara.Model {
   instanceGroupSpec?: string;
   /**
    * @remarks
-   * The instance version. A value of basic indicates a Wuying cloud phone instance, and a value of EnterpriseAi indicates a JVS Mobile instance.
+   * The instance version. A value of basic indicates a Wuying Cloud Phone instance, and a value of EnterpriseAi indicates a JVS Mobile instance.
    * 
    * @example
    * EnterpriseAi
@@ -176,12 +176,12 @@ export class CreateAndroidInstanceGroupShrinkRequest extends $dara.Model {
    * > This parameter is not available to the public.
    * 
    * @example
-   * null
+   * 20
    */
   ipv6Bandwidth?: number;
   /**
    * @remarks
-   * The key pair ID. When creating an instance group, if you specify a valid key pair ID, the key pair is bound to all successfully created instances, and you do not need to call the binding API operation again.
+   * The key pair ID. When you create an instance group, if you specify a valid key pair ID, the key pair is bound to all successfully created instances. You do not need to call the binding operation again.
    * 
    * > Binding key pairs during scale-out is not supported.
    * 
@@ -214,9 +214,9 @@ export class CreateAndroidInstanceGroupShrinkRequest extends $dara.Model {
    * @remarks
    * The network ID.
    * 
-   * - To create a shared network instance: The network ID is optional. Enter the network ID of the **Shared Network** type on the [Cloud Phone Console > Network](https://wya.wuying.aliyun.com/network) page. If no shared network is available in the console, you can leave this parameter empty, and automatic creation of a shared network is triggered when the instance group is created.
+   * - To create a shared network instance: The network ID is optional. Enter the network ID of the **Shared Network** type on the [Cloud Phone Console > Network](https://wya.wuying.aliyun.com/network) page. If no shared network is available in the console, you can leave this parameter empty, and automatic creation of a shared network is performed when the instance group is created.
    * 
-   * - To create a VPC network instance: The network ID is required. Enter the network ID of the **VPC Network** type on the [Cloud Phone Console > Network](https://wya.wuying.aliyun.com/network) page. If no VPC network is available in the console, you must create a network first.
+   * - To create a VPC network instance: The network ID is required. Enter the network ID of the **VPC Network** type on the [Cloud Phone Console > Network](https://wya.wuying.aliyun.com/network) page. If no VPC network is available in the console, you must create one first.
    * 
    * @example
    * cn-hangzhou+dir-745976****
@@ -232,7 +232,7 @@ export class CreateAndroidInstanceGroupShrinkRequest extends $dara.Model {
   paidCallBackUrl?: string;
   /**
    * @remarks
-   * The subscription duration of the resource. The unit is specified by PeriodUnit.
+   * The subscription period of the resource. The unit is specified by PeriodUnit.
    * 
    * @example
    * 1
@@ -240,7 +240,7 @@ export class CreateAndroidInstanceGroupShrinkRequest extends $dara.Model {
   period?: number;
   /**
    * @remarks
-   * The unit of the subscription duration.
+   * The unit of the subscription period.
    * 
    * @example
    * Month
@@ -256,7 +256,7 @@ export class CreateAndroidInstanceGroupShrinkRequest extends $dara.Model {
   policyGroupId?: string;
   /**
    * @remarks
-   * The promotion activity ID.
+   * The promotion ID.
    * 
    * @example
    * 50003308011****
@@ -272,7 +272,7 @@ export class CreateAndroidInstanceGroupShrinkRequest extends $dara.Model {
   saleMode?: string;
   /**
    * @remarks
-   * The streaming mode of the instances in the instance group. If this parameter is not specified, the default mode is preemptive mode.
+   * The streaming mode of the instances in the instance group. If this parameter is not specified, the preemptive mode is used by default.
    * 
    * @example
    * 1

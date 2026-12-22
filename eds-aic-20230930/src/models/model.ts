@@ -41,6 +41,7 @@ export { CreateSystemPropertyTemplateRequestSystemPropertyInfo } from './CreateS
 export { DeleteImagesResponseBodyData } from './DeleteImagesResponseBody';
 export { DeleteScheduledTaskResponseBodyTasks } from './DeleteScheduledTaskResponseBody';
 export { DescribeAgentTaskResponseBodyTasksArtifacts } from './DescribeAgentTaskResponseBody';
+export { DescribeAgentTaskResponseBodyTasksInputFiles } from './DescribeAgentTaskResponseBody';
 export { DescribeAgentTaskResponseBodyTasks } from './DescribeAgentTaskResponseBody';
 export { DescribeAndroidInstanceGroupsRequestTags } from './DescribeAndroidInstanceGroupsRequest';
 export { DescribeAndroidInstanceGroupsResponseBodyInstanceGroupModelBindQosRulesInstanceQosRule } from './DescribeAndroidInstanceGroupsResponseBody';
@@ -186,6 +187,8 @@ export { ResetAndroidInstancesInGroupResponseBodyTasksChildTasks } from './Reset
 export { ResetAndroidInstancesInGroupResponseBodyTasks } from './ResetAndroidInstancesInGroupResponseBody';
 export { ResumeAgentTaskRequestClarificationAnswers } from './ResumeAgentTaskRequest';
 export { ResumeAgentTaskResponseBodyTasks } from './ResumeAgentTaskResponseBody';
+export { RunAgentTaskRequestRunConfigArtifact } from './RunAgentTaskRequest';
+export { RunAgentTaskRequestRunConfigInputFiles } from './RunAgentTaskRequest';
 export { RunAgentTaskRequestRunConfig } from './RunAgentTaskRequest';
 export { RunAgentTaskRequestTargets } from './RunAgentTaskRequest';
 export { RunAgentTaskShrinkRequestTargets } from './RunAgentTaskShrinkRequest';

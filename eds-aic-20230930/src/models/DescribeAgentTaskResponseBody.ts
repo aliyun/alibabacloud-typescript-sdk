@@ -13,7 +13,7 @@ export class DescribeAgentTaskResponseBodyTasksArtifacts extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The presigned OSS download URL.
+   * The OSS presigned download URL.
    * 
    * @example
    * https://bucket.oss-cn-hangzhou.aliyuncs.com/...
@@ -37,19 +37,37 @@ export class DescribeAgentTaskResponseBodyTasksArtifacts extends $dara.Model {
   size?: number;
   /**
    * @remarks
+   * The destination type of the artifact. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT. This field helps the frontend distinguish downloadable OSS artifacts from local or ossfs artifacts that only return device paths. Supported only in version 2612W1.
+   * 
+   * @example
+   * CLOUD_PHONE_LOCAL
+   */
+  storageType?: string;
+  /**
+   * @remarks
    * The time when the artifact was uploaded, in ISO 8601 format.
    * 
    * @example
    * 2026-08-05T10:00:00+08:00
    */
   updatedTime?: string;
+  /**
+   * @remarks
+   * The actual address of the artifact. For OSS destinations, it returns the full OSS URI (oss://bucket/key). For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute file path on the device and does not return DownloadUrl. Supported only in version 2612W1.
+   * 
+   * @example
+   * oss://demo-bucket/tasks/task-1/output.pptx
+   */
+  uri?: string;
   static names(): { [key: string]: string } {
     return {
       contentType: 'ContentType',
       downloadUrl: 'DownloadUrl',
       name: 'Name',
       size: 'Size',
+      storageType: 'StorageType',
       updatedTime: 'UpdatedTime',
+      uri: 'Uri',
     };
   }
 
@@ -59,7 +77,99 @@ export class DescribeAgentTaskResponseBodyTasksArtifacts extends $dara.Model {
       downloadUrl: 'string',
       name: 'string',
       size: 'number',
+      storageType: 'string',
       updatedTime: 'string',
+      uri: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeAgentTaskResponseBodyTasksInputFiles extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the OSS bucket. This field is not returned for device attachments.
+   * 
+   * @example
+   * aic-task-input-hangzhou
+   */
+  bucket?: string;
+  /**
+   * @remarks
+   * The freshly signed OSS GET download URL with an expiration time, issued by the control plane. This field is not returned for device attachments or when the signing process fails.
+   * 
+   * @example
+   * https://aic-task-input-hangzhou.oss-cn-hangzhou.aliyuncs.com/...?x-oss-signature=...
+   */
+  downloadUrl?: string;
+  /**
+   * @remarks
+   * The display name of the attachment. It is provided by the frontend or derived by the control plane from the last segment of the address.
+   * 
+   * @example
+   * test-photo.png
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The key of the OSS object (the pure key after URL decoding). This field is not returned for device attachments.
+   * 
+   * @example
+   * 1234567890123456/task-input/req-abc/photo.png
+   */
+  objectKey?: string;
+  /**
+   * @remarks
+   * The source type of the attachment. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT.
+   * 
+   * @example
+   * OSS
+   */
+  sourceType?: string;
+  /**
+   * @remarks
+   * The ownership type of the attachment. Valid values: platform (attachments uploaded and managed by the platform, where DownloadUrl is issued by the system) and user (attachments provided by the caller, echoed as-is without DownloadUrl).
+   * 
+   * @example
+   * platform
+   */
+  type?: string;
+  /**
+   * @remarks
+   * The address of the attachment. For OSS destinations, it returns oss://bucket/objectKey. For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute path on the device.
+   * 
+   * @example
+   * oss://aic-task-input-hangzhou/1234567890123456/task-input/req-abc/photo.png
+   */
+  uri?: string;
+  static names(): { [key: string]: string } {
+    return {
+      bucket: 'Bucket',
+      downloadUrl: 'DownloadUrl',
+      name: 'Name',
+      objectKey: 'ObjectKey',
+      sourceType: 'SourceType',
+      type: 'Type',
+      uri: 'Uri',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      bucket: 'string',
+      downloadUrl: 'string',
+      name: 'string',
+      objectKey: 'string',
+      sourceType: 'string',
+      type: 'string',
+      uri: 'string',
     };
   }
 
@@ -126,6 +236,19 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
    * PROMPT_AUTO
    */
   digestSource?: string;
+  /**
+   * @remarks
+   * The reason for the task failure. This field is empty if the task succeeds. It exposes task_info.failed_reason to display failure details to users. Supported only in version 2612W1.
+   * 
+   * @example
+   * Command execution failed
+   */
+  failedReason?: string;
+  /**
+   * @remarks
+   * The list of task attachments. This list persists after a page refresh. The control plane stores stable references and returns freshly signed download URLs with the attachment role when this field is returned. This field is an empty array if no attachments exist. Supported only in version 2612W1.
+   */
+  inputFiles?: DescribeAgentTaskResponseBodyTasksInputFiles[];
   /**
    * @remarks
    * The ID of the mobile node.
@@ -205,6 +328,8 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
       artifacts: 'Artifacts',
       currentStatus: 'CurrentStatus',
       digestSource: 'DigestSource',
+      failedReason: 'FailedReason',
+      inputFiles: 'InputFiles',
       instanceId: 'InstanceId',
       reason: 'Reason',
       runningAt: 'RunningAt',
@@ -224,6 +349,8 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
       artifacts: { 'type': 'array', 'itemType': DescribeAgentTaskResponseBodyTasksArtifacts },
       currentStatus: 'string',
       digestSource: 'string',
+      failedReason: 'string',
+      inputFiles: { 'type': 'array', 'itemType': DescribeAgentTaskResponseBodyTasksInputFiles },
       instanceId: 'string',
       reason: 'string',
       runningAt: 'string',
@@ -239,6 +366,9 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
   validate() {
     if(Array.isArray(this.artifacts)) {
       $dara.Model.validateArray(this.artifacts);
+    }
+    if(Array.isArray(this.inputFiles)) {
+      $dara.Model.validateArray(this.inputFiles);
     }
     super.validate();
   }

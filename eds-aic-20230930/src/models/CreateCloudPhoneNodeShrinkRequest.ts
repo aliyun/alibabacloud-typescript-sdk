@@ -87,7 +87,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   bizRegionId?: string;
   /**
    * @remarks
-   * The channel cookie that is passed through to the sales system when an order is placed.
+   * The channel cookie, which is passed through to the sales system when an order is placed.
    * 
    * @example
    * channel-cookie-node
@@ -95,7 +95,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   channelCookie?: string;
   /**
    * @remarks
-   * The billing method. Only the subscription billing method is supported.
+   * The billing method. Only subscription is supported.
    * 
    * @example
    * PrePaid
@@ -133,7 +133,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The instance type.
-   * > To purchase additional specifications, [contact pre-sales support](https://smartservice.console.aliyun.com/service/pre-sales-chat?spm=5176.6d6ecb63.0.0.729adda2VqVQx7).
+   * > To purchase more instance types, you can [contact pre-sales support](https://smartservice.console.aliyun.com/service/pre-sales-chat?spm=5176.6d6ecb63.0.0.729adda2VqVQx7).
    * 
    * @example
    * ac.max
@@ -141,12 +141,12 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * Specifies whether to use a single image disk. Default value: false. A value of false indicates that the system disk and the shared internal storage image disk are used.
+   * Specifies whether to use a single image disk. Default value: false. If set to false, the system disk and the shared device storage image disk are used.
    */
   isSingleImgDisk?: boolean;
   /**
    * @remarks
-   * The ID of the office network.
+   * The office network ID.
    * 
    * @example
    * cn-hangzhou+dir-5mwr9azebliva****
@@ -154,7 +154,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   networkId?: string;
   /**
    * @remarks
-   * The network mapping information for the instance.
+   * The network mapping information of the instance.
    */
   networkInfoShrink?: string;
   /**
@@ -175,7 +175,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The redirect URL of the payment success page.
+   * The redirect URL for the payment success page.
    * 
    * @example
    * wya.wuying.aliyun.com/instanceGroup
@@ -183,10 +183,10 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   paidCallBackUrl?: string;
   /**
    * @remarks
-   * The subscription period. The unit is specified by PeriodUnit.
+   * The subscription period. The unit is specified by `PeriodUnit`.
    * 
-   * - If PeriodUnit is set to **year**, the only valid value is 1.
-   * - If PeriodUnit is set to **month**, valid values are 1, 2, 3, and 6.
+   * - If `PeriodUnit` is set to **year**, the only valid value is 1.
+   * - If `PeriodUnit` is set to **month**, valid values are 1, 2, 3, and 6.
    * 
    * @example
    * 1
@@ -210,7 +210,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   phoneCount?: number;
   /**
    * @remarks
-   * The size of the independent internal storage. Unit: GiB.
+   * The size of the independent device storage. Unit: GiB.
    * 
    * @example
    * 10
@@ -226,7 +226,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   promotionId?: string;
   /**
    * @remarks
-   * The resolution height. Unit: pixels.
+   * The height of the resolution. Unit: pixels.
    * 
    * @example
    * 1280
@@ -234,7 +234,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   resolutionHeight?: number;
   /**
    * @remarks
-   * The resolution width. Unit: pixels.
+   * The width of the resolution. Unit: pixels.
    * 
    * @example
    * 720
@@ -242,9 +242,9 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   resolutionWidth?: number;
   /**
    * @remarks
-   * The size of the shared internal storage. Unit: GiB.
+   * The size of the shared device storage. Unit: GiB.
    * 
-   * > The minimum size of the shared internal storage must be greater than the number of instances in the matrix multiplied by 10 GiB.
+   * > The minimum size of the shared device storage must be greater than the number of instances in the matrix multiplied by 10 GiB.
    * 
    * @example
    * 200
@@ -252,7 +252,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   serverShareDataVolume?: number;
   /**
    * @remarks
-   * The specification of the cloud phone matrix.
+   * The specifications of the cloud phone matrix.
    * 
    * This parameter is required.
    * 
@@ -262,7 +262,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   serverType?: string;
   /**
    * @remarks
-   * The streaming mode for instances in the cloud phone matrix. If this parameter is not specified, the preemptive mode is used by default.
+   * The streaming mode of the instances under the cloud phone matrix. If this parameter is not specified, the default value is preemptive mode.
    * 
    * @example
    * 1
@@ -278,7 +278,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   swapSize?: number;
   /**
    * @remarks
-   * The resource tags.
+   * The tags of the resource.
    */
   tag?: CreateCloudPhoneNodeShrinkRequestTag[];
   /**
@@ -291,7 +291,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   upBandwidthLimit?: number;
   /**
    * @remarks
-   * Specifies whether to use a template during creation. To use a random template from the template list, set the value to Random. To use a specific template, specify the template ID.
+   * Specifies whether to use a template during creation. Set the value to `Random` to use a random template from the template list, or specify a template ID to use that specific template.
    * 
    * @example
    * Random
@@ -299,7 +299,7 @@ export class CreateCloudPhoneNodeShrinkRequest extends $dara.Model {
   useTemplate?: string;
   /**
    * @remarks
-   * The ID of the vSwitch.
+   * The vSwitch ID.
    * 
    * @example
    * vsw-2zeekryyc1q3sm72l****
