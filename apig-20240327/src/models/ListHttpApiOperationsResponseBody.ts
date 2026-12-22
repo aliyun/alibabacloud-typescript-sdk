@@ -74,7 +74,7 @@ export class ListHttpApiOperationsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The list of API operations, including pagination information and API operation entries.
+   * The API operation list data, which includes pagination information and API operation entries.
    */
   data?: ListHttpApiOperationsResponseBodyData;
   /**

@@ -6,7 +6,7 @@ import { AiPluginStatus } from "./AiPluginStatus";
 export class AiSecurityGuardConfigConsumerConfigBindings extends $dara.Model {
   /**
    * @remarks
-   * The match type for consumer names. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression match), and all (matches any consumer). Rules of the all type must be placed at the end of the binding list.
+   * The match type. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression), and all (global fallback). A maximum of one all rule is allowed, and it must be placed at the end.
    * 
    * @example
    * exact
@@ -14,12 +14,20 @@ export class AiSecurityGuardConfigConsumerConfigBindings extends $dara.Model {
   matchType?: string;
   /**
    * @remarks
-   * The match condition for the consumer name. If matchType is exact, enter the full consumer name. If matchType is prefix, enter the name prefix. If matchType is regexp, enter a regular expression. The value cannot be empty for these three types. If matchType is all, the value must be an empty string.
+   * The name. If the match type is exact, enter the full consumer name or group name. If the match type is prefix, enter the name prefix. If the match type is regexp, enter a regular expression. Group rules compare group names one by one. If the match type is all, enter an empty string.
    * 
    * @example
    * example-consumer
    */
   name?: string;
+  /**
+   * @remarks
+   * The matching subject. A value of consumer indicates a consumer, and consumer_group indicates a consumer group. If omitted, the match is based on the consumer. The all rule does not distinguish between matching subjects.
+   * 
+   * @example
+   * consumer_group
+   */
+  subjectType?: string;
   /**
    * @remarks
    * The ID of the bound security guardrail configuration. This parameter cannot be empty. You can query the ID by calling the ListAiSecurityGuardConfigs operation and use the returned templateId.
@@ -32,6 +40,7 @@ export class AiSecurityGuardConfigConsumerConfigBindings extends $dara.Model {
     return {
       matchType: 'matchType',
       name: 'name',
+      subjectType: 'subjectType',
       templateId: 'templateId',
     };
   }
@@ -40,6 +49,7 @@ export class AiSecurityGuardConfigConsumerConfigBindings extends $dara.Model {
     return {
       matchType: 'string',
       name: 'string',
+      subjectType: 'string',
       templateId: 'string',
     };
   }
@@ -386,7 +396,7 @@ export class AiSecurityGuardConfig extends $dara.Model {
   checkResponseImage?: boolean;
   /**
    * @remarks
-   * The bindings between consumers and security guardrail configurations. An empty array explicitly clears the pending configurations.
+   * Matches consumers or consumer groups in order. The first match determines the guardrail configuration. An empty array clears the pending configuration.
    * 
    * **if can be null:**
    * true

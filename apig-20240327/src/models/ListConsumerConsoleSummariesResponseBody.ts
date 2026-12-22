@@ -399,6 +399,14 @@ export class ListConsumerConsoleSummariesResponseBodyDataItems extends $dara.Mod
 export class ListConsumerConsoleSummariesResponseBodyData extends $dara.Model {
   /**
    * @remarks
+   * Indicates whether Agent Identity console import is enabled in the current region. Returns false if it is not enabled.
+   * 
+   * @example
+   * true
+   */
+  agentIdentityImportEnabled?: boolean;
+  /**
+   * @remarks
    * Specifies whether the query result is complete. A successful response returns a complete projection.
    */
   complete?: boolean;
@@ -438,6 +446,7 @@ export class ListConsumerConsoleSummariesResponseBodyData extends $dara.Model {
   totalCount?: number;
   static names(): { [key: string]: string } {
     return {
+      agentIdentityImportEnabled: 'agentIdentityImportEnabled',
       complete: 'complete',
       counts: 'counts',
       items: 'items',
@@ -449,6 +458,7 @@ export class ListConsumerConsoleSummariesResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      agentIdentityImportEnabled: 'boolean',
       complete: 'boolean',
       counts: ListConsumerConsoleSummariesResponseBodyDataCounts,
       items: { 'type': 'array', 'itemType': ListConsumerConsoleSummariesResponseBodyDataItems },

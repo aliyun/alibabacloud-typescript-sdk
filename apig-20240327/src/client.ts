@@ -10052,10 +10052,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of API operations.
+   * Retrieves the list of API operations.
    * 
    * @remarks
-   * Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+   * Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
    * 
    * @param request - ListHttpApiOperationsRequest
    * @param headers - map
@@ -10136,10 +10136,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of API operations.
+   * Retrieves the list of API operations.
    * 
    * @remarks
-   * Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+   * Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
    * 
    * @param request - ListHttpApiOperationsRequest
    * @returns ListHttpApiOperationsResponse
