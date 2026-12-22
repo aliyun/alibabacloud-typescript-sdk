@@ -6337,6 +6337,110 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the match status and condition details of automatic response rules within a specified time range.
+   * 
+   * @remarks
+   * You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+   * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
+   * 
+   * @param request - ListResponseRuleExecutionLogsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListResponseRuleExecutionLogsResponse
+   */
+  async listResponseRuleExecutionLogsWithOptions(request: $_model.ListResponseRuleExecutionLogsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListResponseRuleExecutionLogsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.endTime)) {
+      body["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.executionMode)) {
+      body["ExecutionMode"] = request.executionMode;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.matchResult)) {
+      body["MatchResult"] = request.matchResult;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      body["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.responseRuleId)) {
+      body["ResponseRuleId"] = request.responseRuleId;
+    }
+
+    if (!$dara.isNull(request.roleFor)) {
+      body["RoleFor"] = request.roleFor;
+    }
+
+    if (!$dara.isNull(request.roleType)) {
+      body["RoleType"] = request.roleType;
+    }
+
+    if (!$dara.isNull(request.sourceId)) {
+      body["SourceId"] = request.sourceId;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      body["StartTime"] = request.startTime;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListResponseRuleExecutionLogs",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListResponseRuleExecutionLogsResponse>(await this.callApi(params, req, runtime), new $_model.ListResponseRuleExecutionLogsResponse({}));
+  }
+
+  /**
+   * Queries the match status and condition details of automatic response rules within a specified time range.
+   * 
+   * @remarks
+   * You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+   * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
+   * 
+   * @param request - ListResponseRuleExecutionLogsRequest
+   * @returns ListResponseRuleExecutionLogsResponse
+   */
+  async listResponseRuleExecutionLogs(request: $_model.ListResponseRuleExecutionLogsRequest): Promise<$_model.ListResponseRuleExecutionLogsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listResponseRuleExecutionLogsWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the field list of automated response rules.
    * 
    * @remarks
@@ -9028,6 +9132,112 @@ export default class Client extends OpenApi {
   async validateNormalizationRule(request: $_model.ValidateNormalizationRuleRequest): Promise<$_model.ValidateNormalizationRuleResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.validateNormalizationRuleWithOptions(request, runtime);
+  }
+
+  /**
+   * Simulates an automatic response rule using samples to check whether each sample matches.
+   * 
+   * @remarks
+   * You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+   * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+   * 
+   * @param request - ValidateResponseRuleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ValidateResponseRuleResponse
+   */
+  async validateResponseRuleWithOptions(request: $_model.ValidateResponseRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ValidateResponseRuleResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.inputMode)) {
+      body["InputMode"] = request.inputMode;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.responseActionConfig)) {
+      body["ResponseActionConfig"] = request.responseActionConfig;
+    }
+
+    if (!$dara.isNull(request.responseActionType)) {
+      body["ResponseActionType"] = request.responseActionType;
+    }
+
+    if (!$dara.isNull(request.responseExecutionCondition)) {
+      body["ResponseExecutionCondition"] = request.responseExecutionCondition;
+    }
+
+    if (!$dara.isNull(request.responseExecutionMode)) {
+      body["ResponseExecutionMode"] = request.responseExecutionMode;
+    }
+
+    if (!$dara.isNull(request.responseRuleId)) {
+      body["ResponseRuleId"] = request.responseRuleId;
+    }
+
+    if (!$dara.isNull(request.responseTriggerType)) {
+      body["ResponseTriggerType"] = request.responseTriggerType;
+    }
+
+    if (!$dara.isNull(request.returnSamples)) {
+      body["ReturnSamples"] = request.returnSamples;
+    }
+
+    if (!$dara.isNull(request.roleFor)) {
+      body["RoleFor"] = request.roleFor;
+    }
+
+    if (!$dara.isNull(request.roleType)) {
+      body["RoleType"] = request.roleType;
+    }
+
+    if (!$dara.isNull(request.samplesJson)) {
+      body["SamplesJson"] = request.samplesJson;
+    }
+
+    if (!$dara.isNull(request.sourceIdsJson)) {
+      body["SourceIdsJson"] = request.sourceIdsJson;
+    }
+
+    if (!$dara.isNull(request.sourceType)) {
+      body["SourceType"] = request.sourceType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ValidateResponseRule",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ValidateResponseRuleResponse>(await this.callApi(params, req, runtime), new $_model.ValidateResponseRuleResponse({}));
+  }
+
+  /**
+   * Simulates an automatic response rule using samples to check whether each sample matches.
+   * 
+   * @remarks
+   * You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+   * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+   * 
+   * @param request - ValidateResponseRuleRequest
+   * @returns ValidateResponseRuleResponse
+   */
+  async validateResponseRule(request: $_model.ValidateResponseRuleRequest): Promise<$_model.ValidateResponseRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.validateResponseRuleWithOptions(request, runtime);
   }
 
 }
