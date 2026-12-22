@@ -8,7 +8,7 @@ export class SetAccountInfoRequest extends $dara.Model {
    * The nickname of the sub-account. For enterprise customers, this is the company name. For T2 partners, this is the partner name.
    * 
    * @example
-   * 我的账号
+   * My account
    */
   accountNickname?: string;
   /**
@@ -16,7 +16,7 @@ export class SetAccountInfoRequest extends $dara.Model {
    * The customer business manager. Maximum length: 50 characters.
    * 
    * @example
-   * 张三
+   * Zhang San
    */
   customerBd?: string;
   /**
@@ -24,7 +24,7 @@ export class SetAccountInfoRequest extends $dara.Model {
    * The description of the sub-account.
    * 
    * @example
-   * 测试的账号
+   * Test account
    */
   remark?: string;
   /**

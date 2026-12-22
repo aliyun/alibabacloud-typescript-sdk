@@ -24,7 +24,7 @@ export class EditZeroCreditShutdownResponseBody extends $dara.Model {
    * The prompt message.
    * 
    * @example
-   * 成功
+   * Success
    */
   message?: string;
   /**

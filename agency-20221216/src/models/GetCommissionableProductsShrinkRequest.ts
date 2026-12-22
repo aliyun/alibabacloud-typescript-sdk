@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCommissionableProductsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The commodity codes. Separate multiple codes with commas.
+   * The commodity codes. Separate multiple codes with commas (,).
    * 
    * @example
    * "oceanbase_obpre_public_intl,savingplan_common_public_intl"
@@ -13,7 +13,7 @@ export class GetCommissionableProductsShrinkRequest extends $dara.Model {
   commodityCodeList?: string;
   /**
    * @remarks
-   * The fiscal year. If this parameter is left empty, the current fiscal year is used by default.
+   * The fiscal year. If you do not specify this parameter, the current fiscal year is used.
    * 
    * @example
    * “FY26”
@@ -21,12 +21,12 @@ export class GetCommissionableProductsShrinkRequest extends $dara.Model {
   fiscalYear?: string;
   /**
    * @remarks
-   * The list of display statuses for commission-eligible commodities.
+   * The display statuses of commission-eligible commodities.
    */
   listShowStatusListShrink?: string;
   /**
    * @remarks
-   * The current page number. Pages start from 1.
+   * The page number. Pages start from 1.
    * 
    * @example
    * 1
@@ -42,7 +42,7 @@ export class GetCommissionableProductsShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The product codes. Separate multiple codes with commas.
+   * The product codes. Separate multiple codes with commas (,).
    * 
    * @example
    * "oceanbase"

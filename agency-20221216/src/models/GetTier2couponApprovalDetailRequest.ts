@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTier2CouponApprovalDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the application form.
+   * The ID of the application sheet.
    * 
    * @example
    * d54ca949-9b88-4514-add3-c6029c4027f4

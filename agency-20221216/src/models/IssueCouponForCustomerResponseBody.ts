@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class IssueCouponForCustomerResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the coupon template.
+   * The coupon template ID.
    * 
    * @example
    * 5075915
@@ -13,7 +13,7 @@ export class IssueCouponForCustomerResponseBodyData extends $dara.Model {
   couponTemplateId?: number;
   /**
    * @remarks
-   * The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The creation time. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-03-05 18:24:07
@@ -63,7 +63,7 @@ export class IssueCouponForCustomerResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error message.
+   * The message.
    * 
    * @example
    * 200
@@ -87,7 +87,7 @@ export class IssueCouponForCustomerResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The returned data.
+   * The returned result.
    */
   data?: IssueCouponForCustomerResponseBodyData;
   static names(): { [key: string]: string } {

@@ -5,8 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CustomerQuotaRecordListRequest extends $dara.Model {
   /**
    * @remarks
-   * The end date.
-   * Format: yyyy-MM-dd.
+   * The end date. Format: yyyy-MM-dd.
    * 
    * This parameter is required.
    * 
@@ -16,7 +15,7 @@ export class CustomerQuotaRecordListRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The UID of the customer.
+   * The ID of the end user.
    * 
    * This parameter is required.
    * 
@@ -39,8 +38,8 @@ export class CustomerQuotaRecordListRequest extends $dara.Model {
    * @remarks
    * The operation type. Valid values:
    * - all: All.
-   * - quota_create: Create.
-   * - quota_amount_adjust: Quota adjustment.
+   * - quota_create: Quota creation.
+   * - quota_amount_adjust: Quota amount adjustment.
    * 
    * This parameter is required.
    * 
@@ -70,8 +69,7 @@ export class CustomerQuotaRecordListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start date.
-   * Format: yyyy-MM-dd.
+   * The start date. Format: yyyy-MM-dd.
    * 
    * This parameter is required.
    * 

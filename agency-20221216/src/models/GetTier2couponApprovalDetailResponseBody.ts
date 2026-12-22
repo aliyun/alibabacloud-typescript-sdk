@@ -15,7 +15,7 @@ export class GetTier2CouponApprovalDetailResponseBodyDataApplicantInfo extends $
   applicableProducts?: string;
   /**
    * @remarks
-   * The timestamp when the application was submitted.
+   * The application time, represented as a timestamp.
    * 
    * @example
    * 2026-01-21 11:24
@@ -50,7 +50,7 @@ export class GetTier2CouponApprovalDetailResponseBodyDataApplicantInfo extends $
   t2PartnerUid?: number;
   /**
    * @remarks
-   * The validity period, which can be a number of valid days or a valid time range.
+   * The validity period, specified as a number of days or a time range.
    * 
    * @example
    * 2026-01-21 ~ 2199-12-31
@@ -90,7 +90,7 @@ export class GetTier2CouponApprovalDetailResponseBodyDataApplicantInfo extends $
 export class GetTier2CouponApprovalDetailResponseBodyDataCouponReceiptUidList extends $dara.Model {
   /**
    * @remarks
-   * The denomination.
+   * The face value.
    * 
    * @example
    * 100.00
@@ -130,7 +130,7 @@ export class GetTier2CouponApprovalDetailResponseBodyDataCouponReceiptUidList ex
 export class GetTier2CouponApprovalDetailResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The basic information of the application.
+   * The basic application information.
    */
   applicantInfo?: GetTier2CouponApprovalDetailResponseBodyDataApplicantInfo;
   /**
@@ -138,12 +138,12 @@ export class GetTier2CouponApprovalDetailResponseBodyData extends $dara.Model {
    * The reason for the application.
    * 
    * @example
-   * Reason for application
+   * Application reason
    */
   applicationReason?: string;
   /**
    * @remarks
-   * The ID of the application form.
+   * The ID of the application sheet.
    * 
    * @example
    * 0b9a079e17691387754512757e6a1b
@@ -153,7 +153,7 @@ export class GetTier2CouponApprovalDetailResponseBodyData extends $dara.Model {
    * @remarks
    * The approval status. Valid values:
    * - 1: Revoked.
-   * - 2: Under review.
+   * - 2: Pending approval.
    * - 3: Rejected.
    * - 4: Approved.
    * - 5: Approved but issuance failed.
@@ -170,7 +170,7 @@ export class GetTier2CouponApprovalDetailResponseBodyData extends $dara.Model {
   couponReceiptUidList?: GetTier2CouponApprovalDetailResponseBodyDataCouponReceiptUidList[];
   /**
    * @remarks
-   * The estimated remaining quota of PoC coupon benefits for new partner customers after the coupons are issued.
+   * The estimated remaining quota of partner new customer PoC coupon benefits after the coupons are issued.
    * 
    * @example
    * 20.00
@@ -226,7 +226,7 @@ export class GetTier2CouponApprovalDetailResponseBodyData extends $dara.Model {
 export class GetTier2CouponApprovalDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates success. Other values indicate error codes. For more information, see Error codes.
+   * The response code. A value of 200 indicates success. Other values indicate error codes. For more information, see Error codes.
    * 
    * @example
    * 200
@@ -234,12 +234,12 @@ export class GetTier2CouponApprovalDetailResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data object.
    */
   data?: GetTier2CouponApprovalDetailResponseBodyData;
   /**
    * @remarks
-   * The message.
+   * The response message.
    * 
    * @example
    * success
@@ -247,7 +247,7 @@ export class GetTier2CouponApprovalDetailResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0b9a079e17691387754512757e6a1b

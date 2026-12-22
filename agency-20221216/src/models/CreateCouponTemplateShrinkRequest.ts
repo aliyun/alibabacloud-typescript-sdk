@@ -5,12 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCouponTemplateShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The accepted language.
-   * Default value: None.
-   * Valid values:
-   * - zh-CN: Chinese.
-   * - en-US: English.
-   * - ja: Japanese.
+   * The default value is None.
+   *     Chinese: zh-CN.
+   *     English: en-US.
+   *     Japanese: ja.
    * 
    * This parameter is required.
    * 
@@ -32,7 +30,7 @@ export class CreateCouponTemplateShrinkRequest extends $dara.Model {
   applicableProducts?: string;
   /**
    * @remarks
-   * The party that bears the coupon cost.
+   * The cost bearer of the coupon.
    * - Partner: Borne by the partner.
    * - Alibaba Cloud: Borne by Alibaba Cloud.
    * 
@@ -44,7 +42,7 @@ export class CreateCouponTemplateShrinkRequest extends $dara.Model {
   costBearer?: string;
   /**
    * @remarks
-   * The remark for the coupon.
+   * The remark of the coupon.
    * The field length is limited to 100 characters.
    * 
    * @example
@@ -56,7 +54,7 @@ export class CreateCouponTemplateShrinkRequest extends $dara.Model {
    * The end time of the effective period.
    * Format: yyyy-MM-dd.
    * Example: 2024-08-26.  
-   * This parameter is required when the validity period is set to Custom Timeframe.
+   * Required when the validity period is set to Custom Timeframe.
    * 
    * @example
    * 2024-08-26
@@ -65,8 +63,8 @@ export class CreateCouponTemplateShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The maximum number of coupons that each person can claim.
-   * - Limited to 1: Limited to one coupon.
-   * - Unlimited: Unlimited.
+   * - Limited to 1: Limited to one coupon per person.
+   * - Unlimited: No limit.
    * 
    * This parameter is required.
    * 
@@ -89,13 +87,13 @@ export class CreateCouponTemplateShrinkRequest extends $dara.Model {
   purchaseType?: string;
   /**
    * @remarks
-   * The reason for the template application.
+   * The reason for application.
    * The field length is limited to 100 characters.
    * 
    * This parameter is required.
    * 
    * @example
-   * Reason for template application
+   * Reason for application
    */
   reasonForApplication?: string;
   /**
@@ -114,7 +112,7 @@ export class CreateCouponTemplateShrinkRequest extends $dara.Model {
    * The start time of the effective period.
    * Format: yyyy-MM-dd.
    * Example: 2024-08-26.  
-   * This parameter is required when the validity period is set to Custom Timeframe.
+   * Required when the validity period is set to Custom Timeframe.
    * 
    * @example
    * 2024-08-26
@@ -123,8 +121,8 @@ export class CreateCouponTemplateShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The duration of the relative time in days.
-   * The value must be a positive integer.
-   * This parameter is required when the validity period is set to Validity Duration.
+   * Must be a positive integer.
+   * Required when the validity period is set to Validity Duration.
    * 
    * @example
    * 1
@@ -145,7 +143,7 @@ export class CreateCouponTemplateShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The denomination of the coupon.
-   * The value must be an integer.
+   * Must be an integer.
    * 
    * This parameter is required.
    * 

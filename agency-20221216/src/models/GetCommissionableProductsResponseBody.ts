@@ -29,7 +29,7 @@ export class GetCommissionableProductsResponseBodyData extends $dara.Model {
   commodityName?: string;
   /**
    * @remarks
-   * Specifies whether the commodity is eligible for commission.
+   * Indicates whether the product is eligible for commission.
    * 
    * @example
    * Yes
@@ -37,7 +37,7 @@ export class GetCommissionableProductsResponseBodyData extends $dara.Model {
   eligibleForCommission?: string;
   /**
    * @remarks
-   * Specifies whether the commodity is eligible for discounts.
+   * Indicates whether the product is eligible for a discount.
    * 
    * @example
    * Yes
@@ -45,7 +45,7 @@ export class GetCommissionableProductsResponseBodyData extends $dara.Model {
   eligibleForDiscount?: string;
   /**
    * @remarks
-   * Specifies whether the commodity is counted towards performance.
+   * Indicates whether the product counts towards performance.
    * 
    * @example
    * Yes
@@ -61,7 +61,7 @@ export class GetCommissionableProductsResponseBodyData extends $dara.Model {
   endMonth?: string;
   /**
    * @remarks
-   * Specifies whether the commodity is a product line incentive commodity.
+   * Indicates whether the product is a product line incentive commodity.
    * 
    * @example
    * Yes
@@ -85,7 +85,7 @@ export class GetCommissionableProductsResponseBodyData extends $dara.Model {
   productName?: string;
   /**
    * @remarks
-   * Specifies whether the product is a core product.
+   * Indicates whether the product is a core product.
    * 
    * @example
    * Yes
@@ -93,7 +93,7 @@ export class GetCommissionableProductsResponseBodyData extends $dara.Model {
   sevenCoreProducts?: string;
   /**
    * @remarks
-   * The display status of the product.
+   * The product display status.
    * 
    * @example
    * “ONLINE”
@@ -145,7 +145,7 @@ export class GetCommissionableProductsResponseBodyData extends $dara.Model {
 export class GetCommissionableProductsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the response. A value of 200 indicates success.
+   * The status code of the returned result. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -153,7 +153,7 @@ export class GetCommissionableProductsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The list of returned data.
+   * The returned data list.
    */
   data?: GetCommissionableProductsResponseBodyData[];
   /**
@@ -182,7 +182,7 @@ export class GetCommissionableProductsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call is successful. Valid values: True and False. This parameter indicates only the success of the API call and does not indicate the success of subsequent business operations.
+   * Indicates whether the API call is successful. This does not indicate whether subsequent business operations are successful. Valid values: true and false.
    * 
    * @example
    * true

@@ -24,7 +24,7 @@ export class CancelCouponResponseBody extends $dara.Model {
    * The message.
    * 
    * @example
-   * 成功
+   * Success
    */
   message?: string;
   /**

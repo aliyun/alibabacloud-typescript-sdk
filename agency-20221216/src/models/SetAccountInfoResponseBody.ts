@@ -20,7 +20,7 @@ export class SetAccountInfoResponseBody extends $dara.Model {
    * The message returned.
    * 
    * @example
-   * 成功
+   * Success
    */
   message?: string;
   /**

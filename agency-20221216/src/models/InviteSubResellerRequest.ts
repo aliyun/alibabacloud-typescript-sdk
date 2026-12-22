@@ -10,7 +10,7 @@ export class InviteSubResellerRequestAccountInfoList extends $dara.Model {
    * - If the distribution customer is a T2 Reseller partner, this is the partner name.
    * 
    * @example
-   * XXX技术有限公司
+   * XXX Technology Co., Ltd.
    */
   accountNickname?: string;
   /**
@@ -34,7 +34,7 @@ export class InviteSubResellerRequestAccountInfoList extends $dara.Model {
    * The customer account manager. The value can be up to 50 characters in length.
    * 
    * @example
-   * 张三
+   * Zhang San
    */
   customerBd?: string;
   /**
@@ -74,7 +74,7 @@ export class InviteSubResellerRequestAccountInfoList extends $dara.Model {
    * The description of the distribution customer.
    * 
    * @example
-   * 发展xx为客户的邀请
+   * Invitation to develop xx as a customer
    */
   remark?: string;
   /**

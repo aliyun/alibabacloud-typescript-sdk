@@ -12,7 +12,7 @@ export class InviteSubAccountRequestAccountInfoList extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * XXX技术有限公司
+   * XXX Technology Co., Ltd.
    */
   accountNickname?: string;
   /**
@@ -30,7 +30,7 @@ export class InviteSubAccountRequestAccountInfoList extends $dara.Model {
    * The account manager of the customer. Maximum length: 50 characters.
    * 
    * @example
-   * 张三
+   * Zhang San
    */
   customerBd?: string;
   /**
@@ -71,7 +71,7 @@ export class InviteSubAccountRequestAccountInfoList extends $dara.Model {
    * The description of the distribution customer.
    * 
    * @example
-   * 发展xx为客户的邀请
+   * Invitation to develop xx as a customer
    */
   remark?: string;
   /**

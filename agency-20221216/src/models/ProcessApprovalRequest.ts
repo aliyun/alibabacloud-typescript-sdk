@@ -32,7 +32,7 @@ export class ProcessApprovalRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 同意
+   * Approved
    */
   approvalComments?: string;
   static names(): { [key: string]: string } {

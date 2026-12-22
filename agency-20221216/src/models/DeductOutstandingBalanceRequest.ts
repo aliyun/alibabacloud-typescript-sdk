@@ -15,7 +15,7 @@ export class DeductOutstandingBalanceRequest extends $dara.Model {
   deductAmount?: string;
   /**
    * @remarks
-   * The UID of the reseller\\"s customer account.
+   * The UID of the reseller\"s customer account.
    * 
    * This parameter is required.
    * 

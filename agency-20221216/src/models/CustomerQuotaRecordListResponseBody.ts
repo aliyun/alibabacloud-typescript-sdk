@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CustomerQuotaRecordListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The method used to submit the operation, such as API or ACPN.
+   * The method used to initiate the operation, such as API or ACPN.
    * 
    * @example
    * ACPN
@@ -21,7 +21,10 @@ export class CustomerQuotaRecordListResponseBodyData extends $dara.Model {
   operationTime?: string;
   /**
    * @remarks
-   * The code of the change type. Valid values: all: All, quota_create: Create, quota_amount_adjust: Quota adjustment.
+   * The code of the change type. Valid values:
+   * - all: All.
+   * - quota_create: Quota creation.
+   * - quota_amount_adjust: Quota amount adjustment.
    * 
    * @example
    * quota_amount_adjust
@@ -37,7 +40,7 @@ export class CustomerQuotaRecordListResponseBodyData extends $dara.Model {
   operationTypeDesc?: string;
   /**
    * @remarks
-   * The UID of the operator.
+   * The ID of the operator.
    * 
    * @example
    * 5113766248601929
@@ -53,7 +56,7 @@ export class CustomerQuotaRecordListResponseBodyData extends $dara.Model {
   updateAfterAmount?: string;
   /**
    * @remarks
-   * The changed amount.
+   * The adjusted amount.
    * 
    * @example
    * -100.00

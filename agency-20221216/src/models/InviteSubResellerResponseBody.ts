@@ -66,7 +66,7 @@ export class InviteSubResellerResponseBodyResults extends $dara.Model {
    * The prompt message that describes the code.
    * 
    * @example
-   * 成功
+   * Success
    */
   message?: string;
   /**

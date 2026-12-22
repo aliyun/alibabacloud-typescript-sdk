@@ -15,7 +15,7 @@ export class CreateCouponTemplateResponseBodyData extends $dara.Model {
   applicableProducts?: string;
   /**
    * @remarks
-   * The party that bears the coupon cost.
+   * The cost bearer of the coupon.
    * - Partner: Borne by the partner.
    * - Alibaba Cloud: Borne by Alibaba Cloud.
    * 
@@ -55,14 +55,14 @@ export class CreateCouponTemplateResponseBodyData extends $dara.Model {
   productType?: string[];
   /**
    * @remarks
-   * The status of the coupon template. Valid values:
-   * - CREATED: Created.
-   * - APPROVING: Under review.
-   * - APPROVED: Approved.
-   * - UNAPPROVED: Unapproved.
-   * - ABANDONED: Abandoned.
-   * - EXPIRED: Expired.
-   * - EXHAUSTED: Exhausted.
+   * The status.
+   * CREATED: Created.
+   * APPROVING: Under review.
+   * APPROVED: Approved.
+   * UNAPPROVED: Unapproved.
+   * ABANDONED: Abandoned.
+   * EXPIRED: Expired.
+   * EXHAUSTED: Exhausted.
    * 
    * @example
    * APPROVED

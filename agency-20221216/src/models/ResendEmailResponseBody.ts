@@ -23,7 +23,7 @@ export class ResendEmailResponseBody extends $dara.Model {
    * The result message.
    * 
    * @example
-   * 成功
+   * Success
    */
   message?: string;
   /**

@@ -147,7 +147,7 @@ export class GetCreditInfoResponseBody extends $dara.Model {
    * The message information.
    * 
    * @example
-   * 成功
+   * Success
    */
   message?: string;
   /**

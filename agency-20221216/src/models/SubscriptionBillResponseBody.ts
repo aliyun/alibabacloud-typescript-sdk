@@ -13,7 +13,7 @@ export class SubscriptionBillResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    * 
    * @example
    * true
@@ -21,10 +21,10 @@ export class SubscriptionBillResponseBody extends $dara.Model {
   data?: boolean;
   /**
    * @remarks
-   * The message returned.
+   * The message.
    * 
    * @example
-   * 成功
+   * Success
    */
   message?: string;
   /**
@@ -37,7 +37,7 @@ export class SubscriptionBillResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
