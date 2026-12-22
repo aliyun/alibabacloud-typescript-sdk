@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSchedulingPoliciesRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The page number for a paging query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListSchedulingPoliciesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Maximum value: 100. Default value: 10.
+   * The number of entries to return on each page in a paging query. Maximum value: 100. Default value: 10.
    * 
    * @example
    * 20

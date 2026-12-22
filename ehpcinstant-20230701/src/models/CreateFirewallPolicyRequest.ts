@@ -13,7 +13,7 @@ export class CreateFirewallPolicyRequestFirewallRules extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The network layer or transport layer protocol.
+   * The network or transport layer protocol.
    * 
    * @example
    * TCP
@@ -73,12 +73,12 @@ export class CreateFirewallPolicyRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The array of firewall rules.
+   * The firewall rules.
    */
   firewallRules?: CreateFirewallPolicyRequestFirewallRules[];
   /**
    * @remarks
-   * The firewall Policy Name.
+   * The firewall policy name.
    * 
    * @example
    * firewall1

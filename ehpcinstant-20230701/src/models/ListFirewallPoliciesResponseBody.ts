@@ -98,7 +98,7 @@ export class ListFirewallPoliciesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -114,7 +114,7 @@ export class ListFirewallPoliciesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.
+   * The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
    * 
    * @example
    * 1

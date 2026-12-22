@@ -889,6 +889,11 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecVolumeMount extends $dara.Mod
 export class GetJobResponseBodyJobInfoTasksTaskSpec extends $dara.Model {
   /**
    * @remarks
+   * The list of dataset IDs.
+   */
+  datasetIds?: string[];
+  /**
+   * @remarks
    * The resource information.
    */
   resource?: GetJobResponseBodyJobInfoTasksTaskSpecResource;
@@ -909,6 +914,7 @@ export class GetJobResponseBodyJobInfoTasksTaskSpec extends $dara.Model {
   volumeMount?: GetJobResponseBodyJobInfoTasksTaskSpecVolumeMount[];
   static names(): { [key: string]: string } {
     return {
+      datasetIds: 'DatasetIds',
       resource: 'Resource',
       retryPolicy: 'RetryPolicy',
       taskExecutor: 'TaskExecutor',
@@ -918,6 +924,7 @@ export class GetJobResponseBodyJobInfoTasksTaskSpec extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      datasetIds: { 'type': 'array', 'itemType': 'string' },
       resource: GetJobResponseBodyJobInfoTasksTaskSpecResource,
       retryPolicy: GetJobResponseBodyJobInfoTasksTaskSpecRetryPolicy,
       taskExecutor: { 'type': 'array', 'itemType': GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutor },
@@ -926,6 +933,9 @@ export class GetJobResponseBodyJobInfoTasksTaskSpec extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.datasetIds)) {
+      $dara.Model.validateArray(this.datasetIds);
+    }
     if(this.resource && typeof (this.resource as any).validate === 'function') {
       (this.resource as any).validate();
     }

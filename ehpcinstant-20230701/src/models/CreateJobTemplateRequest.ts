@@ -902,6 +902,11 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount e
 export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec extends $dara.Model {
   /**
    * @remarks
+   * The list of dataset IDs.
+   */
+  datasetIds?: string[];
+  /**
+   * @remarks
    * The resource information of the runtime environment.
    */
   resource?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource;
@@ -922,6 +927,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec extends $dar
   volumeMount?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount[];
   static names(): { [key: string]: string } {
     return {
+      datasetIds: 'DatasetIds',
       resource: 'Resource',
       retryPolicy: 'RetryPolicy',
       taskExecutor: 'TaskExecutor',
@@ -931,6 +937,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec extends $dar
 
   static types(): { [key: string]: any } {
     return {
+      datasetIds: { 'type': 'array', 'itemType': 'string' },
       resource: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource,
       retryPolicy: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicy,
       taskExecutor: { 'type': 'array', 'itemType': CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutor },
@@ -939,6 +946,9 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec extends $dar
   }
 
   validate() {
+    if(Array.isArray(this.datasetIds)) {
+      $dara.Model.validateArray(this.datasetIds);
+    }
     if(this.resource && typeof (this.resource as any).validate === 'function') {
       (this.resource as any).validate();
     }

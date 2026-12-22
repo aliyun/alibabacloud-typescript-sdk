@@ -1082,6 +1082,11 @@ export class CreateJobRequestTasksTaskSpecVolumeMount extends $dara.Model {
 export class CreateJobRequestTasksTaskSpec extends $dara.Model {
   /**
    * @remarks
+   * The list of dataset IDs.
+   */
+  datasetIds?: string[];
+  /**
+   * @remarks
    * The resource information of the runtime environment.
    */
   resource?: CreateJobRequestTasksTaskSpecResource;
@@ -1104,6 +1109,7 @@ export class CreateJobRequestTasksTaskSpec extends $dara.Model {
   volumeMount?: CreateJobRequestTasksTaskSpecVolumeMount[];
   static names(): { [key: string]: string } {
     return {
+      datasetIds: 'DatasetIds',
       resource: 'Resource',
       retryPolicy: 'RetryPolicy',
       taskExecutor: 'TaskExecutor',
@@ -1113,6 +1119,7 @@ export class CreateJobRequestTasksTaskSpec extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      datasetIds: { 'type': 'array', 'itemType': 'string' },
       resource: CreateJobRequestTasksTaskSpecResource,
       retryPolicy: CreateJobRequestTasksTaskSpecRetryPolicy,
       taskExecutor: { 'type': 'array', 'itemType': CreateJobRequestTasksTaskSpecTaskExecutor },
@@ -1121,6 +1128,9 @@ export class CreateJobRequestTasksTaskSpec extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.datasetIds)) {
+      $dara.Model.validateArray(this.datasetIds);
+    }
     if(this.resource && typeof (this.resource as any).validate === 'function') {
       (this.resource as any).validate();
     }

@@ -13,12 +13,12 @@ export class CreateFirewallPolicyShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The array of firewall rules.
+   * The firewall rules.
    */
   firewallRulesShrink?: string;
   /**
    * @remarks
-   * The firewall Policy Name.
+   * The firewall policy name.
    * 
    * @example
    * firewall1

@@ -85,7 +85,7 @@ export class ListVpcConnectionsResponseBodyVpcConnectionsUserVpc extends $dara.M
 export class ListVpcConnectionsResponseBodyVpcConnections extends $dara.Model {
   /**
    * @remarks
-   * The time when the network connection was created.
+   * The creation time of the network connection.
    * 
    * @example
    * 2026-11-25 16:25:31
@@ -93,7 +93,7 @@ export class ListVpcConnectionsResponseBodyVpcConnections extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The network connection description.
+   * The description of the network connection.
    * 
    * @example
    * connection1
@@ -106,7 +106,7 @@ export class ListVpcConnectionsResponseBodyVpcConnections extends $dara.Model {
   managedVpc?: ListVpcConnectionsResponseBodyVpcConnectionsManagedVpc;
   /**
    * @remarks
-   * The network connection name.
+   * The name of the network connection.
    * 
    * @example
    * vpcconnection
@@ -114,7 +114,7 @@ export class ListVpcConnectionsResponseBodyVpcConnections extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The network connection status.
+   * The status of the network connection.
    * 
    * @example
    * Available
@@ -122,7 +122,7 @@ export class ListVpcConnectionsResponseBodyVpcConnections extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the network connection was updated.
+   * The update time of the network connection.
    * 
    * @example
    * 2026-11-25 16:25:31
@@ -135,7 +135,7 @@ export class ListVpcConnectionsResponseBodyVpcConnections extends $dara.Model {
   userVpc?: ListVpcConnectionsResponseBodyVpcConnectionsUserVpc;
   /**
    * @remarks
-   * The network connection ID.
+   * The ID of the network connection.
    * 
    * @example
    * vc-xxx
@@ -193,7 +193,7 @@ export class ListVpcConnectionsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 50
@@ -209,7 +209,7 @@ export class ListVpcConnectionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
+   * The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.
    * 
    * @example
    * 40

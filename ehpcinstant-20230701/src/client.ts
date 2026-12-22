@@ -2105,7 +2105,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries scheduling policies.
+   * Queries a list of scheduling policies.
    * 
    * @param request - ListSchedulingPoliciesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2140,7 +2140,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries scheduling policies.
+   * Queries a list of scheduling policies.
    * 
    * @param request - ListSchedulingPoliciesRequest
    * @returns ListSchedulingPoliciesResponse
@@ -2209,7 +2209,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of network connections.
+   * Queries a list of network connections.
    * 
    * @param tmpReq - ListVpcConnectionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2254,7 +2254,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of network connections.
+   * Queries a list of network connections.
    * 
    * @param request - ListVpcConnectionsRequest
    * @returns ListVpcConnectionsResponse

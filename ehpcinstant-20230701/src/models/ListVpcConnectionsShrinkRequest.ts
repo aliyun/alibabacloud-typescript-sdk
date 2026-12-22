@@ -10,7 +10,7 @@ export class ListVpcConnectionsShrinkRequest extends $dara.Model {
   filterShrink?: string;
   /**
    * @remarks
-   * The page number. Default value: 1.
+   * The current page number. Default value: 1.
    * 
    * @example
    * 1
@@ -18,7 +18,7 @@ export class ListVpcConnectionsShrinkRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
+   * The number of entries per page for a paging query. Valid values: 1 to 100. Default value: 20.
    * 
    * @example
    * 10

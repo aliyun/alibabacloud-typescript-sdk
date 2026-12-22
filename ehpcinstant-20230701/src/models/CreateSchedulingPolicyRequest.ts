@@ -21,7 +21,7 @@ export class CreateSchedulingPolicyRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The timeout period for job queuing, in minutes.
+   * The job queue timeout period, in minutes.
    * 
    * @example
    * 10

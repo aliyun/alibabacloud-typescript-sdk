@@ -21,7 +21,7 @@ export class DescribeSchedulingPolicyResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The scheduling policy name.
+   * The name of the scheduling policy.
    * 
    * @example
    * policy1

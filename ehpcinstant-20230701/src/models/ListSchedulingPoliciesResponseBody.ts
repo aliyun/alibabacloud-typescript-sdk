@@ -13,7 +13,7 @@ export class ListSchedulingPoliciesResponseBodySchedulingPolicies extends $dara.
   createTime?: string;
   /**
    * @remarks
-   * The name of the scheduling policy.
+   * The scheduling policy name.
    * 
    * @example
    * policy1
@@ -63,7 +63,7 @@ export class ListSchedulingPoliciesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 20
@@ -79,12 +79,12 @@ export class ListSchedulingPoliciesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of scheduling policies.
+   * The scheduling policies.
    */
   schedulingPolicies?: ListSchedulingPoliciesResponseBodySchedulingPolicies[];
   /**
    * @remarks
-   * The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.
+   * The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
    * 
    * @example
    * 40
