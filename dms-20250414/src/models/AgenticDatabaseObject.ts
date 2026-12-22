@@ -5,7 +5,6 @@ import * as $dara from '@darabonba/typescript';
 export class AgenticDatabaseObject extends $dara.Model {
   databaseQualifiedName?: string;
   databaseUuid?: string;
-  ddlSql?: string;
   objectName?: string;
   objectQualifiedName?: string;
   objectType?: string;
@@ -13,7 +12,6 @@ export class AgenticDatabaseObject extends $dara.Model {
     return {
       databaseQualifiedName: 'DatabaseQualifiedName',
       databaseUuid: 'DatabaseUuid',
-      ddlSql: 'DdlSql',
       objectName: 'ObjectName',
       objectQualifiedName: 'ObjectQualifiedName',
       objectType: 'ObjectType',
@@ -24,7 +22,6 @@ export class AgenticDatabaseObject extends $dara.Model {
     return {
       databaseQualifiedName: 'string',
       databaseUuid: 'string',
-      ddlSql: 'string',
       objectName: 'string',
       objectQualifiedName: 'string',
       objectType: 'string',

@@ -5,11 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DataAgentApplicationLastRequest extends $dara.Model {
   /**
    * @remarks
-   * The control action. Valid values:
-   * - DEPLOY
-   * - STOP
-   * - RESTART
-   * - DELETE
+   * The control action. Valid values: DEPLOY, STOP, RESTART, and DELETE.
    * 
    * @example
    * RESTART
@@ -67,7 +63,7 @@ export class DataAgentApplication extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The stable identifier of the application.
+   * The stable ID of the application.
    * 
    * @example
    * ac6izw6xxxxxxxxxxx3ulya0d
@@ -83,7 +79,7 @@ export class DataAgentApplication extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The access URL of the application. This URL is generated and returned as-is by RM when the deployment snapshot ready=true, and is not filtered again based on Status or ObservationStale. If not provided, this parameter is empty or omitted.
+   * The access URL of the application. The URL is generated and returned as-is by the RM when the deployment snapshot ready=true, and is not filtered again by Status or ObservationStale. If not provided, it is empty or omitted.
    * 
    * @example
    * https://abc123.app.pre.datapaw-app.cloud
@@ -99,7 +95,7 @@ export class DataAgentApplication extends $dara.Model {
   applicationExtraInfo?: string;
   /**
    * @remarks
-   * The control revision number of the application. The initial value is 0. This number increments after a control request is accepted and can be passed as ExpectedRevision.
+   * The control revision number of the application. The initial value is 0. The value increments after a control request is accepted and can be passed as ExpectedRevision.
    * 
    * @example
    * 6
@@ -155,7 +151,7 @@ export class DataAgentApplication extends $dara.Model {
   gmtCreated?: string;
   /**
    * @remarks
-   * The time when the application was last modified.
+   * The time when the application was modified.
    * 
    * @example
    * 2026-09-12T10:40:12.000+00:00
@@ -176,7 +172,15 @@ export class DataAgentApplication extends $dara.Model {
   mainUid?: string;
   /**
    * @remarks
-   * Specifies whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.
+   * The network interface mode of the currently running instance.
+   * 
+   * @example
+   * single
+   */
+  networkMode?: string;
+  /**
+   * @remarks
+   * Indicates whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.
    * 
    * @example
    * false
@@ -184,7 +188,15 @@ export class DataAgentApplication extends $dara.Model {
   observationStale?: boolean;
   /**
    * @remarks
-   * Specifies whether the current platform service is available. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.
+   * Specifies whether public network access is enabled for the application. A value of true indicates that public network access is expected to be enabled, and a value of false indicates that it is disabled. This does not indicate that public network access is available.
+   * 
+   * @example
+   * false
+   */
+  publicAccessEnabled?: boolean;
+  /**
+   * @remarks
+   * The availability of the current platform service. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.
    * 
    * @example
    * true
@@ -200,6 +212,14 @@ export class DataAgentApplication extends $dara.Model {
   region?: string;
   /**
    * @remarks
+   * The ID of the tenant security group actually bound to the currently running dual-ENI instance, including the tenant security group managed by the RM. If the instance has a single ENI, no running instance exists, or the snapshot does not record this ID, this parameter is empty.
+   * 
+   * @example
+   * sg-example
+   */
+  securityGroupId?: string;
+  /**
+   * @remarks
    * The ID of the current or most recently associated session.
    * 
    * @example
@@ -208,23 +228,7 @@ export class DataAgentApplication extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The status of the application. Valid values:
-   * - REGISTERED
-   * - PREPARING
-   * - WAITING_AGREEMENT: Indicates that the system is waiting for the owner of the target workspace to sign a valid agreement. The original deployment or restart request is still being executed. After the agreement is signed, RM automatically resumes the original request.
-   * - SEALING
-   * - REVIEWING
-   * - DEPLOYING
-   * - DEPLOYED
-   * - DEPLOY_FAILED
-   * - STOPPING
-   * - STOPPED
-   * - STOP_FAILED
-   * - RECOVERING
-   * - UNAVAILABLE
-   * - DELETING
-   * - DELETE_FAILED
-   * - DELETED: The logical deletion terminal state. The application no longer appears in List or Describe operations.
+   * The status of the application. Valid values: REGISTERED, PREPARING, WAITING_AGREEMENT, SEALING, REVIEWING, DEPLOYING, DEPLOYED, DEPLOY_FAILED, STOPPING, STOPPED, STOP_FAILED, RECOVERING, UNAVAILABLE, DELETING, DELETE_FAILED, and DELETED. WAITING_AGREEMENT indicates that the system is waiting for the owner of the target workspace to sign a valid agreement, the original deployment or restart request is still being executed, and the resource manager (RM) automatically resumes the original request after the agreement is signed. DELETED is the final state of logical deletion and no longer appears in List or Describe operations.
    * 
    * @example
    * REGISTERED
@@ -271,9 +275,12 @@ export class DataAgentApplication extends $dara.Model {
       gmtModified: 'GmtModified',
       lastRequest: 'LastRequest',
       mainUid: 'MainUid',
+      networkMode: 'NetworkMode',
       observationStale: 'ObservationStale',
+      publicAccessEnabled: 'PublicAccessEnabled',
       ready: 'Ready',
       region: 'Region',
+      securityGroupId: 'SecurityGroupId',
       sessionId: 'SessionId',
       status: 'Status',
       vSwitchId: 'VSwitchId',
@@ -299,9 +306,12 @@ export class DataAgentApplication extends $dara.Model {
       gmtModified: 'string',
       lastRequest: DataAgentApplicationLastRequest,
       mainUid: 'string',
+      networkMode: 'string',
       observationStale: 'boolean',
+      publicAccessEnabled: 'boolean',
       ready: 'boolean',
       region: 'string',
+      securityGroupId: 'string',
       sessionId: 'string',
       status: 'string',
       vSwitchId: 'string',

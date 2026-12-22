@@ -72,6 +72,10 @@ export { DescribeDataAgentSessionResponseBodyDataSessionConfig } from './Describ
 export { DescribeDataAgentSessionResponseBodyData } from './DescribeDataAgentSessionResponseBody';
 export { DescribeDataAgentSkillDownloadResponseBodyData } from './DescribeDataAgentSkillDownloadResponseBody';
 export { DescribeDataAgentThemeResponseBodyData } from './DescribeDataAgentThemeResponseBody';
+export { DescribeDataAgentUserPermissionsRequestDatabaseScopes } from './DescribeDataAgentUserPermissionsRequest';
+export { DescribeDataAgentUserPermissionsResponseBodyDataRowColumnPermissions } from './DescribeDataAgentUserPermissionsResponseBody';
+export { DescribeDataAgentUserPermissionsResponseBodyDataTablePermissions } from './DescribeDataAgentUserPermissionsResponseBody';
+export { DescribeDataAgentUserPermissionsResponseBodyData } from './DescribeDataAgentUserPermissionsResponseBody';
 export { DescribeDocumentResponseBodyData } from './DescribeDocumentResponseBody';
 export { DescribeFileUploadSignatureResponseBodyData } from './DescribeFileUploadSignatureResponseBody';
 export { DescribeKnowledgeBaseStatsResponseBodyData } from './DescribeKnowledgeBaseStatsResponseBody';
@@ -365,6 +369,10 @@ export { DescribeDataAgentSkillDownloadResponse } from './DescribeDataAgentSkill
 export { DescribeDataAgentThemeRequest } from './DescribeDataAgentThemeRequest';
 export { DescribeDataAgentThemeResponseBody } from './DescribeDataAgentThemeResponseBody';
 export { DescribeDataAgentThemeResponse } from './DescribeDataAgentThemeResponse';
+export { DescribeDataAgentUserPermissionsRequest } from './DescribeDataAgentUserPermissionsRequest';
+export { DescribeDataAgentUserPermissionsShrinkRequest } from './DescribeDataAgentUserPermissionsShrinkRequest';
+export { DescribeDataAgentUserPermissionsResponseBody } from './DescribeDataAgentUserPermissionsResponseBody';
+export { DescribeDataAgentUserPermissionsResponse } from './DescribeDataAgentUserPermissionsResponse';
 export { DescribeDocumentRequest } from './DescribeDocumentRequest';
 export { DescribeDocumentResponseBody } from './DescribeDocumentResponseBody';
 export { DescribeDocumentResponse } from './DescribeDocumentResponse';

@@ -2572,6 +2572,62 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.
+   * 
+   * @param tmpReq - DescribeDataAgentUserPermissionsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeDataAgentUserPermissionsResponse
+   */
+  async describeDataAgentUserPermissionsWithOptions(tmpReq: $_model.DescribeDataAgentUserPermissionsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDataAgentUserPermissionsResponse> {
+    tmpReq.validate();
+    let request = new $_model.DescribeDataAgentUserPermissionsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.databaseScopes)) {
+      request.databaseScopesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.databaseScopes, "DatabaseScopes", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.databaseScopesShrink)) {
+      query["DatabaseScopes"] = request.databaseScopesShrink;
+    }
+
+    if (!$dara.isNull(request.userKey)) {
+      query["UserKey"] = request.userKey;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["WorkspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeDataAgentUserPermissions",
+      version: "2025-04-14",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeDataAgentUserPermissionsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeDataAgentUserPermissionsResponse({}));
+  }
+
+  /**
+   * Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.
+   * 
+   * @param request - DescribeDataAgentUserPermissionsRequest
+   * @returns DescribeDataAgentUserPermissionsResponse
+   */
+  async describeDataAgentUserPermissions(request: $_model.DescribeDataAgentUserPermissionsRequest): Promise<$_model.DescribeDataAgentUserPermissionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeDataAgentUserPermissionsWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the details of a specific document.
    * 
    * @param request - DescribeDocumentRequest

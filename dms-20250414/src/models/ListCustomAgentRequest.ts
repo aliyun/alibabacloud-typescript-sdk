@@ -42,7 +42,7 @@ export class ListCustomAgentRequest extends $dara.Model {
    * The search keyword. Supports fuzzy search by custom agent name and description.
    * 
    * @example
-   * 测试Agent
+   * Test agent
    */
   searchKey?: string;
   /**
