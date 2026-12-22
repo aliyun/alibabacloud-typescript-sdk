@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetYaoChiAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * The additional information, which is a JSON string. This parameter is optional.
+   * Optional. The additional information in JSON string format.
    * 
    * @example
    * {}
@@ -13,7 +13,7 @@ export class GetYaoChiAgentRequest extends $dara.Model {
   extraInfo?: string;
   /**
    * @remarks
-   * The paths of multimodal resources, such as OSS paths. This parameter is optional and required for multimodal interaction. Separate multiple paths with commas.
+   * Optional. Required for multimodal interaction. The OSS paths of multimodal resources. Separate multiple paths with commas.
    * 
    * @example
    * ["yaochi-agent/112xxxxx/2026-06-06/9273yyyyy/iwzzzzz.png"]
@@ -21,9 +21,31 @@ export class GetYaoChiAgentRequest extends $dara.Model {
   imageKeys?: string;
   /**
    * @remarks
-   * The natural language description of the query.
+   * The sequence number of the last event received by the client during a reconnection. The value must be a non-negative integer. You must include the original SessionId and QueryId, and keep the original request content unchanged.
    * 
-   * This parameter is required.
+   * @example
+   * 12
+   */
+  lastEventId?: number;
+  /**
+   * @remarks
+   * The JSON string of the AG-UI message array. Each message contains an id and a role, and the array must contain at least one valid user message. This parameter is used only when Protocol is set to agui and is mutually exclusive with Query and Resume.
+   * 
+   * @example
+   * [{"id":"u1","role":"user","content":"Hello"}]
+   */
+  messages?: string;
+  /**
+   * @remarks
+   * The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui in every request.
+   * 
+   * @example
+   * agui
+   */
+  protocol?: string;
+  /**
+   * @remarks
+   * The natural language description of the query.
    * 
    * @example
    * Are there any issues or abnormalities with my instance rm-xxx?
@@ -31,7 +53,15 @@ export class GetYaoChiAgentRequest extends $dara.Model {
   query?: string;
   /**
    * @remarks
-   * The session ID, which is a UUID string. This parameter is optional. If this parameter is not specified, a new session is created. To maintain context in a conversation, keep the same session ID.
+   * The JSON string of the AG-UI array for resuming an interaction. Pass the original SessionId, use the interruptId returned by the interrupt event, and specify the payload based on the interaction type. This parameter is mutually exclusive with Query and Messages.
+   * 
+   * @example
+   * [{"interruptId":"confirmation","status":"resolved","payload":{"approved":true}}]
+   */
+  resume?: string;
+  /**
+   * @remarks
+   * Optional. The session ID in UUID format. If not specified, a new session is created. To maintain context in a conversation, use the same session ID.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-xxxxxxxxxxxx
@@ -39,7 +69,7 @@ export class GetYaoChiAgentRequest extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The source cloud service. This parameter is optional. It specifies the cloud service to which the Q&A belongs. If this parameter is not specified, the default value is yaochi.
+   * Optional. The source cloud service. Specifies the cloud service to which the Q&A belongs. Default value: yaochi.
    * 
    * @example
    * yaochi
@@ -49,7 +79,11 @@ export class GetYaoChiAgentRequest extends $dara.Model {
     return {
       extraInfo: 'ExtraInfo',
       imageKeys: 'ImageKeys',
+      lastEventId: 'LastEventId',
+      messages: 'Messages',
+      protocol: 'Protocol',
       query: 'Query',
+      resume: 'Resume',
       sessionId: 'SessionId',
       source: 'Source',
     };
@@ -59,7 +93,11 @@ export class GetYaoChiAgentRequest extends $dara.Model {
     return {
       extraInfo: 'string',
       imageKeys: 'string',
+      lastEventId: 'number',
+      messages: 'string',
+      protocol: 'string',
       query: 'string',
+      resume: 'string',
       sessionId: 'string',
       source: 'string',
     };

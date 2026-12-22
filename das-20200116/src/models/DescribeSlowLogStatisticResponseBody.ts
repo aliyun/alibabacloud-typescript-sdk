@@ -45,7 +45,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogsHistogramItem exten
 export class DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram extends $dara.Model {
   /**
    * @remarks
-   * The average lock wait time. Unit: seconds.
+   * The average lock wait time in seconds.
    */
   avgLockTime?: number[];
   /**
@@ -75,12 +75,12 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram extends $
   item?: DescribeSlowLogStatisticResponseBodyDataDataLogsHistogramItem[];
   /**
    * @remarks
-   * The lock wait time. Unit: milliseconds.
+   * The lock wait time in milliseconds.
    */
   lockTime?: number[];
   /**
    * @remarks
-   * The maximum lock wait time. Unit: seconds.
+   * The maximum lock wait time in seconds.
    */
   maxLockTime?: number[];
   /**
@@ -95,13 +95,13 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram extends $
   maxRowsSent?: number[];
   /**
    * @remarks
-   * The maximum response time. Unit: milliseconds.
+   * The maximum response time in milliseconds.
    */
   maxRt?: number[];
   /**
    * @remarks
    * The total number of scanned rows.
-   * > Databases that support this field: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+   * > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
    */
   rowsExamined?: number[];
   /**
@@ -111,7 +111,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram extends $
   rowsSent?: number[];
   /**
    * @remarks
-   * The execution duration. Unit: seconds.
+   * The execution duration in seconds.
    */
   rt?: number[];
   /**
@@ -236,9 +236,9 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram extends $
 export class DescribeSlowLogStatisticResponseBodyDataDataLogsSqlTag extends $dara.Model {
   /**
    * @remarks
-   * The remarks.
+   * The comment.
    * 
-   * The value must be 1 to 300 characters in length.
+   * The comment must be 1 to 300 characters in length.
    * 
    * @example
    * DBA archiving
@@ -288,7 +288,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogsSqlTag extends $dar
 export class DescribeSlowLogStatisticResponseBodyDataDataLogsTrend extends $dara.Model {
   /**
    * @remarks
-   * The execution time. The time is in the UNIX timestamp format. Unit: milliseconds.
+   * The execution time. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1723775362
@@ -362,7 +362,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   avgDocExamined?: number;
   /**
    * @remarks
-   * The average number of pulled rows.
+   * The average number of fetched rows.
    * 
    * @example
    * 10
@@ -398,7 +398,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The average lock wait time, in milliseconds.
-   * > Supported only by MySQL and PostgreSQL editions.
+   * > Supported only by MySQL and PostgreSQL instances.
    * 
    * @example
    * 0
@@ -406,7 +406,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   avgLockTime?: number;
   /**
    * @remarks
-   * The average lock wait time. Unit: seconds.
+   * The average lock wait time in seconds.
    * 
    * @example
    * 0.0
@@ -432,7 +432,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   avgPhysicalIOReads?: number;
   /**
    * @remarks
-   * The average query time. Unit: milliseconds.
+   * The average query time in milliseconds.
    * 
    * @example
    * 0
@@ -631,9 +631,9 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   docsExamined?: number;
   /**
    * @remarks
-   * The number of rows pulled by the compute node (CN) of the PolarDB-X 2.0 database.
+   * The number of rows fetched by the compute node (CN) of a PolarDB-X 2.0 instance.
    * 
-   * > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
+   * > Supported only by ApsaraDB for PolarDB-X 2.0 database instances.
    * 
    * @example
    * 10
@@ -641,7 +641,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   frows?: number;
   /**
    * @remarks
-   * The trend chart data. This parameter is assigned a value only when `doFillTrend=true` is explicitly passed in the filters. This parameter is not recommended.
+   * The trend chart data. This parameter is assigned a value only when `doFillTrend=true` is explicitly passed in the filters. We recommend that you do not use this parameter.
    */
   histogram?: DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram;
   /**
@@ -680,7 +680,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   insName?: string;
   /**
    * @remarks
-   * The instance role.
+   * The role of the instance.
    * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
@@ -707,7 +707,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The lock wait time, in milliseconds.
-   * > Supported only by MySQL and PostgreSQL editions.
+   * > Supported only by MySQL and PostgreSQL instances.
    * 
    * @example
    * 0
@@ -758,7 +758,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   maxDocExamined?: number;
   /**
    * @remarks
-   * The maximum number of pulled rows.
+   * The maximum number of fetched rows.
    * 
    * @example
    * 10
@@ -793,7 +793,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   maxLastRowsCountAffected?: number;
   /**
    * @remarks
-   * The maximum lock wait time. Unit: milliseconds.
+   * The maximum lock wait time in milliseconds.
    * 
    * @example
    * 0
@@ -801,7 +801,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   maxLockTime?: number;
   /**
    * @remarks
-   * The maximum lock wait time. Unit: seconds.
+   * The maximum lock wait time in seconds.
    * 
    * @example
    * 0.0
@@ -827,7 +827,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   maxPhysicalIOReads?: number;
   /**
    * @remarks
-   * The maximum query time. Unit: milliseconds.
+   * The maximum query time in milliseconds.
    * 
    * @example
    * 0
@@ -927,7 +927,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The node type.
-   * > Databases that support this field: ApsaraDB for MongoDB and Tair (Redis OSS-compatible).
+   * > This field is currently supported by ApsaraDB for MongoDB and Tair (Redis OSS-compatible) instances.
    * 
    * @example
    * DLNode
@@ -1027,9 +1027,9 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   returnNum?: number;
   /**
    * @remarks
-   * The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.
+   * The total number of rows updated or returned by the compute node of a PolarDB-X 2.0 database instance.
    * 
-   * > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
+   * > Supported only by ApsaraDB for PolarDB-X 2.0 database instances.
    * 
    * @example
    * 105
@@ -1047,7 +1047,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The total number of scanned rows.
-   * > Databases that support this field: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+   * > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
    * 
    * @example
    * 2444081
@@ -1079,7 +1079,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   SQLText?: string;
   /**
    * @remarks
-   * The scheme, such as HTTP or HTTPS.
+   * The protocol, such as HTTP or HTTPS.
    * 
    * @example
    * HTTP
@@ -1087,9 +1087,9 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   scheme?: string;
   /**
    * @remarks
-   * The number of data node (DN) requests from the compute node (CN) of the PolarDB-X 2.0 database.
+   * The number of requests sent from the compute node (CN) to the data node (DN) in a PolarDB-X 2.0 instance.
    * 
-   * > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
+   * > Supported only by ApsaraDB for PolarDB-X 2.0 database instances.
    * 
    * @example
    * 10
@@ -1134,7 +1134,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   tableName?: string;
   /**
    * @remarks
-   * The thread ID. This field is available only for PolarDB for MySQL.
+   * The thread ID. This parameter is available only for PolarDB for MySQL.
    * 
    * @example
    * 1
@@ -1142,7 +1142,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   threadId?: string;
   /**
    * @remarks
-   * The execution time. The time is in the UNIX timestamp format. Unit: milliseconds.
+   * The execution time. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1708568930
@@ -1418,8 +1418,8 @@ export class DescribeSlowLogStatisticResponseBodyDataData extends $dara.Model {
   dbInstanceName?: string;
   /**
    * @remarks
-   * The end time of the query task. The time is in the UNIX timestamp format. Unit: milliseconds.
-   * > The end time of the query task must be later than the start time of the query task.
+   * The end time of the query task. The time is a UNIX timestamp in milliseconds.
+   * > The end time of the query task must be later than the start time.
    * 
    * @example
    * 2024-08-08T02:15:00Z
@@ -1440,7 +1440,7 @@ export class DescribeSlowLogStatisticResponseBodyDataData extends $dara.Model {
   logs?: DescribeSlowLogStatisticResponseBodyDataDataLogs[];
   /**
    * @remarks
-   * The maximum number of records per page for the paged query. Valid values: 5 to 100.
+   * The maximum number of records per page for the paging query. Valid values: 5 to 100.
    * 
    * @example
    * 10
@@ -1450,7 +1450,7 @@ export class DescribeSlowLogStatisticResponseBodyDataData extends $dara.Model {
    * @remarks
    * The node ID.
    * 
-   * For ApsaraDB for MongoDB instances, you can specify a node for storage analysis by using this parameter. You can call the [DescribeRoleZoneInfo](https://help.aliyun.com/document_detail/123802.html) operation to query the details of each node in an ApsaraDB for MongoDB instance.
+   * For an ApsaraDB for MongoDB instance, you can specify a node for storage analysis by using this parameter. You can call the [DescribeRoleZoneInfo](https://help.aliyun.com/document_detail/123802.html) operation to query the details of each node in the ApsaraDB for MongoDB instance.
    * 
    * - If you specify the **InsName** (node ID) of the destination node, such as `d-bp1872fa24d5****`, the operation analyzes the corresponding hidden node.
    * - If you specify the `InsName#RoleId` of the destination node, such as `d-bp1872fa24d5****#299****5`, the operation analyzes the specified node.
@@ -1463,7 +1463,7 @@ export class DescribeSlowLogStatisticResponseBodyDataData extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The page number for the paged query. Pages start from 1. Default value: 1.
+   * The page number for the paging query. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -1471,7 +1471,7 @@ export class DescribeSlowLogStatisticResponseBodyDataData extends $dara.Model {
   pageNumbers?: number;
   /**
    * @remarks
-   * The start time. The time is in the UNIX timestamp format. Unit: milliseconds.
+   * The start time. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 2024-10-08T02:01:00Z
@@ -1579,9 +1579,9 @@ export class DescribeSlowLogStatisticResponseBodyData extends $dara.Model {
    * 
    * - **RUNNING**: The task is running.
    * 
-   * - **SUCCESS**: The task was successful.
+   * - **SUCCESS**: The task is successful.
    * 
-   * - **FAIL**: The task failed.
+   * - **FAIL**: The task fails.
    * 
    * @example
    * SUCCESS
@@ -1649,9 +1649,9 @@ export class DescribeSlowLogStatisticResponseBody extends $dara.Model {
   data?: DescribeSlowLogStatisticResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The message returned for the request.
    * 
-   * > If the request is successful, the value **Successful** is returned. If the request fails, an error message such as an error code is returned.
+   * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 
    * @example
    * Successful
@@ -1669,8 +1669,8 @@ export class DescribeSlowLogStatisticResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request was successful. Valid values:
    * 
-   * - **true**: The request was successful.
-   * - **false**: The request failed.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

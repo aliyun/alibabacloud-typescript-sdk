@@ -44,6 +44,11 @@ export class ChatResponseBody extends $dara.Model {
    */
   delta?: string;
   /**
+   * @example
+   * 100
+   */
+  id?: number;
+  /**
    * @remarks
    * The step type for STEP_STARTED, such as task.
    * 
@@ -210,6 +215,7 @@ export class ChatResponseBody extends $dara.Model {
       code: 'Code',
       content: 'Content',
       delta: 'Delta',
+      id: 'Id',
       kind: 'Kind',
       label: 'Label',
       message: 'Message',
@@ -240,6 +246,7 @@ export class ChatResponseBody extends $dara.Model {
       code: 'string',
       content: 'string',
       delta: 'string',
+      id: 'number',
       kind: 'string',
       label: 'string',
       message: 'string',

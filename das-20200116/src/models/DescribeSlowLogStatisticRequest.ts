@@ -45,7 +45,7 @@ export class DescribeSlowLogStatisticRequestFilters extends $dara.Model {
 export class DescribeSlowLogStatisticRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to sort the results in ascending order. Default value: false.
+   * Specifies whether to sort results in ascending order. Default value: false.
    * 
    * @example
    * true
@@ -53,7 +53,7 @@ export class DescribeSlowLogStatisticRequest extends $dara.Model {
   asc?: boolean;
   /**
    * @remarks
-   * The end time of the query. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.
+   * The end time of the query. The time is a UNIX timestamp in UTC. Unit: milliseconds.
    * 
    * This parameter is required.
    * 
@@ -107,7 +107,7 @@ export class DescribeSlowLogStatisticRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1. Default value: 1.
+   * The page number of the query list. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -115,7 +115,7 @@ export class DescribeSlowLogStatisticRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10.
+   * The maximum number of entries per page. Default value: 10.
    * 
    * @example
    * 20
@@ -123,7 +123,7 @@ export class DescribeSlowLogStatisticRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start time of the query task. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.
+   * The start time of the query task. The time is a UNIX timestamp in UTC. Unit: milliseconds.
    * 
    * This parameter is required.
    * 
@@ -141,9 +141,9 @@ export class DescribeSlowLogStatisticRequest extends $dara.Model {
   templateId?: string;
   /**
    * @remarks
-   * The task type.
+   * The task type. Valid values:
    * 
-   * Specific to SQL engines:
+   * Specific to the SQL engine:
    * 
    * **SlowLogRequestOrigin**: aggregates logs by source IP address.
    * 
@@ -151,7 +151,9 @@ export class DescribeSlowLogStatisticRequest extends $dara.Model {
    * 
    * **SQL**: aggregates logs by SQL ID.
    * 
-   * Specific to MongoDB engines:
+   * **SlowLogRequestApp**: aggregates logs by application identifier. This value is supported only for MySQL and PolarDB for MySQL.
+   * 
+   * Specific to the MongoDB engine:
    * 
    * **SlowLogRequestOrigin**: aggregates logs by source IP address.
    * 
@@ -163,7 +165,7 @@ export class DescribeSlowLogStatisticRequest extends $dara.Model {
    * 
    * **SlowLogRequestNamespace**: aggregates logs by namespace.
    * 
-   * Specific to Redis engines:
+   * Specific to the Redis engine:
    * 
    * **SlowLogRequestNodeId**: aggregates logs by node ID.
    * 
