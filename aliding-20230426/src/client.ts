@@ -9198,6 +9198,51 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 查询DWS个人事件逻辑订阅详情
+   * 
+   * @param request - GetDwsEventSubscriptionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetDwsEventSubscriptionResponse
+   */
+  async getDwsEventSubscriptionWithOptions(request: $_model.GetDwsEventSubscriptionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetDwsEventSubscriptionResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.subscriptionId)) {
+      body["subscriptionId"] = request.subscriptionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetDwsEventSubscription",
+      version: "2023-04-26",
+      protocol: "HTTPS",
+      pathname: `/ai/v1/dws/event/subscription/get`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetDwsEventSubscriptionResponse>(await this.callApi(params, req, runtime), new $_model.GetDwsEventSubscriptionResponse({}));
+  }
+
+  /**
+   * 查询DWS个人事件逻辑订阅详情
+   * 
+   * @param request - GetDwsEventSubscriptionRequest
+   * @returns GetDwsEventSubscriptionResponse
+   */
+  async getDwsEventSubscription(request: $_model.GetDwsEventSubscriptionRequest): Promise<$_model.GetDwsEventSubscriptionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getDwsEventSubscriptionWithOptions(request, headers, runtime);
+  }
+
+  /**
    * 查询单个日程详情
    * 
    * @param request - GetEventRequest
@@ -14660,7 +14705,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * InvokeDesktopService2
+   * 支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作
    * 
    * @param request - InvokeDesktopServiceRequest
    * @param headers - InvokeDesktopServiceHeaders
@@ -14734,7 +14779,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * InvokeDesktopService2
+   * 支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作
    * 
    * @param request - InvokeDesktopServiceRequest
    * @returns InvokeDesktopServiceResponse
@@ -15299,6 +15344,71 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.ListDriveSpacesHeaders({ });
     return await this.listDriveSpacesWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 分页查询DWS个人事件逻辑订阅列表
+   * 
+   * @param request - ListDwsEventSubscriptionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListDwsEventSubscriptionsResponse
+   */
+  async listDwsEventSubscriptionsWithOptions(request: $_model.ListDwsEventSubscriptionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListDwsEventSubscriptionsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.cursorId)) {
+      body["cursorId"] = request.cursorId;
+    }
+
+    if (!$dara.isNull(request.eventKey)) {
+      body["eventKey"] = request.eventKey;
+    }
+
+    if (!$dara.isNull(request.includeItems)) {
+      body["includeItems"] = request.includeItems;
+    }
+
+    if (!$dara.isNull(request.limit)) {
+      body["limit"] = request.limit;
+    }
+
+    if (!$dara.isNull(request.state)) {
+      body["state"] = request.state;
+    }
+
+    if (!$dara.isNull(request.userId)) {
+      body["userId"] = request.userId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListDwsEventSubscriptions",
+      version: "2023-04-26",
+      protocol: "HTTPS",
+      pathname: `/ai/v1/dws/event/subscription/list`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListDwsEventSubscriptionsResponse>(await this.callApi(params, req, runtime), new $_model.ListDwsEventSubscriptionsResponse({}));
+  }
+
+  /**
+   * 分页查询DWS个人事件逻辑订阅列表
+   * 
+   * @param request - ListDwsEventSubscriptionsRequest
+   * @returns ListDwsEventSubscriptionsResponse
+   */
+  async listDwsEventSubscriptions(request: $_model.ListDwsEventSubscriptionsRequest): Promise<$_model.ListDwsEventSubscriptionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listDwsEventSubscriptionsWithOptions(request, headers, runtime);
   }
 
   /**
@@ -21707,6 +21817,63 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 应用订阅DWS个人事件
+   * 
+   * @param request - SubscribeDwsEventRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubscribeDwsEventResponse
+   */
+  async subscribeDwsEventWithOptions(request: $_model.SubscribeDwsEventRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.SubscribeDwsEventResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientToken)) {
+      body["clientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.eventKey)) {
+      body["eventKey"] = request.eventKey;
+    }
+
+    if (!$dara.isNull(request.filterConditions)) {
+      body["filterConditions"] = request.filterConditions;
+    }
+
+    if (!$dara.isNull(request.userId)) {
+      body["userId"] = request.userId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubscribeDwsEvent",
+      version: "2023-04-26",
+      protocol: "HTTPS",
+      pathname: `/ai/v1/dws/event/subscribe`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubscribeDwsEventResponse>(await this.callApi(params, req, runtime), new $_model.SubscribeDwsEventResponse({}));
+  }
+
+  /**
+   * 应用订阅DWS个人事件
+   * 
+   * @param request - SubscribeDwsEventRequest
+   * @returns SubscribeDwsEventResponse
+   */
+  async subscribeDwsEvent(request: $_model.SubscribeDwsEventRequest): Promise<$_model.SubscribeDwsEventResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.subscribeDwsEventWithOptions(request, headers, runtime);
+  }
+
+  /**
    * 订阅文件变更事件
    * 
    * @param tmpReq - SubscribeEventRequest
@@ -22156,6 +22323,55 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.UnsubscribeCalendarHeaders({ });
     return await this.unsubscribeCalendarWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 应用取消订阅DWS个人事件
+   * 
+   * @param request - UnsubscribeDwsEventRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UnsubscribeDwsEventResponse
+   */
+  async unsubscribeDwsEventWithOptions(request: $_model.UnsubscribeDwsEventRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UnsubscribeDwsEventResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.filterConditions)) {
+      body["filterConditions"] = request.filterConditions;
+    }
+
+    if (!$dara.isNull(request.subscriptionId)) {
+      body["subscriptionId"] = request.subscriptionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UnsubscribeDwsEvent",
+      version: "2023-04-26",
+      protocol: "HTTPS",
+      pathname: `/ai/v1/dws/event/unsubscribe`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UnsubscribeDwsEventResponse>(await this.callApi(params, req, runtime), new $_model.UnsubscribeDwsEventResponse({}));
+  }
+
+  /**
+   * 应用取消订阅DWS个人事件
+   * 
+   * @param request - UnsubscribeDwsEventRequest
+   * @returns UnsubscribeDwsEventResponse
+   */
+  async unsubscribeDwsEvent(request: $_model.UnsubscribeDwsEventRequest): Promise<$_model.UnsubscribeDwsEventResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.unsubscribeDwsEventWithOptions(request, headers, runtime);
   }
 
   /**
