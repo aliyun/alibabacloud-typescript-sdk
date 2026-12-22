@@ -24,7 +24,7 @@ export class AssignQualityRuleOfAllRuleScopeSchedulesRequestAssignCommand extend
    * This parameter is required.
    * 
    * @example
-   * Average
+   * 948193027
    */
   watchId?: number;
   static names(): { [key: string]: string } {

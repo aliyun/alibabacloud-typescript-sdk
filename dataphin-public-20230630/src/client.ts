@@ -686,6 +686,74 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates multiple derived metric drafts. Available since v6.5.0.
+   * 
+   * @remarks
+   * Creates one or more automatically calculated derived metric drafts at a time without autocommit. First, use ListStatPeriods to select an epoch, and then invoke GetDerivedIndexOptions for each AtomicIndexId and StatPeriodId. The system matches or generates an aggregate table based on the selected granularity, so you do not need to pass the aggregate table ID. Upon success, read Data.Items in the input order, extract the DerivedIndexId of each item to form an array, and pass it to SubmitDerivedIndex. If the invocation fails, use ListDerivedIndex to verify by name before deciding whether to retry.
+   * 
+   * @param tmpReq - BatchCreateDerivedIndexesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns BatchCreateDerivedIndexesResponse
+   */
+  async batchCreateDerivedIndexesWithOptions(tmpReq: $_model.BatchCreateDerivedIndexesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.BatchCreateDerivedIndexesResponse> {
+    tmpReq.validate();
+    let request = new $_model.BatchCreateDerivedIndexesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "BatchCreateDerivedIndexes",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.BatchCreateDerivedIndexesResponse>(await this.callApi(params, req, runtime), new $_model.BatchCreateDerivedIndexesResponse({}));
+  }
+
+  /**
+   * Creates multiple derived metric drafts. Available since v6.5.0.
+   * 
+   * @remarks
+   * Creates one or more automatically calculated derived metric drafts at a time without autocommit. First, use ListStatPeriods to select an epoch, and then invoke GetDerivedIndexOptions for each AtomicIndexId and StatPeriodId. The system matches or generates an aggregate table based on the selected granularity, so you do not need to pass the aggregate table ID. Upon success, read Data.Items in the input order, extract the DerivedIndexId of each item to form an array, and pass it to SubmitDerivedIndex. If the invocation fails, use ListDerivedIndex to verify by name before deciding whether to retry.
+   * 
+   * @param request - BatchCreateDerivedIndexesRequest
+   * @returns BatchCreateDerivedIndexesResponse
+   */
+  async batchCreateDerivedIndexes(request: $_model.BatchCreateDerivedIndexesRequest): Promise<$_model.BatchCreateDerivedIndexesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.batchCreateDerivedIndexesWithOptions(request, runtime);
+  }
+
+  /**
    * Creates knowledge graph entity records in batches. Available since version v6.1.1.
    * 
    * @param tmpReq - BatchCreateKgEntityRequest
@@ -1364,6 +1432,74 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 创建原子指标草稿
+   * 
+   * @remarks
+   * 创建原生原子指标草稿。为已上线业务实体的每种所需时效提供一条计算逻辑。来源是事件事实表时可省略时间字段，流程事实表需提供事件时间字段，维度表和快照事实表还要提供时间格式。创建后用 Data.AtomicIndexId 调用 UpdateAtomicIndex 或 SubmitAtomicIndex。
+   * 
+   * @param tmpReq - CreateAtomicIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateAtomicIndexResponse
+   */
+  async createAtomicIndexWithOptions(tmpReq: $_model.CreateAtomicIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAtomicIndexResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateAtomicIndexShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateAtomicIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateAtomicIndexResponse>(await this.callApi(params, req, runtime), new $_model.CreateAtomicIndexResponse({}));
+  }
+
+  /**
+   * 创建原子指标草稿
+   * 
+   * @remarks
+   * 创建原生原子指标草稿。为已上线业务实体的每种所需时效提供一条计算逻辑。来源是事件事实表时可省略时间字段，流程事实表需提供事件时间字段，维度表和快照事实表还要提供时间格式。创建后用 Data.AtomicIndexId 调用 UpdateAtomicIndex 或 SubmitAtomicIndex。
+   * 
+   * @param request - CreateAtomicIndexRequest
+   * @returns CreateAtomicIndexResponse
+   */
+  async createAtomicIndex(request: $_model.CreateAtomicIndexRequest): Promise<$_model.CreateAtomicIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createAtomicIndexWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a Basic (single-environment) project.
    * 
    * @param tmpReq - CreateBasicProjectRequest
@@ -1542,6 +1678,74 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a business condition draft. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Creates a basic business condition draft for an online business entity. Specify a filter expression for each source instead of a complete query statement. After creation, use Data.BizConditionId to call UpdateBizCondition or SubmitBizCondition. To combine existing business conditions, use CreateCompositeBizCondition.
+   * 
+   * @param tmpReq - CreateBizConditionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateBizConditionResponse
+   */
+  async createBizConditionWithOptions(tmpReq: $_model.CreateBizConditionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateBizConditionResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateBizConditionShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateBizCondition",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateBizConditionResponse>(await this.callApi(params, req, runtime), new $_model.CreateBizConditionResponse({}));
+  }
+
+  /**
+   * Creates a business condition draft. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Creates a basic business condition draft for an online business entity. Specify a filter expression for each source instead of a complete query statement. After creation, use Data.BizConditionId to call UpdateBizCondition or SubmitBizCondition. To combine existing business conditions, use CreateCompositeBizCondition.
+   * 
+   * @param request - CreateBizConditionRequest
+   * @returns CreateBizConditionResponse
+   */
+  async createBizCondition(request: $_model.CreateBizConditionRequest): Promise<$_model.CreateBizConditionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createBizConditionWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a business entity.
    * 
    * @param tmpReq - CreateBizEntityRequest
@@ -1713,6 +1917,74 @@ export default class Client extends OpenApi {
   async createBizUnit(request: $_model.CreateBizUnitRequest): Promise<$_model.CreateBizUnitResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.createBizUnitWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a draft of a composite business condition. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Combines at least two submitted business conditions under the same business entity into a new condition by using AND or OR. All references must share exactly one set of common source tables and timeliness. After the operation succeeds, use Data.BizConditionId to call UpdateCompositeBizCondition or SubmitBizCondition.
+   * 
+   * @param tmpReq - CreateCompositeBizConditionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateCompositeBizConditionResponse
+   */
+  async createCompositeBizConditionWithOptions(tmpReq: $_model.CreateCompositeBizConditionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateCompositeBizConditionResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateCompositeBizConditionShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateCompositeBizCondition",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateCompositeBizConditionResponse>(await this.callApi(params, req, runtime), new $_model.CreateCompositeBizConditionResponse({}));
+  }
+
+  /**
+   * Creates a draft of a composite business condition. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Combines at least two submitted business conditions under the same business entity into a new condition by using AND or OR. All references must share exactly one set of common source tables and timeliness. After the operation succeeds, use Data.BizConditionId to call UpdateCompositeBizCondition or SubmitBizCondition.
+   * 
+   * @param request - CreateCompositeBizConditionRequest
+   * @returns CreateCompositeBizConditionResponse
+   */
+  async createCompositeBizCondition(request: $_model.CreateCompositeBizConditionRequest): Promise<$_model.CreateCompositeBizConditionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createCompositeBizConditionWithOptions(request, runtime);
   }
 
   /**
@@ -2200,6 +2472,74 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a draft derived atomic metric. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Writes a formula by using the English names of submitted atomic metrics in the current business unit to create a draft derived atomic metric. At least one available common computing timeliness must exist. After the operation succeeds, use Data.AtomicIndexId to call UpdateDerivedAtomicIndex or SubmitAtomicIndex. To create derived metrics by statistical period, dimension, and qualifier, use BatchCreateDerivedIndexes instead.
+   * 
+   * @param tmpReq - CreateDerivedAtomicIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateDerivedAtomicIndexResponse
+   */
+  async createDerivedAtomicIndexWithOptions(tmpReq: $_model.CreateDerivedAtomicIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDerivedAtomicIndexResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateDerivedAtomicIndexShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateDerivedAtomicIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateDerivedAtomicIndexResponse>(await this.callApi(params, req, runtime), new $_model.CreateDerivedAtomicIndexResponse({}));
+  }
+
+  /**
+   * Creates a draft derived atomic metric. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Writes a formula by using the English names of submitted atomic metrics in the current business unit to create a draft derived atomic metric. At least one available common computing timeliness must exist. After the operation succeeds, use Data.AtomicIndexId to call UpdateDerivedAtomicIndex or SubmitAtomicIndex. To create derived metrics by statistical period, dimension, and qualifier, use BatchCreateDerivedIndexes instead.
+   * 
+   * @param request - CreateDerivedAtomicIndexRequest
+   * @returns CreateDerivedAtomicIndexResponse
+   */
+  async createDerivedAtomicIndex(request: $_model.CreateDerivedAtomicIndexRequest): Promise<$_model.CreateDerivedAtomicIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createDerivedAtomicIndexWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a Dev-Prod (dual-environment) project.
    * 
    * @param tmpReq - CreateDevProdProjectRequest
@@ -2258,6 +2598,74 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a dimension table draft. Released in version 6.5.0.
+   * 
+   * @remarks
+   * Creates a common, enumeration, or virtual dimension draft for an online business object. You must specify the validity period for a common dimension, provide complete enumeration values for an enumeration dimension, and no source configuration is required for a virtual dimension. After saving, call GetDimTable with Data.ModelId and set QueryDraft to true. For a common dimension, use UpdateDimTable to complete fields and scheduling. For an enumeration dimension, use UpdateEnumDimTable. For a virtual dimension, you can only modify basic information. Call SubmitDimTable when the draft is ready.
+   * 
+   * @param tmpReq - CreateDimTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateDimTableResponse
+   */
+  async createDimTableWithOptions(tmpReq: $_model.CreateDimTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDimTableResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateDimTableShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateDimTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateDimTableResponse>(await this.callApi(params, req, runtime), new $_model.CreateDimTableResponse({}));
+  }
+
+  /**
+   * Creates a dimension table draft. Released in version 6.5.0.
+   * 
+   * @remarks
+   * Creates a common, enumeration, or virtual dimension draft for an online business object. You must specify the validity period for a common dimension, provide complete enumeration values for an enumeration dimension, and no source configuration is required for a virtual dimension. After saving, call GetDimTable with Data.ModelId and set QueryDraft to true. For a common dimension, use UpdateDimTable to complete fields and scheduling. For an enumeration dimension, use UpdateEnumDimTable. For a virtual dimension, you can only modify basic information. Call SubmitDimTable when the draft is ready.
+   * 
+   * @param request - CreateDimTableRequest
+   * @returns CreateDimTableResponse
+   */
+  async createDimTable(request: $_model.CreateDimTableRequest): Promise<$_model.CreateDimTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createDimTableWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a menu tree directory to support features such as compute tasks, data integration, and synchronization tasks.
    * 
    * @param tmpReq - CreateDirectoryRequest
@@ -2313,6 +2721,74 @@ export default class Client extends OpenApi {
   async createDirectory(request: $_model.CreateDirectoryRequest): Promise<$_model.CreateDirectoryResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.createDirectoryWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a fact table draft. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Creates a draft of an event, snapshot, or process fact table by using an online business activity. Specify the full table name and time granularity. After the operation succeeds, call GetFactTable with the Data.ModelId value and set QueryDraft to true. Then, call UpdateFactTable to save the fields, sources, and scheduling configurations. After checking the dependencies, call SubmitFactTable.
+   * 
+   * @param tmpReq - CreateFactTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateFactTableResponse
+   */
+  async createFactTableWithOptions(tmpReq: $_model.CreateFactTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateFactTableResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateFactTableShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateFactTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateFactTableResponse>(await this.callApi(params, req, runtime), new $_model.CreateFactTableResponse({}));
+  }
+
+  /**
+   * Creates a fact table draft. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Creates a draft of an event, snapshot, or process fact table by using an online business activity. Specify the full table name and time granularity. After the operation succeeds, call GetFactTable with the Data.ModelId value and set QueryDraft to true. Then, call UpdateFactTable to save the fields, sources, and scheduling configurations. After checking the dependencies, call SubmitFactTable.
+   * 
+   * @param request - CreateFactTableRequest
+   * @returns CreateFactTableResponse
+   */
+  async createFactTable(request: $_model.CreateFactTableRequest): Promise<$_model.CreateFactTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createFactTableWithOptions(request, runtime);
   }
 
   /**
@@ -3862,6 +4338,70 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes an atomic metric. Available since version 6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of a specified atomic metric. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to native and derived atomic metrics. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+   * 
+   * @param request - DeleteAtomicIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteAtomicIndexResponse
+   */
+  async deleteAtomicIndexWithOptions(request: $_model.DeleteAtomicIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteAtomicIndexResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.atomicIndexId)) {
+      query["AtomicIndexId"] = request.atomicIndexId;
+    }
+
+    if (!$dara.isNull(request.deleteComment)) {
+      query["DeleteComment"] = request.deleteComment;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteAtomicIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteAtomicIndexResponse>(await this.callApi(params, req, runtime), new $_model.DeleteAtomicIndexResponse({}));
+  }
+
+  /**
+   * Deletes an atomic metric. Available since version 6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of a specified atomic metric. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to native and derived atomic metrics. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+   * 
+   * @param request - DeleteAtomicIndexRequest
+   * @returns DeleteAtomicIndexResponse
+   */
+  async deleteAtomicIndex(request: $_model.DeleteAtomicIndexRequest): Promise<$_model.DeleteAtomicIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteAtomicIndexWithOptions(request, runtime);
+  }
+
+  /**
    * Deletes an offline computing task. If the task is not offline, you must take it offline before deleting it.
    * 
    * @param tmpReq - DeleteBatchTaskRequest
@@ -3917,6 +4457,70 @@ export default class Client extends OpenApi {
   async deleteBatchTask(request: $_model.DeleteBatchTaskRequest): Promise<$_model.DeleteBatchTaskResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteBatchTaskWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a business filter. Available since version 6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of a specified business filter. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to basic and composite business filters. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+   * 
+   * @param request - DeleteBizConditionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteBizConditionResponse
+   */
+  async deleteBizConditionWithOptions(request: $_model.DeleteBizConditionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteBizConditionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bizConditionId)) {
+      query["BizConditionId"] = request.bizConditionId;
+    }
+
+    if (!$dara.isNull(request.deleteComment)) {
+      query["DeleteComment"] = request.deleteComment;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteBizCondition",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteBizConditionResponse>(await this.callApi(params, req, runtime), new $_model.DeleteBizConditionResponse({}));
+  }
+
+  /**
+   * Deletes a business filter. Available since version 6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of a specified business filter. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to basic and composite business filters. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+   * 
+   * @param request - DeleteBizConditionRequest
+   * @returns DeleteBizConditionResponse
+   */
+  async deleteBizCondition(request: $_model.DeleteBizConditionRequest): Promise<$_model.DeleteBizConditionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteBizConditionWithOptions(request, runtime);
   }
 
   /**
@@ -4452,6 +5056,138 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes derived metrics. Available since v6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of the specified derived metrics. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target IDs and downstream impacts before proceeding. You can process multiple derived metrics in the same project at a time, but registered and attached metrics are not supported. Check the results of each item based on the ModelId in the returned details. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later and do not initiate the operation repeatedly.
+   * 
+   * @param tmpReq - DeleteDerivedIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteDerivedIndexResponse
+   */
+  async deleteDerivedIndexWithOptions(tmpReq: $_model.DeleteDerivedIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteDerivedIndexResponse> {
+    tmpReq.validate();
+    let request = new $_model.DeleteDerivedIndexShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteDerivedIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteDerivedIndexResponse>(await this.callApi(params, req, runtime), new $_model.DeleteDerivedIndexResponse({}));
+  }
+
+  /**
+   * Deletes derived metrics. Available since v6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of the specified derived metrics. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target IDs and downstream impacts before proceeding. You can process multiple derived metrics in the same project at a time, but registered and attached metrics are not supported. Check the results of each item based on the ModelId in the returned details. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later and do not initiate the operation repeatedly.
+   * 
+   * @param request - DeleteDerivedIndexRequest
+   * @returns DeleteDerivedIndexResponse
+   */
+  async deleteDerivedIndex(request: $_model.DeleteDerivedIndexRequest): Promise<$_model.DeleteDerivedIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteDerivedIndexWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a dimension table. Available since v6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of a specified dimension table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to common, enumeration, and virtual dimensions. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+   * 
+   * @param request - DeleteDimTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteDimTableResponse
+   */
+  async deleteDimTableWithOptions(request: $_model.DeleteDimTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteDimTableResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.deleteComment)) {
+      query["DeleteComment"] = request.deleteComment;
+    }
+
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteDimTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteDimTableResponse>(await this.callApi(params, req, runtime), new $_model.DeleteDimTableResponse({}));
+  }
+
+  /**
+   * Deletes a dimension table. Available since v6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of a specified dimension table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to common, enumeration, and virtual dimensions. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+   * 
+   * @param request - DeleteDimTableRequest
+   * @returns DeleteDimTableResponse
+   */
+  async deleteDimTable(request: $_model.DeleteDimTableRequest): Promise<$_model.DeleteDimTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteDimTableWithOptions(request, runtime);
+  }
+
+  /**
    * Deletes a folder in the menu tree.
    * 
    * @param request - DeleteDirectoryRequest
@@ -4503,6 +5239,70 @@ export default class Client extends OpenApi {
   async deleteDirectory(request: $_model.DeleteDirectoryRequest): Promise<$_model.DeleteDirectoryResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteDirectoryWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a fact table. Available since v6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of a specified fact table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Confirm the target ID and downstream impacts before proceeding. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later instead of initiating the operation repeatedly.
+   * 
+   * @param request - DeleteFactTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteFactTableResponse
+   */
+  async deleteFactTableWithOptions(request: $_model.DeleteFactTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteFactTableResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.deleteComment)) {
+      query["DeleteComment"] = request.deleteComment;
+    }
+
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteFactTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteFactTableResponse>(await this.callApi(params, req, runtime), new $_model.DeleteFactTableResponse({}));
+  }
+
+  /**
+   * Deletes a fact table. Available since v6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of a specified fact table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Confirm the target ID and downstream impacts before proceeding. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later instead of initiating the operation repeatedly.
+   * 
+   * @param request - DeleteFactTableRequest
+   * @returns DeleteFactTableResponse
+   */
+  async deleteFactTable(request: $_model.DeleteFactTableRequest): Promise<$_model.DeleteFactTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteFactTableWithOptions(request, runtime);
   }
 
   /**
@@ -5692,6 +6492,70 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes an aggregate table. Available since v6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of a specified aggregate table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impact before proceeding. Use ListSummaryTables or GetSummaryTable to confirm the ProjectId and ModelId. A successful call only indicates that the request is accepted. Pass the Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operating user, and ProjectId to query the result. If the status is RUNNING, query again later and do not repeat the operation.
+   * 
+   * @param request - DeleteSummaryTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteSummaryTableResponse
+   */
+  async deleteSummaryTableWithOptions(request: $_model.DeleteSummaryTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteSummaryTableResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.deleteComment)) {
+      query["DeleteComment"] = request.deleteComment;
+    }
+
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteSummaryTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteSummaryTableResponse>(await this.callApi(params, req, runtime), new $_model.DeleteSummaryTableResponse({}));
+  }
+
+  /**
+   * Deletes an aggregate table. Available since v6.5.0.
+   * 
+   * @remarks
+   * Deletes the draft and submitted versions of a specified aggregate table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impact before proceeding. Use ListSummaryTables or GetSummaryTable to confirm the ProjectId and ModelId. A successful call only indicates that the request is accepted. Pass the Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operating user, and ProjectId to query the result. If the status is RUNNING, query again later and do not repeat the operation.
+   * 
+   * @param request - DeleteSummaryTableRequest
+   * @returns DeleteSummaryTableResponse
+   */
+  async deleteSummaryTable(request: $_model.DeleteSummaryTableRequest): Promise<$_model.DeleteSummaryTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteSummaryTableWithOptions(request, runtime);
+  }
+
+  /**
    * Deletes a custom function.
    * 
    * @param request - DeleteUdfRequest
@@ -5982,7 +6846,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes a DDL statement: creates a table on a data source based on the specified data source identifier and DDL statement.
+   * Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lake table format.
    * 
    * @param tmpReq - ExecuteDDLRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6033,7 +6897,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes a DDL statement: creates a table on a data source based on the specified data source identifier and DDL statement.
+   * Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lake table format.
    * 
    * @param request - ExecuteDDLRequest
    * @returns ExecuteDDLResponse
@@ -8644,6 +9508,70 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the optional configurations for a derived metric. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Before creating a derived metric, query the available sources, business conditions, and dimension paths based on a submitted atomic metric and a statistical period. A native atomic metric returns itself, while a derived atomic metric can return multiple deduplicated sources. Place the input parameters AtomicIndexId and StatPeriodId in each Items element of BatchCreateDerivedIndexes, and then configure the conditions and dimensions by using the AtomicIndexId of each source in Data.Parents. Re-query after changing the statistical period or atomic metric.
+   * 
+   * @param request - GetDerivedIndexOptionsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetDerivedIndexOptionsResponse
+   */
+  async getDerivedIndexOptionsWithOptions(request: $_model.GetDerivedIndexOptionsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetDerivedIndexOptionsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.atomicIndexId)) {
+      query["AtomicIndexId"] = request.atomicIndexId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.statPeriodId)) {
+      query["StatPeriodId"] = request.statPeriodId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetDerivedIndexOptions",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetDerivedIndexOptionsResponse>(await this.callApi(params, req, runtime), new $_model.GetDerivedIndexOptionsResponse({}));
+  }
+
+  /**
+   * Queries the optional configurations for a derived metric. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Before creating a derived metric, query the available sources, business conditions, and dimension paths based on a submitted atomic metric and a statistical period. A native atomic metric returns itself, while a derived atomic metric can return multiple deduplicated sources. Place the input parameters AtomicIndexId and StatPeriodId in each Items element of BatchCreateDerivedIndexes, and then configure the conditions and dimensions by using the AtomicIndexId of each source in Data.Parents. Re-query after changing the statistical period or atomic metric.
+   * 
+   * @param request - GetDerivedIndexOptionsRequest
+   * @returns GetDerivedIndexOptionsResponse
+   */
+  async getDerivedIndexOptions(request: $_model.GetDerivedIndexOptionsRequest): Promise<$_model.GetDerivedIndexOptionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getDerivedIndexOptionsWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the upstream dependencies of a development object.
    * 
    * @param request - GetDevObjectDependencyRequest
@@ -9467,6 +10395,66 @@ export default class Client extends OpenApi {
   async getLlmModelProviders(request: $_model.GetLlmModelProvidersRequest): Promise<$_model.GetLlmModelProvidersResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getLlmModelProvidersWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the results of asynchronous modeling operations. Released in version 6.5.0.
+   * 
+   * @remarks
+   * Tracks modeling submissions, offline operations, or deletions. Use the tenant ID, operating user ID, and ProjectId from when the operation was initiated, and pass the returned Data.SubmissionId exactly as is. Check whether the request is successful before checking Data.Status. If the status is RUNNING, requery using the same credential later. If the status is WAITING_APPROVAL, wait for approval. If the status is INTERRUPTED, resolve the issues in the details first. For terminal states, check Data.Items item by item to avoid duplicate operations on successful objects. If the submission is successful and PublishRequired is true, you must also publish it separately.
+   * 
+   * @param request - GetModelAsyncResultRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetModelAsyncResultResponse
+   */
+  async getModelAsyncResultWithOptions(request: $_model.GetModelAsyncResultRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetModelAsyncResultResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.submissionId)) {
+      query["SubmissionId"] = request.submissionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetModelAsyncResult",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetModelAsyncResultResponse>(await this.callApi(params, req, runtime), new $_model.GetModelAsyncResultResponse({}));
+  }
+
+  /**
+   * Queries the results of asynchronous modeling operations. Released in version 6.5.0.
+   * 
+   * @remarks
+   * Tracks modeling submissions, offline operations, or deletions. Use the tenant ID, operating user ID, and ProjectId from when the operation was initiated, and pass the returned Data.SubmissionId exactly as is. Check whether the request is successful before checking Data.Status. If the status is RUNNING, requery using the same credential later. If the status is WAITING_APPROVAL, wait for approval. If the status is INTERRUPTED, resolve the issues in the details first. For terminal states, check Data.Items item by item to avoid duplicate operations on successful objects. If the submission is successful and PublishRequired is true, you must also publish it separately.
+   * 
+   * @param request - GetModelAsyncResultRequest
+   * @returns GetModelAsyncResultResponse
+   */
+  async getModelAsyncResult(request: $_model.GetModelAsyncResultRequest): Promise<$_model.GetModelAsyncResultResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getModelAsyncResultWithOptions(request, runtime);
   }
 
   /**
@@ -12408,6 +13396,70 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries an aggregate table. Available since version 6.5.0.
+   * 
+   * @remarks
+   * Queries the current working version of an aggregate table in a specified environment, including the project, statistical granularity, primary key, partitions, and physical fields. Use the BizUnitId and ModelId returned by ListSummaryTables, and keep the same Env as the list query. You do not need to provide ProjectId or QueryDraft.
+   * 
+   * @param request - GetSummaryTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSummaryTableResponse
+   */
+  async getSummaryTableWithOptions(request: $_model.GetSummaryTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetSummaryTableResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bizUnitId)) {
+      query["BizUnitId"] = request.bizUnitId;
+    }
+
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSummaryTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSummaryTableResponse>(await this.callApi(params, req, runtime), new $_model.GetSummaryTableResponse({}));
+  }
+
+  /**
+   * Queries an aggregate table. Available since version 6.5.0.
+   * 
+   * @remarks
+   * Queries the current working version of an aggregate table in a specified environment, including the project, statistical granularity, primary key, partitions, and physical fields. Use the BizUnitId and ModelId returned by ListSummaryTables, and keep the same Env as the list query. You do not need to provide ProjectId or QueryDraft.
+   * 
+   * @param request - GetSummaryTableRequest
+   * @returns GetSummaryTableResponse
+   */
+  async getSummaryTable(request: $_model.GetSummaryTableRequest): Promise<$_model.GetSummaryTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getSummaryTableWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the dagrun information for all business dates of a data backfill workflow.
    * 
    * @param request - GetSupplementDagrunRequest
@@ -13874,11 +14926,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the specific field list of the APIs applied for by an application.
+   * Queries the specific field list of APIs applied for by an application.
    * 
    * @remarks
    * ## Request description
-   * This API operation allows you to query the APIs authorized to an application by providing the tenant ID, the AppKey of the data service application, or a keyword in the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity period (for the development and production environments), permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that pagination parameters are required.
+   * This API allows you to query APIs authorized to an application by providing the tenant ID, AppKey, or keywords of the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity periods for the development and production environments, permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that paging parameters are required.
    * 
    * @param tmpReq - ListAuthorizedDataServiceApiDetailsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13925,11 +14977,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the specific field list of the APIs applied for by an application.
+   * Queries the specific field list of APIs applied for by an application.
    * 
    * @remarks
    * ## Request description
-   * This API operation allows you to query the APIs authorized to an application by providing the tenant ID, the AppKey of the data service application, or a keyword in the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity period (for the development and production environments), permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that pagination parameters are required.
+   * This API allows you to query APIs authorized to an application by providing the tenant ID, AppKey, or keywords of the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity periods for the development and production environments, permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that paging parameters are required.
    * 
    * @param request - ListAuthorizedDataServiceApiDetailsRequest
    * @returns ListAuthorizedDataServiceApiDetailsResponse
@@ -15394,6 +16446,78 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs a paged query on logical tables with paging. Online version: v6.5.0.
+   * 
+   * @remarks
+   * Searches for dimension tables and fact tables that you have permissions to access within a project by page. To search by name, pass Query.Keyword, and then select GetDimTable or GetFactTable based on the returned TableType. Pass the original ProjectId, Env, and the ModelId of each row to the detail API. To read a recently saved draft, pass QueryDraft=true to the detail API. For aggregate tables, use ListSummaryTables.
+   * 
+   * @param tmpReq - ListLogicalTablesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListLogicalTablesResponse
+   */
+  async listLogicalTablesWithOptions(tmpReq: $_model.ListLogicalTablesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListLogicalTablesResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListLogicalTablesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.query)) {
+      request.queryShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.query, "Query", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.queryShrink)) {
+      body["Query"] = request.queryShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListLogicalTables",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListLogicalTablesResponse>(await this.callApi(params, req, runtime), new $_model.ListLogicalTablesResponse({}));
+  }
+
+  /**
+   * Performs a paged query on logical tables with paging. Online version: v6.5.0.
+   * 
+   * @remarks
+   * Searches for dimension tables and fact tables that you have permissions to access within a project by page. To search by name, pass Query.Keyword, and then select GetDimTable or GetFactTable based on the returned TableType. Pass the original ProjectId, Env, and the ModelId of each row to the detail API. To read a recently saved draft, pass QueryDraft=true to the detail API. For aggregate tables, use ListSummaryTables.
+   * 
+   * @param request - ListLogicalTablesRequest
+   * @returns ListLogicalTablesResponse
+   */
+  async listLogicalTables(request: $_model.ListLogicalTablesRequest): Promise<$_model.ListLogicalTablesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listLogicalTablesWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the downstream of a node. The query results can be used as a data reference when you create a data backfill workflow.
    * 
    * @param tmpReq - ListNodeDownStreamRequest
@@ -16512,7 +17636,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query to retrieve the row-level permissions of a specified user.
+   * Performs a paging query on the row-level permissions of a specified user.
    * 
    * @param tmpReq - ListRowPermissionByUserIdRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16559,7 +17683,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query to retrieve the row-level permissions of a specified user.
+   * Performs a paging query on the row-level permissions of a specified user.
    * 
    * @param request - ListRowPermissionByUserIdRequest
    * @returns ListRowPermissionByUserIdResponse
@@ -16913,6 +18037,70 @@ export default class Client extends OpenApi {
   async listStandards(request: $_model.ListStandardsRequest): Promise<$_model.ListStandardsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listStandardsWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paging query on statistical periods. Online version: v6.5.0.
+   * 
+   * @remarks
+   * Performs a paging query on the statistical periods of the current tenant and returns them in ascending order of statistical period ID. Use Query.Keyword to match the English or Chinese name. After selecting a period, pass StatPeriodId along with the submitted AtomicIndexId to GetDerivedIndexOptions, and use the same pair of IDs when creating a derived metric.
+   * 
+   * @param tmpReq - ListStatPeriodsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListStatPeriodsResponse
+   */
+  async listStatPeriodsWithOptions(tmpReq: $_model.ListStatPeriodsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListStatPeriodsResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListStatPeriodsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.query)) {
+      request.queryShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.query, "Query", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.queryShrink)) {
+      body["Query"] = request.queryShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListStatPeriods",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListStatPeriodsResponse>(await this.callApi(params, req, runtime), new $_model.ListStatPeriodsResponse({}));
+  }
+
+  /**
+   * Performs a paging query on statistical periods. Online version: v6.5.0.
+   * 
+   * @remarks
+   * Performs a paging query on the statistical periods of the current tenant and returns them in ascending order of statistical period ID. Use Query.Keyword to match the English or Chinese name. After selecting a period, pass StatPeriodId along with the submitted AtomicIndexId to GetDerivedIndexOptions, and use the same pair of IDs when creating a derived metric.
+   * 
+   * @param request - ListStatPeriodsRequest
+   * @returns ListStatPeriodsResponse
+   */
+  async listStatPeriods(request: $_model.ListStatPeriodsRequest): Promise<$_model.ListStatPeriodsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listStatPeriodsWithOptions(request, runtime);
   }
 
   /**
@@ -17275,6 +18463,78 @@ export default class Client extends OpenApi {
   async listSubmitRecords(request: $_model.ListSubmitRecordsRequest): Promise<$_model.ListSubmitRecordsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listSubmitRecordsWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paging query on aggregate tables. Online version: v6.5.0.
+   * 
+   * @remarks
+   * Performs a paging query on aggregate tables that you have permissions to view by business unit and environment. You can narrow down the scope by using Query.Keyword or Query.PeriodTypes. To query details, pass the BizUnitId, ModelId, and original Env of the current row to GetSummaryTable. To take the table offline or delete it, use the ProjectId and ModelId of the row.
+   * 
+   * @param tmpReq - ListSummaryTablesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSummaryTablesResponse
+   */
+  async listSummaryTablesWithOptions(tmpReq: $_model.ListSummaryTablesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListSummaryTablesResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListSummaryTablesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.query)) {
+      request.queryShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.query, "Query", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.bizUnitId)) {
+      query["BizUnitId"] = request.bizUnitId;
+    }
+
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.queryShrink)) {
+      body["Query"] = request.queryShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSummaryTables",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSummaryTablesResponse>(await this.callApi(params, req, runtime), new $_model.ListSummaryTablesResponse({}));
+  }
+
+  /**
+   * Performs a paging query on aggregate tables. Online version: v6.5.0.
+   * 
+   * @remarks
+   * Performs a paging query on aggregate tables that you have permissions to view by business unit and environment. You can narrow down the scope by using Query.Keyword or Query.PeriodTypes. To query details, pass the BizUnitId, ModelId, and original Env of the current row to GetSummaryTable. To take the table offline or delete it, use the ProjectId and ModelId of the row.
+   * 
+   * @param request - ListSummaryTablesRequest
+   * @returns ListSummaryTablesResponse
+   */
+  async listSummaryTables(request: $_model.ListSummaryTablesRequest): Promise<$_model.ListSummaryTablesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listSummaryTablesWithOptions(request, runtime);
   }
 
   /**
@@ -17684,6 +18944,70 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Takes an atomic metric offline. Introduced in v6.5.0.
+   * 
+   * @remarks
+   * Takes a submitted atomic metric offline. You cannot take an atomic metric offline if it only has a draft. This operation applies to native and derived atomic metrics. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - OfflineAtomicIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OfflineAtomicIndexResponse
+   */
+  async offlineAtomicIndexWithOptions(request: $_model.OfflineAtomicIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OfflineAtomicIndexResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.atomicIndexId)) {
+      query["AtomicIndexId"] = request.atomicIndexId;
+    }
+
+    if (!$dara.isNull(request.offlineComment)) {
+      query["OfflineComment"] = request.offlineComment;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OfflineAtomicIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OfflineAtomicIndexResponse>(await this.callApi(params, req, runtime), new $_model.OfflineAtomicIndexResponse({}));
+  }
+
+  /**
+   * Takes an atomic metric offline. Introduced in v6.5.0.
+   * 
+   * @remarks
+   * Takes a submitted atomic metric offline. You cannot take an atomic metric offline if it only has a draft. This operation applies to native and derived atomic metrics. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - OfflineAtomicIndexRequest
+   * @returns OfflineAtomicIndexResponse
+   */
+  async offlineAtomicIndex(request: $_model.OfflineAtomicIndexRequest): Promise<$_model.OfflineAtomicIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.offlineAtomicIndexWithOptions(request, runtime);
+  }
+
+  /**
    * Takes an offline computing task offline.
    * 
    * @param request - OfflineBatchTaskRequest
@@ -17742,6 +19066,70 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Takes a business condition offline. Available since version 6.5.0.
+   * 
+   * @remarks
+   * Takes a submitted business condition offline. A business condition cannot be taken offline if it only has a draft. This operation applies to basic and composite business conditions. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to GetModelAsyncResult, along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - OfflineBizConditionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OfflineBizConditionResponse
+   */
+  async offlineBizConditionWithOptions(request: $_model.OfflineBizConditionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OfflineBizConditionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bizConditionId)) {
+      query["BizConditionId"] = request.bizConditionId;
+    }
+
+    if (!$dara.isNull(request.offlineComment)) {
+      query["OfflineComment"] = request.offlineComment;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OfflineBizCondition",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OfflineBizConditionResponse>(await this.callApi(params, req, runtime), new $_model.OfflineBizConditionResponse({}));
+  }
+
+  /**
+   * Takes a business condition offline. Available since version 6.5.0.
+   * 
+   * @remarks
+   * Takes a submitted business condition offline. A business condition cannot be taken offline if it only has a draft. This operation applies to basic and composite business conditions. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to GetModelAsyncResult, along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - OfflineBizConditionRequest
+   * @returns OfflineBizConditionResponse
+   */
+  async offlineBizCondition(request: $_model.OfflineBizConditionRequest): Promise<$_model.OfflineBizConditionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.offlineBizConditionWithOptions(request, runtime);
+  }
+
+  /**
    * Takes a business entity offline.
    * 
    * @param tmpReq - OfflineBizEntityRequest
@@ -17797,6 +19185,202 @@ export default class Client extends OpenApi {
   async offlineBizEntity(request: $_model.OfflineBizEntityRequest): Promise<$_model.OfflineBizEntityResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.offlineBizEntityWithOptions(request, runtime);
+  }
+
+  /**
+   * Takes derived metrics offline. Released in version v6.5.0.
+   * 
+   * @remarks
+   * Takes submitted derived metrics offline. Derived metrics that exist only as drafts cannot be taken offline. You can take multiple derived metrics in the same project offline at a time. Registered and mounted metrics are not supported. Check the results of each item based on the ModelId returned in the details. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operation user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+   * 
+   * @param tmpReq - OfflineDerivedIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OfflineDerivedIndexResponse
+   */
+  async offlineDerivedIndexWithOptions(tmpReq: $_model.OfflineDerivedIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OfflineDerivedIndexResponse> {
+    tmpReq.validate();
+    let request = new $_model.OfflineDerivedIndexShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OfflineDerivedIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OfflineDerivedIndexResponse>(await this.callApi(params, req, runtime), new $_model.OfflineDerivedIndexResponse({}));
+  }
+
+  /**
+   * Takes derived metrics offline. Released in version v6.5.0.
+   * 
+   * @remarks
+   * Takes submitted derived metrics offline. Derived metrics that exist only as drafts cannot be taken offline. You can take multiple derived metrics in the same project offline at a time. Registered and mounted metrics are not supported. Check the results of each item based on the ModelId returned in the details. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operation user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - OfflineDerivedIndexRequest
+   * @returns OfflineDerivedIndexResponse
+   */
+  async offlineDerivedIndex(request: $_model.OfflineDerivedIndexRequest): Promise<$_model.OfflineDerivedIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.offlineDerivedIndexWithOptions(request, runtime);
+  }
+
+  /**
+   * Takes a dimension table offline. Available since v6.5.0.
+   * 
+   * @remarks
+   * Takes a submitted dimension table offline. A dimension table cannot be taken offline if it only has a draft. This operation applies to common, enumeration, and virtual dimensions. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query the result again later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - OfflineDimTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OfflineDimTableResponse
+   */
+  async offlineDimTableWithOptions(request: $_model.OfflineDimTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OfflineDimTableResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.offlineComment)) {
+      query["OfflineComment"] = request.offlineComment;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OfflineDimTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OfflineDimTableResponse>(await this.callApi(params, req, runtime), new $_model.OfflineDimTableResponse({}));
+  }
+
+  /**
+   * Takes a dimension table offline. Available since v6.5.0.
+   * 
+   * @remarks
+   * Takes a submitted dimension table offline. A dimension table cannot be taken offline if it only has a draft. This operation applies to common, enumeration, and virtual dimensions. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query the result again later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - OfflineDimTableRequest
+   * @returns OfflineDimTableResponse
+   */
+  async offlineDimTable(request: $_model.OfflineDimTableRequest): Promise<$_model.OfflineDimTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.offlineDimTableWithOptions(request, runtime);
+  }
+
+  /**
+   * 下线事实表
+   * 
+   * @remarks
+   * 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+   * 
+   * @param request - OfflineFactTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OfflineFactTableResponse
+   */
+  async offlineFactTableWithOptions(request: $_model.OfflineFactTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OfflineFactTableResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.offlineComment)) {
+      query["OfflineComment"] = request.offlineComment;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OfflineFactTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OfflineFactTableResponse>(await this.callApi(params, req, runtime), new $_model.OfflineFactTableResponse({}));
+  }
+
+  /**
+   * 下线事实表
+   * 
+   * @remarks
+   * 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+   * 
+   * @param request - OfflineFactTableRequest
+   * @returns OfflineFactTableResponse
+   */
+  async offlineFactTable(request: $_model.OfflineFactTableRequest): Promise<$_model.OfflineFactTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.offlineFactTableWithOptions(request, runtime);
   }
 
   /**
@@ -17990,6 +19574,70 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Takes an aggregate table offline. Available since v6.5.0.
+   * 
+   * @remarks
+   * Takes a submitted aggregate table offline. An aggregate table cannot be taken offline if it only has a draft. Use ListSummaryTables or GetSummaryTable to confirm the ProjectId and ModelId first. A successful call only indicates that the request is accepted. Pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operating user, and ProjectId to query the result. If the status is RUNNING, query again later and do not repeat the operation.
+   * 
+   * @param request - OfflineSummaryTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OfflineSummaryTableResponse
+   */
+  async offlineSummaryTableWithOptions(request: $_model.OfflineSummaryTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OfflineSummaryTableResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.offlineComment)) {
+      query["OfflineComment"] = request.offlineComment;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OfflineSummaryTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OfflineSummaryTableResponse>(await this.callApi(params, req, runtime), new $_model.OfflineSummaryTableResponse({}));
+  }
+
+  /**
+   * Takes an aggregate table offline. Available since v6.5.0.
+   * 
+   * @remarks
+   * Takes a submitted aggregate table offline. An aggregate table cannot be taken offline if it only has a draft. Use ListSummaryTables or GetSummaryTable to confirm the ProjectId and ModelId first. A successful call only indicates that the request is accepted. Pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operating user, and ProjectId to query the result. If the status is RUNNING, query again later and do not repeat the operation.
+   * 
+   * @param request - OfflineSummaryTableRequest
+   * @returns OfflineSummaryTableResponse
+   */
+  async offlineSummaryTable(request: $_model.OfflineSummaryTableRequest): Promise<$_model.OfflineSummaryTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.offlineSummaryTableWithOptions(request, runtime);
+  }
+
+  /**
    * Brings a business entity online.
    * 
    * @param tmpReq - OnlineBizEntityRequest
@@ -18165,6 +19813,66 @@ export default class Client extends OpenApi {
   async parseBatchTaskDependency(request: $_model.ParseBatchTaskDependencyRequest): Promise<$_model.ParseBatchTaskDependencyResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.parseBatchTaskDependencyWithOptions(request, runtime);
+  }
+
+  /**
+   * Resolves the upstream dependencies of a logical table. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Resolves the scheduling dependencies of the current working version of a common dimension table or fact table. Save the source and field mappings before passing ProjectId and ModelId. This operation is read-only. It does not save data or automatically attach a root node. Save Data.UpstreamNodes as Command.Schedule.UpstreamNodes in UpdateDimTable or UpdateFactTable. If the result is empty, verify that no upstream dependencies exist. If a root node must be attached and Data.RootNode has a value, pass [Data.RootNode]. Do not directly write an empty array back to a table that already has dependencies.
+   * 
+   * @param request - ParseLogicalTableDependencyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ParseLogicalTableDependencyResponse
+   */
+  async parseLogicalTableDependencyWithOptions(request: $_model.ParseLogicalTableDependencyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ParseLogicalTableDependencyResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ParseLogicalTableDependency",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ParseLogicalTableDependencyResponse>(await this.callApi(params, req, runtime), new $_model.ParseLogicalTableDependencyResponse({}));
+  }
+
+  /**
+   * Resolves the upstream dependencies of a logical table. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Resolves the scheduling dependencies of the current working version of a common dimension table or fact table. Save the source and field mappings before passing ProjectId and ModelId. This operation is read-only. It does not save data or automatically attach a root node. Save Data.UpstreamNodes as Command.Schedule.UpstreamNodes in UpdateDimTable or UpdateFactTable. If the result is empty, verify that no upstream dependencies exist. If a root node must be attached and Data.RootNode has a value, pass [Data.RootNode]. Do not directly write an empty array back to a table that already has dependencies.
+   * 
+   * @param request - ParseLogicalTableDependencyRequest
+   * @returns ParseLogicalTableDependencyResponse
+   */
+  async parseLogicalTableDependency(request: $_model.ParseLogicalTableDependencyRequest): Promise<$_model.ParseLogicalTableDependencyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.parseLogicalTableDependencyWithOptions(request, runtime);
   }
 
   /**
@@ -19658,6 +21366,70 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Submits an atomic metric. Released in version v6.5.0.
+   * 
+   * @remarks
+   * Submits the current draft of an atomic metric. This operation applies to native and derived atomic metrics. After a successful submission, check the PublishRequired field. If the value is true, you must publish the metric separately. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - SubmitAtomicIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitAtomicIndexResponse
+   */
+  async submitAtomicIndexWithOptions(request: $_model.SubmitAtomicIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitAtomicIndexResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.atomicIndexId)) {
+      query["AtomicIndexId"] = request.atomicIndexId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.submitComment)) {
+      query["SubmitComment"] = request.submitComment;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitAtomicIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitAtomicIndexResponse>(await this.callApi(params, req, runtime), new $_model.SubmitAtomicIndexResponse({}));
+  }
+
+  /**
+   * Submits an atomic metric. Released in version v6.5.0.
+   * 
+   * @remarks
+   * Submits the current draft of an atomic metric. This operation applies to native and derived atomic metrics. After a successful submission, check the PublishRequired field. If the value is true, you must publish the metric separately. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - SubmitAtomicIndexRequest
+   * @returns SubmitAtomicIndexResponse
+   */
+  async submitAtomicIndex(request: $_model.SubmitAtomicIndexRequest): Promise<$_model.SubmitAtomicIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitAtomicIndexWithOptions(request, runtime);
+  }
+
+  /**
    * Submits an offline computing task.
    * 
    * @param tmpReq - SubmitBatchTaskRequest
@@ -19775,6 +21547,266 @@ export default class Client extends OpenApi {
   async submitBatchTemplate(request: $_model.SubmitBatchTemplateRequest): Promise<$_model.SubmitBatchTemplateResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.submitBatchTemplateWithOptions(request, runtime);
+  }
+
+  /**
+   * Submits a business filter. Released in version 6.5.0.
+   * 
+   * @remarks
+   * Submits the current draft of a business filter. This operation applies to basic and composite business filters. After a successful submission, check the PublishRequired field. If the value is true, you must publish the filter separately. A successful call only indicates that the request is accepted. To query the result, pass the original ProjectId, tenant ID, operator ID, and Data.SubmissionId to the GetModelAsyncResult operation. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - SubmitBizConditionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitBizConditionResponse
+   */
+  async submitBizConditionWithOptions(request: $_model.SubmitBizConditionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitBizConditionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bizConditionId)) {
+      query["BizConditionId"] = request.bizConditionId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.submitComment)) {
+      query["SubmitComment"] = request.submitComment;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitBizCondition",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitBizConditionResponse>(await this.callApi(params, req, runtime), new $_model.SubmitBizConditionResponse({}));
+  }
+
+  /**
+   * Submits a business filter. Released in version 6.5.0.
+   * 
+   * @remarks
+   * Submits the current draft of a business filter. This operation applies to basic and composite business filters. After a successful submission, check the PublishRequired field. If the value is true, you must publish the filter separately. A successful call only indicates that the request is accepted. To query the result, pass the original ProjectId, tenant ID, operator ID, and Data.SubmissionId to the GetModelAsyncResult operation. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - SubmitBizConditionRequest
+   * @returns SubmitBizConditionResponse
+   */
+  async submitBizCondition(request: $_model.SubmitBizConditionRequest): Promise<$_model.SubmitBizConditionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitBizConditionWithOptions(request, runtime);
+  }
+
+  /**
+   * Submits derived metrics. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Submits the current draft of derived metrics. You can operate on multiple derived metrics in the same project at a time, but registering and mounting metrics is not supported. Verify each result based on the ModelId returned in the details. After a successful submission, check PublishRequired. If the value is true, you must publish the metrics separately. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId exactly as returned to GetModelAsyncResult, along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later and do not repeatedly initiate the operation.
+   * 
+   * @param tmpReq - SubmitDerivedIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitDerivedIndexResponse
+   */
+  async submitDerivedIndexWithOptions(tmpReq: $_model.SubmitDerivedIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitDerivedIndexResponse> {
+    tmpReq.validate();
+    let request = new $_model.SubmitDerivedIndexShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitDerivedIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitDerivedIndexResponse>(await this.callApi(params, req, runtime), new $_model.SubmitDerivedIndexResponse({}));
+  }
+
+  /**
+   * Submits derived metrics. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Submits the current draft of derived metrics. You can operate on multiple derived metrics in the same project at a time, but registering and mounting metrics is not supported. Verify each result based on the ModelId returned in the details. After a successful submission, check PublishRequired. If the value is true, you must publish the metrics separately. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId exactly as returned to GetModelAsyncResult, along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later and do not repeatedly initiate the operation.
+   * 
+   * @param request - SubmitDerivedIndexRequest
+   * @returns SubmitDerivedIndexResponse
+   */
+  async submitDerivedIndex(request: $_model.SubmitDerivedIndexRequest): Promise<$_model.SubmitDerivedIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitDerivedIndexWithOptions(request, runtime);
+  }
+
+  /**
+   * Submits a dimension table. Available since v6.5.0.
+   * 
+   * @remarks
+   * Submits the current draft of a dimension table. This operation applies to common, enumeration, and virtual dimensions. For tables with scheduling, save valid dependencies first. If approval is required, wait for the approval to complete before querying the status. After a successful submission, check the PublishRequired field. If the value is true, you must publish the table separately. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - SubmitDimTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitDimTableResponse
+   */
+  async submitDimTableWithOptions(request: $_model.SubmitDimTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitDimTableResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.submitComment)) {
+      query["SubmitComment"] = request.submitComment;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitDimTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitDimTableResponse>(await this.callApi(params, req, runtime), new $_model.SubmitDimTableResponse({}));
+  }
+
+  /**
+   * Submits a dimension table. Available since v6.5.0.
+   * 
+   * @remarks
+   * Submits the current draft of a dimension table. This operation applies to common, enumeration, and virtual dimensions. For tables with scheduling, save valid dependencies first. If approval is required, wait for the approval to complete before querying the status. After a successful submission, check the PublishRequired field. If the value is true, you must publish the table separately. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.
+   * 
+   * @param request - SubmitDimTableRequest
+   * @returns SubmitDimTableResponse
+   */
+  async submitDimTable(request: $_model.SubmitDimTableRequest): Promise<$_model.SubmitDimTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitDimTableWithOptions(request, runtime);
+  }
+
+  /**
+   * 提交事实表
+   * 
+   * @remarks
+   * 提交事实表的当前草稿。适用于事实逻辑表。有调度的表请先保存有效依赖。若需审批，等待审批完成后再查询。提交成功后检查 PublishRequired，值为 true 时还需另行发布。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+   * 
+   * @param request - SubmitFactTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitFactTableResponse
+   */
+  async submitFactTableWithOptions(request: $_model.SubmitFactTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitFactTableResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.submitComment)) {
+      query["SubmitComment"] = request.submitComment;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitFactTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitFactTableResponse>(await this.callApi(params, req, runtime), new $_model.SubmitFactTableResponse({}));
+  }
+
+  /**
+   * 提交事实表
+   * 
+   * @remarks
+   * 提交事实表的当前草稿。适用于事实逻辑表。有调度的表请先保存有效依赖。若需审批，等待审批完成后再查询。提交成功后检查 PublishRequired，值为 true 时还需另行发布。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+   * 
+   * @param request - SubmitFactTableRequest
+   * @returns SubmitFactTableResponse
+   */
+  async submitFactTable(request: $_model.SubmitFactTableRequest): Promise<$_model.SubmitFactTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitFactTableWithOptions(request, runtime);
   }
 
   /**
@@ -20390,6 +22422,78 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates the draft of an atomic metric. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Saves the draft of a native atomic metric. You can modify the basic information other than the name, or completely replace the Logics configured by time granularity. Omitted fields retain their original values. For derived atomic metrics, use UpdateDerivedAtomicIndex. Call SubmitAtomicIndex after saving.
+   * 
+   * @param tmpReq - UpdateAtomicIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateAtomicIndexResponse
+   */
+  async updateAtomicIndexWithOptions(tmpReq: $_model.UpdateAtomicIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAtomicIndexResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateAtomicIndexShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.atomicIndexId)) {
+      query["AtomicIndexId"] = request.atomicIndexId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateAtomicIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateAtomicIndexResponse>(await this.callApi(params, req, runtime), new $_model.UpdateAtomicIndexResponse({}));
+  }
+
+  /**
+   * Updates the draft of an atomic metric. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Saves the draft of a native atomic metric. You can modify the basic information other than the name, or completely replace the Logics configured by time granularity. Omitted fields retain their original values. For derived atomic metrics, use UpdateDerivedAtomicIndex. Call SubmitAtomicIndex after saving.
+   * 
+   * @param request - UpdateAtomicIndexRequest
+   * @returns UpdateAtomicIndexResponse
+   */
+  async updateAtomicIndex(request: $_model.UpdateAtomicIndexRequest): Promise<$_model.UpdateAtomicIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateAtomicIndexWithOptions(request, runtime);
+  }
+
+  /**
    * Updates a Basic (single-environment) project. The project name cannot be modified. You must specify the current project name.
    * 
    * @param tmpReq - UpdateBasicProjectRequest
@@ -20626,6 +22730,78 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates a business condition draft. Available since v6.5.0.
+   * 
+   * @remarks
+   * Saves a basic business condition draft. You must pass BizEntityId even if you only modify basic information. When adjusting filter logic, pass the complete Logics for each time period. Existing segmented logic cannot be overwritten by this operation. Call SubmitBizCondition after saving.
+   * 
+   * @param tmpReq - UpdateBizConditionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateBizConditionResponse
+   */
+  async updateBizConditionWithOptions(tmpReq: $_model.UpdateBizConditionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateBizConditionResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateBizConditionShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.bizConditionId)) {
+      query["BizConditionId"] = request.bizConditionId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateBizCondition",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateBizConditionResponse>(await this.callApi(params, req, runtime), new $_model.UpdateBizConditionResponse({}));
+  }
+
+  /**
+   * Updates a business condition draft. Available since v6.5.0.
+   * 
+   * @remarks
+   * Saves a basic business condition draft. You must pass BizEntityId even if you only modify basic information. When adjusting filter logic, pass the complete Logics for each time period. Existing segmented logic cannot be overwritten by this operation. Call SubmitBizCondition after saving.
+   * 
+   * @param request - UpdateBizConditionRequest
+   * @returns UpdateBizConditionResponse
+   */
+  async updateBizCondition(request: $_model.UpdateBizConditionRequest): Promise<$_model.UpdateBizConditionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateBizConditionWithOptions(request, runtime);
+  }
+
+  /**
    * Updates a business entity.
    * 
    * @param tmpReq - UpdateBizEntityRequest
@@ -20797,6 +22973,78 @@ export default class Client extends OpenApi {
   async updateBizUnit(request: $_model.UpdateBizUnitRequest): Promise<$_model.UpdateBizUnitResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateBizUnitWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates a composite business condition draft. Available since version 6.5.0.
+   * 
+   * @remarks
+   * Saves a composite business condition draft. You must pass BizEntityId even if you only modify basic information. If you omit Expression, the original combination is retained. If you pass Expression, the entire expression is replaced. This operation cannot overwrite multi-validity period combinations or segmented logic. After saving, call SubmitBizCondition.
+   * 
+   * @param tmpReq - UpdateCompositeBizConditionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateCompositeBizConditionResponse
+   */
+  async updateCompositeBizConditionWithOptions(tmpReq: $_model.UpdateCompositeBizConditionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateCompositeBizConditionResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateCompositeBizConditionShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.bizConditionId)) {
+      query["BizConditionId"] = request.bizConditionId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateCompositeBizCondition",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateCompositeBizConditionResponse>(await this.callApi(params, req, runtime), new $_model.UpdateCompositeBizConditionResponse({}));
+  }
+
+  /**
+   * Updates a composite business condition draft. Available since version 6.5.0.
+   * 
+   * @remarks
+   * Saves a composite business condition draft. You must pass BizEntityId even if you only modify basic information. If you omit Expression, the original combination is retained. If you pass Expression, the entire expression is replaced. This operation cannot overwrite multi-validity period combinations or segmented logic. After saving, call SubmitBizCondition.
+   * 
+   * @param request - UpdateCompositeBizConditionRequest
+   * @returns UpdateCompositeBizConditionResponse
+   */
+  async updateCompositeBizCondition(request: $_model.UpdateCompositeBizConditionRequest): Promise<$_model.UpdateCompositeBizConditionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateCompositeBizConditionWithOptions(request, runtime);
   }
 
   /**
@@ -21414,6 +23662,150 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates the draft of a derived atomic metric. Released in version 6.5.0.
+   * 
+   * @remarks
+   * Saves the basic information, data domain, or calculation formula of a derived atomic metric. Omit the Expression parameter if you only modify the basic information. When you change the formula, ensure that at least one timeliness option is available. If downstream dependencies prevent the removal of a timeliness option, resolve the dependencies first. After saving, call SubmitAtomicIndex.
+   * 
+   * @param tmpReq - UpdateDerivedAtomicIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateDerivedAtomicIndexResponse
+   */
+  async updateDerivedAtomicIndexWithOptions(tmpReq: $_model.UpdateDerivedAtomicIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateDerivedAtomicIndexResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateDerivedAtomicIndexShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.atomicIndexId)) {
+      query["AtomicIndexId"] = request.atomicIndexId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateDerivedAtomicIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateDerivedAtomicIndexResponse>(await this.callApi(params, req, runtime), new $_model.UpdateDerivedAtomicIndexResponse({}));
+  }
+
+  /**
+   * Updates the draft of a derived atomic metric. Released in version 6.5.0.
+   * 
+   * @remarks
+   * Saves the basic information, data domain, or calculation formula of a derived atomic metric. Omit the Expression parameter if you only modify the basic information. When you change the formula, ensure that at least one timeliness option is available. If downstream dependencies prevent the removal of a timeliness option, resolve the dependencies first. After saving, call SubmitAtomicIndex.
+   * 
+   * @param request - UpdateDerivedAtomicIndexRequest
+   * @returns UpdateDerivedAtomicIndexResponse
+   */
+  async updateDerivedAtomicIndex(request: $_model.UpdateDerivedAtomicIndexRequest): Promise<$_model.UpdateDerivedAtomicIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateDerivedAtomicIndexWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates a derived metric draft. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Saves only the working version of an automatically calculated derived metric. You can modify the basic information, business filters for each source, or scheduling configurations. Modifying the statistical period, atomic metric, statistical granularity, and path is not supported. Before modifying filters, call GetDerivedIndexOptions based on the original metric and period. After saving, add Data.DerivedIndexId to the DerivedIndexIdList parameter of SubmitDerivedIndex.
+   * 
+   * @param tmpReq - UpdateDerivedIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateDerivedIndexResponse
+   */
+  async updateDerivedIndexWithOptions(tmpReq: $_model.UpdateDerivedIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateDerivedIndexResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateDerivedIndexShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.derivedIndexId)) {
+      query["DerivedIndexId"] = request.derivedIndexId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateDerivedIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateDerivedIndexResponse>(await this.callApi(params, req, runtime), new $_model.UpdateDerivedIndexResponse({}));
+  }
+
+  /**
+   * Updates a derived metric draft. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Saves only the working version of an automatically calculated derived metric. You can modify the basic information, business filters for each source, or scheduling configurations. Modifying the statistical period, atomic metric, statistical granularity, and path is not supported. Before modifying filters, call GetDerivedIndexOptions based on the original metric and period. After saving, add Data.DerivedIndexId to the DerivedIndexIdList parameter of SubmitDerivedIndex.
+   * 
+   * @param request - UpdateDerivedIndexRequest
+   * @returns UpdateDerivedIndexResponse
+   */
+  async updateDerivedIndex(request: $_model.UpdateDerivedIndexRequest): Promise<$_model.UpdateDerivedIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateDerivedIndexWithOptions(request, runtime);
+  }
+
+  /**
    * Modifies a Dev-Prod (dual-environment) project.
    * 
    * @param tmpReq - UpdateDevProdProjectRequest
@@ -21469,6 +23861,222 @@ export default class Client extends OpenApi {
   async updateDevProdProject(request: $_model.UpdateDevProdProjectRequest): Promise<$_model.UpdateDevProdProjectResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateDevProdProjectWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates a dimension table draft. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Saves the working version of a common dimension or virtual dimension. To modify only basic information, pass only DisplayName or Description. Before editing the structure of a common dimension, call GetDimTable to query the draft and retain the IDs of the primary key and system partition. For virtual dimensions, only basic information can be modified. For enumeration dimensions, use UpdateEnumDimTable. Hierarchy dimensions are not supported. After saving, you must call SubmitDimTable.
+   * 
+   * @param tmpReq - UpdateDimTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateDimTableResponse
+   */
+  async updateDimTableWithOptions(tmpReq: $_model.UpdateDimTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateDimTableResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateDimTableShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateDimTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateDimTableResponse>(await this.callApi(params, req, runtime), new $_model.UpdateDimTableResponse({}));
+  }
+
+  /**
+   * Updates a dimension table draft. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Saves the working version of a common dimension or virtual dimension. To modify only basic information, pass only DisplayName or Description. Before editing the structure of a common dimension, call GetDimTable to query the draft and retain the IDs of the primary key and system partition. For virtual dimensions, only basic information can be modified. For enumeration dimensions, use UpdateEnumDimTable. Hierarchy dimensions are not supported. After saving, you must call SubmitDimTable.
+   * 
+   * @param request - UpdateDimTableRequest
+   * @returns UpdateDimTableResponse
+   */
+  async updateDimTable(request: $_model.UpdateDimTableRequest): Promise<$_model.UpdateDimTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateDimTableWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates the draft of an enumeration dimension table. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Saves the working version of an enumeration dimension table. You can modify only the basic information or replace the entire set of enumeration values. To add, modify, or remove a single enumeration value, first call GetDimTable to query the draft, merge the changes, and then pass the complete EnumValues. After saving, call SubmitDimTable.
+   * 
+   * @param tmpReq - UpdateEnumDimTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateEnumDimTableResponse
+   */
+  async updateEnumDimTableWithOptions(tmpReq: $_model.UpdateEnumDimTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateEnumDimTableResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateEnumDimTableShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateEnumDimTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateEnumDimTableResponse>(await this.callApi(params, req, runtime), new $_model.UpdateEnumDimTableResponse({}));
+  }
+
+  /**
+   * Updates the draft of an enumeration dimension table. Release version: v6.5.0.
+   * 
+   * @remarks
+   * Saves the working version of an enumeration dimension table. You can modify only the basic information or replace the entire set of enumeration values. To add, modify, or remove a single enumeration value, first call GetDimTable to query the draft, merge the changes, and then pass the complete EnumValues. After saving, call SubmitDimTable.
+   * 
+   * @param request - UpdateEnumDimTableRequest
+   * @returns UpdateEnumDimTableResponse
+   */
+  async updateEnumDimTable(request: $_model.UpdateEnumDimTableRequest): Promise<$_model.UpdateEnumDimTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateEnumDimTableWithOptions(request, runtime);
+  }
+
+  /**
+   * 更新事实表草稿
+   * 
+   * @remarks
+   * 保存事件、快照或流程事实表的工作版本。只改基本信息或调度时省略 Attributes 和 Sources。调整结构前先用 GetFactTable 查询草稿并保留原字段 ID。来源变更后可用 ParseLogicalTableDependency 重新解析并保存调度依赖。保存后调用 SubmitFactTable。不支持多事务事实表。
+   * 
+   * @param tmpReq - UpdateFactTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateFactTableResponse
+   */
+  async updateFactTableWithOptions(tmpReq: $_model.UpdateFactTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateFactTableResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateFactTableShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.command)) {
+      request.commandShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.command, "Command", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commandShrink)) {
+      body["Command"] = request.commandShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateFactTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateFactTableResponse>(await this.callApi(params, req, runtime), new $_model.UpdateFactTableResponse({}));
+  }
+
+  /**
+   * 更新事实表草稿
+   * 
+   * @remarks
+   * 保存事件、快照或流程事实表的工作版本。只改基本信息或调度时省略 Attributes 和 Sources。调整结构前先用 GetFactTable 查询草稿并保留原字段 ID。来源变更后可用 ParseLogicalTableDependency 重新解析并保存调度依赖。保存后调用 SubmitFactTable。不支持多事务事实表。
+   * 
+   * @param request - UpdateFactTableRequest
+   * @returns UpdateFactTableResponse
+   */
+  async updateFactTable(request: $_model.UpdateFactTableRequest): Promise<$_model.UpdateFactTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateFactTableWithOptions(request, runtime);
   }
 
   /**

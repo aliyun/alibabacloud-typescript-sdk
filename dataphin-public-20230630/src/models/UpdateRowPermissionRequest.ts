@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns extends $dara.Model {
   /**
    * @remarks
-   * The description of the mapping column.
+   * The description of the mapped column.
    * 
    * @example
    * Business ID
@@ -13,7 +13,7 @@ export class UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns 
   columnDesc?: string;
   /**
    * @remarks
-   * The name of the mapping column.
+   * The name of the mapped column.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns 
   columnName?: string;
   /**
    * @remarks
-   * The type of the mapping column.
+   * The type of the mapped column.
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns 
 export class UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions extends $dara.Model {
   /**
    * @remarks
-   * The name of the mapping column.
+   * The name of the mapped column.
    * 
    * This parameter is required.
    * 
@@ -69,7 +69,7 @@ export class UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpression
   mappingColumnName?: string;
   /**
    * @remarks
-   * The expression operator.
+   * The operator of the expression.
    * 
    * This parameter is required.
    * 
@@ -86,7 +86,7 @@ export class UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpression
   subConditions?: any[];
   /**
    * @remarks
-   * The expression type.
+   * The type of the expression.
    * 
    * This parameter is required.
    * 
@@ -96,7 +96,7 @@ export class UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpression
   type?: string;
   /**
    * @remarks
-   * The operand values of the expression.
+   * The values of the expression operands.
    */
   values?: string[];
   static names(): { [key: string]: string } {
@@ -228,17 +228,17 @@ export class UpdateRowPermissionRequestUpdateRowPermissionCommandRules extends $
   isDelete?: boolean;
   /**
    * @remarks
-   * The rule name.
+   * The name of the rule.
    * 
    * This parameter is required.
    * 
    * @example
-   * Control business ID greater than 100
+   * Control business IDs greater than 100
    */
   ruleName?: string;
   /**
    * @remarks
-   * The rule scope type.
+   * The scope type of the rule.
    * 
    * This parameter is required.
    * 
@@ -248,7 +248,7 @@ export class UpdateRowPermissionRequestUpdateRowPermissionCommandRules extends $
   scopeType?: string;
   /**
    * @remarks
-   * The rule status.
+   * The status of the rule.
    * 
    * @example
    * 1
@@ -299,7 +299,7 @@ export class UpdateRowPermissionRequestUpdateRowPermissionCommandRules extends $
 export class UpdateRowPermissionRequestUpdateRowPermissionCommandTables extends $dara.Model {
   /**
    * @remarks
-   * The table column.
+   * The column of the table.
    * 
    * This parameter is required.
    * 
@@ -309,7 +309,7 @@ export class UpdateRowPermissionRequestUpdateRowPermissionCommandTables extends 
   columnName?: string;
   /**
    * @remarks
-   * The name of the mapping column.
+   * The name of the mapped column.
    * 
    * This parameter is required.
    * 
@@ -355,7 +355,7 @@ export class UpdateRowPermissionRequestUpdateRowPermissionCommandTables extends 
 export class UpdateRowPermissionRequestUpdateRowPermissionCommand extends $dara.Model {
   /**
    * @remarks
-   * The mapping columns.
+   * The mapped columns.
    * 
    * This parameter is required.
    */

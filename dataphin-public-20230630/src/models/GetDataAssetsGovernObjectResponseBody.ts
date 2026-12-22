@@ -255,7 +255,7 @@ export class GetDataAssetsGovernObjectResponseBodyGovernObjectInfoRelatedKnowled
 export class GetDataAssetsGovernObjectResponseBodyGovernObjectInfo extends $dara.Model {
   /**
    * @remarks
-   * The submission time.
+   * The report time in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2026-08-31 10:06:01
@@ -297,7 +297,7 @@ export class GetDataAssetsGovernObjectResponseBodyGovernObjectInfo extends $dara
    * The properties.
    * 
    * @example
-   * "properties": {
+   * {
    *                 "gmt_create": "2026-08-24 06:00:19.649",
    *                 "index_compute_type": "",
    *                 "table_env": "PROD",

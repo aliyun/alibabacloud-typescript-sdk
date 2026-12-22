@@ -22,20 +22,20 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResultDataAuthorized
   /**
    * @remarks
    * The data type of the parameter. Valid values:
-   * - 3: long integer
-   * - 0: string
-   * - 4: single-precision floating-point number
-   * - 11: array
-   * - 8: binary data
-   * - 2: short integer
-   * - 10: date and time (yyyy-MM-dd HH:mm:ss)
-   * - 1: integer
-   * - 12: integer array
-   * - 9: high-precision decimal number
-   * - 6: byte
-   * - 5: double-precision floating-point number
-   * - 13: string array
-   * - 7: boolean value
+   * - 3: Long integer.
+   * - 0: String.
+   * - 4: Single-precision floating-point number.
+   * - 11: Array.
+   * - 8: Binary data.
+   * - 2: Short integer.
+   * - 10: Date and time in the yyyy-MM-dd HH:mm:ss format.
+   * - 1: Integer.
+   * - 12: Integer array.
+   * - 9: High-precision decimal number.
+   * - 6: Byte.
+   * - 5: Double-precision floating-point number.
+   * - 13: String array.
+   * - 7: Boolean.
    * 
    * @example
    * 0
@@ -106,20 +106,20 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResultDataAuthorized
   /**
    * @remarks
    * The data type of the parameter. Valid values:
-   * - 3: long integer
-   * - 0: string
-   * - 4: single-precision floating-point number
-   * - 11: array
-   * - 8: binary data
-   * - 2: short integer
-   * - 10: date and time (yyyy-MM-dd HH:mm:ss)
-   * - 1: integer
-   * - 12: integer array
-   * - 9: high-precision decimal number
-   * - 6: byte
-   * - 5: double-precision floating-point number
-   * - 13: string array
-   * - 7: boolean value
+   * - 3: Long integer.
+   * - 0: String.
+   * - 4: Single-precision floating-point number.
+   * - 11: Array.
+   * - 8: Binary data.
+   * - 2: Short integer.
+   * - 10: Date and time in the yyyy-MM-dd HH:mm:ss format.
+   * - 1: Integer.
+   * - 12: Integer array.
+   * - 9: High-precision decimal number.
+   * - 6: Byte.
+   * - 5: Double-precision floating-point number.
+   * - 13: String array.
+   * - 7: Boolean.
    * 
    * @example
    * 0
@@ -197,7 +197,7 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResultData extends $
   appId?: number;
   /**
    * @remarks
-   * The type of the permission.
+   * The permission type.
    * 
    * @example
    * Usage permission
@@ -223,7 +223,7 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResultData extends $
   description?: string;
   /**
    * @remarks
-   * The validity period of the API permission in the development environment.
+   * The validity period of API permissions in the development environment.
    * 
    * @example
    * 2035-12-31
@@ -231,7 +231,7 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResultData extends $
   devAuthPeriod?: string;
   /**
    * @remarks
-   * The validity period of the API permission in the production environment.
+   * The validity period of API permissions in the production environment.
    * 
    * @example
    * 2035-12-31
@@ -298,7 +298,7 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResult extends $dara
   data?: ListAuthorizedDataServiceApiDetailsResponseBodyResultData[];
   /**
    * @remarks
-   * The total number of returned entries.
+   * The total count.
    * 
    * @example
    * 100

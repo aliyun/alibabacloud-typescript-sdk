@@ -10,7 +10,7 @@ export class DeleteDataServiceAppGroupRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 550980364236
+   * 2862
    */
   groupId?: number;
   /**

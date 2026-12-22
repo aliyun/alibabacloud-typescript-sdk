@@ -358,7 +358,7 @@ export class GetSupplementDagrunInstanceResponseBodyInstanceList extends $dara.M
    * The business date. The format is YYYY-MM-DD.
    * 
    * @example
-   * 2024-04-01
+   * 1767323045000
    */
   bizDate?: number;
   /**
@@ -366,7 +366,7 @@ export class GetSupplementDagrunInstanceResponseBodyInstanceList extends $dara.M
    * The scheduled date. The format is YYYY-MM-DD.
    * 
    * @example
-   * 2024-04-02
+   * 1767323045000
    */
   dueTime?: number;
   /**
@@ -382,7 +382,7 @@ export class GetSupplementDagrunInstanceResponseBodyInstanceList extends $dara.M
    * The time when the execution ended.
    * 
    * @example
-   * 2024-04-12 00:25:02
+   * 1767323105000
    */
   endExecuteTime?: number;
   /**
@@ -419,7 +419,7 @@ export class GetSupplementDagrunInstanceResponseBodyInstanceList extends $dara.M
    * The time when the execution started.
    * 
    * @example
-   * 2024-04-12 00:00:00
+   * 1767323045000
    */
   startExecuteTime?: number;
   /**

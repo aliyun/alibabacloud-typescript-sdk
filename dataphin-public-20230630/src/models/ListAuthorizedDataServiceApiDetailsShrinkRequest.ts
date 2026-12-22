@@ -22,7 +22,7 @@ export class ListAuthorizedDataServiceApiDetailsShrinkRequest extends $dara.Mode
   opTenantId?: number;
   /**
    * @remarks
-   * The operator ID.
+   * The operator user ID.
    * 
    * @example
    * 30001011

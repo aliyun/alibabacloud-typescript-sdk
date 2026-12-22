@@ -66,7 +66,7 @@ export class GetProjectResponseBodyProjectInfo extends $dara.Model {
    * The ID of the dependent data module.
    * 
    * @example
-   * Business unit ID
+   * 8798110261502316
    */
   bizUnitId?: number;
   /**
@@ -74,7 +74,7 @@ export class GetProjectResponseBodyProjectInfo extends $dara.Model {
    * The compute source ID.
    * 
    * @example
-   * Dependent compute source ID
+   * 2069892475239384
    */
   computeSourceId?: number;
   /**
@@ -180,7 +180,7 @@ export class GetProjectResponseBodyProjectInfo extends $dara.Model {
    * The real-time compute source ID.
    * 
    * @example
-   * Dependent real-time compute source ID
+   * 2663991483850497
    */
   streamComputeSourceId?: number;
   /**

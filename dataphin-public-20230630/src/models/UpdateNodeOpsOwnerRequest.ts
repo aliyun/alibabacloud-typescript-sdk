@@ -79,7 +79,7 @@ export class UpdateNodeOpsOwnerRequestCommand extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 123456
+   * ["30010012"]
    */
   opsOwnerList?: string[];
   static names(): { [key: string]: string } {

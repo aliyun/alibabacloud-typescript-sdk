@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRowPermissionByUserIdResponseBodyPageResultDataRulesExpressions extends $dara.Model {
   /**
    * @remarks
-   * The name of the mapped field.
+   * The name of the mapped column.
    * 
    * @example
    * business_id
@@ -75,7 +75,7 @@ export class ListRowPermissionByUserIdResponseBodyPageResultDataRulesExpressions
 export class ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingListAccounts extends $dara.Model {
   /**
    * @remarks
-   * The ID of the account bound to the rule.
+   * The ID of the bound account.
    * 
    * @example
    * 30008888
@@ -105,7 +105,7 @@ export class ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMapping
 export class ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingList extends $dara.Model {
   /**
    * @remarks
-   * The type of the account bound to the rule.
+   * The type of the bound account.
    * 
    * @example
    * PERSONAL
@@ -243,7 +243,7 @@ export class ListRowPermissionByUserIdResponseBodyPageResultDataTables extends $
   columnName?: string;
   /**
    * @remarks
-   * The name of the mapped field.
+   * The name of the mapped column.
    * 
    * @example
    * Interception rule
@@ -375,7 +375,7 @@ export class ListRowPermissionByUserIdResponseBodyPageResultData extends $dara.M
 export class ListRowPermissionByUserIdResponseBodyPageResult extends $dara.Model {
   /**
    * @remarks
-   * The query results.
+   * The query result.
    */
   data?: ListRowPermissionByUserIdResponseBodyPageResultData[];
   /**
@@ -415,7 +415,7 @@ export class ListRowPermissionByUserIdResponseBodyPageResult extends $dara.Model
 export class ListRowPermissionByUserIdResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. OK indicates that the request is successful.
+   * The error code. A value of OK indicates that the request is successful.
    * 
    * @example
    * OK

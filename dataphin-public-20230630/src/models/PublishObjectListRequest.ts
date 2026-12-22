@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PublishObjectListRequestPublishCommand extends $dara.Model {
   /**
    * @remarks
-   * The publish message. The maximum string length is 1,024 characters.
+   * The publish information. The maximum length of the string is 1,024 characters.
    * 
    * This parameter is required.
    * 
@@ -18,7 +18,7 @@ export class PublishObjectListRequestPublishCommand extends $dara.Model {
    * Specifies whether to enable publish approval. Default value: false.
    * 
    * @example
-   * true/false
+   * true
    */
   openPublishApprove?: boolean;
   /**
@@ -33,7 +33,7 @@ export class PublishObjectListRequestPublishCommand extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The list of IDs of the submit records to be published. A maximum of 50 submit IDs are supported.
+   * The list of pending publish record IDs to be published. The maximum number of submit IDs is 50.
    * 
    * This parameter is required.
    */

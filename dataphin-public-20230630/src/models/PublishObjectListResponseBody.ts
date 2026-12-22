@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PublishObjectListResponseBodyPublishResult extends $dara.Model {
   /**
    * @remarks
-   * The list of submit record IDs.
+   * The list of pending publish record IDs.
    */
   submitIdList?: number[];
   static names(): { [key: string]: string } {
@@ -35,7 +35,7 @@ export class PublishObjectListResponseBodyPublishResult extends $dara.Model {
 export class PublishObjectListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. OK indicates that the request is normal.
+   * The error code. A value of OK indicates that the request is successful.
    * 
    * @example
    * OK

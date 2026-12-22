@@ -16,7 +16,7 @@ export class CreateDataServiceAppGroupResponseBody extends $dara.Model {
    * The group ID.
    * 
    * @example
-   * 538893915703
+   * 9346
    */
   data?: number;
   /**

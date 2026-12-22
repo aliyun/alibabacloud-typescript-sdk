@@ -16,7 +16,7 @@ export class CreateDataServiceAppResponseBody extends $dara.Model {
    * The application ID.
    * 
    * @example
-   * -809333788831
+   * 770
    */
   data?: number;
   /**

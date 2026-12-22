@@ -8,7 +8,7 @@ export class GetPhysicalNodeOperationLogResponseBodyOperationLogList extends $da
    * The log details.
    * 
    * @example
-   * xx
+   * gquag: 据务数例业示qrti_dkgg务务，示示数务，数业业业业
    */
   context?: string;
   /**
