@@ -13,7 +13,7 @@ export class CreateSM2CertRequest extends $dara.Model {
   certName?: string;
   /**
    * @remarks
-   * The content of the SM encryption certificate.
+   * The content of the SM certificate. The content must be in PEM format.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -23,7 +23,7 @@ export class CreateSM2CertRequest extends $dara.Model {
   encryptCertificate?: string;
   /**
    * @remarks
-   * The private key content of the SM encryption certificate.
+   * The private key content of the SM certificate. The content must be in PEM format.
    * 
    * @example
    * -----BEGIN PRIVATE KEY-----
@@ -65,7 +65,7 @@ export class CreateSM2CertRequest extends $dara.Model {
   resourceManagerResourceGroupId?: string;
   /**
    * @remarks
-   * The content of the SM signing certificate.
+   * The content of the signing certificate for the SM certificate. The content must be in PEM format.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -75,7 +75,7 @@ export class CreateSM2CertRequest extends $dara.Model {
   signCertificate?: string;
   /**
    * @remarks
-   * The private key content of the SM signing certificate.
+   * The private key content of the signing certificate for the SM certificate. The content must be in PEM format.
    * 
    * @example
    * -----BEGIN PRIVATE KEY-----

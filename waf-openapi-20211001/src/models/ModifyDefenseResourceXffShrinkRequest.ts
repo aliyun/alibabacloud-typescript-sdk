@@ -93,6 +93,14 @@ export class ModifyDefenseResourceXffShrinkRequest extends $dara.Model {
   customHeaders?: string[];
   /**
    * @remarks
+   * The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).
+   * 
+   * @example
+   * test: Web_01.-
+   */
+  description?: string;
+  /**
+   * @remarks
    * Instance ID of the WAF instance.
    * 
    * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the WAF instance.
@@ -161,6 +169,7 @@ export class ModifyDefenseResourceXffShrinkRequest extends $dara.Model {
       acwV3SecureStatus: 'AcwV3SecureStatus',
       cookieConfigShrink: 'CookieConfig',
       customHeaders: 'CustomHeaders',
+      description: 'Description',
       instanceId: 'InstanceId',
       regionId: 'RegionId',
       resource: 'Resource',
@@ -177,6 +186,7 @@ export class ModifyDefenseResourceXffShrinkRequest extends $dara.Model {
       acwV3SecureStatus: 'number',
       cookieConfigShrink: 'string',
       customHeaders: { 'type': 'array', 'itemType': 'string' },
+      description: 'string',
       instanceId: 'string',
       regionId: 'string',
       resource: 'string',

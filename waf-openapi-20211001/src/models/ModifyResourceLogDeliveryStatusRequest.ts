@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyResourceLogDeliveryStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the log delivery configuration.
+   * The name of the external log delivery configuration.
    * 
-   * > This parameter is required when you enable log delivery by setting **Status** to **true**.
+   * > If you enable external log delivery by setting **Status** to **true**, you must specify this parameter.
    * 
    * @example
    * export-kafka
@@ -16,8 +16,7 @@ export class ModifyResourceLogDeliveryStatusRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the WAF instance.
-   * 
-   * > Call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
+   * > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the WAF instance.
    * 
    * This parameter is required.
    * 
@@ -39,7 +38,7 @@ export class ModifyResourceLogDeliveryStatusRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The protected object for which you want to modify the log delivery status.
+   * The protected object to be modified.
    * 
    * This parameter is required.
    * 
@@ -57,11 +56,11 @@ export class ModifyResourceLogDeliveryStatusRequest extends $dara.Model {
   resourceManagerResourceGroupId?: string;
   /**
    * @remarks
-   * Indicates whether to enable log delivery for the protected object. Valid values:
+   * The external log delivery status of the protected object. Valid values:
    * 
-   * - **true**: enables log delivery.
+   * - **true**: enabled
    * 
-   * - **false**: disables log delivery.
+   * - **false**: shutdown
    * 
    * This parameter is required.
    * 

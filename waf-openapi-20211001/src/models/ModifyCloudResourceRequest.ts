@@ -305,13 +305,15 @@ export class ModifyCloudResourceRequestRedirect extends $dara.Model {
   writeTimeout?: number;
   /**
    * @remarks
-   * The method that WAF uses to obtain the actual IP address of the client. Valid values:
+   * Specifies how WAF obtains the real IP address of the client. Valid values:
    * 
-   * - **0**: The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.
+   * - **0**: Client traffic is not forwarded by any other Layer 7 proxy before it reaches WAF.
    * 
-   * - **1**: WAF reads the first value of the X-Forwarded-For (XFF) header field in the request as the client IP address.
+   * - **1**: WAF reads the first value of the X-Forwarded-For (XFF) field in the request header as the client IP address.
    * 
-   * - **2**: WAF reads the value of a custom header field that you specify in the request as the client IP address.
+   * - **2**: WAF reads the value of a custom field that you configured in the request header as the client IP address.
+   * 
+   * - **3**: WAF reads the client IP address from the Proxy Protocol header.
    * 
    * @example
    * 0
@@ -394,6 +396,16 @@ export class ModifyCloudResourceRequest extends $dara.Model {
   cloudResourceId?: string;
   /**
    * @remarks
+   * Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+   * - **true**: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+   * - **false**: Initiates a normal request. The specified operation is performed after the check succeeds.
+   * 
+   * @example
+   * false
+   */
+  dryRun?: boolean;
+  /**
+   * @remarks
    * The ID of the WAF instance.
    * 
    * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -441,6 +453,7 @@ export class ModifyCloudResourceRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       cloudResourceId: 'CloudResourceId',
+      dryRun: 'DryRun',
       instanceId: 'InstanceId',
       listen: 'Listen',
       redirect: 'Redirect',
@@ -452,6 +465,7 @@ export class ModifyCloudResourceRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       cloudResourceId: 'string',
+      dryRun: 'boolean',
       instanceId: 'string',
       listen: ModifyCloudResourceRequestListen,
       redirect: ModifyCloudResourceRequestRedirect,

@@ -501,6 +501,10 @@ export default class Client extends OpenApi {
     }
 
     let query = { };
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
@@ -647,6 +651,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.detail)) {
       query["Detail"] = request.detail;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
     }
 
     if (!$dara.isNull(request.instanceId)) {
@@ -988,6 +996,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
     }
 
     if (!$dara.isNull(request.instanceId)) {
@@ -1893,6 +1905,10 @@ export default class Client extends OpenApi {
       query["CloudResourceId"] = request.cloudResourceId;
     }
 
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
@@ -2013,6 +2029,10 @@ export default class Client extends OpenApi {
   async deleteDefenseResourceWithOptions(request: $_model.DeleteDefenseResourceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteDefenseResourceResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
@@ -2321,6 +2341,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.domainId)) {
       query["DomainId"] = request.domainId;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
     }
 
     if (!$dara.isNull(request.instanceId)) {
@@ -14009,6 +14033,10 @@ export default class Client extends OpenApi {
       query["CloudResourceId"] = request.cloudResourceId;
     }
 
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
@@ -14354,6 +14382,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.customHeaders)) {
       query["CustomHeaders"] = request.customHeaders;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
     }
 
     if (!$dara.isNull(request.instanceId)) {
@@ -14857,6 +14889,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.domainId)) {
       query["DomainId"] = request.domainId;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
     }
 
     if (!$dara.isNull(request.instanceId)) {
@@ -15886,7 +15922,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the log delivery status of a protected object in Web Application Firewall (WAF).
+   * Modifies the external log delivery status of a protected object.
    * 
    * @param request - ModifyResourceLogDeliveryStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15937,7 +15973,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the log delivery status of a protected object in Web Application Firewall (WAF).
+   * Modifies the external log delivery status of a protected object.
    * 
    * @param request - ModifyResourceLogDeliveryStatusRequest
    * @returns ModifyResourceLogDeliveryStatusResponse

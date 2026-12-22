@@ -15,6 +15,16 @@ export class ModifyCloudResourceShrinkRequest extends $dara.Model {
   cloudResourceId?: string;
   /**
    * @remarks
+   * Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+   * - **true**: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+   * - **false**: Initiates a normal request. The specified operation is performed after the check succeeds.
+   * 
+   * @example
+   * false
+   */
+  dryRun?: boolean;
+  /**
+   * @remarks
    * The ID of the WAF instance.
    * 
    * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -62,6 +72,7 @@ export class ModifyCloudResourceShrinkRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       cloudResourceId: 'CloudResourceId',
+      dryRun: 'DryRun',
       instanceId: 'InstanceId',
       listenShrink: 'Listen',
       redirectShrink: 'Redirect',
@@ -73,6 +84,7 @@ export class ModifyCloudResourceShrinkRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       cloudResourceId: 'string',
+      dryRun: 'boolean',
       instanceId: 'string',
       listenShrink: 'string',
       redirectShrink: 'string',

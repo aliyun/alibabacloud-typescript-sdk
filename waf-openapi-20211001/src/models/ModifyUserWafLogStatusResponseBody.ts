@@ -12,6 +12,9 @@ export class ModifyUserWafLogStatusResponseBody extends $dara.Model {
    */
   logStoreName?: string;
   /**
+   * @remarks
+   * The name of the Simple Log Service project.
+   * 
    * @example
    * wafng-project-xxxxxxx-cn-hangzhou
    */
@@ -28,7 +31,7 @@ export class ModifyUserWafLogStatusResponseBody extends $dara.Model {
   projectName?: boolean;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * D7861F61-5B61-****-A47C-6B19160*****

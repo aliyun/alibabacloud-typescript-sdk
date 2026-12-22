@@ -33,6 +33,16 @@ export class ModifyDomainShrinkRequest extends $dara.Model {
   domainId?: string;
   /**
    * @remarks
+   * Specifies whether to enable dry run mode. If this parameter is not specified, a regular request is sent. Valid values:
+   * - **true**: A dry run request is sent. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+   * - **false**: A regular request is sent. The specified operation is performed if the check succeeds.
+   * 
+   * @example
+   * false
+   */
+  dryRun?: boolean;
+  /**
+   * @remarks
    * The ID of the WAF instance.
    * 
    * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -76,6 +86,7 @@ export class ModifyDomainShrinkRequest extends $dara.Model {
       accessType: 'AccessType',
       domain: 'Domain',
       domainId: 'DomainId',
+      dryRun: 'DryRun',
       instanceId: 'InstanceId',
       listenShrink: 'Listen',
       redirectShrink: 'Redirect',
@@ -88,6 +99,7 @@ export class ModifyDomainShrinkRequest extends $dara.Model {
       accessType: 'string',
       domain: 'string',
       domainId: 'string',
+      dryRun: 'boolean',
       instanceId: 'string',
       listenShrink: 'string',
       redirectShrink: 'string',

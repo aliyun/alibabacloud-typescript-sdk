@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyResourceLogDeliveryStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The name of the log delivery configuration.
+   * The name of the external log delivery configuration.
    * 
    * @example
    * test1
@@ -13,11 +13,11 @@ export class ModifyResourceLogDeliveryStatusResponseBody extends $dara.Model {
   deliveryName?: string;
   /**
    * @remarks
-   * The type of log delivery destination for the protected object. Valid values:
+   * The external log delivery type for the protected object. Valid values:
    * 
-   * - **syslog**: logs are delivered to a syslog server.
+   * - **syslog**: delivers logs to a syslog service.
    * 
-   * - **kafka**: logs are delivered to a Kafka cluster.
+   * - **kafka**: delivers logs to a Kafka service.
    * 
    * @example
    * sls
@@ -33,11 +33,11 @@ export class ModifyResourceLogDeliveryStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether log delivery is enabled for the protected object. Valid values:
+   * The external log delivery status of the protected object. Valid values:
    * 
-   * - **true**: Log delivery is enabled.
+   * - **true**: enabled
    * 
-   * - **false**: Log delivery is disabled.
+   * - **false**: shutdown
    * 
    * @example
    * true
