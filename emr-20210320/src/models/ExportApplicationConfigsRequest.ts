@@ -19,13 +19,18 @@ export class ExportApplicationConfigsRequest extends $dara.Model {
    * c-b933c5aac8fe****
    */
   clusterId?: string;
+  /**
+   * @remarks
+   * The configuration scope. Valid values: CLUSTER, NODE_GROUP, NODE, and ALL.
+   * 
+   * @example
+   * CLUSTER
+   */
   configScope?: string;
   /**
    * @remarks
-   * The mode for exporting service configurations. Valid values:
-   * 
+   * The export mode for service configurations. Valid values:
    * - MODIFICATION
-   * 
    * - ALL
    * 
    * @example
@@ -34,17 +39,23 @@ export class ExportApplicationConfigsRequest extends $dara.Model {
   exportMode?: string;
   /**
    * @remarks
-   * The file format of the exported application configurations. Valid values:
-   * 
+   * The file format for exporting application configurations. Valid values:
    * - JSON
-   * 
    * - XML
    * 
    * @example
    * XML
    */
   fileFormat?: string;
+  /**
+   * @remarks
+   * The list of node group IDs.
+   */
   nodeGroupIds?: string[];
+  /**
+   * @remarks
+   * The list of node IDs.
+   */
   nodeIds?: string[];
   /**
    * @remarks

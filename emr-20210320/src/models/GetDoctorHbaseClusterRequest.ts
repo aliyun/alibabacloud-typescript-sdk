@@ -15,7 +15,7 @@ export class GetDoctorHBaseClusterRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The date.
+   * The date in the YYYY-MM-DD format.
    * 
    * This parameter is required.
    * 

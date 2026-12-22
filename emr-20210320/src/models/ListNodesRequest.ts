@@ -6,7 +6,7 @@ import { Tag } from "./Tag";
 export class ListNodesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class ListNodesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The number of maximum number of records to obtain at a time. Valid values: 1 to 100.
+   * The maximum number of entries to return per request. Valid values: 1 to 100.
    * 
    * @example
    * 20
@@ -24,7 +24,7 @@ export class ListNodesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Marks the current position where reading starts. If you set this value to null, you can start from the beginning.
+   * The token that specifies the starting position for the query. Leave this parameter empty to start the query from the beginning.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -32,18 +32,18 @@ export class ListNodesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The IDs of node groups.
+   * The IDs of the node groups.
    * 
    * @example
-   * DD6B1B2A-5837-5237-ABE4-FF0C89568980
+   * ["ng-869471354ecd****"]
    */
   nodeGroupIds?: string[];
   /**
    * @remarks
-   * An array that consists of information about the ID of the node.
+   * The IDs of the nodes.
    * 
    * @example
-   * c-b933c5aac8fe****
+   * ["i-bp1cudc25w2bfwl5****"]
    */
   nodeIds?: string[];
   /**
@@ -51,12 +51,12 @@ export class ListNodesRequest extends $dara.Model {
    * The names of the nodes.
    * 
    * @example
-   * 20
+   * ["core1-1"]
    */
   nodeNames?: string[];
   /**
    * @remarks
-   * The status of the node.
+   * The states of the nodes.
    * 
    * @example
    * ["CREATED"]
@@ -64,7 +64,7 @@ export class ListNodesRequest extends $dara.Model {
   nodeStates?: string[];
   /**
    * @remarks
-   * The private IP address.
+   * The private IP addresses.
    * 
    * @example
    * ["172.12.0.91"]
@@ -72,7 +72,7 @@ export class ListNodesRequest extends $dara.Model {
   privateIps?: string[];
   /**
    * @remarks
-   * The public IP address.
+   * The public IP addresses.
    * 
    * @example
    * ["120.13.14.38"]
@@ -80,7 +80,7 @@ export class ListNodesRequest extends $dara.Model {
   publicIps?: string[];
   /**
    * @remarks
-   * The ID of the region in which you want to create the instance.
+   * The region ID.
    * 
    * This parameter is required.
    * 
@@ -90,7 +90,7 @@ export class ListNodesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The tags.
+   * The tags bound to the nodes.
    */
   tags?: Tag[];
   static names(): { [key: string]: string } {

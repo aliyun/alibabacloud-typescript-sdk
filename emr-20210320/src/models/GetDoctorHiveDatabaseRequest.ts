@@ -15,7 +15,7 @@ export class GetDoctorHiveDatabaseRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class GetDoctorHiveDatabaseRequest extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * The query date.
+   * The date in the YYYY-MM-DD format.
    * 
    * This parameter is required.
    * 

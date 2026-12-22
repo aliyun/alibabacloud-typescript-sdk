@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUsersResponseBodyUsers extends $dara.Model {
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1509338726362
@@ -13,7 +13,7 @@ export class ListUsersResponseBodyUsers extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The remarks.
+   * The description.
    * 
    * @example
    * Add test user
@@ -21,7 +21,7 @@ export class ListUsersResponseBodyUsers extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The Base64-encoded content of the keytab file.
+   * The Base64-encoded keytab content.
    * 
    * @example
    * DBEDASDF==
@@ -29,7 +29,7 @@ export class ListUsersResponseBodyUsers extends $dara.Model {
   keytabHex?: string;
   /**
    * @remarks
-   * The Lightweight Directory Access Protocol (LDAP) link.
+   * The LDAP URL.
    * 
    * @example
    * ldap://master-1-1.c-c6ce2d16d118****.cn-hangzhou.emr.aliyuncs.com:10389
@@ -85,10 +85,8 @@ export class ListUsersResponseBodyUsers extends $dara.Model {
 export class ListUsersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the user is an admin user. Valid values:
-   * 
+   * Indicates whether the user is an administrator. Valid values:
    * - true
-   * 
    * - false
    * 
    * @example
@@ -99,7 +97,7 @@ export class ListUsersResponseBody extends $dara.Model {
   isAdmin?: boolean;
   /**
    * @remarks
-   * The maximum number of entries returned.
+   * The maximum number of records returned in the current request.
    * 
    * @example
    * 20
@@ -107,7 +105,7 @@ export class ListUsersResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results.
+   * The token that indicates the position of the read data.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -123,7 +121,7 @@ export class ListUsersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records that meet the request conditions.
    * 
    * @example
    * 200
@@ -131,7 +129,7 @@ export class ListUsersResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The users.
+   * The list of users.
    */
   users?: ListUsersResponseBodyUsers[];
   static names(): { [key: string]: string } {

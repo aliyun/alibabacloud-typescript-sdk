@@ -6,14 +6,14 @@ import { ApiTemplate } from "./ApiTemplate";
 export class GetApiTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The content of the API operation template.
+   * The API template content.
    * 
    * @deprecated
    */
   data?: ApiTemplate;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****

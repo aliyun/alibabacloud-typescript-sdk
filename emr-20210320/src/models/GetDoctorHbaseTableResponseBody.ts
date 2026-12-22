@@ -5,39 +5,39 @@ import * as $dara from '@darabonba/typescript';
 export class GetDoctorHBaseTableResponseBodyDataAnalysis extends $dara.Model {
   /**
    * @remarks
-   * List of read hotspot regions.
+   * The list of regions with read hotspots.
    * 
    * @example
-   * null
+   * ["5f019e8cf7c16be9768634cb99ccbe05"]
    */
   readRequestHotspotRegionList?: string[];
   /**
    * @remarks
-   * Description of read imbalance.
+   * The description of read request imbalance.
    * 
    * @example
-   * read request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为14，分区平均读请求数量为5032486，以下分区存在读请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-4 Region Id： 4ac818a3ab3fd727490a5b4d4dac7667 读请求数量： 15485664</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 021b387ae92959def65041e25eade3aa 读请求数量： 7731980</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： d58f33abfe857e5fd0045eaa31c93df8 读请求数量： 7705237</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 4ca84757a7d0948b8552cfeebefa25a9 读请求数量： 7703492</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-4 Region Id： 1018192dae42995fc75c6d5b5981a9b7 读请求数量： 7695284</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+   * read request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 14, and the average number of read requests per partition is 5,032,486. The following partitions have read request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-4 Region ID: 4ac818a3ab3fd727490a5b4d4dac7667 Number of read requests: 15,485,664</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 021b387ae92959def65041e25eade3aa Number of read requests: 7,731,980</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: d58f33abfe857e5fd0045eaa31c93df8 Number of read requests: 7,705,237</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 4ca84757a7d0948b8552cfeebefa25a9 Number of read requests: 7,703,492</li><li class=\".report-detail-li\">RegionServer: emr-worker-4 Region ID: 1018192dae42995fc75c6d5b5981a9b7 Number of read requests: 7,695,284</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
    */
   readRequestUnbalanceSuggestion?: string;
   /**
    * @remarks
-   * List of read/write hotspot regions.
+   * The list of regions with read and write hotspots.
    * 
    * @example
-   * null
+   * ["5f019e8cf7c16be9768634cb99ccbe05"]
    */
   requestHotspotRegionList?: string[];
   /**
    * @remarks
-   * Description of read/write imbalance.
+   * The description of read and write request imbalance.
    * 
    * @example
-   * read request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为14，分区平均读请求数量为5032486，以下分区存在读请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-4 Region Id： 4ac818a3ab3fd727490a5b4d4dac7667 读请求数量： 15485664</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 021b387ae92959def65041e25eade3aa 读请求数量： 7731980</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： d58f33abfe857e5fd0045eaa31c93df8 读请求数量： 7705237</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 4ca84757a7d0948b8552cfeebefa25a9 读请求数量： 7703492</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-4 Region Id： 1018192dae42995fc75c6d5b5981a9b7 读请求数量： 7695284</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+   * read request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 14, and the average number of read requests per partition is 5,032,486. The following partitions have read request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-4 Region ID: 4ac818a3ab3fd727490a5b4d4dac7667 Number of read requests: 15,485,664</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 021b387ae92959def65041e25eade3aa Number of read requests: 7,731,980</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: d58f33abfe857e5fd0045eaa31c93df8 Number of read requests: 7,705,237</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 4ca84757a7d0948b8552cfeebefa25a9 Number of read requests: 7,703,492</li><li class=\".report-detail-li\">RegionServer: emr-worker-4 Region ID: 1018192dae42995fc75c6d5b5981a9b7 Number of read requests: 7,695,284</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
    */
   requestUnbalanceSuggestion?: string;
   /**
    * @remarks
-   * Table score.
+   * The table score.
    * 
    * @example
    * 85
@@ -45,18 +45,18 @@ export class GetDoctorHBaseTableResponseBodyDataAnalysis extends $dara.Model {
   tableScore?: number;
   /**
    * @remarks
-   * List of write hotspot regions.
+   * The list of regions with write hotspots.
    * 
    * @example
-   * null
+   * ["5f019e8cf7c16be9768634cb99ccbe05"]
    */
   writeRequestHotspotRegionList?: string[];
   /**
    * @remarks
-   * Description of write imbalance.
+   * The description of write request imbalance.
    * 
    * @example
-   * write request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为15，分区平均写请求数量为769954，以下分区存在写请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 4a938c08750869c47b7a92edeeec2ccc 写请求数量： 2115051</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： b4d21974df92bdf3589e63e4da1fc923 写请求数量： 1592509</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 25eb6717470f4ddbabe9187ff0fc0cb3 写请求数量： 1585420</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+   * write request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 15, and the average number of write requests per partition is 769,954. The following partitions have write request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 4a938c08750869c47b7a92edeeec2ccc Number of write requests: 2,115,051</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: b4d21974df92bdf3589e63e4da1fc923 Number of write requests: 1,592,509</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 25eb6717470f4ddbabe9187ff0fc0cb3 Number of write requests: 1,585,420</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
    */
   writeRequestUnbalanceSuggestion?: string;
   static names(): { [key: string]: string } {
@@ -104,7 +104,7 @@ export class GetDoctorHBaseTableResponseBodyDataAnalysis extends $dara.Model {
 export class GetDoctorHBaseTableResponseBodyDataMetricsColdAccessDay extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * Cold access day
@@ -112,7 +112,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdAccessDay extends $da
   description?: string;
   /**
    * @remarks
-   * Name of the metric.
+   * The metric name.
    * 
    * @example
    * coldAccessDay
@@ -120,7 +120,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdAccessDay extends $da
   name?: string;
   /**
    * @remarks
-   * Unit of the metric.
+   * The metric unit.
    * 
    * @example
    * day
@@ -128,7 +128,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdAccessDay extends $da
   unit?: string;
   /**
    * @remarks
-   * Value of the metric.
+   * The metric value.
    * 
    * @example
    * 3
@@ -164,7 +164,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdAccessDay extends $da
 export class GetDoctorHBaseTableResponseBodyDataMetricsColdConfigDay extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * Cold config day
@@ -172,7 +172,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdConfigDay extends $da
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * coldConfigDay
@@ -180,7 +180,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdConfigDay extends $da
   name?: string;
   /**
    * @remarks
-   * Unit of the metric.
+   * The metric unit.
    * 
    * @example
    * day
@@ -188,7 +188,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdConfigDay extends $da
   unit?: string;
   /**
    * @remarks
-   * Metric value.
+   * The metric value.
    * 
    * @example
    * 10
@@ -224,7 +224,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdConfigDay extends $da
 export class GetDoctorHBaseTableResponseBodyDataMetricsColdDataSize extends $dara.Model {
   /**
    * @remarks
-   * Metric description.
+   * The metric description.
    * 
    * @example
    * Size of the cold data size
@@ -232,7 +232,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdDataSize extends $dar
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * coldDataSize
@@ -240,7 +240,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdDataSize extends $dar
   name?: string;
   /**
    * @remarks
-   * Metric unit.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -248,7 +248,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdDataSize extends $dar
   unit?: string;
   /**
    * @remarks
-   * Metric value.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -284,7 +284,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsColdDataSize extends $dar
 export class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequest extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * test-update
@@ -292,7 +292,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequest extends 
   description?: string;
   /**
    * @remarks
-   * Name of the item.
+   * The project name.
    * 
    * @example
    * dailyReadRequest
@@ -300,7 +300,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequest extends 
   name?: string;
   /**
    * @remarks
-   * Unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -308,7 +308,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequest extends 
   unit?: string;
   /**
    * @remarks
-   * Value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -344,7 +344,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequest extends 
 export class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequestDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of table size
@@ -352,7 +352,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequestDayGrowth
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * dailyReadRequestDayGrowthRatio
@@ -360,7 +360,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequestDayGrowth
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -368,7 +368,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequestDayGrowth
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1.5
@@ -404,7 +404,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequestDayGrowth
 export class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequest extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of write requests per day
@@ -412,7 +412,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequest extends
   description?: string;
   /**
    * @remarks
-   * Name of the metric.
+   * The metric name.
    * 
    * @example
    * dailyWriteRequest
@@ -420,7 +420,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequest extends
   name?: string;
   /**
    * @remarks
-   * Unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -428,7 +428,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequest extends
   unit?: string;
   /**
    * @remarks
-   * Value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -464,7 +464,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequest extends
 export class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequestDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * The balance of distributing requests
@@ -472,7 +472,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequestDayGrowt
   description?: string;
   /**
    * @remarks
-   * Name of the metric.
+   * The metric name.
    * 
    * @example
    * dailyWriteRequestDayGrowthRatio
@@ -480,7 +480,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequestDayGrowt
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -488,7 +488,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequestDayGrowt
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -524,7 +524,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequestDayGrowt
 export class GetDoctorHBaseTableResponseBodyDataMetricsFreezeConfigDay extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * Freeze config day
@@ -532,7 +532,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsFreezeConfigDay extends $
   description?: string;
   /**
    * @remarks
-   * Name of the metric.
+   * The metric name.
    * 
    * @example
    * freezeConfigDay
@@ -540,7 +540,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsFreezeConfigDay extends $
   name?: string;
   /**
    * @remarks
-   * Unit of the metric.
+   * The metric unit.
    * 
    * @example
    * day
@@ -548,7 +548,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsFreezeConfigDay extends $
   unit?: string;
   /**
    * @remarks
-   * Value of the metric.
+   * The metric value.
    * 
    * @example
    * 10
@@ -584,7 +584,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsFreezeConfigDay extends $
 export class GetDoctorHBaseTableResponseBodyDataMetricsFreezeDataSize extends $dara.Model {
   /**
    * @remarks
-   * Metric description.
+   * The metric description.
    * 
    * @example
    * Size of the freeze data size
@@ -592,7 +592,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsFreezeDataSize extends $d
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * freezeDataSize
@@ -600,7 +600,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsFreezeDataSize extends $d
   name?: string;
   /**
    * @remarks
-   * Metric unit.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -608,7 +608,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsFreezeDataSize extends $d
   unit?: string;
   /**
    * @remarks
-   * Metric value.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -644,7 +644,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsFreezeDataSize extends $d
 export class GetDoctorHBaseTableResponseBodyDataMetricsHotDataSize extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * Size of the hot data size
@@ -652,7 +652,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsHotDataSize extends $dara
   description?: string;
   /**
    * @remarks
-   * Name of the metric.
+   * The metric name.
    * 
    * @example
    * hotDataSize
@@ -660,7 +660,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsHotDataSize extends $dara
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -704,7 +704,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsHotDataSize extends $dara
 export class GetDoctorHBaseTableResponseBodyDataMetricsLocality extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * The locality of data
@@ -712,7 +712,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsLocality extends $dara.Mo
   description?: string;
   /**
    * @remarks
-   * Name of the metric.
+   * The metric name.
    * 
    * @example
    * locality
@@ -720,7 +720,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsLocality extends $dara.Mo
   name?: string;
   /**
    * @remarks
-   * Unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -728,7 +728,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsLocality extends $dara.Mo
   unit?: string;
   /**
    * @remarks
-   * Value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -764,7 +764,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsLocality extends $dara.Mo
 export class GetDoctorHBaseTableResponseBodyDataMetricsReadRequestBalance extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * The balance of distributing read requests
@@ -772,7 +772,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsReadRequestBalance extend
   description?: string;
   /**
    * @remarks
-   * Name of the metric.
+   * The metric name.
    * 
    * @example
    * readRequestBalance
@@ -780,7 +780,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsReadRequestBalance extend
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -788,7 +788,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsReadRequestBalance extend
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -824,7 +824,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsReadRequestBalance extend
 export class GetDoctorHBaseTableResponseBodyDataMetricsRegionBalance extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * The ability to evenly distribute Regions on different RegionServer nodes
@@ -832,7 +832,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionBalance extends $da
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * regionBalance
@@ -840,7 +840,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionBalance extends $da
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -884,7 +884,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionBalance extends $da
 export class GetDoctorHBaseTableResponseBodyDataMetricsRegionCount extends $dara.Model {
   /**
    * @remarks
-   * Metric description.
+   * The metric description.
    * 
    * @example
    * Number of regions count
@@ -892,7 +892,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionCount extends $dara
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * regionCount
@@ -900,7 +900,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionCount extends $dara
   name?: string;
   /**
    * @remarks
-   * Metric unit.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -908,7 +908,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionCount extends $dara
   unit?: string;
   /**
    * @remarks
-   * Metric value.
+   * The metric value.
    * 
    * @example
    * 10
@@ -944,7 +944,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionCount extends $dara
 export class GetDoctorHBaseTableResponseBodyDataMetricsRegionCountDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * Metric description.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of region count
@@ -952,7 +952,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionCountDayGrowthRatio
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * regionCountDayGrowthRatio
@@ -960,7 +960,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionCountDayGrowthRatio
   name?: string;
   /**
    * @remarks
-   * Metric unit.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -968,7 +968,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionCountDayGrowthRatio
   unit?: string;
   /**
    * @remarks
-   * Metric value.
+   * The metric value.
    * 
    * @example
    * 0.8
@@ -1004,7 +1004,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionCountDayGrowthRatio
 export class GetDoctorHBaseTableResponseBodyDataMetricsRegionServerCount extends $dara.Model {
   /**
    * @remarks
-   * Metric description.
+   * The metric description.
    * 
    * @example
    * Number of region servers count
@@ -1012,7 +1012,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionServerCount extends
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * regionServerCount
@@ -1020,7 +1020,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionServerCount extends
   name?: string;
   /**
    * @remarks
-   * Metric unit.
+   * The metric unit.
    * 
    * @example
    * “”
@@ -1028,7 +1028,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionServerCount extends
   unit?: string;
   /**
    * @remarks
-   * Usage.
+   * The usage.
    * 
    * @example
    * 10
@@ -1064,7 +1064,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRegionServerCount extends
 export class GetDoctorHBaseTableResponseBodyDataMetricsRequestBalance extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * The balance of distributing requests
@@ -1072,7 +1072,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRequestBalance extends $d
   description?: string;
   /**
    * @remarks
-   * Name of the metric.
+   * The metric name.
    * 
    * @example
    * requestBalance
@@ -1080,7 +1080,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRequestBalance extends $d
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1124,7 +1124,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsRequestBalance extends $d
 export class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCount extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of store files
@@ -1132,7 +1132,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCount extends $d
   description?: string;
   /**
    * @remarks
-   * Name of the metric.
+   * The metric name.
    * 
    * @example
    * storeFileCount
@@ -1140,7 +1140,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCount extends $d
   name?: string;
   /**
    * @remarks
-   * Unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1148,7 +1148,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCount extends $d
   unit?: string;
   /**
    * @remarks
-   * Value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -1184,7 +1184,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCount extends $d
 export class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCountDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * Metric description.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of store file count
@@ -1192,7 +1192,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCountDayGrowthRa
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * storeFileCountDayGrowthRatio
@@ -1200,7 +1200,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCountDayGrowthRa
   name?: string;
   /**
    * @remarks
-   * Metric unit.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1208,7 +1208,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCountDayGrowthRa
   unit?: string;
   /**
    * @remarks
-   * Metric value.
+   * The metric value.
    * 
    * @example
    * 1.5
@@ -1244,7 +1244,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCountDayGrowthRa
 export class GetDoctorHBaseTableResponseBodyDataMetricsTableSize extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * Size of the table
@@ -1252,7 +1252,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsTableSize extends $dara.M
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * tableSize
@@ -1260,7 +1260,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsTableSize extends $dara.M
   name?: string;
   /**
    * @remarks
-   * Unit of the metric
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1268,10 +1268,10 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsTableSize extends $dara.M
   unit?: string;
   /**
    * @remarks
-   * Metric value.
+   * The metric value.
    * 
    * @example
-   * tb_item
+   * 678
    */
   value?: number;
   static names(): { [key: string]: string } {
@@ -1304,7 +1304,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsTableSize extends $dara.M
 export class GetDoctorHBaseTableResponseBodyDataMetricsTableSizeDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * Metric description.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of table size
@@ -1312,7 +1312,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsTableSizeDayGrowthRatio e
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * tableSizeDayGrowthRatio
@@ -1320,7 +1320,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsTableSizeDayGrowthRatio e
   name?: string;
   /**
    * @remarks
-   * Metric unit.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1328,7 +1328,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsTableSizeDayGrowthRatio e
   unit?: string;
   /**
    * @remarks
-   * Metric value.
+   * The metric value.
    * 
    * @example
    * 1.5
@@ -1364,7 +1364,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsTableSizeDayGrowthRatio e
 export class GetDoctorHBaseTableResponseBodyDataMetricsWarmConfigDay extends $dara.Model {
   /**
    * @remarks
-   * Metric description.
+   * The metric description.
    * 
    * @example
    * Size of the warm data size
@@ -1372,7 +1372,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWarmConfigDay extends $da
   description?: string;
   /**
    * @remarks
-   * Metric name.
+   * The metric name.
    * 
    * @example
    * warmConfigDay
@@ -1380,7 +1380,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWarmConfigDay extends $da
   name?: string;
   /**
    * @remarks
-   * Metric unit.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -1388,7 +1388,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWarmConfigDay extends $da
   unit?: string;
   /**
    * @remarks
-   * Metric value.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -1424,7 +1424,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWarmConfigDay extends $da
 export class GetDoctorHBaseTableResponseBodyDataMetricsWarmDataSize extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * Size of the warm data size
@@ -1432,7 +1432,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWarmDataSize extends $dar
   description?: string;
   /**
    * @remarks
-   * Name of the metric.
+   * The metric name.
    * 
    * @example
    * warmDataSize
@@ -1440,7 +1440,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWarmDataSize extends $dar
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -1448,7 +1448,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWarmDataSize extends $dar
   unit?: string;
   /**
    * @remarks
-   * Usage rate.
+   * The utilization rate.
    * 
    * @example
    * 1000
@@ -1484,7 +1484,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWarmDataSize extends $dar
 export class GetDoctorHBaseTableResponseBodyDataMetricsWriteRequestBalance extends $dara.Model {
   /**
    * @remarks
-   * Description of the metric.
+   * The metric description.
    * 
    * @example
    * The balance of distributing write requests
@@ -1492,7 +1492,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWriteRequestBalance exten
   description?: string;
   /**
    * @remarks
-   * Name of the metric.
+   * The metric name.
    * 
    * @example
    * writeRequestBalance
@@ -1500,7 +1500,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWriteRequestBalance exten
   name?: string;
   /**
    * @remarks
-   * Unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1508,7 +1508,7 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWriteRequestBalance exten
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -1544,122 +1544,122 @@ export class GetDoctorHBaseTableResponseBodyDataMetricsWriteRequestBalance exten
 export class GetDoctorHBaseTableResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * Number of days the table has not been accessed.
+   * The number of days the table has not been accessed.
    */
   coldAccessDay?: GetDoctorHBaseTableResponseBodyDataMetricsColdAccessDay;
   /**
    * @remarks
-   * Cold data access days configuration.
+   * The configured access days for cold data.
    */
   coldConfigDay?: GetDoctorHBaseTableResponseBodyDataMetricsColdConfigDay;
   /**
    * @remarks
-   * Cold data size.
+   * The cold data size.
    */
   coldDataSize?: GetDoctorHBaseTableResponseBodyDataMetricsColdDataSize;
   /**
    * @remarks
-   * Number of read requests per day.
+   * The number of daily read requests.
    */
   dailyReadRequest?: GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequest;
   /**
    * @remarks
-   * Daily growth ratio of daily read requests.
+   * The daily growth ratio of the daily read request count.
    */
   dailyReadRequestDayGrowthRatio?: GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequestDayGrowthRatio;
   /**
    * @remarks
-   * Number of write requests per day.
+   * The number of daily write requests.
    */
   dailyWriteRequest?: GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequest;
   /**
    * @remarks
-   * Daily write request growth ratio.
+   * The daily growth ratio of the daily write request count.
    */
   dailyWriteRequestDayGrowthRatio?: GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequestDayGrowthRatio;
   /**
    * @remarks
-   * Configuration for the number of days cold data is accessed.
+   * The configured access days for cold data.
    */
   freezeConfigDay?: GetDoctorHBaseTableResponseBodyDataMetricsFreezeConfigDay;
   /**
    * @remarks
-   * Frozen data size.
+   * The frozen data size.
    */
   freezeDataSize?: GetDoctorHBaseTableResponseBodyDataMetricsFreezeDataSize;
   /**
    * @remarks
-   * Hot data size.
+   * The hot data size.
    */
   hotDataSize?: GetDoctorHBaseTableResponseBodyDataMetricsHotDataSize;
   /**
    * @remarks
-   * Locality rate.
+   * The localization rate.
    */
   locality?: GetDoctorHBaseTableResponseBodyDataMetricsLocality;
   /**
    * @remarks
-   * Read request balance.
+   * The read request balance.
    */
   readRequestBalance?: GetDoctorHBaseTableResponseBodyDataMetricsReadRequestBalance;
   /**
    * @remarks
-   * Region balance.
+   * The region balance.
    */
   regionBalance?: GetDoctorHBaseTableResponseBodyDataMetricsRegionBalance;
   /**
    * @remarks
-   * Number of regions.
+   * The number of regions.
    */
   regionCount?: GetDoctorHBaseTableResponseBodyDataMetricsRegionCount;
   /**
    * @remarks
-   * Daily incremental ratio of regions
+   * The daily growth ratio of the number of regions.
    */
   regionCountDayGrowthRatio?: GetDoctorHBaseTableResponseBodyDataMetricsRegionCountDayGrowthRatio;
   /**
    * @remarks
-   * Number of RegionServers.
+   * The number of RegionServers.
    */
   regionServerCount?: GetDoctorHBaseTableResponseBodyDataMetricsRegionServerCount;
   /**
    * @remarks
-   * Request balance.
+   * The request balance.
    */
   requestBalance?: GetDoctorHBaseTableResponseBodyDataMetricsRequestBalance;
   /**
    * @remarks
-   * Number of store files.
+   * The number of store files.
    */
   storeFileCount?: GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCount;
   /**
    * @remarks
-   * Daily growth ratio of store file count.
+   * The daily growth ratio of the number of store files.
    */
   storeFileCountDayGrowthRatio?: GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCountDayGrowthRatio;
   /**
    * @remarks
-   * Table size.
+   * The table size.
    */
   tableSize?: GetDoctorHBaseTableResponseBodyDataMetricsTableSize;
   /**
    * @remarks
-   * Daily growth ratio of table size.
+   * The daily growth ratio of the table size.
    */
   tableSizeDayGrowthRatio?: GetDoctorHBaseTableResponseBodyDataMetricsTableSizeDayGrowthRatio;
   /**
    * @remarks
-   * Warm data access days configuration.
+   * The configured access days for hot data.
    */
   warmConfigDay?: GetDoctorHBaseTableResponseBodyDataMetricsWarmConfigDay;
   /**
    * @remarks
-   * Warm data size.
+   * The warm data size.
    */
   warmDataSize?: GetDoctorHBaseTableResponseBodyDataMetricsWarmDataSize;
   /**
    * @remarks
-   * Write request balance.
+   * The write request balance.
    */
   writeRequestBalance?: GetDoctorHBaseTableResponseBodyDataMetricsWriteRequestBalance;
   static names(): { [key: string]: string } {
@@ -1804,12 +1804,12 @@ export class GetDoctorHBaseTableResponseBodyDataMetrics extends $dara.Model {
 export class GetDoctorHBaseTableResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Diagnostic results.
+   * The diagnostic result.
    */
   analysis?: GetDoctorHBaseTableResponseBodyDataAnalysis;
   /**
    * @remarks
-   * Metrics information.
+   * The metric information.
    */
   metrics?: GetDoctorHBaseTableResponseBodyDataMetrics;
   static names(): { [key: string]: string } {
@@ -1844,12 +1844,12 @@ export class GetDoctorHBaseTableResponseBodyData extends $dara.Model {
 export class GetDoctorHBaseTableResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Returned data.
+   * The response data.
    */
   data?: GetDoctorHBaseTableResponseBodyData;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****

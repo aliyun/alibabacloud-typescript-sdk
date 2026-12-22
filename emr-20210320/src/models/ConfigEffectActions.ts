@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ConfigEffectActions extends $dara.Model {
   /**
    * @remarks
-   * 配置生效动作。
+   * The configuration effective action.
    * 
    * @example
    * restart
@@ -13,10 +13,10 @@ export class ConfigEffectActions extends $dara.Model {
   configEffectAction?: string;
   /**
    * @remarks
-   * 配置生效配置文件。
+   * The effective configuration files.
    * 
    * @example
-   * null
+   * ["hdfs-site.xml"]
    */
   configFiles?: string[];
   static names(): { [key: string]: string } {

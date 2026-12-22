@@ -8,8 +8,7 @@ import { TimeTrigger } from "./TimeTrigger";
 export class GetAutoScalingPolicyResponseBodyScalingPolicyConstraints extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of nodes in the node group.
-   * Default value: 2000.
+   * The maximum number of nodes in the node group. Default value: 2000.
    * 
    * @example
    * 2000
@@ -17,8 +16,7 @@ export class GetAutoScalingPolicyResponseBodyScalingPolicyConstraints extends $d
   maxCapacity?: number;
   /**
    * @remarks
-   * The minimum number of nodes in the node group.
-   * Default value: 0.
+   * The minimum number of nodes in the node group. Default value: 0.
    * 
    * @example
    * 0
@@ -51,10 +49,8 @@ export class GetAutoScalingPolicyResponseBodyScalingPolicyScalingRules extends $
   /**
    * @remarks
    * The type of the scaling activity. Valid values:
-   * 
-   * - SCALE_OUT: scale-out.
-   * 
-   * - SCALE_IN: scale-in.
+   * - SCALE_OUT: scale-out
+   * - SCALE_IN: scale-in
    * 
    * @example
    * SCALE_OUT
@@ -70,21 +66,25 @@ export class GetAutoScalingPolicyResponseBodyScalingPolicyScalingRules extends $
   adjustmentType?: string;
   /**
    * @remarks
-   * The adjustment value. The value must be a positive integer. It specifies the number of instances to add or remove.
+   * The adjustment value. The value must be a positive number and represents the number of instances to be added or removed.
    * 
    * @example
    * 100
    */
   adjustmentValue?: number;
+  /**
+   * @remarks
+   * The time zone information.
+   */
   collationTimeZone?: CollationTimeZone;
   /**
    * @remarks
-   * The description of the metric-based scaling rule.
+   * The description of load-based scaling.
    */
   metricsTrigger?: MetricsTrigger;
   /**
    * @remarks
-   * The name of the scaling rule.
+   * The name of the elastic scaling rule.
    * 
    * @example
    * scaling-out-memory
@@ -92,16 +92,14 @@ export class GetAutoScalingPolicyResponseBodyScalingPolicyScalingRules extends $
   ruleName?: string;
   /**
    * @remarks
-   * The description of the time-based scaling rule.
+   * The description of time-based scaling.
    */
   timeTrigger?: TimeTrigger;
   /**
    * @remarks
    * The type of the scaling rule. Valid values:
-   * 
-   * - TIME_TRIGGER: a time-based scaling rule.
-   * 
-   * - METRICS_TRIGGER: a metric-based scaling rule.
+   * - TIME_TRIGGER: time-based scaling
+   * - METRICS_TRIGGER: load-based scaling
    * 
    * @example
    * TIME_TRIGGER
@@ -162,7 +160,7 @@ export class GetAutoScalingPolicyResponseBodyScalingPolicy extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The constraints on the minimum and maximum number of nodes in the node group.
+   * The maximum and minimum limits on the number of nodes in the node group.
    */
   constraints?: GetAutoScalingPolicyResponseBodyScalingPolicyConstraints;
   /**
@@ -175,7 +173,7 @@ export class GetAutoScalingPolicyResponseBodyScalingPolicy extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The scaling policy ID.
+   * The ID of the scaling policy.
    * 
    * @example
    * asp-asduwe23znl***
@@ -232,7 +230,7 @@ export class GetAutoScalingPolicyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The Auto Scaling policy.
+   * The elastic scaling policy.
    */
   scalingPolicy?: GetAutoScalingPolicyResponseBodyScalingPolicy;
   static names(): { [key: string]: string } {

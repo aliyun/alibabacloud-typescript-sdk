@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ScalingRuleV1RuleParam extends $dara.Model {
   /**
    * @remarks
-   * [负载触发参数] 比较符。
+   * [Load trigger parameter] The comparison operator.
    * 
    * @example
    * >
@@ -13,7 +13,7 @@ export class ScalingRuleV1RuleParam extends $dara.Model {
   comparisonOperator?: string;
   /**
    * @remarks
-   * [负载触发参数] 统计次数。
+   * [Load trigger parameter] The evaluation count.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ScalingRuleV1RuleParam extends $dara.Model {
   evaluationCount?: number;
   /**
    * @remarks
-   * [时间调度参数] 周期类型周期过期时间。
+   * [Time scheduling parameter] The recurrence expiration time.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class ScalingRuleV1RuleParam extends $dara.Model {
   launchExpirationTime?: number;
   /**
    * @remarks
-   * [时间调度参数] 周期类型周期开始时间。
+   * [Time scheduling parameter] The start time of the period.
    * 
    * @example
    * 2021-09-15T04:02Z
@@ -37,7 +37,7 @@ export class ScalingRuleV1RuleParam extends $dara.Model {
   launchTime?: string;
   /**
    * @remarks
-   * [负载触发参数] 度量名称。
+   * [Load trigger parameter] The metric name.
    * 
    * @example
    * YarnRootAvailableVCores
@@ -45,7 +45,7 @@ export class ScalingRuleV1RuleParam extends $dara.Model {
   metricName?: string;
   /**
    * @remarks
-   * [负载触发参数] 统计时长,单位分钟。
+   * [Load trigger parameter] The statistical period in minutes.
    * 
    * @example
    * 5
@@ -53,7 +53,7 @@ export class ScalingRuleV1RuleParam extends $dara.Model {
   period?: number;
   /**
    * @remarks
-   * [时间调度参数] 周期类型周期结束时间。
+   * [Time scheduling parameter] The end time of the recurrence.
    * 
    * @example
    * 2021-09-16T05:02Z
@@ -61,7 +61,7 @@ export class ScalingRuleV1RuleParam extends $dara.Model {
   recurrenceEndTime?: string;
   /**
    * @remarks
-   * [时间调度参数] 周期类型。
+   * [Time scheduling parameter] The recurrence type.
    * 
    * @example
    * Daily
@@ -69,7 +69,7 @@ export class ScalingRuleV1RuleParam extends $dara.Model {
   recurrenceType?: string;
   /**
    * @remarks
-   * [时间调度参数] 周期类型周期值。
+   * [Time scheduling parameter] The recurrence value.
    * 
    * @example
    * 1
@@ -77,7 +77,7 @@ export class ScalingRuleV1RuleParam extends $dara.Model {
   recurrenceValue?: string;
   /**
    * @remarks
-   * [负载触发参数] 统计方式。
+   * [Load trigger parameter] The statistical method.
    * 
    * @example
    * Average
@@ -85,7 +85,7 @@ export class ScalingRuleV1RuleParam extends $dara.Model {
   statistics?: string;
   /**
    * @remarks
-   * [负载触发参数] 阈值。
+   * [Load trigger parameter] The threshold.
    * 
    * @example
    * 1
@@ -135,7 +135,7 @@ export class ScalingRuleV1RuleParam extends $dara.Model {
 export class ScalingRuleV1 extends $dara.Model {
   /**
    * @remarks
-   * 调整类型。
+   * The adjustment type.
    * 
    * @example
    * QUANTITY_CHANGE_IN_CAPACITY
@@ -143,7 +143,7 @@ export class ScalingRuleV1 extends $dara.Model {
   adjustmentType?: string;
   /**
    * @remarks
-   * 调整值,正数为扩容,负数为缩容。
+   * The adjustment value. A positive value indicates scale-out, and a negative value indicates scale-in.
    * 
    * @example
    * 1
@@ -151,7 +151,7 @@ export class ScalingRuleV1 extends $dara.Model {
   adjustmentValue?: number;
   /**
    * @remarks
-   * 冷却时间,单位秒。
+   * The cooldown time in seconds.
    * 
    * @example
    * 4
@@ -159,7 +159,7 @@ export class ScalingRuleV1 extends $dara.Model {
   coolDownTime?: number;
   /**
    * @remarks
-   * 规则名称。
+   * The rule name.
    * 
    * @example
    * tule1
@@ -167,12 +167,12 @@ export class ScalingRuleV1 extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * 规则参数。
+   * The rule parameters.
    */
   ruleParam?: ScalingRuleV1RuleParam;
   /**
    * @remarks
-   * 规则类型。
+   * The rule type.
    * 
    * @example
    * BY_LOAD
@@ -180,7 +180,7 @@ export class ScalingRuleV1 extends $dara.Model {
   ruleType?: string;
   /**
    * @remarks
-   * 弹性规则配置ID。
+   * The ID of the elastic scaling rule configuration.
    * 
    * @example
    * SCB-DCD96BCCFED1****

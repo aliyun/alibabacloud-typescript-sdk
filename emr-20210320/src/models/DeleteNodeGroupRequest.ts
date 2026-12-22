@@ -18,7 +18,7 @@ export class DeleteNodeGroupRequest extends $dara.Model {
    * The description.
    * 
    * @example
-   * 机器组不再需要
+   * The node group is no longer needed
    */
   description?: string;
   /**
@@ -33,7 +33,7 @@ export class DeleteNodeGroupRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The region ID. You can call [ListRegions](url) to query available regions.
+   * The region ID.
    * 
    * This parameter is required.
    * 

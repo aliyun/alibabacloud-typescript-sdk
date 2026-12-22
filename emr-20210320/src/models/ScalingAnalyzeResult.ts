@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ScalingAnalyzeResult extends $dara.Model {
   /**
    * @remarks
-   * 实际资源利用率。
+   * The actual resource utilization.
    * 
    * @example
    * 0.12
@@ -13,7 +13,7 @@ export class ScalingAnalyzeResult extends $dara.Model {
   actualUsage?: number;
   /**
    * @remarks
-   * 理想资源用量。
+   * The ideal resource usage.
    * 
    * @example
    * 0.12
@@ -21,7 +21,7 @@ export class ScalingAnalyzeResult extends $dara.Model {
   idealUsage?: number;
   /**
    * @remarks
-   * 固定资源释放核数（非master）core。
+   * The number of released cores for fixed resources (non-master).
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class ScalingAnalyzeResult extends $dara.Model {
   releaseCores?: number;
   /**
    * @remarks
-   * 固定资源保留核数（非master）core。
+   * The number of reserved cores for fixed resources (non-master).
    * 
    * @example
    * 1

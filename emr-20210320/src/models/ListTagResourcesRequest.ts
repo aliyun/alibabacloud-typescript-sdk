@@ -40,7 +40,7 @@ export class ListTagResourcesRequest extends $dara.Model {
   resourceIds?: string[];
   /**
    * @remarks
-   * The resource type. Set the value to \\`cluster\\`.
+   * The resource type. Set the value to \`cluster\`.
    * 
    * This parameter is required.
    * 

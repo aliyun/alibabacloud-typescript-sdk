@@ -15,7 +15,7 @@ export class ListUsersRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The maximum number of entries to return.
+   * The maximum number of records to return per request.
    * 
    * @example
    * 20
@@ -23,7 +23,7 @@ export class ListUsersRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the request to retrieve a new page of results.
+   * The token that indicates the starting position for reading.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -49,7 +49,7 @@ export class ListUsersRequest extends $dara.Model {
   userName?: string;
   /**
    * @remarks
-   * The usernames. Number of elements in the array: 0 to 20.
+   * The list of usernames. Valid values for N: 0 to 20.
    */
   userNames?: string[];
   static names(): { [key: string]: string } {

@@ -6,12 +6,12 @@ import { CostInstanceType } from "./CostInstanceType";
 export class CostNodeGroupConfig extends $dara.Model {
   /**
    * @remarks
-   * 实例类型列表。
+   * The list of instance types.
    */
   instanceTypes?: CostInstanceType[];
   /**
    * @remarks
-   * 最大节点数限制。
+   * The maximum number of nodes allowed.
    * 
    * @example
    * 100
@@ -19,7 +19,7 @@ export class CostNodeGroupConfig extends $dara.Model {
   maximalNodeCount?: number;
   /**
    * @remarks
-   * 最小节点数限制。
+   * The minimum number of nodes allowed.
    * 
    * @example
    * 0
@@ -27,19 +27,26 @@ export class CostNodeGroupConfig extends $dara.Model {
   minimalNodeCount?: number;
   /**
    * @remarks
-   * 节点数。
+   * The number of nodes.
    * 
    * @example
    * 1
    */
   nodeCount?: number;
+  /**
+   * @remarks
+   * The name of the node group.
+   * 
+   * @example
+   * master-1-1
+   */
   nodeGroupName?: string;
   /**
    * @remarks
-   * 节点组类型。取值范围：
-   * - MASTER：管理类型节点组。
-   * - CORE：存储类型节点组。
-   * - TASK：计算类型节点组。
+   * The node group type. Valid values:
+   * - MASTER: management node group.
+   * - CORE: storage node group.
+   * - TASK: compute node group.
    * 
    * @example
    * CORE
@@ -47,7 +54,10 @@ export class CostNodeGroupConfig extends $dara.Model {
   nodeGroupType?: string;
   /**
    * @remarks
-   * 付费类型。
+   * The billing method.
+   * 
+   * @example
+   * PayAsYouGo
    */
   paymentType?: string;
   static names(): { [key: string]: string } {

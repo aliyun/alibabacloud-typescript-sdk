@@ -11,7 +11,7 @@ export class ListClustersResponseBody extends $dara.Model {
   clusters?: ClusterSummary[];
   /**
    * @remarks
-   * The number of entries returned on each page.
+   * The page size.
    * 
    * @example
    * 20
@@ -19,7 +19,7 @@ export class ListClustersResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page of results.
+   * The token for the next page.
    * 
    * @example
    * eyJlY21OZXh0VG9rZW4iOiIxIiwidGFpaGFvTmV4dFRva2VuIjoiNTYiLCJ0YWloYW9OZXh0VG9rZW5JbnQiOjU2LCJlY21OZXh0VG9rZW5JbnQiOjF9
@@ -27,7 +27,7 @@ export class ListClustersResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 9E3A7161-EB7B-172B-8D18-FFB06BA3896A

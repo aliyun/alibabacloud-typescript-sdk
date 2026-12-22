@@ -5,20 +5,26 @@ import * as $dara from '@darabonba/typescript';
 export class InstanceCategory extends $dara.Model {
   /**
    * @remarks
-   * 默认值。
+   * The default value.
    * 
    * @example
    * CLUSTER
    */
   defaultValue?: string;
   /**
+   * @remarks
+   * The list of applicable instance families.
+   * 
    * @example
-   * null
+   * ["BIG_DATA"]
    */
   keys?: string[];
   /**
+   * @remarks
+   * The list of deployment set strategies available for these instance families.
+   * 
    * @example
-   * null
+   * ["CLUSTER"]
    */
   values?: string[];
   static names(): { [key: string]: string } {

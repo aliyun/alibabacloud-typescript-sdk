@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDoctorHBaseTablesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListDoctorHBaseTablesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The query date.
+   * The date in the YYYY-MM-DD format.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ListDoctorHBaseTablesRequest extends $dara.Model {
   dateTime?: string;
   /**
    * @remarks
-   * The maximum number of entries that are returned.
+   * The maximum number of records to return per request.
    * 
    * @example
    * 20
@@ -33,7 +33,7 @@ export class ListDoctorHBaseTablesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Marks the current position to start reading. If this field is empty, the data is read from the beginning.
+   * The pagination token that specifies the starting position.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -41,11 +41,9 @@ export class ListDoctorHBaseTablesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The field that you use to sort the query results.
+   * The sort field. Valid values:
    * 
-   * Valid values:
-   * 
-   * - tableSize
+   * - tableSize: Sorts by table size.
    * 
    * @example
    * tableSize
@@ -53,11 +51,11 @@ export class ListDoctorHBaseTablesRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The order in which you want to sort the query results. Valid value:
+   * The sort order. Valid values:
    * 
-   * - ASC: in ascending order
+   * - ASC: Sorts in ascending order.
    * 
-   * - DESC: in descending order
+   * - DESC: Sorts in descending order.
    * 
    * @example
    * ASC
@@ -65,7 +63,7 @@ export class ListDoctorHBaseTablesRequest extends $dara.Model {
   orderType?: string;
   /**
    * @remarks
-   * The ID of the region.
+   * The region ID.
    * 
    * This parameter is required.
    * 
@@ -75,10 +73,10 @@ export class ListDoctorHBaseTablesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The table names, which are used to filter the query results.
+   * The list of table names.
    * 
    * @example
-   * null
+   * ["namespace1:tb_item"]
    */
   tableNames?: string[];
   static names(): { [key: string]: string } {

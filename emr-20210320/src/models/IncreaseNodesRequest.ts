@@ -7,19 +7,17 @@ import { Promotion } from "./Promotion";
 export class IncreaseNodesRequest extends $dara.Model {
   /**
    * @remarks
-   * The application configurations. The number of array elements can range from 1 to 1,000.
+   * The application configurations. The value of N (the number of array elements) ranges from 1 to 1000.
    * 
    * @example
-   * Month
+   * [{"ApplicationName":"HDFS","ConfigFileName":"hdfs-site.xml","ConfigItemKey":"dfs.namenode.checkpoint.period","ConfigItemValue":"3600s"}]
    */
   applicationConfigs?: ApplicationConfig[];
   /**
    * @remarks
-   * Specifies whether to automatically pay for the order. This parameter is effective only when the PaymentType of the node group is Subscription. Valid values:
-   * 
-   * - true: Automatically pays for the order.
-   * 
-   * - false: Does not automatically pay for the order.
+   * Specifies whether to enable automatic payment for the order involved in this scale-out operation. This parameter takes effect only when the PaymentType parameter of the node group is set to Subscription. Valid values:
+   * - true: Enables automatic payment for the order involved in this operation.
+   * - false: Disables automatic payment for the order involved in this operation.
    * 
    * Default value: false.
    * 
@@ -29,10 +27,8 @@ export class IncreaseNodesRequest extends $dara.Model {
   autoPayOrder?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable auto-renewal for the added nodes. The default value is false. Valid values:
-   * 
+   * Specifies whether to enable auto-renewal for the nodes added in this scale-out operation. Default value: false. Valid values:
    * - true: Enables auto-renewal.
-   * 
    * - false: Disables auto-renewal.
    * 
    * @example
@@ -51,7 +47,7 @@ export class IncreaseNodesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The number of nodes to add. Valid values: 1 to 500.
+   * The number of nodes. The number of incremental nodes for this scale-out operation. Valid values: 1 to 500.
    * 
    * This parameter is required.
    * 
@@ -61,16 +57,18 @@ export class IncreaseNodesRequest extends $dara.Model {
   increaseNodeCount?: number;
   /**
    * @remarks
-   * The minimum number of nodes to add in this scale-out operation. The value must be between 1 and 500.
+   * The minimum number of nodes accepted for this scale-out operation. Valid values: 1 to 500.
    * 
-   * - If you set this parameter and the available ECS inventory is less than IncreaseNodeCount, the system attempts to create at least the number of nodes specified by MinIncreaseNodeCount. The scale-out flow is then marked as `PARTIAL_COMPLETED`.
+   * - If this parameter is specified and the ECS inventory is less than the value of IncreaseNodeCount, the scale-out process attempts to create the number of nodes specified by MinIncreaseNodeCount, and the process status is displayed as partially successful PARTIAL_COMPLETED.
+   * - If this parameter is not specified and the ECS inventory is less than the value of IncreaseNodeCount, the scale-out process fails and the status is displayed as failed FAILED.
    * 
-   * - If you do not set this parameter and the available ECS inventory is less than IncreaseNodeCount, the scale-out flow fails and is marked as `FAILED`.
+   * @example
+   * 1
    */
   minIncreaseNodeCount?: number;
   /**
    * @remarks
-   * The ID of the node group to scale out.
+   * The node group ID. The target node group to scale out.
    * 
    * This parameter is required.
    * 
@@ -80,7 +78,7 @@ export class IncreaseNodesRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The subscription duration. If PaymentDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+   * The payment duration. When the PaymentDurationUnit parameter is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
    * 
    * @example
    * 12
@@ -88,14 +86,17 @@ export class IncreaseNodesRequest extends $dara.Model {
   paymentDuration?: number;
   /**
    * @remarks
-   * The unit of the subscription duration. Valid values:
-   * 
-   * - Month: The unit is month.
+   * The unit of the payment duration. Valid values:
+   * - Month: Month.
    * 
    * @example
    * Month
    */
   paymentDurationUnit?: string;
+  /**
+   * @remarks
+   * The list of coupons.
+   */
   promotions?: Promotion[];
   /**
    * @remarks

@@ -4,11 +4,22 @@ import * as $dara from '@darabonba/typescript';
 
 export class ListAutoScalingActivitiesResponseBodyScalingActivitiesInstanceTypeDetails extends $dara.Model {
   /**
+   * @remarks
+   * The name of the instance type.
+   * 
    * @example
    * ecs.g6.xlarge
    */
   instanceType?: string;
+  /**
+   * @remarks
+   * The list of pay-as-you-go instance IDs.
+   */
   onDemandInstanceIds?: string[];
+  /**
+   * @remarks
+   * The list of spot instance IDs.
+   */
   spotInstanceIds?: string[];
   static names(): { [key: string]: string } {
     return {
@@ -52,15 +63,11 @@ export class ListAutoScalingActivitiesResponseBodyScalingActivities extends $dar
   activityId?: string;
   /**
    * @remarks
-   * The status of the scaling activity. Valid values:
-   * 
-   * - REJECTED: The scaling activity is rejected.
-   * 
-   * - SUCCESSFUL: The scaling activity is successful.
-   * 
-   * - FAILED: The scaling activity failed.
-   * 
-   * - IN_PROGRESS: The scaling activity is in progress.
+   * The state of the scaling activity. Valid values:
+   * - REJECTED: Rejected.
+   * - SUCCESSFUL: Successful.
+   * - FAILED: Failed.
+   * - IN_PROGRESS: In progress.
    * 
    * @example
    * IN_PROGRESS
@@ -69,9 +76,7 @@ export class ListAutoScalingActivitiesResponseBodyScalingActivities extends $dar
   /**
    * @remarks
    * The type of the scaling activity. Valid values:
-   * 
    * - SCALE_OUT: Scale-out.
-   * 
    * - SCALE_IN: Scale-in.
    * 
    * @example
@@ -96,7 +101,7 @@ export class ListAutoScalingActivitiesResponseBodyScalingActivities extends $dar
   description?: string;
   /**
    * @remarks
-   * The end time of the scaling activity. The unit is milliseconds.
+   * The end time of the scaling activity. Unit: milliseconds.
    * 
    * @example
    * 1639715634819
@@ -104,13 +109,24 @@ export class ListAutoScalingActivitiesResponseBodyScalingActivities extends $dar
   endTime?: number;
   /**
    * @remarks
-   * The number of instances to be added or removed in this scaling activity.
+   * The expected number of instances to be scaled.
    * 
    * @example
    * 10
    */
   expectNum?: number;
+  /**
+   * @remarks
+   * The details of the instance types.
+   */
   instanceTypeDetails?: ListAutoScalingActivitiesResponseBodyScalingActivitiesInstanceTypeDetails[];
+  /**
+   * @remarks
+   * The number of instances for each instance type.
+   * 
+   * @example
+   * {"ecs.r6.xlarge":2}
+   */
   instanceTypeToNum?: { [key: string]: number };
   /**
    * @remarks
@@ -130,13 +146,16 @@ export class ListAutoScalingActivitiesResponseBodyScalingActivities extends $dar
   nodeGroupName?: string;
   /**
    * @remarks
-   * The operation ID.
+   * The ID of the operation.
    * 
    * @example
    * op-13c37a77c505****
    */
   operationId?: string;
   /**
+   * @remarks
+   * The type of the policy.
+   * 
    * @example
    * PRIORITY
    */
@@ -151,7 +170,7 @@ export class ListAutoScalingActivitiesResponseBodyScalingActivities extends $dar
   ruleName?: string;
   /**
    * @remarks
-   * The start time of the scaling activity. The unit is milliseconds.
+   * The start time of the scaling activity. Unit: milliseconds.
    * 
    * @example
    * 1639714634819
@@ -215,7 +234,7 @@ export class ListAutoScalingActivitiesResponseBodyScalingActivities extends $dar
 export class ListAutoScalingActivitiesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned for this request.
+   * The maximum number of records returned for this request.
    * 
    * @example
    * 20
@@ -223,7 +242,7 @@ export class ListAutoScalingActivitiesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to start the next query.
+   * The position of the returned data.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -231,7 +250,7 @@ export class ListAutoScalingActivitiesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****
@@ -239,12 +258,12 @@ export class ListAutoScalingActivitiesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of scaling activities.
+   * The scaling activity list.
    */
   scalingActivities?: ListAutoScalingActivitiesResponseBodyScalingActivities[];
   /**
    * @remarks
-   * The total number of entries that meet the query conditions.
+   * The total number of entries that meet the request conditions.
    * 
    * @example
    * 200

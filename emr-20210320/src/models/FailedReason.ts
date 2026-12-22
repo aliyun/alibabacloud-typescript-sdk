@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class FailedReason extends $dara.Model {
   /**
    * @remarks
-   * 错误码。
+   * The error code.
    * 
    * @example
    * MissingParameter.InstanceType
@@ -13,7 +13,7 @@ export class FailedReason extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * 错误信息。
+   * The error message.
    * 
    * @example
    * The instance type is required.
@@ -21,7 +21,7 @@ export class FailedReason extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * 请求ID。
+   * The request ID.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944abcd

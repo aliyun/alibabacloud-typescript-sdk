@@ -6,14 +6,14 @@ import { ApiTemplate } from "./ApiTemplate";
 export class ListApiTemplatesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The array of API templates.
+   * The list of API templates.
    * 
    * @deprecated
    */
   apiTemplates?: ApiTemplate[];
   /**
    * @remarks
-   * The maximum number of entries returned for the current request.
+   * The maximum number of records returned in the current request.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class ListApiTemplatesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token to use to retrieve the next page of results. This value is empty when there are no more results to return.
+   * The token that indicates the position of the returned data.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -29,7 +29,7 @@ export class ListApiTemplatesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****
@@ -37,7 +37,7 @@ export class ListApiTemplatesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries that meet the filter criteria.
+   * The total number of records that meet the query conditions.
    * 
    * @example
    * 200

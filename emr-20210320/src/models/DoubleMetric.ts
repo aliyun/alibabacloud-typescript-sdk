@@ -3,7 +3,21 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DoubleMetric extends $dara.Model {
+  /**
+   * @remarks
+   * The unit of the metric.
+   * 
+   * @example
+   * %
+   */
   unit?: string;
+  /**
+   * @remarks
+   * The value of the metric.
+   * 
+   * @example
+   * 12.5
+   */
   value?: number;
   static names(): { [key: string]: string } {
     return {

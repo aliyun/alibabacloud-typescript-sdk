@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateApplicationConfig extends $dara.Model {
   /**
    * @remarks
-   * A description of the modification.
+   * The update description.
    * 
    * @example
    * dfs.namenode.checkpoint.period
@@ -13,7 +13,7 @@ export class UpdateApplicationConfig extends $dara.Model {
   configDescription?: string;
   /**
    * @remarks
-   * The name of the application configuration file.
+   * The application configuration file name.
    * 
    * @example
    * hdfs-site.xml

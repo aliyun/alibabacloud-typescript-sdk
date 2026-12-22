@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Tag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag. This parameter is required and cannot be an empty string. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+   * The label key. This parameter is required and cannot be an empty string. It can be up to 128 characters in length. It cannot start with ```aliyun``` or ```acs:``` and cannot contain ```http://``` or ```https://```
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class Tag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag This parameter is optional and can be an empty string. The value can be up to 128 characters in length. It cannot start with `acs:` and cannot contain `http://` or `https://`.
+   * The label value. This parameter is optional and can be an empty string. It can be up to 128 characters in length. It cannot start with ```acs:``` and cannot contain ```http://``` or ```https://```
    * 
    * @example
    * IT

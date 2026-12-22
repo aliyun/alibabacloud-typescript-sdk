@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ApplicationConfigFile extends $dara.Model {
   /**
    * @remarks
-   * 应用名称。
+   * The application name.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ApplicationConfigFile extends $dara.Model {
   applicationName?: string;
   /**
    * @remarks
-   * 配置文件名称。
+   * The configuration file name.
    * 
    * @example
    * core-site.xml

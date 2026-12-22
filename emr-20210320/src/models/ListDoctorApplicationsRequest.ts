@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListDoctorApplicationsRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of jobs that are submitted to YARN.
+   * The IDs of the tasks submitted to YARN. This parameter is used to filter the task list.
    * 
    * @example
-   * null
+   * ["application_1643475036865_******"]
    */
   appIds?: string[];
   /**
@@ -23,7 +23,7 @@ export class ListDoctorApplicationsRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.
+   * The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class ListDoctorApplicationsRequest extends $dara.Model {
   dateTime?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page.
+   * The maximum number of records to return per request.
    * 
    * @example
    * 20
@@ -41,7 +41,7 @@ export class ListDoctorApplicationsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the request to retrieve a new page of results.
+   * The token that marks the starting position for reading.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -49,21 +49,14 @@ export class ListDoctorApplicationsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The field that you use to sort the query results. Valid values:
-   * 
-   * 1. startTime: the time when the job starts
-   * 
-   * 2. endTime: the time when the job ends
-   * 
-   * 3. vcoreUtilization: the vCPU utilization of the job
-   * 
-   * 4. memUtilization: the memory usage of the job
-   * 
-   * 5. vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running
-   * 
-   * 6. memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running
-   * 
-   * 7. score: the score of the job
+   * The sort field. Valid values:
+   * 1. startTime: the task start time
+   * 2. endTime: the task end time
+   * 3. vcoreUtilization: the task CPU utilization
+   * 4. memUtilization: the task memory utilization
+   * 5. vcoreSeconds: the task CPU usage
+   * 6. memSeconds: the task memory usage
+   * 7. score: the task score
    * 
    * @example
    * score
@@ -71,11 +64,11 @@ export class ListDoctorApplicationsRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The order in which you want to sort the query results. Valid values:
+   * The sort direction. Valid values:
    * 
-   * - ASC: the ascending order
+   * - ASC: ascending order
    * 
-   * - DESC: the descending order
+   * - DESC: descending order
    * 
    * @example
    * ASC
@@ -83,10 +76,10 @@ export class ListDoctorApplicationsRequest extends $dara.Model {
   orderType?: string;
   /**
    * @remarks
-   * The YARN queues to which the jobs are submitted.
+   * The list of YARN queues to which the tasks were submitted. This parameter is used to filter the task list.
    * 
    * @example
-   * null
+   * ["DW"]
    */
   queues?: string[];
   /**
@@ -101,18 +94,18 @@ export class ListDoctorApplicationsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The YARN engines to which the jobs are submitted.
+   * The list of engines used for the tasks submitted to YARN. This parameter is used to filter the task list.
    * 
    * @example
-   * null
+   * ["SPARK"]
    */
   types?: string[];
   /**
    * @remarks
-   * The users who submit the jobs.
+   * The list of users who submitted the tasks. This parameter is used to filter the task list.
    * 
    * @example
-   * null
+   * ["DW"]
    */
   users?: string[];
   static names(): { [key: string]: string } {

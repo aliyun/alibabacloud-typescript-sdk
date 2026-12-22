@@ -25,23 +25,15 @@ export class Cluster extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The cluster state. Valid values:
-   * 
-   * - `STARTING`: The cluster is starting.
-   * 
-   * - `START_FAILED`: The cluster failed to start.
-   * 
-   * - `BOOTSTRAPPING`: The cluster is running bootstrap actions.
-   * 
-   * - `RUNNING`: The cluster is running.
-   * 
-   * - `TERMINATING`: The cluster is terminating.
-   * 
-   * - `TERMINATED`: The cluster is terminated.
-   * 
-   * - `TERMINATED_WITH_ERRORS`: The cluster terminated due to errors.
-   * 
-   * - `TERMINATE_FAILED`: The cluster failed to terminate.
+   * The cluster status. Valid values:
+   * - STARTING: Starting.
+   * - START_FAILED: Start failed.
+   * - BOOTSTRAPPING: Bootstrap action initialization.
+   * - RUNNING: Running.
+   * - TERMINATING: Terminating.
+   * - TERMINATED: Terminated.
+   * - TERMINATED_WITH_ERRORS: Terminated due to exceptions.
+   * - TERMINATE_FAILED: Termination failed.
    * 
    * @example
    * RUNNING
@@ -50,18 +42,12 @@ export class Cluster extends $dara.Model {
   /**
    * @remarks
    * The cluster type. Valid values:
-   * 
-   * - `DATALAKE`: New data lake.
-   * 
-   * - `OLAP`: Data analysis.
-   * 
-   * - `DATAFLOW`: Real-time data flow.
-   * 
-   * - `DATASERVING`: Data serving.
-   * 
-   * - `CUSTOM`: Custom cluster.
-   * 
-   * - `HADOOP`: Legacy data lake.
+   * - DATALAKE: New-version data lake.
+   * - OLAP: Data analytics.
+   * - DATAFLOW: Real-time data stream.
+   * - DATASERVING: Data serving.
+   * - CUSTOM: Custom hybrid cluster.
+   * - HADOOP: Legacy data lake.
    * 
    * @example
    * DATALAKE
@@ -69,7 +55,7 @@ export class Cluster extends $dara.Model {
   clusterType?: string;
   /**
    * @remarks
-   * The time when the cluster was created. The time is a Unix timestamp in milliseconds.
+   * The timestamp when the cluster was created. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was created.
    * 
    * @example
    * 1592837465784
@@ -77,7 +63,7 @@ export class Cluster extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * Indicates whether deletion protection is enabled for the cluster.
+   * The deletion protection.
    * 
    * @example
    * false
@@ -85,11 +71,9 @@ export class Cluster extends $dara.Model {
   deletionProtection?: boolean;
   /**
    * @remarks
-   * The application deployment mode. Valid values:
-   * 
-   * - `NORMAL`: Standard deployment.
-   * 
-   * - `HA`: High-availability deployment.
+   * The application deployment mode of the cluster. Valid values:
+   * - NORMAL: Non-high-availability deployment.
+   * - HA: High-availability deployment.
    * 
    * @example
    * HA
@@ -105,7 +89,7 @@ export class Cluster extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The default role for E-MapReduce.
+   * The EMR default role.
    * 
    * @example
    * AliyunEMRDefaultRole
@@ -113,7 +97,7 @@ export class Cluster extends $dara.Model {
   emrDefaultRole?: string;
   /**
    * @remarks
-   * The time when the cluster was deleted. The time is a Unix timestamp in milliseconds.
+   * The timestamp when the cluster was deleted. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was deleted.
    * 
    * @example
    * 1592837465784
@@ -121,7 +105,7 @@ export class Cluster extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The time when the cluster is scheduled to expire. The time is a Unix timestamp in milliseconds.
+   * The timestamp when the cluster expires. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster expires.
    * 
    * @example
    * 1592837465784
@@ -134,11 +118,9 @@ export class Cluster extends $dara.Model {
   nodeAttributes?: NodeAttributes;
   /**
    * @remarks
-   * The billing method. Valid values:
-   * 
-   * - `PayAsYouGo`: Pay-as-you-go.
-   * 
-   * - `Subscription`: Subscription.
+   * The payment type. Valid values:
+   * - PayAsYouGo: Pay-as-you-go.
+   * - Subscription: Subscription.
    * 
    * @example
    * PayAsYouGo
@@ -146,7 +128,7 @@ export class Cluster extends $dara.Model {
   paymentType?: string;
   /**
    * @remarks
-   * The time when the cluster became ready. The time is a Unix timestamp in milliseconds.
+   * The UNIX timestamp when the cluster became active. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the available time of the cluster.
    * 
    * @example
    * 1592837465784
@@ -154,7 +136,7 @@ export class Cluster extends $dara.Model {
   readyTime?: number;
   /**
    * @remarks
-   * The ID of the region.
+   * The region ID.
    * 
    * @example
    * cn-hangzhou
@@ -162,7 +144,7 @@ export class Cluster extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The release version of E-MapReduce.
+   * The EMR release version.
    * 
    * @example
    * EMR-5.8.0
@@ -170,7 +152,7 @@ export class Cluster extends $dara.Model {
   releaseVersion?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-acfmzabjyop****
@@ -178,11 +160,9 @@ export class Cluster extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The security mode of the cluster. Valid values:
-   * 
-   * - `NORMAL`: Kerberos is disabled.
-   * 
-   * - `KERBEROS`: Kerberos is enabled.
+   * The Kerberos safe mode pattern of the cluster. Valid values:
+   * - NORMAL: Normal pattern. Kerberos is not enabled.
+   * - KERBEROS: Kerberos pattern is enabled.
    * 
    * @example
    * NORMAL
@@ -190,7 +170,7 @@ export class Cluster extends $dara.Model {
   securityMode?: string;
   /**
    * @remarks
-   * The reason for the cluster state change.
+   * The reason for the cluster status change.
    */
   stateChangeReason?: ClusterStateChangeReason;
   /**

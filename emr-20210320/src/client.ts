@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "Emr";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this._endpointMap = {
       'cn-beijing': "emr.aliyuncs.com",
@@ -55,21 +59,6 @@ export default class Client extends OpenApi {
       'cn-zhengzhou-nebula-1': "emr.aliyuncs.com",
       'eu-west-1-oxs': "emr.aliyuncs.com",
       'rus-west-1-pop': "emr.aliyuncs.com",
-      'us-east-1': "emr.us-east-1.aliyuncs.com",
-      'me-east-1': "emr.me-east-1.aliyuncs.com",
-      'me-central-1': "emr.me-central-1.aliyuncs.com",
-      'eu-west-1': "emr.eu-west-1.aliyuncs.com",
-      'eu-central-1': "emr.eu-central-1.aliyuncs.com",
-      'cn-zhangjiakou': "emr.cn-zhangjiakou.aliyuncs.com",
-      'cn-wulanchabu': "emr.cn-wulanchabu.aliyuncs.com",
-      'cn-qingdao': "emr.cn-qingdao.aliyuncs.com",
-      'cn-huhehaote': "emr.cn-huhehaote.aliyuncs.com",
-      'cn-hongkong': "emr.cn-hongkong.aliyuncs.com",
-      'cn-heyuan-acdr-1': "emr.cn-heyuan-acdr-1.aliyuncs.com",
-      'cn-chengdu': "emr.cn-chengdu.aliyuncs.com",
-      'ap-southeast-5': "emr.ap-southeast-5.aliyuncs.com",
-      'ap-southeast-3': "emr.ap-southeast-3.aliyuncs.com",
-      'ap-northeast-1': "emr.ap-northeast-1.aliyuncs.com",
     };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("emr", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -313,7 +302,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a bootstrap script or a regular cluster script.
+   * Creates a bootstrap script or a script for common clusters.
    * 
    * @param request - CreateScriptRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -360,7 +349,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a bootstrap script or a regular cluster script.
+   * Creates a bootstrap script or a script for common clusters.
    * 
    * @param request - CreateScriptRequest
    * @returns CreateScriptResponse
@@ -427,7 +416,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Scales in a target node group.
+   * Scales in the specified node group.
    * 
    * @param request - DecreaseNodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -482,7 +471,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Scales in a target node group.
+   * Scales in the specified node group.
    * 
    * @param request - DecreaseNodesRequest
    * @returns DecreaseNodesResponse
@@ -593,7 +582,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a created cluster node group.
+   * Deletes a cluster node group.
    * 
    * @param request - DeleteNodeGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -636,7 +625,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a created cluster node group.
+   * Deletes a cluster node group.
    * 
    * @param request - DeleteNodeGroupRequest
    * @returns DeleteNodeGroupResponse
@@ -765,7 +754,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Exports the configurations of a specified service in a cluster.
+   * Exports the specified service configurations of a cluster.
    * 
    * @param request - ExportApplicationConfigsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -824,7 +813,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Exports the configurations of a specified service in a cluster.
+   * Exports the specified service configurations of a cluster.
    * 
    * @param request - ExportApplicationConfigsRequest
    * @returns ExportApplicationConfigsResponse
@@ -835,7 +824,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the detailed configuration information about an API operation template.
+   * Retrieves the detailed configuration information of a specific API template.
    * 
    * @param request - GetApiTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -870,7 +859,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the detailed configuration information about an API operation template.
+   * Retrieves the detailed configuration information of a specific API template.
    * 
    * @param request - GetApiTemplateRequest
    * @returns GetApiTemplateResponse
@@ -937,7 +926,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of an Auto Scaling activity.
+   * Retrieves the details of an elastic scaling activity.
    * 
    * @param request - GetAutoScalingActivityRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -976,7 +965,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of an Auto Scaling activity.
+   * Retrieves the details of an elastic scaling activity.
    * 
    * @param request - GetAutoScalingActivityRequest
    * @returns GetAutoScalingActivityResponse
@@ -987,7 +976,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a custom Auto Scaling policy.
+   * Queries the custom elastic scaling policy.
    * 
    * @param request - GetAutoScalingPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1026,7 +1015,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a custom Auto Scaling policy.
+   * Queries the custom elastic scaling policy.
    * 
    * @param request - GetAutoScalingPolicyRequest
    * @returns GetAutoScalingPolicyResponse
@@ -1037,7 +1026,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the details of a cluster.
+   * Retrieves the details of a cluster.
    * 
    * @param request - GetClusterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1072,7 +1061,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the details of a cluster.
+   * Retrieves the details of a cluster.
    * 
    * @param request - GetClusterRequest
    * @returns GetClusterResponse
@@ -1083,7 +1072,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.
+   * Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.
    * 
    * @param request - GetClusterCloneMetaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1118,7 +1107,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.
+   * Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.
    * 
    * @param request - GetClusterCloneMetaRequest
    * @returns GetClusterCloneMetaResponse
@@ -1129,7 +1118,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains job analysis information on E-MapReduce (EMR) Doctor.
+   * Retrieves task analysis information through EMR Doctor.
    * 
    * @remarks
    * get one doctor analysis app
@@ -1175,7 +1164,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains job analysis information on E-MapReduce (EMR) Doctor.
+   * Retrieves task analysis information through EMR Doctor.
    * 
    * @remarks
    * get one doctor analysis app
@@ -1249,7 +1238,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the metrics of an HBase cluster.
+   * Retrieves the cluster-level metrics for an HBase cluster.
    * 
    * @remarks
    * get Doctor HBaseCluster
@@ -1291,7 +1280,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the metrics of an HBase cluster.
+   * Retrieves the cluster-level metrics for an HBase cluster.
    * 
    * @remarks
    * get Doctor HBaseCluster
@@ -1305,10 +1294,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get HBase Region information.
+   * Retrieves HBase region information.
    * 
    * @remarks
-   * List Doctor HBase Regions
+   * list Doctor HBaseRegions
    * 
    * @param request - GetDoctorHBaseRegionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1351,10 +1340,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get HBase Region information.
+   * Retrieves HBase region information.
    * 
    * @remarks
-   * List Doctor HBase Regions
+   * list Doctor HBaseRegions
    * 
    * @param request - GetDoctorHBaseRegionRequest
    * @returns GetDoctorHBaseRegionResponse
@@ -1365,7 +1354,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the information about an HBase region server.
+   * Retrieves HBase RegionServer information.
    * 
    * @remarks
    * get Doctor HBaseRegionServer
@@ -1411,7 +1400,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the information about an HBase region server.
+   * Retrieves HBase RegionServer information.
    * 
    * @remarks
    * get Doctor HBaseRegionServer
@@ -1425,7 +1414,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get HBase Table information.
+   * Retrieves HBase table information.
    * 
    * @remarks
    * get Doctor HBaseTable
@@ -1471,7 +1460,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get HBase Table information.
+   * Retrieves HBase table information.
    * 
    * @remarks
    * get Doctor HBaseTable
@@ -1657,7 +1646,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the analysis results of a Hive database.
+   * Retrieves the dimension analysis results of a Hive database.
    * 
    * @remarks
    * get Doctor Hive Database
@@ -1703,7 +1692,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the analysis results of a Hive database.
+   * Retrieves the dimension analysis results of a Hive database.
    * 
    * @remarks
    * get Doctor Hive Database
@@ -1833,10 +1822,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain the analysis result report of a specified component from EMR Doctor.
+   * Retrieves the analysis report for a specified component in EMR Doctor.
    * 
    * @remarks
-   * get specify component\\"s report analysis by EMR Doctor
+   * get specify component\\"s report analysis by emr doctor
    * 
    * @param request - GetDoctorReportComponentSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1879,10 +1868,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain the analysis result report of a specified component from EMR Doctor.
+   * Retrieves the analysis report for a specified component in EMR Doctor.
    * 
    * @remarks
-   * get specify component\\"s report analysis by EMR Doctor
+   * get specify component\\"s report analysis by emr doctor
    * 
    * @param request - GetDoctorReportComponentSummaryRequest
    * @returns GetDoctorReportComponentSummaryResponse
@@ -1939,10 +1928,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a node group.
+   * Retrieves the details of a node group.
    * 
    * @remarks
-   * Queries the details of a node group.
+   * Retrieves the details of a node group.
    * 
    * @param request - GetNodeGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1981,10 +1970,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a node group.
+   * Retrieves the details of a node group.
    * 
    * @remarks
-   * Queries the details of a node group.
+   * Retrieves the details of a node group.
    * 
    * @param request - GetNodeGroupRequest
    * @returns GetNodeGroupResponse
@@ -1995,7 +1984,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets the details of an asynchronous operation.
+   * Retrieves the details of an asynchronous operation.
    * 
    * @param request - GetOperationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2034,7 +2023,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets the details of an asynchronous operation.
+   * Retrieves the details of an asynchronous operation.
    * 
    * @param request - GetOperationRequest
    * @returns GetOperationResponse
@@ -2045,7 +2034,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Scales out a target node group.
+   * Scales out the target node group.
    * 
    * @param request - IncreaseNodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2116,7 +2105,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Scales out a target node group.
+   * Scales out the target node group.
    * 
    * @param request - IncreaseNodesRequest
    * @returns IncreaseNodesResponse
@@ -2181,7 +2170,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists API templates.
+   * Queries API templates.
    * 
    * @param request - ListApiTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2240,7 +2229,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists API templates.
+   * Queries API templates.
    * 
    * @param request - ListApiTemplatesRequest
    * @returns ListApiTemplatesResponse
@@ -2251,7 +2240,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configurations of the application.
+   * Queries the application configuration items of a specified cluster.
    * 
    * @remarks
    * Queries application configurations.
@@ -2321,7 +2310,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configurations of the application.
+   * Queries the application configuration items of a specified cluster.
    * 
    * @remarks
    * Queries application configurations.
@@ -2335,7 +2324,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of applications.
+   * Queries the list of applications.
    * 
    * @param request - ListApplicationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2382,7 +2371,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of applications.
+   * Queries the list of applications.
    * 
    * @param request - ListApplicationsRequest
    * @returns ListApplicationsResponse
@@ -2393,7 +2382,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists Auto Scaling activities.
+   * Queries auto scaling activities.
    * 
    * @param request - ListAutoScalingActivitiesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2468,7 +2457,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists Auto Scaling activities.
+   * Queries auto scaling activities.
    * 
    * @param request - ListAutoScalingActivitiesRequest
    * @returns ListAutoScalingActivitiesResponse
@@ -2479,7 +2468,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists EMR clusters.
+   * Queries EMR clusters.
    * 
    * @param request - ListClustersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2546,7 +2535,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists EMR clusters.
+   * Queries EMR clusters.
    * 
    * @param request - ListClustersRequest
    * @returns ListClustersResponse
@@ -2635,7 +2624,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of components.
+   * Queries the list of components.
    * 
    * @param request - ListComponentsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2690,7 +2679,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of components.
+   * Queries the list of components.
    * 
    * @param request - ListComponentsRequest
    * @returns ListComponentsResponse
@@ -2701,7 +2690,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.
+   * Retrieves the analysis results of batch tasks from EMR Doctor.
    * 
    * @remarks
    * list all doctor analysis apps
@@ -2775,7 +2764,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.
+   * Retrieves the analysis results of batch tasks from EMR Doctor.
    * 
    * @remarks
    * list all doctor analysis apps
@@ -2789,7 +2778,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.
+   * Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.
    * 
    * @remarks
    * list Doctor analysis result of cluster engine queue view
@@ -2851,7 +2840,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.
+   * Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.
    * 
    * @remarks
    * list Doctor analysis result of cluster engine queue view
@@ -2865,7 +2854,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the information about multiple HBase RegionServers at a time.
+   * Retrieves HBase RegionServer information in batches.
    * 
    * @remarks
    * list Doctor HBaseRegionServers
@@ -2927,7 +2916,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the information about multiple HBase RegionServers at a time.
+   * Retrieves HBase RegionServer information in batches.
    * 
    * @remarks
    * list Doctor HBaseRegionServers
@@ -2941,7 +2930,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the information about multiple HBase tables at a time.
+   * Retrieves information about multiple HBase tables.
    * 
    * @remarks
    * list Doctor HBaseTables
@@ -3003,7 +2992,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the information about multiple HBase tables at a time.
+   * Retrieves information about multiple HBase tables.
    * 
    * @remarks
    * list Doctor HBaseTables
@@ -3169,7 +3158,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the analysis results of multiple Hive databases at a time.
+   * Retrieves the dimension analysis results of Hive databases in batches.
    * 
    * @remarks
    * list Doctor Hive Databases
@@ -3231,7 +3220,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the analysis results of multiple Hive databases at a time.
+   * Retrieves the dimension analysis results of Hive databases in batches.
    * 
    * @remarks
    * list Doctor Hive Databases
@@ -3245,7 +3234,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.
+   * Retrieves Hive table analysis results in batches by using EMR Doctor.
    * 
    * @remarks
    * list Doctor Hive Tables
@@ -3307,7 +3296,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.
+   * Retrieves Hive table analysis results in batches by using EMR Doctor.
    * 
    * @remarks
    * list Doctor Hive Tables
@@ -3321,7 +3310,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+   * Retrieves the basic execution information of multiple tasks by using EMR Doctor.
    * 
    * @remarks
    * list realtime jobs by yarn
@@ -3399,7 +3388,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+   * Retrieves the basic execution information of multiple tasks by using EMR Doctor.
    * 
    * @remarks
    * list realtime jobs by yarn
@@ -3413,7 +3402,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+   * Retrieves the basic execution summary of tasks in batches by using EMR Doctor.
    * 
    * @remarks
    * list stats groupBy jobs by yarn
@@ -3479,7 +3468,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+   * Retrieves the basic execution summary of tasks in batches by using EMR Doctor.
    * 
    * @remarks
    * list stats groupBy jobs by yarn
@@ -3493,7 +3482,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.
+   * Retrieves the overall analysis reports of EMR Doctor in batches.
    * 
    * @remarks
    * list all reports analysis by emr doctor
@@ -3539,7 +3528,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.
+   * Retrieves the overall analysis reports of EMR Doctor in batches.
    * 
    * @remarks
    * list all reports analysis by emr doctor
@@ -3709,7 +3698,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the node list of an EMR cluster.
+   * Queries the nodes in an EMR cluster.
    * 
    * @param request - ListNodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3780,7 +3769,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the node list of an EMR cluster.
+   * Queries the nodes in an EMR cluster.
    * 
    * @param request - ListNodesRequest
    * @returns ListNodesResponse
@@ -3788,6 +3777,104 @@ export default class Client extends OpenApi {
   async listNodes(request: $_model.ListNodesRequest): Promise<$_model.ListNodesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listNodesWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the operations of a specified cluster.
+   * 
+   * @param request - ListOperationsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListOperationsResponse
+   */
+  async listOperationsWithOptions(request: $_model.ListOperationsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListOperationsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.clusterId)) {
+      query["ClusterId"] = request.clusterId;
+    }
+
+    if (!$dara.isNull(request.endTime)) {
+      query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.operateUserId)) {
+      query["OperateUserId"] = request.operateUserId;
+    }
+
+    if (!$dara.isNull(request.operationIds)) {
+      query["OperationIds"] = request.operationIds;
+    }
+
+    if (!$dara.isNull(request.operationState)) {
+      query["OperationState"] = request.operationState;
+    }
+
+    if (!$dara.isNull(request.operationStates)) {
+      query["OperationStates"] = request.operationStates;
+    }
+
+    if (!$dara.isNull(request.operationType)) {
+      query["OperationType"] = request.operationType;
+    }
+
+    if (!$dara.isNull(request.parentActivityId)) {
+      query["ParentActivityId"] = request.parentActivityId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.statusSummary)) {
+      query["StatusSummary"] = request.statusSummary;
+    }
+
+    if (!$dara.isNull(request.tags)) {
+      query["Tags"] = request.tags;
+    }
+
+    if (!$dara.isNull(request.targetResourceType)) {
+      query["TargetResourceType"] = request.targetResourceType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListOperations",
+      version: "2021-03-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListOperationsResponse>(await this.callApi(params, req, runtime), new $_model.ListOperationsResponse({}));
+  }
+
+  /**
+   * Queries the operations of a specified cluster.
+   * 
+   * @param request - ListOperationsRequest
+   * @returns ListOperationsResponse
+   */
+  async listOperations(request: $_model.ListOperationsRequest): Promise<$_model.ListOperationsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listOperationsWithOptions(request, runtime);
   }
 
   /**
@@ -3847,7 +3934,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the bootstrap or normal scripts of an EMR cluster.
+   * Queries the bootstrap or common scripts of an EMR cluster.
    * 
    * @param request - ListScriptsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3906,7 +3993,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the bootstrap or normal scripts of an EMR cluster.
+   * Queries the bootstrap or common scripts of an EMR cluster.
    * 
    * @param request - ListScriptsRequest
    * @returns ListScriptsResponse
@@ -3979,10 +4066,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a user.
+   * Queries users.
    * 
    * @remarks
-   * Queries a user.
+   * Queries users.
    * 
    * @param request - ListUsersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4033,10 +4120,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a user.
+   * Queries users.
    * 
    * @remarks
-   * Queries a user.
+   * Queries users.
    * 
    * @param request - ListUsersRequest
    * @returns ListUsersResponse
@@ -4111,6 +4198,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Configures a managed elastic scaling policy.
+   * 
    * @param request - PutManagedScalingPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns PutManagedScalingPolicyResponse
@@ -4148,6 +4237,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Configures a managed elastic scaling policy.
+   * 
    * @param request - PutManagedScalingPolicyRequest
    * @returns PutManagedScalingPolicyResponse
    */
@@ -4338,7 +4429,7 @@ export default class Client extends OpenApi {
    * Creates a pay-as-you-go or subscription cluster.
    * 
    * @remarks
-   * RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.
+   * RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.
    * 
    * @param tmpReq - RunClusterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4480,7 +4571,7 @@ export default class Client extends OpenApi {
    * Creates a pay-as-you-go or subscription cluster.
    * 
    * @remarks
-   * RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.
+   * RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.
    * 
    * @param request - RunClusterRequest
    * @returns RunClusterResponse
@@ -4671,7 +4762,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configurations of an application.
+   * Updates the application configuration.
    * 
    * @param request - UpdateApplicationConfigsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4745,7 +4836,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configurations of an application.
+   * Updates the application configuration.
    * 
    * @param request - UpdateApplicationConfigsRequest
    * @returns UpdateApplicationConfigsResponse
@@ -4814,10 +4905,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.
+   * Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.
    * 
    * @remarks
-   * Before you call this operation, make sure you understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre) of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.
+   * Make sure that you are familiar with the billing methods and [pricing](https://help.aliyun.com/document_detail/447478.html) of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.
    * 
    * @param request - UpdateClusterAutoRenewRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4872,10 +4963,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.
+   * Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.
    * 
    * @remarks
-   * Before you call this operation, make sure you understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre) of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.
+   * Make sure that you are familiar with the billing methods and [pricing](https://help.aliyun.com/document_detail/447478.html) of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.
    * 
    * @param request - UpdateClusterAutoRenewRequest
    * @returns UpdateClusterAutoRenewResponse

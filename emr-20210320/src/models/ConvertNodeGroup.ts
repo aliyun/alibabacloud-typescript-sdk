@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ConvertNodeGroup extends $dara.Model {
   /**
    * @remarks
-   * 节点组ID。
+   * The node group ID.
    * 
    * @example
    * ng-869471354ecd****
@@ -13,7 +13,7 @@ export class ConvertNodeGroup extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * 付费时长。
+   * The billing duration.
    * 
    * @example
    * 12
@@ -21,7 +21,7 @@ export class ConvertNodeGroup extends $dara.Model {
   paymentDuration?: number;
   /**
    * @remarks
-   * 付费时长单位。
+   * The billing duration unit.
    * 
    * @example
    * Month
@@ -29,7 +29,7 @@ export class ConvertNodeGroup extends $dara.Model {
   paymentDurationUnit?: string;
   /**
    * @remarks
-   * 付费类型。
+   * The billing method.
    * 
    * @example
    * PayAsYouGo

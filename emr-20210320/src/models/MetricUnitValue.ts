@@ -5,12 +5,18 @@ import * as $dara from '@darabonba/typescript';
 export class MetricUnitValue extends $dara.Model {
   /**
    * @remarks
-   * 指标名称。
+   * The metric name.
+   * 
+   * @example
+   * YarnRootAvailableMemoryUsage
    */
   metricName?: string;
   /**
    * @remarks
-   * 指标单位。
+   * The metric unit.
+   * 
+   * @example
+   * %
    */
   metricUnit?: string;
   static names(): { [key: string]: string } {

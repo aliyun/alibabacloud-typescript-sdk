@@ -58,7 +58,7 @@ export class UpdateApiTemplateRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * DATALAKE template
+   * DATALAKE模板
    */
   templateName?: string;
   static names(): { [key: string]: string } {

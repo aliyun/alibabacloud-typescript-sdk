@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class NodeAttributes extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable encryption for the data disk. For more information, see <props="china">[Encrypt a data disk](https://help.aliyun.com/zh/ecs/user-guide/encrypt-a-data-disk)<props="intl">[Encrypt a data disk](https://www.alibabacloud.com/help/en/ecs/user-guide/encryption-overview). Valid values:
-   * 
+   * Specifies whether to enable encryption for the data cloud disk. For more information, see <props="china">[Encrypt encrypted data cloud disk](https://www.alibabacloud.com/help/en/ecs/user-guide/encrypt-a-data-disk)<props="intl">[Encrypt encrypted data cloud disk](https://www.alibabacloud.com/help/en/ecs/user-guide/encryption-overview). Valid values:
    * - true: Enables encryption.
-   * 
-   * - false (default): Disables encryption.
+   * - false: Disables encryption. This is the default value.
    * 
    * @example
    * false
@@ -17,7 +15,7 @@ export class NodeAttributes extends $dara.Model {
   dataDiskEncrypted?: boolean;
   /**
    * @remarks
-   * The ID of the KMS key for the data disk.
+   * The KMS key ID for the data cloud disk.
    * 
    * @example
    * 0e478b7a-4262-4802-b8cb-00d3fb40****
@@ -25,7 +23,7 @@ export class NodeAttributes extends $dara.Model {
   dataDiskKMSKeyId?: string;
   /**
    * @remarks
-   * The SSH key pair for logging on to the ECS instances.
+   * The ECS SSH logon key.
    * 
    * @example
    * emr_login
@@ -33,7 +31,7 @@ export class NodeAttributes extends $dara.Model {
   keyPairName?: string;
   /**
    * @remarks
-   * The password of the root user for the master node. This parameter is left empty in the response of an API call.
+   * The root password of the master node. This parameter is returned as empty in API responses.
    * 
    * @example
    * EAQ#86****
@@ -41,8 +39,7 @@ export class NodeAttributes extends $dara.Model {
   masterRootPassword?: string;
   /**
    * @remarks
-   * The RAM role that is attached to the ECS instances to access other cloud resources.
-   * Default value: AliyunECSInstanceForEMRRole.
+   * The RAM role bound for ECS resource access. Default value: AliyunECSInstanceForEMRRole.
    * 
    * @example
    * AliyunECSInstanceForEMRRole
@@ -50,7 +47,7 @@ export class NodeAttributes extends $dara.Model {
   ramRole?: string;
   /**
    * @remarks
-   * The ID of the security group. EMR supports only basic security groups and does not support enterprise security groups.
+   * The security group ID. EMR supports only common security groups and does not support advanced security groups.
    * 
    * This parameter is required.
    * 
@@ -60,11 +57,9 @@ export class NodeAttributes extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * Specifies whether to enable disk encryption for the system disk. Valid values:
-   * 
+   * Specifies whether to enable encryption for the system cloud disk. Valid values:
    * - true: Enables encryption.
-   * 
-   * - false (default): Disables encryption.
+   * - false: Disables encryption. This is the default value.
    * 
    * @example
    * false
@@ -72,7 +67,7 @@ export class NodeAttributes extends $dara.Model {
   systemDiskEncrypted?: boolean;
   /**
    * @remarks
-   * The ID of the KMS key.
+   * The KMS key ID.
    * 
    * @example
    * 0e478b7a-4262-4802-b8cb-00d3fb40****
@@ -80,7 +75,7 @@ export class NodeAttributes extends $dara.Model {
   systemDiskKMSKeyId?: string;
   /**
    * @remarks
-   * The ID of the VPC.
+   * The VPC ID.
    * 
    * This parameter is required.
    * 
@@ -90,7 +85,7 @@ export class NodeAttributes extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The ID of the zone.
+   * The zone ID.
    * 
    * This parameter is required.
    * 

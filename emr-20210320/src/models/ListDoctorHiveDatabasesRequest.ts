@@ -15,15 +15,15 @@ export class ListDoctorHiveDatabasesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The database names.
+   * The list of database names.
    * 
    * @example
-   * null
+   * ["db1"]
    */
   databaseNames?: string[];
   /**
    * @remarks
-   * The query date.
+   * The date. Format: YYYY-MM-DD.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class ListDoctorHiveDatabasesRequest extends $dara.Model {
   dateTime?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page.
+   * The maximum number of records to retrieve at a time.
    * 
    * @example
    * 20
@@ -41,7 +41,7 @@ export class ListDoctorHiveDatabasesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the request to retrieve a new page of results.
+   * The token that indicates the starting position for reading.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -49,9 +49,9 @@ export class ListDoctorHiveDatabasesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The basis on which you want to sort the query results. Valid values:
+   * The sort criterion. Valid values:
    * 
-   * *   tableCount: the number of tables
+   * - tableCount: The number of tables.
    * 
    * @example
    * tableCount
@@ -59,10 +59,11 @@ export class ListDoctorHiveDatabasesRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The order in which you want to sort the query results. Valid values:
+   * The sort order. Valid values:
    * 
-   * *   ASC: in ascending order
-   * *   DESC: in descending order
+   * - ASC: Ascending order.
+   * 
+   * - DESC: Descending order.
    * 
    * @example
    * ASC

@@ -23,23 +23,15 @@ export class ClusterSummary extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The state of the cluster. Valid values:
-   * 
-   * - `STARTING`: The cluster is starting.
-   * 
-   * - `START_FAILED`: The cluster fails to be started.
-   * 
-   * - `BOOTSTRAPPING`: The cluster is being initialized.
-   * 
-   * - `RUNNING`: The cluster is running.
-   * 
-   * - `TERMINATING`: The cluster is being terminated.
-   * 
-   * - `TERMINATED`: The cluster is terminated.
-   * 
-   * - `TERMINATED_WITH_ERRORS`: The cluster is terminated with errors.
-   * 
-   * - `TERMINATE_FAILED`: The cluster fails to be terminated.
+   * The cluster state. Valid values:
+   * - STARTING: Starting.
+   * - START_FAILED: Start failed.
+   * - BOOTSTRAPPING: Initializing bootstrap actions.
+   * - RUNNING: Running.
+   * - TERMINATING: Terminating.
+   * - TERMINATED: Terminated.
+   * - TERMINATED_WITH_ERRORS: Terminated due to an exception.
+   * - TERMINATE_FAILED: Termination failed.
    * 
    * @example
    * RUNNING
@@ -48,14 +40,10 @@ export class ClusterSummary extends $dara.Model {
   /**
    * @remarks
    * The cluster type. Valid values:
-   * 
-   * - `DATALAKE`: data lake.
-   * 
-   * - `OLAP`: data analytics.
-   * 
-   * - `DATAFLOW`: real-time dataflow.
-   * 
-   * - `DATASERVING`: data serving.
+   * - DATALAKE: New data lake.
+   * - OLAP: Data analytics.
+   * - DATAFLOW: Real-time data streaming.
+   * - DATASERVING: Data serving.
    * 
    * @example
    * DATALAKE
@@ -63,7 +51,7 @@ export class ClusterSummary extends $dara.Model {
   clusterType?: string;
   /**
    * @remarks
-   * The time when the cluster was created.
+   * The creation time.
    * 
    * @example
    * 1592837465788
@@ -71,7 +59,7 @@ export class ClusterSummary extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The release protection feature.
+   * The deletion protection.
    * 
    * @example
    * false
@@ -79,7 +67,7 @@ export class ClusterSummary extends $dara.Model {
   deletionProtection?: boolean;
   /**
    * @remarks
-   * The description of the cluster.
+   * The cluster description.
    * 
    * @example
    * EMR cluster
@@ -95,7 +83,7 @@ export class ClusterSummary extends $dara.Model {
   emrDefaultRole?: string;
   /**
    * @remarks
-   * The time when the cluster was deleted.
+   * The deletion time.
    * 
    * @example
    * 1592837485788
@@ -112,10 +100,8 @@ export class ClusterSummary extends $dara.Model {
   /**
    * @remarks
    * The billing method. Valid values:
-   * 
-   * - `PayAsYouGo`: pay-as-you-go.
-   * 
-   * - `Subscription`: subscription.
+   * - PayAsYouGo: Pay-as-you-go.
+   * - Subscription: Subscription.
    * 
    * @example
    * PayAsYouGo
@@ -123,7 +109,7 @@ export class ClusterSummary extends $dara.Model {
   paymentType?: string;
   /**
    * @remarks
-   * The time when the cluster is available.
+   * The active time.
    * 
    * @example
    * 1592837465788
@@ -131,7 +117,7 @@ export class ClusterSummary extends $dara.Model {
   readyTime?: number;
   /**
    * @remarks
-   * The E-MapReduce (EMR) release version.
+   * The EMR release.
    * 
    * @example
    * EMR-5.8.0
@@ -147,7 +133,7 @@ export class ClusterSummary extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The reason for the failure.
+   * The failure cause.
    */
   stateChangeReason?: ClusterStateChangeReason;
   /**

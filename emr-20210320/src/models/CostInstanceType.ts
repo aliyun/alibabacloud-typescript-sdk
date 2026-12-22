@@ -7,17 +7,20 @@ import { SystemDisk } from "./SystemDisk";
 export class CostInstanceType extends $dara.Model {
   /**
    * @remarks
-   * CPU核数。
+   * The number of CPU cores.
+   * 
+   * @example
+   * 16
    */
   cpu?: number;
   /**
    * @remarks
-   * 数据盘列表。
+   * The list of data cloud disks.
    */
   dataDisks?: DataDisk[];
   /**
    * @remarks
-   * 实例类型列表。
+   * The list of instance types.
    * 
    * @example
    * ["ecs.g6.4xlarge"]
@@ -25,12 +28,15 @@ export class CostInstanceType extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * 内存大小。
+   * The memory size.
+   * 
+   * @example
+   * 64
    */
   memory?: number;
   /**
    * @remarks
-   * 系统盘信息。
+   * The system cloud disk information.
    */
   systemDisk?: SystemDisk;
   static names(): { [key: string]: string } {

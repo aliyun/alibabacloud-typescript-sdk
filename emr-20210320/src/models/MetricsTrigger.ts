@@ -7,10 +7,9 @@ import { TimeConstraint } from "./TimeConstraint";
 export class MetricsTrigger extends $dara.Model {
   /**
    * @remarks
-   * The logical relationship between multiple metrics. Valid values:
-   * 
-   * *   And
-   * *   Or (default)
+   * The multi-metric logical relationship. Valid values:
+   * - And: AND.
+   * - Or: OR. Default value.
    * 
    * @example
    * Or
@@ -18,12 +17,12 @@ export class MetricsTrigger extends $dara.Model {
   conditionLogicOperator?: string;
   /**
    * @remarks
-   * The trigger conditions for the metric.
+   * The list of metric trigger conditions.
    */
   conditions?: TriggerCondition[];
   /**
    * @remarks
-   * The cooldown interval. Unit: seconds. Valid values: 0 to 10800.
+   * The cooldown period. Unit: seconds. Valid values: 0 to 10800.
    * 
    * @example
    * 300
@@ -31,7 +30,7 @@ export class MetricsTrigger extends $dara.Model {
   coolDownInterval?: number;
   /**
    * @remarks
-   * The number of times that the statistics are collected. This parameter is required. Valid values: 1 to 5.
+   * The evaluation count. This parameter is required. Valid values: 1 to 5.
    * 
    * This parameter is required.
    * 
@@ -41,12 +40,12 @@ export class MetricsTrigger extends $dara.Model {
   evaluationCount?: number;
   /**
    * @remarks
-   * The limits on time.
+   * The time constraints.
    */
   timeConstraints?: TimeConstraint[];
   /**
    * @remarks
-   * The time window for statistics. This parameter is required. Unit: seconds. Valid values: 30 to 1800.
+   * The time window. This parameter is required. Unit: seconds. Valid values: 30 to 1800.
    * 
    * This parameter is required.
    * 

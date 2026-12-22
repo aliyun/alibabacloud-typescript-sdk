@@ -8,7 +8,7 @@ export class RunApiTemplateResponseBody extends $dara.Model {
    * The content returned for the request.
    * 
    * @example
-   * {\\"clusterId\\":\\"c-b7be171f1928****\\",\\"operationId\\":\\"op-61126efe629d****\\"}
+   * {\"clusterId\":\"c-b7be171f1928****\",\"operationId\":\"op-61126efe629d****\"}
    */
   data?: string;
   /**

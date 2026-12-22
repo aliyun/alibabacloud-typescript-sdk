@@ -15,7 +15,7 @@ export class ListDoctorReportsRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The maximum number of records to return in a single request.
    * 
    * @example
    * 20
@@ -23,7 +23,7 @@ export class ListDoctorReportsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the request to retrieve a new page of results.
+   * The token that indicates the position from which to start reading.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980

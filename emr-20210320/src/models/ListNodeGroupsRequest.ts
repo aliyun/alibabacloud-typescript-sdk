@@ -23,7 +23,7 @@ export class ListNodeGroupsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that marks the start of the query. Leave this parameter empty to start from the beginning.
+   * The token that specifies the starting position for the query. If this parameter is left empty, the query starts from the beginning.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -31,23 +31,23 @@ export class ListNodeGroupsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * A list of node group IDs. The number of array elements N can range from 1 to 100.
+   * The IDs of the node groups. The number of array elements N ranges from 1 to 100.
    * 
    * @example
-   * c-b933c5aac8fe****
+   * ["ng-869471354ecd****"]
    */
   nodeGroupIds?: string[];
   /**
    * @remarks
-   * A list of node group names. The number of array elements N can range from 1 to 100.
+   * The names of the node groups. The number of array elements N ranges from 1 to 100.
    * 
    * @example
-   * DD6B1B2A-5837-5237-ABE4-FF0C89568980
+   * ["core-1"]
    */
   nodeGroupNames?: string[];
   /**
    * @remarks
-   * The state of the node group. The number of array elements N can range from 1 to 100.
+   * The states of the node groups. The number of array elements N ranges from 1 to 100.
    * 
    * @example
    * ["CORE"]
@@ -55,10 +55,10 @@ export class ListNodeGroupsRequest extends $dara.Model {
   nodeGroupStates?: string[];
   /**
    * @remarks
-   * A list of node group types. The number of array elements N can range from 1 to 100.
+   * The types of the node groups. The number of array elements N ranges from 1 to 100.
    * 
    * @example
-   * 20
+   * ["CORE"]
    */
   nodeGroupTypes?: string[];
   /**
@@ -71,6 +71,13 @@ export class ListNodeGroupsRequest extends $dara.Model {
    * cn-hangzhou
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The zone ID used to filter node groups.
+   * 
+   * @example
+   * cn-beijing-h
+   */
   zoneId?: string;
   static names(): { [key: string]: string } {
     return {

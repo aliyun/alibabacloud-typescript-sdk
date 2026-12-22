@@ -15,7 +15,7 @@ export class ListDoctorHBaseRegionServersRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The query date.
+   * The date in YYYY-MM-DD format.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ListDoctorHBaseRegionServersRequest extends $dara.Model {
   dateTime?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page.
+   * The maximum number of records to return per request.
    * 
    * @example
    * 20
@@ -33,7 +33,7 @@ export class ListDoctorHBaseRegionServersRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the request to retrieve a new page of results.
+   * The token that indicates the starting position for reading.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -41,9 +41,9 @@ export class ListDoctorHBaseRegionServersRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The field that you use to sort the query results. Valid value:
+   * The field by which to sort. Valid values:
    * 
-   * *   regionCount: the number of regions.
+   * - regionCount: The number of regions.
    * 
    * @example
    * regionCount
@@ -51,10 +51,11 @@ export class ListDoctorHBaseRegionServersRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The order in which you want to sort the query results. Valid value:
+   * The sort order. Valid values:
    * 
-   * *   ASC: in ascending order
-   * *   DESC: in descending order
+   * - ASC: Ascending order.
+   * 
+   * - DESC: Descending order.
    * 
    * @example
    * ASC
@@ -72,10 +73,10 @@ export class ListDoctorHBaseRegionServersRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The RegionServer hosts.
+   * The list of RegionServer hosts.
    * 
    * @example
-   * null
+   * ["emr-worker-4.cluster-20****"]
    */
   regionServerHosts?: string[];
   static names(): { [key: string]: string } {

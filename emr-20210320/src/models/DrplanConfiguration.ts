@@ -10,6 +10,10 @@ import { ManagedScalingConstraints } from "./ManagedScalingConstraints";
 
 
 export class DRPlanConfigurationManagedScalingPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The minimum and maximum node count constraints for the managed scaling policy.
+   */
   constraints?: ManagedScalingConstraints;
   static names(): { [key: string]: string } {
     return {
@@ -38,7 +42,7 @@ export class DRPlanConfigurationManagedScalingPolicy extends $dara.Model {
 export class DRPlanConfigurationTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key. This parameter is required. The key can be up to 128 characters in length and cannot be an empty string. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+   * The tag key. This parameter is required and cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:, or contain http:// or https://.
    * 
    * This parameter is required.
    * 
@@ -48,7 +52,7 @@ export class DRPlanConfigurationTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. This parameter is optional. The value can be up to 128 characters in length and can be an empty string. It cannot start with `acs:` and cannot contain `http://` or `https://`.
+   * The tag value. This parameter is optional and can be an empty string. It can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.
    * 
    * @example
    * IT
@@ -78,60 +82,148 @@ export class DRPlanConfigurationTags extends $dara.Model {
 }
 
 export class DRPlanConfiguration extends $dara.Model {
+  /**
+   * @remarks
+   * The application configuration items.
+   */
   applicationConfigs?: ApplicationConfig[];
   /**
    * @remarks
+   * The list of cluster applications.
+   * 
    * This parameter is required.
    */
   applications?: Application[];
+  /**
+   * @remarks
+   * The list of bootstrap scripts.
+   */
   bootstrapScripts?: Script[];
   /**
    * @remarks
+   * The name of the disaster recovery cluster.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * dr-cluster-1
    */
   clusterName?: string;
   /**
    * @remarks
+   * The cluster type.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * DATALAKE
    */
   clusterType?: string;
+  /**
+   * @remarks
+   * Specifies whether to enable deletion protection for the cluster.
+   */
   deletionProtection?: boolean;
+  /**
+   * @remarks
+   * The deployment mode.
+   * 
+   * @example
+   * NORMAL
+   */
   deployMode?: string;
+  /**
+   * @remarks
+   * The cluster description.
+   * 
+   * @example
+   * Big data ETL cluster
+   */
   description?: string;
+  /**
+   * @remarks
+   * The log collection switch policy.
+   * 
+   * @example
+   * {"open":["all"],"close":[]}
+   */
   logCollectStrategy?: string;
+  /**
+   * @remarks
+   * The managed elastic scaling policy configuration.
+   */
   managedScalingPolicy?: DRPlanConfigurationManagedScalingPolicy;
   /**
    * @remarks
+   * The node attributes.
+   * 
    * This parameter is required.
    */
   nodeAttributes?: NodeAttributes;
   /**
    * @remarks
+   * The node group configurations.
+   * 
    * This parameter is required.
    */
   nodeGroups?: NodeGroupConfig[];
   /**
    * @remarks
+   * The billing method.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * PayAsYouGo
    */
   paymentType?: string;
   /**
    * @remarks
+   * The region ID.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * cn-hangzhou
    */
   regionId?: string;
   /**
    * @remarks
+   * The EMR release version.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * EMR-5.19.0
    */
   releaseVersion?: string;
+  /**
+   * @remarks
+   * The ID of the enterprise resource group to which the cluster belongs.
+   * 
+   * @example
+   * rg-acfmzabjyop****
+   */
   resourceGroupId?: string;
   /**
    * @remarks
+   * The Kerberos security pattern.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * NORMAL
    */
   securityMode?: string;
+  /**
+   * @remarks
+   * The subscription configuration, which takes effect when PaymentType is set to Subscription.
+   */
   subscriptionConfig?: SubscriptionConfig;
+  /**
+   * @remarks
+   * The list of tags.
+   */
   tags?: DRPlanConfigurationTags[];
   static names(): { [key: string]: string } {
     return {

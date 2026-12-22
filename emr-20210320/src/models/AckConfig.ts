@@ -7,9 +7,37 @@ import { Toleration } from "./Toleration";
 /**
  */
 export class AckConfigPvcs extends $dara.Model {
+  /**
+   * @remarks
+   * The cloud disk size.
+   * 
+   * @example
+   * 20
+   */
   dataDiskSize?: number;
+  /**
+   * @remarks
+   * The storage class.
+   * 
+   * @example
+   * alicloud-disk-essd
+   */
   dataDiskStorageClass?: string;
+  /**
+   * @remarks
+   * The PVC name.
+   * 
+   * @example
+   * disk-essd
+   */
   name?: string;
+  /**
+   * @remarks
+   * The mount path.
+   * 
+   * @example
+   * /data
+   */
   path?: string;
   static names(): { [key: string]: string } {
     return {
@@ -39,7 +67,21 @@ export class AckConfigPvcs extends $dara.Model {
 }
 
 export class AckConfigVolumeMounts extends $dara.Model {
+  /**
+   * @remarks
+   * The volume name.
+   * 
+   * @example
+   * host-cgroup-root
+   */
   name?: string;
+  /**
+   * @remarks
+   * The mount path in the container.
+   * 
+   * @example
+   * /sys/fs/cgroup/cpu,cpuacct
+   */
   path?: string;
   static names(): { [key: string]: string } {
     return {
@@ -65,8 +107,29 @@ export class AckConfigVolumeMounts extends $dara.Model {
 }
 
 export class AckConfigVolumes extends $dara.Model {
+  /**
+   * @remarks
+   * The volume name.
+   * 
+   * @example
+   * host-cgroup-root
+   */
   name?: string;
+  /**
+   * @remarks
+   * The source path.
+   * 
+   * @example
+   * /sys/fs/cgroup/cpu,cpuacct/offline.slice
+   */
   path?: string;
+  /**
+   * @remarks
+   * type
+   * 
+   * @example
+   * Directory
+   */
   type?: string;
   static names(): { [key: string]: string } {
     return {
@@ -96,55 +159,157 @@ export class AckConfigVolumes extends $dara.Model {
 export class AckConfig extends $dara.Model {
   /**
    * @remarks
-   * ack集群id
+   * The ACK cluster ID.
+   * 
+   * @example
+   * c82e6987e2961451182edacd74faf****
    */
   ackInstanceId?: string;
+  /**
+   * @remarks
+   * annotations
+   */
   customAnnotations?: Tag[];
+  /**
+   * @remarks
+   * label
+   */
   customLabels?: Tag[];
+  /**
+   * @remarks
+   * The cloud disk size.
+   * 
+   * @example
+   * 20
+   */
   dataDiskSize?: number;
+  /**
+   * @remarks
+   * The storage class.
+   * 
+   * @example
+   * alicloud-disk-essd
+   */
   dataDiskStorageClass?: string;
   /**
    * @remarks
-   * Pod的CPU限制值。
+   * The CPU limit for the pod.
+   * 
+   * @example
+   * 1
    */
   limitCpu?: number;
   /**
    * @remarks
-   * Pod的内存限制值。
+   * The memory limit for the pod.
+   * 
+   * @example
+   * 4
    */
   limitMemory?: number;
+  /**
+   * @remarks
+   * Specifies whether to mount the host cgroup.
+   */
   mountHostCgroup?: boolean;
   /**
    * @remarks
-   * ack 命名空间
+   * The ACK namespace.
+   * 
+   * @example
+   * default
    */
   namespace?: string;
+  /**
+   * @remarks
+   * The node affinity.
+   * 
+   * @example
+   * requiredDuringSchedulingIgnoredDuringExecution:
+   *   nodeSelectorTerms:
+   *   - matchExpressions:
+   *     - key: disktype
+   *       operator: In
+   *       values:
+   *       - ssd
+   *       - nvme
+   */
   nodeAffinity?: string;
   /**
    * @remarks
-   * ack的节点标签限制
+   * The node selectors for ACK.
    */
   nodeSelectors?: Tag[];
+  /**
+   * @remarks
+   * The pod affinity.
+   * 
+   * @example
+   * requiredDuringSchedulingIgnoredDuringExecution:
+   * - labelSelector:
+   *     matchExpressions:
+   *     - key: app
+   *       operator: In
+   *       values:
+   *       - nginx
+   *   topologyKey: kubernetes.io/hostname
+   */
   podAffinity?: string;
+  /**
+   * @remarks
+   * The pod anti-affinity.
+   * 
+   * @example
+   * requiredDuringSchedulingIgnoredDuringExecution:
+   * - labelSelector:
+   *     matchExpressions:
+   *     - key: app
+   *       operator: In
+   *       values:
+   *       - nginx
+   *   topologyKey: kubernetes.io/hostname
+   */
   podAntiAffinity?: string;
+  /**
+   * @remarks
+   * The pre-start command.
+   */
   preStartCommand?: string[];
+  /**
+   * @remarks
+   * The cloud storage claims.
+   */
   pvcs?: AckConfigPvcs[];
   /**
    * @remarks
-   * Pod的CPU请求值
+   * The CPU request for the pod.
+   * 
+   * @example
+   * 1
    */
   requestCpu?: number;
   /**
    * @remarks
-   * Pod的内存请求值。
+   * The memory request for the pod.
+   * 
+   * @example
+   * 4
    */
   requestMemory?: number;
   /**
    * @remarks
-   * ack的节点污点容忍
+   * The taint tolerations for ACK nodes.
    */
   tolerations?: Toleration[];
+  /**
+   * @remarks
+   * The volume mounts.
+   */
   volumeMounts?: AckConfigVolumeMounts[];
+  /**
+   * @remarks
+   * The volume definitions.
+   */
   volumes?: AckConfigVolumes[];
   static names(): { [key: string]: string } {
     return {

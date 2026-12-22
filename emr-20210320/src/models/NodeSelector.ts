@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class NodeSelector extends $dara.Model {
   /**
    * @remarks
-   * > This parameter is deprecated. Use `NodeGroupIds` instead.
+   * **[Deprecated]** This parameter is deprecated and replaced by the NodeGroupIds parameter.
    * 
    * @example
    * ng-869471354ecd****
@@ -15,12 +15,12 @@ export class NodeSelector extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The IDs of the node groups to select.
+   * The array of node group IDs.
    */
   nodeGroupIds?: string[];
   /**
    * @remarks
-   * > This parameter is deprecated. Use `NodeGroupNames` instead.
+   * **[Deprecated]** This parameter is deprecated and replaced by NodeGroupNames.
    * 
    * @example
    * master-1
@@ -30,12 +30,12 @@ export class NodeSelector extends $dara.Model {
   nodeGroupName?: string;
   /**
    * @remarks
-   * The names of the node groups to select.
+   * The array of node group names.
    */
   nodeGroupNames?: string[];
   /**
    * @remarks
-   * The types of node groups to select. This parameter applies only when `NodeSelectType` is set to `NODE_GROUP` and `NodeGroupIds` is not specified. The array can contain up to 10 elements.
+   * The node group types. This parameter takes effect when NodeSelectType is set to NODE_GROUP and the NodeGroupId parameter is empty. Valid values of N: 0 to 10.
    * 
    * @example
    * ["CORE","TASK"]
@@ -43,7 +43,7 @@ export class NodeSelector extends $dara.Model {
   nodeGroupTypes?: string[];
   /**
    * @remarks
-   * The names of the nodes to select. This parameter applies only when `NodeSelectType` is set to `NODE`.
+   * The list of node names. This parameter takes effect when NodeSelectType is set to NODE.
    * 
    * @example
    * ["core1-1"]
@@ -52,12 +52,9 @@ export class NodeSelector extends $dara.Model {
   /**
    * @remarks
    * The node selection type. Valid values:
-   * 
-   * - `CLUSTER`: Selects all nodes in the cluster.
-   * 
-   * - `NODE_GROUP`: Selects nodes by their node group.
-   * 
-   * - `NODE`: Selects specific nodes by name.
+   * - CLUSTER: cluster
+   * - NODE_GROUP: node group
+   * - NODE: node
    * 
    * This parameter is required.
    * 

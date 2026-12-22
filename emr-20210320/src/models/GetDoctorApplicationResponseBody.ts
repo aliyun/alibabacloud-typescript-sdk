@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDoctorApplicationResponseBodyDataAnalysis extends $dara.Model {
   /**
    * @remarks
-   * The score of the job.
+   * The task score.
    * 
    * @example
    * 67
@@ -13,15 +13,15 @@ export class GetDoctorApplicationResponseBodyDataAnalysis extends $dara.Model {
   score?: number;
   /**
    * @remarks
-   * The suggestion for running the job.
+   * The task execution suggestions.
    * 
    * @example
-   * ##### 当前节点：container
-   * ##### 存在问题：
-   * 最大内存利用率为7.75%，利用率较低
+   * ##### Current node: container
+   * ##### Issue:
+   * The maximum memory utilization is 7.75%, which is low.
    * 
    * 
-   * 尝试减小Tez Container内存，可通过hive.tez.container.size进行设置
+   * Try reducing the Tez container memory by configuring the hive.tez.container.size parameter
    */
   suggestion?: string;
   static names(): { [key: string]: string } {
@@ -50,7 +50,7 @@ export class GetDoctorApplicationResponseBodyDataAnalysis extends $dara.Model {
 export class GetDoctorApplicationResponseBodyDataMetricsMemSeconds extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total memory usage over time in seconds
@@ -58,7 +58,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsMemSeconds extends $dara
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * memSeconds
@@ -66,7 +66,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsMemSeconds extends $dara
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB * Sec
@@ -74,7 +74,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsMemSeconds extends $dara
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 12312312
@@ -110,7 +110,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsMemSeconds extends $dara
 export class GetDoctorApplicationResponseBodyDataMetricsMemUtilization extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of used memory to total available memory
@@ -118,7 +118,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsMemUtilization extends $
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * memUtilization
@@ -126,7 +126,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsMemUtilization extends $
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * “”
@@ -134,7 +134,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsMemUtilization extends $
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.82
@@ -170,7 +170,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsMemUtilization extends $
 export class GetDoctorApplicationResponseBodyDataMetricsVcoreSeconds extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total vcore usage over time in seconds
@@ -178,7 +178,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsVcoreSeconds extends $da
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * vcoreSeconds
@@ -186,7 +186,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsVcoreSeconds extends $da
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * VCores * Sec
@@ -194,7 +194,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsVcoreSeconds extends $da
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 11123
@@ -230,7 +230,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsVcoreSeconds extends $da
 export class GetDoctorApplicationResponseBodyDataMetricsVcoreUtilization extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of used vcore to total available cores
@@ -238,7 +238,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsVcoreUtilization extends
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * vcoreUtilization
@@ -246,7 +246,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsVcoreUtilization extends
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * “”
@@ -254,7 +254,7 @@ export class GetDoctorApplicationResponseBodyDataMetricsVcoreUtilization extends
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 32.1
@@ -290,22 +290,22 @@ export class GetDoctorApplicationResponseBodyDataMetricsVcoreUtilization extends
 export class GetDoctorApplicationResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * The aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running.
+   * The memory usage.
    */
   memSeconds?: GetDoctorApplicationResponseBodyDataMetricsMemSeconds;
   /**
    * @remarks
-   * The memory usage.
+   * The memory utilization.
    */
   memUtilization?: GetDoctorApplicationResponseBodyDataMetricsMemUtilization;
   /**
    * @remarks
-   * The aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running.
+   * The CPU usage.
    */
   vcoreSeconds?: GetDoctorApplicationResponseBodyDataMetricsVcoreSeconds;
   /**
    * @remarks
-   * The CPU utilization. The meaning is the same as that of the %CPU command in the output of the Linux top command.
+   * The CPU utilization. This metric has the same meaning as %CPU in the Linux top command.
    */
   vcoreUtilization?: GetDoctorApplicationResponseBodyDataMetricsVcoreUtilization;
   static names(): { [key: string]: string } {
@@ -350,12 +350,12 @@ export class GetDoctorApplicationResponseBodyDataMetrics extends $dara.Model {
 export class GetDoctorApplicationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The job analysis result.
+   * The task analysis.
    */
   analysis?: GetDoctorApplicationResponseBodyDataAnalysis;
   /**
    * @remarks
-   * The name of the job.
+   * The task name.
    * 
    * @example
    * CREATE TABLE test...ranks=1 (Stage-1)
@@ -363,7 +363,7 @@ export class GetDoctorApplicationResponseBodyData extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The end time of the job. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+   * The task end time as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1666213200000
@@ -371,20 +371,20 @@ export class GetDoctorApplicationResponseBodyData extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The job IDs. Multiple job IDs are separated with commas (,).
+   * The task IDs. Multiple IDs are separated by commas (,).
    * 
    * @example
-   * null
+   * ["application_1643475036865_******"]
    */
   ids?: string[];
   /**
    * @remarks
-   * The metric information.
+   * The metric data.
    */
   metrics?: GetDoctorApplicationResponseBodyDataMetrics;
   /**
    * @remarks
-   * The SQL statement of the job. This parameter is left empty for non-SQL jobs.
+   * The SQL statement submitted for the task. This field is empty for non-SQL tasks.
    * 
    * @example
    * SELECT id, count(1) FROM test group by id;
@@ -392,7 +392,7 @@ export class GetDoctorApplicationResponseBodyData extends $dara.Model {
   querySql?: string;
   /**
    * @remarks
-   * The YARN queue to which the job was submitted.
+   * The YARN queue to which the task is submitted.
    * 
    * @example
    * DW
@@ -400,7 +400,7 @@ export class GetDoctorApplicationResponseBodyData extends $dara.Model {
   queue?: string;
   /**
    * @remarks
-   * The time when the job was submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+   * The task submission time as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1677465658275
@@ -408,7 +408,7 @@ export class GetDoctorApplicationResponseBodyData extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The type of the compute engine.
+   * The compute engine type.
    * 
    * @example
    * SPARK
@@ -416,7 +416,7 @@ export class GetDoctorApplicationResponseBodyData extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The username that is used to submit the job.
+   * The username of the user who submitted the task.
    * 
    * @example
    * DW
@@ -473,7 +473,7 @@ export class GetDoctorApplicationResponseBodyData extends $dara.Model {
 export class GetDoctorApplicationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the job.
+   * The task details.
    */
   data?: GetDoctorApplicationResponseBodyData;
   /**

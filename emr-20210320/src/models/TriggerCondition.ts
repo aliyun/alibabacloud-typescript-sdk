@@ -7,13 +7,12 @@ export class TriggerCondition extends $dara.Model {
   /**
    * @remarks
    * The comparison operator. This parameter is required. Valid values:
-   * 
-   * *   EQ: equal to
-   * *   NE: not equal to
-   * *   GT: greater than
-   * *   LT: less than
-   * *   GE: greater than or equal to
-   * *   LE: less than or equal to
+   * - EQ: equal to.
+   * - NE: not equal to.
+   * - GT: greater than.
+   * - LT: less than.
+   * - GE: greater than or equal to.
+   * - LE: less than or equal to.
    * 
    * This parameter is required.
    * 
@@ -23,7 +22,7 @@ export class TriggerCondition extends $dara.Model {
   comparisonOperator?: string;
   /**
    * @remarks
-   * The name of the metric. This parameter is required and cannot be an empty string. You can view the metric name in [Add Auto Scaling Rules](https://help.aliyun.com/document_detail/445658.html).
+   * The metric name. This parameter is required and cannot be an empty character string. You can view metric names in [Add elastic scaling rules](https://help.aliyun.com/document_detail/445658.html).
    * 
    * This parameter is required.
    * 
@@ -33,11 +32,10 @@ export class TriggerCondition extends $dara.Model {
   metricName?: string;
   /**
    * @remarks
-   * The name of the statistic. This parameter is required. Valid values:
-   * 
-   * *   MAX
-   * *   MIN
-   * *   AVG
+   * The statistic name. This parameter is required. Valid values:
+   * - MAX: maximum value.
+   * - MIN: minimum value.
+   * - AVG: average value.
    * 
    * This parameter is required.
    * 
@@ -47,7 +45,34 @@ export class TriggerCondition extends $dara.Model {
   statistics?: string;
   /**
    * @remarks
-   * The tags for the metrics of a partition. This parameter is available for only metrics that contain ByPartition. For other metrics, leave this parameter empty.
+   * The list of metric partition tags.
+   * 
+   * ### For metrics with queue
+   * 
+   * Default value:
+   * 
+   * Tag key: queue_name. Value: root.
+   * 
+   * When you use metrics with a queue, you can set the queue_name tag to specify the queue. Ensure that you enter the full queue hierarchy name.
+   * 
+   * Example
+   * 
+   * Metric name: yarn_resourcemanager_queue_AvailableVCoresPercentage
+   * 
+   * Tag:
+   * `queue_name: root.default.a`
+   * 
+   * ### For metrics with partition
+   * 
+   * Default value:
+   * Tag key: none. Value: none.
+   * > For metrics with a partition, you must set the partition_name tag and explicitly specify the partition name.
+   * 
+   * Example
+   * 
+   * Metric name: yarn_cluster_availMemoryMBByPartition
+   * 
+   * Tag: `partition_name: DEFAULT_PARTITION`
    */
   tags?: Tag[];
   /**

@@ -559,6 +559,7 @@ export { ListDoctorJobsStatsResponseBodyDataVcoreSeconds } from './ListDoctorJob
 export { ListDoctorJobsStatsResponseBodyData } from './ListDoctorJobsStatsResponseBody';
 export { ListDoctorReportsResponseBodyDataSummaryReport } from './ListDoctorReportsResponseBody';
 export { ListDoctorReportsResponseBodyData } from './ListDoctorReportsResponseBody';
+export { ListOperationsResponseBodyOperations } from './ListOperationsResponseBody';
 export { ListReleaseVersionsResponseBodyReleaseVersions } from './ListReleaseVersionsResponseBody';
 export { ListScriptsResponseBodyScripts } from './ListScriptsResponseBody';
 export { ListTagResourcesResponseBodyTagResources } from './ListTagResourcesResponseBody';
@@ -855,6 +856,9 @@ export { ListNodeGroupsResponse } from './ListNodeGroupsResponse';
 export { ListNodesRequest } from './ListNodesRequest';
 export { ListNodesResponseBody } from './ListNodesResponseBody';
 export { ListNodesResponse } from './ListNodesResponse';
+export { ListOperationsRequest } from './ListOperationsRequest';
+export { ListOperationsResponseBody } from './ListOperationsResponseBody';
+export { ListOperationsResponse } from './ListOperationsResponse';
 export { ListReleaseVersionsRequest } from './ListReleaseVersionsRequest';
 export { ListReleaseVersionsResponseBody } from './ListReleaseVersionsResponseBody';
 export { ListReleaseVersionsResponse } from './ListReleaseVersionsResponse';

@@ -16,7 +16,7 @@ export class PutManagedScalingPolicyRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The maximum and minimum value constraints for the cluster.
+   * The maximum and minimum value constraints of the cluster.
    */
   constraints?: ManagedScalingConstraints;
   /**

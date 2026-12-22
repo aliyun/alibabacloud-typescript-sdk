@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ManagedScalingConstraints extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of nodes in a node group.
+   * The maximum value.
    * 
    * @example
    * 2000
@@ -21,7 +21,7 @@ export class ManagedScalingConstraints extends $dara.Model {
   maxOnDemandCapacity?: number;
   /**
    * @remarks
-   * The minimum number of nodes in a node group.
+   * The minimum value.
    * 
    * @example
    * 0

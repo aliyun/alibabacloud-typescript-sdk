@@ -15,7 +15,7 @@ export class ListAutoScalingActivitiesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The end timestamp for querying the creation time of scaling activities. The unit is milliseconds.
+   * The end timestamp for querying the creation time of scaling activities. Unit: milliseconds.
    * 
    * @example
    * 1639718634819
@@ -23,14 +23,14 @@ export class ListAutoScalingActivitiesRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The billing method of the instance. Valid values:
-   * 
+   * The billing types of the instances. Valid values:
    * - ONDEMAND: Pay-as-you-go instance.
-   * 
-   * - SPOT: Spot instance.The default value is null, which means all billing methods are selected.Example: ["ONDEMAND", "SPOT"]
+   * - SPOT: Spot instance.
+   * Default value: null, which indicates all types.
+   * Example: ["ONDEMAND", "SPOT"]
    * 
    * @example
-   * ONDEMAND
+   * ["ONDEMAND"]
    */
   instanceChargeTypes?: string[];
   /**
@@ -43,7 +43,7 @@ export class ListAutoScalingActivitiesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that marks the position from which the query starts.
+   * The token that specifies the starting position for the query.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -69,7 +69,7 @@ export class ListAutoScalingActivitiesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The status of the scaling activity. The number of elements in the array can range from 1 to 20.
+   * The states of the scaling activities. The number of array elements N ranges from 1 to 20.
    * 
    * @example
    * ["REJECTED","SUCCESSFUL"]
@@ -78,9 +78,7 @@ export class ListAutoScalingActivitiesRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the scaling activity. Valid values:
-   * 
    * - SCALE_OUT: Scale-out.
-   * 
    * - SCALE_IN: Scale-in.
    * 
    * @example
@@ -88,6 +86,9 @@ export class ListAutoScalingActivitiesRequest extends $dara.Model {
    */
   scalingActivityType?: string;
   /**
+   * @remarks
+   * The elastic policy type.
+   * 
    * @example
    * MANAGED
    */
@@ -102,7 +103,7 @@ export class ListAutoScalingActivitiesRequest extends $dara.Model {
   scalingRuleName?: string;
   /**
    * @remarks
-   * The start timestamp for querying the creation time of scaling activities. The unit is milliseconds.
+   * The start timestamp for querying the creation time of scaling activities. Unit: milliseconds.
    * 
    * @example
    * 1639714634819

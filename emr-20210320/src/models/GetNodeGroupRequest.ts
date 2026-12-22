@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetNodeGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetNodeGroupRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The ID of the node group.
+   * The node group ID.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class GetNodeGroupRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The ID of the region in which the cluster resides.
+   * The region ID.
    * 
    * This parameter is required.
    * 

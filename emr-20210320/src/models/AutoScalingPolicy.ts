@@ -4,7 +4,21 @@ import { ScalingRule } from "./ScalingRule";
 
 
 export class AutoScalingPolicyConstraints extends $dara.Model {
+  /**
+   * @remarks
+   * The maximum value.
+   * 
+   * @example
+   * 2000
+   */
   maxCapacity?: number;
+  /**
+   * @remarks
+   * The minimum value.
+   * 
+   * @example
+   * 0
+   */
   minCapacity?: number;
   static names(): { [key: string]: string } {
     return {
@@ -30,7 +44,15 @@ export class AutoScalingPolicyConstraints extends $dara.Model {
 }
 
 export class AutoScalingPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The maximum and minimum value constraints.
+   */
   constraints?: AutoScalingPolicyConstraints;
+  /**
+   * @remarks
+   * The list of elastic scaling rules.
+   */
   scalingRules?: ScalingRule[];
   static names(): { [key: string]: string } {
     return {

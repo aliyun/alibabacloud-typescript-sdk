@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DiskSize extends $dara.Model {
   /**
    * @remarks
-   * 磁盘类型。
+   * The cloud disk type.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DiskSize extends $dara.Model {
   category?: string;
   /**
    * @remarks
-   * 单位GB。
+   * The cloud disk size in GB.
    * 
    * @example
    * 80

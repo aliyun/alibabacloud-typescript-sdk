@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDoctorHBaseRegionServersResponseBodyDataMetricsAvgGc extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * The efficiency of garbage collection in the system
@@ -13,7 +13,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsAvgGc extends $d
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * avgGc
@@ -21,7 +21,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsAvgGc extends $d
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -29,7 +29,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsAvgGc extends $d
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 37.9
@@ -65,7 +65,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsAvgGc extends $d
 export class ListDoctorHBaseRegionServersResponseBodyDataMetricsCacheRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of the BlockCache memory size
@@ -73,7 +73,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsCacheRatio exten
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * cacheRatio
@@ -81,7 +81,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsCacheRatio exten
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -89,7 +89,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsCacheRatio exten
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 96.7
@@ -125,7 +125,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsCacheRatio exten
 export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of read requests per day
@@ -133,7 +133,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * dailyReadRequest
@@ -141,7 +141,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -149,7 +149,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 42571
@@ -185,7 +185,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest
 export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequestDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * The growth rate of daily read request quantity.
@@ -193,7 +193,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * dailyReadRequestDayGrowthRatio
@@ -201,7 +201,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -209,7 +209,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1.0
@@ -245,7 +245,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest
 export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of write requests per day
@@ -253,7 +253,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteReques
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * dailyWriteRequest
@@ -261,7 +261,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteReques
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -269,7 +269,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteReques
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 23124
@@ -305,7 +305,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteReques
 export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteRequestDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * The growth rate of daily write request quantity.
@@ -313,7 +313,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteReques
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * dailyWriteRequestDayGrowthRatio
@@ -321,7 +321,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteReques
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -329,7 +329,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteReques
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1.0
@@ -365,7 +365,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteReques
 export class ListDoctorHBaseRegionServersResponseBodyDataMetricsRegionCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of regions count
@@ -373,7 +373,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsRegionCount exte
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * regionCount
@@ -381,7 +381,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsRegionCount exte
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -389,7 +389,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsRegionCount exte
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 81
@@ -425,7 +425,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsRegionCount exte
 export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalReadRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total number of read requests
@@ -433,7 +433,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalReadRequest
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalReadRequest
@@ -441,7 +441,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalReadRequest
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -449,7 +449,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalReadRequest
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 170500567
@@ -485,7 +485,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalReadRequest
 export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total number of requests
@@ -493,7 +493,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalRequest ext
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalRequest
@@ -501,7 +501,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalRequest ext
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -509,7 +509,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalRequest ext
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 89499511
@@ -545,7 +545,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalRequest ext
 export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalWriteRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total number of write requests
@@ -553,7 +553,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalWriteReques
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalWriteRequest
@@ -561,7 +561,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalWriteReques
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -569,7 +569,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalWriteReques
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 30109837
@@ -605,32 +605,32 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalWriteReques
 export class ListDoctorHBaseRegionServersResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * The average garbage collection (GC) duration.
+   * The average garbage collection (GC) time.
    */
   avgGc?: ListDoctorHBaseRegionServersResponseBodyDataMetricsAvgGc;
   /**
    * @remarks
-   * The cache hit ratio.
+   * The cache ratio.
    */
   cacheRatio?: ListDoctorHBaseRegionServersResponseBodyDataMetricsCacheRatio;
   /**
    * @remarks
-   * The number of daily read requests.
+   * The daily number of read requests.
    */
   dailyReadRequest?: ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest;
   /**
    * @remarks
-   * The growth rate of the number of daily read requests.
+   * The daily growth rate of read requests.
    */
   dailyReadRequestDayGrowthRatio?: ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequestDayGrowthRatio;
   /**
    * @remarks
-   * The number of daily write requests.
+   * The daily number of write requests.
    */
   dailyWriteRequest?: ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteRequest;
   /**
    * @remarks
-   * The growth rate of the number of daily write requests.
+   * The daily growth rate of write requests.
    */
   dailyWriteRequestDayGrowthRatio?: ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteRequestDayGrowthRatio;
   /**
@@ -645,7 +645,7 @@ export class ListDoctorHBaseRegionServersResponseBodyDataMetrics extends $dara.M
   totalReadRequest?: ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalReadRequest;
   /**
    * @remarks
-   * The cumulative number of all requests.
+   * The cumulative total number of requests.
    */
   totalRequest?: ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalRequest;
   /**
@@ -770,7 +770,7 @@ export class ListDoctorHBaseRegionServersResponseBody extends $dara.Model {
   data?: ListDoctorHBaseRegionServersResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of entries that are returned.
+   * The maximum number of records returned in this request.
    * 
    * @example
    * 20
@@ -778,7 +778,7 @@ export class ListDoctorHBaseRegionServersResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token.
+   * The token that indicates the position of the returned data.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -794,7 +794,7 @@ export class ListDoctorHBaseRegionServersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records that meet the request conditions.
    * 
    * @example
    * 200

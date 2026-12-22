@@ -21,7 +21,7 @@ export class ListDoctorComputeSummaryResponseBodyDataAnalysis extends $dara.Mode
   needAttentionJobCount?: number;
   /**
    * @remarks
-   * The score for jobs.
+   * The resource job score.
    * 
    * @example
    * 56
@@ -29,7 +29,7 @@ export class ListDoctorComputeSummaryResponseBodyDataAnalysis extends $dara.Mode
   score?: number;
   /**
    * @remarks
-   * The day-to-day growth rate of the score for jobs.
+   * The day-over-day growth ratio of the resource job score.
    * 
    * @example
    * 0.03
@@ -85,7 +85,7 @@ export class ListDoctorComputeSummaryResponseBodyDataAnalysis extends $dara.Mode
 export class ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total memory usage over time in seconds
@@ -93,7 +93,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds extends $
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * memSeconds
@@ -101,7 +101,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds extends $
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB * Sec
@@ -109,7 +109,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds extends $
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 12312312
@@ -145,7 +145,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds extends $
 export class ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Growth ratio of memory usage in seconds per day
@@ -153,7 +153,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthR
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * memSecondsDayGrowthRatio
@@ -161,7 +161,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthR
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * “”
@@ -169,7 +169,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthR
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.36
@@ -205,7 +205,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthR
 export class ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of used memory to total available memory
@@ -213,7 +213,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization exten
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * memUtilization
@@ -221,7 +221,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization exten
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * “”
@@ -229,7 +229,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization exten
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.82
@@ -265,7 +265,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization exten
 export class ListDoctorComputeSummaryResponseBodyDataMetricsReadSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total cumulative size of data read in megabytes (MB)
@@ -273,7 +273,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsReadSize extends $da
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * readSize
@@ -281,7 +281,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsReadSize extends $da
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -289,7 +289,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsReadSize extends $da
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 504888659968
@@ -325,7 +325,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsReadSize extends $da
 export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total vcore usage over time in seconds
@@ -333,7 +333,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds extends
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * vcoreSeconds
@@ -341,7 +341,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds extends
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * VCores * Sec
@@ -349,7 +349,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds extends
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1231412
@@ -385,7 +385,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds extends
 export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Growth ratio of virtual core usage in seconds per day
@@ -393,7 +393,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowt
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * vcoreSecondsDayGrowthRatio
@@ -401,7 +401,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowt
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * “”
@@ -409,7 +409,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowt
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.22
@@ -445,7 +445,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowt
 export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of used vcore to total available cores
@@ -453,7 +453,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization ext
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * vcoreUtilization
@@ -461,7 +461,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization ext
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * “”
@@ -469,7 +469,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization ext
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 32.1
@@ -505,7 +505,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization ext
 export class ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total cumulative size of data written in megabytes (MB)
@@ -513,7 +513,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize extends $d
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * writeSize
@@ -521,7 +521,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize extends $d
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -529,7 +529,7 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize extends $d
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 6294093393920
@@ -565,42 +565,42 @@ export class ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize extends $d
 export class ListDoctorComputeSummaryResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * The total memory consumption over time in seconds.
+   * The total memory usage of the resource.
    */
   memSeconds?: ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds;
   /**
    * @remarks
-   * The day-to-day growth rate of the total memory consumption over time in seconds.
+   * The day-over-day growth ratio of the total memory usage of the resource.
    */
   memSecondsDayGrowthRatio?: ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthRatio;
   /**
    * @remarks
-   * The average memory usage.
+   * The average memory utilization of the resource.
    */
   memUtilization?: ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization;
   /**
    * @remarks
-   * The total amount of data read from the file system.
+   * The total amount of data read from the file system by the resource.
    */
   readSize?: ListDoctorComputeSummaryResponseBodyDataMetricsReadSize;
   /**
    * @remarks
-   * The total CPU consumption over time in seconds.
+   * The total CPU usage of the resource.
    */
   vcoreSeconds?: ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds;
   /**
    * @remarks
-   * The day-to-day growth rate of the total CPU consumption over time in seconds.
+   * The day-over-day growth ratio of the total CPU usage of the resource.
    */
   vcoreSecondsDayGrowthRatio?: ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowthRatio;
   /**
    * @remarks
-   * The average CPU utilization. The meaning is the same as the %CPU parameter in the output of the top command in Linux.
+   * The average CPU utilization of the resource. This is equivalent to %CPU in Linux Top.
    */
   vcoreUtilization?: ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization;
   /**
    * @remarks
-   * The total amount of data written to the file system.
+   * The total amount of data written to the file system by the resource.
    */
   writeSize?: ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize;
   static names(): { [key: string]: string } {
@@ -665,12 +665,12 @@ export class ListDoctorComputeSummaryResponseBodyDataMetrics extends $dara.Model
 export class ListDoctorComputeSummaryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The resource analysis results.
+   * The resource analysis.
    */
   analysis?: ListDoctorComputeSummaryResponseBodyDataAnalysis;
   /**
    * @remarks
-   * The name of the resource whose details are obtained based on the value of ComponentTypes. For example, if the value of ComponentTypes is Queue, the value of this parameter is a queue, such as DW.
+   * The resource details obtained based on ComponentTypes. For example, if ComponentTypes is set to Queue, this parameter corresponds to the name of a specific queue, such as the DW queue.
    * 
    * @example
    * DW
@@ -678,7 +678,7 @@ export class ListDoctorComputeSummaryResponseBodyData extends $dara.Model {
   componentName?: string;
   /**
    * @remarks
-   * The metric information.
+   * The metric data.
    */
   metrics?: ListDoctorComputeSummaryResponseBodyDataMetrics;
   static names(): { [key: string]: string } {
@@ -715,12 +715,12 @@ export class ListDoctorComputeSummaryResponseBodyData extends $dara.Model {
 export class ListDoctorComputeSummaryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of resource usage.
+   * The details of the resources.
    */
   data?: ListDoctorComputeSummaryResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of entries that are returned.
+   * The maximum number of records returned in the current request.
    * 
    * @example
    * 20
@@ -728,7 +728,7 @@ export class ListDoctorComputeSummaryResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token.
+   * The token that indicates the position of the returned data.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -744,7 +744,7 @@ export class ListDoctorComputeSummaryResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records that meet the conditions of the current request.
    * 
    * @example
    * 200

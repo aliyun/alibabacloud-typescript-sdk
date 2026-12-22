@@ -15,7 +15,7 @@ export class GetDoctorHBaseRegionServerRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The date.
+   * The date. Format: YYYY-MM-DD.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class GetDoctorHBaseRegionServerRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The host of the region server.
+   * The host of the RegionServer.
    * 
    * This parameter is required.
    * 

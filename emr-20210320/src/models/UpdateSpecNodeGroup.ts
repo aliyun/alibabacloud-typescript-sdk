@@ -3,10 +3,17 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class UpdateSpecNodeGroup extends $dara.Model {
+  /**
+   * @remarks
+   * The specification change type for node group instances. Valid values: UPGRADE (upgrade) and DOWNGRADE (downgrade).
+   * 
+   * @example
+   * UPGRADE
+   */
   modifyType?: string;
   /**
    * @remarks
-   * 新实例类型。
+   * The new instance type.
    * 
    * This parameter is required.
    * 
@@ -16,7 +23,7 @@ export class UpdateSpecNodeGroup extends $dara.Model {
   newInstanceType?: string;
   /**
    * @remarks
-   * 节点组ID。
+   * The node group ID.
    * 
    * This parameter is required.
    * 

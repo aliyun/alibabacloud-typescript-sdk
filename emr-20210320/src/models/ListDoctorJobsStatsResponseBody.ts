@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDoctorJobsStatsResponseBodyDataAppsCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total apps count
@@ -13,7 +13,7 @@ export class ListDoctorJobsStatsResponseBodyDataAppsCount extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * appsCount
@@ -21,7 +21,7 @@ export class ListDoctorJobsStatsResponseBodyDataAppsCount extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -29,7 +29,7 @@ export class ListDoctorJobsStatsResponseBodyDataAppsCount extends $dara.Model {
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 123
@@ -65,7 +65,7 @@ export class ListDoctorJobsStatsResponseBodyDataAppsCount extends $dara.Model {
 export class ListDoctorJobsStatsResponseBodyDataMemSeconds extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total memory usage over time in seconds
@@ -73,7 +73,7 @@ export class ListDoctorJobsStatsResponseBodyDataMemSeconds extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * memSeconds
@@ -81,7 +81,7 @@ export class ListDoctorJobsStatsResponseBodyDataMemSeconds extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB * Sec
@@ -89,7 +89,7 @@ export class ListDoctorJobsStatsResponseBodyDataMemSeconds extends $dara.Model {
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 12312312
@@ -125,7 +125,7 @@ export class ListDoctorJobsStatsResponseBodyDataMemSeconds extends $dara.Model {
 export class ListDoctorJobsStatsResponseBodyDataVcoreSeconds extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total vcore usage over time in seconds
@@ -133,7 +133,7 @@ export class ListDoctorJobsStatsResponseBodyDataVcoreSeconds extends $dara.Model
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * vcoreSeconds
@@ -141,7 +141,7 @@ export class ListDoctorJobsStatsResponseBodyDataVcoreSeconds extends $dara.Model
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * VCores * Sec
@@ -149,7 +149,7 @@ export class ListDoctorJobsStatsResponseBodyDataVcoreSeconds extends $dara.Model
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 11123
@@ -185,17 +185,17 @@ export class ListDoctorJobsStatsResponseBodyDataVcoreSeconds extends $dara.Model
 export class ListDoctorJobsStatsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The total number of jobs.
+   * The total number of tasks.
    */
   appsCount?: ListDoctorJobsStatsResponseBodyDataAppsCount;
   /**
    * @remarks
-   * The aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running.
+   * The total memory usage.
    */
   memSeconds?: ListDoctorJobsStatsResponseBodyDataMemSeconds;
   /**
    * @remarks
-   * The YARN queue to which the job was submitted.
+   * The YARN queue to which the task is submitted.
    * 
    * @example
    * DW
@@ -203,7 +203,7 @@ export class ListDoctorJobsStatsResponseBodyData extends $dara.Model {
   queue?: string;
   /**
    * @remarks
-   * The type of the compute engine.
+   * The computing engine type.
    * 
    * @example
    * SPARK
@@ -211,7 +211,7 @@ export class ListDoctorJobsStatsResponseBodyData extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The username that is used to submit the job.
+   * The username of the user who submitted the task.
    * 
    * @example
    * DW
@@ -219,7 +219,7 @@ export class ListDoctorJobsStatsResponseBodyData extends $dara.Model {
   user?: string;
   /**
    * @remarks
-   * The aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running.
+   * The total CPU usage.
    */
   vcoreSeconds?: ListDoctorJobsStatsResponseBodyDataVcoreSeconds;
   static names(): { [key: string]: string } {
@@ -265,12 +265,12 @@ export class ListDoctorJobsStatsResponseBodyData extends $dara.Model {
 export class ListDoctorJobsStatsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The summary of job information.
+   * The list of task summary information.
    */
   data?: ListDoctorJobsStatsResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of entries returned.
+   * The maximum number of records returned in the current request.
    * 
    * @example
    * 20
@@ -278,7 +278,7 @@ export class ListDoctorJobsStatsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token.
+   * The pagination token that indicates the position from which to start the next read.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -294,7 +294,7 @@ export class ListDoctorJobsStatsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records that meet the request conditions.
    * 
    * @example
    * 200

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RenewInstance extends $dara.Model {
   /**
    * @remarks
-   * emr实例续费时长。
+   * The EMR instance renewal duration.
    * 
    * @example
    * 12
@@ -13,7 +13,7 @@ export class RenewInstance extends $dara.Model {
   emrRenewDuration?: number;
   /**
    * @remarks
-   * emr实例续费时长单位。
+   * The EMR instance renewal duration unit.
    * 
    * @example
    * Month
@@ -21,7 +21,7 @@ export class RenewInstance extends $dara.Model {
   emrRenewDurationUnit?: string;
   /**
    * @remarks
-   * 节点ID。
+   * The node ID.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class RenewInstance extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * 续费时长。
+   * The renewal duration.
    * 
    * @example
    * 12
@@ -39,7 +39,7 @@ export class RenewInstance extends $dara.Model {
   renewDuration?: number;
   /**
    * @remarks
-   * 付费时长单位。
+   * The billing duration unit.
    * 
    * @example
    * Month

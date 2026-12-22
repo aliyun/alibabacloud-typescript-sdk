@@ -5,17 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class OperationData extends $dara.Model {
   /**
    * @remarks
-   * The number of units actually delivered.
+   * actualDeliveredAmounts
+   * 
+   * @example
+   * 10
    */
   actualDeliveredAmounts?: number;
   /**
    * @remarks
-   * The IDs of instances that could not be refunded.
+   * The list of instance IDs for which refunds failed.
    */
   failedRefundInstanceIds?: string[];
   /**
    * @remarks
-   * The number of units requested.
+   * toBeDeliveredAmounts
+   * 
+   * @example
+   * 5
    */
   toBeDeliveredAmounts?: number;
   static names(): { [key: string]: string } {

@@ -3,7 +3,21 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class IntegerMetric extends $dara.Model {
+  /**
+   * @remarks
+   * The unit.
+   * 
+   * @example
+   * vcore
+   */
   unit?: string;
+  /**
+   * @remarks
+   * The value.
+   * 
+   * @example
+   * 16
+   */
   value?: number;
   static names(): { [key: string]: string } {
     return {

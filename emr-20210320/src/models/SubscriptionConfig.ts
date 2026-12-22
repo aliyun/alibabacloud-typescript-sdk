@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class SubscriptionConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether auto-renewal is enabled. Valid values:
-   * 
-   * - true: Auto-renewal is enabled.
-   * 
-   * - false: Auto-renewal is disabled (default).
+   * The auto-renewal setting. Valid values:
+   * - true: Enables auto-renewal.
+   * - false: Disables auto-renewal.
+   * Default value: false.
    * 
    * @example
    * true
@@ -17,7 +16,7 @@ export class SubscriptionConfig extends $dara.Model {
   autoRenew?: boolean;
   /**
    * @remarks
-   * The auto-renewal duration. This parameter takes effect only when AutoRenew is set to true. When AutoRenewDurationUnit is Month, valid values are: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+   * The auto-renewal duration. This parameter takes effect when AutoRenew is set to true. When AutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
    * 
    * @example
    * 12
@@ -25,9 +24,8 @@ export class SubscriptionConfig extends $dara.Model {
   autoRenewDuration?: number;
   /**
    * @remarks
-   * The auto-renewal duration unit. Valid value:
-   * 
-   * - Month
+   * The auto-renewal duration unit. Valid values:
+   * - Month: month
    * 
    * @example
    * Month
@@ -35,7 +33,7 @@ export class SubscriptionConfig extends $dara.Model {
   autoRenewDurationUnit?: string;
   /**
    * @remarks
-   * The payment duration. When PaymentDurationUnit is Month, valid values are: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+   * The payment duration. When PaymentDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
    * 
    * This parameter is required.
    * 
@@ -45,9 +43,8 @@ export class SubscriptionConfig extends $dara.Model {
   paymentDuration?: number;
   /**
    * @remarks
-   * The payment duration unit. Valid value:
-   * 
-   * - Month
+   * The payment duration unit. Valid values:
+   * - Month: month
    * 
    * This parameter is required.
    * 

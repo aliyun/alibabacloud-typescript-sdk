@@ -5,39 +5,39 @@ import * as $dara from '@darabonba/typescript';
 export class ListDoctorHBaseTablesResponseBodyDataAnalysis extends $dara.Model {
   /**
    * @remarks
-   * The regions that have read hotspot issues.
+   * The list of read hotspot regions.
    * 
    * @example
-   * null
+   * ["5f019e8cf7c16be9768634cb99ccbe05"]
    */
   readRequestHotspotRegionList?: string[];
   /**
    * @remarks
-   * The description of read imbalance.
+   * The description of the read request imbalance.
    * 
    * @example
-   * ead request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为15，分区平均读请求数量为764361，以下分区存在读请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 读请求数量： 1543919</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 读请求数量： 1512817</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 读请求数量： 1504293</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+   * Read request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 15, and the average number of read requests per partition is 764361. The following partitions have read request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of read requests: 1543919</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of read requests: 1512817</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of read requests: 1504293</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
    */
   readRequestUnbalanceSuggestion?: string;
   /**
    * @remarks
-   * The regions that have read/write hotspot issues.
+   * The list of read and write hotspot regions.
    * 
    * @example
-   * null
+   * ["5f019e8cf7c16be9768634cb99ccbe05"]
    */
   requestHotspotRegionList?: string[];
   /**
    * @remarks
-   * The description of read/write imbalance.
+   * The description of the read and write request imbalance.
    * 
    * @example
-   * ead request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为15，分区平均读请求数量为764361，以下分区存在读请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 读请求数量： 1543919</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 读请求数量： 1512817</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 读请求数量： 1504293</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+   * Read request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 15, and the average number of read requests per partition is 764361. The following partitions have read request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of read requests: 1543919</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of read requests: 1512817</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of read requests: 1504293</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
    */
   requestUnbalanceSuggestion?: string;
   /**
    * @remarks
-   * The score of the table.
+   * The table score.
    * 
    * @example
    * 67
@@ -45,18 +45,18 @@ export class ListDoctorHBaseTablesResponseBodyDataAnalysis extends $dara.Model {
   tableScore?: number;
   /**
    * @remarks
-   * The regions that have write hotspot issues.
+   * The list of write hotspot regions.
    * 
    * @example
-   * null
+   * ["5f019e8cf7c16be9768634cb99ccbe05"]
    */
   writeRequestHotspotRegionList?: string[];
   /**
    * @remarks
-   * The description of write imbalance.
+   * The description of the write request imbalance.
    * 
    * @example
-   * write request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为15，分区平均写请求数量为786142，以下分区存在写请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 写请求数量： 1588305</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 写请求数量： 1556984</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 写请求数量： 1548764</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+   * Write request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 15, and the average number of write requests per partition is 786142. The following partitions have write request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of write requests: 1588305</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of write requests: 1556984</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of write requests: 1548764</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
    */
   writeRequestUnbalanceSuggestion?: string;
   static names(): { [key: string]: string } {
@@ -1323,7 +1323,7 @@ export class ListDoctorHBaseTablesResponseBodyDataMetricsTableSizeDayGrowthRatio
    * The unit of the metric.
    * 
    * @example
-   * \\""
+   * \""
    */
   unit?: string;
   /**
@@ -1484,7 +1484,7 @@ export class ListDoctorHBaseTablesResponseBodyDataMetricsWarmDataSize extends $d
 export class ListDoctorHBaseTablesResponseBodyDataMetricsWriteRequestBalance extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * The balance of distributing write requests
@@ -1544,12 +1544,12 @@ export class ListDoctorHBaseTablesResponseBodyDataMetricsWriteRequestBalance ext
 export class ListDoctorHBaseTablesResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * The number of days during which the table was not accessed.
+   * The number of days the table has not been accessed.
    */
   coldAccessDay?: ListDoctorHBaseTablesResponseBodyDataMetricsColdAccessDay;
   /**
    * @remarks
-   * The number of consecutive days without access to data before the data is considered as very cold data.
+   * The configured number of access days for cold data.
    */
   coldConfigDay?: ListDoctorHBaseTablesResponseBodyDataMetricsColdConfigDay;
   /**
@@ -1559,32 +1559,32 @@ export class ListDoctorHBaseTablesResponseBodyDataMetrics extends $dara.Model {
   coldDataSize?: ListDoctorHBaseTablesResponseBodyDataMetricsColdDataSize;
   /**
    * @remarks
-   * The total number of read requests for the table in a day.
+   * The total number of daily read requests for the table.
    */
   dailyReadRequest?: ListDoctorHBaseTablesResponseBodyDataMetricsDailyReadRequest;
   /**
    * @remarks
-   * The daily increment ratio of the number of read requests in a day.
+   * The daily growth ratio of the daily read request count.
    */
   dailyReadRequestDayGrowthRatio?: ListDoctorHBaseTablesResponseBodyDataMetricsDailyReadRequestDayGrowthRatio;
   /**
    * @remarks
-   * The total number of write requests for the table in a day.
+   * The total number of daily write requests for the table.
    */
   dailyWriteRequest?: ListDoctorHBaseTablesResponseBodyDataMetricsDailyWriteRequest;
   /**
    * @remarks
-   * The daily increment ratio of the number of write requests in a day.
+   * The daily growth ratio of the daily write request count.
    */
   dailyWriteRequestDayGrowthRatio?: ListDoctorHBaseTablesResponseBodyDataMetricsDailyWriteRequestDayGrowthRatio;
   /**
    * @remarks
-   * The number of consecutive days without access to data before the data was considered as very cold data.
+   * The configured number of access days for frozen data.
    */
   freezeConfigDay?: ListDoctorHBaseTablesResponseBodyDataMetricsFreezeConfigDay;
   /**
    * @remarks
-   * The size of very cold data.
+   * The size of frozen data.
    */
   freezeDataSize?: ListDoctorHBaseTablesResponseBodyDataMetricsFreezeDataSize;
   /**
@@ -1594,17 +1594,17 @@ export class ListDoctorHBaseTablesResponseBodyDataMetrics extends $dara.Model {
   hotDataSize?: ListDoctorHBaseTablesResponseBodyDataMetricsHotDataSize;
   /**
    * @remarks
-   * The localization rate.
+   * The locality rate.
    */
   locality?: ListDoctorHBaseTablesResponseBodyDataMetricsLocality;
   /**
    * @remarks
-   * The read balancing degree.
+   * The read request balance.
    */
   readRequestBalance?: ListDoctorHBaseTablesResponseBodyDataMetricsReadRequestBalance;
   /**
    * @remarks
-   * The balancing degree.
+   * The region balance.
    */
   regionBalance?: ListDoctorHBaseTablesResponseBodyDataMetricsRegionBalance;
   /**
@@ -1614,7 +1614,7 @@ export class ListDoctorHBaseTablesResponseBodyDataMetrics extends $dara.Model {
   regionCount?: ListDoctorHBaseTablesResponseBodyDataMetricsRegionCount;
   /**
    * @remarks
-   * The daily increment ratio of the number of regions.
+   * The daily growth ratio of the region count.
    */
   regionCountDayGrowthRatio?: ListDoctorHBaseTablesResponseBodyDataMetricsRegionCountDayGrowthRatio;
   /**
@@ -1624,17 +1624,17 @@ export class ListDoctorHBaseTablesResponseBodyDataMetrics extends $dara.Model {
   regionServerCount?: ListDoctorHBaseTablesResponseBodyDataMetricsRegionServerCount;
   /**
    * @remarks
-   * The request balancing degree.
+   * The request balance.
    */
   requestBalance?: ListDoctorHBaseTablesResponseBodyDataMetricsRequestBalance;
   /**
    * @remarks
-   * The number of StoreFiles.
+   * The number of store files.
    */
   storeFileCount?: ListDoctorHBaseTablesResponseBodyDataMetricsStoreFileCount;
   /**
    * @remarks
-   * The daily increment ratio of the number of StoreFiles.
+   * The daily growth ratio of the store file count.
    */
   storeFileCountDayGrowthRatio?: ListDoctorHBaseTablesResponseBodyDataMetricsStoreFileCountDayGrowthRatio;
   /**
@@ -1644,12 +1644,12 @@ export class ListDoctorHBaseTablesResponseBodyDataMetrics extends $dara.Model {
   tableSize?: ListDoctorHBaseTablesResponseBodyDataMetricsTableSize;
   /**
    * @remarks
-   * The daily increment ratio of the table size.
+   * The daily growth ratio of the table size.
    */
   tableSizeDayGrowthRatio?: ListDoctorHBaseTablesResponseBodyDataMetricsTableSizeDayGrowthRatio;
   /**
    * @remarks
-   * The number of consecutive days without access to data before the data is considered as cold data.
+   * The configured number of access days for warm data.
    */
   warmConfigDay?: ListDoctorHBaseTablesResponseBodyDataMetricsWarmConfigDay;
   /**
@@ -1659,7 +1659,7 @@ export class ListDoctorHBaseTablesResponseBodyDataMetrics extends $dara.Model {
   warmDataSize?: ListDoctorHBaseTablesResponseBodyDataMetricsWarmDataSize;
   /**
    * @remarks
-   * The write balancing degree.
+   * The write request balance.
    */
   writeRequestBalance?: ListDoctorHBaseTablesResponseBodyDataMetricsWriteRequestBalance;
   static names(): { [key: string]: string } {
@@ -1804,7 +1804,7 @@ export class ListDoctorHBaseTablesResponseBodyDataMetrics extends $dara.Model {
 export class ListDoctorHBaseTablesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The diagnosis result.
+   * The diagnostic result.
    */
   analysis?: ListDoctorHBaseTablesResponseBodyDataAnalysis;
   /**
@@ -1854,12 +1854,12 @@ export class ListDoctorHBaseTablesResponseBodyData extends $dara.Model {
 export class ListDoctorHBaseTablesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: ListDoctorHBaseTablesResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of entries returned.
+   * The maximum number of records returned for the current request.
    * 
    * @example
    * 20
@@ -1867,7 +1867,7 @@ export class ListDoctorHBaseTablesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The page number of the next page returned.
+   * The position of the returned data.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -1875,7 +1875,7 @@ export class ListDoctorHBaseTablesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****
@@ -1883,7 +1883,7 @@ export class ListDoctorHBaseTablesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records that meet the request conditions.
    * 
    * @example
    * 200

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDoctorHiveDatabasesResponseBodyDataAnalysis extends $dara.Model {
   /**
    * @remarks
-   * The score for the distribution of files of different sizes stored in the Hive database.
+   * The file size score of the Hive database.
    * 
    * @example
    * 85
@@ -13,7 +13,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataAnalysis extends $dara.Model
   hiveDistributionScore?: number;
   /**
    * @remarks
-   * The score for the distribution of files stored in different formats in the Hive database.
+   * The format score of the Hive database.
    * 
    * @example
    * 85
@@ -21,7 +21,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataAnalysis extends $dara.Model
   hiveFormatScore?: number;
   /**
    * @remarks
-   * The score for the access frequency of the Hive database.
+   * The access frequency score of the Hive database.
    * 
    * @example
    * 85
@@ -65,7 +65,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataAnalysis extends $dara.Model
 export class ListDoctorHiveDatabasesResponseBodyDataFormats extends $dara.Model {
   /**
    * @remarks
-   * The daily increment of storage format-specific data.
+   * The daily increment of the data volume for the format.
    * 
    * @example
    * 1000
@@ -73,7 +73,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataFormats extends $dara.Model 
   formatDayGrowthSize?: number;
   /**
    * @remarks
-   * The name of the storage format.
+   * The storage format name.
    * 
    * @example
    * TextInputFormat
@@ -81,7 +81,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataFormats extends $dara.Model 
   formatName?: string;
   /**
    * @remarks
-   * The proportion of data in a specific storage format.
+   * The proportion of the format.
    * 
    * @example
    * 0.5
@@ -89,7 +89,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataFormats extends $dara.Model 
   formatRatio?: number;
   /**
    * @remarks
-   * The amount of storage format-specific data.
+   * The data volume of the format.
    * 
    * @example
    * 1000
@@ -97,7 +97,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataFormats extends $dara.Model 
   formatSize?: number;
   /**
    * @remarks
-   * The day-to-day growth rate of storage format-specific data.
+   * The day-over-day growth rate of the data volume for the format.
    * 
    * @example
    * 0.5
@@ -105,7 +105,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataFormats extends $dara.Model 
   formatSizeDayGrowthRatio?: number;
   /**
    * @remarks
-   * The unit of the amount of storage format-specific data.
+   * The unit of the data volume for the format.
    * 
    * @example
    * MB
@@ -145,7 +145,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataFormats extends $dara.Model 
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataDayGrowthSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth size of cold data
@@ -153,7 +153,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataDayGrowthSize
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * coldDataDayGrowthSize
@@ -161,7 +161,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataDayGrowthSize
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -169,7 +169,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataDayGrowthSize
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -205,7 +205,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataDayGrowthSize
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Cold data ratio
@@ -213,7 +213,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataRatio extends
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * coldDataRatio
@@ -221,7 +221,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataRatio extends
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -229,7 +229,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataRatio extends
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -265,7 +265,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataRatio extends
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of cold files
@@ -273,7 +273,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSize extends 
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * coldDataSize
@@ -281,7 +281,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSize extends 
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -289,7 +289,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSize extends 
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -325,7 +325,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSize extends 
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSizeDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of cold data size
@@ -333,7 +333,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSizeDayGrowth
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * coldDataSizeDayGrowthRatio
@@ -341,7 +341,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSizeDayGrowth
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -349,7 +349,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSizeDayGrowth
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -385,7 +385,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSizeDayGrowth
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of empty files
@@ -393,7 +393,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCount extend
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * emptyFileCount
@@ -401,7 +401,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCount extend
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -409,7 +409,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCount extend
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -445,7 +445,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCount extend
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCountDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of empty files
@@ -453,7 +453,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCountDayGrow
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * emptyFileCountDayGrowthRatio
@@ -461,7 +461,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCountDayGrow
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -469,7 +469,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCountDayGrow
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -505,7 +505,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCountDayGrow
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileDayGrowthCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth count of empty files
@@ -513,7 +513,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileDayGrowthCou
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * emptyFileDayGrowthCount
@@ -521,7 +521,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileDayGrowthCou
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -529,7 +529,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileDayGrowthCou
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -565,7 +565,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileDayGrowthCou
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of empty files
@@ -573,7 +573,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileRatio extend
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * emptyFileRatio
@@ -581,7 +581,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileRatio extend
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -589,7 +589,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileRatio extend
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -625,7 +625,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileRatio extend
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataDayGrowthSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth size of freeze data
@@ -633,7 +633,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataDayGrowthSi
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * freezeDataDayGrowthSize
@@ -641,7 +641,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataDayGrowthSi
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -649,7 +649,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataDayGrowthSi
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -685,7 +685,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataDayGrowthSi
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of freeze data
@@ -693,7 +693,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataRatio exten
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * freezeDataRatio
@@ -701,7 +701,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataRatio exten
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -709,7 +709,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataRatio exten
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -745,7 +745,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataRatio exten
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of freeze files
@@ -753,7 +753,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSize extend
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * freezeDataSize
@@ -761,7 +761,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSize extend
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -769,7 +769,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSize extend
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -805,7 +805,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSize extend
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSizeDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of freeze data size
@@ -813,7 +813,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSizeDayGrow
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * freezeDataSizeDayGrowthRatio
@@ -821,7 +821,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSizeDayGrow
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -829,7 +829,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSizeDayGrow
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -865,7 +865,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSizeDayGrow
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataDayGrowthSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth size of hot data
@@ -873,7 +873,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataDayGrowthSize 
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * hotDataDayGrowthSize
@@ -881,7 +881,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataDayGrowthSize 
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -889,7 +889,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataDayGrowthSize 
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -925,7 +925,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataDayGrowthSize 
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Hot data ratio
@@ -933,7 +933,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataRatio extends 
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * hotDataRatio
@@ -941,7 +941,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataRatio extends 
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -949,7 +949,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataRatio extends 
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -985,7 +985,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataRatio extends 
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of hot files
@@ -993,7 +993,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSize extends $
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * hotDataSize
@@ -1001,7 +1001,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSize extends $
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -1009,7 +1009,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSize extends $
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -1045,7 +1045,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSize extends $
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSizeDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of hot data size
@@ -1053,7 +1053,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSizeDayGrowthR
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * hotDataSizeDayGrowthRatio
@@ -1061,7 +1061,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSizeDayGrowthR
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1069,7 +1069,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSizeDayGrowthR
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -1105,7 +1105,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSizeDayGrowthR
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of large files
@@ -1113,7 +1113,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCount extend
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * largeFileCount
@@ -1121,7 +1121,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCount extend
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * “”
@@ -1129,7 +1129,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCount extend
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -1165,7 +1165,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCount extend
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCountDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of large files
@@ -1173,7 +1173,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCountDayGrow
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * largeFileCountDayGrowthRatio
@@ -1181,7 +1181,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCountDayGrow
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1189,7 +1189,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCountDayGrow
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -1225,7 +1225,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCountDayGrow
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileDayGrowthCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth count of large files
@@ -1233,7 +1233,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileDayGrowthCou
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * largeFileDayGrowthCount
@@ -1241,7 +1241,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileDayGrowthCou
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1249,7 +1249,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileDayGrowthCou
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -1285,7 +1285,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileDayGrowthCou
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of large files
@@ -1293,7 +1293,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileRatio extend
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * largeFileRatio
@@ -1301,7 +1301,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileRatio extend
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1309,7 +1309,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileRatio extend
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -1345,7 +1345,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileRatio extend
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of medium files
@@ -1353,7 +1353,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCount exten
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * mediumFileCount
@@ -1361,7 +1361,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCount exten
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1369,7 +1369,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCount exten
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -1405,7 +1405,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCount exten
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCountDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of medium files
@@ -1413,7 +1413,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCountDayGro
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * mediumFileCountDayGrowthRatio
@@ -1421,7 +1421,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCountDayGro
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1429,7 +1429,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCountDayGro
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -1465,7 +1465,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCountDayGro
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileDayGrowthCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth count of medium files
@@ -1473,7 +1473,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileDayGrowthCo
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * mediumFileDayGrowthCount
@@ -1481,7 +1481,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileDayGrowthCo
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1489,7 +1489,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileDayGrowthCo
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -1525,7 +1525,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileDayGrowthCo
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of medium files
@@ -1533,7 +1533,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileRatio exten
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * mediumFileRatio
@@ -1541,7 +1541,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileRatio exten
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1549,7 +1549,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileRatio exten
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -1585,7 +1585,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileRatio exten
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsPartitionNum extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of partitions
@@ -1593,7 +1593,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsPartitionNum extends 
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * ppartitionNum
@@ -1601,7 +1601,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsPartitionNum extends 
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1609,7 +1609,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsPartitionNum extends 
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -1645,7 +1645,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsPartitionNum extends 
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of small files
@@ -1653,7 +1653,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCount extend
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * smallFileCount
@@ -1661,7 +1661,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCount extend
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1669,7 +1669,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCount extend
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -1705,7 +1705,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCount extend
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCountDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of small files
@@ -1713,7 +1713,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCountDayGrow
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * smallFileCountDayGrowthRatio
@@ -1721,7 +1721,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCountDayGrow
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1729,7 +1729,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCountDayGrow
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -1765,7 +1765,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCountDayGrow
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileDayGrowthCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth count of small files
@@ -1773,7 +1773,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileDayGrowthCou
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * smallFileDayGrowthCount
@@ -1781,7 +1781,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileDayGrowthCou
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1789,7 +1789,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileDayGrowthCou
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -1825,7 +1825,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileDayGrowthCou
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of small files
@@ -1833,7 +1833,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileRatio extend
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * smallFileRatio
@@ -1841,7 +1841,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileRatio extend
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1849,7 +1849,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileRatio extend
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -1885,7 +1885,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileRatio extend
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsTableCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of tables
@@ -1893,7 +1893,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTableCount extends $d
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * TableCount
@@ -1901,7 +1901,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTableCount extends $d
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1909,7 +1909,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTableCount extends $d
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -1945,7 +1945,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTableCount extends $d
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of tiny files
@@ -1953,7 +1953,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCount extends
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * tinyFileCount
@@ -1961,7 +1961,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCount extends
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -1969,7 +1969,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCount extends
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -2005,7 +2005,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCount extends
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCountDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of tiny files
@@ -2013,7 +2013,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCountDayGrowt
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * tinyFileCountDayGrowthRatio
@@ -2021,7 +2021,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCountDayGrowt
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -2029,7 +2029,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCountDayGrowt
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -2065,7 +2065,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCountDayGrowt
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileDayGrowthCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth count of tiny files
@@ -2073,7 +2073,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileDayGrowthCoun
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * tinyFileDayGrowthCount
@@ -2081,7 +2081,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileDayGrowthCoun
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -2089,7 +2089,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileDayGrowthCoun
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -2125,7 +2125,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileDayGrowthCoun
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of tiny files
@@ -2133,7 +2133,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileRatio extends
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * tinyFileRatio
@@ -2141,7 +2141,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileRatio extends
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -2149,7 +2149,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileRatio extends
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -2185,7 +2185,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileRatio extends
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataDayGrowthSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth size of total data
@@ -2193,7 +2193,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataDayGrowthSiz
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalDataDayGrowthSize
@@ -2201,7 +2201,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataDayGrowthSiz
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -2209,7 +2209,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataDayGrowthSiz
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -2245,7 +2245,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataDayGrowthSiz
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total data size in megabytes (MB)
@@ -2253,7 +2253,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSize extends
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalDataSize
@@ -2261,7 +2261,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSize extends
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -2269,7 +2269,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSize extends
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -2305,7 +2305,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSize extends
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSizeDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of total data size
@@ -2313,7 +2313,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSizeDayGrowt
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalDataSizeDayGrowthRatio
@@ -2321,7 +2321,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSizeDayGrowt
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -2329,7 +2329,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSizeDayGrowt
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -2365,7 +2365,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSizeDayGrowt
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of total files
@@ -2373,7 +2373,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCount extend
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalFileCount
@@ -2381,7 +2381,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCount extend
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -2389,7 +2389,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCount extend
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -2425,7 +2425,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCount extend
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCountDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of total files
@@ -2433,7 +2433,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCountDayGrow
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalFileCountDayGrowthRatio
@@ -2441,7 +2441,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCountDayGrow
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -2449,7 +2449,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCountDayGrow
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -2485,7 +2485,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCountDayGrow
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileDayGrowthCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth count of total files
@@ -2493,7 +2493,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileDayGrowthCou
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalFileDayGrowthCount
@@ -2501,7 +2501,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileDayGrowthCou
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -2509,7 +2509,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileDayGrowthCou
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -2545,7 +2545,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileDayGrowthCou
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataDayGrowthSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth size of warm data
@@ -2553,7 +2553,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataDayGrowthSize
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * warmDataDayGrowthSize
@@ -2561,7 +2561,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataDayGrowthSize
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -2569,7 +2569,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataDayGrowthSize
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -2605,7 +2605,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataDayGrowthSize
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of warm data
@@ -2613,7 +2613,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataRatio extends
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * warmDataRatio
@@ -2621,7 +2621,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataRatio extends
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -2629,7 +2629,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataRatio extends
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -2665,7 +2665,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataRatio extends
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Ratio of warm files
@@ -2673,7 +2673,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSize extends 
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * warmDataSize
@@ -2681,7 +2681,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSize extends 
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -2689,7 +2689,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSize extends 
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1000
@@ -2725,7 +2725,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSize extends 
 export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSizeDayGrowthRatio extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Day growth ratio of warm data size
@@ -2733,7 +2733,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSizeDayGrowth
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * WarmDataSizeDayGrowthRatio
@@ -2741,7 +2741,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSizeDayGrowth
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -2749,7 +2749,7 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSizeDayGrowth
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.5
@@ -2785,122 +2785,122 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSizeDayGrowth
 export class ListDoctorHiveDatabasesResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+   * The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
    */
   coldDataDayGrowthSize?: ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataDayGrowthSize;
   /**
    * @remarks
-   * The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+   * The proportion of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
    */
   coldDataRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataRatio;
   /**
    * @remarks
-   * The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+   * The size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
    */
   coldDataSize?: ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSize;
   /**
    * @remarks
-   * The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+   * The day-over-day growth ratio of the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
    */
   coldDataSizeDayGrowthRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSizeDayGrowthRatio;
   /**
    * @remarks
-   * The number of empty files. Empty files are those with a size of 0 MB.
+   * The number of empty files. Empty files are files with a size of 0 MB.
    */
   emptyFileCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.
+   * The day-over-day growth ratio of the number of empty files. Empty files refer to files that are 0 MB in size.
    */
   emptyFileCountDayGrowthRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the number of empty files. Empty files are those with a size of 0 MB.
+   * The daily increase in the number of empty files. Empty files refer to files that are 0 MB in size.
    */
   emptyFileDayGrowthCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileDayGrowthCount;
   /**
    * @remarks
-   * The proportion of empty files. Empty files are those with a size of 0 MB.
+   * The proportion of empty files. Empty files are files with a size of 0 MB.
    */
   emptyFileRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileRatio;
   /**
    * @remarks
-   * The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+   * The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
    */
   freezeDataDayGrowthSize?: ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataDayGrowthSize;
   /**
    * @remarks
-   * The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+   * The proportion of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
    */
   freezeDataRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataRatio;
   /**
    * @remarks
-   * The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+   * The size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
    */
   freezeDataSize?: ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSize;
   /**
    * @remarks
-   * The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+   * The day-over-day growth ratio of the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
    */
   freezeDataSizeDayGrowthRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSizeDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the amount of hot data. Hot data refers to data that is accessed in recent seven days.
+   * The daily increase in the hot data size. Hot data refers to data that has been accessed within the last 7 days.
    */
   hotDataDayGrowthSize?: ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataDayGrowthSize;
   /**
    * @remarks
-   * The proportion of hot data. Hot data refers to data that is accessed in recent seven days.
+   * The proportion of hot data. Hot data refers to data that has been accessed within the last 7 days.
    */
   hotDataRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataRatio;
   /**
    * @remarks
-   * The amount of hot data. Hot data refers to data that is accessed in recent seven days.
+   * The size of hot data. Hot data is data that has been accessed within the last 7 days.
    */
   hotDataSize?: ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSize;
   /**
    * @remarks
-   * The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in recent seven days.
+   * The day-over-day growth ratio of the size of hot data. Hot data refers to data that has been accessed within the last 7 days.
    */
   hotDataSizeDayGrowthRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSizeDayGrowthRatio;
   /**
    * @remarks
-   * The number of large files. Large files are those with a size greater than 1 GB.
+   * The number of large files. Large files are files larger than 1 GB.
    */
   largeFileCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.
+   * The day-over-day growth ratio of the number of large files. Large files refer to files larger than 1 GB.
    */
   largeFileCountDayGrowthRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the number of large files. Large files are those with a size greater than 1 GB.
+   * The daily increase in the number of large files. Large files refer to files larger than 1 GB.
    */
   largeFileDayGrowthCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileDayGrowthCount;
   /**
    * @remarks
-   * The proportion of large files. Large files are those with a size greater than 1 GB.
+   * The proportion of large files. Large files are files larger than 1 GB.
    */
   largeFileRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileRatio;
   /**
    * @remarks
-   * The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+   * The number of medium files. Medium files are files between 128 MB and 1 GB in size.
    */
   mediumFileCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+   * The day-over-day growth ratio of the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.
    */
   mediumFileCountDayGrowthRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+   * The daily increase in the number of medium files. Medium files refer to files larger than 128 MB and smaller than 1 GB.
    */
   mediumFileDayGrowthCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileDayGrowthCount;
   /**
    * @remarks
-   * The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+   * The proportion of medium files. Medium files are files between 128 MB and 1 GB in size.
    */
   mediumFileRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileRatio;
   /**
@@ -2910,22 +2910,22 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetrics extends $dara.Model 
   partitionNum?: ListDoctorHiveDatabasesResponseBodyDataMetricsPartitionNum;
   /**
    * @remarks
-   * The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+   * The number of small files. Small files are files between 10 MB and 128 MB in size.
    */
   smallFileCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+   * The day-over-day growth ratio of the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.
    */
   smallFileCountDayGrowthRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+   * The daily increase in the number of small files. Small files refer to files larger than 10 MB and smaller than 128 MB.
    */
   smallFileDayGrowthCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileDayGrowthCount;
   /**
    * @remarks
-   * The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+   * The proportion of small files. Small files are files between 10 MB and 128 MB in size.
    */
   smallFileRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileRatio;
   /**
@@ -2935,37 +2935,37 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetrics extends $dara.Model 
   tableCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsTableCount;
   /**
    * @remarks
-   * The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+   * The number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.
    */
   tinyFileCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+   * The day-over-day growth ratio of the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.
    */
   tinyFileCountDayGrowthRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+   * The daily increase in the number of tiny files. Tiny files refer to files larger than 0 MB and smaller than 10 MB.
    */
   tinyFileDayGrowthCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileDayGrowthCount;
   /**
    * @remarks
-   * The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+   * The proportion of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.
    */
   tinyFileRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileRatio;
   /**
    * @remarks
-   * The daily increment of the total data volume.
+   * The daily increment in the size of total data.
    */
   totalDataDayGrowthSize?: ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataDayGrowthSize;
   /**
    * @remarks
-   * The total amount of data.
+   * The total data size.
    */
   totalDataSize?: ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSize;
   /**
    * @remarks
-   * The day-to-day growth rate of the total data volume.
+   * The day-over-day growth ratio of the total data size.
    */
   totalDataSizeDayGrowthRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSizeDayGrowthRatio;
   /**
@@ -2975,32 +2975,32 @@ export class ListDoctorHiveDatabasesResponseBodyDataMetrics extends $dara.Model 
   totalFileCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the total number of files.
+   * The day-over-day growth ratio of the total number of files.
    */
   totalFileCountDayGrowthRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the total number of files.
+   * The daily increase in the total number of files.
    */
   totalFileDayGrowthCount?: ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileDayGrowthCount;
   /**
    * @remarks
-   * The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+   * The daily increase in the warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
    */
   warmDataDayGrowthSize?: ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataDayGrowthSize;
   /**
    * @remarks
-   * The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+   * The proportion of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
    */
   warmDataRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataRatio;
   /**
    * @remarks
-   * The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+   * The size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
    */
   warmDataSize?: ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSize;
   /**
    * @remarks
-   * The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+   * The day-over-day growth ratio of the size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
    */
   warmDataSizeDayGrowthRatio?: ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSizeDayGrowthRatio;
   static names(): { [key: string]: string } {
@@ -3258,7 +3258,7 @@ export class ListDoctorHiveDatabasesResponseBodyData extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * The information from the perspective of storage formats.
+   * The storage format information.
    */
   formats?: ListDoctorHiveDatabasesResponseBodyDataFormats[];
   /**
@@ -3305,12 +3305,12 @@ export class ListDoctorHiveDatabasesResponseBodyData extends $dara.Model {
 export class ListDoctorHiveDatabasesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The analysis results of Hive databases.
+   * The Hive batch database analysis data.
    */
   data?: ListDoctorHiveDatabasesResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of entries that are returned.
+   * The maximum number of records returned for this request.
    * 
    * @example
    * 20
@@ -3318,7 +3318,7 @@ export class ListDoctorHiveDatabasesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token.
+   * The position of the read data.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -3334,7 +3334,7 @@ export class ListDoctorHiveDatabasesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records that match the request conditions.
    * 
    * @example
    * 200

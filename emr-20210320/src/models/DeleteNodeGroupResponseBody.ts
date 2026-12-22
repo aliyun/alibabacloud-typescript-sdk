@@ -15,7 +15,7 @@ export class DeleteNodeGroupResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation to release the node group was successful. Valid values:
    * 
-   * - true: The operation was successful.
+   * - true: The operation succeeded.
    * - false: The operation failed.
    * 
    * @example

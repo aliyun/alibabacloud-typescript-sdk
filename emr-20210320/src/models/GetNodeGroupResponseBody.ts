@@ -11,7 +11,7 @@ export class GetNodeGroupResponseBody extends $dara.Model {
   nodeGroup?: NodeGroup;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****

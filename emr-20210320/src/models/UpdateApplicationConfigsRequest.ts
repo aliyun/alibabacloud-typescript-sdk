@@ -9,9 +9,6 @@ export class UpdateApplicationConfigsRequest extends $dara.Model {
    * The list of application configurations.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * CLUSTER
    */
   applicationConfigs?: UpdateApplicationConfig[];
   /**
@@ -36,13 +33,10 @@ export class UpdateApplicationConfigsRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The operation on the configuration items. Valid values:
-   * 
-   * - ADD: Adds configuration items.
-   * 
-   * - UPDATE: Updates configuration items.
-   * 
-   * - DELETE: Deletes configuration items.
+   * The configuration item action. Valid values:
+   * - ADD: Add.
+   * - UPDATE: Update.
+   * - DELETE: Delete.
    * 
    * @example
    * ADD
@@ -50,11 +44,9 @@ export class UpdateApplicationConfigsRequest extends $dara.Model {
   configAction?: string;
   /**
    * @remarks
-   * The scope of the configuration operation. Valid values:
-   * 
-   * - CLUSTER: The cluster level.
-   * 
-   * - NODE_GROUP: The node group level.
+   * The configuration scope. Valid values:
+   * - CLUSTER: Cluster level.
+   * - NODE_GROUP: Node group level.
    * 
    * @example
    * CLUSTER
@@ -86,8 +78,7 @@ export class UpdateApplicationConfigsRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * Specifies whether to refresh the configurations.
-   * The default value is true.
+   * Specifies whether to refresh the configuration. Default value: true.
    * 
    * @example
    * true

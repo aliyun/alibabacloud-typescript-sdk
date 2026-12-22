@@ -5,35 +5,50 @@ import * as $dara from '@darabonba/typescript';
 export class ValueConstraints extends $dara.Model {
   /**
    * @remarks
-   * 默认值。
+   * The default value.
+   * 
+   * @example
+   * 1
    */
   defaultValue?: number;
   /**
    * @remarks
-   * 结束值。
+   * The end value.
+   * 
+   * @example
+   * 5000
    */
   end?: number;
   /**
    * @remarks
-   * 起始值。
+   * The start value.
+   * 
+   * @example
+   * 0
    */
   start?: number;
   /**
    * @remarks
-   * 步长。
+   * The step size.
+   * 
+   * @example
+   * 1
    */
   step?: number;
   /**
    * @remarks
-   * 值限制类型。
+   * The value constraint type.
+   * 
+   * @example
+   * STEP
    */
   type?: string;
   /**
    * @remarks
-   * 枚举值。
+   * The enumeration values.
    * 
    * @example
-   * null
+   * [1]
    */
   values?: number[];
   static names(): { [key: string]: string } {

@@ -23,7 +23,7 @@ export class ListInstanceTypesRequest extends $dara.Model {
   clusterType?: string;
   /**
    * @remarks
-   * Specifies the deployment mode.
+   * The deployment mode.
    * 
    * @example
    * HA
@@ -39,7 +39,7 @@ export class ListInstanceTypesRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * Specifies whether the instance type is for an instance type change. A value of true indicates an instance type change.
+   * Specifies whether to change the specifications.
    * 
    * @example
    * false

@@ -23,7 +23,7 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesConst
   maxCapacity?: number;
   /**
    * @remarks
-   * The maximum number of pay-as-you-go instances.
+   * The maximum on-demand capacity.
    * 
    * @example
    * 200
@@ -66,10 +66,8 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesScali
   /**
    * @remarks
    * The type of the scaling activity. This parameter is required. Valid values:
-   * 
-   * - SCALE_OUT: scale-out.
-   * 
-   * - SCALE_IN: scale-in.
+   * - SCALE_OUT: scale-out
+   * - SCALE_IN: scale-in
    * 
    * @example
    * SCALE_OUT
@@ -77,7 +75,7 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesScali
   activityType?: string;
   /**
    * @remarks
-   * The adjustment value. This parameter is required. It must be a positive integer. It specifies the number of instances to add or remove.
+   * The adjustment value. This parameter is required and must be a positive integer that represents the number of instances to be added or removed.
    * 
    * @example
    * 100
@@ -85,12 +83,12 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesScali
   adjustmentValue?: number;
   /**
    * @remarks
-   * The description of the metric-based scaling rule.
+   * The description of metric-based scaling.
    */
   metricsTrigger?: MetricsTrigger;
   /**
    * @remarks
-   * The name of the scaling rule.
+   * The name of the elastic scaling rule.
    * 
    * @example
    * scaling-out-memory
@@ -98,16 +96,14 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesScali
   ruleName?: string;
   /**
    * @remarks
-   * The description of the time-based scaling rule.
+   * The description of time-based scaling.
    */
   timeTrigger?: TimeTrigger;
   /**
    * @remarks
    * The type of the scaling rule. This parameter is required. Valid values:
-   * 
-   * - TIME_TRIGGER: time-based scaling.
-   * 
-   * - METRICS_TRIGGER: metric-based scaling.
+   * - TIME_TRIGGER: time-based scaling
+   * - METRICS_TRIGGER: metric-based scaling
    * 
    * @example
    * TIME_TRIGGER
@@ -161,12 +157,12 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPolicies exte
   clusterId?: string;
   /**
    * @remarks
-   * The constraints on the maximum and minimum number of nodes in the node group.
+   * The maximum and minimum constraints on the number of nodes in the node group.
    */
   constraints?: GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesConstraints;
   /**
    * @remarks
-   * The node group ID.
+   * The ID of the node group.
    * 
    * @example
    * ng-869471354ecd****
@@ -174,7 +170,7 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPolicies exte
   nodeGroupId?: string;
   /**
    * @remarks
-   * The node group name.
+   * The name of the node group.
    * 
    * @example
    * emr-etltask
@@ -182,7 +178,7 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPolicies exte
   nodeGroupName?: string;
   /**
    * @remarks
-   * The scaling policy ID.
+   * The ID of the scaling policy.
    * 
    * @example
    * asp-asduwe23znl***
@@ -191,11 +187,14 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPolicies exte
   /**
    * @remarks
    * The type of the elastic policy.
+   * 
+   * @example
+   * AUTO
    */
   scalingPolicyType?: string;
   /**
    * @remarks
-   * The list of scaling rules.
+   * The list of elastic scaling rules.
    */
   scalingRules?: GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesScalingRules[];
   static names(): { [key: string]: string } {
@@ -250,7 +249,7 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
   applications?: Application[];
   /**
    * @remarks
-   * An array of bootstrap scripts. The number of array elements N can be from 1 to 10.
+   * The array of bootstrap scripts. The number of array elements N ranges from 1 to 10.
    */
   bootstrapScripts?: Script[];
   /**
@@ -263,7 +262,7 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * emrtest
@@ -272,22 +271,14 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
   /**
    * @remarks
    * The state of the cluster. Valid values:
-   * 
    * - STARTING: The cluster is starting.
-   * 
    * - START_FAILED: The cluster failed to start.
-   * 
-   * - BOOTSTRAPPING: The cluster is performing bootstrap actions.
-   * 
+   * - BOOTSTRAPPING: Bootstrap actions are being initialized.
    * - RUNNING: The cluster is running.
-   * 
-   * - TERMINATING: The cluster is being terminated.
-   * 
+   * - TERMINATING: The cluster is terminating.
    * - TERMINATED: The cluster is terminated.
-   * 
    * - TERMINATED_WITH_ERRORS: The cluster is terminated due to an exception.
-   * 
-   * - TERMINATE_FAILED: The cluster failed to be terminated.
+   * - TERMINATE_FAILED: The cluster failed to terminate.
    * 
    * @example
    * RUNNING
@@ -296,30 +287,26 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
   /**
    * @remarks
    * The type of the cluster. Valid values:
-   * 
-   * - DATALAKE: data lake.
-   * 
-   * - OLAP: data analytics.
-   * 
-   * - DATAFLOW: real-time data stream.
-   * 
-   * - DATASERVING: data service.
-   * 
-   * - CUSTOM: custom cluster.
-   * 
-   * - HADOOP: Hadoop.
+   * - DATALAKE: new data lake
+   * - OLAP: data analytics
+   * - DATAFLOW: real-time data stream
+   * - DATASERVING: data service
+   * - CUSTOM: custom mixed-deployment cluster
+   * - HADOOP: legacy data lake
    * 
    * @example
    * DATALAKE
    */
   clusterType?: string;
+  /**
+   * @remarks
+   * The time zone for elastic scaling.
+   */
   collationTimeZone?: CollationTimeZone;
   /**
    * @remarks
-   * Indicates whether deletion protection is enabled for the cluster. Valid values:
-   * 
+   * Specifies whether deletion protection is enabled for the cluster. Valid values:
    * - true: Deletion protection is enabled.
-   * 
    * - false: Deletion protection is disabled.
    * 
    * Default value: false.
@@ -331,10 +318,8 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
   /**
    * @remarks
    * The deployment mode of applications in the cluster. Valid values:
-   * 
-   * - NORMAL: standard deployment.
-   * 
-   * - HA: high-availability deployment.
+   * - NORMAL: non-high-availability deployment
+   * - HA: high-availability deployment
    * 
    * @example
    * HA
@@ -342,7 +327,7 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
   deployMode?: string;
   /**
    * @remarks
-   * The EMR server role.
+   * The EMR service role.
    * 
    * @example
    * AliyunEMRDefaultRole
@@ -350,11 +335,9 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
   emrDefaultRole?: string;
   /**
    * @remarks
-   * Indicates whether the application configurations can be passed in when you clone a HADOOP cluster. Valid values:
-   * 
-   * - False: Not supported.
-   * 
-   * - True: Supported.
+   * Specifies whether a HADOOP cluster supports passing application configurations when creating a cluster by cloning. Valid values:
+   * - False: not supported
+   * - True: supported
    * 
    * @example
    * True
@@ -367,16 +350,14 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
   nodeAttributes?: NodeAttributes;
   /**
    * @remarks
-   * An array of node group configurations. The number of array elements N can be from 1 to 100.
+   * The array of node group configurations. The number of array elements N ranges from 1 to 100.
    */
   nodeGroups?: NodeGroup[];
   /**
    * @remarks
    * The billing method. Valid values:
-   * 
-   * - PayAsYouGo: pay-as-you-go.
-   * 
-   * - Subscription: subscription.
+   * - PayAsYouGo: pay-as-you-go
+   * - Subscription: subscription
    * 
    * @example
    * PayAsYouGo
@@ -392,7 +373,7 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
   regionId?: string;
   /**
    * @remarks
-   * The EMR release.
+   * The EMR release version.
    * 
    * @example
    * EMR-5.6.0
@@ -400,7 +381,7 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
   releaseVersion?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmzabjyop****
@@ -408,16 +389,14 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
   resourceGroupId?: string;
   /**
    * @remarks
-   * The Auto Scaling policies for each node group in the cluster.
+   * The elastic scaling policies for each node group in the cluster.
    */
   scalingPolicies?: GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPolicies[];
   /**
    * @remarks
-   * The Kerberos security mode of the cluster. Valid values:
-   * 
-   * - NORMAL: The Kerberos mode is disabled.
-   * 
-   * - KERBEROS: The Kerberos mode is enabled.
+   * The Kerberos safe mode of the cluster. Valid values:
+   * - NORMAL: normal pattern, Kerberos is not enabled.
+   * - KERBEROS: Kerberos pattern is enabled.
    * 
    * @example
    * NORMAL
@@ -526,7 +505,7 @@ export class GetClusterCloneMetaResponseBodyClusterCloneMeta extends $dara.Model
 export class GetClusterCloneMetaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The clone metadata of the cluster.
+   * The cluster clone metadata.
    */
   clusterCloneMeta?: GetClusterCloneMetaResponseBodyClusterCloneMeta;
   /**

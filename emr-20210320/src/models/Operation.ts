@@ -14,7 +14,7 @@ export class Operation extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The time when the operation was created. This value is a UNIX timestamp, measured in milliseconds.
+   * The creation time.
    * 
    * @example
    * 1628589439114
@@ -22,7 +22,7 @@ export class Operation extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The description of the operation.
+   * The description.
    * 
    * @example
    * start
@@ -30,7 +30,7 @@ export class Operation extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The time when the operation ended. This value is a UNIX timestamp, measured in milliseconds.
+   * The end time.
    * 
    * @example
    * 1628589439114
@@ -47,14 +47,10 @@ export class Operation extends $dara.Model {
   /**
    * @remarks
    * The operation state. Valid values:
-   * 
-   * - `IN_PROGRESS`: The operation is in progress.
-   * 
-   * - `COMPLETED`: The operation completed.
-   * 
-   * - `HUMAN_PROCESSING`: The operation requires manual intervention.
-   * 
-   * - `FAILED`: The operation failed.
+   * - IN_PROGRESS: in progress
+   * - COMPLETED: completed
+   * - HUMAN_PROCESSING: manual intervention
+   * - FAILED: failed
    * 
    * @example
    * COMPLETED
@@ -70,7 +66,7 @@ export class Operation extends $dara.Model {
   operationType?: string;
   /**
    * @remarks
-   * The time when the operation started. This value is a UNIX timestamp, measured in milliseconds.
+   * The start time.
    * 
    * @example
    * 1628589439114
@@ -78,7 +74,7 @@ export class Operation extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The reason for the state change.
+   * The reason for the operation state change.
    */
   stateChangeReason?: OperationStateChangeReason;
   static names(): { [key: string]: string } {

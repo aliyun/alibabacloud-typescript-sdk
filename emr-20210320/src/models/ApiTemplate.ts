@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ApiTemplate extends $dara.Model {
   /**
    * @remarks
-   * The name of the API operation.
+   * The API operation name.
    * 
    * @example
    * CreateCluster
@@ -13,7 +13,7 @@ export class ApiTemplate extends $dara.Model {
   apiName?: string;
   /**
    * @remarks
-   * The parameters in the API operation template.
+   * The template API operation parameters.
    * 
    * @example
    * content
@@ -37,7 +37,7 @@ export class ApiTemplate extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The status of the template.
+   * The template status.
    * 
    * @example
    * READY
@@ -53,7 +53,7 @@ export class ApiTemplate extends $dara.Model {
   templateId?: string;
   /**
    * @remarks
-   * The name of the template.
+   * The template name.
    * 
    * @example
    * datalakeTest1

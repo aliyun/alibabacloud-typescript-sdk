@@ -7,10 +7,8 @@ import { TimeTrigger } from "./TimeTrigger";
 export class ScalingRule extends $dara.Model {
   /**
    * @remarks
-   * The type of the scaling activity. This parameter is required. Valid values:
-   * 
+   * The scaling activity type. This parameter is required. Valid values:
    * - SCALE_OUT: scale-out.
-   * 
    * - SCALE_IN: scale-in.
    * 
    * This parameter is required.
@@ -21,7 +19,7 @@ export class ScalingRule extends $dara.Model {
   activityType?: string;
   /**
    * @remarks
-   * The adjustment value. This parameter is required and must be a positive integer. It specifies the number of instances to add for a scale-out activity or remove for a scale-in activity.
+   * The adjustment value. This parameter is required and must be a positive number that represents the number of instances to scale out or scale in.
    * 
    * This parameter is required.
    * 
@@ -31,12 +29,13 @@ export class ScalingRule extends $dara.Model {
   adjustmentValue?: number;
   /**
    * @remarks
-   * The configurations for load-based scaling.
+   * The load-based scaling description.
+   * <p>
    */
   metricsTrigger?: MetricsTrigger;
   /**
    * @remarks
-   * The minimum number of instances to add during a scale-out activity.
+   * The minimum delivery quantity for scale-out.
    * 
    * @example
    * 1
@@ -44,7 +43,7 @@ export class ScalingRule extends $dara.Model {
   minAdjustmentValue?: number;
   /**
    * @remarks
-   * The name of the rule. This parameter is required and cannot be an empty string.
+   * The rule name. This parameter is required and cannot be an empty string.
    * 
    * This parameter is required.
    * 
@@ -54,15 +53,14 @@ export class ScalingRule extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The configurations for time-based scaling.
+   * The time-based scaling description.
+   * <p>
    */
   timeTrigger?: TimeTrigger;
   /**
    * @remarks
-   * The type of the scaling rule. This parameter is required. Valid values:
-   * 
+   * The scaling rule type. This parameter is required. Valid values:
    * - TIME_TRIGGER: time-based scaling.
-   * 
    * - METRICS_TRIGGER: load-based scaling.
    * 
    * This parameter is required.

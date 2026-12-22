@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListApplicationsRequest extends $dara.Model {
   /**
    * @remarks
-   * The application names.
+   * The list of application names.
    * 
    * @example
-   * c-b933c5aac8fe****
+   * ["HDFS"]
    */
   applicationNames?: string[];
   /**
@@ -23,7 +23,7 @@ export class ListApplicationsRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The total number of pages.
+   * The maximum number of results to return.
    * 
    * @example
    * 10
@@ -31,7 +31,7 @@ export class ListApplicationsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The page number of the next page returned.
+   * The next token.
    * 
    * @example
    * 0

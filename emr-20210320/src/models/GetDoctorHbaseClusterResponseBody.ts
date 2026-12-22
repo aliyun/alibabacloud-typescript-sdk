@@ -35,7 +35,7 @@ export class GetDoctorHBaseClusterResponseBodyDataAnalysis extends $dara.Model {
 export class GetDoctorHBaseClusterResponseBodyDataMetricsAvgLoad extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * The average load under normal working conditions
@@ -43,7 +43,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsAvgLoad extends $dara.M
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * avgLoad
@@ -51,7 +51,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsAvgLoad extends $dara.M
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -59,7 +59,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsAvgLoad extends $dara.M
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 36.0
@@ -95,7 +95,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsAvgLoad extends $dara.M
 export class GetDoctorHBaseClusterResponseBodyDataMetricsDailyReadRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of read requests per day
@@ -103,7 +103,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsDailyReadRequest extend
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * dailyReadRequest
@@ -111,7 +111,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsDailyReadRequest extend
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -119,7 +119,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsDailyReadRequest extend
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 430
@@ -155,7 +155,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsDailyReadRequest extend
 export class GetDoctorHBaseClusterResponseBodyDataMetricsDailyWriteRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of write requests per day
@@ -163,7 +163,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsDailyWriteRequest exten
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * dailyWriteRequest
@@ -171,7 +171,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsDailyWriteRequest exten
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -179,7 +179,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsDailyWriteRequest exten
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 128
@@ -215,7 +215,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsDailyWriteRequest exten
 export class GetDoctorHBaseClusterResponseBodyDataMetricsMemHeap extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Memory heap usage in megabytes (MB)
@@ -223,7 +223,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsMemHeap extends $dara.M
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * memHeap
@@ -231,7 +231,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsMemHeap extends $dara.M
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -239,7 +239,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsMemHeap extends $dara.M
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 240
@@ -275,7 +275,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsMemHeap extends $dara.M
 export class GetDoctorHBaseClusterResponseBodyDataMetricsNormalAvgLoad extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * The average load under normal working conditions
@@ -283,7 +283,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsNormalAvgLoad extends $
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * normalAvgLoad
@@ -291,7 +291,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsNormalAvgLoad extends $
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -299,7 +299,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsNormalAvgLoad extends $
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 526.4
@@ -335,7 +335,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsNormalAvgLoad extends $
 export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionBalance extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * The ability to evenly distribute Regions on different RegionServer nodes
@@ -343,7 +343,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionBalance extends $
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * regionBalance
@@ -351,7 +351,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionBalance extends $
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -359,7 +359,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionBalance extends $
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 1.0
@@ -395,7 +395,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionBalance extends $
 export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of regions count
@@ -403,7 +403,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionCount extends $da
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * regionCount
@@ -411,7 +411,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionCount extends $da
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -419,7 +419,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionCount extends $da
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 161
@@ -455,7 +455,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionCount extends $da
 export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionServerCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of region servers count
@@ -463,7 +463,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionServerCount exten
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * regionServerCount
@@ -471,7 +471,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionServerCount exten
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -479,7 +479,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionServerCount exten
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 6
@@ -515,7 +515,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsRegionServerCount exten
 export class GetDoctorHBaseClusterResponseBodyDataMetricsStoreFileCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of store files
@@ -523,7 +523,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsStoreFileCount extends 
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * storeFileCount
@@ -531,7 +531,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsStoreFileCount extends 
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -539,7 +539,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsStoreFileCount extends 
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 298
@@ -575,7 +575,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsStoreFileCount extends 
 export class GetDoctorHBaseClusterResponseBodyDataMetricsTableCount extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Number of tables
@@ -583,7 +583,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTableCount extends $dar
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * tableCount
@@ -591,7 +591,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTableCount extends $dar
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -599,7 +599,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTableCount extends $dar
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 10
@@ -635,7 +635,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTableCount extends $dar
 export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalDataSize extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total data size in megabytes (MB)
@@ -643,7 +643,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalDataSize extends $
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalDataSize
@@ -651,7 +651,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalDataSize extends $
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * MB
@@ -659,7 +659,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalDataSize extends $
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 256
@@ -695,7 +695,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalDataSize extends $
 export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalReadRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total number of read requests
@@ -703,7 +703,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalReadRequest extend
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalReadRequest
@@ -711,7 +711,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalReadRequest extend
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -719,7 +719,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalReadRequest extend
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 430
@@ -755,7 +755,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalReadRequest extend
 export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total number of requests
@@ -763,7 +763,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalRequest extends $d
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalRequest
@@ -771,7 +771,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalRequest extends $d
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -779,7 +779,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalRequest extends $d
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 576
@@ -815,7 +815,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalRequest extends $d
 export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalWriteRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the metric.
+   * The metric description.
    * 
    * @example
    * Total number of write requests
@@ -823,7 +823,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalWriteRequest exten
   description?: string;
   /**
    * @remarks
-   * The name of the metric.
+   * The metric name.
    * 
    * @example
    * totalWriteRequest
@@ -831,7 +831,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalWriteRequest exten
   name?: string;
   /**
    * @remarks
-   * The unit of the metric.
+   * The metric unit.
    * 
    * @example
    * ""
@@ -839,7 +839,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetricsTotalWriteRequest exten
   unit?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 520
@@ -880,17 +880,17 @@ export class GetDoctorHBaseClusterResponseBodyDataMetrics extends $dara.Model {
   avgLoad?: GetDoctorHBaseClusterResponseBodyDataMetricsAvgLoad;
   /**
    * @remarks
-   * The number of read requests in a day.
+   * The number of daily read requests.
    */
   dailyReadRequest?: GetDoctorHBaseClusterResponseBodyDataMetricsDailyReadRequest;
   /**
    * @remarks
-   * The number of write requests in a day.
+   * The number of daily write requests.
    */
   dailyWriteRequest?: GetDoctorHBaseClusterResponseBodyDataMetricsDailyWriteRequest;
   /**
    * @remarks
-   * The memory size.
+   * The heap memory size.
    */
   memHeap?: GetDoctorHBaseClusterResponseBodyDataMetricsMemHeap;
   /**
@@ -900,7 +900,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetrics extends $dara.Model {
   normalAvgLoad?: GetDoctorHBaseClusterResponseBodyDataMetricsNormalAvgLoad;
   /**
    * @remarks
-   * The region balance degree.
+   * The region balance.
    */
   regionBalance?: GetDoctorHBaseClusterResponseBodyDataMetricsRegionBalance;
   /**
@@ -910,12 +910,12 @@ export class GetDoctorHBaseClusterResponseBodyDataMetrics extends $dara.Model {
   regionCount?: GetDoctorHBaseClusterResponseBodyDataMetricsRegionCount;
   /**
    * @remarks
-   * The number of region servers.
+   * The number of RegionServers.
    */
   regionServerCount?: GetDoctorHBaseClusterResponseBodyDataMetricsRegionServerCount;
   /**
    * @remarks
-   * The number of StoreFiles.
+   * The number of store files.
    */
   storeFileCount?: GetDoctorHBaseClusterResponseBodyDataMetricsStoreFileCount;
   /**
@@ -925,7 +925,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetrics extends $dara.Model {
   tableCount?: GetDoctorHBaseClusterResponseBodyDataMetricsTableCount;
   /**
    * @remarks
-   * The size of the cluster.
+   * The cluster size.
    */
   totalDataSize?: GetDoctorHBaseClusterResponseBodyDataMetricsTotalDataSize;
   /**
@@ -935,7 +935,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetrics extends $dara.Model {
   totalReadRequest?: GetDoctorHBaseClusterResponseBodyDataMetricsTotalReadRequest;
   /**
    * @remarks
-   * The total number of requests in the cluster.
+   * The total number of cluster requests.
    */
   totalRequest?: GetDoctorHBaseClusterResponseBodyDataMetricsTotalRequest;
   /**
@@ -1035,7 +1035,7 @@ export class GetDoctorHBaseClusterResponseBodyDataMetrics extends $dara.Model {
 export class GetDoctorHBaseClusterResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The analysis result.
+   * The analysis results.
    */
   analysis?: GetDoctorHBaseClusterResponseBodyDataAnalysis;
   /**
@@ -1075,7 +1075,7 @@ export class GetDoctorHBaseClusterResponseBodyData extends $dara.Model {
 export class GetDoctorHBaseClusterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: GetDoctorHBaseClusterResponseBodyData;
   /**

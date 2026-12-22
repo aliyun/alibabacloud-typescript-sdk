@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDoctorReportComponentSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * Cluster ID.
+   * The cluster ID.
    * 
    * This parameter is required.
    * 
@@ -15,18 +15,12 @@ export class GetDoctorReportComponentSummaryRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Select component filter type. Values:
-   * 
-   * - compute
-   * 
+   * The component filter type. Valid values:
+   * - compute 
    * - hive
-   * 
    * - hdfs
-   * 
    * - yarn
-   * 
    * - oss
-   * 
    * - hbase
    * 
    * This parameter is required.
@@ -37,7 +31,7 @@ export class GetDoctorReportComponentSummaryRequest extends $dara.Model {
   componentType?: string;
   /**
    * @remarks
-   * Report date.
+   * The date in the YYYY-MM-DD format.
    * 
    * This parameter is required.
    * 
@@ -47,7 +41,7 @@ export class GetDoctorReportComponentSummaryRequest extends $dara.Model {
   dateTime?: string;
   /**
    * @remarks
-   * Region ID.
+   * The region ID.
    * 
    * This parameter is required.
    * 

@@ -6,12 +6,12 @@ import { Operation } from "./Operation";
 export class GetOperationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The operation that was performed.
+   * The operation.
    */
   operation?: Operation;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 9E3A7161-EB7B-172B-8D18-FFB06BA3896A

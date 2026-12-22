@@ -13,7 +13,8 @@ export class ScalingConstraints extends $dara.Model {
   maxCapacity?: number;
   /**
    * @remarks
-   * The minimum number of nodes in the node group. Default value: 0
+   * The minimum number of nodes in the node group.
+   * Default value: 0.
    * 
    * @example
    * 0

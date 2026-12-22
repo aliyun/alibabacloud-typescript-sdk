@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListComponentsRequest extends $dara.Model {
   /**
    * @remarks
-   * The application name.
+   * The list of application names.
    * 
    * @example
-   * 20
+   * ["KNOX"]
    */
   applicationNames?: string[];
   /**
@@ -31,15 +31,15 @@ export class ListComponentsRequest extends $dara.Model {
   componentNames?: string[];
   /**
    * @remarks
-   * The list of component status.
+   * The list of component states.
    * 
    * @example
-   * null
+   * ["INSTALLED"]
    */
   componentStates?: string[];
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The maximum number of data records to return.
    * 
    * @example
    * 10
@@ -47,7 +47,7 @@ export class ListComponentsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. If you leave this parameter empty, the query starts from the beginning.
+   * The pagination token that specifies the starting position of the query. An empty value indicates that the query starts from the beginning.
    * 
    * @example
    * ""
@@ -55,7 +55,7 @@ export class ListComponentsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The region ID. You can call the [ListRegions](url) view.
+   * The region ID. You can call ListRegions to query available regions.
    * 
    * This parameter is required.
    * 

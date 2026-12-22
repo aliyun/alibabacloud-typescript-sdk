@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Promotion extends $dara.Model {
   /**
    * @remarks
-   * 产品码。
+   * The product code.
    * 
    * @example
    * ecs
@@ -13,23 +13,23 @@ export class Promotion extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * 优惠券描述。
+   * The coupon description.
    * 
    * @example
-   * 5元优惠券（有效期至23年8月11日）
+   * 5 CNY coupon (valid until August 11, 2023)
    */
   promotionDesc?: string;
   /**
    * @remarks
-   * 优惠券名称。
+   * The coupon name.
    * 
    * @example
-   * 5元优惠券
+   * 5 CNY coupon
    */
   promotionName?: string;
   /**
    * @remarks
-   * 优惠券码。
+   * The coupon code.
    * 
    * @example
    * youhui_quan
@@ -37,7 +37,7 @@ export class Promotion extends $dara.Model {
   promotionOptionCode?: string;
   /**
    * @remarks
-   * 优惠券号。
+   * The coupon number.
    * 
    * This parameter is required.
    * 

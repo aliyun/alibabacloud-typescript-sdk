@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class CollationTimeZone extends $dara.Model {
   /**
+   * @remarks
+   * The current UTC offset.
+   * 
    * @example
    * UTC+08:00
    */
   currentTimeOffset?: string;
   /**
+   * @remarks
+   * The IANA time zone identifier.
+   * 
    * @example
    * Asia/Shanghai
    */

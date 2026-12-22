@@ -21,7 +21,7 @@ export class ExportApplicationConfigsResponseBodyApplicationConfigs extends $dar
   configFileName?: string;
   /**
    * @remarks
-   * The file content. The content is Base64-encoded.
+   * The file content, encoded in Base64.
    * 
    * @example
    * export key=value

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDoctorHBaseRegionRequest extends $dara.Model {
   /**
    * @remarks
-   * Cluster ID.
+   * The cluster ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetDoctorHBaseRegionRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Date.
+   * The date in YYYY-MM-DD format.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class GetDoctorHBaseRegionRequest extends $dara.Model {
   dateTime?: string;
   /**
    * @remarks
-   * Region ID.
+   * The region ID.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class GetDoctorHBaseRegionRequest extends $dara.Model {
   hbaseRegionId?: string;
   /**
    * @remarks
-   * Region ID.
+   * The region ID.
    * 
    * This parameter is required.
    * 

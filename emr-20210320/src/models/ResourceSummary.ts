@@ -5,9 +5,25 @@ import { IntegerMetric } from "./IntegerMetric";
 
 
 export class ResourceSummary extends $dara.Model {
+  /**
+   * @remarks
+   * The inefficient task proportion metric.
+   */
   inefficientTaskRate?: DoubleMetric;
+  /**
+   * @remarks
+   * The memory utilization metric.
+   */
   memoryUtilizationRate?: DoubleMetric;
+  /**
+   * @remarks
+   * The original total vCore metric.
+   */
   originalTotalVcore?: IntegerMetric;
+  /**
+   * @remarks
+   * The vCore utilization metric.
+   */
   vcoreUtilizationRate?: DoubleMetric;
   static names(): { [key: string]: string } {
     return {

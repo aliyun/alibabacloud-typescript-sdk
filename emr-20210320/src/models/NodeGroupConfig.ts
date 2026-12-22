@@ -12,7 +12,7 @@ import { SystemDisk } from "./SystemDisk";
 export class NodeGroupConfig extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the additional security groups. In addition to the security group of the cluster, you can specify additional security groups for the node group. You can specify up to two security group IDs.
+   * The additional security groups. These security groups are configured specifically for the node group in addition to the security groups configured for the cluster. Valid values of N: 0 to 2.
    * 
    * @example
    * ["sg-hp3abbae8lb6lmb1****"]
@@ -20,12 +20,12 @@ export class NodeGroupConfig extends $dara.Model {
   additionalSecurityGroupIds?: string[];
   /**
    * @remarks
-   * The auto scaling policy.
+   * The elastic scaling rules.
    */
   autoScalingPolicy?: AutoScalingPolicy;
   /**
    * @remarks
-   * Specifies whether to automatically create pay-as-you-go instances to meet the required capacity when the number of preemptible instances is insufficient. This parameter is effective only when `nodeResizeStrategy` is set to `COST_OPTIMIZED`.
+   * Specifies whether to allow automatic creation of pay-as-you-go instances to meet the demand when nodeResizeStrategy is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price, inventory, or other reasons.
    * 
    * @example
    * true
@@ -33,30 +33,27 @@ export class NodeGroupConfig extends $dara.Model {
   compensateWithOnDemand?: boolean;
   /**
    * @remarks
-   * A list of custom component tags.
+   * The custom components.
    */
   componentTags?: string[];
   /**
    * @remarks
-   * The cost optimization settings.
+   * The cost optimization mode configuration.
    */
   costOptimizedConfig?: CostOptimizedConfig;
   /**
    * @remarks
-   * The data disks. Currently, the array can contain only one data disk.
+   * The data cloud disks. Currently, only one disk type is supported for data cloud disks. Valid values of N: 1.
    */
   dataDisks?: DataDisk[];
   /**
    * @remarks
    * The deployment set strategy. Valid values:
+   * - NONE: does not use a deployment set.
+   * - CLUSTER: uses a cluster-level deployment set.
+   * - NODE_GROUP: uses a node group-level deployment set.
    * 
-   * - `NONE`: No deployment sets are used.
-   * 
-   * - `CLUSTER`: The cluster-level deployment set is used.
-   * 
-   * - `NODE_GROUP`: The node group-level deployment set is used.
-   * 
-   * Default value: `NONE`.
+   * Default value: NONE.
    * 
    * @example
    * NONE
@@ -64,13 +61,11 @@ export class NodeGroupConfig extends $dara.Model {
   deploymentSetStrategy?: string;
   /**
    * @remarks
-   * Specifies whether to enable graceful shutdown for the components in the node group. Valid values:
+   * Specifies whether to enable graceful shutdown for the components deployed on the node group. Valid values:
+   * - true: enables graceful shutdown.
+   * - false: disables graceful shutdown.
    * 
-   * - `true`: Enables graceful shutdown.
-   * 
-   * - `false`: Disables graceful shutdown.
-   * 
-   * Default value: `false`.
+   * Default value: false.
    * 
    * @example
    * false
@@ -78,7 +73,7 @@ export class NodeGroupConfig extends $dara.Model {
   gracefulShutdown?: boolean;
   /**
    * @remarks
-   * The instance types. You can specify 1 to 100 instance types.
+   * The node instance types. Valid values of N: 1 to 100.
    * 
    * @example
    * ["ecs.g6.xlarge"]
@@ -86,7 +81,7 @@ export class NodeGroupConfig extends $dara.Model {
   instanceTypes?: string[];
   /**
    * @remarks
-   * The number of nodes in the node group. Valid values: 1 to 1,000.
+   * The number of nodes. Valid values: 1 to 1000.
    * 
    * @example
    * 3
@@ -94,7 +89,7 @@ export class NodeGroupConfig extends $dara.Model {
   nodeCount?: number;
   /**
    * @remarks
-   * The name of the node group. The name can be up to 128 characters in length and must be unique within the cluster.
+   * The node group name. The name can be up to 128 characters in length and must be unique within the cluster.
    * 
    * @example
    * core-1
@@ -102,13 +97,10 @@ export class NodeGroupConfig extends $dara.Model {
   nodeGroupName?: string;
   /**
    * @remarks
-   * The type of the node group. Valid values:
-   * 
-   * - `MASTER`: a master node group.
-   * 
-   * - `CORE`: a core node group.
-   * 
-   * - `TASK`: a task node group.
+   * The node group type. Valid values:
+   * - MASTER: management node group.
+   * - CORE: storage node group.
+   * - TASK: compute node group.
    * 
    * This parameter is required.
    * 
@@ -119,12 +111,10 @@ export class NodeGroupConfig extends $dara.Model {
   /**
    * @remarks
    * The node scale-out strategy. Valid values:
+   * - COST_OPTIMIZED: cost optimization strategy.
+   * - PRIORITY: priority strategy.
    * 
-   * - `COST_OPTIMIZED`: The cost-optimized strategy.
-   * 
-   * - `PRIORITY`: The priority-based strategy.
-   * 
-   * Default value: `PRIORITY`.
+   * Default value: PRIORITY.
    * 
    * @example
    * PRIORITY
@@ -132,13 +122,11 @@ export class NodeGroupConfig extends $dara.Model {
   nodeResizeStrategy?: string;
   /**
    * @remarks
-   * The billing method of the node group. If you do not specify this parameter, the billing method of the cluster is used. Valid values:
+   * The billing method of the node group. If you do not specify this parameter, the default value is the same as the billing method of the cluster. Valid values:
+   * - PayAsYouGo: pay-as-you-go.
+   * - Subscription: subscription.
    * 
-   * - `PayAsYouGo`: pay-as-you-go.
-   * 
-   * - `Subscription`: subscription.
-   * 
-   * Default value: `PayAsYouGo`.
+   * Default value: PayAsYouGo.
    * 
    * @example
    * PayAsYouGo
@@ -146,23 +134,21 @@ export class NodeGroupConfig extends $dara.Model {
   paymentType?: string;
   /**
    * @remarks
-   * The private pool options. This parameter is effective only when you create pay-as-you-go instances.
+   * The resource pool strategy used when creating instances. This parameter takes effect only when creating pay-as-you-go instances.
    */
   privatePoolOptions?: PrivatePoolOptions;
   /**
    * @remarks
-   * The bid prices for the preemptible instances. This parameter is effective only when `SpotStrategy` is set to `SpotWithPriceLimit`. You can specify up to 100 bid prices.
+   * The bid prices for spot instances. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit. Valid values of N: 0 to 100.
    */
   spotBidPrices?: SpotBidPrice[];
   /**
    * @remarks
-   * If enabled, the auto scaling group attempts to create a new instance to replace a spot instance that is about to be reclaimed. This process is triggered when the auto scaling group receives a system message about the impending reclamation. Valid values:
+   * Specifies whether to enable spot instance replenishment. After this feature is enabled, when a system message indicating that a spot instance will be reclaimed is received, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:
+   * - true: enables spot instance replenishment.
+   * - false: disables spot instance replenishment.
    * 
-   * - `true`: The auto scaling group attempts to replace a spot instance that is about to be reclaimed.
-   * 
-   * - `false`: The auto scaling group does not attempt to replace a spot instance that is about to be reclaimed.
-   * 
-   * Default value: `false`.
+   * Default value: false.
    * 
    * @example
    * true
@@ -170,15 +156,12 @@ export class NodeGroupConfig extends $dara.Model {
   spotInstanceRemedy?: boolean;
   /**
    * @remarks
-   * The preemption strategy for preemptible instances. Valid values:
+   * The spot instance strategy. Valid values:
+   * - NoSpot: regular pay-as-you-go instance.
+   * - SpotWithPriceLimit: spot instance with a maximum bid price.
+   * - SpotAsPriceGo: spot instance with an automatic bid price up to the pay-as-you-go price.
    * 
-   * - `NoSpot`: pay-as-you-go instances.
-   * 
-   * - `SpotWithPriceLimit`: preemptible instances with a user-defined maximum hourly price.
-   * 
-   * - `SpotAsPriceGo`: preemptible instances that are automatically bid at the pay-as-you-go price.
-   * 
-   * Default value: `NoSpot`.
+   * Default value: NoSpot.
    * 
    * @example
    * NoSpot
@@ -186,17 +169,17 @@ export class NodeGroupConfig extends $dara.Model {
   spotStrategy?: string;
   /**
    * @remarks
-   * The subscription settings of the node group. If you do not specify this parameter, the subscription settings of the cluster are used.
+   * The subscription configuration of the node group. If you do not specify this parameter, the default value is the same as the subscription configuration of the cluster.
    */
   subscriptionConfig?: SubscriptionConfig;
   /**
    * @remarks
-   * The system disk.
+   * The system cloud disk.
    */
   systemDisk?: SystemDisk;
   /**
    * @remarks
-   * The vSwitch IDs. You can specify 1 to 20 vSwitch IDs.
+   * The vSwitch IDs. Valid values of N: 1 to 20.
    * 
    * @example
    * ["vsw-hp35g7ya5ymw68mmg****"]
@@ -204,13 +187,11 @@ export class NodeGroupConfig extends $dara.Model {
   vSwitchIds?: string[];
   /**
    * @remarks
-   * Specifies whether to assign a public IP address to the instances. Valid values:
+   * Specifies whether to assign public IP addresses. Valid values:
+   * - true: assigns public IP addresses.
+   * - false: does not assign public IP addresses.
    * 
-   * - `true`: Assigns a public IP address.
-   * 
-   * - `false`: Does not assign a public IP address.
-   * 
-   * Default value: `false`.
+   * Default value: false.
    * 
    * @example
    * false

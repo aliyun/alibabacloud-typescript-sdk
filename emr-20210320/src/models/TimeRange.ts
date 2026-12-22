@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TimeRange extends $dara.Model {
   /**
    * @remarks
-   * 结束时间。
+   * The end time.
    * 
    * @example
    * 1676441972000
@@ -13,7 +13,7 @@ export class TimeRange extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * 起始时间。
+   * The start time.
    * 
    * @example
    * 1676441971000

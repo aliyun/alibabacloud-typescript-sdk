@@ -6,25 +6,28 @@ import { ReplacementStrategy } from "./ReplacementStrategy";
 export class DeploymentSetConstraints extends $dara.Model {
   /**
    * @remarks
-   * 默认值。
+   * The default value.
    * 
    * @example
    * CLUSTER
    */
   defaultValue?: string;
   /**
+   * @remarks
+   * Specifies whether the deployment set constraint policy is enabled. Valid values: ENABLED and DISABLED.
+   * 
    * @example
-   * 是否启用部署集限制策略
+   * ENABLED
    */
   enableState?: string;
   /**
    * @remarks
-   * 替换策略。
+   * The replacement strategy.
    */
   replacementStrategy?: ReplacementStrategy;
   /**
    * @remarks
-   * 枚举值。
+   * The enumeration values.
    * 
    * @example
    * ["CLUSTER","NODE_GROUP","NONE"]

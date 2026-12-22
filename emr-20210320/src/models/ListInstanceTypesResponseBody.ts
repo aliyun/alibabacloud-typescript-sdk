@@ -6,12 +6,12 @@ import { InstanceType } from "./InstanceType";
 export class ListInstanceTypesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The instance types.
+   * The list of instance types.
    */
   instanceTypes?: InstanceType[];
   /**
    * @remarks
-   * The maximum number of entries per page.
+   * The maximum number of entries returned for the current request.
    * 
    * @example
    * 20
@@ -19,7 +19,7 @@ export class ListInstanceTypesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results.
+   * The token that indicates the position of the data read.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -35,7 +35,7 @@ export class ListInstanceTypesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries that meet the conditions of the current request.
    * 
    * @example
    * 200

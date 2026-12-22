@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class KeyValue extends $dara.Model {
   /**
    * @remarks
-   * 键。
+   * The key.
    * 
    * @example
    * key
@@ -13,7 +13,7 @@ export class KeyValue extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * 值。
+   * The value.
    * 
    * @example
    * value

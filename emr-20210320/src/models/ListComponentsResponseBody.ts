@@ -35,7 +35,7 @@ export class ListComponentsResponseBodyComponents extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The total number of instances on which the component is installed.
+   * The total number of ECS instances on which the component is installed.
    * 
    * @example
    * 1
@@ -76,12 +76,12 @@ export class ListComponentsResponseBodyComponents extends $dara.Model {
 export class ListComponentsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of component information.
+   * The list of components.
    */
   components?: ListComponentsResponseBodyComponents[];
   /**
    * @remarks
-   * The maximum number of entries returned.
+   * The maximum number of records returned for the current request.
    * 
    * @example
    * 20
@@ -89,7 +89,7 @@ export class ListComponentsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results.
+   * The pagination token that indicates the position of the returned data.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -105,7 +105,7 @@ export class ListComponentsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 200

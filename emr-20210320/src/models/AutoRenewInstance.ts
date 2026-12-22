@@ -5,7 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class AutoRenewInstance extends $dara.Model {
   /**
    * @remarks
-   * 自动续费。
+   * Specifies whether to enable auto-renewal. Valid values:
+   * 
+   * - true: Enabled.
+   * 
+   * - false: Disabled.
+   * 
+   * Default value: false.
    * 
    * @example
    * true
@@ -13,7 +19,7 @@ export class AutoRenewInstance extends $dara.Model {
   autoRenew?: boolean;
   /**
    * @remarks
-   * 自动续费时长。
+   * The auto-renewal duration. If AutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.
    * 
    * @example
    * 12
@@ -21,7 +27,11 @@ export class AutoRenewInstance extends $dara.Model {
   autoRenewDuration?: number;
   /**
    * @remarks
-   * 自动付费时长单位。
+   * The unit of the auto-renewal duration. Valid values:
+   * 
+   * - Month: months.
+   * 
+   * - Year: years.
    * 
    * @example
    * Month
@@ -29,7 +39,7 @@ export class AutoRenewInstance extends $dara.Model {
   autoRenewDurationUnit?: string;
   /**
    * @remarks
-   * emr实例自动续费时长。
+   * The auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. If EmrAutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.
    * 
    * @example
    * 12
@@ -37,7 +47,10 @@ export class AutoRenewInstance extends $dara.Model {
   emrAutoRenewDuration?: number;
   /**
    * @remarks
-   * emr实例自动续费时长单位。
+   * The unit of the auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. Valid values:
+   * - Month: months.
+   * 
+   * - Year: years.
    * 
    * @example
    * Month
@@ -45,7 +58,7 @@ export class AutoRenewInstance extends $dara.Model {
   emrAutoRenewDurationUnit?: string;
   /**
    * @remarks
-   * 节点ID。
+   * The node ID.
    * 
    * This parameter is required.
    * 

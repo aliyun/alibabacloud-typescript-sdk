@@ -7,7 +7,7 @@ import { ScalingRule } from "./ScalingRule";
 export class GetAutoScalingActivityResponseBodyScalingActivity extends $dara.Model {
   /**
    * @remarks
-   * The ID of the scaling activity.
+   * The scaling activity ID.
    * 
    * @example
    * asa-36373b084d6b4b13aa50f4129a9e****
@@ -21,14 +21,10 @@ export class GetAutoScalingActivityResponseBodyScalingActivity extends $dara.Mod
   /**
    * @remarks
    * The state of the scaling activity. Valid values:
-   * 
-   * - REJECTED: rejected.
-   * 
-   * - SUCCESSFUL: successful.
-   * 
-   * - FAILED: failed.
-   * 
-   * - IN_PROGRESS: in progress.
+   * - REJECTED: Rejected.
+   * - SUCCESSFUL: Successful.
+   * - FAILED: Failed.
+   * - IN_PROGRESS: In progress.
    * 
    * @example
    * IN_PROGRESS
@@ -37,10 +33,8 @@ export class GetAutoScalingActivityResponseBodyScalingActivity extends $dara.Mod
   /**
    * @remarks
    * The type of the scaling activity. Valid values:
-   * 
-   * - SCALE_OUT: scale-out.
-   * 
-   * - SCALE_IN: scale-in.
+   * - SCALE_OUT: Scale-out.
+   * - SCALE_IN: Scale-in.
    * 
    * @example
    * SCALE_OUT
@@ -64,7 +58,7 @@ export class GetAutoScalingActivityResponseBodyScalingActivity extends $dara.Mod
   description?: string;
   /**
    * @remarks
-   * The end time of the scaling activity.
+   * The end time of the scaling activity. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1639715634819
@@ -72,7 +66,7 @@ export class GetAutoScalingActivityResponseBodyScalingActivity extends $dara.Mod
   endTime?: number;
   /**
    * @remarks
-   * The number of instances that are added or removed.
+   * The expected number of instances to scale.
    * 
    * @example
    * 10
@@ -80,7 +74,7 @@ export class GetAutoScalingActivityResponseBodyScalingActivity extends $dara.Mod
   expectNum?: number;
   /**
    * @remarks
-   * The node group ID.
+   * The ID of the node group.
    * 
    * @example
    * ng-869471354ecd****
@@ -96,7 +90,7 @@ export class GetAutoScalingActivityResponseBodyScalingActivity extends $dara.Mod
   nodeGroupName?: string;
   /**
    * @remarks
-   * The operation ID.
+   * The ID of the operation.
    * 
    * @example
    * op-13c37a77c505****
@@ -104,7 +98,7 @@ export class GetAutoScalingActivityResponseBodyScalingActivity extends $dara.Mod
   operationId?: string;
   /**
    * @remarks
-   * The policy type.
+   * The type of the policy.
    * 
    * @example
    * AUTO
@@ -125,7 +119,7 @@ export class GetAutoScalingActivityResponseBodyScalingActivity extends $dara.Mod
   ruleName?: string;
   /**
    * @remarks
-   * The start time of the scaling activity.
+   * The start time of the scaling activity. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1639714634819
@@ -189,7 +183,7 @@ export class GetAutoScalingActivityResponseBodyScalingActivity extends $dara.Mod
 export class GetAutoScalingActivityResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****
@@ -197,7 +191,7 @@ export class GetAutoScalingActivityResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The details of the scaling activity.
+   * The scaling activity information.
    */
   scalingActivity?: GetAutoScalingActivityResponseBodyScalingActivity;
   static names(): { [key: string]: string } {

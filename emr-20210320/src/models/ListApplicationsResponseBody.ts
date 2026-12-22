@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListApplicationsResponseBodyApplications extends $dara.Model {
   /**
    * @remarks
-   * The application name.
+   * The name of the application.
    * 
    * @example
    * HDFS
@@ -13,12 +13,11 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
   applicationName?: string;
   /**
    * @remarks
-   * The status of the applications. Valid values:
+   * The aggregation operation status of component instances. Valid values:
+   * - STOPPED: At least one component instance is in the STOPPED state. 
+   * - RUNNING: All component instances are in the RUNNING state.
    * 
-   * *   STOPPED: At least one application is in the Stopped state.
-   * *   RUNNING: All applications are in the Running state.
-   * 
-   * This parameter is returned only for DataLake, OLAP, Dataflow, DataServing, and custom clusters. For other types of clusters, no value is returned for this parameter.
+   * This parameter is valid only for DATALAKE, OLAP, DATAFLOW, DATASERVING, and CUSTOM clusters. For other cluster types, an empty value is returned.
    * 
    * @example
    * RUNNING
@@ -36,7 +35,7 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
   applicationVersion?: string;
   /**
    * @remarks
-   * The community edition.
+   * The community version.
    * 
    * @example
    * 2.8.5
@@ -72,12 +71,12 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
 export class ListApplicationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The applications.
+   * The list of applications.
    */
   applications?: ListApplicationsResponseBodyApplications[];
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of entries returned per page.
    * 
    * @example
    * 10
@@ -85,7 +84,7 @@ export class ListApplicationsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The page number of the next page returned.
+   * The next token.
    * 
    * @example
    * 2
@@ -101,7 +100,7 @@ export class ListApplicationsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of pages.
+   * The maximum number of results to return.
    * 
    * @example
    * 20

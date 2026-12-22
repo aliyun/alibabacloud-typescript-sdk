@@ -6,7 +6,7 @@ import { AckNodeSelector } from "./AckNodeSelector";
 export class AckNodePool extends $dara.Model {
   /**
    * @remarks
-   * 节点池ID。
+   * The node pool ID.
    * 
    * @example
    * npe76629caa1b14a73bf3e47c6d481****
@@ -14,7 +14,7 @@ export class AckNodePool extends $dara.Model {
   nodePoolId?: string;
   /**
    * @remarks
-   * ACK节点选择器。
+   * The ACK node selector.
    */
   nodeSelector?: AckNodeSelector;
   static names(): { [key: string]: string } {

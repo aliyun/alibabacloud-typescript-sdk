@@ -4,6 +4,10 @@ import { InstanceCategory } from "./InstanceCategory";
 
 
 export class ReplacementStrategy extends $dara.Model {
+  /**
+   * @remarks
+   * The list of instance categories available for the replacement policy.
+   */
   instanceCategories?: InstanceCategory[];
   static names(): { [key: string]: string } {
     return {

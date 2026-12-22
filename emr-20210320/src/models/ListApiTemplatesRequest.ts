@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListApiTemplatesRequest extends $dara.Model {
   /**
    * @remarks
-   * The API operation name.
+   * The name of the API operation.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListApiTemplatesRequest extends $dara.Model {
   apiName?: string;
   /**
    * @remarks
-   * The maximum number of records to return in a single request.
+   * The maximum number of records to return per request.
    * 
    * @example
    * 20
@@ -23,7 +23,7 @@ export class ListApiTemplatesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The starting position for the read operation.
+   * The token that specifies the position from which to start reading.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -49,7 +49,7 @@ export class ListApiTemplatesRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The cluster template ID.
+   * The ID of the cluster template.
    * 
    * @example
    * at-41b4c6a0fc63****
@@ -57,7 +57,7 @@ export class ListApiTemplatesRequest extends $dara.Model {
   templateId?: string;
   /**
    * @remarks
-   * A list of API template IDs.
+   * The list of API template IDs.
    * 
    * @example
    * ["AT-****"]

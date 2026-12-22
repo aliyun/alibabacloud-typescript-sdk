@@ -8,12 +8,15 @@ import { Tag } from "./Tag";
 export class AutoScalingConstraintsSupportMetricTags extends $dara.Model {
   /**
    * @remarks
-   * 指标名称。
+   * The metric name.
+   * 
+   * @example
+   * YarnRootAvailableMemoryUsage
    */
   metricName?: string;
   /**
    * @remarks
-   * 指标Tag。
+   * The metric tag.
    */
   tags?: Tag[];
   static names(): { [key: string]: string } {
@@ -45,17 +48,17 @@ export class AutoScalingConstraintsSupportMetricTags extends $dara.Model {
 export class AutoScalingConstraints extends $dara.Model {
   /**
    * @remarks
-   * 按负载伸缩指标单位描述。
+   * The load-based scaling metric unit descriptions.
    */
   autoScalingMetricUnits?: MetricUnitValue[];
   /**
    * @remarks
-   * 默认按负载弹性伸缩规则列表
+   * The list of default load-based elastic scaling rules.
    */
   defaultMetricTriggeredRules?: ScalingRule[];
   /**
    * @remarks
-   * 单次伸缩活动最大扩缩容节点数量。
+   * The maximum number of nodes adjusted per scaling activity.
    * 
    * @example
    * 1000
@@ -63,7 +66,7 @@ export class AutoScalingConstraints extends $dara.Model {
   maxAdjustmentValue?: number;
   /**
    * @remarks
-   * 按负载规则数量最大值。
+   * The maximum number of load-based rules.
    * 
    * @example
    * 10
@@ -71,7 +74,7 @@ export class AutoScalingConstraints extends $dara.Model {
   maxByLoadRuleCount?: number;
   /**
    * @remarks
-   * 按时间规则数量最大值。
+   * The maximum number of time-based rules.
    * 
    * @example
    * 10
@@ -79,12 +82,12 @@ export class AutoScalingConstraints extends $dara.Model {
   maxByTimeRuleCount?: number;
   /**
    * @remarks
-   * 支持的按负载弹性伸缩指标Tag列表。
+   * The list of supported load-based elastic scaling metric tags.
    */
   supportMetricTags?: AutoScalingConstraintsSupportMetricTags[];
   /**
    * @remarks
-   * 支持的按负载弹性伸缩指标列表。
+   * The list of supported load-based elastic scaling metrics.
    * 
    * @example
    * ["YarnRootAvailableMemoryUsage","YarnRootAvailableVcores"]
@@ -92,7 +95,7 @@ export class AutoScalingConstraints extends $dara.Model {
   supportMetrics?: string[];
   /**
    * @remarks
-   * 支持的弹性伸缩规则类型。
+   * The supported elastic scaling rule types.
    * 
    * @example
    * ["TIME_TRIGGER","METRICS_TRIGGER"]

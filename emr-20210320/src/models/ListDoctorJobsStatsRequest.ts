@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDoctorJobsStatsRequestEndRange extends $dara.Model {
   /**
    * @remarks
-   * The end of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The end of the task end time range. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1680019200000
@@ -13,7 +13,7 @@ export class ListDoctorJobsStatsRequestEndRange extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The beginning of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The start of the task end time range. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1675180800000
@@ -45,7 +45,7 @@ export class ListDoctorJobsStatsRequestEndRange extends $dara.Model {
 export class ListDoctorJobsStatsRequestStartRange extends $dara.Model {
   /**
    * @remarks
-   * The end of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+   * The end of the task submission time range. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1666406820000
@@ -53,7 +53,7 @@ export class ListDoctorJobsStatsRequestStartRange extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The beginning of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+   * The start of the task submission time range. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1679036826987
@@ -95,22 +95,22 @@ export class ListDoctorJobsStatsRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The range of end time. You can filter jobs whose end time falls within the specified time range.
+   * The end time range. This parameter is used to filter tasks whose end time falls within a specified time range.
    */
   endRange?: ListDoctorJobsStatsRequestEndRange;
   /**
    * @remarks
-   * The fields that are used for grouping data.
+   * The list of grouping fields.
    * 
-   * Currently, only the first value is used for grouping data. Combinations of multiple values will be supported in the future.
+   * Currently, only the first value is used. Multiple cross-grouping fields will be supported in the future.
    * 
    * @example
-   * null
+   * ["type"]
    */
   groupBy?: string[];
   /**
    * @remarks
-   * The maximum number of entries to return on each page.
+   * The maximum number of records to return in a single request.
    * 
    * @example
    * 20
@@ -118,7 +118,7 @@ export class ListDoctorJobsStatsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the request to retrieve a new page of results.
+   * The pagination token that specifies the position from which to start reading.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -126,10 +126,10 @@ export class ListDoctorJobsStatsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The field that you use to sort the query results. Valid values:
+   * The sort field. Valid values:
    * 
-   * *   vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running
-   * *   memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running
+   * - vcoreSeconds: The CPU usage of the task.
+   * - memSeconds: The memory usage of the task.
    * 
    * @example
    * vcoreSeconds
@@ -137,10 +137,10 @@ export class ListDoctorJobsStatsRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The order in which you want to sort the query results. Valid values:
+   * The sort order. Valid values:
    * 
-   * *   ASC: in ascending order
-   * *   DESC: in descending order
+   * - ASC: Ascending order.
+   * - DESC: Descending order.
    * 
    * @example
    * ASC
@@ -158,7 +158,7 @@ export class ListDoctorJobsStatsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The range of start time. You can filter jobs whose start time falls within the specified time range.
+   * The start time range. This parameter is used to filter tasks whose start time falls within a specified time range.
    */
   startRange?: ListDoctorJobsStatsRequestStartRange;
   static names(): { [key: string]: string } {

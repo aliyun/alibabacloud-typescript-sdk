@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetOperationRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster that you want to query.
+   * The cluster ID.
    * 
    * This parameter is required.
    * 
@@ -17,10 +17,10 @@ export class GetOperationRequest extends $dara.Model {
    * @remarks
    * The operation ID.
    * 
-   * References:
+   * Reference values:
    * 
-   * *   [CreateCluster](https://help.aliyun.com/document_detail/454393.html)
-   * *   [IncreaseNodes](https://help.aliyun.com/document_detail/454397.html)
+   * - [CreateCluster](https://help.aliyun.com/document_detail/454393.html)
+   * - [IncreaseNodes](https://help.aliyun.com/document_detail/454397.html)
    * 
    * This parameter is required.
    * 
@@ -30,7 +30,7 @@ export class GetOperationRequest extends $dara.Model {
   operationId?: string;
   /**
    * @remarks
-   * The district ID.
+   * The region ID.
    * 
    * This parameter is required.
    * 

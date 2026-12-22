@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDoctorHiveTablesResponseBodyDataAnalysis extends $dara.Model {
   /**
    * @remarks
-   * The score for the file sizes of the Hive table.
+   * The score for the file size distribution of Hive tables.
    * 
    * @example
    * 80
@@ -13,7 +13,7 @@ export class ListDoctorHiveTablesResponseBodyDataAnalysis extends $dara.Model {
   hiveDistributionScore?: number;
   /**
    * @remarks
-   * The score for the data formats of the Hive table.
+   * The score for the format of Hive tables.
    * 
    * @example
    * 60
@@ -21,7 +21,7 @@ export class ListDoctorHiveTablesResponseBodyDataAnalysis extends $dara.Model {
   hiveFormatScore?: number;
   /**
    * @remarks
-   * The score for the access frequency of the Hive table.
+   * The score for the access frequency of Hive tables.
    * 
    * @example
    * 70
@@ -29,7 +29,7 @@ export class ListDoctorHiveTablesResponseBodyDataAnalysis extends $dara.Model {
   hiveFrequencyScore?: number;
   /**
    * @remarks
-   * The overall score of the Hive table.
+   * The overall score for Hive tables.
    * 
    * @example
    * 80
@@ -65,7 +65,7 @@ export class ListDoctorHiveTablesResponseBodyDataAnalysis extends $dara.Model {
 export class ListDoctorHiveTablesResponseBodyDataFormats extends $dara.Model {
   /**
    * @remarks
-   * The daily increment of data in the format.
+   * The daily increase in the data volume of the format.
    * 
    * @example
    * 1232124
@@ -81,7 +81,7 @@ export class ListDoctorHiveTablesResponseBodyDataFormats extends $dara.Model {
   formatName?: string;
   /**
    * @remarks
-   * The proportion of the data in the format.
+   * The proportion of the format.
    * 
    * @example
    * 0.23
@@ -89,7 +89,7 @@ export class ListDoctorHiveTablesResponseBodyDataFormats extends $dara.Model {
   formatRatio?: number;
   /**
    * @remarks
-   * The amount of data in the format.
+   * The data volume of the format.
    * 
    * @example
    * 506930200
@@ -97,7 +97,7 @@ export class ListDoctorHiveTablesResponseBodyDataFormats extends $dara.Model {
   formatSize?: number;
   /**
    * @remarks
-   * The day-to-day growth rate of data in the format.
+   * The day-over-day growth rate of the data volume of the format.
    * 
    * @example
    * 0.04
@@ -105,7 +105,7 @@ export class ListDoctorHiveTablesResponseBodyDataFormats extends $dara.Model {
   formatSizeDayGrowthRatio?: number;
   /**
    * @remarks
-   * The unit of the amount of data in the format.
+   * The unit of the data volume of the format.
    * 
    * @example
    * MB
@@ -2725,122 +2725,122 @@ export class ListDoctorHiveTablesResponseBodyDataMetricsWarmDataSizeDayGrowthRat
 export class ListDoctorHiveTablesResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+   * The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
    */
   coldDataDayGrowthSize?: ListDoctorHiveTablesResponseBodyDataMetricsColdDataDayGrowthSize;
   /**
    * @remarks
-   * The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+   * The size proportion of cold data. Cold data is data that has not been accessed in the past 30 days but was accessed within the past 90 days.
    */
   coldDataRatio?: ListDoctorHiveTablesResponseBodyDataMetricsColdDataRatio;
   /**
    * @remarks
-   * The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+   * The size of cold data. Cold data is data that has not been accessed in the past 30 days but was accessed within the past 90 days.
    */
   coldDataSize?: ListDoctorHiveTablesResponseBodyDataMetricsColdDataSize;
   /**
    * @remarks
-   * The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+   * The day-over-day growth ratio of the cold data size. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
    */
   coldDataSizeDayGrowthRatio?: ListDoctorHiveTablesResponseBodyDataMetricsColdDataSizeDayGrowthRatio;
   /**
    * @remarks
-   * The number of empty files. Empty files are those with a size of 0 MB.
+   * The number of empty files. An empty file is 0 MB in size.
    */
   emptyFileCount?: ListDoctorHiveTablesResponseBodyDataMetricsEmptyFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.
+   * The day-over-day growth ratio of the number of empty files. Empty files refer to files with a size of 0 MB.
    */
   emptyFileCountDayGrowthRatio?: ListDoctorHiveTablesResponseBodyDataMetricsEmptyFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the number of empty files. Empty files are those with a size of 0 MB.
+   * The daily increase in the number of empty files. Empty files are files with a size of 0 MB.
    */
   emptyFileDayGrowthCount?: ListDoctorHiveTablesResponseBodyDataMetricsEmptyFileDayGrowthCount;
   /**
    * @remarks
-   * The proportion of empty files. Empty files are those with a size of 0 MB.
+   * The proportion of empty files. An empty file is 0 MB in size.
    */
   emptyFileRatio?: ListDoctorHiveTablesResponseBodyDataMetricsEmptyFileRatio;
   /**
    * @remarks
-   * The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+   * The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
    */
   freezeDataDayGrowthSize?: ListDoctorHiveTablesResponseBodyDataMetricsFreezeDataDayGrowthSize;
   /**
    * @remarks
-   * The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+   * The size proportion of frozen data. Frozen data is data that has not been accessed in the past 90 days.
    */
   freezeDataRatio?: ListDoctorHiveTablesResponseBodyDataMetricsFreezeDataRatio;
   /**
    * @remarks
-   * The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+   * The size of frozen data. Frozen data is data that has not been accessed in the past 90 days.
    */
   freezeDataSize?: ListDoctorHiveTablesResponseBodyDataMetricsFreezeDataSize;
   /**
    * @remarks
-   * The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+   * The day-over-day growth ratio of the frozen data size. Frozen data refers to data that has not been accessed within the last 90 days.
    */
   freezeDataSizeDayGrowthRatio?: ListDoctorHiveTablesResponseBodyDataMetricsFreezeDataSizeDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the amount of hot data. Hot data refers to data that is accessed in previous seven days.
+   * The daily increase in the size of hot data. Hot data is data that has been accessed within the past 7 days.
    */
   hotDataDayGrowthSize?: ListDoctorHiveTablesResponseBodyDataMetricsHotDataDayGrowthSize;
   /**
    * @remarks
-   * The proportion of hot data. Hot data refers to data that is accessed in previous seven days.
+   * The size proportion of hot data. Hot data is data that has been accessed within the past 7 days.
    */
   hotDataRatio?: ListDoctorHiveTablesResponseBodyDataMetricsHotDataRatio;
   /**
    * @remarks
-   * The amount of hot data. Hot data refers to data that is accessed in previous seven days.
+   * The volume of hot data. Hot data is data that has been accessed within the last 7 days.
    */
   hotDataSize?: ListDoctorHiveTablesResponseBodyDataMetricsHotDataSize;
   /**
    * @remarks
-   * The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in previous seven days.
+   * The day-over-day growth ratio of the hot data size. Hot data refers to data that has been accessed within the last 7 days.
    */
   hotDataSizeDayGrowthRatio?: ListDoctorHiveTablesResponseBodyDataMetricsHotDataSizeDayGrowthRatio;
   /**
    * @remarks
-   * The number of large files. Large files are those with a size greater than 1 GB.
+   * The number of large files. A large file is larger than 1 GB in size.
    */
   largeFileCount?: ListDoctorHiveTablesResponseBodyDataMetricsLargeFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.
+   * The day-over-day growth ratio of the number of large files. Large files refer to files larger than 1 GB.
    */
   largeFileCountDayGrowthRatio?: ListDoctorHiveTablesResponseBodyDataMetricsLargeFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the number of large files. Large files are those with a size greater than 1 GB.
+   * The daily increase in the number of large files. Large files are files larger than 1 GB.
    */
   largeFileDayGrowthCount?: ListDoctorHiveTablesResponseBodyDataMetricsLargeFileDayGrowthCount;
   /**
    * @remarks
-   * The proportion of large files. Large files are those with a size greater than 1 GB.
+   * The proportion of large files. A large file is larger than 1 GB in size.
    */
   largeFileRatio?: ListDoctorHiveTablesResponseBodyDataMetricsLargeFileRatio;
   /**
    * @remarks
-   * The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+   * The number of medium files. A medium file is between 128 MB and 1 GB in size.
    */
   mediumFileCount?: ListDoctorHiveTablesResponseBodyDataMetricsMediumFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+   * The day-over-day growth ratio of the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.
    */
   mediumFileCountDayGrowthRatio?: ListDoctorHiveTablesResponseBodyDataMetricsMediumFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+   * The daily increase in the number of medium files. Medium files are files larger than 128 MB and smaller than 1 GB.
    */
   mediumFileDayGrowthCount?: ListDoctorHiveTablesResponseBodyDataMetricsMediumFileDayGrowthCount;
   /**
    * @remarks
-   * The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+   * The proportion of medium files. A medium file is between 128 MB and 1 GB in size.
    */
   mediumFileRatio?: ListDoctorHiveTablesResponseBodyDataMetricsMediumFileRatio;
   /**
@@ -2850,57 +2850,57 @@ export class ListDoctorHiveTablesResponseBodyDataMetrics extends $dara.Model {
   partitionNum?: ListDoctorHiveTablesResponseBodyDataMetricsPartitionNum;
   /**
    * @remarks
-   * The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+   * The number of small files. A small file is between 10 MB and 128 MB in size.
    */
   smallFileCount?: ListDoctorHiveTablesResponseBodyDataMetricsSmallFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+   * The day-over-day growth ratio of the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.
    */
   smallFileCountDayGrowthRatio?: ListDoctorHiveTablesResponseBodyDataMetricsSmallFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+   * The daily increase in the number of small files. Small files are files larger than 10 MB and smaller than 128 MB.
    */
   smallFileDayGrowthCount?: ListDoctorHiveTablesResponseBodyDataMetricsSmallFileDayGrowthCount;
   /**
    * @remarks
-   * The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+   * The proportion of small files. A small file is between 10 MB and 128 MB in size.
    */
   smallFileRatio?: ListDoctorHiveTablesResponseBodyDataMetricsSmallFileRatio;
   /**
    * @remarks
-   * The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+   * The number of tiny files. A tiny file is between 0 MB and 10 MB in size.
    */
   tinyFileCount?: ListDoctorHiveTablesResponseBodyDataMetricsTinyFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+   * The day-over-day growth ratio of the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.
    */
   tinyFileCountDayGrowthRatio?: ListDoctorHiveTablesResponseBodyDataMetricsTinyFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+   * The daily increase in the number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.
    */
   tinyFileDayGrowthCount?: ListDoctorHiveTablesResponseBodyDataMetricsTinyFileDayGrowthCount;
   /**
    * @remarks
-   * The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+   * The proportion of tiny files. A tiny file is between 0 MB and 10 MB in size.
    */
   tinyFileRatio?: ListDoctorHiveTablesResponseBodyDataMetricsTinyFileRatio;
   /**
    * @remarks
-   * The daily increment of the total amount of data.
+   * The daily increment in the total data size.
    */
   totalDataDayGrowthSize?: ListDoctorHiveTablesResponseBodyDataMetricsTotalDataDayGrowthSize;
   /**
    * @remarks
-   * The total amount of data.
+   * The total data size.
    */
   totalDataSize?: ListDoctorHiveTablesResponseBodyDataMetricsTotalDataSize;
   /**
    * @remarks
-   * The day-to-day growth rate of the total amount of data.
+   * The day-over-day growth ratio of the total data size.
    */
   totalDataSizeDayGrowthRatio?: ListDoctorHiveTablesResponseBodyDataMetricsTotalDataSizeDayGrowthRatio;
   /**
@@ -2910,32 +2910,32 @@ export class ListDoctorHiveTablesResponseBodyDataMetrics extends $dara.Model {
   totalFileCount?: ListDoctorHiveTablesResponseBodyDataMetricsTotalFileCount;
   /**
    * @remarks
-   * The day-to-day growth rate of the total number of files.
+   * The day-over-day growth ratio of the total file count.
    */
   totalFileCountDayGrowthRatio?: ListDoctorHiveTablesResponseBodyDataMetricsTotalFileCountDayGrowthRatio;
   /**
    * @remarks
-   * The daily increment of the total number of files.
+   * The daily increase in the total number of files.
    */
   totalFileDayGrowthCount?: ListDoctorHiveTablesResponseBodyDataMetricsTotalFileDayGrowthCount;
   /**
    * @remarks
-   * The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+   * The daily increase in the size of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.
    */
   warmDataDayGrowthSize?: ListDoctorHiveTablesResponseBodyDataMetricsWarmDataDayGrowthSize;
   /**
    * @remarks
-   * The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+   * The size proportion of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.
    */
   warmDataRatio?: ListDoctorHiveTablesResponseBodyDataMetricsWarmDataRatio;
   /**
    * @remarks
-   * The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+   * The size of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.
    */
   warmDataSize?: ListDoctorHiveTablesResponseBodyDataMetricsWarmDataSize;
   /**
    * @remarks
-   * The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+   * The day-over-day growth ratio of the warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
    */
   warmDataSizeDayGrowthRatio?: ListDoctorHiveTablesResponseBodyDataMetricsWarmDataSizeDayGrowthRatio;
   static names(): { [key: string]: string } {
@@ -3180,7 +3180,7 @@ export class ListDoctorHiveTablesResponseBodyData extends $dara.Model {
   analysis?: ListDoctorHiveTablesResponseBodyDataAnalysis;
   /**
    * @remarks
-   * The table format information.
+   * The table format data.
    */
   formats?: ListDoctorHiveTablesResponseBodyDataFormats[];
   /**
@@ -3198,7 +3198,7 @@ export class ListDoctorHiveTablesResponseBodyData extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The table name. The table name must follow the naming rule in Hive. A name in the {Database name.Table name} format uniquely identifies a table.
+   * The table name. The table name follows the standard Hive syntax and is uniquely identified in the {database_name.table_name} format.
    * 
    * @example
    * dw.dwd_creta_service_order_long_renew_long_da
@@ -3245,12 +3245,12 @@ export class ListDoctorHiveTablesResponseBodyData extends $dara.Model {
 export class ListDoctorHiveTablesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The analysis results of Hive tables.
+   * The Hive batch table analysis data.
    */
   data?: ListDoctorHiveTablesResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of entries that are returned.
+   * The maximum number of records returned for this request.
    * 
    * @example
    * 20
@@ -3258,7 +3258,7 @@ export class ListDoctorHiveTablesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token.
+   * The position of the data read.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -3274,7 +3274,7 @@ export class ListDoctorHiveTablesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records that meet the request conditions.
    * 
    * @example
    * 200

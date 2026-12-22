@@ -47,7 +47,7 @@ export class ListApplicationConfigsRequest extends $dara.Model {
   configItemValue?: string;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 100
@@ -55,7 +55,7 @@ export class ListApplicationConfigsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The page number of the next page returned.
+   * The pagination token.
    * 
    * @example
    * 1
@@ -71,7 +71,7 @@ export class ListApplicationConfigsRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The node ID.
+   * The ID of the node.
    * 
    * @example
    * i-bp10h9rezawz1i4o****

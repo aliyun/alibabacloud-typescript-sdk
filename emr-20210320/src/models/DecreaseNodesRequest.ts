@@ -6,11 +6,17 @@ export class DecreaseNodesRequest extends $dara.Model {
   /**
    * @remarks
    * The cooldown time between batches.
+   * 
+   * @example
+   * 0
    */
   batchInterval?: number;
   /**
    * @remarks
-   * The number of nodes to concurrently take offline in a single batch.
+   * The number of nodes to take offline concurrently per batch.
+   * 
+   * @example
+   * 1
    */
   batchSize?: number;
   /**
@@ -25,7 +31,7 @@ export class DecreaseNodesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The number of nodes to remove. The value must be less than the number of active nodes in the node group.
+   * The number of nodes to scale in. The value must be less than the number of active nodes in the current node group.
    * 
    * @example
    * 3
@@ -43,7 +49,7 @@ export class DecreaseNodesRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * An array of node IDs. The array can contain from 1 to 500 elements.
+   * The array of node IDs. Valid values for N: 1 to 500.
    * 
    * @example
    * ["i-bp1cudc25w2bfwl5****"]

@@ -14,7 +14,7 @@ export class ListScriptsResponseBodyScripts extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * The time when the execution ended. This parameter is returned only when ScriptType is set to NORMAL.
+   * The time when the execution ended. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1639715635819
@@ -22,11 +22,10 @@ export class ListScriptsResponseBodyScripts extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The policy used to handle an execution failure. Valid values:
+   * The strategy to use when execution fails. Valid values:
    * 
-   * - FAILED_CONTINUE: Continue the execution.
-   * 
-   * - FAILED_BLOCK: Block the execution.
+   * - FAILED_CONTINUE: Continue execution after a failure.
+   * - FAILED_BLOCK: Block execution after a failure.
    * 
    * @example
    * FAILED_CONTINUE
@@ -34,11 +33,10 @@ export class ListScriptsResponseBodyScripts extends $dara.Model {
   executionFailStrategy?: string;
   /**
    * @remarks
-   * The time to execute the script. Valid values:
+   * The timing of execution. Valid values:
    * 
-   * - BEFORE_INSTALL: before application installation.
-   * 
-   * - AFTER_STARTED: after application startup.
+   * - BEFORE_INSTALL: Before application installation.
+   * - AFTER_STARTED: After application startup.
    * 
    * @example
    * BEFORE_INSTALL
@@ -46,12 +44,10 @@ export class ListScriptsResponseBodyScripts extends $dara.Model {
   executionMoment?: string;
   /**
    * @remarks
-   * The execution status of the script. This parameter is returned only when `ScriptType` is set to `NORMAL`. Valid values:
+   * The execution state of the script. This parameter is returned only when ScriptType is set to NORMAL. Valid values:
    * 
-   * - SCRIPT_COMPLETED: The script is successfully executed.
-   * 
-   * - SCRIPT_SUBMISSION_FAILED: The script fails to be executed.
-   * 
+   * - SCRIPT_COMPLETED: The script is executed successfully.
+   * - SCRIPT_SUBMISSION_FAILED: The script execution failed.
    * - SCRIPT_RUNNING: The script is being executed.
    * 
    * @example
@@ -60,7 +56,7 @@ export class ListScriptsResponseBodyScripts extends $dara.Model {
   executionState?: string;
   /**
    * @remarks
-   * The time when the script was last updated.
+   * The time when the script was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1639714634819
@@ -81,7 +77,7 @@ export class ListScriptsResponseBodyScripts extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The runtime parameters of the script.
+   * The execution parameters of the script.
    * 
    * @example
    * --mode=client -h -p
@@ -89,7 +85,7 @@ export class ListScriptsResponseBodyScripts extends $dara.Model {
   scriptArgs?: string;
   /**
    * @remarks
-   * The script ID.
+   * The ID of the script.
    * 
    * @example
    * cs-bf25219d103043a0820613e32781****
@@ -97,7 +93,7 @@ export class ListScriptsResponseBodyScripts extends $dara.Model {
   scriptId?: string;
   /**
    * @remarks
-   * The script name.
+   * The name of the script.
    * 
    * @example
    * check_env
@@ -105,7 +101,7 @@ export class ListScriptsResponseBodyScripts extends $dara.Model {
   scriptName?: string;
   /**
    * @remarks
-   * The script path.
+   * The path of the script.
    * 
    * @example
    * oss://bucket1/check_evn.sh
@@ -113,7 +109,7 @@ export class ListScriptsResponseBodyScripts extends $dara.Model {
   scriptPath?: string;
   /**
    * @remarks
-   * The time when the execution started. This parameter is returned only when ScriptType is set to NORMAL.
+   * The time when the execution started. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1639714634000
@@ -170,7 +166,7 @@ export class ListScriptsResponseBodyScripts extends $dara.Model {
 export class ListScriptsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned in the request.
+   * The maximum number of records returned in the current request.
    * 
    * @example
    * 10
@@ -178,7 +174,7 @@ export class ListScriptsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to start the next query.
+   * The token that marks the position of the returned data.
    * 
    * @example
    * dd6b1b2a-5837-5237-abe4-ff0c89568982
@@ -186,7 +182,7 @@ export class ListScriptsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****
@@ -199,7 +195,7 @@ export class ListScriptsResponseBody extends $dara.Model {
   scripts?: ListScriptsResponseBodyScripts[];
   /**
    * @remarks
-   * The total number of entries that meet the request conditions.
+   * The total number of records that meet the query conditions.
    * 
    * @example
    * 200

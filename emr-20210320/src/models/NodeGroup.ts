@@ -11,7 +11,7 @@ import { SystemDisk } from "./SystemDisk";
 export class NodeGroup extends $dara.Model {
   /**
    * @remarks
-   * The additional security group IDs.
+   * The security group IDs.
    * 
    * @example
    * ["sg-hp3abbae8lb6lmb1****"]
@@ -19,7 +19,7 @@ export class NodeGroup extends $dara.Model {
   additionalSecurityGroupIds?: string[];
   /**
    * @remarks
-   * Applies only when `NodeResizeStrategy` is set to `COST_OPTIMIZED`. If set to `true`, the system creates Pay-As-You-Go instances to meet the target capacity if it fails to create enough spot instances due to price or inventory constraints.
+   * Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the nodeResizeStrategy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory constraints.
    * 
    * @example
    * true
@@ -27,25 +27,22 @@ export class NodeGroup extends $dara.Model {
   compensateWithOnDemand?: boolean;
   /**
    * @remarks
-   * The configurations of the cost-optimized mode.
+   * The configuration of the cost optimization mode.
    */
   costOptimizedConfig?: CostOptimizedConfig;
   /**
    * @remarks
-   * The data disks.
+   * The data cloud disks.
    */
   dataDisks?: DataDisk[];
   /**
    * @remarks
-   * The Deployment Set strategy. Valid values:
+   * The deployment set strategy. Valid values:
+   * - NONE: Does not use a deployment set.
+   * - CLUSTER: Uses a cluster-level deployment set.
+   * - NODE_GROUP: Uses a node group-level deployment set.
    * 
-   * - NONE: Does not use a Deployment Set.
-   * 
-   * - CLUSTER: Uses a cluster-level Deployment Set.
-   * 
-   * - NODE_GROUP: Uses a node group-level Deployment Set.
-   * 
-   * Default: `NONE`.
+   * Default value: NONE.
    * 
    * @example
    * NONE
@@ -53,10 +50,8 @@ export class NodeGroup extends $dara.Model {
   deploymentSetStrategy?: string;
   /**
    * @remarks
-   * Specifies whether to enable graceful shutdown for components deployed in the node group. Valid values:
-   * 
+   * Specifies whether to enable graceful shutdown for components deployed on the node group. Valid values:
    * - true: Enables graceful shutdown.
-   * 
    * - false: Disables graceful shutdown.
    * 
    * @example
@@ -65,7 +60,7 @@ export class NodeGroup extends $dara.Model {
   gracefulShutdown?: boolean;
   /**
    * @remarks
-   * The instance types.
+   * The collection of instance types.
    * 
    * @example
    * ["ecs.g6.4xlarge"]
@@ -73,7 +68,7 @@ export class NodeGroup extends $dara.Model {
   instanceTypes?: string[];
   /**
    * @remarks
-   * The node group ID.
+   * The ID of the node group.
    * 
    * @example
    * ng-869471354ecd****
@@ -81,7 +76,7 @@ export class NodeGroup extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The node group name.
+   * The name of the node group.
    * 
    * @example
    * core-1
@@ -99,13 +94,10 @@ export class NodeGroup extends $dara.Model {
    * @remarks
    * The type of the node group. Valid values:
    * 
-   * - MASTER: A master node.
-   * 
-   * - CORE: A core node.
-   * 
-   * - TASK: A task node.
-   * 
-   * - GATEWAY: A gateway node. This value is not applicable to DATALAKE, OLAP, or DATASERVING clusters.
+   * - MASTER: Master node.
+   * - CORE: Core node.
+   * - TASK: Task node.
+   * - GATEWAY: Gateway node. This value is not supported for DATALAKE, OLAP, and DATASERVING.
    * 
    * @example
    * MASTER
@@ -113,9 +105,9 @@ export class NodeGroup extends $dara.Model {
   nodeGroupType?: string;
   /**
    * @remarks
-   * - COST_OPTIMIZED: The cost-optimized strategy.
-   * 
-   * - PRIORITY: The priority-based strategy.
+   * The node scale-out strategy. Valid values:
+   * - COST_OPTIMIZED: Cost optimization strategy.
+   * - PRIORITY: Priority strategy.
    * 
    * @example
    * PRIORITY
@@ -123,7 +115,9 @@ export class NodeGroup extends $dara.Model {
   nodeResizeStrategy?: string;
   /**
    * @remarks
-   * The payment type. Valid values are `Subscription` for the subscription billing method and `PayAsYouGo` for the Pay-As-You-Go billing method.
+   * The billing method. Valid values:
+   * - Subscription: Subscription.
+   * - PayAsYouGo: Pay-as-you-go.
    * 
    * @example
    * Subscription
@@ -131,7 +125,7 @@ export class NodeGroup extends $dara.Model {
   paymentType?: string;
   /**
    * @remarks
-   * The private pool options.
+   * The private pool settings for the node group.
    */
   privatePoolOptions?: PrivatePoolOptions;
   /**
@@ -144,18 +138,16 @@ export class NodeGroup extends $dara.Model {
   runningNodeCount?: number;
   /**
    * @remarks
-   * The bid prices for the spot instances. This parameter is effective only when `SpotStrategy` is set to `SpotWithPriceLimit`. The array can contain 0 to 100 elements.
+   * The bid prices for spot instances. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit. The number of array elements N ranges from 0 to 100.
    */
   spotBidPrices?: SpotBidPrice[];
   /**
    * @remarks
-   * Specifies whether to enable spot instance remedy. If enabled, the scaling group attempts to create a new instance to replace a spot instance that is about to be reclaimed. Valid values:
+   * Specifies whether to enable spot instance replenishment. If this feature is enabled, the scaling group attempts to create new instances to replace spot instances that are about to be reclaimed when a system message about the reclamation is received. Valid values:
+   * - true: Enables spot instance replenishment.
+   * - false: Disables spot instance replenishment.
    * 
-   * - true: Enables spot instance remedy.
-   * 
-   * - false: Disables spot instance remedy.
-   * 
-   * Default: `false`.
+   * Default value: false.
    * 
    * @example
    * false
@@ -163,15 +155,13 @@ export class NodeGroup extends $dara.Model {
   spotInstanceRemedy?: boolean;
   /**
    * @remarks
-   * The policy for using spot instances. Valid values:
+   * The usage policy for spot instances. Valid values:
    * 
-   * - NoSpot: No spot instances are used.
+   * - NoSpot: Does not use spot instances.
+   * - SpotWithPriceLimit: Uses spot instances with a custom maximum price.
+   * - SpotAsPriceGo: Uses spot instances with an automatically adjusted maximum price that does not exceed the price of pay-as-you-go instances.
    * 
-   * - SpotWithPriceLimit: Spot instances are created with a user-defined maximum bid price.
-   * 
-   * - SpotAsPriceGo: The system automatically bids for spot instances. The bid price does not exceed the price of a Pay-As-You-Go instance.
-   * 
-   * Default: `NoSpot`.
+   * Default value: NoSpot.
    * 
    * @example
    * NoSpot
@@ -182,12 +172,12 @@ export class NodeGroup extends $dara.Model {
    * The reason for the state change.
    * 
    * @example
-   * 手动重启
+   * Manual restart
    */
   stateChangeReason?: NodeGroupStateChangeReason;
   /**
    * @remarks
-   * The node group state.
+   * The state of the node group.
    * 
    * @example
    * CREATED
@@ -195,12 +185,12 @@ export class NodeGroup extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The system disk.
+   * The system cloud disk.
    */
   systemDisk?: SystemDisk;
   /**
    * @remarks
-   * The VSwitch IDs.
+   * The collection of vSwitch IDs.
    * 
    * @example
    * ["vsw-hp35g7ya5ymw68mmg****"]

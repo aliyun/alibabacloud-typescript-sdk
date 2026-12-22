@@ -5,10 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class Node extends $dara.Model {
   /**
    * @remarks
-   * Whether auto-renewal is enabled for the node. Valid values:
-   * 
+   * Specifies whether auto-renewal is enabled for the node. Valid values:
    * - true: Auto-renewal is enabled.
-   * 
    * - false: Auto-renewal is disabled.
    * 
    * @example
@@ -25,7 +23,7 @@ export class Node extends $dara.Model {
   autoRenewDuration?: number;
   /**
    * @remarks
-   * The unit of the auto-renewal duration.
+   * The unit of the auto-renewal duration for the node.
    * 
    * @example
    * Month
@@ -33,7 +31,7 @@ export class Node extends $dara.Model {
   autoRenewDurationUnit?: string;
   /**
    * @remarks
-   * The creation time of the node.
+   * The time when the node was created.
    * 
    * @example
    * 1603728394857
@@ -41,7 +39,7 @@ export class Node extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The expiration time of the node.
+   * The time when the node expires.
    * 
    * @example
    * 1603728394857
@@ -49,7 +47,7 @@ export class Node extends $dara.Model {
   expireTime?: number;
   /**
    * @remarks
-   * The instance type of the node. This corresponds to an ECS instance type. You can call the ECS [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the available instance types.
+   * The instance type, which corresponds to the ECS instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation of ECS to retrieve available instance types.
    * 
    * @example
    * ecs.g7.xlarge
@@ -57,13 +55,14 @@ export class Node extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The maintenance status of the node. Valid values:
+   * The O&M mode status. Valid values:
+   * - ON: The node is in O&M mode.
+   * - OFF: The node is not in O&M mode.
    * 
-   * - ON: The node is in maintenance mode.
+   * An empty value indicates that the node is not in O&M mode.
    * 
-   * - OFF: The node is not in maintenance mode.
-   * 
-   * If this parameter is empty, the node is not in maintenance mode.
+   * @example
+   * ON
    */
   maintenanceStatus?: string;
   /**
@@ -77,12 +76,9 @@ export class Node extends $dara.Model {
   /**
    * @remarks
    * The type of the node group. Valid values:
-   * 
-   * - MASTER: A master node group.
-   * 
-   * - CORE: A core node group.
-   * 
-   * - TASK: A task node group.
+   * - MASTER: master node group
+   * - CORE: core node group
+   * - TASK: task node group
    * 
    * @example
    * CORE
@@ -106,19 +102,13 @@ export class Node extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The state of the node. Valid values:
-   * 
+   * The status of the node. Valid values:
    * - Pending: The node is being created.
-   * 
-   * - Starting: The node is starting up.
-   * 
-   * - Running: The node is operational and running services.
-   * 
-   * - Stopping: The node is shutting down.
-   * 
-   * - Stopped: The node is powered off.
-   * 
-   * - Terminated: The node has been permanently deleted.
+   * - Starting: The node is starting.
+   * - Running: The node is running.
+   * - Stopping: The node is stopping.
+   * - Stopped: The node is stopped.
+   * - Terminated: The node is terminated.
    * 
    * @example
    * Running
@@ -126,15 +116,15 @@ export class Node extends $dara.Model {
   nodeState?: string;
   /**
    * @remarks
-   * The private IP address of the node.
+   * The private IP address.
    * 
    * @example
-   * ``10.10.**.**``
+   * `10.10.**.**`
    */
   privateIp?: string;
   /**
    * @remarks
-   * The public IP address of the node.
+   * The public IP address.
    * 
    * @example
    * 42.1.1.**
@@ -142,7 +132,7 @@ export class Node extends $dara.Model {
   publicIp?: string;
   /**
    * @remarks
-   * The ID of the zone.
+   * The zone ID.
    * 
    * @example
    * cn-beijing-h

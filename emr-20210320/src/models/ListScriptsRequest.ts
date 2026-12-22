@@ -15,7 +15,7 @@ export class ListScriptsRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page.
+   * The maximum number of records to return in a single request.
    * 
    * @example
    * 10
@@ -41,21 +41,26 @@ export class ListScriptsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the cluster script. This parameter is valid only for NORMAL scripts.
+   * The ID of the cluster script. This parameter is only applicable to NORMAL scripts.
+   * 
+   * @example
+   * cs-bf25219d103043a0820613e32781****
    */
   scriptId?: string;
   /**
    * @remarks
-   * The name of the cluster script. This parameter is valid only for NORMAL scripts and supports fuzzy search.
+   * The name of the cluster script. This parameter is only applicable to NORMAL scripts and supports fuzzy search.
+   * 
+   * @example
+   * script-A
    */
   scriptName?: string;
   /**
    * @remarks
    * The type of the cluster script. Valid values:
    * 
-   * - BOOTSTRAP: a bootstrap script.
-   * 
-   * - NORMAL: a normal cluster script.
+   * - BOOTSTRAP: Bootstrap script.
+   * - NORMAL: Script for common clusters.
    * 
    * This parameter is required.
    * 

@@ -13,7 +13,7 @@ export class ListApplicationConfigsResponseBodyApplicationConfigs extends $dara.
   applicationName?: string;
   /**
    * @remarks
-   * The status of the configuration value.
+   * The effective status of the configuration value.
    * 
    * @example
    * EFFECT
@@ -45,7 +45,7 @@ export class ListApplicationConfigsResponseBodyApplicationConfigs extends $dara.
   configItemValue?: string;
   /**
    * @remarks
-   * The creation time.
+   * The time when the configuration item was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1628589439114
@@ -53,7 +53,7 @@ export class ListApplicationConfigsResponseBodyApplicationConfigs extends $dara.
   createTime?: number;
   /**
    * @remarks
-   * Indicates whether the configurations are custom.
+   * Indicates whether the configuration is custom.
    * 
    * @example
    * false
@@ -77,7 +77,7 @@ export class ListApplicationConfigsResponseBodyApplicationConfigs extends $dara.
   initValue?: string;
   /**
    * @remarks
-   * The person who modified the configurations.
+   * The user who modified the configuration item.
    * 
    * @example
    * 170906468757****
@@ -85,7 +85,7 @@ export class ListApplicationConfigsResponseBodyApplicationConfigs extends $dara.
   modifier?: string;
   /**
    * @remarks
-   * The node group ID.
+   * The ID of the node group.
    * 
    * @example
    * ng-d555335ced5****
@@ -93,7 +93,7 @@ export class ListApplicationConfigsResponseBodyApplicationConfigs extends $dara.
   nodeGroupId?: string;
   /**
    * @remarks
-   * The node ID.
+   * The ID of the node.
    * 
    * @example
    * i-bp18y0ng3qqxog4mw****
@@ -101,7 +101,7 @@ export class ListApplicationConfigsResponseBodyApplicationConfigs extends $dara.
   nodeId?: string;
   /**
    * @remarks
-   * The update time.
+   * The time when the configuration item was updated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1628589439114
@@ -155,12 +155,12 @@ export class ListApplicationConfigsResponseBodyApplicationConfigs extends $dara.
 export class ListApplicationConfigsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The application configurations.
+   * The list of application configurations.
    */
   applicationConfigs?: ListApplicationConfigsResponseBodyApplicationConfigs[];
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 100
@@ -168,7 +168,7 @@ export class ListApplicationConfigsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The page number of the next page returned.
+   * The pagination token.
    * 
    * @example
    * 1
@@ -176,7 +176,7 @@ export class ListApplicationConfigsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 9E3A7161-EB7B-172B-8D18-FFB06BA3****
@@ -184,7 +184,7 @@ export class ListApplicationConfigsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of pages returned.
+   * The total number of entries.
    * 
    * @example
    * 100

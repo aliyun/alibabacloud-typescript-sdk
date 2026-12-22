@@ -12,6 +12,10 @@ import { ManagedScalingConstraints } from "./ManagedScalingConstraints";
 
 
 export class DRPlanConfigurationDetailManagedScalingPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The minimum and maximum node count constraints for the managed auto scaling policy.
+   */
   constraints?: ManagedScalingConstraints;
   static names(): { [key: string]: string } {
     return {
@@ -38,63 +42,169 @@ export class DRPlanConfigurationDetailManagedScalingPolicy extends $dara.Model {
 }
 
 export class DRPlanConfigurationDetail extends $dara.Model {
+  /**
+   * @remarks
+   * The application configurations.
+   */
   applicationConfigs?: ApplicationConfig[];
+  /**
+   * @remarks
+   * The list of cluster applications.
+   */
   applications?: Application[];
+  /**
+   * @remarks
+   * The list of bootstrap scripts.
+   */
   bootstrapScripts?: Script[];
+  /**
+   * @remarks
+   * The disaster recovery cluster name.
+   * 
+   * @example
+   * dr-cluster-1
+   */
   clusterName?: string;
   /**
    * @remarks
+   * The cluster type.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * DATALAKE
    */
   clusterType?: string;
+  /**
+   * @remarks
+   * Specifies whether to enable deletion protection for the cluster.
+   */
   deletionProtection?: boolean;
   /**
    * @remarks
+   * The deployment mode.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * NORMAL
    */
   deployMode?: string;
+  /**
+   * @remarks
+   * The cluster description.
+   * 
+   * @example
+   * Big data ETL cluster
+   */
   description?: string;
   /**
    * @remarks
+   * The log collection switch policy.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * {"open":["all"],"close":[]}
    */
   logCollectStrategy?: string;
+  /**
+   * @remarks
+   * The managed auto scaling policy configuration.
+   */
   managedScalingPolicy?: DRPlanConfigurationDetailManagedScalingPolicy;
   /**
    * @remarks
+   * The metastore type.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * USER_RDS
    */
   metaStoreType?: string;
   /**
    * @remarks
+   * The node attributes.
+   * 
    * This parameter is required.
    */
   nodeAttributes?: NodeAttributes;
+  /**
+   * @remarks
+   * The node group configurations.
+   */
   nodeGroups?: NodeGroupConfig[];
   /**
    * @remarks
+   * The billing method.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * PayAsYouGo
    */
   paymentType?: string;
   /**
    * @remarks
+   * The region ID.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * cn-hangzhou
    */
   regionId?: string;
   /**
    * @remarks
+   * The EMR release version.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * EMR-5.19.0
    */
   releaseVersion?: string;
+  /**
+   * @remarks
+   * The ID of the enterprise resource group to which the cluster belongs.
+   * 
+   * @example
+   * rg-acfmzabjyop****
+   */
   resourceGroupId?: string;
+  /**
+   * @remarks
+   * The list of auto scaling policies.
+   */
   scalingPolicies?: ScalingPolicy[];
+  /**
+   * @remarks
+   * The cluster time zone, which uses an IANA time zone identifier. This setting affects time-related features such as auto scaling. If not specified, the default value is Asia/Shanghai.
+   * 
+   * @example
+   * Asia/Shanghai
+   */
   scalingTimeZone?: string;
   /**
    * @remarks
+   * The Kerberos safe pattern.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * NORMAL
    */
   securityMode?: string;
+  /**
+   * @remarks
+   * The subscription configuration, which takes effect when PaymentType is set to Subscription.
+   */
   subscriptionConfig?: SubscriptionConfig;
+  /**
+   * @remarks
+   * The list of tags.
+   */
   tags?: Tag[];
   static names(): { [key: string]: string } {
     return {

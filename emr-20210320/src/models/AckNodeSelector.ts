@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AckNodeSelectorLabels extends $dara.Model {
   /**
    * @remarks
-   * 标签键。
+   * The label key.
    * 
    * @example
    * emr
@@ -13,7 +13,7 @@ export class AckNodeSelectorLabels extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * 标签值。
+   * The label value.
    * 
    * @example
    * true
@@ -45,12 +45,15 @@ export class AckNodeSelectorLabels extends $dara.Model {
 export class AckNodeSelectorTaints extends $dara.Model {
   /**
    * @remarks
-   * 污点效果。
+   * The taint effect.
+   * 
+   * @example
+   * NoSchedule
    */
   effect?: string;
   /**
    * @remarks
-   * 污点键。
+   * The taint key.
    * 
    * @example
    * emr
@@ -58,7 +61,7 @@ export class AckNodeSelectorTaints extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * 污点值。
+   * The taint value.
    * 
    * @example
    * true
@@ -92,12 +95,12 @@ export class AckNodeSelectorTaints extends $dara.Model {
 export class AckNodeSelector extends $dara.Model {
   /**
    * @remarks
-   * 污点列表。
+   * The list of node labels.
    */
   labels?: AckNodeSelectorLabels[];
   /**
    * @remarks
-   * 污点列表。
+   * The list of node taints.
    */
   taints?: AckNodeSelectorTaints[];
   static names(): { [key: string]: string } {

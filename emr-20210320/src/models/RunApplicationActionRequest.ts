@@ -56,7 +56,7 @@ export class RunApplicationActionRequest extends $dara.Model {
    * The description of the execution.
    * 
    * @example
-   * Running description
+   * 运行描述
    */
   description?: string;
   /**

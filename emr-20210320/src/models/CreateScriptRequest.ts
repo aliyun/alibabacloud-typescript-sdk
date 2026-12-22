@@ -27,10 +27,8 @@ export class CreateScriptRequest extends $dara.Model {
   /**
    * @remarks
    * The script type. Valid values:
-   * 
-   * - BOOTSTRAP: an ECS instance bootstrap script.
-   * 
-   * - NORMAL: a normal script.
+   * - BOOTSTRAP: bootstrap script for ECS instances
+   * - NORMAL: normal script
    * 
    * This parameter is required.
    * 
@@ -47,7 +45,10 @@ export class CreateScriptRequest extends $dara.Model {
   scripts?: Script[];
   /**
    * @remarks
-   * The timeout period for manually executing the script. This parameter is not supported for bootstrap scripts.
+   * The timeout period for manually executing a script, in seconds. Valid values: 1 to 300. Default value: 180. This parameter is not supported for bootstrap scripts.
+   * 
+   * @example
+   * 180
    */
   timeoutSecs?: string;
   static names(): { [key: string]: string } {

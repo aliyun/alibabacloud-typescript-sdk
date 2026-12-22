@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetApiTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * Region ID.
+   * The region ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetApiTemplateRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Cluster template ID.
+   * The cluster template ID.
    * 
    * This parameter is required.
    * 

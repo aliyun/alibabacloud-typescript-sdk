@@ -5,13 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class StateChangeReason extends $dara.Model {
   /**
    * @remarks
-   * The status code. Possible values:
-   * 
-   * - UserRequest: The state change was initiated by the user.
-   * 
-   * - QuotaExceeded: A service or resource quota was exceeded.
-   * 
-   * - InternalError: An internal error occurred.
+   * The status code. Valid values:
+   * - UserRequest: user request
+   * - QuotaExceeded: quota exceeded
+   * - InternalError: internal error
    * 
    * @example
    * MissingParameter
@@ -19,7 +16,7 @@ export class StateChangeReason extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * A message providing additional details about the status code.
+   * The description.
    * 
    * @example
    * The instance type is required.

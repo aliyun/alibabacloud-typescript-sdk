@@ -4,36 +4,57 @@ import * as $dara from '@darabonba/typescript';
 
 export class HealthSummary extends $dara.Model {
   /**
+   * @remarks
+   * The bad count.
+   * 
    * @example
    * 2
    */
   badCount?: number;
   /**
+   * @remarks
+   * The good count.
+   * 
    * @example
    * 2
    */
   goodCount?: number;
   /**
+   * @remarks
+   * The none count.
+   * 
    * @example
    * 0
    */
   noneCount?: number;
   /**
+   * @remarks
+   * The stopped count.
+   * 
    * @example
    * 2
    */
   stoppedCount?: number;
   /**
+   * @remarks
+   * The total count of component instances.
+   * 
    * @example
    * 8
    */
   totalCount?: number;
   /**
+   * @remarks
+   * The unknown count.
+   * 
    * @example
    * 0
    */
   unknownCount?: number;
   /**
+   * @remarks
+   * The warning count.
+   * 
    * @example
    * 2
    */

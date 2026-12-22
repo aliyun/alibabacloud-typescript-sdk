@@ -6,12 +6,12 @@ import { Cluster } from "./Cluster";
 export class GetClusterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the cluster.
+   * The cluster details.
    */
   cluster?: Cluster;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****

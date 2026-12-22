@@ -6,7 +6,7 @@ import { Node } from "./Node";
 export class ListNodesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned.
+   * The maximum number of entries returned per request.
    * 
    * @example
    * 20
@@ -14,7 +14,7 @@ export class ListNodesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The position at which the next read starts. If null is returned, the data has been read.
+   * The position from which to start the next query. An empty value indicates that all data has been returned.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C89568980
@@ -22,12 +22,12 @@ export class ListNodesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The node list.
+   * The list of nodes.
    */
   nodes?: Node[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****
@@ -35,7 +35,7 @@ export class ListNodesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records in this request.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 200
