@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetModuleVersionCodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The temporary download URL for the specified template version archive.
+   * The temporary download URL for the archive of the specified template version.
    * 
    * @example
    * http:xx

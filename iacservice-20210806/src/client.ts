@@ -3349,6 +3349,53 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the status and deployment details of a trigger operation for a specified stack.
+   * 
+   * @remarks
+   * Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+   * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+   * 
+   * @param request - GetStackTriggerResultRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetStackTriggerResultResponse
+   */
+  async getStackTriggerResultWithOptions(stackId: string, triggerId: string, request: $_model.GetStackTriggerResultRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetStackTriggerResultResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetStackTriggerResult",
+      version: "2021-08-06",
+      protocol: "HTTPS",
+      pathname: `/stacks/${$dara.URL.percentEncode(stackId)}/trigger/${$dara.URL.percentEncode(triggerId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetStackTriggerResultResponse>(await this.callApi(params, req, runtime), new $_model.GetStackTriggerResultResponse({}));
+  }
+
+  /**
+   * Queries the status and deployment details of a trigger operation for a specified stack.
+   * 
+   * @remarks
+   * Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+   * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+   * 
+   * @param request - GetStackTriggerResultRequest
+   * @returns GetStackTriggerResultResponse
+   */
+  async getStackTriggerResult(stackId: string, triggerId: string, request: $_model.GetStackTriggerResultRequest): Promise<$_model.GetStackTriggerResultResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getStackTriggerResultWithOptions(stackId, triggerId, request, headers, runtime);
+  }
+
+  /**
    * Retrieves the details of a task.
    * 
    * @remarks
@@ -5427,6 +5474,71 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.setEncryptionConfigWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Generates a plan, confirms changes, or detects resource status for a specified stack.
+   * 
+   * @remarks
+   * Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+   * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+   * 
+   * @param request - TriggerStackRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TriggerStackResponse
+   */
+  async triggerStackWithOptions(stackId: string, request: $_model.TriggerStackRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TriggerStackResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientToken)) {
+      body["clientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.codeVersionId)) {
+      body["codeVersionId"] = request.codeVersionId;
+    }
+
+    if (!$dara.isNull(request.command)) {
+      body["command"] = request.command;
+    }
+
+    if (!$dara.isNull(request.sourceTriggerId)) {
+      body["sourceTriggerId"] = request.sourceTriggerId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "TriggerStack",
+      version: "2021-08-06",
+      protocol: "HTTPS",
+      pathname: `/stacks/${$dara.URL.percentEncode(stackId)}/trigger`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TriggerStackResponse>(await this.callApi(params, req, runtime), new $_model.TriggerStackResponse({}));
+  }
+
+  /**
+   * Generates a plan, confirms changes, or detects resource status for a specified stack.
+   * 
+   * @remarks
+   * Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+   * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+   * 
+   * @param request - TriggerStackRequest
+   * @returns TriggerStackResponse
+   */
+  async triggerStack(stackId: string, request: $_model.TriggerStackRequest): Promise<$_model.TriggerStackResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.triggerStackWithOptions(stackId, request, headers, runtime);
   }
 
   /**
