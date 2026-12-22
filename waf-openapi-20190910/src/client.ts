@@ -1,3587 +1,20 @@
 // This file is auto-generated, don't edit it
-/**
- *
- */
-import Util, * as $Util from '@alicloud/tea-util';
-import OpenApi, * as $OpenApi from '@alicloud/openapi-client';
-import OpenApiUtil from '@alicloud/openapi-util';
-import EndpointUtil from '@alicloud/endpoint-util';
-import * as $tea from '@alicloud/tea-typescript';
+import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
+import OpenApi from '@alicloud/openapi-core';
+import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
-export class CreateCertificateRequest extends $tea.Model {
-  certificate?: string;
-  certificateName?: string;
-  domain?: string;
-  instanceId?: string;
-  privateKey?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      certificate: 'Certificate',
-      certificateName: 'CertificateName',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      privateKey: 'PrivateKey',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
 
-  static types(): { [key: string]: any } {
-    return {
-      certificate: 'string',
-      certificateName: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      privateKey: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateCertificateResponseBody extends $tea.Model {
-  certificateId?: number;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      certificateId: 'CertificateId',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      certificateId: 'number',
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateCertificateResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: CreateCertificateResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: CreateCertificateResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateCertificateByCertificateIdRequest extends $tea.Model {
-  certificateId?: number;
-  domain?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      certificateId: 'CertificateId',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      certificateId: 'number',
-      domain: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateCertificateByCertificateIdResponseBody extends $tea.Model {
-  certificateId?: number;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      certificateId: 'CertificateId',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      certificateId: 'number',
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateCertificateByCertificateIdResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: CreateCertificateByCertificateIdResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: CreateCertificateByCertificateIdResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateDomainRequest extends $tea.Model {
-  accessHeaderMode?: number;
-  accessHeaders?: string;
-  accessType?: string;
-  cloudNativeInstances?: string;
-  clusterType?: number;
-  connectionTime?: number;
-  domain?: string;
-  http2Port?: string;
-  httpPort?: string;
-  httpToUserIp?: number;
-  httpsPort?: string;
-  httpsRedirect?: number;
-  instanceId?: string;
-  ipFollowStatus?: number;
-  isAccessProduct?: number;
-  keepalive?: boolean;
-  keepaliveRequests?: number;
-  keepaliveTimeout?: number;
-  loadBalancing?: number;
-  logHeaders?: string;
-  readTime?: number;
-  regionId?: string;
-  resourceGroupId?: string;
-  retry?: boolean;
-  sniHost?: string;
-  sniStatus?: number;
-  sourceIps?: string;
-  writeTime?: number;
-  static names(): { [key: string]: string } {
-    return {
-      accessHeaderMode: 'AccessHeaderMode',
-      accessHeaders: 'AccessHeaders',
-      accessType: 'AccessType',
-      cloudNativeInstances: 'CloudNativeInstances',
-      clusterType: 'ClusterType',
-      connectionTime: 'ConnectionTime',
-      domain: 'Domain',
-      http2Port: 'Http2Port',
-      httpPort: 'HttpPort',
-      httpToUserIp: 'HttpToUserIp',
-      httpsPort: 'HttpsPort',
-      httpsRedirect: 'HttpsRedirect',
-      instanceId: 'InstanceId',
-      ipFollowStatus: 'IpFollowStatus',
-      isAccessProduct: 'IsAccessProduct',
-      keepalive: 'Keepalive',
-      keepaliveRequests: 'KeepaliveRequests',
-      keepaliveTimeout: 'KeepaliveTimeout',
-      loadBalancing: 'LoadBalancing',
-      logHeaders: 'LogHeaders',
-      readTime: 'ReadTime',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-      retry: 'Retry',
-      sniHost: 'SniHost',
-      sniStatus: 'SniStatus',
-      sourceIps: 'SourceIps',
-      writeTime: 'WriteTime',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      accessHeaderMode: 'number',
-      accessHeaders: 'string',
-      accessType: 'string',
-      cloudNativeInstances: 'string',
-      clusterType: 'number',
-      connectionTime: 'number',
-      domain: 'string',
-      http2Port: 'string',
-      httpPort: 'string',
-      httpToUserIp: 'number',
-      httpsPort: 'string',
-      httpsRedirect: 'number',
-      instanceId: 'string',
-      ipFollowStatus: 'number',
-      isAccessProduct: 'number',
-      keepalive: 'boolean',
-      keepaliveRequests: 'number',
-      keepaliveTimeout: 'number',
-      loadBalancing: 'number',
-      logHeaders: 'string',
-      readTime: 'number',
-      regionId: 'string',
-      resourceGroupId: 'string',
-      retry: 'boolean',
-      sniHost: 'string',
-      sniStatus: 'number',
-      sourceIps: 'string',
-      writeTime: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateDomainResponseBody extends $tea.Model {
-  cname?: string;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      cname: 'Cname',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      cname: 'string',
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateDomainResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: CreateDomainResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: CreateDomainResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateProtectionModuleRuleRequest extends $tea.Model {
-  defenseType?: string;
-  domain?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  rule?: string;
-  static names(): { [key: string]: string } {
-    return {
-      defenseType: 'DefenseType',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-      rule: 'Rule',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      defenseType: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-      rule: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateProtectionModuleRuleResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateProtectionModuleRuleResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: CreateProtectionModuleRuleResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: CreateProtectionModuleRuleResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteDomainRequest extends $tea.Model {
-  domain?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domain: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteDomainResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteDomainResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DeleteDomainResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DeleteDomainResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteInstanceRequest extends $tea.Model {
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteInstanceResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteInstanceResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DeleteInstanceResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DeleteInstanceResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteProtectionModuleRuleRequest extends $tea.Model {
-  defenseType?: string;
-  domain?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  ruleId?: number;
-  static names(): { [key: string]: string } {
-    return {
-      defenseType: 'DefenseType',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-      ruleId: 'RuleId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      defenseType: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-      ruleId: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteProtectionModuleRuleResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteProtectionModuleRuleResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DeleteProtectionModuleRuleResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DeleteProtectionModuleRuleResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeCertMatchStatusRequest extends $tea.Model {
-  certificate?: string;
-  domain?: string;
-  instanceId?: string;
-  privateKey?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      certificate: 'Certificate',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      privateKey: 'PrivateKey',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      certificate: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      privateKey: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeCertMatchStatusResponseBody extends $tea.Model {
-  matchStatus?: boolean;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      matchStatus: 'MatchStatus',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      matchStatus: 'boolean',
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeCertMatchStatusResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeCertMatchStatusResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeCertMatchStatusResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeCertificatesRequest extends $tea.Model {
-  domain?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domain: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeCertificatesResponseBody extends $tea.Model {
-  certificates?: DescribeCertificatesResponseBodyCertificates[];
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      certificates: 'Certificates',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      certificates: { 'type': 'array', 'itemType': DescribeCertificatesResponseBodyCertificates },
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeCertificatesResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeCertificatesResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeCertificatesResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainRequest extends $tea.Model {
-  domain?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domain: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainResponseBody extends $tea.Model {
-  domain?: DescribeDomainResponseBodyDomain;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domain: 'Domain',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domain: DescribeDomainResponseBodyDomain,
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeDomainResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeDomainResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainAdvanceConfigsRequest extends $tea.Model {
-  domainList?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domainList: 'DomainList',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domainList: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainAdvanceConfigsResponseBody extends $tea.Model {
-  domainConfigs?: DescribeDomainAdvanceConfigsResponseBodyDomainConfigs[];
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domainConfigs: 'DomainConfigs',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domainConfigs: { 'type': 'array', 'itemType': DescribeDomainAdvanceConfigsResponseBodyDomainConfigs },
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainAdvanceConfigsResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeDomainAdvanceConfigsResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeDomainAdvanceConfigsResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainBasicConfigsRequest extends $tea.Model {
-  accessType?: string;
-  cloudNativeProductId?: number;
-  domainKey?: string;
-  instanceId?: string;
-  pageNumber?: number;
-  pageSize?: number;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      accessType: 'AccessType',
-      cloudNativeProductId: 'CloudNativeProductId',
-      domainKey: 'DomainKey',
-      instanceId: 'InstanceId',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      accessType: 'string',
-      cloudNativeProductId: 'number',
-      domainKey: 'string',
-      instanceId: 'string',
-      pageNumber: 'number',
-      pageSize: 'number',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainBasicConfigsResponseBody extends $tea.Model {
-  domainConfigs?: DescribeDomainBasicConfigsResponseBodyDomainConfigs[];
-  requestId?: string;
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      domainConfigs: 'DomainConfigs',
-      requestId: 'RequestId',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domainConfigs: { 'type': 'array', 'itemType': DescribeDomainBasicConfigsResponseBodyDomainConfigs },
-      requestId: 'string',
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainBasicConfigsResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeDomainBasicConfigsResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeDomainBasicConfigsResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainListRequest extends $tea.Model {
-  domainName?: string;
-  domainNames?: string[];
-  instanceId?: string;
-  isSub?: number;
-  pageNumber?: number;
-  pageSize?: number;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domainName: 'DomainName',
-      domainNames: 'DomainNames',
-      instanceId: 'InstanceId',
-      isSub: 'IsSub',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domainName: 'string',
-      domainNames: { 'type': 'array', 'itemType': 'string' },
-      instanceId: 'string',
-      isSub: 'number',
-      pageNumber: 'number',
-      pageSize: 'number',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainListResponseBody extends $tea.Model {
-  domainNames?: string[];
-  requestId?: string;
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      domainNames: 'DomainNames',
-      requestId: 'RequestId',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domainNames: { 'type': 'array', 'itemType': 'string' },
-      requestId: 'string',
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainListResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeDomainListResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeDomainListResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainNamesRequest extends $tea.Model {
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainNamesResponseBody extends $tea.Model {
-  domainNames?: string[];
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domainNames: 'DomainNames',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domainNames: { 'type': 'array', 'itemType': 'string' },
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainNamesResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeDomainNamesResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeDomainNamesResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainRuleGroupRequest extends $tea.Model {
-  domain?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domain: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainRuleGroupResponseBody extends $tea.Model {
-  requestId?: string;
-  ruleGroupId?: number;
-  wafAiStatus?: number;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-      ruleGroupId: 'RuleGroupId',
-      wafAiStatus: 'WafAiStatus',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-      ruleGroupId: 'number',
-      wafAiStatus: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainRuleGroupResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeDomainRuleGroupResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeDomainRuleGroupResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInstanceInfoRequest extends $tea.Model {
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInstanceInfoResponseBody extends $tea.Model {
-  instanceInfo?: DescribeInstanceInfoResponseBodyInstanceInfo;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      instanceInfo: 'InstanceInfo',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      instanceInfo: DescribeInstanceInfoResponseBodyInstanceInfo,
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInstanceInfoResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeInstanceInfoResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeInstanceInfoResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInstanceSpecInfoRequest extends $tea.Model {
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInstanceSpecInfoResponseBody extends $tea.Model {
-  expireTime?: number;
-  instanceId?: string;
-  instanceSpecInfos?: DescribeInstanceSpecInfoResponseBodyInstanceSpecInfos[];
-  requestId?: string;
-  version?: string;
-  static names(): { [key: string]: string } {
-    return {
-      expireTime: 'ExpireTime',
-      instanceId: 'InstanceId',
-      instanceSpecInfos: 'InstanceSpecInfos',
-      requestId: 'RequestId',
-      version: 'Version',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      expireTime: 'number',
-      instanceId: 'string',
-      instanceSpecInfos: { 'type': 'array', 'itemType': DescribeInstanceSpecInfoResponseBodyInstanceSpecInfos },
-      requestId: 'string',
-      version: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInstanceSpecInfoResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeInstanceSpecInfoResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeInstanceSpecInfoResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeLogServiceStatusRequest extends $tea.Model {
-  domainNames?: string[];
-  instanceId?: string;
-  pageNumber?: number;
-  pageSize?: number;
-  region?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domainNames: 'DomainNames',
-      instanceId: 'InstanceId',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      region: 'Region',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domainNames: { 'type': 'array', 'itemType': 'string' },
-      instanceId: 'string',
-      pageNumber: 'number',
-      pageSize: 'number',
-      region: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeLogServiceStatusResponseBody extends $tea.Model {
-  domainStatus?: DescribeLogServiceStatusResponseBodyDomainStatus[];
-  requestId?: string;
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      domainStatus: 'DomainStatus',
-      requestId: 'RequestId',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domainStatus: { 'type': 'array', 'itemType': DescribeLogServiceStatusResponseBodyDomainStatus },
-      requestId: 'string',
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeLogServiceStatusResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeLogServiceStatusResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeLogServiceStatusResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleCodeConfigRequest extends $tea.Model {
-  codeType?: number;
-  codeValue?: number;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      codeType: 'CodeType',
-      codeValue: 'CodeValue',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      codeType: 'number',
-      codeValue: 'number',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleCodeConfigResponseBody extends $tea.Model {
-  codeConfigs?: string;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      codeConfigs: 'CodeConfigs',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      codeConfigs: 'string',
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleCodeConfigResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeProtectionModuleCodeConfigResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeProtectionModuleCodeConfigResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleModeRequest extends $tea.Model {
-  defenseType?: string;
-  domain?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      defenseType: 'DefenseType',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      defenseType: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleModeResponseBody extends $tea.Model {
-  mode?: number;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      mode: 'Mode',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      mode: 'number',
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleModeResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeProtectionModuleModeResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeProtectionModuleModeResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleRulesRequest extends $tea.Model {
-  defenseType?: string;
-  domain?: string;
-  instanceId?: string;
-  lang?: string;
-  pageNumber?: number;
-  pageSize?: number;
-  query?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      defenseType: 'DefenseType',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      lang: 'Lang',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      query: 'Query',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      defenseType: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      lang: 'string',
-      pageNumber: 'number',
-      pageSize: 'number',
-      query: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleRulesResponseBody extends $tea.Model {
-  requestId?: string;
-  rules?: DescribeProtectionModuleRulesResponseBodyRules[];
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-      rules: 'Rules',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-      rules: { 'type': 'array', 'itemType': DescribeProtectionModuleRulesResponseBodyRules },
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleRulesResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeProtectionModuleRulesResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeProtectionModuleRulesResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleStatusRequest extends $tea.Model {
-  defenseType?: string;
-  domain?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      defenseType: 'DefenseType',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      defenseType: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleStatusResponseBody extends $tea.Model {
-  moduleStatus?: number;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      moduleStatus: 'ModuleStatus',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      moduleStatus: 'number',
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleStatusResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeProtectionModuleStatusResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeProtectionModuleStatusResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRuleGroupsRequest extends $tea.Model {
-  currentPage?: number;
-  instanceId?: string;
-  lang?: string;
-  pageSize?: number;
-  policyId?: number;
-  region?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  sourceIp?: string;
-  type?: number;
-  wafLang?: string;
-  static names(): { [key: string]: string } {
-    return {
-      currentPage: 'CurrentPage',
-      instanceId: 'InstanceId',
-      lang: 'Lang',
-      pageSize: 'PageSize',
-      policyId: 'PolicyId',
-      region: 'Region',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-      sourceIp: 'SourceIp',
-      type: 'Type',
-      wafLang: 'WafLang',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      currentPage: 'number',
-      instanceId: 'string',
-      lang: 'string',
-      pageSize: 'number',
-      policyId: 'number',
-      region: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-      sourceIp: 'string',
-      type: 'number',
-      wafLang: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRuleGroupsResponseBody extends $tea.Model {
-  requestId?: string;
-  ruleGroups?: DescribeRuleGroupsResponseBodyRuleGroups[];
-  taskStatus?: number;
-  total?: number;
-  wafTaskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-      ruleGroups: 'RuleGroups',
-      taskStatus: 'TaskStatus',
-      total: 'Total',
-      wafTaskId: 'WafTaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-      ruleGroups: { 'type': 'array', 'itemType': DescribeRuleGroupsResponseBodyRuleGroups },
-      taskStatus: 'number',
-      total: 'number',
-      wafTaskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRuleGroupsResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeRuleGroupsResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeRuleGroupsResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRulesRequest extends $tea.Model {
-  applicationType?: number;
-  cveIdKey?: string;
-  instanceId?: string;
-  lang?: string;
-  pageNumber?: number;
-  pageSize?: number;
-  protectionType?: number;
-  region?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  riskLevel?: number;
-  ruleGroupId?: number;
-  ruleIdKey?: string;
-  sourceIp?: string;
-  static names(): { [key: string]: string } {
-    return {
-      applicationType: 'ApplicationType',
-      cveIdKey: 'CveIdKey',
-      instanceId: 'InstanceId',
-      lang: 'Lang',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      protectionType: 'ProtectionType',
-      region: 'Region',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-      riskLevel: 'RiskLevel',
-      ruleGroupId: 'RuleGroupId',
-      ruleIdKey: 'RuleIdKey',
-      sourceIp: 'SourceIp',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      applicationType: 'number',
-      cveIdKey: 'string',
-      instanceId: 'string',
-      lang: 'string',
-      pageNumber: 'number',
-      pageSize: 'number',
-      protectionType: 'number',
-      region: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-      riskLevel: 'number',
-      ruleGroupId: 'number',
-      ruleIdKey: 'string',
-      sourceIp: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRulesResponseBody extends $tea.Model {
-  isSubscribe?: number;
-  requestId?: string;
-  ruleGroupName?: string;
-  ruleGroupTemplateId?: string;
-  ruleGroupTemplateName?: string;
-  rules?: DescribeRulesResponseBodyRules[];
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      isSubscribe: 'IsSubscribe',
-      requestId: 'RequestId',
-      ruleGroupName: 'RuleGroupName',
-      ruleGroupTemplateId: 'RuleGroupTemplateId',
-      ruleGroupTemplateName: 'RuleGroupTemplateName',
-      rules: 'Rules',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      isSubscribe: 'number',
-      requestId: 'string',
-      ruleGroupName: 'string',
-      ruleGroupTemplateId: 'string',
-      ruleGroupTemplateName: 'string',
-      rules: { 'type': 'array', 'itemType': DescribeRulesResponseBodyRules },
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRulesResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeRulesResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeRulesResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeWafSourceIpSegmentRequest extends $tea.Model {
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeWafSourceIpSegmentResponseBody extends $tea.Model {
-  ipV6s?: string;
-  ips?: string;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      ipV6s: 'IpV6s',
-      ips: 'Ips',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      ipV6s: 'string',
-      ips: 'string',
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeWafSourceIpSegmentResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: DescribeWafSourceIpSegmentResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeWafSourceIpSegmentResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyDomainRequest extends $tea.Model {
-  accessHeaderMode?: number;
-  accessHeaders?: string;
-  accessType?: string;
-  cloudNativeInstances?: string;
-  clusterType?: number;
-  connectionTime?: number;
-  domain?: string;
-  http2Port?: string;
-  httpPort?: string;
-  httpToUserIp?: number;
-  httpsPort?: string;
-  httpsRedirect?: number;
-  instanceId?: string;
-  ipFollowStatus?: number;
-  isAccessProduct?: number;
-  keepalive?: boolean;
-  keepaliveRequests?: number;
-  keepaliveTimeout?: number;
-  loadBalancing?: number;
-  logHeaders?: string;
-  readTime?: number;
-  regionId?: string;
-  resourceGroupId?: string;
-  retry?: boolean;
-  sniHost?: string;
-  sniStatus?: number;
-  sourceIps?: string;
-  writeTime?: number;
-  static names(): { [key: string]: string } {
-    return {
-      accessHeaderMode: 'AccessHeaderMode',
-      accessHeaders: 'AccessHeaders',
-      accessType: 'AccessType',
-      cloudNativeInstances: 'CloudNativeInstances',
-      clusterType: 'ClusterType',
-      connectionTime: 'ConnectionTime',
-      domain: 'Domain',
-      http2Port: 'Http2Port',
-      httpPort: 'HttpPort',
-      httpToUserIp: 'HttpToUserIp',
-      httpsPort: 'HttpsPort',
-      httpsRedirect: 'HttpsRedirect',
-      instanceId: 'InstanceId',
-      ipFollowStatus: 'IpFollowStatus',
-      isAccessProduct: 'IsAccessProduct',
-      keepalive: 'Keepalive',
-      keepaliveRequests: 'KeepaliveRequests',
-      keepaliveTimeout: 'KeepaliveTimeout',
-      loadBalancing: 'LoadBalancing',
-      logHeaders: 'LogHeaders',
-      readTime: 'ReadTime',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-      retry: 'Retry',
-      sniHost: 'SniHost',
-      sniStatus: 'SniStatus',
-      sourceIps: 'SourceIps',
-      writeTime: 'WriteTime',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      accessHeaderMode: 'number',
-      accessHeaders: 'string',
-      accessType: 'string',
-      cloudNativeInstances: 'string',
-      clusterType: 'number',
-      connectionTime: 'number',
-      domain: 'string',
-      http2Port: 'string',
-      httpPort: 'string',
-      httpToUserIp: 'number',
-      httpsPort: 'string',
-      httpsRedirect: 'number',
-      instanceId: 'string',
-      ipFollowStatus: 'number',
-      isAccessProduct: 'number',
-      keepalive: 'boolean',
-      keepaliveRequests: 'number',
-      keepaliveTimeout: 'number',
-      loadBalancing: 'number',
-      logHeaders: 'string',
-      readTime: 'number',
-      regionId: 'string',
-      resourceGroupId: 'string',
-      retry: 'boolean',
-      sniHost: 'string',
-      sniStatus: 'number',
-      sourceIps: 'string',
-      writeTime: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyDomainResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyDomainResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: ModifyDomainResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ModifyDomainResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyDomainIpv6StatusRequest extends $tea.Model {
-  domain?: string;
-  enabled?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domain: 'Domain',
-      enabled: 'Enabled',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domain: 'string',
-      enabled: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyDomainIpv6StatusResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyDomainIpv6StatusResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: ModifyDomainIpv6StatusResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ModifyDomainIpv6StatusResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyLogRetrievalStatusRequest extends $tea.Model {
-  domain?: string;
-  enabled?: number;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domain: 'Domain',
-      enabled: 'Enabled',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domain: 'string',
-      enabled: 'number',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyLogRetrievalStatusResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyLogRetrievalStatusResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: ModifyLogRetrievalStatusResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ModifyLogRetrievalStatusResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyLogServiceStatusRequest extends $tea.Model {
-  domain?: string;
-  enabled?: number;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      domain: 'Domain',
-      enabled: 'Enabled',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domain: 'string',
-      enabled: 'number',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyLogServiceStatusResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyLogServiceStatusResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: ModifyLogServiceStatusResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ModifyLogServiceStatusResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionModuleModeRequest extends $tea.Model {
-  defenseType?: string;
-  domain?: string;
-  instanceId?: string;
-  mode?: number;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      defenseType: 'DefenseType',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      mode: 'Mode',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      defenseType: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      mode: 'number',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionModuleModeResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionModuleModeResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: ModifyProtectionModuleModeResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ModifyProtectionModuleModeResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionModuleRuleRequest extends $tea.Model {
-  defenseType?: string;
-  domain?: string;
-  instanceId?: string;
-  lockVersion?: number;
-  regionId?: string;
-  resourceGroupId?: string;
-  rule?: string;
-  ruleId?: number;
-  static names(): { [key: string]: string } {
-    return {
-      defenseType: 'DefenseType',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      lockVersion: 'LockVersion',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-      rule: 'Rule',
-      ruleId: 'RuleId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      defenseType: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      lockVersion: 'number',
-      regionId: 'string',
-      resourceGroupId: 'string',
-      rule: 'string',
-      ruleId: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionModuleRuleResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionModuleRuleResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: ModifyProtectionModuleRuleResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ModifyProtectionModuleRuleResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionModuleStatusRequest extends $tea.Model {
-  defenseType?: string;
-  domain?: string;
-  instanceId?: string;
-  moduleStatus?: number;
-  regionId?: string;
-  resourceGroupId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      defenseType: 'DefenseType',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      moduleStatus: 'ModuleStatus',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      defenseType: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      moduleStatus: 'number',
-      regionId: 'string',
-      resourceGroupId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionModuleStatusResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionModuleStatusResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: ModifyProtectionModuleStatusResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ModifyProtectionModuleStatusResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionRuleCacheStatusRequest extends $tea.Model {
-  defenseType?: string;
-  domain?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  ruleId?: number;
-  static names(): { [key: string]: string } {
-    return {
-      defenseType: 'DefenseType',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-      ruleId: 'RuleId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      defenseType: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-      ruleId: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionRuleCacheStatusResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionRuleCacheStatusResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: ModifyProtectionRuleCacheStatusResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ModifyProtectionRuleCacheStatusResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionRuleStatusRequest extends $tea.Model {
-  defenseType?: string;
-  domain?: string;
-  instanceId?: string;
-  lockVersion?: number;
-  regionId?: string;
-  resourceGroupId?: string;
-  ruleId?: number;
-  ruleStatus?: number;
-  static names(): { [key: string]: string } {
-    return {
-      defenseType: 'DefenseType',
-      domain: 'Domain',
-      instanceId: 'InstanceId',
-      lockVersion: 'LockVersion',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-      ruleId: 'RuleId',
-      ruleStatus: 'RuleStatus',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      defenseType: 'string',
-      domain: 'string',
-      instanceId: 'string',
-      lockVersion: 'number',
-      regionId: 'string',
-      resourceGroupId: 'string',
-      ruleId: 'number',
-      ruleStatus: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionRuleStatusResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ModifyProtectionRuleStatusResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: ModifyProtectionRuleStatusResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ModifyProtectionRuleStatusResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class MoveResourceGroupRequest extends $tea.Model {
-  regionId?: string;
-  resourceGroupId?: string;
-  resourceId?: string;
-  resourceType?: string;
-  static names(): { [key: string]: string } {
-    return {
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-      resourceId: 'ResourceId',
-      resourceType: 'ResourceType',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      regionId: 'string',
-      resourceGroupId: 'string',
-      resourceId: 'string',
-      resourceType: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class MoveResourceGroupResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class MoveResourceGroupResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: MoveResourceGroupResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: MoveResourceGroupResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class SetDomainRuleGroupRequest extends $tea.Model {
-  domains?: string;
-  instanceId?: string;
-  regionId?: string;
-  resourceGroupId?: string;
-  ruleGroupId?: number;
-  wafAiStatus?: number;
-  wafVersion?: number;
-  static names(): { [key: string]: string } {
-    return {
-      domains: 'Domains',
-      instanceId: 'InstanceId',
-      regionId: 'RegionId',
-      resourceGroupId: 'ResourceGroupId',
-      ruleGroupId: 'RuleGroupId',
-      wafAiStatus: 'WafAiStatus',
-      wafVersion: 'WafVersion',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domains: 'string',
-      instanceId: 'string',
-      regionId: 'string',
-      resourceGroupId: 'string',
-      ruleGroupId: 'number',
-      wafAiStatus: 'number',
-      wafVersion: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class SetDomainRuleGroupResponseBody extends $tea.Model {
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class SetDomainRuleGroupResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: SetDomainRuleGroupResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: SetDomainRuleGroupResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeCertificatesResponseBodyCertificates extends $tea.Model {
-  certificateId?: number;
-  certificateName?: string;
-  commonName?: string;
-  endTime?: number;
-  isUsing?: boolean;
-  sans?: string[];
-  static names(): { [key: string]: string } {
-    return {
-      certificateId: 'CertificateId',
-      certificateName: 'CertificateName',
-      commonName: 'CommonName',
-      endTime: 'EndTime',
-      isUsing: 'IsUsing',
-      sans: 'Sans',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      certificateId: 'number',
-      certificateName: 'string',
-      commonName: 'string',
-      endTime: 'number',
-      isUsing: 'boolean',
-      sans: { 'type': 'array', 'itemType': 'string' },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainResponseBodyDomainCloudNativeInstancesProtocolPortConfigs extends $tea.Model {
-  ports?: number[];
-  protocol?: string;
-  static names(): { [key: string]: string } {
-    return {
-      ports: 'Ports',
-      protocol: 'Protocol',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      ports: { 'type': 'array', 'itemType': 'number' },
-      protocol: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainResponseBodyDomainCloudNativeInstances extends $tea.Model {
-  cloudNativeProductName?: string;
-  IPAddressList?: string[];
-  instanceId?: string;
-  protocolPortConfigs?: DescribeDomainResponseBodyDomainCloudNativeInstancesProtocolPortConfigs[];
-  redirectionTypeName?: string;
-  static names(): { [key: string]: string } {
-    return {
-      cloudNativeProductName: 'CloudNativeProductName',
-      IPAddressList: 'IPAddressList',
-      instanceId: 'InstanceId',
-      protocolPortConfigs: 'ProtocolPortConfigs',
-      redirectionTypeName: 'RedirectionTypeName',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      cloudNativeProductName: 'string',
-      IPAddressList: { 'type': 'array', 'itemType': 'string' },
-      instanceId: 'string',
-      protocolPortConfigs: { 'type': 'array', 'itemType': DescribeDomainResponseBodyDomainCloudNativeInstancesProtocolPortConfigs },
-      redirectionTypeName: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainResponseBodyDomainLogHeaders extends $tea.Model {
-  k?: string;
-  v?: string;
-  static names(): { [key: string]: string } {
-    return {
-      k: 'k',
-      v: 'v',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      k: 'string',
-      v: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainResponseBodyDomain extends $tea.Model {
-  accessHeaderMode?: number;
-  accessHeaders?: string[];
-  accessType?: string;
-  cloudNativeInstances?: DescribeDomainResponseBodyDomainCloudNativeInstances[];
-  clusterType?: number;
-  cname?: string;
-  connectionTime?: number;
-  http2Port?: number[];
-  httpPort?: number[];
-  httpToUserIp?: number;
-  httpsPort?: number[];
-  httpsRedirect?: number;
-  ipFollowStatus?: number;
-  isAccessProduct?: number;
-  keepalive?: boolean;
-  keepaliveRequests?: number;
-  keepaliveTimeout?: number;
-  loadBalancing?: number;
-  logHeaders?: DescribeDomainResponseBodyDomainLogHeaders[];
-  readTime?: number;
-  resourceGroupId?: string;
-  retry?: boolean;
-  sniHost?: string;
-  sniStatus?: number;
-  sourceIps?: string[];
-  version?: number;
-  writeTime?: number;
-  static names(): { [key: string]: string } {
-    return {
-      accessHeaderMode: 'AccessHeaderMode',
-      accessHeaders: 'AccessHeaders',
-      accessType: 'AccessType',
-      cloudNativeInstances: 'CloudNativeInstances',
-      clusterType: 'ClusterType',
-      cname: 'Cname',
-      connectionTime: 'ConnectionTime',
-      http2Port: 'Http2Port',
-      httpPort: 'HttpPort',
-      httpToUserIp: 'HttpToUserIp',
-      httpsPort: 'HttpsPort',
-      httpsRedirect: 'HttpsRedirect',
-      ipFollowStatus: 'IpFollowStatus',
-      isAccessProduct: 'IsAccessProduct',
-      keepalive: 'Keepalive',
-      keepaliveRequests: 'KeepaliveRequests',
-      keepaliveTimeout: 'KeepaliveTimeout',
-      loadBalancing: 'LoadBalancing',
-      logHeaders: 'LogHeaders',
-      readTime: 'ReadTime',
-      resourceGroupId: 'ResourceGroupId',
-      retry: 'Retry',
-      sniHost: 'SniHost',
-      sniStatus: 'SniStatus',
-      sourceIps: 'SourceIps',
-      version: 'Version',
-      writeTime: 'WriteTime',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      accessHeaderMode: 'number',
-      accessHeaders: { 'type': 'array', 'itemType': 'string' },
-      accessType: 'string',
-      cloudNativeInstances: { 'type': 'array', 'itemType': DescribeDomainResponseBodyDomainCloudNativeInstances },
-      clusterType: 'number',
-      cname: 'string',
-      connectionTime: 'number',
-      http2Port: { 'type': 'array', 'itemType': 'number' },
-      httpPort: { 'type': 'array', 'itemType': 'number' },
-      httpToUserIp: 'number',
-      httpsPort: { 'type': 'array', 'itemType': 'number' },
-      httpsRedirect: 'number',
-      ipFollowStatus: 'number',
-      isAccessProduct: 'number',
-      keepalive: 'boolean',
-      keepaliveRequests: 'number',
-      keepaliveTimeout: 'number',
-      loadBalancing: 'number',
-      logHeaders: { 'type': 'array', 'itemType': DescribeDomainResponseBodyDomainLogHeaders },
-      readTime: 'number',
-      resourceGroupId: 'string',
-      retry: 'boolean',
-      sniHost: 'string',
-      sniStatus: 'number',
-      sourceIps: { 'type': 'array', 'itemType': 'string' },
-      version: 'number',
-      writeTime: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainAdvanceConfigsResponseBodyDomainConfigsProfile extends $tea.Model {
-  certStatus?: number;
-  clusterType?: number;
-  cname?: string;
-  exclusiveVipStatus?: number;
-  GSLBStatus?: string;
-  http2Port?: number[];
-  httpPort?: number[];
-  httpsPort?: number[];
-  ipv6Status?: number;
-  resolvedType?: number;
-  rs?: string[];
-  vipServiceStatus?: number;
-  static names(): { [key: string]: string } {
-    return {
-      certStatus: 'CertStatus',
-      clusterType: 'ClusterType',
-      cname: 'Cname',
-      exclusiveVipStatus: 'ExclusiveVipStatus',
-      GSLBStatus: 'GSLBStatus',
-      http2Port: 'Http2Port',
-      httpPort: 'HttpPort',
-      httpsPort: 'HttpsPort',
-      ipv6Status: 'Ipv6Status',
-      resolvedType: 'ResolvedType',
-      rs: 'Rs',
-      vipServiceStatus: 'VipServiceStatus',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      certStatus: 'number',
-      clusterType: 'number',
-      cname: 'string',
-      exclusiveVipStatus: 'number',
-      GSLBStatus: 'string',
-      http2Port: { 'type': 'array', 'itemType': 'number' },
-      httpPort: { 'type': 'array', 'itemType': 'number' },
-      httpsPort: { 'type': 'array', 'itemType': 'number' },
-      ipv6Status: 'number',
-      resolvedType: 'number',
-      rs: { 'type': 'array', 'itemType': 'string' },
-      vipServiceStatus: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainAdvanceConfigsResponseBodyDomainConfigs extends $tea.Model {
-  domain?: string;
-  profile?: DescribeDomainAdvanceConfigsResponseBodyDomainConfigsProfile;
-  static names(): { [key: string]: string } {
-    return {
-      domain: 'Domain',
-      profile: 'Profile',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domain: 'string',
-      profile: DescribeDomainAdvanceConfigsResponseBodyDomainConfigsProfile,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeDomainBasicConfigsResponseBodyDomainConfigs extends $tea.Model {
-  accessType?: string;
-  aclStatus?: number;
-  ccMode?: number;
-  ccStatus?: number;
-  domain?: string;
-  owner?: string;
-  status?: number;
-  version?: number;
-  wafMode?: number;
-  wafStatus?: number;
-  static names(): { [key: string]: string } {
-    return {
-      accessType: 'AccessType',
-      aclStatus: 'AclStatus',
-      ccMode: 'CcMode',
-      ccStatus: 'CcStatus',
-      domain: 'Domain',
-      owner: 'Owner',
-      status: 'Status',
-      version: 'Version',
-      wafMode: 'WafMode',
-      wafStatus: 'WafStatus',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      accessType: 'string',
-      aclStatus: 'number',
-      ccMode: 'number',
-      ccStatus: 'number',
-      domain: 'string',
-      owner: 'string',
-      status: 'number',
-      version: 'number',
-      wafMode: 'number',
-      wafStatus: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInstanceInfoResponseBodyInstanceInfo extends $tea.Model {
-  endDate?: number;
-  inDebt?: number;
-  instanceId?: string;
-  payType?: number;
-  region?: string;
-  remainDay?: number;
-  status?: number;
-  subscriptionType?: string;
-  trial?: number;
-  version?: string;
-  static names(): { [key: string]: string } {
-    return {
-      endDate: 'EndDate',
-      inDebt: 'InDebt',
-      instanceId: 'InstanceId',
-      payType: 'PayType',
-      region: 'Region',
-      remainDay: 'RemainDay',
-      status: 'Status',
-      subscriptionType: 'SubscriptionType',
-      trial: 'Trial',
-      version: 'Version',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      endDate: 'number',
-      inDebt: 'number',
-      instanceId: 'string',
-      payType: 'number',
-      region: 'string',
-      remainDay: 'number',
-      status: 'number',
-      subscriptionType: 'string',
-      trial: 'number',
-      version: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInstanceSpecInfoResponseBodyInstanceSpecInfos extends $tea.Model {
-  code?: string;
-  value?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      value: 'Value',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      value: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeLogServiceStatusResponseBodyDomainStatus extends $tea.Model {
-  domain?: string;
-  slsLogActive?: number;
-  static names(): { [key: string]: string } {
-    return {
-      domain: 'Domain',
-      slsLogActive: 'SlsLogActive',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      domain: 'string',
-      slsLogActive: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeProtectionModuleRulesResponseBodyRules extends $tea.Model {
-  content?: { [key: string]: any };
-  ruleId?: number;
-  status?: number;
-  time?: number;
-  version?: number;
-  static names(): { [key: string]: string } {
-    return {
-      content: 'Content',
-      ruleId: 'RuleId',
-      status: 'Status',
-      time: 'Time',
-      version: 'Version',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      content: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
-      ruleId: 'number',
-      status: 'number',
-      time: 'number',
-      version: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRuleGroupsResponseBodyRuleGroups extends $tea.Model {
-  desc?: string;
-  domainList?: string[];
-  name?: string;
-  policyId?: number;
-  ruleCnt?: number;
-  ruleGroupTemplateName?: string;
-  ruleGroupUpdateTime?: number;
-  templatePolicyId?: number;
-  type?: number;
-  wafVersion?: number;
-  static names(): { [key: string]: string } {
-    return {
-      desc: 'Desc',
-      domainList: 'DomainList',
-      name: 'Name',
-      policyId: 'PolicyId',
-      ruleCnt: 'RuleCnt',
-      ruleGroupTemplateName: 'RuleGroupTemplateName',
-      ruleGroupUpdateTime: 'RuleGroupUpdateTime',
-      templatePolicyId: 'TemplatePolicyId',
-      type: 'Type',
-      wafVersion: 'WafVersion',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      desc: 'string',
-      domainList: { 'type': 'array', 'itemType': 'string' },
-      name: 'string',
-      policyId: 'number',
-      ruleCnt: 'number',
-      ruleGroupTemplateName: 'string',
-      ruleGroupUpdateTime: 'number',
-      templatePolicyId: 'number',
-      type: 'number',
-      wafVersion: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRulesResponseBodyRules extends $tea.Model {
-  applicationType?: number;
-  cveId?: string;
-  cveUrl?: string;
-  description?: string;
-  protectionType?: number;
-  riskLevel?: number;
-  ruleId?: number;
-  ruleName?: string;
-  updateTime?: number;
-  static names(): { [key: string]: string } {
-    return {
-      applicationType: 'ApplicationType',
-      cveId: 'CveId',
-      cveUrl: 'CveUrl',
-      description: 'Description',
-      protectionType: 'ProtectionType',
-      riskLevel: 'RiskLevel',
-      ruleId: 'RuleId',
-      ruleName: 'RuleName',
-      updateTime: 'UpdateTime',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      applicationType: 'number',
-      cveId: 'string',
-      cveUrl: 'string',
-      description: 'string',
-      protectionType: 'number',
-      riskLevel: 'number',
-      ruleId: 'number',
-      ruleName: 'string',
-      updateTime: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
+import * as $_model from './models/model';
+export * from './models/model';
 
 export default class Client extends OpenApi {
 
-  constructor(config: $OpenApi.Config) {
+  constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "waf-openapi";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this._endpointMap = {
       'cn-qingdao': "wafopenapi.cn-hangzhou.aliyuncs.com",
@@ -3615,57 +48,62 @@ export default class Client extends OpenApi {
 
 
   getEndpoint(productId: string, regionId: string, endpointRule: string, network: string, suffix: string, endpointMap: {[key: string ]: string}, endpoint: string): string {
-    if (!Util.empty(endpoint)) {
+    if (!$dara.isNull(endpoint)) {
       return endpoint;
     }
 
-    if (!Util.isUnset(endpointMap) && !Util.empty(endpointMap[regionId])) {
+    if (!$dara.isNull(endpointMap) && !$dara.isNull(endpointMap[regionId])) {
       return endpointMap[regionId];
     }
 
-    return EndpointUtil.getEndpointRules(productId, regionId, endpointRule, network, suffix);
+    return OpenApiUtil.getEndpointRules(productId, regionId, endpointRule, network, suffix);
   }
 
   /**
-   * @param request CreateCertificateRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return CreateCertificateResponse
+   * Uploads the certificate and private key for an added domain name.
+   * 
+   * @remarks
+   * Updates the uploaded certificate and private key for a specified domain name.
+   * 
+   * @param request - CreateCertificateRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateCertificateResponse
    */
-  async createCertificateWithOptions(request: CreateCertificateRequest, runtime: $Util.RuntimeOptions): Promise<CreateCertificateResponse> {
-    Util.validateModel(request);
+  async createCertificateWithOptions(request: $_model.CreateCertificateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateCertificateResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.certificate)) {
+    if (!$dara.isNull(request.certificate)) {
       query["Certificate"] = request.certificate;
     }
 
-    if (!Util.isUnset(request.certificateName)) {
+    if (!$dara.isNull(request.certificateName)) {
       query["CertificateName"] = request.certificateName;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.privateKey)) {
+    if (!$dara.isNull(request.privateKey)) {
       query["PrivateKey"] = request.privateKey;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "CreateCertificate",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -3676,50 +114,60 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<CreateCertificateResponse>(await this.callApi(params, req, runtime), new CreateCertificateResponse({}));
+    return $dara.cast<$_model.CreateCertificateResponse>(await this.callApi(params, req, runtime), new $_model.CreateCertificateResponse({}));
   }
 
   /**
-   * @param request CreateCertificateRequest
-   * @return CreateCertificateResponse
+   * Uploads the certificate and private key for an added domain name.
+   * 
+   * @remarks
+   * Updates the uploaded certificate and private key for a specified domain name.
+   * 
+   * @param request - CreateCertificateRequest
+   * @returns CreateCertificateResponse
    */
-  async createCertificate(request: CreateCertificateRequest): Promise<CreateCertificateResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async createCertificate(request: $_model.CreateCertificateRequest): Promise<$_model.CreateCertificateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.createCertificateWithOptions(request, runtime);
   }
 
   /**
-   * @param request CreateCertificateByCertificateIdRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return CreateCertificateByCertificateIdResponse
+   * Creates a certificate for a specified domain name based on the certificate ID.
+   * 
+   * @remarks
+   * This operation adds an SSL certificate to a specified domain name by using the certificate ID. Before you call this operation, you can call [DescribeCertificates](https://help.aliyun.com/document_detail/160783.html) to query the IDs of all SSL certificates associated with the domain name. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Plan your API calls accordingly.
+   * 
+   * @param request - CreateCertificateByCertificateIdRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateCertificateByCertificateIdResponse
    */
-  async createCertificateByCertificateIdWithOptions(request: CreateCertificateByCertificateIdRequest, runtime: $Util.RuntimeOptions): Promise<CreateCertificateByCertificateIdResponse> {
-    Util.validateModel(request);
+  async createCertificateByCertificateIdWithOptions(request: $_model.CreateCertificateByCertificateIdRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateCertificateByCertificateIdResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.certificateId)) {
+    if (!$dara.isNull(request.certificateId)) {
       query["CertificateId"] = request.certificateId;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "CreateCertificateByCertificateId",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -3730,142 +178,149 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<CreateCertificateByCertificateIdResponse>(await this.callApi(params, req, runtime), new CreateCertificateByCertificateIdResponse({}));
+    return $dara.cast<$_model.CreateCertificateByCertificateIdResponse>(await this.callApi(params, req, runtime), new $_model.CreateCertificateByCertificateIdResponse({}));
   }
 
   /**
-   * @param request CreateCertificateByCertificateIdRequest
-   * @return CreateCertificateByCertificateIdResponse
+   * Creates a certificate for a specified domain name based on the certificate ID.
+   * 
+   * @remarks
+   * This operation adds an SSL certificate to a specified domain name by using the certificate ID. Before you call this operation, you can call [DescribeCertificates](https://help.aliyun.com/document_detail/160783.html) to query the IDs of all SSL certificates associated with the domain name. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Plan your API calls accordingly.
+   * 
+   * @param request - CreateCertificateByCertificateIdRequest
+   * @returns CreateCertificateByCertificateIdResponse
    */
-  async createCertificateByCertificateId(request: CreateCertificateByCertificateIdRequest): Promise<CreateCertificateByCertificateIdResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async createCertificateByCertificateId(request: $_model.CreateCertificateByCertificateIdRequest): Promise<$_model.CreateCertificateByCertificateIdResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.createCertificateByCertificateIdWithOptions(request, runtime);
   }
 
   /**
-   * @param request CreateDomainRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return CreateDomainResponse
+   * Adds a domain name to a WAF instance for protection.
+   * 
+   * @param request - CreateDomainRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateDomainResponse
    */
-  async createDomainWithOptions(request: CreateDomainRequest, runtime: $Util.RuntimeOptions): Promise<CreateDomainResponse> {
-    Util.validateModel(request);
+  async createDomainWithOptions(request: $_model.CreateDomainRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDomainResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.accessHeaderMode)) {
+    if (!$dara.isNull(request.accessHeaderMode)) {
       query["AccessHeaderMode"] = request.accessHeaderMode;
     }
 
-    if (!Util.isUnset(request.accessHeaders)) {
+    if (!$dara.isNull(request.accessHeaders)) {
       query["AccessHeaders"] = request.accessHeaders;
     }
 
-    if (!Util.isUnset(request.accessType)) {
+    if (!$dara.isNull(request.accessType)) {
       query["AccessType"] = request.accessType;
     }
 
-    if (!Util.isUnset(request.cloudNativeInstances)) {
+    if (!$dara.isNull(request.cloudNativeInstances)) {
       query["CloudNativeInstances"] = request.cloudNativeInstances;
     }
 
-    if (!Util.isUnset(request.clusterType)) {
+    if (!$dara.isNull(request.clusterType)) {
       query["ClusterType"] = request.clusterType;
     }
 
-    if (!Util.isUnset(request.connectionTime)) {
+    if (!$dara.isNull(request.connectionTime)) {
       query["ConnectionTime"] = request.connectionTime;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.http2Port)) {
+    if (!$dara.isNull(request.http2Port)) {
       query["Http2Port"] = request.http2Port;
     }
 
-    if (!Util.isUnset(request.httpPort)) {
+    if (!$dara.isNull(request.httpPort)) {
       query["HttpPort"] = request.httpPort;
     }
 
-    if (!Util.isUnset(request.httpToUserIp)) {
+    if (!$dara.isNull(request.httpToUserIp)) {
       query["HttpToUserIp"] = request.httpToUserIp;
     }
 
-    if (!Util.isUnset(request.httpsPort)) {
+    if (!$dara.isNull(request.httpsPort)) {
       query["HttpsPort"] = request.httpsPort;
     }
 
-    if (!Util.isUnset(request.httpsRedirect)) {
+    if (!$dara.isNull(request.httpsRedirect)) {
       query["HttpsRedirect"] = request.httpsRedirect;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.ipFollowStatus)) {
+    if (!$dara.isNull(request.ipFollowStatus)) {
       query["IpFollowStatus"] = request.ipFollowStatus;
     }
 
-    if (!Util.isUnset(request.isAccessProduct)) {
+    if (!$dara.isNull(request.isAccessProduct)) {
       query["IsAccessProduct"] = request.isAccessProduct;
     }
 
-    if (!Util.isUnset(request.keepalive)) {
+    if (!$dara.isNull(request.keepalive)) {
       query["Keepalive"] = request.keepalive;
     }
 
-    if (!Util.isUnset(request.keepaliveRequests)) {
+    if (!$dara.isNull(request.keepaliveRequests)) {
       query["KeepaliveRequests"] = request.keepaliveRequests;
     }
 
-    if (!Util.isUnset(request.keepaliveTimeout)) {
+    if (!$dara.isNull(request.keepaliveTimeout)) {
       query["KeepaliveTimeout"] = request.keepaliveTimeout;
     }
 
-    if (!Util.isUnset(request.loadBalancing)) {
+    if (!$dara.isNull(request.loadBalancing)) {
       query["LoadBalancing"] = request.loadBalancing;
     }
 
-    if (!Util.isUnset(request.logHeaders)) {
+    if (!$dara.isNull(request.logHeaders)) {
       query["LogHeaders"] = request.logHeaders;
     }
 
-    if (!Util.isUnset(request.readTime)) {
+    if (!$dara.isNull(request.readTime)) {
       query["ReadTime"] = request.readTime;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    if (!Util.isUnset(request.retry)) {
+    if (!$dara.isNull(request.retry)) {
       query["Retry"] = request.retry;
     }
 
-    if (!Util.isUnset(request.sniHost)) {
+    if (!$dara.isNull(request.sniHost)) {
       query["SniHost"] = request.sniHost;
     }
 
-    if (!Util.isUnset(request.sniStatus)) {
+    if (!$dara.isNull(request.sniStatus)) {
       query["SniStatus"] = request.sniStatus;
     }
 
-    if (!Util.isUnset(request.sourceIps)) {
+    if (!$dara.isNull(request.sourceIps)) {
       query["SourceIps"] = request.sourceIps;
     }
 
-    if (!Util.isUnset(request.writeTime)) {
+    if (!$dara.isNull(request.writeTime)) {
       query["WriteTime"] = request.writeTime;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "CreateDomain",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -3876,54 +331,62 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<CreateDomainResponse>(await this.callApi(params, req, runtime), new CreateDomainResponse({}));
+    return $dara.cast<$_model.CreateDomainResponse>(await this.callApi(params, req, runtime), new $_model.CreateDomainResponse({}));
   }
 
   /**
-   * @param request CreateDomainRequest
-   * @return CreateDomainResponse
+   * Adds a domain name to a WAF instance for protection.
+   * 
+   * @param request - CreateDomainRequest
+   * @returns CreateDomainResponse
    */
-  async createDomain(request: CreateDomainRequest): Promise<CreateDomainResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async createDomain(request: $_model.CreateDomainRequest): Promise<$_model.CreateDomainResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.createDomainWithOptions(request, runtime);
   }
 
   /**
-   * @param request CreateProtectionModuleRuleRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return CreateProtectionModuleRuleResponse
+   * Creates a configuration rule in a specified Web Application Firewall (WAF) protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.
+   * 
+   * @remarks
+   * This operation creates a rule configuration in a specified WAF protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting. You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+   * Note: To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
+   * 
+   * @param request - CreateProtectionModuleRuleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateProtectionModuleRuleResponse
    */
-  async createProtectionModuleRuleWithOptions(request: CreateProtectionModuleRuleRequest, runtime: $Util.RuntimeOptions): Promise<CreateProtectionModuleRuleResponse> {
-    Util.validateModel(request);
+  async createProtectionModuleRuleWithOptions(request: $_model.CreateProtectionModuleRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateProtectionModuleRuleResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.defenseType)) {
+    if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    if (!Util.isUnset(request.rule)) {
+    if (!$dara.isNull(request.rule)) {
       query["Rule"] = request.rule;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "CreateProtectionModuleRule",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -3934,46 +397,54 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<CreateProtectionModuleRuleResponse>(await this.callApi(params, req, runtime), new CreateProtectionModuleRuleResponse({}));
+    return $dara.cast<$_model.CreateProtectionModuleRuleResponse>(await this.callApi(params, req, runtime), new $_model.CreateProtectionModuleRuleResponse({}));
   }
 
   /**
-   * @param request CreateProtectionModuleRuleRequest
-   * @return CreateProtectionModuleRuleResponse
+   * Creates a configuration rule in a specified Web Application Firewall (WAF) protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.
+   * 
+   * @remarks
+   * This operation creates a rule configuration in a specified WAF protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting. You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+   * Note: To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
+   * 
+   * @param request - CreateProtectionModuleRuleRequest
+   * @returns CreateProtectionModuleRuleResponse
    */
-  async createProtectionModuleRule(request: CreateProtectionModuleRuleRequest): Promise<CreateProtectionModuleRuleResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async createProtectionModuleRule(request: $_model.CreateProtectionModuleRuleRequest): Promise<$_model.CreateProtectionModuleRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.createProtectionModuleRuleWithOptions(request, runtime);
   }
 
   /**
-   * @param request DeleteDomainRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DeleteDomainResponse
+   * Deletes the configuration of a specified domain name.
+   * 
+   * @param request - DeleteDomainRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteDomainResponse
    */
-  async deleteDomainWithOptions(request: DeleteDomainRequest, runtime: $Util.RuntimeOptions): Promise<DeleteDomainResponse> {
-    Util.validateModel(request);
+  async deleteDomainWithOptions(request: $_model.DeleteDomainRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteDomainResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DeleteDomain",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -3984,42 +455,49 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DeleteDomainResponse>(await this.callApi(params, req, runtime), new DeleteDomainResponse({}));
+    return $dara.cast<$_model.DeleteDomainResponse>(await this.callApi(params, req, runtime), new $_model.DeleteDomainResponse({}));
   }
 
   /**
-   * @param request DeleteDomainRequest
-   * @return DeleteDomainResponse
+   * Deletes the configuration of a specified domain name.
+   * 
+   * @param request - DeleteDomainRequest
+   * @returns DeleteDomainResponse
    */
-  async deleteDomain(request: DeleteDomainRequest): Promise<DeleteDomainResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async deleteDomain(request: $_model.DeleteDomainRequest): Promise<$_model.DeleteDomainResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteDomainWithOptions(request, runtime);
   }
 
   /**
-   * @param request DeleteInstanceRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DeleteInstanceResponse
+   * Releases a pay-as-you-go Web Application Firewall (WAF) instance or an expired subscription instance.
+   * 
+   * @remarks
+   * After an instance is released, all data related to the instance is permanently lost and unrecoverable. Proceed with caution.
+   * 
+   * @param request - DeleteInstanceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteInstanceResponse
    */
-  async deleteInstanceWithOptions(request: DeleteInstanceRequest, runtime: $Util.RuntimeOptions): Promise<DeleteInstanceResponse> {
-    Util.validateModel(request);
+  async deleteInstanceWithOptions(request: $_model.DeleteInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteInstanceResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DeleteInstance",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4030,54 +508,64 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DeleteInstanceResponse>(await this.callApi(params, req, runtime), new DeleteInstanceResponse({}));
+    return $dara.cast<$_model.DeleteInstanceResponse>(await this.callApi(params, req, runtime), new $_model.DeleteInstanceResponse({}));
   }
 
   /**
-   * @param request DeleteInstanceRequest
-   * @return DeleteInstanceResponse
+   * Releases a pay-as-you-go Web Application Firewall (WAF) instance or an expired subscription instance.
+   * 
+   * @remarks
+   * After an instance is released, all data related to the instance is permanently lost and unrecoverable. Proceed with caution.
+   * 
+   * @param request - DeleteInstanceRequest
+   * @returns DeleteInstanceResponse
    */
-  async deleteInstance(request: DeleteInstanceRequest): Promise<DeleteInstanceResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async deleteInstance(request: $_model.DeleteInstanceRequest): Promise<$_model.DeleteInstanceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteInstanceWithOptions(request, runtime);
   }
 
   /**
-   * @param request DeleteProtectionModuleRuleRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DeleteProtectionModuleRuleResponse
+   * Deletes a rule configured in a specified protection module.
+   * 
+   * @remarks
+   * This operation deletes a rule configured in a specified protection module. To ensure system stability, the queries per second (QPS) limit per user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.
+   * 
+   * @param request - DeleteProtectionModuleRuleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteProtectionModuleRuleResponse
    */
-  async deleteProtectionModuleRuleWithOptions(request: DeleteProtectionModuleRuleRequest, runtime: $Util.RuntimeOptions): Promise<DeleteProtectionModuleRuleResponse> {
-    Util.validateModel(request);
+  async deleteProtectionModuleRuleWithOptions(request: $_model.DeleteProtectionModuleRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteProtectionModuleRuleResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.defenseType)) {
+    if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    if (!Util.isUnset(request.ruleId)) {
+    if (!$dara.isNull(request.ruleId)) {
       query["RuleId"] = request.ruleId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DeleteProtectionModuleRule",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4088,54 +576,61 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DeleteProtectionModuleRuleResponse>(await this.callApi(params, req, runtime), new DeleteProtectionModuleRuleResponse({}));
+    return $dara.cast<$_model.DeleteProtectionModuleRuleResponse>(await this.callApi(params, req, runtime), new $_model.DeleteProtectionModuleRuleResponse({}));
   }
 
   /**
-   * @param request DeleteProtectionModuleRuleRequest
-   * @return DeleteProtectionModuleRuleResponse
+   * Deletes a rule configured in a specified protection module.
+   * 
+   * @remarks
+   * This operation deletes a rule configured in a specified protection module. To ensure system stability, the queries per second (QPS) limit per user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.
+   * 
+   * @param request - DeleteProtectionModuleRuleRequest
+   * @returns DeleteProtectionModuleRuleResponse
    */
-  async deleteProtectionModuleRule(request: DeleteProtectionModuleRuleRequest): Promise<DeleteProtectionModuleRuleResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async deleteProtectionModuleRule(request: $_model.DeleteProtectionModuleRuleRequest): Promise<$_model.DeleteProtectionModuleRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteProtectionModuleRuleWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeCertMatchStatusRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeCertMatchStatusResponse
+   * Checks whether the uploaded certificate and private key match for the configuration of a specified domain name.
+   * 
+   * @param request - DescribeCertMatchStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeCertMatchStatusResponse
    */
-  async describeCertMatchStatusWithOptions(request: DescribeCertMatchStatusRequest, runtime: $Util.RuntimeOptions): Promise<DescribeCertMatchStatusResponse> {
-    Util.validateModel(request);
+  async describeCertMatchStatusWithOptions(request: $_model.DescribeCertMatchStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCertMatchStatusResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.certificate)) {
+    if (!$dara.isNull(request.certificate)) {
       query["Certificate"] = request.certificate;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.privateKey)) {
+    if (!$dara.isNull(request.privateKey)) {
       query["PrivateKey"] = request.privateKey;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeCertMatchStatus",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4146,46 +641,53 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeCertMatchStatusResponse>(await this.callApi(params, req, runtime), new DescribeCertMatchStatusResponse({}));
+    return $dara.cast<$_model.DescribeCertMatchStatusResponse>(await this.callApi(params, req, runtime), new $_model.DescribeCertMatchStatusResponse({}));
   }
 
   /**
-   * @param request DescribeCertMatchStatusRequest
-   * @return DescribeCertMatchStatusResponse
+   * Checks whether the uploaded certificate and private key match for the configuration of a specified domain name.
+   * 
+   * @param request - DescribeCertMatchStatusRequest
+   * @returns DescribeCertMatchStatusResponse
    */
-  async describeCertMatchStatus(request: DescribeCertMatchStatusRequest): Promise<DescribeCertMatchStatusResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeCertMatchStatus(request: $_model.DescribeCertMatchStatusRequest): Promise<$_model.DescribeCertMatchStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeCertMatchStatusWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeCertificatesRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeCertificatesResponse
+   * Retrieves the available existing certificates for a specified domain name, which are certificates already managed in SSL Certificates Service.
+   * 
+   * @remarks
+   * This operation queries the SSL certificates associated with a domain name. These certificates are purchased through Alibaba Cloud SSL Certificates Service or uploaded to the service for hosting. The query returns information such as the certificate ID, name, associated domain names, and Subject Alternative Name (SAN) extension attributes. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+   * 
+   * @param request - DescribeCertificatesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeCertificatesResponse
    */
-  async describeCertificatesWithOptions(request: DescribeCertificatesRequest, runtime: $Util.RuntimeOptions): Promise<DescribeCertificatesResponse> {
-    Util.validateModel(request);
+  async describeCertificatesWithOptions(request: $_model.DescribeCertificatesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCertificatesResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeCertificates",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4196,46 +698,53 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeCertificatesResponse>(await this.callApi(params, req, runtime), new DescribeCertificatesResponse({}));
+    return $dara.cast<$_model.DescribeCertificatesResponse>(await this.callApi(params, req, runtime), new $_model.DescribeCertificatesResponse({}));
   }
 
   /**
-   * @param request DescribeCertificatesRequest
-   * @return DescribeCertificatesResponse
+   * Retrieves the available existing certificates for a specified domain name, which are certificates already managed in SSL Certificates Service.
+   * 
+   * @remarks
+   * This operation queries the SSL certificates associated with a domain name. These certificates are purchased through Alibaba Cloud SSL Certificates Service or uploaded to the service for hosting. The query returns information such as the certificate ID, name, associated domain names, and Subject Alternative Name (SAN) extension attributes. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+   * 
+   * @param request - DescribeCertificatesRequest
+   * @returns DescribeCertificatesResponse
    */
-  async describeCertificates(request: DescribeCertificatesRequest): Promise<DescribeCertificatesResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeCertificates(request: $_model.DescribeCertificatesRequest): Promise<$_model.DescribeCertificatesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeCertificatesWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeDomainRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeDomainResponse
+   * Queries the configuration information of a domain name added to WAF.
+   * 
+   * @param request - DescribeDomainRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeDomainResponse
    */
-  async describeDomainWithOptions(request: DescribeDomainRequest, runtime: $Util.RuntimeOptions): Promise<DescribeDomainResponse> {
-    Util.validateModel(request);
+  async describeDomainWithOptions(request: $_model.DescribeDomainRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDomainResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeDomain",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4246,46 +755,53 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeDomainResponse>(await this.callApi(params, req, runtime), new DescribeDomainResponse({}));
+    return $dara.cast<$_model.DescribeDomainResponse>(await this.callApi(params, req, runtime), new $_model.DescribeDomainResponse({}));
   }
 
   /**
-   * @param request DescribeDomainRequest
-   * @return DescribeDomainResponse
+   * Queries the configuration information of a domain name added to WAF.
+   * 
+   * @param request - DescribeDomainRequest
+   * @returns DescribeDomainResponse
    */
-  async describeDomain(request: DescribeDomainRequest): Promise<DescribeDomainResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeDomain(request: $_model.DescribeDomainRequest): Promise<$_model.DescribeDomainResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeDomainWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeDomainAdvanceConfigsRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeDomainAdvanceConfigsResponse
+   * Queries the detailed configurations of domain names added to WAF for protection.
+   * 
+   * @remarks
+   * This operation queries the detailed configurations of domain names added to WAF for protection, such as the CNAME address, origin server addresses, and HTTP and HTTPS port lists. To ensure system stability, the queries per second (QPS) limit per user is 50. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
+   * 
+   * @param request - DescribeDomainAdvanceConfigsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeDomainAdvanceConfigsResponse
    */
-  async describeDomainAdvanceConfigsWithOptions(request: DescribeDomainAdvanceConfigsRequest, runtime: $Util.RuntimeOptions): Promise<DescribeDomainAdvanceConfigsResponse> {
-    Util.validateModel(request);
+  async describeDomainAdvanceConfigsWithOptions(request: $_model.DescribeDomainAdvanceConfigsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDomainAdvanceConfigsResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.domainList)) {
+    if (!$dara.isNull(request.domainList)) {
       query["DomainList"] = request.domainList;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeDomainAdvanceConfigs",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4296,62 +812,72 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeDomainAdvanceConfigsResponse>(await this.callApi(params, req, runtime), new DescribeDomainAdvanceConfigsResponse({}));
+    return $dara.cast<$_model.DescribeDomainAdvanceConfigsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeDomainAdvanceConfigsResponse({}));
   }
 
   /**
-   * @param request DescribeDomainAdvanceConfigsRequest
-   * @return DescribeDomainAdvanceConfigsResponse
+   * Queries the detailed configurations of domain names added to WAF for protection.
+   * 
+   * @remarks
+   * This operation queries the detailed configurations of domain names added to WAF for protection, such as the CNAME address, origin server addresses, and HTTP and HTTPS port lists. To ensure system stability, the queries per second (QPS) limit per user is 50. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
+   * 
+   * @param request - DescribeDomainAdvanceConfigsRequest
+   * @returns DescribeDomainAdvanceConfigsResponse
    */
-  async describeDomainAdvanceConfigs(request: DescribeDomainAdvanceConfigsRequest): Promise<DescribeDomainAdvanceConfigsResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeDomainAdvanceConfigs(request: $_model.DescribeDomainAdvanceConfigsRequest): Promise<$_model.DescribeDomainAdvanceConfigsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeDomainAdvanceConfigsWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeDomainBasicConfigsRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeDomainBasicConfigsResponse
+   * Queries the basic configurations of website domains that are added to WAF for protection.
+   * 
+   * @remarks
+   * This operation performs a paging query on the basic configurations (hereinafter referred to as domain configurations) of website domains that are added to WAF for protection. The configurations include the status of domain configurations and the status and mode of default protection modules, such as the rule protection engine, HTTP flood protection, and custom mitigation policy. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If you call the API beyond the limit, the requests will be throttled, which may affect your business. Call this operation at a reasonable frequency.
+   * 
+   * @param request - DescribeDomainBasicConfigsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeDomainBasicConfigsResponse
    */
-  async describeDomainBasicConfigsWithOptions(request: DescribeDomainBasicConfigsRequest, runtime: $Util.RuntimeOptions): Promise<DescribeDomainBasicConfigsResponse> {
-    Util.validateModel(request);
+  async describeDomainBasicConfigsWithOptions(request: $_model.DescribeDomainBasicConfigsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDomainBasicConfigsResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.accessType)) {
+    if (!$dara.isNull(request.accessType)) {
       query["AccessType"] = request.accessType;
     }
 
-    if (!Util.isUnset(request.cloudNativeProductId)) {
+    if (!$dara.isNull(request.cloudNativeProductId)) {
       query["CloudNativeProductId"] = request.cloudNativeProductId;
     }
 
-    if (!Util.isUnset(request.domainKey)) {
+    if (!$dara.isNull(request.domainKey)) {
       query["DomainKey"] = request.domainKey;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.pageNumber)) {
+    if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeDomainBasicConfigs",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4362,62 +888,72 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeDomainBasicConfigsResponse>(await this.callApi(params, req, runtime), new DescribeDomainBasicConfigsResponse({}));
+    return $dara.cast<$_model.DescribeDomainBasicConfigsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeDomainBasicConfigsResponse({}));
   }
 
   /**
-   * @param request DescribeDomainBasicConfigsRequest
-   * @return DescribeDomainBasicConfigsResponse
+   * Queries the basic configurations of website domains that are added to WAF for protection.
+   * 
+   * @remarks
+   * This operation performs a paging query on the basic configurations (hereinafter referred to as domain configurations) of website domains that are added to WAF for protection. The configurations include the status of domain configurations and the status and mode of default protection modules, such as the rule protection engine, HTTP flood protection, and custom mitigation policy. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If you call the API beyond the limit, the requests will be throttled, which may affect your business. Call this operation at a reasonable frequency.
+   * 
+   * @param request - DescribeDomainBasicConfigsRequest
+   * @returns DescribeDomainBasicConfigsResponse
    */
-  async describeDomainBasicConfigs(request: DescribeDomainBasicConfigsRequest): Promise<DescribeDomainBasicConfigsResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeDomainBasicConfigs(request: $_model.DescribeDomainBasicConfigsRequest): Promise<$_model.DescribeDomainBasicConfigsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeDomainBasicConfigsWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeDomainListRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeDomainListResponse
+   * Invokes DescribeDomainList to perform a paged query for the list of domain names added to WAF protection with paging support.
+   * 
+   * @remarks
+   * This operation can also be used to query all domain names added to WAF protection, but it does not support paged query (that is, it can only return all domain names at once without paging). For scenarios with a large number of domain names, invoke this operation to perform a paged query (which displays results by paging and supports conditional query).
+   * 
+   * @param request - DescribeDomainListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeDomainListResponse
    */
-  async describeDomainListWithOptions(request: DescribeDomainListRequest, runtime: $Util.RuntimeOptions): Promise<DescribeDomainListResponse> {
-    Util.validateModel(request);
+  async describeDomainListWithOptions(request: $_model.DescribeDomainListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDomainListResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.domainName)) {
+    if (!$dara.isNull(request.domainName)) {
       query["DomainName"] = request.domainName;
     }
 
-    if (!Util.isUnset(request.domainNames)) {
+    if (!$dara.isNull(request.domainNames)) {
       query["DomainNames"] = request.domainNames;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.isSub)) {
+    if (!$dara.isNull(request.isSub)) {
       query["IsSub"] = request.isSub;
     }
 
-    if (!Util.isUnset(request.pageNumber)) {
+    if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeDomainList",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4428,42 +964,49 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeDomainListResponse>(await this.callApi(params, req, runtime), new DescribeDomainListResponse({}));
+    return $dara.cast<$_model.DescribeDomainListResponse>(await this.callApi(params, req, runtime), new $_model.DescribeDomainListResponse({}));
   }
 
   /**
-   * @param request DescribeDomainListRequest
-   * @return DescribeDomainListResponse
+   * Invokes DescribeDomainList to perform a paged query for the list of domain names added to WAF protection with paging support.
+   * 
+   * @remarks
+   * This operation can also be used to query all domain names added to WAF protection, but it does not support paged query (that is, it can only return all domain names at once without paging). For scenarios with a large number of domain names, invoke this operation to perform a paged query (which displays results by paging and supports conditional query).
+   * 
+   * @param request - DescribeDomainListRequest
+   * @returns DescribeDomainListResponse
    */
-  async describeDomainList(request: DescribeDomainListRequest): Promise<DescribeDomainListResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeDomainList(request: $_model.DescribeDomainListRequest): Promise<$_model.DescribeDomainListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeDomainListWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeDomainNamesRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeDomainNamesResponse
+   * Queries the list of domain names added to a specified WAF instance.
+   * 
+   * @param request - DescribeDomainNamesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeDomainNamesResponse
    */
-  async describeDomainNamesWithOptions(request: DescribeDomainNamesRequest, runtime: $Util.RuntimeOptions): Promise<DescribeDomainNamesResponse> {
-    Util.validateModel(request);
+  async describeDomainNamesWithOptions(request: $_model.DescribeDomainNamesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDomainNamesResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeDomainNames",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4474,46 +1017,54 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeDomainNamesResponse>(await this.callApi(params, req, runtime), new DescribeDomainNamesResponse({}));
+    return $dara.cast<$_model.DescribeDomainNamesResponse>(await this.callApi(params, req, runtime), new $_model.DescribeDomainNamesResponse({}));
   }
 
   /**
-   * @param request DescribeDomainNamesRequest
-   * @return DescribeDomainNamesResponse
+   * Queries the list of domain names added to a specified WAF instance.
+   * 
+   * @param request - DescribeDomainNamesRequest
+   * @returns DescribeDomainNamesResponse
    */
-  async describeDomainNames(request: DescribeDomainNamesRequest): Promise<DescribeDomainNamesResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeDomainNames(request: $_model.DescribeDomainNamesRequest): Promise<$_model.DescribeDomainNamesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeDomainNamesWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeDomainRuleGroupRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeDomainRuleGroupResponse
+   * Queries the ID of the protection rule group bound to a domain name and the status of the intelligent rule hosting feature.
+   * 
+   * @remarks
+   * Queries the ID of the protection rule group bound to a specified domain name and the status of the intelligent rule hosting feature in the rule protection engine.
+   * Note that to ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
+   * 
+   * @param request - DescribeDomainRuleGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeDomainRuleGroupResponse
    */
-  async describeDomainRuleGroupWithOptions(request: DescribeDomainRuleGroupRequest, runtime: $Util.RuntimeOptions): Promise<DescribeDomainRuleGroupResponse> {
-    Util.validateModel(request);
+  async describeDomainRuleGroupWithOptions(request: $_model.DescribeDomainRuleGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDomainRuleGroupResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeDomainRuleGroup",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4524,45 +1075,53 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeDomainRuleGroupResponse>(await this.callApi(params, req, runtime), new DescribeDomainRuleGroupResponse({}));
+    return $dara.cast<$_model.DescribeDomainRuleGroupResponse>(await this.callApi(params, req, runtime), new $_model.DescribeDomainRuleGroupResponse({}));
   }
 
   /**
-   * @param request DescribeDomainRuleGroupRequest
-   * @return DescribeDomainRuleGroupResponse
+   * Queries the ID of the protection rule group bound to a domain name and the status of the intelligent rule hosting feature.
+   * 
+   * @remarks
+   * Queries the ID of the protection rule group bound to a specified domain name and the status of the intelligent rule hosting feature in the rule protection engine.
+   * Note that to ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
+   * 
+   * @param request - DescribeDomainRuleGroupRequest
+   * @returns DescribeDomainRuleGroupResponse
    */
-  async describeDomainRuleGroup(request: DescribeDomainRuleGroupRequest): Promise<DescribeDomainRuleGroupResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeDomainRuleGroup(request: $_model.DescribeDomainRuleGroupRequest): Promise<$_model.DescribeDomainRuleGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeDomainRuleGroupWithOptions(request, runtime);
   }
 
   /**
-   * @description ## Usage notes
-   * You can call the DescribeInstanceInfo operation to query the information about the WAF instance within your Alibaba Cloud account. The information includes the ID, version, status, and expiration time of the instance.
-   *
-   * @param request DescribeInstanceInfoRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeInstanceInfoResponse
+   * Queries the details of the WAF instance within the current Alibaba Cloud account.
+   * 
+   * @remarks
+   * This operation queries the details of the WAF instance within the current Alibaba Cloud account, such as the instance ID, edition, status, and expiration time. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+   * 
+   * @param request - DescribeInstanceInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeInstanceInfoResponse
    */
-  async describeInstanceInfoWithOptions(request: DescribeInstanceInfoRequest, runtime: $Util.RuntimeOptions): Promise<DescribeInstanceInfoResponse> {
-    Util.validateModel(request);
+  async describeInstanceInfoWithOptions(request: $_model.DescribeInstanceInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeInstanceInfoResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeInstanceInfo",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4573,45 +1132,49 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeInstanceInfoResponse>(await this.callApi(params, req, runtime), new DescribeInstanceInfoResponse({}));
+    return $dara.cast<$_model.DescribeInstanceInfoResponse>(await this.callApi(params, req, runtime), new $_model.DescribeInstanceInfoResponse({}));
   }
 
   /**
-   * @description ## Usage notes
-   * You can call the DescribeInstanceInfo operation to query the information about the WAF instance within your Alibaba Cloud account. The information includes the ID, version, status, and expiration time of the instance.
-   *
-   * @param request DescribeInstanceInfoRequest
-   * @return DescribeInstanceInfoResponse
+   * Queries the details of the WAF instance within the current Alibaba Cloud account.
+   * 
+   * @remarks
+   * This operation queries the details of the WAF instance within the current Alibaba Cloud account, such as the instance ID, edition, status, and expiration time. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+   * 
+   * @param request - DescribeInstanceInfoRequest
+   * @returns DescribeInstanceInfoResponse
    */
-  async describeInstanceInfo(request: DescribeInstanceInfoRequest): Promise<DescribeInstanceInfoResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeInstanceInfo(request: $_model.DescribeInstanceInfoRequest): Promise<$_model.DescribeInstanceInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeInstanceInfoWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeInstanceSpecInfoRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeInstanceSpecInfoResponse
+   * Queries the specification information of a WAF instance.
+   * 
+   * @param request - DescribeInstanceSpecInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeInstanceSpecInfoResponse
    */
-  async describeInstanceSpecInfoWithOptions(request: DescribeInstanceSpecInfoRequest, runtime: $Util.RuntimeOptions): Promise<DescribeInstanceSpecInfoResponse> {
-    Util.validateModel(request);
+  async describeInstanceSpecInfoWithOptions(request: $_model.DescribeInstanceSpecInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeInstanceSpecInfoResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeInstanceSpecInfo",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4622,58 +1185,62 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeInstanceSpecInfoResponse>(await this.callApi(params, req, runtime), new DescribeInstanceSpecInfoResponse({}));
+    return $dara.cast<$_model.DescribeInstanceSpecInfoResponse>(await this.callApi(params, req, runtime), new $_model.DescribeInstanceSpecInfoResponse({}));
   }
 
   /**
-   * @param request DescribeInstanceSpecInfoRequest
-   * @return DescribeInstanceSpecInfoResponse
+   * Queries the specification information of a WAF instance.
+   * 
+   * @param request - DescribeInstanceSpecInfoRequest
+   * @returns DescribeInstanceSpecInfoResponse
    */
-  async describeInstanceSpecInfo(request: DescribeInstanceSpecInfoRequest): Promise<DescribeInstanceSpecInfoResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeInstanceSpecInfo(request: $_model.DescribeInstanceSpecInfoRequest): Promise<$_model.DescribeInstanceSpecInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeInstanceSpecInfoWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeLogServiceStatusRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeLogServiceStatusResponse
+   * Queries the log collection status of domain names that are added to WAF for protection.
+   * 
+   * @param request - DescribeLogServiceStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeLogServiceStatusResponse
    */
-  async describeLogServiceStatusWithOptions(request: DescribeLogServiceStatusRequest, runtime: $Util.RuntimeOptions): Promise<DescribeLogServiceStatusResponse> {
-    Util.validateModel(request);
+  async describeLogServiceStatusWithOptions(request: $_model.DescribeLogServiceStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeLogServiceStatusResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.domainNames)) {
+    if (!$dara.isNull(request.domainNames)) {
       query["DomainNames"] = request.domainNames;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.pageNumber)) {
+    if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.region)) {
+    if (!$dara.isNull(request.region)) {
       query["Region"] = request.region;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeLogServiceStatus",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4684,50 +1251,57 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeLogServiceStatusResponse>(await this.callApi(params, req, runtime), new DescribeLogServiceStatusResponse({}));
+    return $dara.cast<$_model.DescribeLogServiceStatusResponse>(await this.callApi(params, req, runtime), new $_model.DescribeLogServiceStatusResponse({}));
   }
 
   /**
-   * @param request DescribeLogServiceStatusRequest
-   * @return DescribeLogServiceStatusResponse
+   * Queries the log collection status of domain names that are added to WAF for protection.
+   * 
+   * @param request - DescribeLogServiceStatusRequest
+   * @returns DescribeLogServiceStatusResponse
    */
-  async describeLogServiceStatus(request: DescribeLogServiceStatusRequest): Promise<DescribeLogServiceStatusResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeLogServiceStatus(request: $_model.DescribeLogServiceStatusRequest): Promise<$_model.DescribeLogServiceStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeLogServiceStatusWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeProtectionModuleCodeConfigRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeProtectionModuleCodeConfigResponse
+   * Queries the region codes supported by the region-level IP blacklist of WAF.
+   * 
+   * @remarks
+   * Queries the region codes supported by the region-level IP blacklist of Web Application Firewall (WAF). To ensure system stability, the queries per second (QPS) limit per user is 100. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.
+   * 
+   * @param request - DescribeProtectionModuleCodeConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeProtectionModuleCodeConfigResponse
    */
-  async describeProtectionModuleCodeConfigWithOptions(request: DescribeProtectionModuleCodeConfigRequest, runtime: $Util.RuntimeOptions): Promise<DescribeProtectionModuleCodeConfigResponse> {
-    Util.validateModel(request);
+  async describeProtectionModuleCodeConfigWithOptions(request: $_model.DescribeProtectionModuleCodeConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeProtectionModuleCodeConfigResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.codeType)) {
+    if (!$dara.isNull(request.codeType)) {
       query["CodeType"] = request.codeType;
     }
 
-    if (!Util.isUnset(request.codeValue)) {
+    if (!$dara.isNull(request.codeValue)) {
       query["CodeValue"] = request.codeValue;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeProtectionModuleCodeConfig",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4738,50 +1312,63 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeProtectionModuleCodeConfigResponse>(await this.callApi(params, req, runtime), new DescribeProtectionModuleCodeConfigResponse({}));
+    return $dara.cast<$_model.DescribeProtectionModuleCodeConfigResponse>(await this.callApi(params, req, runtime), new $_model.DescribeProtectionModuleCodeConfigResponse({}));
   }
 
   /**
-   * @param request DescribeProtectionModuleCodeConfigRequest
-   * @return DescribeProtectionModuleCodeConfigResponse
+   * Queries the region codes supported by the region-level IP blacklist of WAF.
+   * 
+   * @remarks
+   * Queries the region codes supported by the region-level IP blacklist of Web Application Firewall (WAF). To ensure system stability, the queries per second (QPS) limit per user is 100. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.
+   * 
+   * @param request - DescribeProtectionModuleCodeConfigRequest
+   * @returns DescribeProtectionModuleCodeConfigResponse
    */
-  async describeProtectionModuleCodeConfig(request: DescribeProtectionModuleCodeConfigRequest): Promise<DescribeProtectionModuleCodeConfigResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeProtectionModuleCodeConfig(request: $_model.DescribeProtectionModuleCodeConfigRequest): Promise<$_model.DescribeProtectionModuleCodeConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeProtectionModuleCodeConfigWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeProtectionModuleModeRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeProtectionModuleModeResponse
+   * Queries the current protection pattern configured for a specified domain name, such as the regular expression protection engine, big data deep learning engine, HTTP flood protection, data risk control, and proactive defense.
+   * 
+   * @remarks
+   * This operation queries the current protection pattern used by a specified protection module in the website protection settings. Protection modules include the rule protection engine, deep learning engine, HTTP flood protection, data risk control, and proactive defense.
+   * You can set the **DefenseType** parameter to specify the protection module to query. For more information about the valid values of this parameter, see the description of the **DefenseType** request parameter.
+   * Before you call this operation, you must call the [CreateDomain](https://help.aliyun.com/document_detail/160780.html) operation to create a website configuration and add the domain name of your website to WAF for protection.
+   * To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, the system throttles your requests, which may affect your business. Call the API at a reasonable frequency.
+   * 
+   * @param request - DescribeProtectionModuleModeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeProtectionModuleModeResponse
    */
-  async describeProtectionModuleModeWithOptions(request: DescribeProtectionModuleModeRequest, runtime: $Util.RuntimeOptions): Promise<DescribeProtectionModuleModeResponse> {
-    Util.validateModel(request);
+  async describeProtectionModuleModeWithOptions(request: $_model.DescribeProtectionModuleModeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeProtectionModuleModeResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.defenseType)) {
+    if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeProtectionModuleMode",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4792,66 +1379,81 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeProtectionModuleModeResponse>(await this.callApi(params, req, runtime), new DescribeProtectionModuleModeResponse({}));
+    return $dara.cast<$_model.DescribeProtectionModuleModeResponse>(await this.callApi(params, req, runtime), new $_model.DescribeProtectionModuleModeResponse({}));
   }
 
   /**
-   * @param request DescribeProtectionModuleModeRequest
-   * @return DescribeProtectionModuleModeResponse
+   * Queries the current protection pattern configured for a specified domain name, such as the regular expression protection engine, big data deep learning engine, HTTP flood protection, data risk control, and proactive defense.
+   * 
+   * @remarks
+   * This operation queries the current protection pattern used by a specified protection module in the website protection settings. Protection modules include the rule protection engine, deep learning engine, HTTP flood protection, data risk control, and proactive defense.
+   * You can set the **DefenseType** parameter to specify the protection module to query. For more information about the valid values of this parameter, see the description of the **DefenseType** request parameter.
+   * Before you call this operation, you must call the [CreateDomain](https://help.aliyun.com/document_detail/160780.html) operation to create a website configuration and add the domain name of your website to WAF for protection.
+   * To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, the system throttles your requests, which may affect your business. Call the API at a reasonable frequency.
+   * 
+   * @param request - DescribeProtectionModuleModeRequest
+   * @returns DescribeProtectionModuleModeResponse
    */
-  async describeProtectionModuleMode(request: DescribeProtectionModuleModeRequest): Promise<DescribeProtectionModuleModeResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeProtectionModuleMode(request: $_model.DescribeProtectionModuleModeRequest): Promise<$_model.DescribeProtectionModuleModeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeProtectionModuleModeWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeProtectionModuleRulesRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeProtectionModuleRulesResponse
+   * Queries the configuration records of WAF protection features, such as web intrusion prevention, data security, bot management, access control or throttling, and website whitelists.
+   * 
+   * @remarks
+   * Queries the configuration records of rules for a specified WAF protection feature module through a paged query. The modules include web intrusion prevention, data security, bot management, access control or throttling, and website whitelists.
+   * You can specify the protection feature module settings by using the **DefenseType** parameter. For more information about the valid values of this parameter, see the description of the **DefenseType** request parameter.
+   * To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation properly.
+   * 
+   * @param request - DescribeProtectionModuleRulesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeProtectionModuleRulesResponse
    */
-  async describeProtectionModuleRulesWithOptions(request: DescribeProtectionModuleRulesRequest, runtime: $Util.RuntimeOptions): Promise<DescribeProtectionModuleRulesResponse> {
-    Util.validateModel(request);
+  async describeProtectionModuleRulesWithOptions(request: $_model.DescribeProtectionModuleRulesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeProtectionModuleRulesResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.defenseType)) {
+    if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.lang)) {
+    if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
     }
 
-    if (!Util.isUnset(request.pageNumber)) {
+    if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.query)) {
+    if (!$dara.isNull(request.query)) {
       query["Query"] = request.query;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeProtectionModuleRules",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4862,50 +1464,62 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeProtectionModuleRulesResponse>(await this.callApi(params, req, runtime), new DescribeProtectionModuleRulesResponse({}));
+    return $dara.cast<$_model.DescribeProtectionModuleRulesResponse>(await this.callApi(params, req, runtime), new $_model.DescribeProtectionModuleRulesResponse({}));
   }
 
   /**
-   * @param request DescribeProtectionModuleRulesRequest
-   * @return DescribeProtectionModuleRulesResponse
+   * Queries the configuration records of WAF protection features, such as web intrusion prevention, data security, bot management, access control or throttling, and website whitelists.
+   * 
+   * @remarks
+   * Queries the configuration records of rules for a specified WAF protection feature module through a paged query. The modules include web intrusion prevention, data security, bot management, access control or throttling, and website whitelists.
+   * You can specify the protection feature module settings by using the **DefenseType** parameter. For more information about the valid values of this parameter, see the description of the **DefenseType** request parameter.
+   * To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation properly.
+   * 
+   * @param request - DescribeProtectionModuleRulesRequest
+   * @returns DescribeProtectionModuleRulesResponse
    */
-  async describeProtectionModuleRules(request: DescribeProtectionModuleRulesRequest): Promise<DescribeProtectionModuleRulesResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeProtectionModuleRules(request: $_model.DescribeProtectionModuleRulesRequest): Promise<$_model.DescribeProtectionModuleRulesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeProtectionModuleRulesWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeProtectionModuleStatusRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeProtectionModuleStatusResponse
+   * Queries the status of WAF protection features, including web intrusion prevention, data security, advanced protection, bot management, and access control or throttling modules.
+   * 
+   * @remarks
+   * Queries the enabling status of a specified WAF protection feature module. You can set the **DefenseType** parameter to specify the protection feature module to query. For the meaning of specific parameter values, refer to the description of the **DefenseType** request parameter. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+   * 
+   * @param request - DescribeProtectionModuleStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeProtectionModuleStatusResponse
    */
-  async describeProtectionModuleStatusWithOptions(request: DescribeProtectionModuleStatusRequest, runtime: $Util.RuntimeOptions): Promise<DescribeProtectionModuleStatusResponse> {
-    Util.validateModel(request);
+  async describeProtectionModuleStatusWithOptions(request: $_model.DescribeProtectionModuleStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeProtectionModuleStatusResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.defenseType)) {
+    if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeProtectionModuleStatus",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4916,74 +1530,81 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeProtectionModuleStatusResponse>(await this.callApi(params, req, runtime), new DescribeProtectionModuleStatusResponse({}));
+    return $dara.cast<$_model.DescribeProtectionModuleStatusResponse>(await this.callApi(params, req, runtime), new $_model.DescribeProtectionModuleStatusResponse({}));
   }
 
   /**
-   * @param request DescribeProtectionModuleStatusRequest
-   * @return DescribeProtectionModuleStatusResponse
+   * Queries the status of WAF protection features, including web intrusion prevention, data security, advanced protection, bot management, and access control or throttling modules.
+   * 
+   * @remarks
+   * Queries the enabling status of a specified WAF protection feature module. You can set the **DefenseType** parameter to specify the protection feature module to query. For the meaning of specific parameter values, refer to the description of the **DefenseType** request parameter. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+   * 
+   * @param request - DescribeProtectionModuleStatusRequest
+   * @returns DescribeProtectionModuleStatusResponse
    */
-  async describeProtectionModuleStatus(request: DescribeProtectionModuleStatusRequest): Promise<DescribeProtectionModuleStatusResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeProtectionModuleStatus(request: $_model.DescribeProtectionModuleStatusRequest): Promise<$_model.DescribeProtectionModuleStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeProtectionModuleStatusWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeRuleGroupsRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeRuleGroupsResponse
+   * Performs a paging query on regular expression rule groups.
+   * 
+   * @param request - DescribeRuleGroupsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeRuleGroupsResponse
    */
-  async describeRuleGroupsWithOptions(request: DescribeRuleGroupsRequest, runtime: $Util.RuntimeOptions): Promise<DescribeRuleGroupsResponse> {
-    Util.validateModel(request);
+  async describeRuleGroupsWithOptions(request: $_model.DescribeRuleGroupsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeRuleGroupsResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.currentPage)) {
+    if (!$dara.isNull(request.currentPage)) {
       query["CurrentPage"] = request.currentPage;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.lang)) {
+    if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.policyId)) {
+    if (!$dara.isNull(request.policyId)) {
       query["PolicyId"] = request.policyId;
     }
 
-    if (!Util.isUnset(request.region)) {
+    if (!$dara.isNull(request.region)) {
       query["Region"] = request.region;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    if (!Util.isUnset(request.sourceIp)) {
+    if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
 
-    if (!Util.isUnset(request.type)) {
+    if (!$dara.isNull(request.type)) {
       query["Type"] = request.type;
     }
 
-    if (!Util.isUnset(request.wafLang)) {
+    if (!$dara.isNull(request.wafLang)) {
       query["WafLang"] = request.wafLang;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeRuleGroups",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -4994,86 +1615,90 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeRuleGroupsResponse>(await this.callApi(params, req, runtime), new DescribeRuleGroupsResponse({}));
+    return $dara.cast<$_model.DescribeRuleGroupsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeRuleGroupsResponse({}));
   }
 
   /**
-   * @param request DescribeRuleGroupsRequest
-   * @return DescribeRuleGroupsResponse
+   * Performs a paging query on regular expression rule groups.
+   * 
+   * @param request - DescribeRuleGroupsRequest
+   * @returns DescribeRuleGroupsResponse
    */
-  async describeRuleGroups(request: DescribeRuleGroupsRequest): Promise<DescribeRuleGroupsResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeRuleGroups(request: $_model.DescribeRuleGroupsRequest): Promise<$_model.DescribeRuleGroupsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeRuleGroupsWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeRulesRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeRulesResponse
+   * Performs paging for a paged query of rules in a regular expression rule group.
+   * 
+   * @param request - DescribeRulesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeRulesResponse
    */
-  async describeRulesWithOptions(request: DescribeRulesRequest, runtime: $Util.RuntimeOptions): Promise<DescribeRulesResponse> {
-    Util.validateModel(request);
+  async describeRulesWithOptions(request: $_model.DescribeRulesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeRulesResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.applicationType)) {
+    if (!$dara.isNull(request.applicationType)) {
       query["ApplicationType"] = request.applicationType;
     }
 
-    if (!Util.isUnset(request.cveIdKey)) {
+    if (!$dara.isNull(request.cveIdKey)) {
       query["CveIdKey"] = request.cveIdKey;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.lang)) {
+    if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
     }
 
-    if (!Util.isUnset(request.pageNumber)) {
+    if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.protectionType)) {
+    if (!$dara.isNull(request.protectionType)) {
       query["ProtectionType"] = request.protectionType;
     }
 
-    if (!Util.isUnset(request.region)) {
+    if (!$dara.isNull(request.region)) {
       query["Region"] = request.region;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    if (!Util.isUnset(request.riskLevel)) {
+    if (!$dara.isNull(request.riskLevel)) {
       query["RiskLevel"] = request.riskLevel;
     }
 
-    if (!Util.isUnset(request.ruleGroupId)) {
+    if (!$dara.isNull(request.ruleGroupId)) {
       query["RuleGroupId"] = request.ruleGroupId;
     }
 
-    if (!Util.isUnset(request.ruleIdKey)) {
+    if (!$dara.isNull(request.ruleIdKey)) {
       query["RuleIdKey"] = request.ruleIdKey;
     }
 
-    if (!Util.isUnset(request.sourceIp)) {
+    if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeRules",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5084,42 +1709,46 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeRulesResponse>(await this.callApi(params, req, runtime), new DescribeRulesResponse({}));
+    return $dara.cast<$_model.DescribeRulesResponse>(await this.callApi(params, req, runtime), new $_model.DescribeRulesResponse({}));
   }
 
   /**
-   * @param request DescribeRulesRequest
-   * @return DescribeRulesResponse
+   * Performs paging for a paged query of rules in a regular expression rule group.
+   * 
+   * @param request - DescribeRulesRequest
+   * @returns DescribeRulesResponse
    */
-  async describeRules(request: DescribeRulesRequest): Promise<DescribeRulesResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeRules(request: $_model.DescribeRulesRequest): Promise<$_model.DescribeRulesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeRulesWithOptions(request, runtime);
   }
 
   /**
-   * @param request DescribeWafSourceIpSegmentRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return DescribeWafSourceIpSegmentResponse
+   * Queries the CIDR blocks of back-to-origin IP addresses used by WAF protection clusters.
+   * 
+   * @param request - DescribeWafSourceIpSegmentRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeWafSourceIpSegmentResponse
    */
-  async describeWafSourceIpSegmentWithOptions(request: DescribeWafSourceIpSegmentRequest, runtime: $Util.RuntimeOptions): Promise<DescribeWafSourceIpSegmentResponse> {
-    Util.validateModel(request);
+  async describeWafSourceIpSegmentWithOptions(request: $_model.DescribeWafSourceIpSegmentRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeWafSourceIpSegmentResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeWafSourceIpSegment",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5130,148 +1759,150 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeWafSourceIpSegmentResponse>(await this.callApi(params, req, runtime), new DescribeWafSourceIpSegmentResponse({}));
+    return $dara.cast<$_model.DescribeWafSourceIpSegmentResponse>(await this.callApi(params, req, runtime), new $_model.DescribeWafSourceIpSegmentResponse({}));
   }
 
   /**
-   * @param request DescribeWafSourceIpSegmentRequest
-   * @return DescribeWafSourceIpSegmentResponse
+   * Queries the CIDR blocks of back-to-origin IP addresses used by WAF protection clusters.
+   * 
+   * @param request - DescribeWafSourceIpSegmentRequest
+   * @returns DescribeWafSourceIpSegmentResponse
    */
-  async describeWafSourceIpSegment(request: DescribeWafSourceIpSegmentRequest): Promise<DescribeWafSourceIpSegmentResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async describeWafSourceIpSegment(request: $_model.DescribeWafSourceIpSegmentRequest): Promise<$_model.DescribeWafSourceIpSegmentResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeWafSourceIpSegmentWithOptions(request, runtime);
   }
 
   /**
-   * @summary Modifies the configurations of a domain name.
-   *
-   * @param request ModifyDomainRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return ModifyDomainResponse
+   * Modifies the configuration of an existing domain name.
+   * 
+   * @param request - ModifyDomainRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyDomainResponse
    */
-  async modifyDomainWithOptions(request: ModifyDomainRequest, runtime: $Util.RuntimeOptions): Promise<ModifyDomainResponse> {
-    Util.validateModel(request);
+  async modifyDomainWithOptions(request: $_model.ModifyDomainRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDomainResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.accessHeaderMode)) {
+    if (!$dara.isNull(request.accessHeaderMode)) {
       query["AccessHeaderMode"] = request.accessHeaderMode;
     }
 
-    if (!Util.isUnset(request.accessHeaders)) {
+    if (!$dara.isNull(request.accessHeaders)) {
       query["AccessHeaders"] = request.accessHeaders;
     }
 
-    if (!Util.isUnset(request.accessType)) {
+    if (!$dara.isNull(request.accessType)) {
       query["AccessType"] = request.accessType;
     }
 
-    if (!Util.isUnset(request.cloudNativeInstances)) {
+    if (!$dara.isNull(request.cloudNativeInstances)) {
       query["CloudNativeInstances"] = request.cloudNativeInstances;
     }
 
-    if (!Util.isUnset(request.clusterType)) {
+    if (!$dara.isNull(request.clusterType)) {
       query["ClusterType"] = request.clusterType;
     }
 
-    if (!Util.isUnset(request.connectionTime)) {
+    if (!$dara.isNull(request.connectionTime)) {
       query["ConnectionTime"] = request.connectionTime;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.http2Port)) {
+    if (!$dara.isNull(request.http2Port)) {
       query["Http2Port"] = request.http2Port;
     }
 
-    if (!Util.isUnset(request.httpPort)) {
+    if (!$dara.isNull(request.httpPort)) {
       query["HttpPort"] = request.httpPort;
     }
 
-    if (!Util.isUnset(request.httpToUserIp)) {
+    if (!$dara.isNull(request.httpToUserIp)) {
       query["HttpToUserIp"] = request.httpToUserIp;
     }
 
-    if (!Util.isUnset(request.httpsPort)) {
+    if (!$dara.isNull(request.httpsPort)) {
       query["HttpsPort"] = request.httpsPort;
     }
 
-    if (!Util.isUnset(request.httpsRedirect)) {
+    if (!$dara.isNull(request.httpsRedirect)) {
       query["HttpsRedirect"] = request.httpsRedirect;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.ipFollowStatus)) {
+    if (!$dara.isNull(request.ipFollowStatus)) {
       query["IpFollowStatus"] = request.ipFollowStatus;
     }
 
-    if (!Util.isUnset(request.isAccessProduct)) {
+    if (!$dara.isNull(request.isAccessProduct)) {
       query["IsAccessProduct"] = request.isAccessProduct;
     }
 
-    if (!Util.isUnset(request.keepalive)) {
+    if (!$dara.isNull(request.keepalive)) {
       query["Keepalive"] = request.keepalive;
     }
 
-    if (!Util.isUnset(request.keepaliveRequests)) {
+    if (!$dara.isNull(request.keepaliveRequests)) {
       query["KeepaliveRequests"] = request.keepaliveRequests;
     }
 
-    if (!Util.isUnset(request.keepaliveTimeout)) {
+    if (!$dara.isNull(request.keepaliveTimeout)) {
       query["KeepaliveTimeout"] = request.keepaliveTimeout;
     }
 
-    if (!Util.isUnset(request.loadBalancing)) {
+    if (!$dara.isNull(request.loadBalancing)) {
       query["LoadBalancing"] = request.loadBalancing;
     }
 
-    if (!Util.isUnset(request.logHeaders)) {
+    if (!$dara.isNull(request.logHeaders)) {
       query["LogHeaders"] = request.logHeaders;
     }
 
-    if (!Util.isUnset(request.readTime)) {
+    if (!$dara.isNull(request.readTime)) {
       query["ReadTime"] = request.readTime;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    if (!Util.isUnset(request.retry)) {
+    if (!$dara.isNull(request.retry)) {
       query["Retry"] = request.retry;
     }
 
-    if (!Util.isUnset(request.sniHost)) {
+    if (!$dara.isNull(request.sniHost)) {
       query["SniHost"] = request.sniHost;
     }
 
-    if (!Util.isUnset(request.sniStatus)) {
+    if (!$dara.isNull(request.sniStatus)) {
       query["SniStatus"] = request.sniStatus;
     }
 
-    if (!Util.isUnset(request.sourceIps)) {
+    if (!$dara.isNull(request.sourceIps)) {
       query["SourceIps"] = request.sourceIps;
     }
 
-    if (!Util.isUnset(request.writeTime)) {
+    if (!$dara.isNull(request.writeTime)) {
       query["WriteTime"] = request.writeTime;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ModifyDomain",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5282,52 +1913,54 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ModifyDomainResponse>(await this.callApi(params, req, runtime), new ModifyDomainResponse({}));
+    return $dara.cast<$_model.ModifyDomainResponse>(await this.callApi(params, req, runtime), new $_model.ModifyDomainResponse({}));
   }
 
   /**
-   * @summary Modifies the configurations of a domain name.
-   *
-   * @param request ModifyDomainRequest
-   * @return ModifyDomainResponse
+   * Modifies the configuration of an existing domain name.
+   * 
+   * @param request - ModifyDomainRequest
+   * @returns ModifyDomainResponse
    */
-  async modifyDomain(request: ModifyDomainRequest): Promise<ModifyDomainResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async modifyDomain(request: $_model.ModifyDomainRequest): Promise<$_model.ModifyDomainResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyDomainWithOptions(request, runtime);
   }
 
   /**
-   * @param request ModifyDomainIpv6StatusRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return ModifyDomainIpv6StatusResponse
+   * Enables or disables the IPv6 security protection feature for a specified domain name.
+   * 
+   * @param request - ModifyDomainIpv6StatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyDomainIpv6StatusResponse
    */
-  async modifyDomainIpv6StatusWithOptions(request: ModifyDomainIpv6StatusRequest, runtime: $Util.RuntimeOptions): Promise<ModifyDomainIpv6StatusResponse> {
-    Util.validateModel(request);
+  async modifyDomainIpv6StatusWithOptions(request: $_model.ModifyDomainIpv6StatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDomainIpv6StatusResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.enabled)) {
+    if (!$dara.isNull(request.enabled)) {
       query["Enabled"] = request.enabled;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ModifyDomainIpv6Status",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5338,50 +1971,57 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ModifyDomainIpv6StatusResponse>(await this.callApi(params, req, runtime), new ModifyDomainIpv6StatusResponse({}));
+    return $dara.cast<$_model.ModifyDomainIpv6StatusResponse>(await this.callApi(params, req, runtime), new $_model.ModifyDomainIpv6StatusResponse({}));
   }
 
   /**
-   * @param request ModifyDomainIpv6StatusRequest
-   * @return ModifyDomainIpv6StatusResponse
+   * Enables or disables the IPv6 security protection feature for a specified domain name.
+   * 
+   * @param request - ModifyDomainIpv6StatusRequest
+   * @returns ModifyDomainIpv6StatusResponse
    */
-  async modifyDomainIpv6Status(request: ModifyDomainIpv6StatusRequest): Promise<ModifyDomainIpv6StatusResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async modifyDomainIpv6Status(request: $_model.ModifyDomainIpv6StatusRequest): Promise<$_model.ModifyDomainIpv6StatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyDomainIpv6StatusWithOptions(request, runtime);
   }
 
   /**
-   * @param request ModifyLogRetrievalStatusRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return ModifyLogRetrievalStatusResponse
+   * Enables or disables the log search feature for a specified domain name.
+   * 
+   * @remarks
+   * The log search feature has been upgraded to the Simple Log Service for WAF feature. For more information, see [Simple Log Service for WAF](https://help.aliyun.com/document_detail/100503.html). This operation is applicable only to existing users who have the log search feature. To enable or disable Simple Log Service for WAF for a domain name, call the [ModifyLogServiceStatus](https://help.aliyun.com/document_detail/162742.html) operation.
+   * 
+   * @param request - ModifyLogRetrievalStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyLogRetrievalStatusResponse
    */
-  async modifyLogRetrievalStatusWithOptions(request: ModifyLogRetrievalStatusRequest, runtime: $Util.RuntimeOptions): Promise<ModifyLogRetrievalStatusResponse> {
-    Util.validateModel(request);
+  async modifyLogRetrievalStatusWithOptions(request: $_model.ModifyLogRetrievalStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyLogRetrievalStatusResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.enabled)) {
+    if (!$dara.isNull(request.enabled)) {
       query["Enabled"] = request.enabled;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ModifyLogRetrievalStatus",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5392,50 +2032,61 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ModifyLogRetrievalStatusResponse>(await this.callApi(params, req, runtime), new ModifyLogRetrievalStatusResponse({}));
+    return $dara.cast<$_model.ModifyLogRetrievalStatusResponse>(await this.callApi(params, req, runtime), new $_model.ModifyLogRetrievalStatusResponse({}));
   }
 
   /**
-   * @param request ModifyLogRetrievalStatusRequest
-   * @return ModifyLogRetrievalStatusResponse
+   * Enables or disables the log search feature for a specified domain name.
+   * 
+   * @remarks
+   * The log search feature has been upgraded to the Simple Log Service for WAF feature. For more information, see [Simple Log Service for WAF](https://help.aliyun.com/document_detail/100503.html). This operation is applicable only to existing users who have the log search feature. To enable or disable Simple Log Service for WAF for a domain name, call the [ModifyLogServiceStatus](https://help.aliyun.com/document_detail/162742.html) operation.
+   * 
+   * @param request - ModifyLogRetrievalStatusRequest
+   * @returns ModifyLogRetrievalStatusResponse
    */
-  async modifyLogRetrievalStatus(request: ModifyLogRetrievalStatusRequest): Promise<ModifyLogRetrievalStatusResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async modifyLogRetrievalStatus(request: $_model.ModifyLogRetrievalStatusRequest): Promise<$_model.ModifyLogRetrievalStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyLogRetrievalStatusWithOptions(request, runtime);
   }
 
   /**
-   * @param request ModifyLogServiceStatusRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return ModifyLogServiceStatusResponse
+   * Enables or disables the log collection feature for a specified domain name.
+   * 
+   * @remarks
+   * Before you enable the log collection feature for a domain name, make sure that the real-time log query and analysis feature is enabled for the WAF instance and that WAF is authorized to deliver recorded logs to your dedicated Logstore in Simple Log Service.
+   * For more information, see [Real-time log query and analysis](https://help.aliyun.com/document_detail/100503.html).
+   * 
+   * @param request - ModifyLogServiceStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyLogServiceStatusResponse
    */
-  async modifyLogServiceStatusWithOptions(request: ModifyLogServiceStatusRequest, runtime: $Util.RuntimeOptions): Promise<ModifyLogServiceStatusResponse> {
-    Util.validateModel(request);
+  async modifyLogServiceStatusWithOptions(request: $_model.ModifyLogServiceStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyLogServiceStatusResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.enabled)) {
+    if (!$dara.isNull(request.enabled)) {
       query["Enabled"] = request.enabled;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ModifyLogServiceStatus",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5446,54 +2097,65 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ModifyLogServiceStatusResponse>(await this.callApi(params, req, runtime), new ModifyLogServiceStatusResponse({}));
+    return $dara.cast<$_model.ModifyLogServiceStatusResponse>(await this.callApi(params, req, runtime), new $_model.ModifyLogServiceStatusResponse({}));
   }
 
   /**
-   * @param request ModifyLogServiceStatusRequest
-   * @return ModifyLogServiceStatusResponse
+   * Enables or disables the log collection feature for a specified domain name.
+   * 
+   * @remarks
+   * Before you enable the log collection feature for a domain name, make sure that the real-time log query and analysis feature is enabled for the WAF instance and that WAF is authorized to deliver recorded logs to your dedicated Logstore in Simple Log Service.
+   * For more information, see [Real-time log query and analysis](https://help.aliyun.com/document_detail/100503.html).
+   * 
+   * @param request - ModifyLogServiceStatusRequest
+   * @returns ModifyLogServiceStatusResponse
    */
-  async modifyLogServiceStatus(request: ModifyLogServiceStatusRequest): Promise<ModifyLogServiceStatusResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async modifyLogServiceStatus(request: $_model.ModifyLogServiceStatusRequest): Promise<$_model.ModifyLogServiceStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyLogServiceStatusWithOptions(request, runtime);
   }
 
   /**
-   * @param request ModifyProtectionModuleModeRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return ModifyProtectionModuleModeResponse
+   * Modifies the WAF protection mode for modules such as the RegEx protection engine, big data deep learning engine, CC attack protection, data risk control, and proactive defense.
+   * 
+   * @remarks
+   * You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+   * 
+   * @param request - ModifyProtectionModuleModeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyProtectionModuleModeResponse
    */
-  async modifyProtectionModuleModeWithOptions(request: ModifyProtectionModuleModeRequest, runtime: $Util.RuntimeOptions): Promise<ModifyProtectionModuleModeResponse> {
-    Util.validateModel(request);
+  async modifyProtectionModuleModeWithOptions(request: $_model.ModifyProtectionModuleModeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyProtectionModuleModeResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.defenseType)) {
+    if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.mode)) {
+    if (!$dara.isNull(request.mode)) {
       query["Mode"] = request.mode;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ModifyProtectionModuleMode",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5504,62 +2166,73 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ModifyProtectionModuleModeResponse>(await this.callApi(params, req, runtime), new ModifyProtectionModuleModeResponse({}));
+    return $dara.cast<$_model.ModifyProtectionModuleModeResponse>(await this.callApi(params, req, runtime), new $_model.ModifyProtectionModuleModeResponse({}));
   }
 
   /**
-   * @param request ModifyProtectionModuleModeRequest
-   * @return ModifyProtectionModuleModeResponse
+   * Modifies the WAF protection mode for modules such as the RegEx protection engine, big data deep learning engine, CC attack protection, data risk control, and proactive defense.
+   * 
+   * @remarks
+   * You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+   * 
+   * @param request - ModifyProtectionModuleModeRequest
+   * @returns ModifyProtectionModuleModeResponse
    */
-  async modifyProtectionModuleMode(request: ModifyProtectionModuleModeRequest): Promise<ModifyProtectionModuleModeResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async modifyProtectionModuleMode(request: $_model.ModifyProtectionModuleModeRequest): Promise<$_model.ModifyProtectionModuleModeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyProtectionModuleModeWithOptions(request, runtime);
   }
 
   /**
-   * @param request ModifyProtectionModuleRuleRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return ModifyProtectionModuleRuleResponse
+   * Modifies the configuration rules of WAF protection features, such as web intrusion prevention, data security, advanced protection, bot management, access control, throttling, and whitelists.
+   * 
+   * @remarks
+   * This operation modifies the rule configurations of a specified WAF protection module, including web intrusion prevention, data security, advanced protection, bot management, access control or throttling, and whitelist modules. You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+   * To ensure system stability, the queries per second (QPS) is limited to 10 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+   * 
+   * @param request - ModifyProtectionModuleRuleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyProtectionModuleRuleResponse
    */
-  async modifyProtectionModuleRuleWithOptions(request: ModifyProtectionModuleRuleRequest, runtime: $Util.RuntimeOptions): Promise<ModifyProtectionModuleRuleResponse> {
-    Util.validateModel(request);
+  async modifyProtectionModuleRuleWithOptions(request: $_model.ModifyProtectionModuleRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyProtectionModuleRuleResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.defenseType)) {
+    if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.lockVersion)) {
+    if (!$dara.isNull(request.lockVersion)) {
       query["LockVersion"] = request.lockVersion;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    if (!Util.isUnset(request.rule)) {
+    if (!$dara.isNull(request.rule)) {
       query["Rule"] = request.rule;
     }
 
-    if (!Util.isUnset(request.ruleId)) {
+    if (!$dara.isNull(request.ruleId)) {
       query["RuleId"] = request.ruleId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ModifyProtectionModuleRule",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5570,54 +2243,67 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ModifyProtectionModuleRuleResponse>(await this.callApi(params, req, runtime), new ModifyProtectionModuleRuleResponse({}));
+    return $dara.cast<$_model.ModifyProtectionModuleRuleResponse>(await this.callApi(params, req, runtime), new $_model.ModifyProtectionModuleRuleResponse({}));
   }
 
   /**
-   * @param request ModifyProtectionModuleRuleRequest
-   * @return ModifyProtectionModuleRuleResponse
+   * Modifies the configuration rules of WAF protection features, such as web intrusion prevention, data security, advanced protection, bot management, access control, throttling, and whitelists.
+   * 
+   * @remarks
+   * This operation modifies the rule configurations of a specified WAF protection module, including web intrusion prevention, data security, advanced protection, bot management, access control or throttling, and whitelist modules. You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+   * To ensure system stability, the queries per second (QPS) is limited to 10 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+   * 
+   * @param request - ModifyProtectionModuleRuleRequest
+   * @returns ModifyProtectionModuleRuleResponse
    */
-  async modifyProtectionModuleRule(request: ModifyProtectionModuleRuleRequest): Promise<ModifyProtectionModuleRuleResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async modifyProtectionModuleRule(request: $_model.ModifyProtectionModuleRuleRequest): Promise<$_model.ModifyProtectionModuleRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyProtectionModuleRuleWithOptions(request, runtime);
   }
 
   /**
-   * @param request ModifyProtectionModuleStatusRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return ModifyProtectionModuleStatusResponse
+   * Enables or disables specified WAF protection features, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.
+   * 
+   * @remarks
+   * This operation enables or disables a specified WAF protection feature module.
+   * You can specify the protection feature module to configure by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+   * To ensure system stability, the queries per second (QPS) limit for a single user is 20. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
+   * 
+   * @param request - ModifyProtectionModuleStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyProtectionModuleStatusResponse
    */
-  async modifyProtectionModuleStatusWithOptions(request: ModifyProtectionModuleStatusRequest, runtime: $Util.RuntimeOptions): Promise<ModifyProtectionModuleStatusResponse> {
-    Util.validateModel(request);
+  async modifyProtectionModuleStatusWithOptions(request: $_model.ModifyProtectionModuleStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyProtectionModuleStatusResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.defenseType)) {
+    if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.moduleStatus)) {
+    if (!$dara.isNull(request.moduleStatus)) {
       query["ModuleStatus"] = request.moduleStatus;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ModifyProtectionModuleStatus",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5628,54 +2314,63 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ModifyProtectionModuleStatusResponse>(await this.callApi(params, req, runtime), new ModifyProtectionModuleStatusResponse({}));
+    return $dara.cast<$_model.ModifyProtectionModuleStatusResponse>(await this.callApi(params, req, runtime), new $_model.ModifyProtectionModuleStatusResponse({}));
   }
 
   /**
-   * @param request ModifyProtectionModuleStatusRequest
-   * @return ModifyProtectionModuleStatusResponse
+   * Enables or disables specified WAF protection features, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.
+   * 
+   * @remarks
+   * This operation enables or disables a specified WAF protection feature module.
+   * You can specify the protection feature module to configure by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+   * To ensure system stability, the queries per second (QPS) limit for a single user is 20. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
+   * 
+   * @param request - ModifyProtectionModuleStatusRequest
+   * @returns ModifyProtectionModuleStatusResponse
    */
-  async modifyProtectionModuleStatus(request: ModifyProtectionModuleStatusRequest): Promise<ModifyProtectionModuleStatusResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async modifyProtectionModuleStatus(request: $_model.ModifyProtectionModuleStatusRequest): Promise<$_model.ModifyProtectionModuleStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyProtectionModuleStatusWithOptions(request, runtime);
   }
 
   /**
-   * @param request ModifyProtectionRuleCacheStatusRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return ModifyProtectionRuleCacheStatusResponse
+   * Updates the cache of a page protected by a specified web tamper-proofing rule.
+   * 
+   * @param request - ModifyProtectionRuleCacheStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyProtectionRuleCacheStatusResponse
    */
-  async modifyProtectionRuleCacheStatusWithOptions(request: ModifyProtectionRuleCacheStatusRequest, runtime: $Util.RuntimeOptions): Promise<ModifyProtectionRuleCacheStatusResponse> {
-    Util.validateModel(request);
+  async modifyProtectionRuleCacheStatusWithOptions(request: $_model.ModifyProtectionRuleCacheStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyProtectionRuleCacheStatusResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.defenseType)) {
+    if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    if (!Util.isUnset(request.ruleId)) {
+    if (!$dara.isNull(request.ruleId)) {
       query["RuleId"] = request.ruleId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ModifyProtectionRuleCacheStatus",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5686,62 +2381,69 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ModifyProtectionRuleCacheStatusResponse>(await this.callApi(params, req, runtime), new ModifyProtectionRuleCacheStatusResponse({}));
+    return $dara.cast<$_model.ModifyProtectionRuleCacheStatusResponse>(await this.callApi(params, req, runtime), new $_model.ModifyProtectionRuleCacheStatusResponse({}));
   }
 
   /**
-   * @param request ModifyProtectionRuleCacheStatusRequest
-   * @return ModifyProtectionRuleCacheStatusResponse
+   * Updates the cache of a page protected by a specified web tamper-proofing rule.
+   * 
+   * @param request - ModifyProtectionRuleCacheStatusRequest
+   * @returns ModifyProtectionRuleCacheStatusResponse
    */
-  async modifyProtectionRuleCacheStatus(request: ModifyProtectionRuleCacheStatusRequest): Promise<ModifyProtectionRuleCacheStatusResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async modifyProtectionRuleCacheStatus(request: $_model.ModifyProtectionRuleCacheStatusRequest): Promise<$_model.ModifyProtectionRuleCacheStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyProtectionRuleCacheStatusWithOptions(request, runtime);
   }
 
   /**
-   * @param request ModifyProtectionRuleStatusRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return ModifyProtectionRuleStatusResponse
+   * Enables or disables WAF protection feature modules for a domain name, such as web tamper-proofing, legitimate crawlers, crawler threat intelligence, custom protection policies, and website whitelists.
+   * 
+   * @remarks
+   * You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+   * 
+   * @param request - ModifyProtectionRuleStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyProtectionRuleStatusResponse
    */
-  async modifyProtectionRuleStatusWithOptions(request: ModifyProtectionRuleStatusRequest, runtime: $Util.RuntimeOptions): Promise<ModifyProtectionRuleStatusResponse> {
-    Util.validateModel(request);
+  async modifyProtectionRuleStatusWithOptions(request: $_model.ModifyProtectionRuleStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyProtectionRuleStatusResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.defenseType)) {
+    if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
 
-    if (!Util.isUnset(request.domain)) {
+    if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.lockVersion)) {
+    if (!$dara.isNull(request.lockVersion)) {
       query["LockVersion"] = request.lockVersion;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    if (!Util.isUnset(request.ruleId)) {
+    if (!$dara.isNull(request.ruleId)) {
       query["RuleId"] = request.ruleId;
     }
 
-    if (!Util.isUnset(request.ruleStatus)) {
+    if (!$dara.isNull(request.ruleStatus)) {
       query["RuleStatus"] = request.ruleStatus;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ModifyProtectionRuleStatus",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5752,46 +2454,58 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ModifyProtectionRuleStatusResponse>(await this.callApi(params, req, runtime), new ModifyProtectionRuleStatusResponse({}));
+    return $dara.cast<$_model.ModifyProtectionRuleStatusResponse>(await this.callApi(params, req, runtime), new $_model.ModifyProtectionRuleStatusResponse({}));
   }
 
   /**
-   * @param request ModifyProtectionRuleStatusRequest
-   * @return ModifyProtectionRuleStatusResponse
+   * Enables or disables WAF protection feature modules for a domain name, such as web tamper-proofing, legitimate crawlers, crawler threat intelligence, custom protection policies, and website whitelists.
+   * 
+   * @remarks
+   * You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+   * 
+   * @param request - ModifyProtectionRuleStatusRequest
+   * @returns ModifyProtectionRuleStatusResponse
    */
-  async modifyProtectionRuleStatus(request: ModifyProtectionRuleStatusRequest): Promise<ModifyProtectionRuleStatusResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async modifyProtectionRuleStatus(request: $_model.ModifyProtectionRuleStatusRequest): Promise<$_model.ModifyProtectionRuleStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyProtectionRuleStatusWithOptions(request, runtime);
   }
 
   /**
-   * @param request MoveResourceGroupRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return MoveResourceGroupResponse
+   * Moves a WAF resource to a different resource group.
+   * 
+   * @remarks
+   * A WAF resource represents a domain name that is added to WAF for protection. A resource group is a mechanism for organizing and managing resources within an Alibaba Cloud account. Resource groups help you manage resources across multiple projects or applications and simplify user authorization management within a single account. Domain name resources added to WAF belong to the default resource group by default. You can move WAF domain name resources to a custom resource group for grouped resource management.
+   * You can create a resource group in the Alibaba Cloud Management Console. For related operations, see [Create a resource group](https://www.alibabacloud.com/help/en/resource-management/user-guide/create-a-resource-group). You can also create a resource group by invoking the Resource Management API. For more information, see [CreateResourceGroup](https://www.alibabacloud.com/help/en/resource-management/api-createresourcegroup).
+   * For more information about resource groups, see [What is Resource Management?](https://www.alibabacloud.com/help/en/resource-management/product-overview/what-is-resource-management).
+   * 
+   * @param request - MoveResourceGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns MoveResourceGroupResponse
    */
-  async moveResourceGroupWithOptions(request: MoveResourceGroupRequest, runtime: $Util.RuntimeOptions): Promise<MoveResourceGroupResponse> {
-    Util.validateModel(request);
+  async moveResourceGroupWithOptions(request: $_model.MoveResourceGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.MoveResourceGroupResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    if (!Util.isUnset(request.resourceId)) {
+    if (!$dara.isNull(request.resourceId)) {
       query["ResourceId"] = request.resourceId;
     }
 
-    if (!Util.isUnset(request.resourceType)) {
+    if (!$dara.isNull(request.resourceType)) {
       query["ResourceType"] = request.resourceType;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "MoveResourceGroup",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5802,58 +2516,72 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<MoveResourceGroupResponse>(await this.callApi(params, req, runtime), new MoveResourceGroupResponse({}));
+    return $dara.cast<$_model.MoveResourceGroupResponse>(await this.callApi(params, req, runtime), new $_model.MoveResourceGroupResponse({}));
   }
 
   /**
-   * @param request MoveResourceGroupRequest
-   * @return MoveResourceGroupResponse
+   * Moves a WAF resource to a different resource group.
+   * 
+   * @remarks
+   * A WAF resource represents a domain name that is added to WAF for protection. A resource group is a mechanism for organizing and managing resources within an Alibaba Cloud account. Resource groups help you manage resources across multiple projects or applications and simplify user authorization management within a single account. Domain name resources added to WAF belong to the default resource group by default. You can move WAF domain name resources to a custom resource group for grouped resource management.
+   * You can create a resource group in the Alibaba Cloud Management Console. For related operations, see [Create a resource group](https://www.alibabacloud.com/help/en/resource-management/user-guide/create-a-resource-group). You can also create a resource group by invoking the Resource Management API. For more information, see [CreateResourceGroup](https://www.alibabacloud.com/help/en/resource-management/api-createresourcegroup).
+   * For more information about resource groups, see [What is Resource Management?](https://www.alibabacloud.com/help/en/resource-management/product-overview/what-is-resource-management).
+   * 
+   * @param request - MoveResourceGroupRequest
+   * @returns MoveResourceGroupResponse
    */
-  async moveResourceGroup(request: MoveResourceGroupRequest): Promise<MoveResourceGroupResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async moveResourceGroup(request: $_model.MoveResourceGroupRequest): Promise<$_model.MoveResourceGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.moveResourceGroupWithOptions(request, runtime);
   }
 
   /**
-   * @param request SetDomainRuleGroupRequest
-   * @param runtime runtime options for this request RuntimeOptions
-   * @return SetDomainRuleGroupResponse
+   * Configures the protection rule group used by the regular expression protection engine for specified domain names. In addition to the three default system protection rule groups, you can also select a custom rule group.
+   * 
+   * @remarks
+   * This operation configures the protection rule group Settings of the rule protection DPI engine and the enablement status of the intelligent rule hosting feature for specified domain names.
+   * When configuring the Settings for the protection rule group, you can use the built-in Normal, Strict, and Loose protection rule groups of WAF, or select a custom rule group. To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded when you invoke the API, throttling is triggered, which may affect your services. Invoke this operation properly.
+   * >Notice:  You cannot create custom rule groups by invoking API operations. You must first create a rule group and obtain the corresponding rule group ID on the **Protection Rule Group** page under **system administration** in the [Web Application Firewall console](https://yundun.console.aliyun.com/?p=wafnext). Then, you can invoke this operation to apply the custom rule group to the domain name.
+   * 
+   * @param request - SetDomainRuleGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SetDomainRuleGroupResponse
    */
-  async setDomainRuleGroupWithOptions(request: SetDomainRuleGroupRequest, runtime: $Util.RuntimeOptions): Promise<SetDomainRuleGroupResponse> {
-    Util.validateModel(request);
+  async setDomainRuleGroupWithOptions(request: $_model.SetDomainRuleGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetDomainRuleGroupResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.domains)) {
+    if (!$dara.isNull(request.domains)) {
       query["Domains"] = request.domains;
     }
 
-    if (!Util.isUnset(request.instanceId)) {
+    if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
 
-    if (!Util.isUnset(request.regionId)) {
+    if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
 
-    if (!Util.isUnset(request.resourceGroupId)) {
+    if (!$dara.isNull(request.resourceGroupId)) {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
-    if (!Util.isUnset(request.ruleGroupId)) {
+    if (!$dara.isNull(request.ruleGroupId)) {
       query["RuleGroupId"] = request.ruleGroupId;
     }
 
-    if (!Util.isUnset(request.wafAiStatus)) {
+    if (!$dara.isNull(request.wafAiStatus)) {
       query["WafAiStatus"] = request.wafAiStatus;
     }
 
-    if (!Util.isUnset(request.wafVersion)) {
+    if (!$dara.isNull(request.wafVersion)) {
       query["WafVersion"] = request.wafVersion;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "SetDomainRuleGroup",
       version: "2019-09-10",
       protocol: "HTTPS",
@@ -5864,15 +2592,22 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<SetDomainRuleGroupResponse>(await this.callApi(params, req, runtime), new SetDomainRuleGroupResponse({}));
+    return $dara.cast<$_model.SetDomainRuleGroupResponse>(await this.callApi(params, req, runtime), new $_model.SetDomainRuleGroupResponse({}));
   }
 
   /**
-   * @param request SetDomainRuleGroupRequest
-   * @return SetDomainRuleGroupResponse
+   * Configures the protection rule group used by the regular expression protection engine for specified domain names. In addition to the three default system protection rule groups, you can also select a custom rule group.
+   * 
+   * @remarks
+   * This operation configures the protection rule group Settings of the rule protection DPI engine and the enablement status of the intelligent rule hosting feature for specified domain names.
+   * When configuring the Settings for the protection rule group, you can use the built-in Normal, Strict, and Loose protection rule groups of WAF, or select a custom rule group. To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded when you invoke the API, throttling is triggered, which may affect your services. Invoke this operation properly.
+   * >Notice:  You cannot create custom rule groups by invoking API operations. You must first create a rule group and obtain the corresponding rule group ID on the **Protection Rule Group** page under **system administration** in the [Web Application Firewall console](https://yundun.console.aliyun.com/?p=wafnext). Then, you can invoke this operation to apply the custom rule group to the domain name.
+   * 
+   * @param request - SetDomainRuleGroupRequest
+   * @returns SetDomainRuleGroupResponse
    */
-  async setDomainRuleGroup(request: SetDomainRuleGroupRequest): Promise<SetDomainRuleGroupResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async setDomainRuleGroup(request: $_model.SetDomainRuleGroupRequest): Promise<$_model.SetDomainRuleGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.setDomainRuleGroupWithOptions(request, runtime);
   }
 
