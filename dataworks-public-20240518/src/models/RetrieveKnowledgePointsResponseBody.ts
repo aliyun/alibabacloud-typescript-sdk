@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates extends $dara.Model {
   /**
    * @remarks
-   * The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
+   * The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
    * 
    * @example
    * node-sales
@@ -13,7 +13,7 @@ export class RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates extend
   id?: string;
   /**
    * @remarks
-   * The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
+   * The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -29,7 +29,7 @@ export class RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates extend
   title?: string;
   /**
    * @remarks
-   * The category used to read the knowledge point. Use `GRAPH` for current focus objects and graph nodes.
+   * The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
    * 
    * @example
    * GRAPH
@@ -65,12 +65,12 @@ export class RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates extend
 export class RetrieveKnowledgePointsResponseBodyDataAmbiguities extends $dara.Model {
   /**
    * @remarks
-   * Candidate graph nodes for an ambiguous match. For each candidate, use its `KnowledgeBaseId`, `Type`, and `Id` to read its details. The presence of a candidate does not indicate that the user selected it.
+   * The candidate graph nodes when ambiguity exists. Each candidate carries a KnowledgeBaseId, Type, and Id for retrieving details, which does not indicate that the user has confirmed the selection.
    */
   candidates?: RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates[];
   /**
    * @remarks
-   * The name or description in the query whose referenced object has yet to be identified.
+   * The name or description of the unresolved referent in the query.
    * 
    * @example
    * Sales revenue
@@ -105,7 +105,7 @@ export class RetrieveKnowledgePointsResponseBodyDataAmbiguities extends $dara.Mo
 export class RetrieveKnowledgePointsResponseBodyDataPathsEdges extends $dara.Model {
   /**
    * @remarks
-   * The `Id` of the start node in `Nodes` for this path.
+   * The Id of the source node in the Nodes array of the same path.
    * 
    * @example
    * node-sales
@@ -121,7 +121,7 @@ export class RetrieveKnowledgePointsResponseBodyDataPathsEdges extends $dara.Mod
   relationType?: string;
   /**
    * @remarks
-   * The `Id` of the end node in `Nodes` for this path.
+   * The Id of the destination node in the Nodes array of the same path.
    * 
    * @example
    * node-orders
@@ -155,7 +155,7 @@ export class RetrieveKnowledgePointsResponseBodyDataPathsEdges extends $dara.Mod
 export class RetrieveKnowledgePointsResponseBodyDataPathsNodes extends $dara.Model {
   /**
    * @remarks
-   * The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
+   * The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
    * 
    * @example
    * node-sales
@@ -163,7 +163,7 @@ export class RetrieveKnowledgePointsResponseBodyDataPathsNodes extends $dara.Mod
   id?: string;
   /**
    * @remarks
-   * The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
+   * The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
@@ -179,7 +179,7 @@ export class RetrieveKnowledgePointsResponseBodyDataPathsNodes extends $dara.Mod
   title?: string;
   /**
    * @remarks
-   * The category used to read the knowledge point. Use `GRAPH` for current focus objects and graph nodes.
+   * The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
    * 
    * @example
    * GRAPH
@@ -271,7 +271,7 @@ export class RetrieveKnowledgePointsResponseBodyDataResultsSources extends $dara
   expirationTime?: number;
   /**
    * @remarks
-   * The full file name of the original document used to build the knowledge base. This field does not give the name of the current knowledge point snippet.
+   * The full file name of the original document used for building, not the name of the current knowledge point snippet.
    * 
    * @example
    * Sales_policy.pdf
@@ -308,7 +308,7 @@ export class RetrieveKnowledgePointsResponseBodyDataResults extends $dara.Model 
    * The published business definition of the metric. This parameter is omitted if no reliable definition is available.
    * 
    * @example
-   * Distinct count by refund order number.
+   * The sum of the actual payment amounts of paid orders
    */
   definition?: string;
   /**
@@ -316,7 +316,7 @@ export class RetrieveKnowledgePointsResponseBodyDataResults extends $dara.Model 
    * The published and verifiable complete calculation expression of the metric. This parameter is omitted if no reliable formula is available.
    * 
    * @example
-   * COUNT(DISTINCT refund_id)
+   * SUM(paid_amount)
    */
   expression?: string;
   /**
@@ -329,7 +329,7 @@ export class RetrieveKnowledgePointsResponseBodyDataResults extends $dara.Model 
   expressionDialect?: string;
   /**
    * @remarks
-   * The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
+   * The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
    * 
    * @example
    * node-sales
@@ -337,12 +337,20 @@ export class RetrieveKnowledgePointsResponseBodyDataResults extends $dara.Model 
   id?: string;
   /**
    * @remarks
-   * The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
+   * The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
    * 
    * @example
    * 12345678-1234-4234-8234-123456789abc
    */
   knowledgeBaseId?: string;
+  /**
+   * @remarks
+   * The semantics context returned when a metric in the knowledge graph is hit. The object can contain the following character string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specifications, such as deduplicate rules and filter conditions). Only fields with values are returned. This object is omitted if no semantics information is active. The retrieved summary may be incomplete. To view details, invoke GetKnowledgePoint by using the KnowledgeBaseId, Type, and Id from the result.
+   * 
+   * @example
+   * {"Definition": "The sum of the actual payment amounts of paid orders.", "Expression": "SUM(paid_amount)", "ExpressionDialect": "sql", "CalculationInstructions": "Only successfully paid orders are counted, and each order is counted once."}
+   */
+  semanticContext?: { [key: string]: any };
   /**
    * @remarks
    * The download information of the uploaded original documents explicitly associated with the current content. This parameter is omitted if no reliable source is available or if the caller lacks read permissions for the original files. The ability to retrieve a knowledge point does not imply the permission to download the complete original file.
@@ -379,6 +387,7 @@ export class RetrieveKnowledgePointsResponseBodyDataResults extends $dara.Model 
       expressionDialect: 'ExpressionDialect',
       id: 'Id',
       knowledgeBaseId: 'KnowledgeBaseId',
+      semanticContext: 'SemanticContext',
       sources: 'Sources',
       summary: 'Summary',
       title: 'Title',
@@ -393,6 +402,7 @@ export class RetrieveKnowledgePointsResponseBodyDataResults extends $dara.Model 
       expressionDialect: 'string',
       id: 'string',
       knowledgeBaseId: 'string',
+      semanticContext: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       sources: { 'type': 'array', 'itemType': RetrieveKnowledgePointsResponseBodyDataResultsSources },
       summary: 'string',
       title: 'string',
@@ -401,6 +411,9 @@ export class RetrieveKnowledgePointsResponseBodyDataResults extends $dara.Model 
   }
 
   validate() {
+    if(this.semanticContext) {
+      $dara.Model.validateMap(this.semanticContext);
+    }
     if(Array.isArray(this.sources)) {
       $dara.Model.validateArray(this.sources);
     }
@@ -423,7 +436,7 @@ export class RetrieveKnowledgePointsResponseBodyDataWarnings extends $dara.Model
   code?: string;
   /**
    * @remarks
-   * A sanitized, human-readable explanation of the warning. Use `Code` for programmatic checks.
+   * The sanitized human-readable explanation of the current warning. Use Code for programmatic judgment instead of relying on the text.
    * 
    * @example
    * Some content exceeded the length limit and was truncated
@@ -460,17 +473,17 @@ export class RetrieveKnowledgePointsResponseBodyData extends $dara.Model {
   ambiguities?: RetrieveKnowledgePointsResponseBodyDataAmbiguities[];
   /**
    * @remarks
-   * The relationship paths between objects matched by this search. Path indexes do not correspond to indexes in `Results`. The search may return only some of the relationships.
+   * The object relationship paths matched in the current search. These paths do not correspond to the Results array by index, and the system does not guarantee that all relationships are exhaustively listed.
    */
   paths?: RetrieveKnowledgePointsResponseBodyDataPaths[];
   /**
    * @remarks
-   * Knowledge point summaries ranked by relevance across all knowledge bases. The total number of results does not exceed `MaxResults`. Results can include `GRAPH`, `WIKI`, and `KNOWLEDGE_CONTENT`.
+   * The knowledge point summaries returned by unified relevance, with the total count across knowledge bases not exceeding MaxResults. The results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.
    */
   results?: RetrieveKnowledgePointsResponseBodyDataResults[];
   /**
    * @remarks
-   * Warnings about truncation, scope restrictions, or degraded operation for this request. Use `Code` for programmatic checks. `Message` provides a human-readable explanation.
+   * The truncation, scope limitation, or degradation warnings for the current call. Use Code for programmatic judgment, and use Message only for human-readable explanations.
    */
   warnings?: RetrieveKnowledgePointsResponseBodyDataWarnings[];
   static names(): { [key: string]: string } {
@@ -515,7 +528,7 @@ export class RetrieveKnowledgePointsResponseBodyData extends $dara.Model {
 export class RetrieveKnowledgePointsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. This field may be omitted on success. Failures follow the standard error response format.
+   * The business error code. This parameter is omitted if the request is successful. If the request fails, the common error response protocol is followed.
    * 
    * @example
    * InvalidParameter
@@ -523,12 +536,12 @@ export class RetrieveKnowledgePointsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The knowledge point summaries, relationship paths, candidates for ambiguous matches, and warnings for this search.
+   * The knowledge point summaries, relationship paths, ambiguity candidates, and warnings for the current search.
    */
   data?: RetrieveKnowledgePointsResponseBodyData;
   /**
    * @remarks
-   * The human-readable description of the business error. This field may be omitted on success. Include `RequestId` when troubleshooting a failure.
+   * The human-readable explanation of the business error. This parameter is omitted if the request is successful. When troubleshooting a failure, provide the RequestId as well.
    * 
    * @example
    * The request parameters are invalid.
@@ -545,6 +558,9 @@ export class RetrieveKnowledgePointsResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful.
+   * 
+   * @example
+   * true
    */
   success?: boolean;
   static names(): { [key: string]: string } {

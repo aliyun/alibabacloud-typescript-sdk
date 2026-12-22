@@ -63,7 +63,7 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   connectionName?: string;
   /**
    * @remarks
-   * Deprecated. Call `GetFile` to retrieve the file content.
+   * **[Deprecated]** This parameter is deprecated. You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query the file content.
    * 
    * @example
    * SHOW TABLES;

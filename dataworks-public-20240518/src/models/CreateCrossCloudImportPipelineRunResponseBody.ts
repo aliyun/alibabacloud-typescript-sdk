@@ -45,7 +45,7 @@ export class CreateCrossCloudImportPipelineRunResponseBodyData extends $dara.Mod
 export class CreateCrossCloudImportPipelineRunResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business response.
+   * The response data.
    */
   data?: CreateCrossCloudImportPipelineRunResponseBodyData;
   /**

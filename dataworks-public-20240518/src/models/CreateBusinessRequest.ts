@@ -31,7 +31,7 @@ export class CreateBusinessRequest extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The DataWorks workspace ID. You can find it on the workspace management page in the DataWorks console.
+   * The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the storage management page to view the ID.
    * 
    * @example
    * 10000
@@ -47,7 +47,10 @@ export class CreateBusinessRequest extends $dara.Model {
   projectIdentifier?: string;
   /**
    * @remarks
-   * The functional module to which the workflow belongs. Valid values: `NORMAL` (Data Studio) and `MANUAL_BIZ` (manual workflow).
+   * The functional module to which the workflow belongs. Valid values:
+   * 
+   * - NORMAL: DataStudio.
+   * - MANUAL_BIZ: Manual workflow.
    * 
    * @example
    * NORMAL

@@ -4,16 +4,25 @@ import * as $dara from '@darabonba/typescript';
 
 export class ListDataSourceTablesResponseBodyPagingInfoDataSourceTables extends $dara.Model {
   /**
+   * @remarks
+   * The database name.
+   * 
    * @example
    * test_database_1
    */
   database?: string;
   /**
+   * @remarks
+   * The schema name.
+   * 
    * @example
    * test_schema_1
    */
   schema?: string;
   /**
+   * @remarks
+   * The table name.
+   * 
    * @example
    * test_table_1
    */
@@ -44,18 +53,31 @@ export class ListDataSourceTablesResponseBodyPagingInfoDataSourceTables extends 
 }
 
 export class ListDataSourceTablesResponseBodyPagingInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The list of tables in the data source.
+   */
   dataSourceTables?: ListDataSourceTablesResponseBodyPagingInfoDataSourceTables[];
   /**
+   * @remarks
+   * The page number.
+   * 
    * @example
    * 1
    */
   pageNumber?: number;
   /**
+   * @remarks
+   * The number of entries returned per page.
+   * 
    * @example
    * 10
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The total number of entries. Some data source types do not return the total number of entries.
+   * 
    * @example
    * 1
    */
@@ -91,8 +113,15 @@ export class ListDataSourceTablesResponseBodyPagingInfo extends $dara.Model {
 }
 
 export class ListDataSourceTablesResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The pagination information.
+   */
   pagingInfo?: ListDataSourceTablesResponseBodyPagingInfo;
   /**
+   * @remarks
+   * The request ID. You can use the ID to locate logs and troubleshoot issues.
+   * 
    * @example
    * 0000-ABCD-EFG****
    */

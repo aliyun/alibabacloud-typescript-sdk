@@ -6,7 +6,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCrossCloudImportPipelineRunAdvanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The release note.
+   * The release notes.
    * 
    * @example
    * Publish premium statistics

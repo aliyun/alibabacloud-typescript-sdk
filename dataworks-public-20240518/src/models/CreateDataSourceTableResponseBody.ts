@@ -4,11 +4,19 @@ import * as $dara from '@darabonba/typescript';
 
 export class CreateDataSourceTableResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
+   * 
    * @example
    * 0000-ABCD-EFG****
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the call was successful. Valid values:
+   * - true: The call was successful.
+   * - false: The call failed.
+   * 
    * @example
    * true
    */

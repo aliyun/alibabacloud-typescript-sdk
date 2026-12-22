@@ -53,7 +53,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdgesJoin extends $dara.Model
   cardinality?: string;
   /**
    * @remarks
-   * The pairs of fields used to join the two endpoint nodes on equal values. Composite keys are returned in full.
+   * The equivalent association field pairing of the nodes at both ends. Composite keys are returned in full.
    */
   joinKeys?: GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys[];
   static names(): { [key: string]: string } {
@@ -175,7 +175,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdges extends $dara.Model {
 export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
   /**
    * @remarks
-   * The list of reliable aliases for the node. This field may be omitted when no aliases are available.
+   * The list of reliable aliases for the node. This field is omitted when no aliases are available.
    */
   aliases?: string[];
   /**
@@ -204,15 +204,15 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
   entityId?: string;
   /**
    * @remarks
-   * The published and verifiable complete metric calculation expression. This field is omitted when no reliable formula is available.
+   * The calculation expression of the metric node, such as COUNT(DISTINCT refund_id). Omitted when no expression is available.
    * 
    * @example
-   * COUNT(DISTINCT refund_id)
+   * SUM(paid_amount)
    */
   expression?: string;
   /**
    * @remarks
-   * The expression dialect explicitly marked in the published definition. This field is omitted when no dialect is marked.
+   * The language or dialect used for the metric calculation expression, such as SQL. Omitted when no dialect is specified.
    * 
    * @example
    * sql
@@ -244,10 +244,18 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
+   * The semantic context of the metric node in the graph. The object can include the following string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specification, such as deduplication rules and filter conditions). Only fields with values are returned. This object is omitted if no semantic information is available.
+   * 
+   * @example
+   * {"Definition": "The sum of the actual payment amounts of successfully paid orders.", "Expression": "SUM(paid_amount)", "ExpressionDialect": "sql", "CalculationInstructions": "Only counts successfully paid orders, with each order counted once."}
+   */
+  semanticContext?: { [key: string]: any };
+  /**
+   * @remarks
    * The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.
    * 
    * @example
-   * TABLE
+   * METRIC
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -261,6 +269,7 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
       knowledgeBaseId: 'KnowledgeBaseId',
       name: 'Name',
       nodeId: 'NodeId',
+      semanticContext: 'SemanticContext',
       type: 'Type',
     };
   }
@@ -276,6 +285,7 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
       knowledgeBaseId: 'string',
       name: 'string',
       nodeId: 'string',
+      semanticContext: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       type: 'string',
     };
   }
@@ -283,6 +293,9 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
   validate() {
     if(Array.isArray(this.aliases)) {
       $dara.Model.validateArray(this.aliases);
+    }
+    if(this.semanticContext) {
+      $dara.Model.validateMap(this.semanticContext);
     }
     super.validate();
   }
@@ -415,7 +428,7 @@ export class GetKnowledgePointResponseBodyDataKnowledgeContentSources extends $d
 export class GetKnowledgePointResponseBodyDataKnowledgeContent extends $dara.Model {
   /**
    * @remarks
-   * The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+   * The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
    * 
    * @example
    * Sales are aggregated by the actual paid amount of paid orders
@@ -555,7 +568,7 @@ export class GetKnowledgePointResponseBodyDataWikiSources extends $dara.Model {
 export class GetKnowledgePointResponseBodyDataWiki extends $dara.Model {
   /**
    * @remarks
-   * The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+   * The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
    * 
    * @example
    * Sales are aggregated by the actual paid amount of paid orders
@@ -631,7 +644,7 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
   knowledgeContent?: GetKnowledgePointResponseBodyDataKnowledgeContent;
   /**
    * @remarks
-   * The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
+   * The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ
@@ -705,7 +718,7 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
 export class GetKnowledgePointResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. This field may be omitted when the request is successful. For failures, the common error response protocol applies.
+   * The business error code. This field is omitted when the request is successful. For failures, the common error response protocol applies.
    * 
    * @example
    * InvalidParameter
@@ -718,7 +731,7 @@ export class GetKnowledgePointResponseBody extends $dara.Model {
   data?: GetKnowledgePointResponseBodyData;
   /**
    * @remarks
-   * The readable description of the business error. This field may be omitted when the request is successful. Provide the RequestId when troubleshooting failures.
+   * The readable description of the business error. This field is omitted when the request is successful. Provide the RequestId when troubleshooting failures.
    * 
    * @example
    * The request parameters are invalid.

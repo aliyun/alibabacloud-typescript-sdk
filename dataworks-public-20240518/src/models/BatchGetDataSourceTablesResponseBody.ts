@@ -4,31 +4,53 @@ import * as $dara from '@darabonba/typescript';
 
 export class BatchGetDataSourceTablesResponseBodyDataSourceTablesColumns extends $dara.Model {
   /**
+   * @remarks
+   * The comment of the column.
+   * 
    * @example
    * unique id
    */
   comment?: string;
   /**
+   * @remarks
+   * The data type of the column.
+   * 
    * @example
    * bigint
    */
   dataType?: string;
   /**
+   * @remarks
+   * The name of the column.
+   * 
    * @example
    * id
    */
   name?: string;
   /**
+   * @remarks
+   * Indicates whether the column is nullable.
+   * 
    * @example
    * false
    */
   nullable?: boolean;
   /**
+   * @remarks
+   * Indicates whether the column is a partition key column. Valid values:
+   * - true: Yes.
+   * - false: No.
+   * 
    * @example
    * false
    */
   partitionKey?: boolean;
   /**
+   * @remarks
+   * Indicates whether the column is a primary key column. Valid values:
+   * - true: Yes.
+   * - false: No.
+   * 
    * @example
    * true
    */
@@ -66,11 +88,17 @@ export class BatchGetDataSourceTablesResponseBodyDataSourceTablesColumns extends
 
 export class BatchGetDataSourceTablesResponseBodyDataSourceTablesProperties extends $dara.Model {
   /**
+   * @remarks
+   * The name of the property.
+   * 
    * @example
    * key1
    */
   key?: string;
   /**
+   * @remarks
+   * The value of the property.
+   * 
    * @example
    * value1
    */
@@ -99,29 +127,54 @@ export class BatchGetDataSourceTablesResponseBodyDataSourceTablesProperties exte
 }
 
 export class BatchGetDataSourceTablesResponseBodyDataSourceTables extends $dara.Model {
+  /**
+   * @remarks
+   * The column information.
+   */
   columns?: BatchGetDataSourceTablesResponseBodyDataSourceTablesColumns[];
   /**
+   * @remarks
+   * The comment of the table.
+   * 
    * @example
    * table for testing
    */
   comment?: string;
   /**
+   * @remarks
+   * The name of the database.
+   * 
    * @example
    * test_db_1
    */
   database?: string;
   /**
+   * @remarks
+   * Indicates whether the table exists. Valid values:
+   * - true: The table exists.
+   * - false: The table does not exist.
+   * 
    * @example
    * true
    */
   exist?: string;
+  /**
+   * @remarks
+   * The properties of the table.
+   */
   properties?: BatchGetDataSourceTablesResponseBodyDataSourceTablesProperties[];
   /**
+   * @remarks
+   * The name of the schema.
+   * 
    * @example
    * test_schema_1
    */
   schema?: string;
   /**
+   * @remarks
+   * The name of the table.
+   * 
    * @example
    * test_table_1
    */
@@ -166,8 +219,15 @@ export class BatchGetDataSourceTablesResponseBodyDataSourceTables extends $dara.
 }
 
 export class BatchGetDataSourceTablesResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The list of tables in the data source.
+   */
   dataSourceTables?: BatchGetDataSourceTablesResponseBodyDataSourceTables[];
   /**
+   * @remarks
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
+   * 
    * @example
    * E6F0DBDD-5AD****
    */

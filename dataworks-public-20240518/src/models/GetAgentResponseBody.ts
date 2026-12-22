@@ -97,7 +97,7 @@ export class GetAgentResponseBodyAgentExpertSuites extends $dara.Model {
   packageVersion?: string;
   /**
    * @remarks
-   * An optional suite summary field. Not returned by current new Data Agent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.
+   * An optional suite summary field. Not returned by current new DataAgent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.
    * 
    * @example
    * 1.2.0
@@ -525,6 +525,14 @@ export class GetAgentResponseBodyAgent extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
+   * The workspace environment variables configured for this version. This field may not be returned if no variables are configured. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+   * 
+   * @example
+   * {"reportMode":"compact"}
+   */
+  envVars?: { [key: string]: string };
+  /**
+   * @remarks
    * The expert suites associated with the agent definition, including fixed integer revision numbers or version selection policies. Official resources continue to use PackageVersion to indicate the artifact version.
    */
   expertSuites?: GetAgentResponseBodyAgentExpertSuites[];
@@ -621,6 +629,7 @@ export class GetAgentResponseBodyAgent extends $dara.Model {
       creatorId: 'CreatorId',
       description: 'Description',
       displayName: 'DisplayName',
+      envVars: 'EnvVars',
       expertSuites: 'ExpertSuites',
       gmtCreateTime: 'GmtCreateTime',
       gmtModifiedTime: 'GmtModifiedTime',
@@ -645,6 +654,7 @@ export class GetAgentResponseBodyAgent extends $dara.Model {
       creatorId: 'string',
       description: 'string',
       displayName: 'string',
+      envVars: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       expertSuites: { 'type': 'array', 'itemType': GetAgentResponseBodyAgentExpertSuites },
       gmtCreateTime: 'number',
       gmtModifiedTime: 'number',
@@ -665,6 +675,9 @@ export class GetAgentResponseBodyAgent extends $dara.Model {
   validate() {
     if(Array.isArray(this.callableAgents)) {
       $dara.Model.validateArray(this.callableAgents);
+    }
+    if(this.envVars) {
+      $dara.Model.validateMap(this.envVars);
     }
     if(Array.isArray(this.expertSuites)) {
       $dara.Model.validateArray(this.expertSuites);

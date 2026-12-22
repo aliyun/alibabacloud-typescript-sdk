@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TagDataAssetsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable automatic data lineage backtracking.
+   * Specifies whether to enable automatic lineage tracing.
    * 
    * @example
    * false
@@ -20,10 +20,11 @@ export class TagDataAssetsShrinkRequest extends $dara.Model {
   dataAssetIdsShrink?: string;
   /**
    * @remarks
-   * The data asset type.
+   * The data asset type. Valid values:
    * 
-   * - DataWorks table (`ACS::DataWorks::Table`)
-   * - DataWorks scheduled task (`ACS::DataWorks::Task`)
+   * - Data table (ACS::DataWorks::Table)
+   * 
+   * - Scheduling node (ACS::DataWorks::Task)
    * 
    * This parameter is required.
    * 
@@ -34,8 +35,8 @@ export class TagDataAssetsShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The workspace environment to which the data asset belongs. Valid values:
-   * - Dev (development environment)
-   * - Prod (production environment)
+   * - Dev: development environment.
+   * - Prod: production environment.
    * 
    * @example
    * Prod
@@ -51,7 +52,7 @@ export class TagDataAssetsShrinkRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The list of tags to attach to the data assets.
+   * The list of data asset tags to be attached.
    * 
    * This parameter is required.
    */

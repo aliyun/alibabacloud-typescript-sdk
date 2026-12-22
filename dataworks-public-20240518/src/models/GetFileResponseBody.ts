@@ -5,7 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class GetFileResponseBodyDataFile extends $dara.Model {
   /**
    * @remarks
-   * The advanced settings for an EMR data development node. These correspond to Advanced Settings in the right-side pane of the node editor in the DataWorks console. EMR Shell nodes do not support advanced settings. For details about the available settings for other EMR nodes, see Develop EMR nodes.
+   * The advanced settings of the node.
+   * 
+   * This parameter corresponds to the Advanced Settings section in the right-side navigation bar of the editing page for an EMR data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * 
+   * > Advanced parameters are not supported for EMR Shell nodes.
+   * 
+   * For more information about the advanced metric description for different EMR nodes, see [Develop EMR nodes](https://help.aliyun.com/document_detail/473077.html).
    * 
    * @example
    * {\"priority\":\"1\",\"ENABLE_SPARKSQL_JDBC\":false,\"FLOW_SKIP_SQL_ANALYZE\":false,\"queue\":\"default\"}
@@ -517,7 +523,9 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   cycleType?: string;
   /**
    * @remarks
-   * The IDs of the nodes on which the current file depends when `DependentType` is `USER_DEFINE`. Separate multiple IDs with commas (,). This corresponds to selecting Other Nodes as the dependency for the previous cycle in the scheduling dependencies of a data development node.
+   * When the parameter settings for DependentType are USER_DEFINE, this parameter is used to specify the Settings for the node IDs on which the current file depends. Separate multiple node IDs with commas (,).
+   * 
+   * This parameter corresponds to the configuration when you select the previous epoch for Scheduling Dependencies and then select Other Nodes for the dependent item of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * 5,10,15,20

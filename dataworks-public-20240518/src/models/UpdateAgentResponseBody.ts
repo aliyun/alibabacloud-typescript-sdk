@@ -8,7 +8,7 @@ export class UpdateAgentResponseBodyAgentExpertSuites extends $dara.Model {
    * The suite description of the bound version.
    * 
    * @example
-   * Data analytics expert capability set
+   * Data analytics expert capability collection
    */
   description?: string;
   /**

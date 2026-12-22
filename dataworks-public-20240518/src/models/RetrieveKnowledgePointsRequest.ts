@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RetrieveKnowledgePointsRequestFocusObjects extends $dara.Model {
   /**
    * @remarks
-   * The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
+   * The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class RetrieveKnowledgePointsRequestFocusObjects extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
+   * The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class RetrieveKnowledgePointsRequestFocusObjects extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The category used to read the knowledge point. Use `GRAPH` for current focus objects and graph nodes.
+   * The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
    * 
    * This parameter is required.
    * 
@@ -66,12 +66,12 @@ export class RetrieveKnowledgePointsRequest extends $dara.Model {
   focusObjects?: RetrieveKnowledgePointsRequestFocusObjects[];
   /**
    * @remarks
-   * The list of knowledge base IDs to search. Specify 1 to 50 unique IDs. If omitted, the service discovers knowledge bases that the caller is authorized to access. If specified, the service checks access to each knowledge base. The entire request fails if the caller lacks access to any of them.
+   * The list of knowledge base IDs to restrict the search. You can specify 1 to 50 unique IDs. If this parameter is omitted, knowledge bases are discovered within the authorization scope of the current caller. If knowledge bases are explicitly specified, each is authenticated individually. If the caller lacks permissions for any specified knowledge base, the entire request fails.
    */
   knowledgeBaseIds?: string[];
   /**
    * @remarks
-   * The types of knowledge points to include in the search. Specify 1 to 3 distinct types: `GRAPH` (knowledge graph), `WIKI` (wiki page), or `KNOWLEDGE_CONTENT` (knowledge content). If omitted, no type filter is applied. If you specify `FocusObjects`, the list must include `GRAPH`. The service returns results for a selected type only if it finds relevant matches of that type.
+   * The knowledge point types to restrict the search. You can specify 1 to 3 unique types: GRAPH (knowledge graph), WIKI (wiki page), and KNOWLEDGE_CONTENT (knowledge content). If this parameter is omitted, no type filtering is applied. If FocusObjects is specified, the type list must include GRAPH. If no relevant hits are found for a specified type, no results of that type are returned.
    */
   knowledgePointTypes?: string[];
   /**
@@ -84,7 +84,7 @@ export class RetrieveKnowledgePointsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The natural language question. After trimming leading and trailing whitespace, the question must be non-empty and contain no more than 256 Unicode code points.
+   * The natural language question. The value cannot be empty after leading and trailing whitespaces are removed, and can contain up to 256 Unicode code points.
    * 
    * This parameter is required.
    * 

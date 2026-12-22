@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAgentShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of sub-agents that this agent can call.
+   * The list of child agents that can be called by this agent.
    */
   callableAgentsShrink?: string;
   /**
@@ -24,6 +24,14 @@ export class CreateAgentShrinkRequest extends $dara.Model {
    * My Assistant
    */
   displayName?: string;
+  /**
+   * @remarks
+   * The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+   * 
+   * @example
+   * {"reportMode":"compact"}
+   */
+  envVarsShrink?: string;
   /**
    * @remarks
    * The list of expert suite references.
@@ -121,6 +129,7 @@ export class CreateAgentShrinkRequest extends $dara.Model {
       callableAgentsShrink: 'CallableAgents',
       description: 'Description',
       displayName: 'DisplayName',
+      envVarsShrink: 'EnvVars',
       expertSuitesShrink: 'ExpertSuites',
       initialConfigOptionsShrink: 'InitialConfigOptions',
       metadataShrink: 'Metadata',
@@ -140,6 +149,7 @@ export class CreateAgentShrinkRequest extends $dara.Model {
       callableAgentsShrink: 'string',
       description: 'string',
       displayName: 'string',
+      envVarsShrink: 'string',
       expertSuitesShrink: 'string',
       initialConfigOptionsShrink: 'string',
       metadataShrink: 'string',

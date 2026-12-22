@@ -37,7 +37,7 @@ export class GetFileVersionResponseBodyData extends $dara.Model {
   commitUser?: string;
   /**
    * @remarks
-   * The file code in this version.
+   * The file code that generated this file version.
    * 
    * @example
    * SHOW TABLES;
@@ -45,7 +45,7 @@ export class GetFileVersionResponseBodyData extends $dara.Model {
   fileContent?: string;
   /**
    * @remarks
-   * The file name in this version.
+   * The name of the file that generated this file version.
    * 
    * @example
    * ods_user_info_d
@@ -53,7 +53,7 @@ export class GetFileVersionResponseBodyData extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The basic properties of the file in this version.
+   * The basic information of the file that generated this file version.
    * 
    * @example
    * {"fileName":"ods_user_info_d","fileType":10}

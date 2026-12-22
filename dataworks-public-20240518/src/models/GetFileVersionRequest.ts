@@ -25,7 +25,7 @@ export class GetFileVersionRequest extends $dara.Model {
   fileVersion?: number;
   /**
    * @remarks
-   * The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page.
+   * The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner to go to the storage management page and view the ID.
    * 
    * @example
    * 1000011

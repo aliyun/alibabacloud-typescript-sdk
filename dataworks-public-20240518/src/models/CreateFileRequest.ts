@@ -77,10 +77,10 @@ export class CreateFileRequest extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * Specifies whether to create the directory specified by `FileFolderPath` if it does not exist. Valid values:
+   * Specifies whether to enable automatic creation of the directory specified by the FileFolderPath parameter if it does not exist in the system. Valid values:
    * 
-   * - `true`: Create the directory if it does not exist.
-   * - `false`: The request fails if the directory does not exist.
+   * - true: Enables automatic creation of the directory if it does not exist.
+   * - false: The invoke failed if the directory does not exist.
    * 
    * @example
    * false
@@ -127,7 +127,9 @@ export class CreateFileRequest extends $dara.Model {
   cycleType?: string;
   /**
    * @remarks
-   * The IDs of the nodes on which the current file depends when `DependentType` is set to `USER_DEFINE`. Separate multiple IDs with commas (,). In the scheduling dependencies of a data development task, this corresponds to selecting Other Nodes for Cross-cycle Dependencies (previously Previous Cycle).
+   * The IDs of the nodes on which the current file depends. This parameter takes effect when the parameter settings of DependentType is USER_DEFINE. Separate multiple node IDs with commas (,).
+   * 
+   * This parameter corresponds to the Settings when you set Scheduling Dependency to Cross-epoch Dependency (formerly Previous Epoch) and select Other Nodes for a DataStudio node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * abc

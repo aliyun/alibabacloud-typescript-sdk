@@ -239,7 +239,7 @@ export class CreateAgentRequestTools extends $dara.Model {
   mcpItems?: string[];
   /**
    * @remarks
-   * The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to reference and that has an available published version.
+   * The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to invoke and that has an active published version.
    * 
    * @example
    * mcp-a
@@ -328,7 +328,7 @@ export class CreateAgentRequestVisibilityScope extends $dara.Model {
 export class CreateAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of sub-agents that this agent can call.
+   * The list of child agents that can be called by this agent.
    */
   callableAgents?: CreateAgentRequestCallableAgents[];
   /**
@@ -347,6 +347,14 @@ export class CreateAgentRequest extends $dara.Model {
    * My Assistant
    */
   displayName?: string;
+  /**
+   * @remarks
+   * The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+   * 
+   * @example
+   * {"reportMode":"compact"}
+   */
+  envVars?: { [key: string]: string };
   /**
    * @remarks
    * The list of expert suite references.
@@ -444,6 +452,7 @@ export class CreateAgentRequest extends $dara.Model {
       callableAgents: 'CallableAgents',
       description: 'Description',
       displayName: 'DisplayName',
+      envVars: 'EnvVars',
       expertSuites: 'ExpertSuites',
       initialConfigOptions: 'InitialConfigOptions',
       metadata: 'Metadata',
@@ -463,6 +472,7 @@ export class CreateAgentRequest extends $dara.Model {
       callableAgents: { 'type': 'array', 'itemType': CreateAgentRequestCallableAgents },
       description: 'string',
       displayName: 'string',
+      envVars: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       expertSuites: { 'type': 'array', 'itemType': CreateAgentRequestExpertSuites },
       initialConfigOptions: CreateAgentRequestInitialConfigOptions,
       metadata: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
@@ -480,6 +490,9 @@ export class CreateAgentRequest extends $dara.Model {
   validate() {
     if(Array.isArray(this.callableAgents)) {
       $dara.Model.validateArray(this.callableAgents);
+    }
+    if(this.envVars) {
+      $dara.Model.validateMap(this.envVars);
     }
     if(Array.isArray(this.expertSuites)) {
       $dara.Model.validateArray(this.expertSuites);

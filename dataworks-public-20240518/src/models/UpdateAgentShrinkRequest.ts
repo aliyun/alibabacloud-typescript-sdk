@@ -29,6 +29,14 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
+   * The optional workspace environment variables. If omitted, the original values are retained. Passing an empty object clears the values, and passing a non-empty object replaces them entirely. The changes take effect for new managed sessions after publication. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+   * 
+   * @example
+   * {"reportMode":"compact"}
+   */
+  envVarsShrink?: string;
+  /**
+   * @remarks
    * The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
    * 
    * @example
@@ -129,6 +137,7 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
       callableAgentsShrink: 'CallableAgents',
       description: 'Description',
       displayName: 'DisplayName',
+      envVarsShrink: 'EnvVars',
       expectedVersion: 'ExpectedVersion',
       expertSuitesShrink: 'ExpertSuites',
       initialConfigOptionsShrink: 'InitialConfigOptions',
@@ -149,6 +158,7 @@ export class UpdateAgentShrinkRequest extends $dara.Model {
       callableAgentsShrink: 'string',
       description: 'string',
       displayName: 'string',
+      envVarsShrink: 'string',
       expectedVersion: 'number',
       expertSuitesShrink: 'string',
       initialConfigOptionsShrink: 'string',

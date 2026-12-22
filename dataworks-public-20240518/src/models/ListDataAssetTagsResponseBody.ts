@@ -196,7 +196,7 @@ export class ListDataAssetTagsResponseBody extends $dara.Model {
   pagingInfo?: ListDataAssetTagsResponseBodyPagingInfo;
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * 0bc1ec92159376****

@@ -15,7 +15,7 @@ export class CreateUdfFileRequest extends $dara.Model {
   className?: string;
   /**
    * @remarks
-   * The command format for calling the function. This corresponds to the Command Format field in the Create Function form.
+   * The invoke command format for function calling. This parameter corresponds to the Command Format field in the Create Function form.
    * 
    * @example
    * StringConcat(String... substrs)
@@ -23,10 +23,11 @@ export class CreateUdfFileRequest extends $dara.Model {
   cmdDescription?: string;
   /**
    * @remarks
-   * Specifies whether to create the folder specified by `FileFolderPath` if it does not exist. Valid values:
+   * Specifies whether to perform automatic creation of the folder specified by the FileFolderPath parameter if it does not exist in the system. Valid values:
    * 
-   * - `true`: Create the folder if it does not exist.
-   * - `false`: The request fails if the folder does not exist.
+   * - true: Performs automatic creation of the folder if it does not exist.
+   * 
+   * - false: The invoke is failed if the folder does not exist.
    * 
    * @example
    * false
@@ -34,7 +35,7 @@ export class CreateUdfFileRequest extends $dara.Model {
   createFolderIfNotExists?: boolean;
   /**
    * @remarks
-   * An example of calling the function. This corresponds to the Example field in the Create Function form.
+   * The invoke example for function calling. This parameter corresponds to the Example field in the Create Function form.
    * 
    * @example
    * StringConcat(\"a\", \"b\", \"c\")
@@ -72,7 +73,7 @@ export class CreateUdfFileRequest extends $dara.Model {
   functionType?: string;
   /**
    * @remarks
-   * The description of the function\"s input parameters. This corresponds to the parameter description in the function creation form.
+   * The description of the input parameters for the function. This parameter corresponds to the metric description field in the Create Function form.
    * 
    * @example
    * List of strings to be connected
@@ -80,7 +81,7 @@ export class CreateUdfFileRequest extends $dara.Model {
   parameterDescription?: string;
   /**
    * @remarks
-   * The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page. Specify at least one of `ProjectId` and `ProjectIdentifier` to identify the workspace for this operation.
+   * The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner of the page to go to the storage management page and view the ID. You must specify at least one of the ProjectId and ProjectIdentifier parameters to determine the workspace for this invoke operation.
    * 
    * @example
    * 10000
