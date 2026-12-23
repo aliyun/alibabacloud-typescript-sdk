@@ -23,6 +23,7 @@ export { GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN } from './GetV
 export { ListNisInspectionResourceTypeResponseBodyResourceTypeList } from './ListNisInspectionResourceTypeResponseBody';
 export { ListNisInspectionTaskReportsResponseBodyInspectionReportList } from './ListNisInspectionTaskReportsResponseBody';
 export { ListNisInspectionTasksResponseBodyInspectionTaskList } from './ListNisInspectionTasksResponseBody';
+export { ListNisTrafficAnalyzerDataMappingsResponseBodyMappings } from './ListNisTrafficAnalyzerDataMappingsResponseBody';
 export { SendNapalStreamMessageRequestConfiguration } from './SendNapalStreamMessageRequest';
 export { SendNapalStreamMessageRequestMessageParts } from './SendNapalStreamMessageRequest';
 export { SendNapalStreamMessageRequestMessage } from './SendNapalStreamMessageRequest';
@@ -47,6 +48,9 @@ export { SendNapalStreamMessageResponseBodyTaskStatusUpdateStatusMessage } from 
 export { SendNapalStreamMessageResponseBodyTaskStatusUpdateStatus } from './SendNapalStreamMessageResponseBody';
 export { SendNapalStreamMessageResponseBodyTaskStatusUpdate } from './SendNapalStreamMessageResponseBody';
 export { StartNisTrafficRankingRequestFilter } from './StartNisTrafficRankingRequest';
+export { AddNisTrafficAnalyzerDataMappingRequest } from './AddNisTrafficAnalyzerDataMappingRequest';
+export { AddNisTrafficAnalyzerDataMappingResponseBody } from './AddNisTrafficAnalyzerDataMappingResponseBody';
+export { AddNisTrafficAnalyzerDataMappingResponse } from './AddNisTrafficAnalyzerDataMappingResponse';
 export { CreateAndAnalyzeNetworkPathRequest } from './CreateAndAnalyzeNetworkPathRequest';
 export { CreateAndAnalyzeNetworkPathResponseBody } from './CreateAndAnalyzeNetworkPathResponseBody';
 export { CreateAndAnalyzeNetworkPathResponse } from './CreateAndAnalyzeNetworkPathResponse';
@@ -127,6 +131,15 @@ export { ListNisInspectionTaskReportsResponse } from './ListNisInspectionTaskRep
 export { ListNisInspectionTasksRequest } from './ListNisInspectionTasksRequest';
 export { ListNisInspectionTasksResponseBody } from './ListNisInspectionTasksResponseBody';
 export { ListNisInspectionTasksResponse } from './ListNisInspectionTasksResponse';
+export { ListNisTrafficAnalyzerDataMappingsRequest } from './ListNisTrafficAnalyzerDataMappingsRequest';
+export { ListNisTrafficAnalyzerDataMappingsResponseBody } from './ListNisTrafficAnalyzerDataMappingsResponseBody';
+export { ListNisTrafficAnalyzerDataMappingsResponse } from './ListNisTrafficAnalyzerDataMappingsResponse';
+export { ModifyNisTrafficAnalyzerDataMappingRequest } from './ModifyNisTrafficAnalyzerDataMappingRequest';
+export { ModifyNisTrafficAnalyzerDataMappingResponseBody } from './ModifyNisTrafficAnalyzerDataMappingResponseBody';
+export { ModifyNisTrafficAnalyzerDataMappingResponse } from './ModifyNisTrafficAnalyzerDataMappingResponse';
+export { RemoveNisTrafficAnalyzerDataMappingRequest } from './RemoveNisTrafficAnalyzerDataMappingRequest';
+export { RemoveNisTrafficAnalyzerDataMappingResponseBody } from './RemoveNisTrafficAnalyzerDataMappingResponseBody';
+export { RemoveNisTrafficAnalyzerDataMappingResponse } from './RemoveNisTrafficAnalyzerDataMappingResponse';
 export { SendNapalStreamMessageRequest } from './SendNapalStreamMessageRequest';
 export { SendNapalStreamMessageShrinkRequest } from './SendNapalStreamMessageShrinkRequest';
 export { SendNapalStreamMessageResponseBody } from './SendNapalStreamMessageResponseBody';

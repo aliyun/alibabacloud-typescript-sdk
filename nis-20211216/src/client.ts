@@ -38,6 +38,98 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。
+   * 
+   * @remarks
+   * 调用本接口，将已有数据源关联到指定流量分析器。
+   * 调用前请确保：
+   * - 流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。
+   * - 数据源存在，类型、地域、版本和状态满足接入要求。
+   * - 数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。
+   * - 数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+   * 类型相关限制：
+   * - `TrFlowlog`：流日志版本需要不低于 3，分析器不能仅配置一元组分析。
+   * - `CbwpMetric`：分析器需要包含一元组分析配置。
+   * 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 `ListNisTrafficAnalyzerDataMappings` 核对映射。
+   * 如需预检查，将 `DryRun` 设置为 `true`。收到 `DryRunOperation` 表示预检查通过，本次未创建映射；实际创建时再提交 `DryRun=false` 的请求。若返回 `DuplicatedParam.DataSourceId`，请先查询已有映射，避免重复添加。
+   * 
+   * @param request - AddNisTrafficAnalyzerDataMappingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AddNisTrafficAnalyzerDataMappingResponse
+   */
+  async addNisTrafficAnalyzerDataMappingWithOptions(request: $_model.AddNisTrafficAnalyzerDataMappingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AddNisTrafficAnalyzerDataMappingResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.dataSourceId)) {
+      query["DataSourceId"] = request.dataSourceId;
+    }
+
+    if (!$dara.isNull(request.dataSourceOwnerId)) {
+      query["DataSourceOwnerId"] = request.dataSourceOwnerId;
+    }
+
+    if (!$dara.isNull(request.dataSourceRegionId)) {
+      query["DataSourceRegionId"] = request.dataSourceRegionId;
+    }
+
+    if (!$dara.isNull(request.dataSourceType)) {
+      query["DataSourceType"] = request.dataSourceType;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
+    if (!$dara.isNull(request.mappingName)) {
+      query["MappingName"] = request.mappingName;
+    }
+
+    if (!$dara.isNull(request.trafficAnalyzerId)) {
+      query["TrafficAnalyzerId"] = request.trafficAnalyzerId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AddNisTrafficAnalyzerDataMapping",
+      version: "2021-12-16",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AddNisTrafficAnalyzerDataMappingResponse>(await this.callApi(params, req, runtime), new $_model.AddNisTrafficAnalyzerDataMappingResponse({}));
+  }
+
+  /**
+   * 将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。
+   * 
+   * @remarks
+   * 调用本接口，将已有数据源关联到指定流量分析器。
+   * 调用前请确保：
+   * - 流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。
+   * - 数据源存在，类型、地域、版本和状态满足接入要求。
+   * - 数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。
+   * - 数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+   * 类型相关限制：
+   * - `TrFlowlog`：流日志版本需要不低于 3，分析器不能仅配置一元组分析。
+   * - `CbwpMetric`：分析器需要包含一元组分析配置。
+   * 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 `ListNisTrafficAnalyzerDataMappings` 核对映射。
+   * 如需预检查，将 `DryRun` 设置为 `true`。收到 `DryRunOperation` 表示预检查通过，本次未创建映射；实际创建时再提交 `DryRun=false` 的请求。若返回 `DuplicatedParam.DataSourceId`，请先查询已有映射，避免重复添加。
+   * 
+   * @param request - AddNisTrafficAnalyzerDataMappingRequest
+   * @returns AddNisTrafficAnalyzerDataMappingResponse
+   */
+  async addNisTrafficAnalyzerDataMapping(request: $_model.AddNisTrafficAnalyzerDataMappingRequest): Promise<$_model.AddNisTrafficAnalyzerDataMappingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.addNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
+  }
+
+  /**
    * Initiates a network reachability analysis task.
    * 
    * @remarks
@@ -2760,6 +2852,208 @@ export default class Client extends OpenApi {
   async listNisInspectionTasks(request: $_model.ListNisInspectionTasksRequest): Promise<$_model.ListNisInspectionTasksResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listNisInspectionTasksWithOptions(request, runtime);
+  }
+
+  /**
+   * 查询数据源信息
+   * 
+   * @remarks
+   * 调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+   * `TrafficAnalyzerId` 和 `DataSourceId` 至少填写一个。即使指定了 `MappingId` 或 `MappingName`，也需要满足这一条件。
+   * 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+   * 按数据源 ID 查询时，如果该数据源没有映射，可能返回 `ResourceNotFound.DataSourceId`。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 `MappingId` 进一步筛选。
+   * 首次查询不传 `NextToken`。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。
+   * 
+   * @param request - ListNisTrafficAnalyzerDataMappingsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListNisTrafficAnalyzerDataMappingsResponse
+   */
+  async listNisTrafficAnalyzerDataMappingsWithOptions(request: $_model.ListNisTrafficAnalyzerDataMappingsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListNisTrafficAnalyzerDataMappingsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.dataSourceId)) {
+      query["DataSourceId"] = request.dataSourceId;
+    }
+
+    if (!$dara.isNull(request.dataSourceRegionId)) {
+      query["DataSourceRegionId"] = request.dataSourceRegionId;
+    }
+
+    if (!$dara.isNull(request.dataSourceType)) {
+      query["DataSourceType"] = request.dataSourceType;
+    }
+
+    if (!$dara.isNull(request.mappingId)) {
+      query["MappingId"] = request.mappingId;
+    }
+
+    if (!$dara.isNull(request.mappingName)) {
+      query["MappingName"] = request.mappingName;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.trafficAnalyzerId)) {
+      query["TrafficAnalyzerId"] = request.trafficAnalyzerId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListNisTrafficAnalyzerDataMappings",
+      version: "2021-12-16",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListNisTrafficAnalyzerDataMappingsResponse>(await this.callApi(params, req, runtime), new $_model.ListNisTrafficAnalyzerDataMappingsResponse({}));
+  }
+
+  /**
+   * 查询数据源信息
+   * 
+   * @remarks
+   * 调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+   * `TrafficAnalyzerId` 和 `DataSourceId` 至少填写一个。即使指定了 `MappingId` 或 `MappingName`，也需要满足这一条件。
+   * 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+   * 按数据源 ID 查询时，如果该数据源没有映射，可能返回 `ResourceNotFound.DataSourceId`。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 `MappingId` 进一步筛选。
+   * 首次查询不传 `NextToken`。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。
+   * 
+   * @param request - ListNisTrafficAnalyzerDataMappingsRequest
+   * @returns ListNisTrafficAnalyzerDataMappingsResponse
+   */
+  async listNisTrafficAnalyzerDataMappings(request: $_model.ListNisTrafficAnalyzerDataMappingsRequest): Promise<$_model.ListNisTrafficAnalyzerDataMappingsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listNisTrafficAnalyzerDataMappingsWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the name of an existing data source mapping.
+   * 
+   * @remarks
+   * Modifies the name of an existing data source mapping.
+   * This operation does not change the analyzer, data source, or region associated with the mapping. If `MappingName` is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+   * After the modification, you can call `ListNisTrafficAnalyzerDataMappings` and specify the analyzer ID and mapping ID to verify the new name.
+   * 
+   * @param request - ModifyNisTrafficAnalyzerDataMappingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyNisTrafficAnalyzerDataMappingResponse
+   */
+  async modifyNisTrafficAnalyzerDataMappingWithOptions(request: $_model.ModifyNisTrafficAnalyzerDataMappingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyNisTrafficAnalyzerDataMappingResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.mappingId)) {
+      query["MappingId"] = request.mappingId;
+    }
+
+    if (!$dara.isNull(request.mappingName)) {
+      query["MappingName"] = request.mappingName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyNisTrafficAnalyzerDataMapping",
+      version: "2021-12-16",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyNisTrafficAnalyzerDataMappingResponse>(await this.callApi(params, req, runtime), new $_model.ModifyNisTrafficAnalyzerDataMappingResponse({}));
+  }
+
+  /**
+   * Modifies the name of an existing data source mapping.
+   * 
+   * @remarks
+   * Modifies the name of an existing data source mapping.
+   * This operation does not change the analyzer, data source, or region associated with the mapping. If `MappingName` is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+   * After the modification, you can call `ListNisTrafficAnalyzerDataMappings` and specify the analyzer ID and mapping ID to verify the new name.
+   * 
+   * @param request - ModifyNisTrafficAnalyzerDataMappingRequest
+   * @returns ModifyNisTrafficAnalyzerDataMappingResponse
+   */
+  async modifyNisTrafficAnalyzerDataMapping(request: $_model.ModifyNisTrafficAnalyzerDataMappingRequest): Promise<$_model.ModifyNisTrafficAnalyzerDataMappingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
+  }
+
+  /**
+   * 解绑数据源信息
+   * 
+   * @remarks
+   * 调用本接口，移除数据源与流量分析器之间的映射。
+   * 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+   * 映射不存在或已被移除时，再次调用可能返回 `ResourceNotFound.MappingId`。如需确认映射是否已移除，可调用 `ListNisTrafficAnalyzerDataMappings`，传入原分析器 ID 和映射 ID，检查返回列表。
+   * 执行前可设置 `DryRun=true` 预检查。收到 `DryRunOperation` 表示预检查通过，本次未移除映射；实际移除时设置 `DryRun=false`。
+   * 
+   * @param request - RemoveNisTrafficAnalyzerDataMappingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveNisTrafficAnalyzerDataMappingResponse
+   */
+  async removeNisTrafficAnalyzerDataMappingWithOptions(request: $_model.RemoveNisTrafficAnalyzerDataMappingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveNisTrafficAnalyzerDataMappingResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
+    if (!$dara.isNull(request.mappingId)) {
+      query["MappingId"] = request.mappingId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveNisTrafficAnalyzerDataMapping",
+      version: "2021-12-16",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveNisTrafficAnalyzerDataMappingResponse>(await this.callApi(params, req, runtime), new $_model.RemoveNisTrafficAnalyzerDataMappingResponse({}));
+  }
+
+  /**
+   * 解绑数据源信息
+   * 
+   * @remarks
+   * 调用本接口，移除数据源与流量分析器之间的映射。
+   * 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+   * 映射不存在或已被移除时，再次调用可能返回 `ResourceNotFound.MappingId`。如需确认映射是否已移除，可调用 `ListNisTrafficAnalyzerDataMappings`，传入原分析器 ID 和映射 ID，检查返回列表。
+   * 执行前可设置 `DryRun=true` 预检查。收到 `DryRunOperation` 表示预检查通过，本次未移除映射；实际移除时设置 `DryRun=false`。
+   * 
+   * @param request - RemoveNisTrafficAnalyzerDataMappingRequest
+   * @returns RemoveNisTrafficAnalyzerDataMappingResponse
+   */
+  async removeNisTrafficAnalyzerDataMapping(request: $_model.RemoveNisTrafficAnalyzerDataMappingRequest): Promise<$_model.RemoveNisTrafficAnalyzerDataMappingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.removeNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
   }
 
   /**
