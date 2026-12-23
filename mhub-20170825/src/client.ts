@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "Mhub";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("mhub", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -30,6 +34,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a new application in a specified workspace.
+   * 
    * @param request - CreateAppRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateAppResponse
@@ -39,6 +45,14 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.bundleId)) {
       query["BundleId"] = request.bundleId;
+    }
+
+    if (!$dara.isNull(request.complianceConfirmed)) {
+      query["ComplianceConfirmed"] = request.complianceConfirmed;
+    }
+
+    if (!$dara.isNull(request.dataRegion)) {
+      query["DataRegion"] = request.dataRegion;
     }
 
     if (!$dara.isNull(request.encodedIcon)) {
@@ -83,6 +97,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a new application in a specified workspace.
+   * 
    * @param request - CreateAppRequest
    * @returns CreateAppResponse
    */
@@ -92,6 +108,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a workspace. A workspace is a group of applications used to manage a set of related applications.
+   * 
    * @param request - CreateProductRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateProductResponse
@@ -125,6 +143,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a workspace. A workspace is a group of applications used to manage a set of related applications.
+   * 
    * @param request - CreateProductRequest
    * @returns CreateProductResponse
    */
@@ -134,6 +154,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.
+   * 
    * @param request - DeleteAppRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteAppResponse
@@ -163,6 +185,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.
+   * 
    * @param request - DeleteAppRequest
    * @returns DeleteAppResponse
    */
@@ -172,6 +196,12 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a workspace.
+   * 
+   * @remarks
+   * # Before you begin
+   * Delete all applications in the workspace to ensure that the workspace is empty.
+   * 
    * @param request - DeleteProductRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteProductResponse
@@ -201,6 +231,12 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a workspace.
+   * 
+   * @remarks
+   * # Before you begin
+   * Delete all applications in the workspace to ensure that the workspace is empty.
+   * 
    * @param request - DeleteProductRequest
    * @returns DeleteProductResponse
    */
@@ -210,7 +246,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取emas dashboard
+   * Retrieves the dashboard information of an application across various services.
    * 
    * @param request - DescribeDashboardRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -269,7 +305,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取emas dashboard
+   * Retrieves the dashboard information of an application across various services.
    * 
    * @param request - DescribeDashboardRequest
    * @returns DescribeDashboardResponse
@@ -280,7 +316,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 展示用户应用列表
+   * Queries the applications in a specified workspace.
    * 
    * @param request - ListAppsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -323,7 +359,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 展示用户应用列表
+   * Queries the applications in a specified workspace.
    * 
    * @param request - ListAppsRequest
    * @returns ListAppsResponse
@@ -334,7 +370,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分页获取产品(在基座中表达为项目)列表
+   * Queries a list of workspaces.
    * 
    * @param request - ListProductsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -389,7 +425,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分页获取产品(在基座中表达为项目)列表
+   * Queries a list of workspaces.
    * 
    * @param request - ListProductsRequest
    * @returns ListProductsResponse
@@ -400,6 +436,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the application information.
+   * 
    * @param request - ModifyAppRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyAppResponse
@@ -449,6 +487,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the application information.
+   * 
    * @param request - ModifyAppRequest
    * @returns ModifyAppResponse
    */
@@ -458,6 +498,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the basic information of a workspace.
+   * 
    * @param request - ModifyProductRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyProductResponse
@@ -495,6 +537,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the basic information of a workspace.
+   * 
    * @param request - ModifyProductRequest
    * @returns ModifyProductResponse
    */
@@ -504,6 +548,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Activates EMAS. You can use the product only after the service is activated.
+   * 
+   * @remarks
+   * Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.
+   * 
    * @param request - OpenEmasServiceRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns OpenEmasServiceResponse
@@ -533,6 +582,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Activates EMAS. You can use the product only after the service is activated.
+   * 
+   * @remarks
+   * Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.
+   * 
    * @param request - OpenEmasServiceRequest
    * @returns OpenEmasServiceResponse
    */
@@ -542,6 +596,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of an application.
+   * 
    * @param request - QueryAppInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns QueryAppInfoResponse
@@ -571,6 +627,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of an application.
+   * 
    * @param request - QueryAppInfoRequest
    * @returns QueryAppInfoResponse
    */
@@ -580,7 +638,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询应用对应的安全字段
+   * Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.
    * 
    * @param request - QueryAppSecurityInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -611,7 +669,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询应用对应的安全字段
+   * Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.
    * 
    * @param request - QueryAppSecurityInfoRequest
    * @returns QueryAppSecurityInfoResponse
@@ -622,7 +680,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询基座的Product信息
+   * Queries the details of a workspace.
    * 
    * @param request - QueryProductInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -653,7 +711,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询基座的Product信息
+   * Queries the details of a workspace.
    * 
    * @param request - QueryProductInfoRequest
    * @returns QueryProductInfoResponse

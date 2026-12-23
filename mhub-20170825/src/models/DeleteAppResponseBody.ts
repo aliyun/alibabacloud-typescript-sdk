@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class DeleteAppResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The unique ID of the request, used to identify a request.
+   * 
    * @example
    * 126D4DDD-05A5-49B1-B18C-39C4A929BFB2
    */

@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteAppRequest extends $dara.Model {
   /**
    * @remarks
+   * The AppKey of the application. This parameter uniquely identifies an application in API requests.
+   * 
    * This parameter is required.
    * 
    * @example

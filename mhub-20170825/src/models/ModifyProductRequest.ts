@@ -3,14 +3,28 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ModifyProductRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The brief description of the project.
+   * 
+   * @example
+   * test
+   */
   description?: string;
   /**
    * @remarks
+   * The project name. The name must be 1 to 30 characters in length and can contain Chinese characters, uppercase and lowercase letters, digits, and underscores (_).
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * My Workspace
    */
   name?: string;
   /**
    * @remarks
+   * The project ID.
+   * 
    * This parameter is required.
    * 
    * @example

@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribeDashboardResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The returned results.
+   * 
    * @example
    * {
    * 	"success":true,
@@ -19,6 +22,9 @@ export class DescribeDashboardResponseBody extends $dara.Model {
    */
   model?: string;
   /**
+   * @remarks
+   * The unique identifier of the request.
+   * 
    * @example
    * 4CC30A8F-787C-55CA-87A6-7D1BED56067E
    */

@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteProductRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the project to delete.
+   * 
    * This parameter is required.
    * 
    * @example

@@ -20,6 +20,11 @@ export class ListAppsResponseBodyAppInfosAppInfo extends $dara.Model {
   bundleId?: string;
   /**
    * @example
+   * cn
+   */
+  dataRegion?: string;
+  /**
+   * @example
    * 图片 base64 字符串
    */
   encodedIcon?: string;
@@ -53,6 +58,7 @@ export class ListAppsResponseBodyAppInfosAppInfo extends $dara.Model {
       appKey: 'AppKey',
       appName: 'AppName',
       bundleId: 'BundleId',
+      dataRegion: 'DataRegion',
       encodedIcon: 'EncodedIcon',
       industryId: 'IndustryId',
       name: 'Name',
@@ -67,6 +73,7 @@ export class ListAppsResponseBodyAppInfosAppInfo extends $dara.Model {
       appKey: 'string',
       appName: 'string',
       bundleId: 'string',
+      dataRegion: 'string',
       encodedIcon: 'string',
       industryId: 'number',
       name: 'string',
@@ -114,16 +121,29 @@ export class ListAppsResponseBodyAppInfos extends $dara.Model {
 export class ListAppsResponseBody extends $dara.Model {
   appInfos?: ListAppsResponseBodyAppInfos;
   /**
+   * @remarks
+   * The unique identifier of the request.
+   * 
    * @example
    * 126D4DDD-05A5-49B1-B18C-39C4A929BFB2
    */
   requestId?: string;
   /**
+   * @remarks
+   * The total number of applications.
+   * 
    * @example
    * 10
    */
   total?: number;
   /**
+   * @remarks
+   * The current account status. Valid values:
+   * - enabled: Activated.
+   * - disabled: Disabled.
+   * - inDebt: Suspended for 24 hours or less.
+   * - inDebt24h: Suspended for more than 24 hours.
+   * 
    * @example
    * enabled
    */

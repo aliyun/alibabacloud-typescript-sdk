@@ -107,16 +107,30 @@ export class ListProductsResponseBodyProductInfos extends $dara.Model {
 export class ListProductsResponseBody extends $dara.Model {
   productInfos?: ListProductsResponseBodyProductInfos;
   /**
+   * @remarks
+   * The ID of the request.
+   * 
    * @example
    * 126D4DDD-05A5-49B1-B18C-39C4A929BFB2
    */
   requestId?: string;
   /**
+   * @remarks
+   * The total number of query results.
+   * 
    * @example
    * 10
    */
   total?: number;
   /**
+   * @remarks
+   * The current account status. Valid values:
+   *     
+   * - enabled: The account is activated.
+   * - disabled: The account is disabled.
+   * - inDebt: The account is suspended due to overdue payments for 24 hours or less.
+   * - inDebt24h: The account is suspended due to overdue payments for more than 24 hours.
+   * 
    * @example
    * enabled
    */

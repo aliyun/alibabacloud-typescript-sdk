@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class QueryAppSecurityInfoRequest extends $dara.Model {
   /**
    * @remarks
+   * The AppKey of the specified application, which uniquely identifies the application.
+   * 
    * This parameter is required.
    * 
    * @example

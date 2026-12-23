@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class ModifyProductResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The unique identifier of the request.
+   * 
    * @example
    * 126D4DDD-05A5-49B1-B18C-39C4A929BFB2
    */

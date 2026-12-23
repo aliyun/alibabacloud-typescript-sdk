@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class QueryProductInfoRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the project.
+   * 
    * This parameter is required.
    * 
    * @example
