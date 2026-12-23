@@ -6,8 +6,8 @@ export class AddSasModuleTrialRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -16,17 +16,27 @@ export class AddSasModuleTrialRequest extends $dara.Model {
   /**
    * @remarks
    * The module code. Valid values:
-   * - **vulFix**: vulnerability remediation
-   * - **cloudSiem**: threat analysis and response
+   * - **vulFix**: Vulnerability fixing.
+   * - **cloudSiem**: Threat analysis and response.
    * 
    * @example
    * vulFix
    */
   moduleCode?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
       moduleCode: 'ModuleCode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -34,6 +44,7 @@ export class AddSasModuleTrialRequest extends $dara.Model {
     return {
       lang: 'string',
       moduleCode: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

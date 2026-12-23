@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateHoneypotRequest extends $dara.Model {
   /**
    * @remarks
-   * The honeypot image ID.
+   * The ID of the honeypot image.
    * > You can obtain this value from the **HoneypotImageId** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
    * 
    * This parameter is required.
@@ -16,7 +16,7 @@ export class CreateHoneypotRequest extends $dara.Model {
   honeypotImageId?: string;
   /**
    * @remarks
-   * The honeypot image name.
+   * The name of the honeypot image.
    * > You can obtain this value from the **HoneypotImageName** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
    * 
    * This parameter is required.
@@ -37,20 +37,20 @@ export class CreateHoneypotRequest extends $dara.Model {
   honeypotName?: string;
   /**
    * @remarks
-   * The custom configuration of the honeypot in JSON format. The following fields are included:
+   * The custom configurations of the honeypot. The value is in JSON format and includes the following fields:
    * 
-   * - **trojan_git**: The Git counter-intelligence method. Valid values:
-   *     -   **zip**: Git source code package.
-   *     -  **web**: .git folder leak.
-   *     -  **close**: Shutdown.
-   * - **trojan_git_addr**: The Git counter-intelligence endpoint.
-   * - **trojan_git.zip**: The Git counter-intelligence trojan package.
-   * - **burp**: The Burp counter-intelligence method. Valid values:
-   *      - **open**: Enabled.
-   *     - **close**: Shutdown.
-   * - **portrait_option**: The tracing configuration. Valid values:
-   *     - **false**: Shutdown.
-   *     - **true**: Enabled.
+   * - **trojan_git**: the Git countermeasure. Valid values:
+   *     -   **zip**: Git source code package
+   *     -  **web**: .git folder leak
+   *     -  **close**: shutdown
+   * - **trojan_git_addr**: the endpoint for the Git countermeasure
+   * - **trojan_git.zip**: the trojan package for the Git countermeasure
+   * - **burp**: the Burp countermeasure. Valid values:
+   *      - **open**: enabled
+   *     - **close**: shutdown
+   * - **portrait_option**: the tracing configuration. Valid values:
+   *     - **false**: disabled
+   *     - **true**: enabled
    * 
    * @example
    * {\"trojan_git\":\"close\",\"burp\":\"close\",\"portrait_option\":\"false\"}
@@ -59,7 +59,7 @@ export class CreateHoneypotRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the honeypot management node.
-   * > Call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
+   * > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
    * 
    * This parameter is required.
    * 
@@ -67,6 +67,15 @@ export class CreateHoneypotRequest extends $dara.Model {
    * a882e590-b87b-45a6-87b9-d0a3e5a0****
    */
   nodeId?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       honeypotImageId: 'HoneypotImageId',
@@ -74,6 +83,7 @@ export class CreateHoneypotRequest extends $dara.Model {
       honeypotName: 'HoneypotName',
       meta: 'Meta',
       nodeId: 'NodeId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -84,6 +94,7 @@ export class CreateHoneypotRequest extends $dara.Model {
       honeypotName: 'string',
       meta: 'string',
       nodeId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

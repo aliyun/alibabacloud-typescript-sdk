@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchCreateMaliciousNoteResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to determine the cause of the failure.
+   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
    * 
    * @example
    * 200
@@ -38,8 +38,8 @@ export class BatchCreateMaliciousNoteResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the API call was successful. Valid values:
-   * - **true**: Successful.
-   * - **false**: Failed.
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

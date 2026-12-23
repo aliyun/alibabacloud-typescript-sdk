@@ -30,11 +30,17 @@ export class CreateHybridProxyClusterRequest extends $dara.Model {
    * testRemark
    */
   remark?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterName: 'ClusterName',
       ip: 'Ip',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -43,6 +49,7 @@ export class CreateHybridProxyClusterRequest extends $dara.Model {
       clusterName: 'string',
       ip: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

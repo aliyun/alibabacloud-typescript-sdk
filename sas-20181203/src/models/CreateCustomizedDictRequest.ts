@@ -24,6 +24,11 @@ export class CreateCustomizedDictRequest extends $dara.Model {
    */
   override?: boolean;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The source IP address.
    * 
@@ -35,6 +40,7 @@ export class CreateCustomizedDictRequest extends $dara.Model {
     return {
       lang: 'Lang',
       override: 'Override',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -43,6 +49,7 @@ export class CreateCustomizedDictRequest extends $dara.Model {
     return {
       lang: 'string',
       override: 'boolean',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

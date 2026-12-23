@@ -5,9 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class CancelOnceTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the task.
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
-   * >  You can call the [GenerateOnceTask](~~GenerateOnceTask~~) operation to query the IDs of tasks.
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The ID of the task to terminate. You can call the [GenerateOnceTask](~~GenerateOnceTask~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -17,12 +23,14 @@ export class CancelOnceTaskRequest extends $dara.Model {
   taskId?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       taskId: 'TaskId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       taskId: 'string',
     };
   }

@@ -13,6 +13,15 @@ export class DeleteBinarySecurityPolicyRequest extends $dara.Model {
    * policy-auto-bfu7pm
    */
   name?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource directory folder. This is an Alibaba Cloud account.
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -25,6 +34,7 @@ export class DeleteBinarySecurityPolicyRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       name: 'Name',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
     };
@@ -33,6 +43,7 @@ export class DeleteBinarySecurityPolicyRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       name: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
     };

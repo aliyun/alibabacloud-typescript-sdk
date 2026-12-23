@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain name of the image repository.
+   * The domain name of the repository.
    * 
    * @example
    * example.com
@@ -13,10 +13,10 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The additional parameters of the image repository. The value of this parameter contains the following fields:
+   * The additional parameters for the image repository. Parameters include:
    * 
-   * *   **namespace**: the namespace
-   * *   **authToken**: the authorization token
+   * - **namespace**: The namespace.
+   * - **authToken**: The authorization token.
    * 
    * @example
    * [{\"namespace\":\"aa\",\"authToken\":\"aa\"}]
@@ -26,8 +26,8 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
    * @remarks
    * The network type. Valid values:
    * 
-   * *   **1**: Internet
-   * *   **2**: Virtual Private Cloud (VPC)
+   * - **1**: Internet.
+   * - **2**: VPC.
    * 
    * @example
    * 1
@@ -43,7 +43,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   password?: string;
   /**
    * @remarks
-   * The number of days during which assets can be retained.
+   * The validity period of the asset in days.
    * 
    * @example
    * 30
@@ -51,10 +51,10 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   persistenceDay?: number;
   /**
    * @remarks
-   * The type of the protocol. Valid values:
+   * The protocol type. Valid values:
    * 
-   * *   **1**: HTTP
-   * *   **2**: HTTPS
+   * - **1**: HTTP.
+   * - **2**: HTTPS.
    * 
    * @example
    * 1
@@ -62,7 +62,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   protocolType?: number;
   /**
    * @remarks
-   * The region ID of the image repository.
+   * The region ID of the repository.
    * 
    * @example
    * cn-shanghai
@@ -70,7 +70,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The IP address of the image repository.
+   * The IP address of the repository.
    * 
    * @example
    * 114.55.XXX.XXX
@@ -88,7 +88,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
    * @remarks
    * The type of the image repository. Valid values:
    * 
-   * *   **CI/CD**: Jenkins
+   * - **CI/CD**: Jenkins environment.
    * 
    * @example
    * CI/CD
@@ -96,19 +96,24 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   registryType?: string;
   /**
    * @remarks
-   * The version of the image repository. Default value: -. Valid values:
+   * The version of the image repository. Default value: **-**. Valid values:
    * 
-   * *   **-**: the default version
-   * *   **V1**: V1.0
-   * *   **V2**: V2.0
+   * - **-**: Default.
+   * - **V1**: Version 1.0.
+   * - **V2**: Version 2.0.
    * 
    * @example
    * V1
    */
   registryVersion?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The source IP address of the request.
+   * The IP address of the request source.
    * 
    * @example
    * 41.121.XXX.XXX
@@ -116,7 +121,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The number of images that can be scanned per hour.
+   * The number of images scanned per hour.
    * 
    * @example
    * 30
@@ -132,7 +137,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   userName?: string;
   /**
    * @remarks
-   * The ID of the VPC.
+   * The instance ID of the VPC.
    * 
    * @example
    * vpc-2ze4aoqgeu51ydfb8****
@@ -140,7 +145,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The whitelist of IP addresses.
+   * The IP address whitelist.
    * 
    * @example
    * 192.168.XXX.XXX
@@ -159,6 +164,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
       registryName: 'RegistryName',
       registryType: 'RegistryType',
       registryVersion: 'RegistryVersion',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       transPerHour: 'TransPerHour',
       userName: 'UserName',
@@ -180,6 +186,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
       registryName: 'string',
       registryType: 'string',
       registryVersion: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       transPerHour: 'number',
       userName: 'string',

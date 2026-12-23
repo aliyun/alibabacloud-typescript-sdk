@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMaliciousNoteRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the alert event to which you want to add remarks.
-   * 
-   * >  You can call the [ListAgentlessMaliciousFiles](~~ListAgentlessMaliciousFiles~~) operation to obtain the ID of the alert event from the NoteId parameter.
+   * The ID of the alert event to which you want to add a note.
+   * >You can obtain this parameter by calling the [ListAgentlessMaliciousFiles](~~ListAgentlessMaliciousFiles~~) operation and viewing the NoteId field.
    * 
    * This parameter is required.
    * 
@@ -17,7 +16,7 @@ export class CreateMaliciousNoteRequest extends $dara.Model {
   eventId?: number;
   /**
    * @remarks
-   * The remarks that you want to add.
+   * The note to add.
    * 
    * This parameter is required.
    * 
@@ -25,10 +24,20 @@ export class CreateMaliciousNoteRequest extends $dara.Model {
    * Ignore
    */
   note?: string;
+  /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud accounts).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       eventId: 'EventId',
       note: 'Note',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -36,6 +45,7 @@ export class CreateMaliciousNoteRequest extends $dara.Model {
     return {
       eventId: 'number',
       note: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

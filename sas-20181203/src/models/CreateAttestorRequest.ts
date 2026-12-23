@@ -46,6 +46,11 @@ export class CreateAttestorRequest extends $dara.Model {
    * attestor
    */
   remark?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -62,6 +67,7 @@ export class CreateAttestorRequest extends $dara.Model {
       keyVersionId: 'KeyVersionId',
       name: 'Name',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
     };
@@ -74,6 +80,7 @@ export class CreateAttestorRequest extends $dara.Model {
       keyVersionId: 'string',
       name: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
     };

@@ -7,13 +7,13 @@ export class CreateFileProtectRuleRequest extends $dara.Model {
    * @remarks
    * The alert notification level. Valid values:
    * 
-   * - 0: no alert
+   * - 0: No alert.
    * 
-   * - 1: reminder
+   * - 1: Reminder.
    * 
-   * - 2: suspicious
+   * - 2: Suspicious.
    * 
-   * - 3: high-risk
+   * - 3: High-risk.
    * 
    * @example
    * 0
@@ -21,14 +21,14 @@ export class CreateFileProtectRuleRequest extends $dara.Model {
   alertLevel?: number;
   /**
    * @remarks
-   * The list of file operations.
+   * The list of operations performed on files.
    * 
    * This parameter is required.
    */
   fileOps?: string[];
   /**
    * @remarks
-   * The list of file paths to monitor. Wildcards are supported.
+   * The list of monitored file paths. Wildcards are supported.
    * 
    * This parameter is required.
    */
@@ -37,8 +37,8 @@ export class CreateFileProtectRuleRequest extends $dara.Model {
    * @remarks
    * The operating system type. Valid values:
    * 
-   * - **windows**: Windows
-   * - **linux**: Linux
+   * - **windows**: Windows.
+   * - **linux**: Linux.
    * 
    * @example
    * linux
@@ -46,18 +46,27 @@ export class CreateFileProtectRuleRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The list of process paths to monitor. Wildcards are supported.
+   * The list of paths monitored by processes. Wildcards are supported.
    * 
    * This parameter is required.
    */
   procPaths?: string[];
   /**
    * @remarks
-   * The action that the rule takes on the client. Valid values:
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
-   * - pass: allow
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The action of the rule on the client. Valid values:
    * 
-   * - alert: alert
+   * - pass: Allow.
+   * 
+   * - alert: Alert.
    * 
    * This parameter is required.
    * 
@@ -77,7 +86,7 @@ export class CreateFileProtectRuleRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The rule status. Valid values:
+   * The status of the rule.
    * - **1**: Enabled.
    * - **0**: Disabled.
    * 
@@ -87,7 +96,7 @@ export class CreateFileProtectRuleRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The switch ID associated with the rule.
+   * The ID of the switch associated with the rule.
    * 
    * @example
    * FILE_PROTECT_RULE_SWITCH_TYPE_0000
@@ -100,6 +109,7 @@ export class CreateFileProtectRuleRequest extends $dara.Model {
       filePaths: 'FilePaths',
       platform: 'Platform',
       procPaths: 'ProcPaths',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       ruleName: 'RuleName',
       status: 'Status',
@@ -114,6 +124,7 @@ export class CreateFileProtectRuleRequest extends $dara.Model {
       filePaths: { 'type': 'array', 'itemType': 'string' },
       platform: 'string',
       procPaths: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'string',
       ruleName: 'string',
       status: 'number',

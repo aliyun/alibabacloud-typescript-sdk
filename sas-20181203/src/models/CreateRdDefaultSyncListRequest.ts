@@ -13,15 +13,18 @@ export class CreateRdDefaultSyncListRequest extends $dara.Model {
    * fd-BwoXuf****,fd-CFamY7****
    */
   folderIds?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       folderIds: 'FolderIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       folderIds: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

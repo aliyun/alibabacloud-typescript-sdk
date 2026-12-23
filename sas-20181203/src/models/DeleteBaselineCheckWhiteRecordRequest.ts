@@ -25,6 +25,11 @@ export class DeleteBaselineCheckWhiteRecordRequest extends $dara.Model {
    */
   recordIds?: number[];
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The data source. Valid values:
    * - **default**: server baseline
@@ -39,6 +44,7 @@ export class DeleteBaselineCheckWhiteRecordRequest extends $dara.Model {
       checkIds: 'CheckIds',
       lang: 'Lang',
       recordIds: 'RecordIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
     };
   }
@@ -48,6 +54,7 @@ export class DeleteBaselineCheckWhiteRecordRequest extends $dara.Model {
       checkIds: { 'type': 'array', 'itemType': 'number' },
       lang: 'string',
       recordIds: { 'type': 'array', 'itemType': 'number' },
+      resourceDirectoryAccountId: 'number',
       source: 'string',
     };
   }

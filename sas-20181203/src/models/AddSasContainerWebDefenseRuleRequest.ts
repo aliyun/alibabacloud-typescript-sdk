@@ -13,10 +13,9 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   backupPath?: string;
   /**
    * @remarks
-   * The prevention mode. Valid values:
-   * 
-   * *   **block**
-   * *   **audit**
+   * The action to perform. Valid values:
+   * - **block**: Block.
+   * - **audit**: Alert.
    * 
    * @example
    * audit
@@ -24,7 +23,7 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   defenseMode?: string;
   /**
    * @remarks
-   * The path that you want to protect.
+   * The defense path.
    * 
    * This parameter is required.
    * 
@@ -34,7 +33,7 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   defensePath?: string;
   /**
    * @remarks
-   * The file that you want to exclude.
+   * The excluded files.
    * 
    * @example
    * /usr/test/aa
@@ -42,7 +41,7 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   excludeFile?: string;
   /**
    * @remarks
-   * The path to the file that you want to exclude.
+   * The excluded file path.
    * 
    * @example
    * /usr/test/tt
@@ -50,7 +49,7 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   excludeFilePath?: string;
   /**
    * @remarks
-   * The type of the file that you want to exclude.
+   * The excluded file type.
    * 
    * @example
    * jsp
@@ -58,10 +57,9 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   excludeFileType?: string;
   /**
    * @remarks
-   * The protecion mode. Valid values:
-   * 
-   * *   **0**: basic mode (whitelist)
-   * *   **1**: complex mode (blacklist)
+   * Defense mode. Valid values:
+   * - **0**: Basic pattern (whitelist).
+   * - **1**: Complex pattern (blacklist).
    * 
    * This parameter is required.
    * 
@@ -71,7 +69,7 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   guardType?: number;
   /**
    * @remarks
-   * The file that you want to include.
+   * The included files.
    * 
    * @example
    * /usr/test/t1
@@ -79,7 +77,7 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   includeFile?: string;
   /**
    * @remarks
-   * The type of the file that you want to include.
+   * The included file type.
    * 
    * @example
    * *.jsp
@@ -87,7 +85,7 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   includeFileType?: string;
   /**
    * @remarks
-   * The processes that you want to add to the whitelist.
+   * The list of whitelisted processes.
    * 
    * This parameter is required.
    */
@@ -137,9 +135,14 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
 export class AddSasContainerWebDefenseRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The paths that you want to protect.
+   * The list of defense paths for the rule.
    */
   pathConfDTOList?: AddSasContainerWebDefenseRuleRequestPathConfDTOList[];
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The name of the rule.
@@ -151,6 +154,7 @@ export class AddSasContainerWebDefenseRuleRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       pathConfDTOList: 'PathConfDTOList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleName: 'RuleName',
     };
   }
@@ -158,6 +162,7 @@ export class AddSasContainerWebDefenseRuleRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       pathConfDTOList: { 'type': 'array', 'itemType': AddSasContainerWebDefenseRuleRequestPathConfDTOList },
+      resourceDirectoryAccountId: 'number',
       ruleName: 'string',
     };
   }

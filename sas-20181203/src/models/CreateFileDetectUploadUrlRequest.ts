@@ -56,6 +56,11 @@ export class CreateFileDetectUploadUrlRequest extends $dara.Model {
    */
   hashKeyList?: string[];
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The file type. Valid values:
    * - **0**: Uncertain file type.
@@ -70,6 +75,7 @@ export class CreateFileDetectUploadUrlRequest extends $dara.Model {
     return {
       hashKeyContextList: 'HashKeyContextList',
       hashKeyList: 'HashKeyList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -78,6 +84,7 @@ export class CreateFileDetectUploadUrlRequest extends $dara.Model {
     return {
       hashKeyContextList: { 'type': 'array', 'itemType': CreateFileDetectUploadUrlRequestHashKeyContextList },
       hashKeyList: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       type: 'number',
     };
   }

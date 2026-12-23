@@ -18,11 +18,17 @@ export class AddFileProtectBindMachineRequest extends $dara.Model {
    * The list of servers for which the file protection feature is disabled.
    */
   noneUuids?: string[];
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       alertUuids: 'AlertUuids',
       blockUuids: 'BlockUuids',
       noneUuids: 'NoneUuids',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -31,6 +37,7 @@ export class AddFileProtectBindMachineRequest extends $dara.Model {
       alertUuids: { 'type': 'array', 'itemType': 'string' },
       blockUuids: { 'type': 'array', 'itemType': 'string' },
       noneUuids: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

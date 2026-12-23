@@ -23,6 +23,11 @@ export class CreateOrUpdateAutoTagRuleRequest extends $dara.Model {
    */
   expression?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The description of the rule.
    * 
@@ -78,6 +83,7 @@ export class CreateOrUpdateAutoTagRuleRequest extends $dara.Model {
     return {
       checkAll: 'CheckAll',
       expression: 'Expression',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleDesc: 'RuleDesc',
       ruleId: 'RuleId',
       ruleName: 'RuleName',
@@ -90,6 +96,7 @@ export class CreateOrUpdateAutoTagRuleRequest extends $dara.Model {
     return {
       checkAll: 'boolean',
       expression: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleDesc: 'string',
       ruleId: 'number',
       ruleName: 'string',

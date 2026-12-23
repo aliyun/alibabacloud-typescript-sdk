@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class AddInstallCodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The validity period of the installation command. The value is a 13-digit timestamp.
-   * 
-   * >  The installation command is valid only within the validity period. An expired installation command cannot be used to install the Security Center agent.
+   * The expiration date of the installation verification code. The value is a 13-digit timestamp.
+   * >The installation verification code can only be used within its validity period. An expired installation verification code cannot be used.
    * 
    * @example
    * 1680257463853
@@ -15,9 +14,8 @@ export class AddInstallCodeRequest extends $dara.Model {
   expiredDate?: number;
   /**
    * @remarks
-   * The ID of the asset group to which you want to add the asset.
-   * 
-   * > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the IDs of asset groups.
+   * The ID of the group to which the asset is to be bound.
+   * >You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the value of this parameter.
    * 
    * @example
    * 8076980
@@ -27,8 +25,9 @@ export class AddInstallCodeRequest extends $dara.Model {
    * @remarks
    * Specifies whether to create an image. Default value: **false**. Valid values:
    * 
-   * *   **false**: does not create an image.
-   * *   **true**: creates an image.
+   * - **false**: No
+   * 
+   * - **true**: Yes
    * 
    * @example
    * false
@@ -36,10 +35,11 @@ export class AddInstallCodeRequest extends $dara.Model {
   onlyImage?: boolean;
   /**
    * @remarks
-   * The operating system of the asset. Default value: **linux**. Valid values:
+   * The operating system of the instance. Default value: **linux**. Valid values:
    * 
-   * *   **linux**
-   * *   **windows**
+   * - **linux**: Linux
+   * 
+   * - **windows**: Windows
    * 
    * @example
    * linux
@@ -61,11 +61,12 @@ export class AddInstallCodeRequest extends $dara.Model {
    * proxy_test
    */
   proxyCluster?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The name of the service provider for the asset. Default value: **ALIYUN**.
+   * The name of the service provider of the asset. Default value: **ALIYUN**.
    * 
-   * >  You can call the [DescribeVendorList](~~DescribeVendorList~~) operation to query the names of service providers.
+   * >You can call the [DescribeVendorList](~~DescribeVendorList~~) operation to query the value of this parameter.
    * 
    * @example
    * ALIYUN
@@ -79,6 +80,7 @@ export class AddInstallCodeRequest extends $dara.Model {
       os: 'Os',
       privateLinkId: 'PrivateLinkId',
       proxyCluster: 'ProxyCluster',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       vendorName: 'VendorName',
     };
   }
@@ -91,6 +93,7 @@ export class AddInstallCodeRequest extends $dara.Model {
       os: 'string',
       privateLinkId: 'number',
       proxyCluster: 'string',
+      resourceDirectoryAccountId: 'number',
       vendorName: 'string',
     };
   }

@@ -14,7 +14,7 @@ export class BatchUpdateMaliciousFileWhitelistConfigRequestConfigList extends $d
   /**
    * @remarks
    * The alerting name. Valid values:
-   * - **ALL**: all Alarm Metrics.
+   * - **ALL**: All Alarm Metrics.
    * 
    * @example
    * ALL
@@ -22,7 +22,7 @@ export class BatchUpdateMaliciousFileWhitelistConfigRequestConfigList extends $d
   eventName?: string;
   /**
    * @remarks
-   * The field used to determine the whitelist for sensitive file alerts.
+   * The field used for whitelist determination in sensitive file alerts.
    * 
    * @example
    * fileMd5
@@ -38,8 +38,8 @@ export class BatchUpdateMaliciousFileWhitelistConfigRequestConfigList extends $d
   fieldValue?: string;
   /**
    * @remarks
-   * The operator used to evaluate the rule. Valid values:
-   * - strEqual: equal to.
+   * The operator used for rule determination. Valid values:
+   * - strEqual: String equality.
    * 
    * @example
    * strEqual
@@ -48,7 +48,7 @@ export class BatchUpdateMaliciousFileWhitelistConfigRequestConfigList extends $d
   /**
    * @remarks
    * The business source. Valid values:
-   * - agentless: agentless detection.
+   * - agentless: Agentless detection.
    * 
    * @example
    * agentless
@@ -57,8 +57,8 @@ export class BatchUpdateMaliciousFileWhitelistConfigRequestConfigList extends $d
   /**
    * @remarks
    * The type of the target to which the rule applies. Valid values:
-   * - ALL: all assets.
-   * - SELECTION_KEY: assets selected by using the asset selection component.
+   * - ALL: All assets.
+   * - SELECTION_KEY: Assets selected by using the asset selection component.
    * 
    * @example
    * ALL
@@ -66,9 +66,9 @@ export class BatchUpdateMaliciousFileWhitelistConfigRequestConfigList extends $d
   targetType?: string;
   /**
    * @remarks
-   * The scope of the target to which the rule applies. Valid values:
-   * - ALL: all assets.
-   * - Other values: the key of the asset scope selected by using the asset selection component.
+   * The target scope to which the rule applies. Valid values:
+   * - ALL: All assets.
+   * - Other values: The key of the asset scope selected by using the asset selection component.
    * 
    * @example
    * ALL
@@ -115,15 +115,26 @@ export class BatchUpdateMaliciousFileWhitelistConfigRequest extends $dara.Model 
    * The list of whitelist rules for sensitive file alerts in agentless detection.
    */
   configList?: BatchUpdateMaliciousFileWhitelistConfigRequestConfigList[];
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       configList: 'ConfigList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       configList: { 'type': 'array', 'itemType': BatchUpdateMaliciousFileWhitelistConfigRequestConfigList },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

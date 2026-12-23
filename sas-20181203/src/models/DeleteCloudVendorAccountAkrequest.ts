@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCloudVendorAccountAKRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the AccessKey pair.
+   * The unique ID of the AccessKey (AK).
+   * 
+   * > You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the AuthId.
+   * > -
    * 
    * This parameter is required.
    * 
@@ -15,13 +18,15 @@ export class DeleteCloudVendorAccountAKRequest extends $dara.Model {
   authId?: number;
   /**
    * @remarks
-   * The modules that are associated with the AccessKey pair.
+   * The list of modules associated with the AK.
    */
   authModules?: string[];
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       authId: 'AuthId',
       authModules: 'AuthModules',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -29,6 +34,7 @@ export class DeleteCloudVendorAccountAKRequest extends $dara.Model {
     return {
       authId: 'number',
       authModules: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

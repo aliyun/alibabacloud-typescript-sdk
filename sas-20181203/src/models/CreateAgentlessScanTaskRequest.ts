@@ -125,6 +125,11 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
    */
   releaseAfterScan?: boolean;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The region ID of the resource to be detected, such as cn-hangzhou.
    * 
@@ -178,6 +183,7 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
       from: 'From',
       regionId: 'RegionId',
       releaseAfterScan: 'ReleaseAfterScan',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceRegionId: 'ResourceRegionId',
       scanDataDisk: 'ScanDataDisk',
       targetType: 'TargetType',
@@ -194,6 +200,7 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
       from: 'string',
       regionId: 'string',
       releaseAfterScan: 'boolean',
+      resourceDirectoryAccountId: 'number',
       resourceRegionId: 'string',
       scanDataDisk: 'boolean',
       targetType: 'number',

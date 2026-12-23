@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class ListAssetCleanConfigRequest extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+   * 
    * @example
    * 127608589417****
    */

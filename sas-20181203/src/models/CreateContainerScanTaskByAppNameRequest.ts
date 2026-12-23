@@ -29,11 +29,13 @@ export class CreateContainerScanTaskByAppNameRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       appNames: 'AppNames',
       clusterId: 'ClusterId',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -42,6 +44,7 @@ export class CreateContainerScanTaskByAppNameRequest extends $dara.Model {
       appNames: 'string',
       clusterId: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

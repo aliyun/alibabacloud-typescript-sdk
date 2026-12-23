@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateInterceptionTargetRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the application to which the network object belongs.
+   * Specifies the application name included in the network object.
    * 
    * @example
    * frontend
@@ -29,12 +29,12 @@ export class CreateInterceptionTargetRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * An array that consists of the images of the network object.
+   * Specifies the list of images included in the network object.
    */
   imageList?: string[];
   /**
    * @remarks
-   * The namespace to which the network object belongs.
+   * Specifies the namespace included in the network object.
    * 
    * This parameter is required.
    * 
@@ -44,12 +44,21 @@ export class CreateInterceptionTargetRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * An array that consists of the labels specified for the network object.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * Specifies the list of tags included in the network object.
    */
   tagList?: string[];
   /**
    * @remarks
-   * The name of the object to be blocked.
+   * The name of the interception target.
    * 
    * This parameter is required.
    * 
@@ -59,9 +68,8 @@ export class CreateInterceptionTargetRequest extends $dara.Model {
   targetName?: string;
   /**
    * @remarks
-   * The object type. Valid value:
-   * 
-   * *   **IMAGE**
+   * The object type. Valid values:
+   * - **IMAGE**: image
    * 
    * This parameter is required.
    * 
@@ -76,6 +84,7 @@ export class CreateInterceptionTargetRequest extends $dara.Model {
       clusterName: 'ClusterName',
       imageList: 'ImageList',
       namespace: 'Namespace',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       tagList: 'TagList',
       targetName: 'TargetName',
       targetType: 'TargetType',
@@ -89,6 +98,7 @@ export class CreateInterceptionTargetRequest extends $dara.Model {
       clusterName: 'string',
       imageList: { 'type': 'array', 'itemType': 'string' },
       namespace: 'string',
+      resourceDirectoryAccountId: 'number',
       tagList: { 'type': 'array', 'itemType': 'string' },
       targetName: 'string',
       targetType: 'string',

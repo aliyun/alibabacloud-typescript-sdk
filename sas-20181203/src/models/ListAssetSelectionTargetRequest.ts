@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAssetSelectionTargetRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return. Pages start from page 1. Default value: 1.
+   * The page number of the current page. Pages start from 1. Default value: 1.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListAssetSelectionTargetRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The maximum number of entries to return on each page during paging.
    * 
    * This parameter is required.
    * 
@@ -24,13 +24,17 @@ export class ListAssetSelectionTargetRequest extends $dara.Model {
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The globally unique identifier (GUID) of the asset.
+   * The unique identifier of the current asset selection.
    * 
    * This parameter is required.
    * 

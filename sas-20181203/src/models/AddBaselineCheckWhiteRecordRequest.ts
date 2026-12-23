@@ -6,6 +6,7 @@ export class AddBaselineCheckWhiteRecordRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the check item.
+   * 
    * > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the check item ID.
    * 
    * @example
@@ -32,6 +33,15 @@ export class AddBaselineCheckWhiteRecordRequest extends $dara.Model {
   reason?: string;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The data source. If this parameter is left empty, servers are queried by default. Valid values:
    * - **default**: server
    * - **agentless**: agentless
@@ -55,6 +65,7 @@ export class AddBaselineCheckWhiteRecordRequest extends $dara.Model {
       checkId: 'CheckId',
       lang: 'Lang',
       reason: 'Reason',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       targetType: 'TargetType',
     };
@@ -65,6 +76,7 @@ export class AddBaselineCheckWhiteRecordRequest extends $dara.Model {
       checkId: 'number',
       lang: 'string',
       reason: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       targetType: 'string',
     };

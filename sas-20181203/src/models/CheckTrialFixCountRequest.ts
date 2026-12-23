@@ -5,31 +5,33 @@ import * as $dara from '@darabonba/typescript';
 export class CheckTrialFixCountRequest extends $dara.Model {
   /**
    * @remarks
-   * The information about the vulnerability. The value of this parameter is in the JSON format and contains the following fields:
+   * The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:
    * 
-   * *   **name**: the name of the vulnerability.
+   * - **name**: The name of the vulnerability.
+   * - **uuid**: The UUID of the server where the vulnerability exists.
+   * - **tag**: The tag of the vulnerability. Valid values:
+   *     - **oval**: Linux software vulnerability
+   *     - **system**: Windows system vulnerability
+   *     - **cms**: Web-CMS vulnerability
    * 
-   * *   **uuid**: the UUID of the server on which the vulnerability is detected.
-   * 
-   * *   **tag**: the tag that is added to the vulnerability. Valid values:
-   * 
-   *     *   **oval**: Linux software vulnerability.
-   *     *   **system**: Windows system vulnerability.
-   *     *   **cms**: Web-CMS vulnerability.
-   * 
-   * >  You must specify a value for Info or values for VulNames and Uuids to identify a vulnerability.
+   * > Pass this parameter by using Info or by using a combination of VulNames and Uuids.
    * 
    * @example
    * [{\"name\":\"oval:com.redhat.rhsa:def:20192143\",\"uuid\":\"80ee3226-1f96-4da0-a3ed-55c104e2****\",\"tag\":\"oval\"}]
    */
   info?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The type of the vulnerability that you want to fix. Valid values:
+   * The type of the vulnerability to be fixed. Valid values:
    * 
-   * *   **cve**: Linux software vulnerability.
-   * *   **sys**: Windows system vulnerability.
-   * *   **cms**: Web-CMS vulnerability.
+   * - **cve**: Linux vulnerability
+   * - **sys**: Windows vulnerability
+   * - **cms**: Web-CMS vulnerability
    * 
    * This parameter is required.
    * 
@@ -39,17 +41,18 @@ export class CheckTrialFixCountRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The UUIDs of the servers.
+   * The list of server UUIDs.
    */
   uuids?: string[];
   /**
    * @remarks
-   * The names of the vulnerabilities.
+   * The list of vulnerability names.
    */
   vulNames?: string[];
   static names(): { [key: string]: string } {
     return {
       info: 'Info',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
       uuids: 'Uuids',
       vulNames: 'VulNames',
@@ -59,6 +62,7 @@ export class CheckTrialFixCountRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       info: 'string',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
       uuids: { 'type': 'array', 'itemType': 'string' },
       vulNames: { 'type': 'array', 'itemType': 'string' },

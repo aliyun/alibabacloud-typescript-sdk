@@ -72,6 +72,11 @@ export class CreateSasTrialRequest extends $dara.Model {
    */
   requestForm?: CreateSasTrialRequestRequestForm;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The trial type. Valid values:
    * - **0**: Trial not allowed.
@@ -104,6 +109,7 @@ export class CreateSasTrialRequest extends $dara.Model {
       fromEcs: 'FromEcs',
       lang: 'Lang',
       requestForm: 'RequestForm',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       tryType: 'TryType',
       tryVersion: 'TryVersion',
     };
@@ -116,6 +122,7 @@ export class CreateSasTrialRequest extends $dara.Model {
       fromEcs: 'boolean',
       lang: 'string',
       requestForm: CreateSasTrialRequestRequestForm,
+      resourceDirectoryAccountId: 'number',
       tryType: 'number',
       tryVersion: 'number',
     };

@@ -3,12 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ChangeUserLangRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The new language. Valid values:
+   * Sets the language. Valid values:
    * 
-   * *   zh: Chinese
-   * *   en: English
+   * - zh: Chinese.
+   * - en: English.
    * 
    * @example
    * zh
@@ -16,12 +17,14 @@ export class ChangeUserLangRequest extends $dara.Model {
   userLang?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       userLang: 'UserLang',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       userLang: 'string',
     };
   }

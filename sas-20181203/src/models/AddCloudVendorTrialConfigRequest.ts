@@ -5,11 +5,6 @@ import * as $dara from '@darabonba/typescript';
 export class AddCloudVendorTrialConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the AccessKey.
-   * 
-   * > You can call [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) to retrieve the AuthId.
-   * > -
-   * 
    * This parameter is required.
    * 
    * @example
@@ -18,10 +13,6 @@ export class AddCloudVendorTrialConfigRequest extends $dara.Model {
   authId?: number;
   /**
    * @remarks
-   * The multi-cloud configuration information:
-   * - *AWS*: Specify the sqsQueueName and sqsRegion parameters.
-   * - *Tencent*: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.
-   * 
    * This parameter is required.
    * 
    * @example
@@ -29,19 +20,12 @@ export class AddCloudVendorTrialConfigRequest extends $dara.Model {
    */
   authInfo?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The cloud asset vendor. Valid values:
-   * 
-   * - **Tencent**: Tencent Cloud
-   * - **HUAWEICLOUD**: Huawei Cloud
-   * - **Azure**: Azure
-   * - **AWS**: AWS
-   * - **VOLCENGINE**: Volcengine
-   * - **google**: Google Cloud
-   * - **CHAITIN**: Chaitin Tech
-   * - **FORTINET**: Fortinet
-   * - **THREATBOOK**: ThreatBook
-   * 
    * This parameter is required.
    * 
    * @example
@@ -52,6 +36,7 @@ export class AddCloudVendorTrialConfigRequest extends $dara.Model {
     return {
       authId: 'AuthId',
       authInfo: 'AuthInfo',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       vendor: 'Vendor',
     };
   }
@@ -60,6 +45,7 @@ export class AddCloudVendorTrialConfigRequest extends $dara.Model {
     return {
       authId: 'number',
       authInfo: 'string',
+      resourceDirectoryAccountId: 'number',
       vendor: 'string',
     };
   }

@@ -58,6 +58,7 @@ export class CreateUniRestorePlanRequest extends $dara.Model {
    * 2022-10-29 01:06:24
    */
   resetTime?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The database recovery information when the recovered database type is MSSQL. The value is a JSON string that contains the following fields:
@@ -88,6 +89,7 @@ export class CreateUniRestorePlanRequest extends $dara.Model {
       policyId: 'PolicyId',
       resetScn: 'ResetScn',
       resetTime: 'ResetTime',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       restoreInfo: 'RestoreInfo',
       timePoint: 'TimePoint',
     };
@@ -100,6 +102,7 @@ export class CreateUniRestorePlanRequest extends $dara.Model {
       policyId: 'number',
       resetScn: 'string',
       resetTime: 'string',
+      resourceDirectoryAccountId: 'number',
       restoreInfo: 'string',
       timePoint: 'number',
     };

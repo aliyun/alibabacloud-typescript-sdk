@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteBackupPolicyMachineRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the anti-ransomware policy.
-   * 
-   * > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query the IDs of anti-ransomware policies.
+   * The ID of the anti-ransomware backup policy.
+   * > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -17,12 +16,10 @@ export class DeleteBackupPolicyMachineRequest extends $dara.Model {
   policyId?: number;
   /**
    * @remarks
-   * The version of the anti-ransomware policy. Valid values:
-   * 
-   * *   **1.0.0**
-   * *   **2.0.0**
-   * 
-   * >  You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query the versions of anti-ransomware policies.
+   * The version of the policy. Valid values:
+   * - **1.0.0**
+   * - **2.0.0**
+   * > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -31,10 +28,15 @@ export class DeleteBackupPolicyMachineRequest extends $dara.Model {
    */
   policyVersion?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The UUID of the server to which the anti-ransomware policy is applied.
+   * The UUID of the server protected by the anti-ransomware backup policy.
    * 
-   * > You must specify at least one of the `UuidList` and `Uuid` parameters.
+   * > Either UuidList or UUID must be specified.
    * 
    * @example
    * 083036e9-8411-4a9d-83af-9acbd****
@@ -42,15 +44,16 @@ export class DeleteBackupPolicyMachineRequest extends $dara.Model {
   uuid?: string;
   /**
    * @remarks
-   * The UUIDs of the servers to which the anti-ransomware policy is applied.
+   * The list of UUIDs of the servers protected by the anti-ransomware backup policy.
    * 
-   * > You must specify at least one of the `UuidList` and `Uuid` parameters.
+   * > Either UuidList or UUID must be specified.
    */
   uuidList?: string[];
   static names(): { [key: string]: string } {
     return {
       policyId: 'PolicyId',
       policyVersion: 'PolicyVersion',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuid: 'Uuid',
       uuidList: 'UuidList',
     };
@@ -60,6 +63,7 @@ export class DeleteBackupPolicyMachineRequest extends $dara.Model {
     return {
       policyId: 'number',
       policyVersion: 'string',
+      resourceDirectoryAccountId: 'number',
       uuid: 'string',
       uuidList: { 'type': 'array', 'itemType': 'string' },
     };

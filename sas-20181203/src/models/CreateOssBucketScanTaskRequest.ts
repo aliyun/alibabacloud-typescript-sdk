@@ -63,6 +63,11 @@ export class CreateOssBucketScanTaskRequest extends $dara.Model {
    */
   lastModifiedStartTime?: number;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The detection mode. Valid values:
    * 
@@ -97,6 +102,7 @@ export class CreateOssBucketScanTaskRequest extends $dara.Model {
       keyPrefixList: 'KeyPrefixList',
       keySuffixList: 'KeySuffixList',
       lastModifiedStartTime: 'LastModifiedStartTime',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanMode: 'ScanMode',
       source: 'Source',
     };
@@ -113,6 +119,7 @@ export class CreateOssBucketScanTaskRequest extends $dara.Model {
       keyPrefixList: { 'type': 'array', 'itemType': 'string' },
       keySuffixList: { 'type': 'array', 'itemType': 'string' },
       lastModifiedStartTime: 'number',
+      resourceDirectoryAccountId: 'number',
       scanMode: 'number',
       source: 'string',
     };

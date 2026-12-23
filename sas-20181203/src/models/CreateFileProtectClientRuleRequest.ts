@@ -67,6 +67,11 @@ export class CreateFileProtectClientRuleRequest extends $dara.Model {
    */
   procPaths?: string[];
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The action to perform when the rule is matched. Valid values:
    * 
@@ -121,6 +126,7 @@ export class CreateFileProtectClientRuleRequest extends $dara.Model {
       fileTypes: 'FileTypes',
       platform: 'Platform',
       procPaths: 'ProcPaths',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       ruleName: 'RuleName',
       status: 'Status',
@@ -138,6 +144,7 @@ export class CreateFileProtectClientRuleRequest extends $dara.Model {
       fileTypes: { 'type': 'array', 'itemType': 'string' },
       platform: 'string',
       procPaths: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'string',
       ruleName: 'string',
       status: 'number',

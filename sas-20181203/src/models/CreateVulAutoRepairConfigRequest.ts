@@ -49,7 +49,7 @@ export class CreateVulAutoRepairConfigRequestVulAutoRepairConfigList extends $da
 export class CreateVulAutoRepairConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The reason for adding the vulnerabilities that can be automatically fixed.
+   * The reason for adding the auto-fixable vulnerability.
    * 
    * @example
    * TestAutoRepair
@@ -57,9 +57,18 @@ export class CreateVulAutoRepairConfigRequest extends $dara.Model {
   reason?: string;
   /**
    * @remarks
-   * The type of the vulnerability. Valid values:
-   * - **cve**: Linux software vulnerability.
-   * - **sys**: Windows system vulnerability.
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The vulnerability type. Valid values:
+   * - **cve**: Linux software vulnerability
+   * - **sys**: Windows system vulnerability
    * 
    * This parameter is required.
    * 
@@ -77,6 +86,7 @@ export class CreateVulAutoRepairConfigRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       reason: 'Reason',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
       vulAutoRepairConfigList: 'VulAutoRepairConfigList',
     };
@@ -85,6 +95,7 @@ export class CreateVulAutoRepairConfigRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       reason: 'string',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
       vulAutoRepairConfigList: { 'type': 'array', 'itemType': CreateVulAutoRepairConfigRequestVulAutoRepairConfigList },
     };

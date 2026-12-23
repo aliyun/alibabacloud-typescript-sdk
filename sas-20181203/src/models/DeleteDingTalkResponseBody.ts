@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDingTalkResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * BF3D4ACB-CE17-559F-B850-490E42CDDC7E

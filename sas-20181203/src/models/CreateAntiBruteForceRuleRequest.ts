@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAntiBruteForceRuleRequestProtocolType extends $dara.Model {
   /**
    * @remarks
-   * Whether to enable RDP interception, default is on. Values: 
-   * - **on**: Enable 
-   * - **off**: Disable
+   * Specifies whether to enable RDP interception. Enabled by default. Valid values:
+   *   - **on**: Enabled.
+   *   - **off**: Disabled.
    * 
    * @example
    * on
@@ -15,9 +15,9 @@ export class CreateAntiBruteForceRuleRequestProtocolType extends $dara.Model {
   rdp?: string;
   /**
    * @remarks
-   * Whether to enable the SqlServer interception method, default is off. Values: 
-   * - **on**: Enable 
-   * - **off**: Disable
+   * Specifies whether to enable SQL Server interception. Disabled by default. Valid values:
+   *   - **on**: Enabled.
+   *   - **off**: Disabled.
    * 
    * @example
    * off
@@ -25,9 +25,9 @@ export class CreateAntiBruteForceRuleRequestProtocolType extends $dara.Model {
   sqlServer?: string;
   /**
    * @remarks
-   * Whether to enable SSH interception, default is on. Values: 
-   * - **on**: Enable 
-   * - **off**: Disable
+   * Specifies whether to enable SSH interception. Enabled by default. Valid values:
+   *   - **on**: Enabled.
+   *   - **off**: Disabled.
    * 
    * @example
    * on
@@ -61,10 +61,12 @@ export class CreateAntiBruteForceRuleRequestProtocolType extends $dara.Model {
 export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to set the defense rule as the default rule. Valid values:
+   * Specifies whether the protection rule against brute-force attacks is configured in the Settings as the default rule. Valid values:
    * 
-   * *   **true**: yes
-   * *   **false**: no
+   * - **true**: Yes.
+   * - **false**: No.
+   * 
+   * > If an asset is not covered by other rules, the default rule is applied.
    * 
    * @example
    * true
@@ -72,7 +74,7 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   defaultRule?: boolean;
   /**
    * @remarks
-   * The maximum number of failed logon attempts from an account. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
+   * Specifies the threshold for the number of account logon failures. Unit: attempts. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
    * 
    * This parameter is required.
    * 
@@ -82,18 +84,18 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   failCount?: number;
   /**
    * @remarks
-   * The period of time during which logons from an account are not allowed. Unit: minutes. Valid values:
+   * Specifies the duration for which an account is blocked from logging on, in minutes. Valid values:
    * 
-   * *   **5**
-   * *   **15**
-   * *   **30**
-   * *   **60**
-   * *   **120**
-   * *   **360**
-   * *   **720**
-   * *   **1440**
-   * *   **10080**
-   * *   **52560000**: permanent
+   * - **5**: 5 minutes
+   * - **15**: 15 minutes
+   * - **30**: 30 minutes
+   * - **60**: 1 hour
+   * - **120**: 2 hours
+   * - **360**: 6 hours
+   * - **720**: 12 hours
+   * - **1440**: 24 hours
+   * - **10080**: 7 days
+   * - **52560000**: Permanent (100 years)
    * 
    * This parameter is required.
    * 
@@ -103,7 +105,7 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   forbiddenTime?: number;
   /**
    * @remarks
-   * The name of the defense rule.
+   * The name of the protection rule against brute-force attacks.
    * 
    * This parameter is required.
    * 
@@ -113,13 +115,18 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The types of protocols supported for interception by the brute force attack rule creation.
+   * The protocol types supported for interception by the protection rule against brute-force attacks.
    */
   protocolType?: CreateAntiBruteForceRuleRequestProtocolType;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 192.168.XX.XX
@@ -127,15 +134,15 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The maximum period of time during which failed logon attempts from an account can occur. Unit: minutes. Valid values:
+   * The Settings for the time threshold when account logon failed, in minutes. Valid values:
    * 
-   * *   **1**
-   * *   **2**
-   * *   **5**
-   * *   **10**
-   * *   **15**
+   * - **1**: 1 minute
+   * - **2**: 2 minutes
+   * - **5**: 5 minutes
+   * - **10**: 10 minutes
+   * - **15**: 15 minutes
    * 
-   * >  To configure a defense rule, you must specify the Span, FailCount, and ForbiddenTime parameters. If the number of failed logon attempts from an account within the minutes specified by Span exceeds the value specified by FailCount, the account cannot be used for logons within the minutes specified by ForbiddenTime.
+   * > The Span, FailCount, and ForbiddenTime parameters form an array that combines into a protection rule against brute-force attacks. This rule specifies that if an account exceeds the allowed number of times when account logon failed within a specified time span, the account is blocked from logging on for a specified duration.
    * 
    * This parameter is required.
    * 
@@ -145,7 +152,7 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   span?: number;
   /**
    * @remarks
-   * The UUIDs of the servers to which you want to apply the defense rule.
+   * The list of UUIDs of the servers to which the protection rule against brute-force attacks applies.
    * 
    * This parameter is required.
    */
@@ -157,6 +164,7 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
       forbiddenTime: 'ForbiddenTime',
       name: 'Name',
       protocolType: 'ProtocolType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
       span: 'Span',
@@ -171,6 +179,7 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
       forbiddenTime: 'number',
       name: 'string',
       protocolType: CreateAntiBruteForceRuleRequestProtocolType,
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
       span: 'number',

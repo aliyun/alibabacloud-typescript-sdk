@@ -27,6 +27,11 @@ export class CopyCustomizeReportConfigRequest extends $dara.Model {
    */
   reportId?: number;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The source IP address of the request.
    * 
@@ -38,6 +43,7 @@ export class CopyCustomizeReportConfigRequest extends $dara.Model {
     return {
       lang: 'Lang',
       reportId: 'ReportId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -46,6 +52,7 @@ export class CopyCustomizeReportConfigRequest extends $dara.Model {
     return {
       lang: 'string',
       reportId: 'number',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

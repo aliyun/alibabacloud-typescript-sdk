@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateRestoreJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The directory in which the files included in the restoration task are located. This parameter is specified when you create the anti-ransomware policy. The value is a directory that requires protection.
+   * The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.
    * 
    * This parameter is required.
    * 
@@ -14,10 +14,14 @@ export class CreateRestoreJobRequest extends $dara.Model {
    */
   includes?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The hash value of the snapshot.
-   * 
-   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -27,9 +31,8 @@ export class CreateRestoreJobRequest extends $dara.Model {
   snapshotHash?: string;
   /**
    * @remarks
-   * The ID of the snapshot that you want to use for restoration.
-   * 
-   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+   * The ID of the snapshot to be restored.
+   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -39,9 +42,8 @@ export class CreateRestoreJobRequest extends $dara.Model {
   snapshotId?: string;
   /**
    * @remarks
-   * The version of the backup data.
-   * 
-   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+   * The restoration version of the server data, which is the backup version.
+   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -51,10 +53,9 @@ export class CreateRestoreJobRequest extends $dara.Model {
   snapshotVersion?: string;
   /**
    * @remarks
-   * The type of the data source. Valid values:
-   * 
-   * *   **ECS_FILE**: backup snapshots for Elastic Compute Service (ECS) files
-   * *   **File**: backup snapshots for on-premises servers
+   * The data source type. Valid values:
+   * * **ECS_FILE**: Backup snapshots of ECS files.
+   * * **File**: Backup snapshots of on-premises servers.
    * 
    * @example
    * ECS_FILE
@@ -62,7 +63,7 @@ export class CreateRestoreJobRequest extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The path to which you want to restore data.
+   * The restoration path.
    * 
    * This parameter is required.
    * 
@@ -72,7 +73,7 @@ export class CreateRestoreJobRequest extends $dara.Model {
   target?: string;
   /**
    * @remarks
-   * The UUID of the server whose data you want to restore.
+   * The UUID of the server to be restored.
    * 
    * This parameter is required.
    * 
@@ -82,9 +83,8 @@ export class CreateRestoreJobRequest extends $dara.Model {
   uuid?: string;
   /**
    * @remarks
-   * The ID of the backup vault that is used in the restoration task.
-   * 
-   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+   * The ID of the backup vault for the restoration task.
+   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -95,6 +95,7 @@ export class CreateRestoreJobRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       includes: 'Includes',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       snapshotHash: 'SnapshotHash',
       snapshotId: 'SnapshotId',
       snapshotVersion: 'SnapshotVersion',
@@ -108,6 +109,7 @@ export class CreateRestoreJobRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       includes: 'string',
+      resourceDirectoryAccountId: 'number',
       snapshotHash: 'string',
       snapshotId: 'string',
       snapshotVersion: 'string',

@@ -11,6 +11,11 @@ export class CreateBatchUploadUrlRequest extends $dara.Model {
    */
   md5List?: string[];
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The file type. Valid values:
    * 
@@ -25,6 +30,7 @@ export class CreateBatchUploadUrlRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       md5List: 'Md5List',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -32,6 +38,7 @@ export class CreateBatchUploadUrlRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       md5List: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       type: 'number',
     };
   }

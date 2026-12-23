@@ -112,6 +112,7 @@ export class AddPrivateRegistryRequest extends $dara.Model {
    * V2
    */
   registryVersion?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The number of images scanned per hour.
@@ -150,6 +151,7 @@ export class AddPrivateRegistryRequest extends $dara.Model {
       registryRegionId: 'RegistryRegionId',
       registryType: 'RegistryType',
       registryVersion: 'RegistryVersion',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       transPerHour: 'TransPerHour',
       userName: 'UserName',
       vpcId: 'VpcId',
@@ -168,6 +170,7 @@ export class AddPrivateRegistryRequest extends $dara.Model {
       registryRegionId: 'string',
       registryType: 'string',
       registryVersion: 'string',
+      resourceDirectoryAccountId: 'number',
       transPerHour: 'number',
       userName: 'string',
       vpcId: 'string',

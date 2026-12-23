@@ -25,10 +25,12 @@ export class DeleteHoneypotRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       honeypotId: 'HoneypotId',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -36,6 +38,7 @@ export class DeleteHoneypotRequest extends $dara.Model {
     return {
       honeypotId: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

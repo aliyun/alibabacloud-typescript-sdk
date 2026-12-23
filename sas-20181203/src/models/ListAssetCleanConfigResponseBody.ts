@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAssetCleanConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of days before hosts whose provider cannot be identified are automatically cleaned after they enter the offline state. Valid value: an integer that ranges from 1 to 30.
+   * The number of days an external host can remain offline before it is automatically cleaned up. Valid values: integers from 1 to 30.
    * 
    * @example
    * 7
@@ -13,10 +13,9 @@ export class ListAssetCleanConfigResponseBodyData extends $dara.Model {
   cleanDays?: number;
   /**
    * @remarks
-   * Indicates whether the configuration takes effect. Valid values:
-   * 
-   * *   **0**: The configuration does not take effect.
-   * *   **1**: The configuration takes effect.
+   * Indicates whether the configuration is effective. Valid values:
+   * - **0**: invalid
+   * - **1**: valid
    * 
    * @example
    * 1
@@ -24,9 +23,8 @@ export class ListAssetCleanConfigResponseBodyData extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The type of hosts that are cleaned.
-   * 
-   * *   The value is set to **1**, which indicates hosts whose provider cannot be identified.
+   * The type of host to clean up. Valid values:
+   * - **1**: external host
    * 
    * @example
    * 1
@@ -68,12 +66,12 @@ export class ListAssetCleanConfigResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The asset cleanup configurations.
+   * The list of host cleanup configurations.
    */
   data?: ListAssetCleanConfigResponseBodyData[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 20456DD5-5CBF-5015-9173-12CA4246B***

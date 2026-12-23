@@ -11,6 +11,11 @@ export class DeleteAttestorRequest extends $dara.Model {
    * attestor
    */
   name?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -23,6 +28,7 @@ export class DeleteAttestorRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       name: 'Name',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
     };
@@ -31,6 +37,7 @@ export class DeleteAttestorRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       name: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
     };

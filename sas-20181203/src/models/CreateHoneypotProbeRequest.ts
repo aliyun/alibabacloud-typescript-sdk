@@ -207,6 +207,11 @@ export class CreateHoneypotProbeRequest extends $dara.Model {
    */
   proxyIp?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The UUID of the instance.
    * > This parameter is required when **ProbeType** is set to **host_probe**.
@@ -236,6 +241,7 @@ export class CreateHoneypotProbeRequest extends $dara.Model {
       probeType: 'ProbeType',
       probeVersion: 'ProbeVersion',
       proxyIp: 'ProxyIp',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuid: 'Uuid',
       vpcId: 'VpcId',
     };
@@ -252,6 +258,7 @@ export class CreateHoneypotProbeRequest extends $dara.Model {
       probeType: 'string',
       probeVersion: 'string',
       proxyIp: 'string',
+      resourceDirectoryAccountId: 'number',
       uuid: 'string',
       vpcId: 'string',
     };

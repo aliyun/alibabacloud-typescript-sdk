@@ -45,6 +45,7 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
    * linux
    */
   platform?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The action to be performed by the policy. Valid values:
@@ -82,6 +83,7 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
       fileName: 'FileName',
       idList: 'IdList',
       platform: 'Platform',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       ruleName: 'RuleName',
       selectAll: 'SelectAll',
@@ -95,6 +97,7 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
       fileName: 'string',
       idList: { 'type': 'array', 'itemType': 'number' },
       platform: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'string',
       ruleName: 'string',
       selectAll: 'boolean',

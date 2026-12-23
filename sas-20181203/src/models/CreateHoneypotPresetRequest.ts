@@ -57,6 +57,11 @@ export class CreateHoneypotPresetRequest extends $dara.Model {
    * WebMin-online
    */
   presetName?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       honeypotImageName: 'HoneypotImageName',
@@ -64,6 +69,7 @@ export class CreateHoneypotPresetRequest extends $dara.Model {
       meta: 'Meta',
       nodeId: 'NodeId',
       presetName: 'PresetName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -74,6 +80,7 @@ export class CreateHoneypotPresetRequest extends $dara.Model {
       meta: 'string',
       nodeId: 'string',
       presetName: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

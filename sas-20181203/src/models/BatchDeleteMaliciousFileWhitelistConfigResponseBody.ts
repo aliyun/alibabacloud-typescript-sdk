@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchDeleteMaliciousFileWhitelistConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
+   * The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to determine the cause of the failure.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class BatchDeleteMaliciousFileWhitelistConfigResponseBody extends $dara.M
   code?: string;
   /**
    * @remarks
-   * The HTTP status code. A value of 200 indicates that the request is successful.
+   * The HTTP status code. A value of 200 indicates that the request was successful.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class BatchDeleteMaliciousFileWhitelistConfigResponseBody extends $dara.M
   httpStatusCode?: number;
   /**
    * @remarks
-   * The additional message returned for the request result.
+   * The additional message returned for the request.
    * 
    * @example
    * successful
@@ -37,10 +37,10 @@ export class BatchDeleteMaliciousFileWhitelistConfigResponseBody extends $dara.M
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call is successful. Valid values:
+   * Indicates whether the API call was successful. Valid values:
    * 
-   * - **true**: The API call is successful.
-   * - **false**: The API call fails.
+   * - **true**: The API call was successful.
+   * - **false**: The API call failed.
    * 
    * @example
    * true

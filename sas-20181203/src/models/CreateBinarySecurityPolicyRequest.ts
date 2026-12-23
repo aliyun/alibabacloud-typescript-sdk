@@ -42,6 +42,11 @@ export class CreateBinarySecurityPolicyRequest extends $dara.Model {
    * remark test
    */
   remark?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -67,6 +72,7 @@ export class CreateBinarySecurityPolicyRequest extends $dara.Model {
       name: 'Name',
       policy: 'Policy',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
       status: 'Status',
@@ -79,6 +85,7 @@ export class CreateBinarySecurityPolicyRequest extends $dara.Model {
       name: 'string',
       policy: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
       status: 'string',

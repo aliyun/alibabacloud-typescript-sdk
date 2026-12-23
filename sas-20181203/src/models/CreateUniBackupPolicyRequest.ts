@@ -95,6 +95,11 @@ export class CreateUniBackupPolicyRequest extends $dara.Model {
    */
   policyName?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The number of days for which backups are retained.
    * 
@@ -143,6 +148,7 @@ export class CreateUniBackupPolicyRequest extends $dara.Model {
       incPlan: 'IncPlan',
       instanceId: 'InstanceId',
       policyName: 'PolicyName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       retention: 'Retention',
       speedLimiter: 'SpeedLimiter',
       uniRegionId: 'UniRegionId',
@@ -160,6 +166,7 @@ export class CreateUniBackupPolicyRequest extends $dara.Model {
       incPlan: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       instanceId: 'string',
       policyName: 'string',
+      resourceDirectoryAccountId: 'number',
       retention: 'number',
       speedLimiter: 'number',
       uniRegionId: 'string',

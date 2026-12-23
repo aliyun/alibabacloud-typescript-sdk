@@ -24,10 +24,12 @@ export class DeleteHoneypotProbeRequest extends $dara.Model {
    * 95f0f79c-f7e9-4b09-a6e3-95a4cb6d****
    */
   probeId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
       probeId: 'ProbeId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -35,6 +37,7 @@ export class DeleteHoneypotProbeRequest extends $dara.Model {
     return {
       lang: 'string',
       probeId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

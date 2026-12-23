@@ -15,6 +15,11 @@ export class DeleteContainerPluginRuleRequest extends $dara.Model {
    */
   lang?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The ID of the rule. You can obtain the rule ID by calling the addContainerWebDefenseRule operation.
    * 
@@ -27,6 +32,7 @@ export class DeleteContainerPluginRuleRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleId: 'RuleId',
     };
   }
@@ -34,6 +40,7 @@ export class DeleteContainerPluginRuleRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleId: 'number',
     };
   }

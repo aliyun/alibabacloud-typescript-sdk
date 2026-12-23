@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * Alert name:
-   * - ALL: All alerts
+   * The alert name. Valid values:
+   * - ALL: All alerts.
    * 
    * @example
    * ALL
@@ -14,7 +14,7 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * Field used for whitelist in sensitive file alerts.
+   * The field used to determine the whitelist for sensitive file alerts.
    * 
    * @example
    * fileMd5
@@ -22,7 +22,7 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   field?: string;
   /**
    * @remarks
-   * Expected value of the field to be whitelisted.
+   * The expected field value to be whitelisted.
    * 
    * @example
    * b2cf9747ee49d8d9b105cf16e078cc16
@@ -30,8 +30,8 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   fieldValue?: string;
   /**
    * @remarks
-   * Rule judgment operator:
-   * - strEqual: String equals
+   * The operator used for rule evaluation. Valid values:
+   * - strEqual: String equality.
    * 
    * @example
    * strEqual
@@ -39,16 +39,21 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   operator?: string;
   /**
    * @remarks
-   * Remarks.
+   * The remark.
    * 
    * @example
    * whitelist
    */
   remark?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * Business source:
-   * - agentless: Agentless detection
+   * The business source. Valid values:
+   * - agentless: Agentless detection.
    * 
    * @example
    * agentless
@@ -56,9 +61,9 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * Effective target type:
-   * - ALL: All assets
-   * - SELECTION_KEY: Assets selected via the asset selection component
+   * The target type to which the rule applies. Valid values:
+   * - ALL: All assets.
+   * - SELECTION_KEY: Assets selected by using the asset selection component.
    * 
    * @example
    * ALL
@@ -66,9 +71,9 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   targetType?: string;
   /**
    * @remarks
-   * Target effective scope:
-   * - ALL: All assets
-   * - Other: Key of the asset range selected by the asset selection component
+   * The target scope. Valid values:
+   * - ALL: All assets.
+   * - Other values: The key of the asset scope selected by using the asset selection component.
    * 
    * @example
    * ALL
@@ -81,6 +86,7 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
       fieldValue: 'FieldValue',
       operator: 'Operator',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       targetType: 'TargetType',
       targetValue: 'TargetValue',
@@ -94,6 +100,7 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
       fieldValue: 'string',
       operator: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       targetType: 'string',
       targetValue: 'string',

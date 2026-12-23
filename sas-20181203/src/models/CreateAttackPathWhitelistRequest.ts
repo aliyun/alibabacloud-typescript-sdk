@@ -131,6 +131,11 @@ export class CreateAttackPathWhitelistRequest extends $dara.Model {
    */
   remark?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The whitelist name.
    * 
@@ -159,6 +164,7 @@ export class CreateAttackPathWhitelistRequest extends $dara.Model {
       pathName: 'PathName',
       pathType: 'PathType',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       whitelistName: 'WhitelistName',
       whitelistType: 'WhitelistType',
     };
@@ -170,6 +176,7 @@ export class CreateAttackPathWhitelistRequest extends $dara.Model {
       pathName: 'string',
       pathType: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       whitelistName: 'string',
       whitelistType: 'string',
     };

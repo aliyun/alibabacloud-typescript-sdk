@@ -152,6 +152,11 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
    */
   registryKey?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:
    * 
@@ -202,6 +207,7 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
       procPath: 'ProcPath',
       registryContent: 'RegistryContent',
       registryKey: 'RegistryKey',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       targetDefault: 'TargetDefault',
       type: 'Type',
     };
@@ -226,6 +232,7 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
       procPath: 'string',
       registryContent: 'string',
       registryKey: 'string',
+      resourceDirectoryAccountId: 'number',
       targetDefault: 'string',
       type: 'number',
     };

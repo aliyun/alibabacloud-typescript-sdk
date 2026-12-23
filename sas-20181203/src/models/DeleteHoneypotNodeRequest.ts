@@ -25,10 +25,12 @@ export class DeleteHoneypotNodeRequest extends $dara.Model {
    * 670baeee-86c4-46b9-8200-a2c38141a453
    */
   nodeId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
       nodeId: 'NodeId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -36,6 +38,7 @@ export class DeleteHoneypotNodeRequest extends $dara.Model {
     return {
       lang: 'string',
       nodeId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

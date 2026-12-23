@@ -68,6 +68,11 @@ export class CreateJenkinsImageScanTaskRequest extends $dara.Model {
    */
   repoName?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The access source IP address.
    * 
@@ -109,6 +114,7 @@ export class CreateJenkinsImageScanTaskRequest extends $dara.Model {
       jenkinsEnv: 'JenkinsEnv',
       namespace: 'Namespace',
       repoName: 'RepoName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       tag: 'Tag',
       token: 'Token',
@@ -126,6 +132,7 @@ export class CreateJenkinsImageScanTaskRequest extends $dara.Model {
       jenkinsEnv: 'string',
       namespace: 'string',
       repoName: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       tag: 'string',
       token: 'string',

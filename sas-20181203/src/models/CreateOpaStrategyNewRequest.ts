@@ -797,6 +797,11 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
    */
   registryScope?: CreateOpaStrategyNewRequestRegistryScope;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The action to perform when the policy is matched. Valid values:
    * 
@@ -865,6 +870,7 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
       label: 'Label',
       maliciousImage: 'MaliciousImage',
       registryScope: 'RegistryScope',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       scopes: 'Scopes',
       strategyId: 'StrategyId',
@@ -885,6 +891,7 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
       label: { 'type': 'array', 'itemType': 'string' },
       maliciousImage: 'boolean',
       registryScope: CreateOpaStrategyNewRequestRegistryScope,
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'number',
       scopes: { 'type': 'array', 'itemType': CreateOpaStrategyNewRequestScopes },
       strategyId: 'number',

@@ -14,6 +14,11 @@ export class DeleteHybridProxyRequest extends $dara.Model {
    */
   clusterName?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The UUID of the proxy server to delete. The UUID starts with inet-proxy-.
    * 
@@ -26,6 +31,7 @@ export class DeleteHybridProxyRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clusterName: 'ClusterName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuid: 'Uuid',
     };
   }
@@ -33,6 +39,7 @@ export class DeleteHybridProxyRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clusterName: 'string',
+      resourceDirectoryAccountId: 'number',
       uuid: 'string',
     };
   }

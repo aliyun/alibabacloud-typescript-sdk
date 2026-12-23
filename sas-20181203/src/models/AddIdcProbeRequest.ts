@@ -65,6 +65,7 @@ export class AddIdcProbeRequest extends $dara.Model {
    * day
    */
   periodUnit?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The UUIDs of the servers. Separate multiple UUIDs with commas (,).
@@ -94,6 +95,7 @@ export class AddIdcProbeRequest extends $dara.Model {
       ipSegments: 'IpSegments',
       linuxPort: 'LinuxPort',
       periodUnit: 'PeriodUnit',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuids: 'Uuids',
       winPort: 'WinPort',
     };
@@ -107,6 +109,7 @@ export class AddIdcProbeRequest extends $dara.Model {
       ipSegments: 'string',
       linuxPort: 'string',
       periodUnit: 'string',
+      resourceDirectoryAccountId: 'number',
       uuids: 'string',
       winPort: 'string',
     };

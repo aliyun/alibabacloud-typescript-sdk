@@ -61,6 +61,7 @@ export class CreateFileDetectRequest extends $dara.Model {
    * 1/2022/06/23/15/41/16559701077444693a0c6-33b2-4cc2-a99f-9f38b8b8****
    */
   ossKey?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The IP address of the access source.
@@ -89,6 +90,7 @@ export class CreateFileDetectRequest extends $dara.Model {
       downloadUrl: 'DownloadUrl',
       hashKey: 'HashKey',
       ossKey: 'OssKey',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       type: 'Type',
     };
@@ -102,6 +104,7 @@ export class CreateFileDetectRequest extends $dara.Model {
       downloadUrl: 'string',
       hashKey: 'string',
       ossKey: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       type: 'number',
     };

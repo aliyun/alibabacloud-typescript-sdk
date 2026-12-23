@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchCreateMaliciousNoteRequestImageMaliciousFileList extends $dara.Model {
   /**
    * @remarks
-   * The alert ID. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to query this parameter.
+   * The ID of the alert. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to query the ID.
    * 
    * @example
    * 1
@@ -48,15 +48,25 @@ export class BatchCreateMaliciousNoteRequest extends $dara.Model {
    * The batch list.
    */
   imageMaliciousFileList?: BatchCreateMaliciousNoteRequestImageMaliciousFileList[];
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       imageMaliciousFileList: 'ImageMaliciousFileList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       imageMaliciousFileList: { 'type': 'array', 'itemType': BatchCreateMaliciousNoteRequestImageMaliciousFileList },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -128,6 +128,11 @@ export class CreateHoneypotProbeBindRequest extends $dara.Model {
    */
   probeId?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The list of listening IP addresses.
    */
@@ -138,6 +143,7 @@ export class CreateHoneypotProbeBindRequest extends $dara.Model {
       honeypotId: 'HoneypotId',
       lang: 'Lang',
       probeId: 'ProbeId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       serviceIpList: 'ServiceIpList',
     };
   }
@@ -148,6 +154,7 @@ export class CreateHoneypotProbeBindRequest extends $dara.Model {
       honeypotId: 'string',
       lang: 'string',
       probeId: 'string',
+      resourceDirectoryAccountId: 'number',
       serviceIpList: { 'type': 'array', 'itemType': 'string' },
     };
   }

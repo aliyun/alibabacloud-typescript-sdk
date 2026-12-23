@@ -37,6 +37,11 @@ export class CreateCustomBlockRecordRequest extends $dara.Model {
    * 1859094550000
    */
   expireTime?: number;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -53,6 +58,7 @@ export class CreateCustomBlockRecordRequest extends $dara.Model {
       blockIp: 'BlockIp',
       bound: 'Bound',
       expireTime: 'ExpireTime',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       uuids: 'Uuids',
     };
@@ -63,6 +69,7 @@ export class CreateCustomBlockRecordRequest extends $dara.Model {
       blockIp: 'string',
       bound: 'string',
       expireTime: 'number',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       uuids: 'string',
     };

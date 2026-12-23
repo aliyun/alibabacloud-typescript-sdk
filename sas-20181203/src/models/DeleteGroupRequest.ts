@@ -14,6 +14,7 @@ export class DeleteGroupRequest extends $dara.Model {
    * 9454789
    */
   groupId?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address.
@@ -25,6 +26,7 @@ export class DeleteGroupRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       groupId: 'GroupId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -32,6 +34,7 @@ export class DeleteGroupRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       groupId: 'number',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

@@ -57,6 +57,11 @@ export class AddImageEventOperationRequest extends $dara.Model {
    */
   operationCode?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The rule scope in JSON format. Valid keys:
    * - **type**: The scope type.
@@ -86,6 +91,7 @@ export class AddImageEventOperationRequest extends $dara.Model {
       eventType: 'EventType',
       note: 'Note',
       operationCode: 'OperationCode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scenarios: 'Scenarios',
       source: 'Source',
     };
@@ -99,6 +105,7 @@ export class AddImageEventOperationRequest extends $dara.Model {
       eventType: 'string',
       note: 'string',
       operationCode: 'string',
+      resourceDirectoryAccountId: 'number',
       scenarios: 'string',
       source: 'string',
     };

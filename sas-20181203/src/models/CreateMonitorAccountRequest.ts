@@ -5,23 +5,30 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMonitorAccountRequest extends $dara.Model {
   /**
    * @remarks
-   * The account IDs of members in the resource directory.
+   * The list of member account IDs in the resource directory.
    * 
-   * >  You can call the [ListAccountsInResourceDirectory](~~ListAccountsInResourceDirectory~~) operation to obtain the account IDs. Separate multiple account IDs with commas (,). If you specify a value for this parameter, the existing list of members is replaced by the new list that you specify. Otherwise, the existing list is cleared.
+   * > You can call the [ListAccountsInResourceDirectory](~~ListAccountsInResourceDirectory~~) operation to obtain member account IDs. Separate multiple member account IDs with commas. The list of member accounts is fully replaced based on the specified list. If you do not specify this parameter, the existing list of member accounts is cleared.
    * 
    * @example
    * 1026780160******,1457515594******
    */
   accountIds?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       accountIds: 'AccountIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       accountIds: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

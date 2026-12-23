@@ -14,10 +14,12 @@ export class DeleteCustomBlockRecordRequest extends $dara.Model {
    * 381**
    */
   id?: number;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   static names(): { [key: string]: string } {
     return {
       id: 'Id',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
     };
   }
@@ -25,6 +27,7 @@ export class DeleteCustomBlockRecordRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       id: 'number',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
     };
   }

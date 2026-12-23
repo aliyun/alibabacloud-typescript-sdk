@@ -13,15 +13,25 @@ export class DeleteHybridProxyClusterRequest extends $dara.Model {
    * proxy
    */
   clusterName?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts of the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterName: 'ClusterName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       clusterName: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

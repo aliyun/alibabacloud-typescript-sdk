@@ -4,20 +4,26 @@ import * as $dara from '@darabonba/typescript';
 
 export class DeleteContainerDefenseRuleRequest extends $dara.Model {
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The IDs of the rules that you want to delete.
-   * 
-   * >  You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to query the rule IDs.
+   * The IDs of the rules to delete.
+   * > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to query this parameter.
    */
   ruleIds?: number[];
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleIds: 'RuleIds',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       ruleIds: { 'type': 'array', 'itemType': 'number' },
     };
   }

@@ -38,11 +38,13 @@ export class ConfirmVirusEventsRequest extends $dara.Model {
    * [{\"type\":\"machine\",\"list\":[\"3aedba3d-bd4d-4dfb-bb0d-xxxxxxxxxxxx\"]}]
    */
   operationRange?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       operationAll: 'OperationAll',
       operationCode: 'OperationCode',
       operationRange: 'OperationRange',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -51,6 +53,7 @@ export class ConfirmVirusEventsRequest extends $dara.Model {
       operationAll: 'number',
       operationCode: 'string',
       operationRange: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

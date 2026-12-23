@@ -32,6 +32,7 @@ export class CreateHoneypotNodeRequest extends $dara.Model {
    * manageNode
    */
   nodeName?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The allowed CIDR blocks. This parameter is required. You must specify at least one allowed CIDR block, such as 0.0.0.0/0. If this parameter is not specified, the API returns InvalidParam (400).
@@ -42,6 +43,7 @@ export class CreateHoneypotNodeRequest extends $dara.Model {
       allowHoneypotAccessInternet: 'AllowHoneypotAccessInternet',
       availableProbeNum: 'AvailableProbeNum',
       nodeName: 'NodeName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       securityGroupProbeIpList: 'SecurityGroupProbeIpList',
     };
   }
@@ -51,6 +53,7 @@ export class CreateHoneypotNodeRequest extends $dara.Model {
       allowHoneypotAccessInternet: 'boolean',
       availableProbeNum: 'number',
       nodeName: 'string',
+      resourceDirectoryAccountId: 'number',
       securityGroupProbeIpList: { 'type': 'array', 'itemType': 'string' },
     };
   }

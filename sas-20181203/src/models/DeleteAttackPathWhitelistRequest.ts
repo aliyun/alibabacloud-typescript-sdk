@@ -14,15 +14,22 @@ export class DeleteAttackPathWhitelistRequest extends $dara.Model {
    * apwl-b33dec0acf9b42aabde032d656c0****
    */
   attackPathWhitelistId?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       attackPathWhitelistId: 'AttackPathWhitelistId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       attackPathWhitelistId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

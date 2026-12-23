@@ -35,6 +35,7 @@ export class AddPublishBatchRequest extends $dara.Model {
    * 0
    */
   operationBase?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * Specifies the target upgrade version.
@@ -50,6 +51,7 @@ export class AddPublishBatchRequest extends $dara.Model {
       batchName: 'BatchName',
       interval: 'Interval',
       operationBase: 'OperationBase',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       upgradeVersion: 'UpgradeVersion',
     };
   }
@@ -59,6 +61,7 @@ export class AddPublishBatchRequest extends $dara.Model {
       batchName: 'string',
       interval: 'number',
       operationBase: 'number',
+      resourceDirectoryAccountId: 'number',
       upgradeVersion: 'string',
     };
   }

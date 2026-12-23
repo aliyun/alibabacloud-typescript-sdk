@@ -5,14 +5,26 @@ import * as $dara from '@darabonba/typescript';
 export class CheckSecurityEventIdRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the alert events to be verified. You can specify up to 100 alert event IDs. If this parameter is left empty, the verification result **Data** defaults to **false**, indicating that the events do not belong to the specified server.
-   * > Call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to retrieve this parameter.
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The IDs of the alert events to verify. You can specify up to 100 alert event IDs. If this parameter is left empty, the verification result **Data** defaults to **false**, which indicates that the events do not belong to the server.
+   * > Call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to query this parameter.
+   * 
+   * @example
+   * ["1234567","98765432"]
    */
   securityEventIds?: string[];
   /**
    * @remarks
-   * The UUID of the server to be verified.
-   * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
+   * The UUID of the server to verify.
+   * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query this parameter.
    * 
    * This parameter is required.
    * 
@@ -22,6 +34,7 @@ export class CheckSecurityEventIdRequest extends $dara.Model {
   uuid?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       securityEventIds: 'SecurityEventIds',
       uuid: 'Uuid',
     };
@@ -29,6 +42,7 @@ export class CheckSecurityEventIdRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       securityEventIds: { 'type': 'array', 'itemType': 'string' },
       uuid: 'string',
     };

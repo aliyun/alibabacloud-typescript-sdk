@@ -133,6 +133,11 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
    */
   registryScopeShrink?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The action to perform when the policy is matched. Valid values:
    * 
@@ -201,6 +206,7 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
       label: 'Label',
       maliciousImage: 'MaliciousImage',
       registryScopeShrink: 'RegistryScope',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       scopes: 'Scopes',
       strategyId: 'StrategyId',
@@ -221,6 +227,7 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
       label: { 'type': 'array', 'itemType': 'string' },
       maliciousImage: 'boolean',
       registryScopeShrink: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'number',
       scopes: { 'type': 'array', 'itemType': CreateOpaStrategyNewShrinkRequestScopes },
       strategyId: 'number',

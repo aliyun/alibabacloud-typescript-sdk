@@ -62,6 +62,11 @@ export class CreateBackupPolicyRequest extends $dara.Model {
    */
   policyVersion?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The asset selection method. Valid values:
    * - **ALL_MACHINE**: all assets
@@ -93,6 +98,7 @@ export class CreateBackupPolicyRequest extends $dara.Model {
       policy: 'Policy',
       policyRegionId: 'PolicyRegionId',
       policyVersion: 'PolicyVersion',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       selectType: 'SelectType',
       serverType: 'ServerType',
       uuidList: 'UuidList',
@@ -105,6 +111,7 @@ export class CreateBackupPolicyRequest extends $dara.Model {
       policy: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       policyRegionId: 'string',
       policyVersion: 'string',
+      resourceDirectoryAccountId: 'number',
       selectType: 'string',
       serverType: 'string',
       uuidList: { 'type': 'array', 'itemType': 'string' },

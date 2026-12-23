@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDingTalkRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the notification from the DingTalk chatbot. Separate multiple IDs with commas (,).
-   * 
-   * >  You can call the [DescribeDingTalk](~~DescribeDingTalk~~) operation to query the ID.
+   * The IDs of the notifications. Separate multiple IDs with commas (,). You can call the [DescribeDingTalk](~~DescribeDingTalk~~) operation to query the IDs.
    * 
    * This parameter is required.
    * 
@@ -15,15 +13,25 @@ export class DeleteDingTalkRequest extends $dara.Model {
    * 2170,256
    */
   ids?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       ids: 'Ids',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       ids: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

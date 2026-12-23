@@ -111,10 +111,16 @@ export class CreateAttackPathSensitiveAssetConfigRequest extends $dara.Model {
    * asset_instance
    */
   configType?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       attackPathAssetList: 'AttackPathAssetList',
       configType: 'ConfigType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -122,6 +128,7 @@ export class CreateAttackPathSensitiveAssetConfigRequest extends $dara.Model {
     return {
       attackPathAssetList: { 'type': 'array', 'itemType': CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList },
       configType: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

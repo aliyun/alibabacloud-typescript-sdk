@@ -82,6 +82,11 @@ export class AddUnknownThreatDetectProcessRequest extends $dara.Model {
    */
   processList?: AddUnknownThreatDetectProcessRequestProcessList[];
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The list of asset UUIDs to which the processes are to be added.
    */
@@ -91,6 +96,7 @@ export class AddUnknownThreatDetectProcessRequest extends $dara.Model {
       eventIdList: 'EventIdList',
       handleRemark: 'HandleRemark',
       processList: 'ProcessList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuidList: 'UuidList',
     };
   }
@@ -100,6 +106,7 @@ export class AddUnknownThreatDetectProcessRequest extends $dara.Model {
       eventIdList: { 'type': 'array', 'itemType': 'number' },
       handleRemark: 'string',
       processList: { 'type': 'array', 'itemType': AddUnknownThreatDetectProcessRequestProcessList },
+      resourceDirectoryAccountId: 'number',
       uuidList: { 'type': 'array', 'itemType': 'string' },
     };
   }

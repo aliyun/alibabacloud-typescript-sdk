@@ -42,6 +42,11 @@ export class CreateSasTrialShrinkRequest extends $dara.Model {
    */
   requestFormShrink?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The trial type. Valid values:
    * - **0**: Trial not allowed.
@@ -74,6 +79,7 @@ export class CreateSasTrialShrinkRequest extends $dara.Model {
       fromEcs: 'FromEcs',
       lang: 'Lang',
       requestFormShrink: 'RequestForm',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       tryType: 'TryType',
       tryVersion: 'TryVersion',
     };
@@ -86,6 +92,7 @@ export class CreateSasTrialShrinkRequest extends $dara.Model {
       fromEcs: 'boolean',
       lang: 'string',
       requestFormShrink: 'string',
+      resourceDirectoryAccountId: 'number',
       tryType: 'number',
       tryVersion: 'number',
     };

@@ -13,7 +13,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   blackList?: string;
   /**
    * @remarks
-   * The domain name of the image repository.
+   * The domain name of the repository.
    * 
    * @example
    * example.com
@@ -21,7 +21,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
+   * The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2022-10-16 18:17:16
@@ -29,7 +29,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The update time. The time is in the yyyy-MM-dd HH:mm:ss format.
+   * The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2022-11-21 10:40:01
@@ -37,7 +37,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The ID of the image repository.
+   * The unique ID.
    * 
    * @example
    * 443496
@@ -47,8 +47,8 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
    * @remarks
    * The network type. Valid values:
    * 
-   * *   **1**: Internet
-   * *   **2**: VPC
+   * - **1**: Internet.
+   * - **2**: VPC.
    * 
    * @example
    * 1
@@ -64,7 +64,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   password?: string;
   /**
    * @remarks
-   * The number of days during which assets can be retained.
+   * The retention period of the asset in days.
    * 
    * @example
    * 30
@@ -72,10 +72,10 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   persistenceDay?: number;
   /**
    * @remarks
-   * The type of the protocol. Valid values:
+   * The protocol type. Valid values:
    * 
-   * *   **1**: HTTP
-   * *   **2**: HTTPS
+   * - **1**: HTTP.
+   * - **2**: HTTPS.
    * 
    * @example
    * 1
@@ -83,7 +83,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   protocolType?: number;
   /**
    * @remarks
-   * The region ID of the image repository.
+   * The region ID of the repository.
    * 
    * @example
    * cn-shanghai
@@ -91,7 +91,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The IP address of the image repository.
+   * The IP address of the repository.
    * 
    * @example
    * 1.13.XXX.XXX
@@ -109,7 +109,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
    * @remarks
    * The type of the image repository. Valid values:
    * 
-   * *   **CI/CD**: Jenkins
+   * - **CI/CD**: Jenkins environment.
    * 
    * @example
    * CI/CD
@@ -125,7 +125,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * The number of images that can be scanned per hour.
+   * The number of scan tasks per hour.
    * 
    * @example
    * 30
@@ -141,7 +141,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   userName?: string;
   /**
    * @remarks
-   * The ID of the VPC.
+   * The instance ID of the VPC.
    * 
    * @example
    * vpc-2vchkxmf2j9yjt3x2****
@@ -213,12 +213,12 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
 export class CreateJenkinsImageRegistryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of creating the image repository.
+   * The repository creation result.
    */
   data?: CreateJenkinsImageRegistryResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -234,7 +234,7 @@ export class CreateJenkinsImageRegistryResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The time consumed. Unit: seconds.
+   * The time taken to create the repository, in seconds.
    * 
    * @example
    * 1

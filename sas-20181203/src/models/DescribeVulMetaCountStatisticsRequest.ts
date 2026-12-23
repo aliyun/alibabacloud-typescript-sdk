@@ -4,6 +4,10 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribeVulMetaCountStatisticsRequest extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

@@ -118,6 +118,7 @@ export class DeleteBackupSnapshotRequest extends $dara.Model {
    * The backup snapshots.
    */
   backupSnapshotList?: DeleteBackupSnapshotRequestBackupSnapshotList[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * Specifies whether to retain the latest snapshot. Valid values:
@@ -132,6 +133,7 @@ export class DeleteBackupSnapshotRequest extends $dara.Model {
     return {
       backupRegionIdList: 'BackupRegionIdList',
       backupSnapshotList: 'BackupSnapshotList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       retainLatestSnapshot: 'RetainLatestSnapshot',
     };
   }
@@ -140,6 +142,7 @@ export class DeleteBackupSnapshotRequest extends $dara.Model {
     return {
       backupRegionIdList: { 'type': 'array', 'itemType': 'string' },
       backupSnapshotList: { 'type': 'array', 'itemType': DeleteBackupSnapshotRequestBackupSnapshotList },
+      resourceDirectoryAccountId: 'number',
       retainLatestSnapshot: 'boolean',
     };
   }

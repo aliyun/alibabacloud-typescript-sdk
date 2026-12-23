@@ -70,6 +70,11 @@ export class CreateInterceptionRuleRequest extends $dara.Model {
    */
   orderIndex?: number;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The name of the rule.
    * 
@@ -117,6 +122,7 @@ export class CreateInterceptionRuleRequest extends $dara.Model {
       dstTargetList: 'DstTargetList',
       interceptType: 'InterceptType',
       orderIndex: 'OrderIndex',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleName: 'RuleName',
       ruleSwitch: 'RuleSwitch',
       ruleType: 'RuleType',
@@ -131,6 +137,7 @@ export class CreateInterceptionRuleRequest extends $dara.Model {
       dstTargetList: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       interceptType: 'number',
       orderIndex: 'number',
+      resourceDirectoryAccountId: 'number',
       ruleName: 'string',
       ruleSwitch: 'number',
       ruleType: 'string',

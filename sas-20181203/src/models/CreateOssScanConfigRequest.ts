@@ -116,6 +116,11 @@ export class CreateOssScanConfigRequest extends $dara.Model {
    */
   realTimeIncr?: boolean;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The days of the week when the scan is performed, represented by numbers.
    */
@@ -155,6 +160,7 @@ export class CreateOssScanConfigRequest extends $dara.Model {
       lastModifiedStartTime: 'LastModifiedStartTime',
       name: 'Name',
       realTimeIncr: 'RealTimeIncr',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanDayList: 'ScanDayList',
       source: 'Source',
       startTime: 'StartTime',
@@ -178,6 +184,7 @@ export class CreateOssScanConfigRequest extends $dara.Model {
       lastModifiedStartTime: 'number',
       name: 'string',
       realTimeIncr: 'boolean',
+      resourceDirectoryAccountId: 'number',
       scanDayList: { 'type': 'array', 'itemType': 'number' },
       source: 'string',
       startTime: 'string',

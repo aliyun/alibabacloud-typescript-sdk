@@ -7,9 +7,9 @@ export class AddContainerDefenseRuleRequestScope extends $dara.Model {
    * @remarks
    * Specifies whether to include all namespaces. Valid values:
    * 
-   * - **0**: Specifies the namespaces to include by using the Namespaces parameter.
+   * - **0**: Specify the namespaces to include by using the Namespaces parameter.
    * 
-   * - **1**: Includes all namespaces.
+   * - **1**: Include all namespaces.
    * 
    * @example
    * 0
@@ -17,8 +17,8 @@ export class AddContainerDefenseRuleRequestScope extends $dara.Model {
   allNamespace?: number;
   /**
    * @remarks
-   * The cluster ID.
-   * > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
+   * The ID of the cluster.
+   * > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to query this parameter.
    * 
    * @example
    * 8e2***75b
@@ -26,7 +26,7 @@ export class AddContainerDefenseRuleRequestScope extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The list of included namespaces.
+   * The list of namespaces to include.
    */
   namespaces?: string[];
   static names(): { [key: string]: string } {
@@ -112,7 +112,7 @@ export class AddContainerDefenseRuleRequestWhitelist extends $dara.Model {
 export class AddContainerDefenseRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The description.
+   * The description of the rule.
    * 
    * @example
    * test-proc-defense
@@ -120,7 +120,16 @@ export class AddContainerDefenseRuleRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The action to take when the rule is matched. Valid values:
+   * The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The action to perform when the rule is matched. Valid values:
    * 
    * - **1**: Alert.
    * 
@@ -132,7 +141,7 @@ export class AddContainerDefenseRuleRequest extends $dara.Model {
   ruleAction?: number;
   /**
    * @remarks
-   * The rule ID. You do not need to specify this parameter when creating a rule.
+   * The ID of the rule. You do not need to specify this parameter when creating a rule.
    * 
    * @example
    * 500018
@@ -140,7 +149,7 @@ export class AddContainerDefenseRuleRequest extends $dara.Model {
   ruleId?: number;
   /**
    * @remarks
-   * The rule name.
+   * The name of the rule.
    * 
    * @example
    * auto-test-rule-lt9umq
@@ -148,7 +157,7 @@ export class AddContainerDefenseRuleRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The rule switch. Valid values:
+   * Specifies whether to enable the rule. Valid values:
    * 
    * - **0**: Disabled.
    * 
@@ -160,8 +169,8 @@ export class AddContainerDefenseRuleRequest extends $dara.Model {
   ruleSwitch?: number;
   /**
    * @remarks
-   * The rule type. Valid values:
-   * - 2: user rule
+   * The type of the rule. Valid values:
+   * - 2: Custom rule
    * 
    * >Notice: Only the value 2 is supported.
    * 
@@ -171,7 +180,7 @@ export class AddContainerDefenseRuleRequest extends $dara.Model {
   ruleType?: number;
   /**
    * @remarks
-   * The scope. This parameter is required. Specify at least one Scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.
+   * The scope. This parameter is required. You must specify at least one scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.
    */
   scope?: AddContainerDefenseRuleRequestScope[];
   /**
@@ -182,6 +191,7 @@ export class AddContainerDefenseRuleRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       description: 'Description',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       ruleId: 'RuleId',
       ruleName: 'RuleName',
@@ -195,6 +205,7 @@ export class AddContainerDefenseRuleRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       description: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'number',
       ruleId: 'number',
       ruleName: 'string',

@@ -61,6 +61,7 @@ export class CreateOrUpdateDingTalkRequest extends $dara.Model {
    * 0
    */
   intervalTime?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The name of the chatbot.
@@ -90,6 +91,7 @@ export class CreateOrUpdateDingTalkRequest extends $dara.Model {
       groupIdList: 'GroupIdList',
       id: 'Id',
       intervalTime: 'IntervalTime',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleActionName: 'RuleActionName',
       sendUrl: 'SendUrl',
     };
@@ -102,6 +104,7 @@ export class CreateOrUpdateDingTalkRequest extends $dara.Model {
       groupIdList: 'string',
       id: 'number',
       intervalTime: 'number',
+      resourceDirectoryAccountId: 'number',
       ruleActionName: 'string',
       sendUrl: 'string',
     };

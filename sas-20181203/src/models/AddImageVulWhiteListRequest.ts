@@ -15,12 +15,21 @@ export class AddImageVulWhiteListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The reason for adding the whitelist.
+   * The reason for adding the entry to the whitelist.
    * 
    * @example
    * already config in another way
    */
   reason?: string;
+  /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source of the whitelist. Valid values:
@@ -36,7 +45,7 @@ export class AddImageVulWhiteListRequest extends $dara.Model {
    * The operation target. This parameter is in JSON format and contains the following fields:
    * 
    * - **type**: the target type. Set the value to repo.
-   * - **target**: the target content. Format: namespace/image repository.
+   * - **target**: the target content. Format: namespace/repository.
    * 
    * @example
    * {\"type\":\"repo\",\"target\":[\"sas_test/script_0209\",\"sas_test/script\"]}
@@ -57,8 +66,8 @@ export class AddImageVulWhiteListRequest extends $dara.Model {
    * The whitelist. This parameter is in JSON format and contains the following fields:
    * 
    * - **Type**: the vulnerability type. Valid values: cve and sca.
-   * - **Name**: the name in the vulnerability advisory.
-   * - **AliasName**: the alias in the vulnerability advisory.
+   * - **Name**: the name in the vulnerability announcement.
+   * - **AliasName**: the alias in the vulnerability announcement.
    * 
    * @example
    * [{\"Type\":\"sca\",\"Name\":\"imgsca:java:spring-core:AVD-2022-1124599\",\"AliasName\":\"Spring Framework JDK >= 9 (CVE-2022-22965)\"}]
@@ -68,6 +77,7 @@ export class AddImageVulWhiteListRequest extends $dara.Model {
     return {
       lang: 'Lang',
       reason: 'Reason',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       target: 'Target',
       type: 'Type',
@@ -79,6 +89,7 @@ export class AddImageVulWhiteListRequest extends $dara.Model {
     return {
       lang: 'string',
       reason: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       target: 'string',
       type: 'string',

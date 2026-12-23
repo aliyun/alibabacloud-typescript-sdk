@@ -29,11 +29,17 @@ export class DeleteHoneypotProbeBindRequest extends $dara.Model {
    * aa234650-cfcf-4e25-b61f-c58f603f****
    */
   probeId?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       bindId: 'BindId',
       lang: 'Lang',
       probeId: 'ProbeId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -42,6 +48,7 @@ export class DeleteHoneypotProbeBindRequest extends $dara.Model {
       bindId: 'string',
       lang: 'string',
       probeId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

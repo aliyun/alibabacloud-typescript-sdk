@@ -14,15 +14,22 @@ export class DeleteCustomizeReportRequest extends $dara.Model {
    * 123
    */
   reportId?: number;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       reportId: 'ReportId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       reportId: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -36,6 +36,11 @@ export class CreateUnknownThreatDetectStrategyRequest extends $dara.Model {
    */
   name?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The whitelist mode. Valid values:
    * 
@@ -52,6 +57,7 @@ export class CreateUnknownThreatDetectStrategyRequest extends $dara.Model {
       durationDaysAfterInit: 'DurationDaysAfterInit',
       durationDaysAfterStop: 'DurationDaysAfterStop',
       name: 'Name',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       studyMode: 'StudyMode',
     };
   }
@@ -62,6 +68,7 @@ export class CreateUnknownThreatDetectStrategyRequest extends $dara.Model {
       durationDaysAfterInit: 'number',
       durationDaysAfterStop: 'number',
       name: 'string',
+      resourceDirectoryAccountId: 'number',
       studyMode: 'string',
     };
   }
