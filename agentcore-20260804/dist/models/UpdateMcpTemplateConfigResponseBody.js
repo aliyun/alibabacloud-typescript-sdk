@@ -80,6 +80,8 @@ class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigCodeConfiguration e
             codePackageToken: 'codePackageToken',
             command: 'command',
             language: 'language',
+            ossBucketName: 'ossBucketName',
+            ossObjectName: 'ossObjectName',
         };
     }
     static types() {
@@ -87,6 +89,8 @@ class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigCodeConfiguration e
             codePackageToken: 'string',
             command: { 'type': 'array', 'itemType': 'string' },
             language: 'string',
+            ossBucketName: 'string',
+            ossObjectName: 'string',
         };
     }
     validate() {

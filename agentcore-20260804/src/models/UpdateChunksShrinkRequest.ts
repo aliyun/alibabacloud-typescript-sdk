@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateChunksShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * 同一资产内最多 100 条。
+   * A maximum of 100 items within the same asset.
    * 
    * This parameter is required.
    */

@@ -31,6 +31,7 @@ class CreateSkillDraftRequestBody extends $dara.Model {
         return {
             basedOnVersion: 'basedOnVersion',
             commitMsg: 'commitMsg',
+            displayName: 'displayName',
             skillCard: 'skillCard',
             skillName: 'skillName',
             targetVersion: 'targetVersion',
@@ -40,6 +41,7 @@ class CreateSkillDraftRequestBody extends $dara.Model {
         return {
             basedOnVersion: 'string',
             commitMsg: 'string',
+            displayName: 'string',
             skillCard: 'string',
             skillName: 'string',
             targetVersion: 'string',

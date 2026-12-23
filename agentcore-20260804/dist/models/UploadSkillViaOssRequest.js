@@ -30,6 +30,7 @@ class UploadSkillViaOssRequestBody extends $dara.Model {
     static names() {
         return {
             commitMsg: 'commitMsg',
+            displayName: 'displayName',
             ossObjectName: 'ossObjectName',
             overwrite: 'overwrite',
             targetVersion: 'targetVersion',
@@ -38,6 +39,7 @@ class UploadSkillViaOssRequestBody extends $dara.Model {
     static types() {
         return {
             commitMsg: 'string',
+            displayName: 'string',
             ossObjectName: 'string',
             overwrite: 'boolean',
             targetVersion: 'string',

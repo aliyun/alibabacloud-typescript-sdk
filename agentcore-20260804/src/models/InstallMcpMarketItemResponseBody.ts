@@ -5,23 +5,29 @@ import * as $dara from '@darabonba/typescript';
 export class InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl extends $dara.Model {
   /**
    * @remarks
-   * References an AgentCore credential when the mode is CREDENTIAL.
+   * References an AgentCore credential when mode is set to CREDENTIAL.
    * 
    * @example
    * credential-id
+   * 
+   * @deprecated
    */
   credentialId?: string;
   /**
    * @remarks
-   * Specifies whether to enable entry access control.
+   * Specifies whether to enable entry point access control.
+   * 
+   * @deprecated
    */
   enabled?: boolean;
   /**
    * @remarks
-   * ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
+   * ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.
    * 
    * @example
    * CREDENTIAL
+   * 
+   * @deprecated
    */
   mode?: string;
   static names(): { [key: string]: string } {
@@ -125,11 +131,29 @@ export class InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfigurati
    * python3.13
    */
   language?: string;
+  /**
+   * @remarks
+   * The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. This parameter is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as is during queries. The platform does not retain a copy.
+   * 
+   * @example
+   * agentcore-my-bucket-hz
+   */
+  ossBucketName?: string;
+  /**
+   * @remarks
+   * The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or \. You must provide this parameter together with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as is during queries.
+   * 
+   * @example
+   * mcp/releases/server-v1.zip
+   */
+  ossObjectName?: string;
   static names(): { [key: string]: string } {
     return {
       codePackageToken: 'codePackageToken',
       command: 'command',
       language: 'language',
+      ossBucketName: 'ossBucketName',
+      ossObjectName: 'ossObjectName',
     };
   }
 
@@ -138,6 +162,8 @@ export class InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfigurati
       codePackageToken: 'string',
       command: { 'type': 'array', 'itemType': 'string' },
       language: 'string',
+      ossBucketName: 'string',
+      ossObjectName: 'string',
     };
   }
 
@@ -1118,7 +1144,9 @@ export class InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntimeConfigur
 export class InstallMcpMarketItemResponseBodyDataDeploymentConfig extends $dara.Model {
   /**
    * @remarks
-   * The MCP entry access control.
+   * The MCP entry point access control.
+   * 
+   * @deprecated
    */
   accessControl?: InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl;
   /**

@@ -65,7 +65,7 @@ export class UpdateIdentityProviderResponseBodyDataConfiguration extends $dara.M
 export class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   /**
    * @remarks
-   * The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+   * The authorization endpoint.
    * 
    * @example
    * https://idp.example.com/authorize
@@ -73,7 +73,7 @@ export class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   authorizationEndpoint?: string;
   /**
    * @remarks
-   * The default value is client_secret_post. If the value is none, PKCE must be enabled.
+   * The client authentication method.
    * 
    * @example
    * client_secret_post
@@ -81,7 +81,7 @@ export class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   clientAuthMethod?: string;
   /**
    * @remarks
-   * The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
+   * The client ID of the external IdP.
    * 
    * @example
    * example-client
@@ -89,7 +89,7 @@ export class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.
+   * The OIDC Discovery URL.
    * 
    * @example
    * https://idp.example.com/.well-known/openid-configuration
@@ -97,7 +97,7 @@ export class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   discoveryEndpoint?: string;
   /**
    * @remarks
-   * The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
+   * OIDC Issuer
    * 
    * @example
    * https://idp.example.com
@@ -105,7 +105,7 @@ export class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   issuer?: string;
   /**
    * @remarks
-   * The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+   * The JWKS URL.
    * 
    * @example
    * https://idp.example.com/jwks
@@ -113,7 +113,7 @@ export class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   jwksUri?: string;
   /**
    * @remarks
-   * Specifies whether PKCE is enabled. The default value is true. This parameter must be set to true when no client authentication is used.
+   * Specifies whether to enable PKCE.
    * 
    * @example
    * true
@@ -121,7 +121,7 @@ export class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   pkceRequired?: boolean;
   /**
    * @remarks
-   * The array of strings. It must include openid. The default values are openid, profile, and email.
+   * OIDC Scopes
    * 
    * @example
    * ["openid","profile","email"]
@@ -129,7 +129,7 @@ export class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   scopes?: string[];
   /**
    * @remarks
-   * The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, while oidcConfiguration returns the actual upstream value, which may be empty.
+   * The claim associated with the logon user.
    * 
    * @example
    * oid
@@ -137,7 +137,7 @@ export class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   ssoMappingClaim?: string;
   /**
    * @remarks
-   * The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+   * The token endpoint.
    * 
    * @example
    * https://idp.example.com/token
@@ -145,7 +145,7 @@ export class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   tokenEndpoint?: string;
   /**
    * @remarks
-   * The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.
+   * The UserInfo endpoint.
    * 
    * @example
    * https://idp.example.com/userinfo
@@ -309,7 +309,7 @@ export class UpdateIdentityProviderResponseBodyData extends $dara.Model {
   configuration?: UpdateIdentityProviderResponseBodyDataConfiguration;
   /**
    * @remarks
-   * General CRUD operations support DingTalk, Feishu, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.
+   * The type of the external identity provider. DingTalk indicates DingTalk, Feishu indicates Lark, WeCom indicates WeCom, and CustomSSO indicates custom single sign-on.
    * 
    * @example
    * CustomSSO
@@ -317,17 +317,17 @@ export class UpdateIdentityProviderResponseBodyData extends $dara.Model {
   identityProviderType?: string;
   /**
    * @remarks
-   * Do not pass true during CustomSSO initialization. A valid SAML configuration must be saved before enabling. Disabling it does not delete the configuration. In the event of an asynchronous failure, this expected value does not indicate that it has taken effect upstream.
+   * Specifies the expected value of the saved logon switch. Disabling logon retains the existing SAML or OIDC configurations and does not disable SCIM. If an asynchronous update fails, this value alone cannot prove that the upstream configuration has taken effect.
    */
   loginEnabled?: boolean;
   /**
    * @remarks
-   * The security summary of the expected configuration, which does not include credentials. The original SAML fields and their meanings are retained.
+   * The OIDC public configuration summary.
    */
   oidc?: UpdateIdentityProviderResponseBodyDataOidc;
   /**
    * @remarks
-   * The logon protocol for CustomSSO. Currently, only SAML is supported. You can pass SAML when saving the SAML configuration. You can omit this parameter if you only modify loginEnabled. DingTalk and Feishu do not accept this field.
+   * The logon protocol currently used by CustomSSO. Valid values: SAML and OIDC.
    * 
    * @example
    * SAML
@@ -348,12 +348,12 @@ export class UpdateIdentityProviderResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Specifies whether synchronization is enabled. Do not pass true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM. Evaluate the result in combination with operationStatus.
+   * Specifies the expected value of the address book synchronization switch. WeCom requires an address book callback to receive incremental events. Do not set this parameter to true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM, and you must determine the result based on operationStatus.
    */
   syncEnabled?: boolean;
   /**
    * @remarks
-   * Follows the definition of the department-based synchronization scope. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically execute full synchronization.
+   * The saved synchronization scope for DingTalk or Lark. WeCom does not support synchronization for specified departments.
    */
   syncScope?: UpdateIdentityProviderResponseBodyDataSyncScope;
   /**

@@ -606,6 +606,142 @@ export class CreateManagedAgentResponseBodyDataHitl extends $dara.Model {
   }
 }
 
+export class CreateManagedAgentResponseBodyDataMemoryScopeMapping extends $dara.Model {
+  /**
+   * @remarks
+   * 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 agentId；未配置或未命中时省略。
+   * 
+   * @example
+   * $.forwardedProps.customer.agentId
+   */
+  agentId?: string;
+  /**
+   * @remarks
+   * 预留字段，当前运行时不消费（sessionId 由系统自动管理）。可选的单值 JSONPath（以 $ 开头，≤ 256 字节）；控制面校验格式并保留存储与返回，不投影到运行时配置。
+   * 
+   * @example
+   * $.threadId
+   */
+  sessionId?: string;
+  /**
+   * @remarks
+   * 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 teamId；未配置或未命中时省略。
+   * 
+   * @example
+   * $.forwardedProps.customer.teamId
+   */
+  teamId?: string;
+  /**
+   * @remarks
+   * 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 userId；未配置或未命中时省略。
+   * 
+   * @example
+   * $.forwardedProps.customer.uid
+   */
+  userId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      agentId: 'agentId',
+      sessionId: 'sessionId',
+      teamId: 'teamId',
+      userId: 'userId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      agentId: 'string',
+      sessionId: 'string',
+      teamId: 'string',
+      userId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateManagedAgentResponseBodyDataMemoryScope extends $dara.Model {
+  /**
+   * @remarks
+   * 仅在 mode 为 custom_mapping 时有效（其他模式包括 custom 禁止传入）。通过单值 JSONPath 从请求体提取 agentId、userId、teamId（sessionId 为预留字段，当前运行时不消费，由系统自动管理）；省略、传 null 或 {} 时按 none 默认模式处理。
+   * 
+   * **if can be null:**
+   * true
+   */
+  mapping?: CreateManagedAgentResponseBodyDataMemoryScopeMapping;
+  /**
+   * @remarks
+   * 记忆范围策略模式，支持 none（默认模式）、agent_identity（用户认证）、appflow（IM 集成）、custom（显式传参）、custom_mapping（参数指定）。
+   * 
+   * @example
+   * custom
+   */
+  mode?: string;
+  static names(): { [key: string]: string } {
+    return {
+      mapping: 'mapping',
+      mode: 'mode',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      mapping: CreateManagedAgentResponseBodyDataMemoryScopeMapping,
+      mode: 'string',
+    };
+  }
+
+  validate() {
+    if(this.mapping && typeof (this.mapping as any).validate === 'function') {
+      (this.mapping as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateManagedAgentResponseBodyDataMemory extends $dara.Model {
+  /**
+   * @remarks
+   * 托管智能体的记忆范围配置，投影输出到 agent.yaml 的 spec.memory.scope。
+   * 
+   * **if can be null:**
+   * true
+   */
+  scope?: CreateManagedAgentResponseBodyDataMemoryScope;
+  static names(): { [key: string]: string } {
+    return {
+      scope: 'scope',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      scope: CreateManagedAgentResponseBodyDataMemoryScope,
+    };
+  }
+
+  validate() {
+    if(this.scope && typeof (this.scope as any).validate === 'function') {
+      (this.scope as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateManagedAgentResponseBodyDataModelQuota extends $dara.Model {
   /**
    * @remarks
@@ -1622,6 +1758,14 @@ export class CreateManagedAgentResponseBodyData extends $dara.Model {
   latestVersionStatus?: string;
   /**
    * @remarks
+   * 托管智能体已保存的记忆范围配置（memory.scope），由 CreateManagedAgent、UpdateManagedAgent 和 GetManagedAgent 返回。该字段反映控制面保存的目标配置，不代表运行时已生效。
+   * 
+   * **if can be null:**
+   * true
+   */
+  memory?: CreateManagedAgentResponseBodyDataMemory;
+  /**
+   * @remarks
    * The model configuration information.
    */
   model?: CreateManagedAgentResponseBodyDataModel;
@@ -1729,6 +1873,7 @@ export class CreateManagedAgentResponseBodyData extends $dara.Model {
       instruction: 'instruction',
       latestSpecVersion: 'latestSpecVersion',
       latestVersionStatus: 'latestVersionStatus',
+      memory: 'memory',
       model: 'model',
       name: 'name',
       network: 'network',
@@ -1766,6 +1911,7 @@ export class CreateManagedAgentResponseBodyData extends $dara.Model {
       instruction: 'string',
       latestSpecVersion: 'number',
       latestVersionStatus: 'string',
+      memory: CreateManagedAgentResponseBodyDataMemory,
       model: CreateManagedAgentResponseBodyDataModel,
       name: 'string',
       network: CreateManagedAgentResponseBodyDataNetwork,
@@ -1805,6 +1951,9 @@ export class CreateManagedAgentResponseBodyData extends $dara.Model {
     }
     if(this.hitl && typeof (this.hitl as any).validate === 'function') {
       (this.hitl as any).validate();
+    }
+    if(this.memory && typeof (this.memory as any).validate === 'function') {
+      (this.memory as any).validate();
     }
     if(this.model && typeof (this.model as any).validate === 'function') {
       (this.model as any).validate();

@@ -31,6 +31,7 @@ class ListSkillsResponseBodyDataPageItems extends $dara.Model {
         return {
             bizTags: 'bizTags',
             description: 'description',
+            displayName: 'displayName',
             downloadCount: 'downloadCount',
             draftMode: 'draftMode',
             editable: 'editable',
@@ -52,6 +53,7 @@ class ListSkillsResponseBodyDataPageItems extends $dara.Model {
         return {
             bizTags: 'string',
             description: 'string',
+            displayName: 'string',
             downloadCount: 'number',
             draftMode: 'string',
             editable: 'boolean',

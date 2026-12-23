@@ -17,6 +17,14 @@ export declare class ListSkillsResponseBodyDataPageItems extends $dara.Model {
      */
     description?: string;
     /**
+     * @example
+     * 代码审查助手
+     *
+     * **if can be null:**
+     * true
+     */
+    displayName?: string;
+    /**
      * @remarks
      * The total number of downloads.
      *

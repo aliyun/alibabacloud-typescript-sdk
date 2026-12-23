@@ -17,6 +17,11 @@ export declare class CreateSkillDraftRequestBody extends $dara.Model {
      */
     commitMsg?: string;
     /**
+     * @example
+     * 代码审查助手
+     */
+    displayName?: string;
+    /**
      * @remarks
      * The JSON string of the skill card, which contains the complete skill information.
      *

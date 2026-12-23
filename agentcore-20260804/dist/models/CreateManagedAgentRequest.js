@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CreateManagedAgentRequest = exports.CreateManagedAgentRequestBody = exports.CreateManagedAgentRequestBodyTools = exports.CreateManagedAgentRequestBodyTemplate = exports.CreateManagedAgentRequestBodyTemplateAiRegistry = exports.CreateManagedAgentRequestBodySubAgents = exports.CreateManagedAgentRequestBodySubAgentsSkills = exports.CreateManagedAgentRequestBodySkills = exports.CreateManagedAgentRequestBodySkillsVersionSelector = exports.CreateManagedAgentRequestBodyRuntime = exports.CreateManagedAgentRequestBodyRuntimeSessionPolicy = exports.CreateManagedAgentRequestBodyRuntimeHpa = exports.CreateManagedAgentRequestBodyRuntimeCompute = exports.CreateManagedAgentRequestBodyPromptVariables = exports.CreateManagedAgentRequestBodyOssMounts = exports.CreateManagedAgentRequestBodyNetwork = exports.CreateManagedAgentRequestBodyNetworkAccessVpc = exports.CreateManagedAgentRequestBodyNetworkAccessInternet = exports.CreateManagedAgentRequestBodyModel = exports.CreateManagedAgentRequestBodyModelQuota = exports.CreateManagedAgentRequestBodyHitl = exports.CreateManagedAgentRequestBodyHitlAskUser = exports.CreateManagedAgentRequestBodyHarness = exports.CreateManagedAgentRequestBodyHarnessConfiguration = exports.CreateManagedAgentRequestBodyEnvironment = exports.CreateManagedAgentRequestBodyEnvironmentVariables = exports.CreateManagedAgentRequestBodyEnvironmentCredentialReferences = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints = exports.CreateManagedAgentRequestBodyContextConfiguration = exports.CreateManagedAgentRequestBodyContextConfigurationBindings = exports.CreateManagedAgentRequestBodyAgenticFsMounts = void 0;
+exports.CreateManagedAgentRequest = exports.CreateManagedAgentRequestBody = exports.CreateManagedAgentRequestBodyTools = exports.CreateManagedAgentRequestBodyTemplate = exports.CreateManagedAgentRequestBodyTemplateAiRegistry = exports.CreateManagedAgentRequestBodySubAgents = exports.CreateManagedAgentRequestBodySubAgentsSkills = exports.CreateManagedAgentRequestBodySkills = exports.CreateManagedAgentRequestBodySkillsVersionSelector = exports.CreateManagedAgentRequestBodyRuntime = exports.CreateManagedAgentRequestBodyRuntimeSessionPolicy = exports.CreateManagedAgentRequestBodyRuntimeHpa = exports.CreateManagedAgentRequestBodyRuntimeCompute = exports.CreateManagedAgentRequestBodyPromptVariables = exports.CreateManagedAgentRequestBodyOssMounts = exports.CreateManagedAgentRequestBodyNetwork = exports.CreateManagedAgentRequestBodyNetworkAccessVpc = exports.CreateManagedAgentRequestBodyNetworkAccessInternet = exports.CreateManagedAgentRequestBodyModel = exports.CreateManagedAgentRequestBodyModelQuota = exports.CreateManagedAgentRequestBodyMemory = exports.CreateManagedAgentRequestBodyMemoryScope = exports.CreateManagedAgentRequestBodyMemoryScopeMapping = exports.CreateManagedAgentRequestBodyHitl = exports.CreateManagedAgentRequestBodyHitlAskUser = exports.CreateManagedAgentRequestBodyHarness = exports.CreateManagedAgentRequestBodyHarnessConfiguration = exports.CreateManagedAgentRequestBodyEnvironment = exports.CreateManagedAgentRequestBodyEnvironmentVariables = exports.CreateManagedAgentRequestBodyEnvironmentCredentialReferences = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies = exports.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints = exports.CreateManagedAgentRequestBodyContextConfiguration = exports.CreateManagedAgentRequestBodyContextConfigurationBindings = exports.CreateManagedAgentRequestBodyAgenticFsMounts = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
@@ -374,6 +374,77 @@ class CreateManagedAgentRequestBodyHitl extends $dara.Model {
     }
 }
 exports.CreateManagedAgentRequestBodyHitl = CreateManagedAgentRequestBodyHitl;
+class CreateManagedAgentRequestBodyMemoryScopeMapping extends $dara.Model {
+    static names() {
+        return {
+            agentId: 'agentId',
+            sessionId: 'sessionId',
+            teamId: 'teamId',
+            userId: 'userId',
+        };
+    }
+    static types() {
+        return {
+            agentId: 'string',
+            sessionId: 'string',
+            teamId: 'string',
+            userId: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentRequestBodyMemoryScopeMapping = CreateManagedAgentRequestBodyMemoryScopeMapping;
+class CreateManagedAgentRequestBodyMemoryScope extends $dara.Model {
+    static names() {
+        return {
+            mapping: 'mapping',
+            mode: 'mode',
+        };
+    }
+    static types() {
+        return {
+            mapping: CreateManagedAgentRequestBodyMemoryScopeMapping,
+            mode: 'string',
+        };
+    }
+    validate() {
+        if (this.mapping && typeof this.mapping.validate === 'function') {
+            this.mapping.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentRequestBodyMemoryScope = CreateManagedAgentRequestBodyMemoryScope;
+class CreateManagedAgentRequestBodyMemory extends $dara.Model {
+    static names() {
+        return {
+            scope: 'scope',
+        };
+    }
+    static types() {
+        return {
+            scope: CreateManagedAgentRequestBodyMemoryScope,
+        };
+    }
+    validate() {
+        if (this.scope && typeof this.scope.validate === 'function') {
+            this.scope.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentRequestBodyMemory = CreateManagedAgentRequestBodyMemory;
 class CreateManagedAgentRequestBodyModelQuota extends $dara.Model {
     static names() {
         return {
@@ -812,6 +883,7 @@ class CreateManagedAgentRequestBody extends $dara.Model {
             harness: 'harness',
             hitl: 'hitl',
             instruction: 'instruction',
+            memory: 'memory',
             model: 'model',
             name: 'name',
             network: 'network',
@@ -836,6 +908,7 @@ class CreateManagedAgentRequestBody extends $dara.Model {
             harness: CreateManagedAgentRequestBodyHarness,
             hitl: CreateManagedAgentRequestBodyHitl,
             instruction: 'string',
+            memory: CreateManagedAgentRequestBodyMemory,
             model: CreateManagedAgentRequestBodyModel,
             name: 'string',
             network: CreateManagedAgentRequestBodyNetwork,
@@ -866,6 +939,9 @@ class CreateManagedAgentRequestBody extends $dara.Model {
         }
         if (this.hitl && typeof this.hitl.validate === 'function') {
             this.hitl.validate();
+        }
+        if (this.memory && typeof this.memory.validate === 'function') {
+            this.memory.validate();
         }
         if (this.model && typeof this.model.validate === 'function') {
             this.model.validate();

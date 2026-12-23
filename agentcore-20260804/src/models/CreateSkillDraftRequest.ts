@@ -20,6 +20,11 @@ export class CreateSkillDraftRequestBody extends $dara.Model {
    */
   commitMsg?: string;
   /**
+   * @example
+   * 代码审查助手
+   */
+  displayName?: string;
+  /**
    * @remarks
    * The JSON string of the skill card, which contains the complete skill information.
    * 
@@ -49,6 +54,7 @@ export class CreateSkillDraftRequestBody extends $dara.Model {
     return {
       basedOnVersion: 'basedOnVersion',
       commitMsg: 'commitMsg',
+      displayName: 'displayName',
       skillCard: 'skillCard',
       skillName: 'skillName',
       targetVersion: 'targetVersion',
@@ -59,6 +65,7 @@ export class CreateSkillDraftRequestBody extends $dara.Model {
     return {
       basedOnVersion: 'string',
       commitMsg: 'string',
+      displayName: 'string',
       skillCard: 'string',
       skillName: 'string',
       targetVersion: 'string',

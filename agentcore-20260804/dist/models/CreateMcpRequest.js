@@ -184,6 +184,8 @@ class CreateMcpRequestBodyDeploymentConfigCodeConfiguration extends $dara.Model 
             codePackageUrl: 'codePackageUrl',
             command: 'command',
             language: 'language',
+            ossBucketName: 'ossBucketName',
+            ossObjectName: 'ossObjectName',
         };
     }
     static types() {
@@ -192,6 +194,8 @@ class CreateMcpRequestBodyDeploymentConfigCodeConfiguration extends $dara.Model 
             codePackageUrl: 'string',
             command: { 'type': 'array', 'itemType': 'string' },
             language: 'string',
+            ossBucketName: 'string',
+            ossObjectName: 'string',
         };
     }
     validate() {

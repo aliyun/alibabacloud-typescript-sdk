@@ -140,6 +140,14 @@ export class GetSkillDetailResponseBodyData extends $dara.Model {
    */
   description?: string;
   /**
+   * @example
+   * 代码审查助手
+   * 
+   * **if can be null:**
+   * true
+   */
+  displayName?: string;
+  /**
    * @remarks
    * The total number of downloads.
    * 
@@ -264,6 +272,7 @@ export class GetSkillDetailResponseBodyData extends $dara.Model {
     return {
       bizTags: 'bizTags',
       description: 'description',
+      displayName: 'displayName',
       downloadCount: 'downloadCount',
       draftMode: 'draftMode',
       editable: 'editable',
@@ -288,6 +297,7 @@ export class GetSkillDetailResponseBodyData extends $dara.Model {
     return {
       bizTags: 'string',
       description: 'string',
+      displayName: 'string',
       downloadCount: 'number',
       draftMode: 'string',
       editable: 'boolean',

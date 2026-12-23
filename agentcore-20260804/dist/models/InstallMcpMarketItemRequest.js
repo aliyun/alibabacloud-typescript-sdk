@@ -158,6 +158,8 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration extends $
             codePackageUrl: 'codePackageUrl',
             command: 'command',
             language: 'language',
+            ossBucketName: 'ossBucketName',
+            ossObjectName: 'ossObjectName',
         };
     }
     static types() {
@@ -166,6 +168,8 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration extends $
             codePackageUrl: 'string',
             command: { 'type': 'array', 'itemType': 'string' },
             language: 'string',
+            ossBucketName: 'string',
+            ossObjectName: 'string',
         };
     }
     validate() {

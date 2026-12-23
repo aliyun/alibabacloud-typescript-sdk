@@ -5,23 +5,29 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigAccessControl extends $dara.Model {
   /**
    * @remarks
-   * The AgentCore credential referenced when the mode is set to CREDENTIAL.
+   * The ID of the AgentCore credential referenced when mode is set to CREDENTIAL.
    * 
    * @example
    * credential-id
+   * 
+   * @deprecated
    */
   credentialId?: string;
   /**
    * @remarks
-   * Specifies whether to enable ingress access control.
+   * Specifies whether to enable entry point access control.
+   * 
+   * @deprecated
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication using AgentCore access credentials.
+   * The access control mode. Valid values: ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
    * 
    * @example
    * CREDENTIAL
+   * 
+   * @deprecated
    */
   mode?: string;
   static names(): { [key: string]: string } {
@@ -125,11 +131,29 @@ export class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigCodeConfigur
    * python3.13
    */
   language?: string;
+  /**
+   * @remarks
+   * The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. It is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries, and the platform does not store a copy.
+   * 
+   * @example
+   * agentcore-my-bucket-hz
+   */
+  ossBucketName?: string;
+  /**
+   * @remarks
+   * The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and must not start with / or \. You must provide this parameter together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries.
+   * 
+   * @example
+   * mcp/releases/server-v1.zip
+   */
+  ossObjectName?: string;
   static names(): { [key: string]: string } {
     return {
       codePackageToken: 'codePackageToken',
       command: 'command',
       language: 'language',
+      ossBucketName: 'ossBucketName',
+      ossObjectName: 'ossObjectName',
     };
   }
 
@@ -138,6 +162,8 @@ export class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigCodeConfigur
       codePackageToken: 'string',
       command: { 'type': 'array', 'itemType': 'string' },
       language: 'string',
+      ossBucketName: 'string',
+      ossObjectName: 'string',
     };
   }
 
@@ -1115,7 +1141,9 @@ export class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigRuntimeConfi
 export class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfig extends $dara.Model {
   /**
    * @remarks
-   * The MCP ingress access control.
+   * The MCP entry point access control.
+   * 
+   * @deprecated
    */
   accessControl?: UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigAccessControl;
   /**

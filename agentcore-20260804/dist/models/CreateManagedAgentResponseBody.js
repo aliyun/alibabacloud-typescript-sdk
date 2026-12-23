@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CreateManagedAgentResponseBody = exports.CreateManagedAgentResponseBodyData = exports.CreateManagedAgentResponseBodyDataTools = exports.CreateManagedAgentResponseBodyDataTemplate = exports.CreateManagedAgentResponseBodyDataTemplateAiRegistry = exports.CreateManagedAgentResponseBodyDataSubAgents = exports.CreateManagedAgentResponseBodyDataSubAgentsSkills = exports.CreateManagedAgentResponseBodyDataSkills = exports.CreateManagedAgentResponseBodyDataSkillsVersionSelector = exports.CreateManagedAgentResponseBodyDataRuntime = exports.CreateManagedAgentResponseBodyDataRuntimeSessionPolicy = exports.CreateManagedAgentResponseBodyDataRuntimeHpa = exports.CreateManagedAgentResponseBodyDataRuntimeCompute = exports.CreateManagedAgentResponseBodyDataPromptVariables = exports.CreateManagedAgentResponseBodyDataOssMounts = exports.CreateManagedAgentResponseBodyDataNetwork = exports.CreateManagedAgentResponseBodyDataNetworkAccessVpc = exports.CreateManagedAgentResponseBodyDataNetworkAccessInternet = exports.CreateManagedAgentResponseBodyDataModel = exports.CreateManagedAgentResponseBodyDataModelQuota = exports.CreateManagedAgentResponseBodyDataHitl = exports.CreateManagedAgentResponseBodyDataHitlAskUser = exports.CreateManagedAgentResponseBodyDataHarness = exports.CreateManagedAgentResponseBodyDataHarnessConfiguration = exports.CreateManagedAgentResponseBodyDataEnvironment = exports.CreateManagedAgentResponseBodyDataEnvironmentVariables = exports.CreateManagedAgentResponseBodyDataEnvironmentCredentialReferences = exports.CreateManagedAgentResponseBodyDataEffectiveContextConfiguration = exports.CreateManagedAgentResponseBodyDataEffectiveContextConfigurationBindings = exports.CreateManagedAgentResponseBodyDataContextConfiguration = exports.CreateManagedAgentResponseBodyDataContextConfigurationBindings = exports.CreateManagedAgentResponseBodyDataConfiguredSkills = exports.CreateManagedAgentResponseBodyDataConfiguredSkillsVersionSelector = exports.CreateManagedAgentResponseBodyDataAgenticFsMounts = void 0;
+exports.CreateManagedAgentResponseBody = exports.CreateManagedAgentResponseBodyData = exports.CreateManagedAgentResponseBodyDataTools = exports.CreateManagedAgentResponseBodyDataTemplate = exports.CreateManagedAgentResponseBodyDataTemplateAiRegistry = exports.CreateManagedAgentResponseBodyDataSubAgents = exports.CreateManagedAgentResponseBodyDataSubAgentsSkills = exports.CreateManagedAgentResponseBodyDataSkills = exports.CreateManagedAgentResponseBodyDataSkillsVersionSelector = exports.CreateManagedAgentResponseBodyDataRuntime = exports.CreateManagedAgentResponseBodyDataRuntimeSessionPolicy = exports.CreateManagedAgentResponseBodyDataRuntimeHpa = exports.CreateManagedAgentResponseBodyDataRuntimeCompute = exports.CreateManagedAgentResponseBodyDataPromptVariables = exports.CreateManagedAgentResponseBodyDataOssMounts = exports.CreateManagedAgentResponseBodyDataNetwork = exports.CreateManagedAgentResponseBodyDataNetworkAccessVpc = exports.CreateManagedAgentResponseBodyDataNetworkAccessInternet = exports.CreateManagedAgentResponseBodyDataModel = exports.CreateManagedAgentResponseBodyDataModelQuota = exports.CreateManagedAgentResponseBodyDataMemory = exports.CreateManagedAgentResponseBodyDataMemoryScope = exports.CreateManagedAgentResponseBodyDataMemoryScopeMapping = exports.CreateManagedAgentResponseBodyDataHitl = exports.CreateManagedAgentResponseBodyDataHitlAskUser = exports.CreateManagedAgentResponseBodyDataHarness = exports.CreateManagedAgentResponseBodyDataHarnessConfiguration = exports.CreateManagedAgentResponseBodyDataEnvironment = exports.CreateManagedAgentResponseBodyDataEnvironmentVariables = exports.CreateManagedAgentResponseBodyDataEnvironmentCredentialReferences = exports.CreateManagedAgentResponseBodyDataEffectiveContextConfiguration = exports.CreateManagedAgentResponseBodyDataEffectiveContextConfigurationBindings = exports.CreateManagedAgentResponseBodyDataContextConfiguration = exports.CreateManagedAgentResponseBodyDataContextConfigurationBindings = exports.CreateManagedAgentResponseBodyDataConfiguredSkills = exports.CreateManagedAgentResponseBodyDataConfiguredSkillsVersionSelector = exports.CreateManagedAgentResponseBodyDataAgenticFsMounts = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class CreateManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Model {
@@ -347,6 +347,77 @@ class CreateManagedAgentResponseBodyDataHitl extends $dara.Model {
     }
 }
 exports.CreateManagedAgentResponseBodyDataHitl = CreateManagedAgentResponseBodyDataHitl;
+class CreateManagedAgentResponseBodyDataMemoryScopeMapping extends $dara.Model {
+    static names() {
+        return {
+            agentId: 'agentId',
+            sessionId: 'sessionId',
+            teamId: 'teamId',
+            userId: 'userId',
+        };
+    }
+    static types() {
+        return {
+            agentId: 'string',
+            sessionId: 'string',
+            teamId: 'string',
+            userId: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentResponseBodyDataMemoryScopeMapping = CreateManagedAgentResponseBodyDataMemoryScopeMapping;
+class CreateManagedAgentResponseBodyDataMemoryScope extends $dara.Model {
+    static names() {
+        return {
+            mapping: 'mapping',
+            mode: 'mode',
+        };
+    }
+    static types() {
+        return {
+            mapping: CreateManagedAgentResponseBodyDataMemoryScopeMapping,
+            mode: 'string',
+        };
+    }
+    validate() {
+        if (this.mapping && typeof this.mapping.validate === 'function') {
+            this.mapping.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentResponseBodyDataMemoryScope = CreateManagedAgentResponseBodyDataMemoryScope;
+class CreateManagedAgentResponseBodyDataMemory extends $dara.Model {
+    static names() {
+        return {
+            scope: 'scope',
+        };
+    }
+    static types() {
+        return {
+            scope: CreateManagedAgentResponseBodyDataMemoryScope,
+        };
+    }
+    validate() {
+        if (this.scope && typeof this.scope.validate === 'function') {
+            this.scope.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentResponseBodyDataMemory = CreateManagedAgentResponseBodyDataMemory;
 class CreateManagedAgentResponseBodyDataModelQuota extends $dara.Model {
     static names() {
         return {
@@ -804,6 +875,7 @@ class CreateManagedAgentResponseBodyData extends $dara.Model {
             instruction: 'instruction',
             latestSpecVersion: 'latestSpecVersion',
             latestVersionStatus: 'latestVersionStatus',
+            memory: 'memory',
             model: 'model',
             name: 'name',
             network: 'network',
@@ -840,6 +912,7 @@ class CreateManagedAgentResponseBodyData extends $dara.Model {
             instruction: 'string',
             latestSpecVersion: 'number',
             latestVersionStatus: 'string',
+            memory: CreateManagedAgentResponseBodyDataMemory,
             model: CreateManagedAgentResponseBodyDataModel,
             name: 'string',
             network: CreateManagedAgentResponseBodyDataNetwork,
@@ -878,6 +951,9 @@ class CreateManagedAgentResponseBodyData extends $dara.Model {
         }
         if (this.hitl && typeof this.hitl.validate === 'function') {
             this.hitl.validate();
+        }
+        if (this.memory && typeof this.memory.validate === 'function') {
+            this.memory.validate();
         }
         if (this.model && typeof this.model.validate === 'function') {
             this.model.validate();

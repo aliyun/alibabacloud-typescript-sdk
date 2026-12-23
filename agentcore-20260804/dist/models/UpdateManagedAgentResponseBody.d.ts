@@ -405,6 +405,98 @@ export declare class UpdateManagedAgentResponseBodyDataHitl extends $dara.Model 
         [key: string]: any;
     });
 }
+export declare class UpdateManagedAgentResponseBodyDataMemoryScopeMapping extends $dara.Model {
+    /**
+     * @remarks
+     * 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 agentId；未配置或未命中时省略。
+     *
+     * @example
+     * $.forwardedProps.customer.agentId
+     */
+    agentId?: string;
+    /**
+     * @remarks
+     * 预留字段，当前运行时不消费（sessionId 由系统自动管理）。可选的单值 JSONPath（以 $ 开头，≤ 256 字节）；控制面校验格式并保留存储与返回，不投影到运行时配置。
+     *
+     * @example
+     * $.threadId
+     */
+    sessionId?: string;
+    /**
+     * @remarks
+     * 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 teamId；未配置或未命中时省略。
+     *
+     * @example
+     * $.forwardedProps.customer.teamId
+     */
+    teamId?: string;
+    /**
+     * @remarks
+     * 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 userId；未配置或未命中时省略。
+     *
+     * @example
+     * $.forwardedProps.customer.uid
+     */
+    userId?: string;
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
+export declare class UpdateManagedAgentResponseBodyDataMemoryScope extends $dara.Model {
+    /**
+     * @remarks
+     * 仅在 mode 为 custom_mapping 时有效（其他模式包括 custom 禁止传入）。通过单值 JSONPath 从请求体提取 agentId、userId、teamId（sessionId 为预留字段，当前运行时不消费，由系统自动管理）；省略、传 null 或 {} 时按 none 默认模式处理。
+     *
+     * **if can be null:**
+     * true
+     */
+    mapping?: UpdateManagedAgentResponseBodyDataMemoryScopeMapping;
+    /**
+     * @remarks
+     * 记忆范围策略模式，支持 none（默认模式）、agent_identity（用户认证）、appflow（IM 集成）、custom（显式传参）、custom_mapping（参数指定）。
+     *
+     * @example
+     * custom
+     */
+    mode?: string;
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
+export declare class UpdateManagedAgentResponseBodyDataMemory extends $dara.Model {
+    /**
+     * @remarks
+     * 托管智能体的记忆范围配置，投影输出到 agent.yaml 的 spec.memory.scope。
+     *
+     * **if can be null:**
+     * true
+     */
+    scope?: UpdateManagedAgentResponseBodyDataMemoryScope;
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
 export declare class UpdateManagedAgentResponseBodyDataModelQuota extends $dara.Model {
     /**
      * @remarks
@@ -1144,6 +1236,14 @@ export declare class UpdateManagedAgentResponseBodyData extends $dara.Model {
      * succeeded
      */
     latestVersionStatus?: string;
+    /**
+     * @remarks
+     * 托管智能体已保存的记忆范围配置（memory.scope），由 CreateManagedAgent、UpdateManagedAgent 和 GetManagedAgent 返回。该字段反映控制面保存的目标配置，不代表运行时已生效。
+     *
+     * **if can be null:**
+     * true
+     */
+    memory?: UpdateManagedAgentResponseBodyDataMemory;
     /**
      * @remarks
      * The model configuration information.

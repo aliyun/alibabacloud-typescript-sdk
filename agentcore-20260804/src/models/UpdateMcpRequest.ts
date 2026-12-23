@@ -212,23 +212,29 @@ export class UpdateMcpRequestBodyAuth extends $dara.Model {
 export class UpdateMcpRequestBodyDeploymentConfigAccessControl extends $dara.Model {
   /**
    * @remarks
-   * The AgentCore credential referenced when the mode is CREDENTIAL.
+   * References an AgentCore credential when mode is set to CREDENTIAL.
    * 
    * @example
    * credential-id
+   * 
+   * @deprecated
    */
   credentialId?: string;
   /**
    * @remarks
    * Specifies whether to enable entry access control.
+   * 
+   * @deprecated
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication using AgentCore access credentials.
+   * ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.
    * 
    * @example
    * CREDENTIAL
+   * 
+   * @deprecated
    */
   mode?: string;
   static names(): { [key: string]: string } {
@@ -332,11 +338,29 @@ export class UpdateMcpRequestBodyDeploymentConfigCodeConfiguration extends $dara
    * python3.13
    */
   language?: string;
+  /**
+   * @remarks
+   * The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore- (matching the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore). This parameter must be provided in pairs with ossObjectName and is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries, and the platform does not retain a copy.
+   * 
+   * @example
+   * agentcore-my-bucket-hz
+   */
+  ossBucketName?: string;
+  /**
+   * @remarks
+   * The relative object key of the ZIP code package in the customer\"s OSS bucket in the same region. The key must end with .zip and cannot start with / or \. This parameter must be provided in pairs with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries.
+   * 
+   * @example
+   * mcp/releases/server-v1.zip
+   */
+  ossObjectName?: string;
   static names(): { [key: string]: string } {
     return {
       codePackageToken: 'codePackageToken',
       command: 'command',
       language: 'language',
+      ossBucketName: 'ossBucketName',
+      ossObjectName: 'ossObjectName',
     };
   }
 
@@ -345,6 +369,8 @@ export class UpdateMcpRequestBodyDeploymentConfigCodeConfiguration extends $dara
       codePackageToken: 'string',
       command: { 'type': 'array', 'itemType': 'string' },
       language: 'string',
+      ossBucketName: 'string',
+      ossObjectName: 'string',
     };
   }
 
@@ -1323,6 +1349,8 @@ export class UpdateMcpRequestBodyDeploymentConfig extends $dara.Model {
   /**
    * @remarks
    * The MCP entry access control.
+   * 
+   * @deprecated
    */
   accessControl?: UpdateMcpRequestBodyDeploymentConfigAccessControl;
   /**
@@ -1615,7 +1643,7 @@ export class UpdateMcpRequestBody extends $dara.Model {
   customTags?: string[];
   /**
    * @remarks
-   * The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken and the server reuses the deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is supported only in CreateMcp and is not supported during updates.
+   * The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is only supported in CreateMcp and is not supported during updates.
    */
   deploymentConfig?: UpdateMcpRequestBodyDeploymentConfig;
   /**

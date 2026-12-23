@@ -221,6 +221,9 @@ export { CreateManagedAgentRequestBodyHarnessConfiguration } from './CreateManag
 export { CreateManagedAgentRequestBodyHarness } from './CreateManagedAgentRequest';
 export { CreateManagedAgentRequestBodyHitlAskUser } from './CreateManagedAgentRequest';
 export { CreateManagedAgentRequestBodyHitl } from './CreateManagedAgentRequest';
+export { CreateManagedAgentRequestBodyMemoryScopeMapping } from './CreateManagedAgentRequest';
+export { CreateManagedAgentRequestBodyMemoryScope } from './CreateManagedAgentRequest';
+export { CreateManagedAgentRequestBodyMemory } from './CreateManagedAgentRequest';
 export { CreateManagedAgentRequestBodyModelQuota } from './CreateManagedAgentRequest';
 export { CreateManagedAgentRequestBodyModel } from './CreateManagedAgentRequest';
 export { CreateManagedAgentRequestBodyNetworkAccessInternet } from './CreateManagedAgentRequest';
@@ -254,6 +257,9 @@ export { CreateManagedAgentResponseBodyDataHarnessConfiguration } from './Create
 export { CreateManagedAgentResponseBodyDataHarness } from './CreateManagedAgentResponseBody';
 export { CreateManagedAgentResponseBodyDataHitlAskUser } from './CreateManagedAgentResponseBody';
 export { CreateManagedAgentResponseBodyDataHitl } from './CreateManagedAgentResponseBody';
+export { CreateManagedAgentResponseBodyDataMemoryScopeMapping } from './CreateManagedAgentResponseBody';
+export { CreateManagedAgentResponseBodyDataMemoryScope } from './CreateManagedAgentResponseBody';
+export { CreateManagedAgentResponseBodyDataMemory } from './CreateManagedAgentResponseBody';
 export { CreateManagedAgentResponseBodyDataModelQuota } from './CreateManagedAgentResponseBody';
 export { CreateManagedAgentResponseBodyDataModel } from './CreateManagedAgentResponseBody';
 export { CreateManagedAgentResponseBodyDataNetworkAccessInternet } from './CreateManagedAgentResponseBody';
@@ -572,6 +578,9 @@ export { GetManagedAgentResponseBodyDataHarnessConfiguration } from './GetManage
 export { GetManagedAgentResponseBodyDataHarness } from './GetManagedAgentResponseBody';
 export { GetManagedAgentResponseBodyDataHitlAskUser } from './GetManagedAgentResponseBody';
 export { GetManagedAgentResponseBodyDataHitl } from './GetManagedAgentResponseBody';
+export { GetManagedAgentResponseBodyDataMemoryScopeMapping } from './GetManagedAgentResponseBody';
+export { GetManagedAgentResponseBodyDataMemoryScope } from './GetManagedAgentResponseBody';
+export { GetManagedAgentResponseBodyDataMemory } from './GetManagedAgentResponseBody';
 export { GetManagedAgentResponseBodyDataModelQuota } from './GetManagedAgentResponseBody';
 export { GetManagedAgentResponseBodyDataModel } from './GetManagedAgentResponseBody';
 export { GetManagedAgentResponseBodyDataNetworkAccessInternet } from './GetManagedAgentResponseBody';
@@ -1112,6 +1121,9 @@ export { UpdateManagedAgentRequestBodyHarnessConfiguration } from './UpdateManag
 export { UpdateManagedAgentRequestBodyHarness } from './UpdateManagedAgentRequest';
 export { UpdateManagedAgentRequestBodyHitlAskUser } from './UpdateManagedAgentRequest';
 export { UpdateManagedAgentRequestBodyHitl } from './UpdateManagedAgentRequest';
+export { UpdateManagedAgentRequestBodyMemoryScopeMapping } from './UpdateManagedAgentRequest';
+export { UpdateManagedAgentRequestBodyMemoryScope } from './UpdateManagedAgentRequest';
+export { UpdateManagedAgentRequestBodyMemory } from './UpdateManagedAgentRequest';
 export { UpdateManagedAgentRequestBodyModelQuota } from './UpdateManagedAgentRequest';
 export { UpdateManagedAgentRequestBodyModel } from './UpdateManagedAgentRequest';
 export { UpdateManagedAgentRequestBodyNetworkAccessInternet } from './UpdateManagedAgentRequest';
@@ -1145,6 +1157,9 @@ export { UpdateManagedAgentResponseBodyDataHarnessConfiguration } from './Update
 export { UpdateManagedAgentResponseBodyDataHarness } from './UpdateManagedAgentResponseBody';
 export { UpdateManagedAgentResponseBodyDataHitlAskUser } from './UpdateManagedAgentResponseBody';
 export { UpdateManagedAgentResponseBodyDataHitl } from './UpdateManagedAgentResponseBody';
+export { UpdateManagedAgentResponseBodyDataMemoryScopeMapping } from './UpdateManagedAgentResponseBody';
+export { UpdateManagedAgentResponseBodyDataMemoryScope } from './UpdateManagedAgentResponseBody';
+export { UpdateManagedAgentResponseBodyDataMemory } from './UpdateManagedAgentResponseBody';
 export { UpdateManagedAgentResponseBodyDataModelQuota } from './UpdateManagedAgentResponseBody';
 export { UpdateManagedAgentResponseBodyDataModel } from './UpdateManagedAgentResponseBody';
 export { UpdateManagedAgentResponseBodyDataNetworkAccessInternet } from './UpdateManagedAgentResponseBody';
@@ -1289,6 +1304,7 @@ export { UpdateServiceEndpointResponseBodyDataTarget } from './UpdateServiceEndp
 export { UpdateServiceEndpointResponseBodyData } from './UpdateServiceEndpointResponseBody';
 export { UpdateSkillBizTagsRequestBody } from './UpdateSkillBizTagsRequest';
 export { UpdateSkillLabelsRequestBody } from './UpdateSkillLabelsRequest';
+export { UpdateSkillMetaRequestBody } from './UpdateSkillMetaRequest';
 export { UpdateSkillScopeRequestBody } from './UpdateSkillScopeRequest';
 export { UpdateTeamRequestBodyAgents } from './UpdateTeamRequest';
 export { UpdateTeamRequestBodyUsers } from './UpdateTeamRequest';
@@ -2083,6 +2099,10 @@ export { UpdateSkillLabelsRequest } from './UpdateSkillLabelsRequest';
 export { UpdateSkillLabelsShrinkRequest } from './UpdateSkillLabelsShrinkRequest';
 export { UpdateSkillLabelsResponseBody } from './UpdateSkillLabelsResponseBody';
 export { UpdateSkillLabelsResponse } from './UpdateSkillLabelsResponse';
+export { UpdateSkillMetaRequest } from './UpdateSkillMetaRequest';
+export { UpdateSkillMetaShrinkRequest } from './UpdateSkillMetaShrinkRequest';
+export { UpdateSkillMetaResponseBody } from './UpdateSkillMetaResponseBody';
+export { UpdateSkillMetaResponse } from './UpdateSkillMetaResponse';
 export { UpdateSkillScopeRequest } from './UpdateSkillScopeRequest';
 export { UpdateSkillScopeShrinkRequest } from './UpdateSkillScopeShrinkRequest';
 export { UpdateSkillScopeResponseBody } from './UpdateSkillScopeResponseBody';

@@ -250,6 +250,8 @@ class GetMcpResponseBodyDataDeploymentConfigCodeConfiguration extends $dara.Mode
             codePackageToken: 'codePackageToken',
             command: 'command',
             language: 'language',
+            ossBucketName: 'ossBucketName',
+            ossObjectName: 'ossObjectName',
         };
     }
     static types() {
@@ -257,6 +259,8 @@ class GetMcpResponseBodyDataDeploymentConfigCodeConfiguration extends $dara.Mode
             codePackageToken: 'string',
             command: { 'type': 'array', 'itemType': 'string' },
             language: 'string',
+            ossBucketName: 'string',
+            ossObjectName: 'string',
         };
     }
     validate() {

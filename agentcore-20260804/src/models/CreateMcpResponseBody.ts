@@ -326,11 +326,15 @@ export class CreateMcpResponseBodyDataDeploymentConfigAccessControl extends $dar
    * 
    * @example
    * credential-id
+   * 
+   * @deprecated
    */
   credentialId?: string;
   /**
    * @remarks
    * Specifies whether to enable entry access control.
+   * 
+   * @deprecated
    */
   enabled?: boolean;
   /**
@@ -339,6 +343,8 @@ export class CreateMcpResponseBodyDataDeploymentConfigAccessControl extends $dar
    * 
    * @example
    * CREDENTIAL
+   * 
+   * @deprecated
    */
   mode?: string;
   static names(): { [key: string]: string } {
@@ -442,11 +448,29 @@ export class CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration extends 
    * python3.13
    */
   language?: string;
+  /**
+   * @remarks
+   * 当前阿里云账号下与工作空间同地域且以 agentcore- 开头的 OSS Bucket 名称（匹配 AliyunServiceRoleForAgentCore 默认 oss:GetObject 授权范围），需与 ossObjectName 成对提供，与 codePackageToken 互斥；更新时显式传入会触发新部署代次，查询时原样回显，平台不留存副本
+   * 
+   * @example
+   * agentcore-my-bucket-hz
+   */
+  ossBucketName?: string;
+  /**
+   * @remarks
+   * 客户自有同地域 OSS Bucket 中的 ZIP 代码包相对对象键（.zip 结尾，不以 / 或 \\ 开头），需与 ossBucketName 成对提供；更新时显式传入会触发新部署代次，查询时原样回显
+   * 
+   * @example
+   * mcp/releases/server-v1.zip
+   */
+  ossObjectName?: string;
   static names(): { [key: string]: string } {
     return {
       codePackageToken: 'codePackageToken',
       command: 'command',
       language: 'language',
+      ossBucketName: 'ossBucketName',
+      ossObjectName: 'ossObjectName',
     };
   }
 
@@ -455,6 +479,8 @@ export class CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration extends 
       codePackageToken: 'string',
       command: { 'type': 'array', 'itemType': 'string' },
       language: 'string',
+      ossBucketName: 'string',
+      ossObjectName: 'string',
     };
   }
 
@@ -1433,6 +1459,8 @@ export class CreateMcpResponseBodyDataDeploymentConfig extends $dara.Model {
   /**
    * @remarks
    * The MCP entry access control configuration.
+   * 
+   * @deprecated
    */
   accessControl?: CreateMcpResponseBodyDataDeploymentConfigAccessControl;
   /**

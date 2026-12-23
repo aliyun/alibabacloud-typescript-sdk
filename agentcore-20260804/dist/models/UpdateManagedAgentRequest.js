@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateManagedAgentRequest = exports.UpdateManagedAgentRequestBody = exports.UpdateManagedAgentRequestBodyTools = exports.UpdateManagedAgentRequestBodyTemplate = exports.UpdateManagedAgentRequestBodyTemplateAiRegistry = exports.UpdateManagedAgentRequestBodySubAgents = exports.UpdateManagedAgentRequestBodySubAgentsSkills = exports.UpdateManagedAgentRequestBodySkills = exports.UpdateManagedAgentRequestBodySkillsVersionSelector = exports.UpdateManagedAgentRequestBodyRuntime = exports.UpdateManagedAgentRequestBodyRuntimeSessionPolicy = exports.UpdateManagedAgentRequestBodyRuntimeHpa = exports.UpdateManagedAgentRequestBodyRuntimeCompute = exports.UpdateManagedAgentRequestBodyPromptVariables = exports.UpdateManagedAgentRequestBodyOssMounts = exports.UpdateManagedAgentRequestBodyNetwork = exports.UpdateManagedAgentRequestBodyNetworkAccessVpc = exports.UpdateManagedAgentRequestBodyNetworkAccessInternet = exports.UpdateManagedAgentRequestBodyModel = exports.UpdateManagedAgentRequestBodyModelQuota = exports.UpdateManagedAgentRequestBodyHitl = exports.UpdateManagedAgentRequestBodyHitlAskUser = exports.UpdateManagedAgentRequestBodyHarness = exports.UpdateManagedAgentRequestBodyHarnessConfiguration = exports.UpdateManagedAgentRequestBodyEnvironment = exports.UpdateManagedAgentRequestBodyEnvironmentVariables = exports.UpdateManagedAgentRequestBodyEnvironmentCredentialReferences = exports.UpdateManagedAgentRequestBodyContextConfiguration = exports.UpdateManagedAgentRequestBodyContextConfigurationBindings = exports.UpdateManagedAgentRequestBodyAgenticFsMounts = void 0;
+exports.UpdateManagedAgentRequest = exports.UpdateManagedAgentRequestBody = exports.UpdateManagedAgentRequestBodyTools = exports.UpdateManagedAgentRequestBodyTemplate = exports.UpdateManagedAgentRequestBodyTemplateAiRegistry = exports.UpdateManagedAgentRequestBodySubAgents = exports.UpdateManagedAgentRequestBodySubAgentsSkills = exports.UpdateManagedAgentRequestBodySkills = exports.UpdateManagedAgentRequestBodySkillsVersionSelector = exports.UpdateManagedAgentRequestBodyRuntime = exports.UpdateManagedAgentRequestBodyRuntimeSessionPolicy = exports.UpdateManagedAgentRequestBodyRuntimeHpa = exports.UpdateManagedAgentRequestBodyRuntimeCompute = exports.UpdateManagedAgentRequestBodyPromptVariables = exports.UpdateManagedAgentRequestBodyOssMounts = exports.UpdateManagedAgentRequestBodyNetwork = exports.UpdateManagedAgentRequestBodyNetworkAccessVpc = exports.UpdateManagedAgentRequestBodyNetworkAccessInternet = exports.UpdateManagedAgentRequestBodyModel = exports.UpdateManagedAgentRequestBodyModelQuota = exports.UpdateManagedAgentRequestBodyMemory = exports.UpdateManagedAgentRequestBodyMemoryScope = exports.UpdateManagedAgentRequestBodyMemoryScopeMapping = exports.UpdateManagedAgentRequestBodyHitl = exports.UpdateManagedAgentRequestBodyHitlAskUser = exports.UpdateManagedAgentRequestBodyHarness = exports.UpdateManagedAgentRequestBodyHarnessConfiguration = exports.UpdateManagedAgentRequestBodyEnvironment = exports.UpdateManagedAgentRequestBodyEnvironmentVariables = exports.UpdateManagedAgentRequestBodyEnvironmentCredentialReferences = exports.UpdateManagedAgentRequestBodyContextConfiguration = exports.UpdateManagedAgentRequestBodyContextConfigurationBindings = exports.UpdateManagedAgentRequestBodyAgenticFsMounts = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class UpdateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
@@ -249,6 +249,77 @@ class UpdateManagedAgentRequestBodyHitl extends $dara.Model {
     }
 }
 exports.UpdateManagedAgentRequestBodyHitl = UpdateManagedAgentRequestBodyHitl;
+class UpdateManagedAgentRequestBodyMemoryScopeMapping extends $dara.Model {
+    static names() {
+        return {
+            agentId: 'agentId',
+            sessionId: 'sessionId',
+            teamId: 'teamId',
+            userId: 'userId',
+        };
+    }
+    static types() {
+        return {
+            agentId: 'string',
+            sessionId: 'string',
+            teamId: 'string',
+            userId: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.UpdateManagedAgentRequestBodyMemoryScopeMapping = UpdateManagedAgentRequestBodyMemoryScopeMapping;
+class UpdateManagedAgentRequestBodyMemoryScope extends $dara.Model {
+    static names() {
+        return {
+            mapping: 'mapping',
+            mode: 'mode',
+        };
+    }
+    static types() {
+        return {
+            mapping: UpdateManagedAgentRequestBodyMemoryScopeMapping,
+            mode: 'string',
+        };
+    }
+    validate() {
+        if (this.mapping && typeof this.mapping.validate === 'function') {
+            this.mapping.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.UpdateManagedAgentRequestBodyMemoryScope = UpdateManagedAgentRequestBodyMemoryScope;
+class UpdateManagedAgentRequestBodyMemory extends $dara.Model {
+    static names() {
+        return {
+            scope: 'scope',
+        };
+    }
+    static types() {
+        return {
+            scope: UpdateManagedAgentRequestBodyMemoryScope,
+        };
+    }
+    validate() {
+        if (this.scope && typeof this.scope.validate === 'function') {
+            this.scope.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.UpdateManagedAgentRequestBodyMemory = UpdateManagedAgentRequestBodyMemory;
 class UpdateManagedAgentRequestBodyModelQuota extends $dara.Model {
     static names() {
         return {
@@ -686,6 +757,7 @@ class UpdateManagedAgentRequestBody extends $dara.Model {
             harness: 'harness',
             hitl: 'hitl',
             instruction: 'instruction',
+            memory: 'memory',
             model: 'model',
             name: 'name',
             network: 'network',
@@ -709,6 +781,7 @@ class UpdateManagedAgentRequestBody extends $dara.Model {
             harness: UpdateManagedAgentRequestBodyHarness,
             hitl: UpdateManagedAgentRequestBodyHitl,
             instruction: 'string',
+            memory: UpdateManagedAgentRequestBodyMemory,
             model: UpdateManagedAgentRequestBodyModel,
             name: 'string',
             network: UpdateManagedAgentRequestBodyNetwork,
@@ -736,6 +809,9 @@ class UpdateManagedAgentRequestBody extends $dara.Model {
         }
         if (this.hitl && typeof this.hitl.validate === 'function') {
             this.hitl.validate();
+        }
+        if (this.memory && typeof this.memory.validate === 'function') {
+            this.memory.validate();
         }
         if (this.model && typeof this.model.validate === 'function') {
             this.model.validate();

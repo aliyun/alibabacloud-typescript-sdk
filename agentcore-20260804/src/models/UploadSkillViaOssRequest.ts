@@ -13,6 +13,14 @@ export class UploadSkillViaOssRequestBody extends $dara.Model {
   commitMsg?: string;
   /**
    * @remarks
+   * The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.
+   * 
+   * @example
+   * Code Review Assistant
+   */
+  displayName?: string;
+  /**
+   * @remarks
    * The name of the OSS object.
    * 
    * This parameter is required.
@@ -31,7 +39,7 @@ export class UploadSkillViaOssRequestBody extends $dara.Model {
   overwrite?: boolean;
   /**
    * @remarks
-   * Specifies the target version number for the upload. This parameter is optional and serves as a fallback when no version information is included in the ZIP package.
+   * Specifies the target version for the upload. This parameter is optional and serves as a fallback when the ZIP file does not contain version information.
    * 
    * @example
    * 1.0.0
@@ -40,6 +48,7 @@ export class UploadSkillViaOssRequestBody extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       commitMsg: 'commitMsg',
+      displayName: 'displayName',
       ossObjectName: 'ossObjectName',
       overwrite: 'overwrite',
       targetVersion: 'targetVersion',
@@ -49,6 +58,7 @@ export class UploadSkillViaOssRequestBody extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       commitMsg: 'string',
+      displayName: 'string',
       ossObjectName: 'string',
       overwrite: 'boolean',
       targetVersion: 'string',
