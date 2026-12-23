@@ -7,148 +7,65 @@ import { Schema } from "./Schema";
 export class Table extends $dara.Model {
   /**
    * @remarks
-   * The creation time.
-   * 
-   * @example
-   * 1741266704867
+   * The time when the table was created.
    */
   createdAt?: number;
   /**
    * @remarks
-   * The creator.
-   * 
-   * @example
-   * acs:ram::[accountId]:root
+   * The user who created the table.
    */
   createdBy?: string;
-  /**
-   * @remarks
-   * The Iceberg table metadata.
-   */
   icebergTableMetadata?: IcebergTableMetadata;
   /**
    * @remarks
    * The UUID of the table.
-   * 
-   * @example
-   * 1
    */
   id?: string;
   /**
    * @remarks
-   * Specifies whether the table is an external table.
-   * 
-   * @example
-   * true
+   * Indicates whether the table is an external table.
    */
   isExternal?: boolean;
   /**
    * @remarks
    * The name of the table.
-   * 
-   * @example
-   * table_test
    */
   name?: string;
   /**
    * @remarks
    * The owner of the table.
-   * 
-   * @example
-   * acs:ram::[accountId]:root
    */
   owner?: string;
   /**
    * @remarks
    * The path of the table.
-   * 
-   * @example
-   * oss://clg-paimon-xxx/db-xxx/tbl-xxxx
    */
   path?: string;
   /**
    * @remarks
-   * The table schema information.
+   * The table schema.
    */
   schema?: Schema;
   /**
    * @remarks
-   * The ID of the table schema information.
-   * 
-   * @example
-   * 1
+   * The ID of the table schema.
    */
   schemaId?: number;
-  /**
-   * @remarks
-   * The table status. A value of active indicates that the table is normal. A value of retained indicates that the table is soft-deleted but still retained in the recycle bin. A value of releasing indicates that the table is about to be permanently purged.
-   * 
-   * @example
-   * active
-   */
   status?: string;
-  /**
-   * @remarks
-   * The storage class transition status.
-   * 
-   * @example
-   * None
-   */
   storageAction?: string;
-  /**
-   * @remarks
-   * The parameters for the storage action.
-   * 
-   * @example
-   * {"storage-lifecycle.restore-state.duration-day":"1"}
-   */
   storageActionParams?: { [key: string]: string };
-  /**
-   * @remarks
-   * The time of the storage class transition.
-   * 
-   * @example
-   * 1764556155852
-   */
   storageActionTimestamp?: number;
-  /**
-   * @remarks
-   * The storage class.
-   * 
-   * @example
-   * STANDARD
-   */
   storageClass?: string;
-  /**
-   * @remarks
-   * The refresh status of the storage class.
-   * 
-   * @example
-   * CONFIRMED
-   */
   storageRefreshStatus?: string;
-  /**
-   * @remarks
-   * The type.
-   * 
-   * @example
-   * PAIMON
-   */
   type?: string;
   /**
    * @remarks
-   * The update time.
-   * 
-   * @example
-   * 1741266704867
+   * The time when the table was last updated.
    */
   updatedAt?: number;
   /**
    * @remarks
-   * The updater.
-   * 
-   * @example
-   * acs:ram::[accountId]:root
+   * The user who last updated the table.
    */
   updatedBy?: string;
   static names(): { [key: string]: string } {

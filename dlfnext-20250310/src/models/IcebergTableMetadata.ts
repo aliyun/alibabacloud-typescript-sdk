@@ -8,7 +8,7 @@ import { IcebergPartitionField } from "./IcebergPartitionField";
 export class IcebergTableMetadata extends $dara.Model {
   /**
    * @remarks
-   * The latest Iceberg snapshot.
+   * The latest snapshot of the Iceberg table.
    */
   currentSnapshot?: IcebergSnapshot;
   /**
@@ -16,10 +16,6 @@ export class IcebergTableMetadata extends $dara.Model {
    * The column fields.
    */
   fields?: IcebergNestedField[];
-  /**
-   * @remarks
-   * The list of field IDs for the Iceberg identifier fields. Array elements are integer IDs of identifier fields in the Iceberg schema.
-   */
   identifierFieldIds?: number[];
   /**
    * @remarks
@@ -29,9 +25,6 @@ export class IcebergTableMetadata extends $dara.Model {
   /**
    * @remarks
    * The properties.
-   * 
-   * @example
-   * {"write.format.default":"parquet"}
    */
   properties?: { [key: string]: string };
   static names(): { [key: string]: string } {

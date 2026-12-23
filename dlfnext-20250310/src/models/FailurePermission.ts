@@ -7,17 +7,11 @@ export class FailurePermission extends $dara.Model {
   /**
    * @remarks
    * The error code.
-   * 
-   * @example
-   * 空
    */
   errorCode?: string;
   /**
    * @remarks
    * The error message.
-   * 
-   * @example
-   * 空
    */
   errorMessage?: string;
   /**

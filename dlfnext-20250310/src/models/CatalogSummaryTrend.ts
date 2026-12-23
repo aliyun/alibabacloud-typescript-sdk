@@ -6,12 +6,12 @@ import { DateSummary } from "./DateSummary";
 export class CatalogSummaryTrend extends $dara.Model {
   /**
    * @remarks
-   * The trend of total metadata requests.
+   * The trend of the total number of metadata requests.
    */
   apiVisitCount?: DateSummary[];
   /**
    * @remarks
-   * The trend of file access count.
+   * The trend of the file access count.
    */
   fileAccessCount?: DateSummary[];
   /**
@@ -21,17 +21,17 @@ export class CatalogSummaryTrend extends $dara.Model {
   throughput?: DateSummary[];
   /**
    * @remarks
-   * The trend of total file count.
+   * The trend of the total number of files.
    */
   totalFileCount?: DateSummary[];
   /**
    * @remarks
-   * The trend of total storage capacity.
+   * The trend of the total storage capacity.
    */
   totalFileSizeInBytes?: DateSummary[];
   /**
    * @remarks
-   * The trend of total metadata object count.
+   * The trend of the total number of metadata objects.
    */
   totalMetaCount?: DateSummary[];
   static names(): { [key: string]: string } {

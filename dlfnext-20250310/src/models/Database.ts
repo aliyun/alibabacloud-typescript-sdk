@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Database extends $dara.Model {
   /**
    * @remarks
-   * The creation time.
+   * The time when the database was created.
    * 
    * @example
    * 1744970111419
@@ -13,7 +13,7 @@ export class Database extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The creator.
+   * The user who created the database.
    * 
    * @example
    * acs:ram::[accountId]:root
@@ -21,7 +21,7 @@ export class Database extends $dara.Model {
   createdBy?: string;
   /**
    * @remarks
-   * The database UUID.
+   * The UUID of the database.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class Database extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The database storage path.
+   * The storage path of the database.
    * 
    * @example
    * oss://clg-paimon-xxx/db-xxx
@@ -37,7 +37,7 @@ export class Database extends $dara.Model {
   location?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * @example
    * test_database
@@ -45,39 +45,22 @@ export class Database extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The extended options.
-   * 
-   * @example
-   * {"comment":"Created by test"}
+   * The extension options.
    */
   options?: { [key: string]: string };
   /**
    * @remarks
-   * The database owner.
+   * The owner of the database.
    * 
    * @example
    * acs:ram::[accountId]:root
    */
   owner?: string;
-  /**
-   * @remarks
-   * The database status.
-   * 
-   * @example
-   * active
-   */
   status?: string;
-  /**
-   * @remarks
-   * The number of tables in the database.
-   * 
-   * @example
-   * 0
-   */
   tableCount?: number;
   /**
    * @remarks
-   * The update time.
+   * The time when the database was last updated.
    * 
    * @example
    * 1744970111419
@@ -85,7 +68,7 @@ export class Database extends $dara.Model {
   updatedAt?: number;
   /**
    * @remarks
-   * The updater.
+   * The user who last updated the database.
    * 
    * @example
    * acs:ram::[accountId]:root

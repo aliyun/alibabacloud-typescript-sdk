@@ -29,7 +29,7 @@ export class ShareResource extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * The shared resource type.
+   * The share type.
    * 
    * @example
    * TABLE

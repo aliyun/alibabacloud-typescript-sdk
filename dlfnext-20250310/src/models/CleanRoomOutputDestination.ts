@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CleanRoomOutputDestination extends $dara.Model {
   /**
    * @remarks
-   * The ID of the managed Paimon catalog under the creator\"s account.
+   * 创建者账号下托管 Paimon catalog 的 ID。
    * 
    * @example
    * clg-paimon-0123456789abcdef0123456789abcdef
@@ -13,7 +13,7 @@ export class CleanRoomOutputDestination extends $dara.Model {
   catalogId?: string;
   /**
    * @remarks
-   * The name of the destination Paimon catalog under the creator\"s account.
+   * 创建者账号下目标 Paimon catalog 的名称。
    * 
    * @example
    * prod_paimon_catalog
@@ -21,7 +21,7 @@ export class CleanRoomOutputDestination extends $dara.Model {
   catalogName?: string;
   /**
    * @remarks
-   * The ID of the destination Paimon database.
+   * 目标 Paimon 数据库的 databaseId。
    * 
    * @example
    * db-0123456789abcdef0123456789abcdef
@@ -29,7 +29,7 @@ export class CleanRoomOutputDestination extends $dara.Model {
   databaseId?: string;
   /**
    * @remarks
-   * The name of the destination Paimon database, which is located in the creator\"s account and is not the system database.
+   * 目标 Paimon 数据库名称（位于创建者账号内且非 system 库）。
    * 
    * @example
    * cleanroom_outputs
@@ -37,7 +37,7 @@ export class CleanRoomOutputDestination extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * The output destination type. Valid values: TABLE.
+   * 输出目标类型，当前取值：TABLE。
    * 
    * @example
    * TABLE
@@ -45,7 +45,7 @@ export class CleanRoomOutputDestination extends $dara.Model {
   destinationType?: string;
   /**
    * @remarks
-   * The result table format. The value is fixed to PAIMON.
+   * 结果表格式，当前固定为 PAIMON。
    * 
    * @example
    * PAIMON

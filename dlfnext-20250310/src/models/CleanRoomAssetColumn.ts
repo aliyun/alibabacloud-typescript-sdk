@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CleanRoomAssetColumn extends $dara.Model {
   /**
    * @remarks
-   * The name of the field in the source table.
+   * 源表中的字段名称。
    * 
    * @example
    * user_id
@@ -13,7 +13,7 @@ export class CleanRoomAssetColumn extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The data type string of the field in the source table, such as STRING, BIGINT, INT, or DOUBLE.
+   * 源表字段的数据类型字符串（例如 STRING、BIGINT、INT、DOUBLE 等）。
    * 
    * @example
    * STRING

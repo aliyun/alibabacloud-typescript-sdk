@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Identifier extends $dara.Model {
   /**
    * @remarks
-   * The database name.
+   * Database name.
    * 
    * @example
    * database_name
@@ -13,7 +13,7 @@ export class Identifier extends $dara.Model {
   database?: string;
   /**
    * @remarks
-   * The table name.
+   * Table name.
    * 
    * @example
    * table_name

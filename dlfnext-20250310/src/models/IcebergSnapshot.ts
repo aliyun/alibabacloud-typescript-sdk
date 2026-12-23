@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class IcebergSnapshot extends $dara.Model {
   /**
    * @remarks
-   * The number of added rows.
+   * Number of added rows
    * 
    * @example
    * 20
@@ -13,23 +13,16 @@ export class IcebergSnapshot extends $dara.Model {
   addedRows?: number;
   /**
    * @remarks
-   * id
+   * ID
    * 
    * @example
    * 2443368274334000657
    */
   id?: number;
-  /**
-   * @remarks
-   * The string representation of the snapshot ID.
-   * 
-   * @example
-   * 2443368274334000657
-   */
   idString?: string;
   /**
    * @remarks
-   * The operation.
+   * Operation
    * 
    * @example
    * append
@@ -37,23 +30,16 @@ export class IcebergSnapshot extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The parent ID.
+   * Parent ID
    * 
    * @example
    * 0
    */
   parentId?: number;
-  /**
-   * @remarks
-   * The string representation of the parent snapshot ID.
-   * 
-   * @example
-   * 0
-   */
   parentIdString?: string;
   /**
    * @remarks
-   * The schema ID.
+   * Schema ordinal number
    * 
    * @example
    * 0
@@ -61,7 +47,7 @@ export class IcebergSnapshot extends $dara.Model {
   schemaId?: number;
   /**
    * @remarks
-   * The sequence number.
+   * Sequence number
    * 
    * @example
    * 1
@@ -69,15 +55,12 @@ export class IcebergSnapshot extends $dara.Model {
   sequenceNumber?: number;
   /**
    * @remarks
-   * The summary.
-   * 
-   * @example
-   * {"operation":"append","total-records":"3"}
+   * Summary
    */
   summary?: { [key: string]: string };
   /**
    * @remarks
-   * The timestamp.
+   * Timestamp
    * 
    * @example
    * 1750313724369

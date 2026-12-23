@@ -15,7 +15,7 @@ export class FullSchemaChange extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * The description. This parameter is required when `action` is `UpdateComment` or `AddColumn`.
+   * The description. This parameter is required when action is UpdateComment or AddColumn.
    * 
    * @example
    * col_comment
@@ -23,17 +23,17 @@ export class FullSchemaChange extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The column type. This parameter is required when `action` is `AddColumn`.
+   * The data type of the field. This parameter is required when action is AddColumn.
    */
   dataType?: FullDataType;
   /**
    * @remarks
-   * The table column names. This parameter is required when `action` is `AddColumn`, `RenameColumn`, `DropColumn`, `UpdateColumnComment`, `UpdateColumnType`, or `UpdateColumnNullability`.
+   * A list of table field names. This parameter is required when action is AddColumn, RenameColumn, DropColumn, UpdateColumnComment, UpdateColumnType, or UpdateColumnNullability.
    */
   fieldNames?: string[];
   /**
    * @remarks
-   * Specifies whether the column is nullable. This parameter is required when the `action` is `UpdateColumnType`.
+   * Specifies whether the field can be null. This parameter is required when action is UpdateColumnType.
    * 
    * @example
    * true
@@ -41,7 +41,7 @@ export class FullSchemaChange extends $dara.Model {
   keepNullability?: boolean;
   /**
    * @remarks
-   * The key for the configuration. This parameter is required when `action` is `SetOption` or `RemoveOption`.
+   * The key for the configuration. This parameter is required when action is SetOption or RemoveOption.
    * 
    * @example
    * \"true\"
@@ -49,12 +49,12 @@ export class FullSchemaChange extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The column to move. This parameter is required when `action` is `AddColumn` or `UpdateColumnPosition`.
+   * The column to shift. This parameter is required when action is AddColumn or UpdateColumnPosition.
    */
   move?: Move;
   /**
    * @remarks
-   * The new description for the column. This parameter is required when `action` is `UpdateColumnComment`.
+   * The new description of the field. This parameter is required when action is UpdateColumnComment.
    * 
    * @example
    * col_comment_test
@@ -62,12 +62,12 @@ export class FullSchemaChange extends $dara.Model {
   newComment?: string;
   /**
    * @remarks
-   * The new column type. This parameter is required when `action` is `UpdateColumnType`.
+   * The new data type of the field. This parameter is required when action is UpdateColumnType.
    */
   newDataType?: FullDataType;
   /**
    * @remarks
-   * The new name of the column. This parameter is required when `action` is `RenameColumn`.
+   * The new name of the field. This parameter is required when action is RenameColumn.
    * 
    * @example
    * new_col_test
@@ -75,7 +75,7 @@ export class FullSchemaChange extends $dara.Model {
   newName?: string;
   /**
    * @remarks
-   * Specifies whether the new column is nullable. This parameter is required when `action` is `UpdateColumnType`.
+   * Specifies whether the new field can be null. This parameter is required when action is UpdateColumnType.
    * 
    * @example
    * true
@@ -83,7 +83,7 @@ export class FullSchemaChange extends $dara.Model {
   newNullability?: boolean;
   /**
    * @remarks
-   * The value of the configuration. This parameter is required when `action` is `SetOption`.
+   * The value of the configuration. This parameter is required when action is SetOption.
    * 
    * @example
    * \"manifest.delete-file-drop-stats\"

@@ -3,52 +3,30 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ViewChange extends $dara.Model {
-  /**
-   * @remarks
-   * The type of the view change operation.
-   * 
-   * @example
-   * updateComment
-   */
   action?: string;
   /**
    * @remarks
-   * The view comment. Required when you perform the updateComment operation.
-   * 
-   * @example
-   * View update description
+   * required in UpdateComment
    */
   comment?: string;
   /**
    * @remarks
-   * The dialect used in the view query statement. Required when you perform the addDialect, updateDialect, or dropDialect operation.
-   * 
-   * @example
-   * flink
+   * required in AddDialect/UpdateDialect/DropDialect
    */
   dialect?: string;
   /**
    * @remarks
-   * The key of the view property. Required when you perform the setOption or removeOption operation.
-   * 
-   * @example
-   * view_option
+   * required in SetOption/RemoveOption
    */
   key?: string;
   /**
    * @remarks
-   * The view query statement. Required when you perform the addDialect or updateDialect operation.
-   * 
-   * @example
-   * SELECT region, SUM(amount) AS total_amount FROM sales GROUP BY region
+   * required in AddDialect/UpdateDialect
    */
   query?: string;
   /**
    * @remarks
-   * The value of the view property. Required when you perform the setOption operation.
-   * 
-   * @example
-   * enabled
+   * required in SetOption
    */
   value?: string;
   static names(): { [key: string]: string } {

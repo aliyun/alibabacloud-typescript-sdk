@@ -14,7 +14,7 @@ export class PartitionSummaries extends $dara.Model {
   nextPageToken?: string;
   /**
    * @remarks
-   * The partitions.
+   * A list of partition storage overviews.
    */
   partitions?: PartitionSummary[];
   static names(): { [key: string]: string } {

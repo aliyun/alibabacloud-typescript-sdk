@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TagResource extends $dara.Model {
   /**
    * @remarks
-   * The resource ID, which is the catalog ID.
+   * 资源 ID,即数据目录 ID
    * 
    * @example
    * clg-paimon-0424965be0c240acb4159688c9e2c4b6
@@ -13,7 +13,7 @@ export class TagResource extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The resource type, which is fixed to CATALOGRESOURCE.
+   * 资源类型,固定为 CATALOGRESOURCE
    * 
    * @example
    * CATALOGRESOURCE
@@ -21,7 +21,7 @@ export class TagResource extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The tag key.
+   * 标签键
    * 
    * @example
    * team
@@ -29,7 +29,7 @@ export class TagResource extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The tag value.
+   * 标签值
    * 
    * @example
    * recommendation

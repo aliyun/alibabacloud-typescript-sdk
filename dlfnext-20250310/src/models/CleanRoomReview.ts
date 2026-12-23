@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class CleanRoomReview extends $dara.Model {
   /**
    * @remarks
-   * The approval comments or rejection reasons provided by the reviewer, up to 1,024 characters in length.
+   * 审批方填写的审批意见或拒绝原因，最长 1024 个字符。
    * 
    * @example
-   * SQL aggregation granularity and row limit validation passed
+   * SQL 聚合粒度与行数上限校验通过
    */
   comment?: string;
   /**
    * @remarks
-   * The time when the approval record was submitted. The value is a UNIX timestamp in milliseconds.
+   * 提交该审批记录的时间，Unix 毫秒时间戳。
    * 
    * @example
    * 1735693200000
@@ -21,7 +21,7 @@ export class CleanRoomReview extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The approval decision made by the participant. Valid values: APPROVE (approved) and REJECT (rejected).
+   * 参与方给出的审批决定，取值：APPROVE（同意）、REJECT（拒绝）。
    * 
    * @example
    * APPROVE
@@ -29,7 +29,7 @@ export class CleanRoomReview extends $dara.Model {
   decision?: string;
   /**
    * @remarks
-   * The alias of the participant who submitted the approval record.
+   * 提交该审批记录的参与方别名。
    * 
    * @example
    * partner_b
@@ -37,7 +37,7 @@ export class CleanRoomReview extends $dara.Model {
   reviewerAlias?: string;
   /**
    * @remarks
-   * The revision number of the analysis corresponding to this approval record.
+   * 该审批记录对应的分析修订版本号。
    * 
    * @example
    * 1

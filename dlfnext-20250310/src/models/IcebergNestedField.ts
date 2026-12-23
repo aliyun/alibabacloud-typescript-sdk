@@ -13,7 +13,7 @@ export class IcebergNestedField extends $dara.Model {
   doc?: string;
   /**
    * @remarks
-   * id
+   * The ID.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class IcebergNestedField extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether the column is optional.
+   * Indicates whether the field is optional.
    * 
    * @example
    * true

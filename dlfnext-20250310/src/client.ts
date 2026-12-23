@@ -132,6 +132,73 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Transitions the storage class of a specified partition or restores the partition.
+   * 
+   * @remarks
+   * Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+   * For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+   * If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+   * 
+   * @param request - AlterPartitionStorageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AlterPartitionStorageResponse
+   */
+  async alterPartitionStorageWithOptions(catalogId: string, database: string, table: string, request: $_model.AlterPartitionStorageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.AlterPartitionStorageResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.partitionName)) {
+      body["partitionName"] = request.partitionName;
+    }
+
+    if (!$dara.isNull(request.storageAction)) {
+      body["storageAction"] = request.storageAction;
+    }
+
+    if (!$dara.isNull(request.storageActionParams)) {
+      body["storageActionParams"] = request.storageActionParams;
+    }
+
+    if (!$dara.isNull(request.storageClass)) {
+      body["storageClass"] = request.storageClass;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AlterPartitionStorage",
+      version: "2025-03-10",
+      protocol: "HTTPS",
+      pathname: `/dlf/v1/${$dara.URL.percentEncode(catalogId)}/databases/${$dara.URL.percentEncode(database)}/tables/${$dara.URL.percentEncode(table)}/partitions/storage`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "none",
+    });
+    return $dara.cast<$_model.AlterPartitionStorageResponse>(await this.callApi(params, req, runtime), new $_model.AlterPartitionStorageResponse({}));
+  }
+
+  /**
+   * Transitions the storage class of a specified partition or restores the partition.
+   * 
+   * @remarks
+   * Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+   * For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+   * If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+   * 
+   * @param request - AlterPartitionStorageRequest
+   * @returns AlterPartitionStorageResponse
+   */
+  async alterPartitionStorage(catalogId: string, database: string, table: string, request: $_model.AlterPartitionStorageRequest): Promise<$_model.AlterPartitionStorageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.alterPartitionStorageWithOptions(catalogId, database, table, request, headers, runtime);
+  }
+
+  /**
    * Updates a receiver.
    * 
    * @param request - AlterReceiverRequest
@@ -419,6 +486,65 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.alterTableSchemaWithOptions(catalogId, database, table, request, headers, runtime);
+  }
+
+  /**
+   * Converts the storage class of a specified non-partitioned table or restores the table.
+   * 
+   * @remarks
+   * Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+   * 
+   * @param request - AlterTableStorageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AlterTableStorageResponse
+   */
+  async alterTableStorageWithOptions(catalogId: string, database: string, table: string, request: $_model.AlterTableStorageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.AlterTableStorageResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.storageAction)) {
+      body["storageAction"] = request.storageAction;
+    }
+
+    if (!$dara.isNull(request.storageActionParams)) {
+      body["storageActionParams"] = request.storageActionParams;
+    }
+
+    if (!$dara.isNull(request.storageClass)) {
+      body["storageClass"] = request.storageClass;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AlterTableStorage",
+      version: "2025-03-10",
+      protocol: "HTTPS",
+      pathname: `/dlf/v1/${$dara.URL.percentEncode(catalogId)}/databases/${$dara.URL.percentEncode(database)}/tables/${$dara.URL.percentEncode(table)}/storage`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "none",
+    });
+    return $dara.cast<$_model.AlterTableStorageResponse>(await this.callApi(params, req, runtime), new $_model.AlterTableStorageResponse({}));
+  }
+
+  /**
+   * Converts the storage class of a specified non-partitioned table or restores the table.
+   * 
+   * @remarks
+   * Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+   * 
+   * @param request - AlterTableStorageRequest
+   * @returns AlterTableStorageResponse
+   */
+  async alterTableStorage(catalogId: string, database: string, table: string, request: $_model.AlterTableStorageRequest): Promise<$_model.AlterTableStorageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.alterTableStorageWithOptions(catalogId, database, table, request, headers, runtime);
   }
 
   /**

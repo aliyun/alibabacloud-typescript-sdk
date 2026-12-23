@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CleanRoomCollaborator extends $dara.Model {
   /**
    * @remarks
-   * The unique alias of the participant in the Clean Room, which also serves as the database prefix for referencing assets in analytical SQL statements (<participant alias>.<asset alias>).
+   * 参与方在 Clean Room 中的唯一别名，同时作为分析 SQL 中引用资产的数据库前缀（<参与方别名>.<资产别名>）。
    * 
    * @example
    * partner_a
@@ -13,7 +13,7 @@ export class CleanRoomCollaborator extends $dara.Model {
   alias?: string;
   /**
    * @remarks
-   * The time when the participant record was created. The value is a UNIX timestamp in milliseconds.
+   * 参与方记录创建时间，Unix 毫秒时间戳。
    * 
    * @example
    * 1735689600000
@@ -21,7 +21,7 @@ export class CleanRoomCollaborator extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The ARN of the caller principal that invited or added the participant.
+   * 邀请或添加该参与方的调用方主体 ARN。
    * 
    * @example
    * acs:ram::1234567890123456:root
@@ -29,9 +29,7 @@ export class CleanRoomCollaborator extends $dara.Model {
   createdBy?: string;
   /**
    * @remarks
-   * The role of the participant. Valid values:
-   * - CREATOR: The creator.
-   * - COLLABORATOR: The collaborator.
+   * 参与方角色，取值：CREATOR（创建者）、COLLABORATOR（协作方）。
    * 
    * @example
    * COLLABORATOR
@@ -39,9 +37,7 @@ export class CleanRoomCollaborator extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * The current join status of the participant. Valid values:
-   * - INVITED: The participant is invited and pending to join.
-   * - JOINED: The participant has joined.
+   * 参与方当前加入状态，取值：INVITED（已邀请待加入）、JOINED（已加入）。
    * 
    * @example
    * JOINED
@@ -49,7 +45,7 @@ export class CleanRoomCollaborator extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the participant belongs.
+   * 参与方所属阿里云主账号 ID。
    * 
    * @example
    * 1234567890123456
@@ -57,7 +53,7 @@ export class CleanRoomCollaborator extends $dara.Model {
   tenantId?: number;
   /**
    * @remarks
-   * The time when the participant status was last updated. The value is a UNIX timestamp in milliseconds.
+   * 参与方状态最近一次更新时间，Unix 毫秒时间戳。
    * 
    * @example
    * 1735693200000
@@ -65,7 +61,7 @@ export class CleanRoomCollaborator extends $dara.Model {
   updatedAt?: number;
   /**
    * @remarks
-   * The ARN of the caller principal that last updated the participant record.
+   * 最近一次更新该参与方记录的调用方主体 ARN。
    * 
    * @example
    * acs:ram::9876543210987654:root

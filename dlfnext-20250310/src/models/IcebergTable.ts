@@ -6,7 +6,7 @@ import { IcebergTableMetadata } from "./IcebergTableMetadata";
 export class IcebergTable extends $dara.Model {
   /**
    * @remarks
-   * The table creation time.
+   * The time when the table was created.
    * 
    * @example
    * 1747120676378
@@ -14,7 +14,7 @@ export class IcebergTable extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The table creator.
+   * The user who created the table.
    * 
    * @example
    * acs:ram::1045689747920334:root
@@ -27,7 +27,7 @@ export class IcebergTable extends $dara.Model {
   icebergTableMetadata?: IcebergTableMetadata;
   /**
    * @remarks
-   * The table UUID.
+   * The universally unique identifier (UUID) of the table.
    * 
    * @example
    * tbl-424fc31c-4876-4df5-97a5-c78f3046e739
@@ -35,7 +35,7 @@ export class IcebergTable extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The table name.
+   * The name of the table.
    * 
    * @example
    * table1
@@ -51,7 +51,7 @@ export class IcebergTable extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The table URI.
+   * The path of the table.
    * 
    * @example
    * oss://clg-iceberg-bcc387be9d24490da5f194bbaf990906/ns-b314a3c3-dff5-4e30-8ba2-0493a60566c7.db/iceberg-tbl-56539259-1879-4d6d-bd6e-d1ddb3364cc9

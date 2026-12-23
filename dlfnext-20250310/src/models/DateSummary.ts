@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DateSummary extends $dara.Model {
   /**
    * @remarks
-   * The date.
+   * The date of the storage overview.
    * 
    * @example
    * 2025-06-01
@@ -13,7 +13,7 @@ export class DateSummary extends $dara.Model {
   date?: string;
   /**
    * @remarks
-   * The value.
+   * The value of the storage overview.
    * 
    * @example
    * 100

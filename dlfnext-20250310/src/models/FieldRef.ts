@@ -4,26 +4,8 @@ import { FullDataType } from "./FullDataType";
 
 
 export class FieldRef extends $dara.Model {
-  /**
-   * @remarks
-   * The data sequence of the field.
-   * 
-   * @example
-   * 1
-   */
   index?: number;
-  /**
-   * @remarks
-   * The field name.
-   * 
-   * @example
-   * name
-   */
   name?: string;
-  /**
-   * @remarks
-   * The data type of the field.
-   */
   type?: FullDataType;
   static names(): { [key: string]: string } {
     return {

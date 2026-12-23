@@ -13,7 +13,7 @@ export class ReceivedShare extends $dara.Model {
   catalogName?: string;
   /**
    * @remarks
-   * The comment on the share.
+   * The comment of the share.
    * 
    * @example
    * demo
@@ -29,23 +29,16 @@ export class ReceivedShare extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The creator.
+   * The creator of the share.
    * 
    * @example
    * acs:ram::[accountId]:root
    */
   createdBy?: string;
-  /**
-   * @remarks
-   * Specifies whether write operations are allowed on the shared resources.
-   * 
-   * @example
-   * false
-   */
   enableWrite?: boolean;
   /**
    * @remarks
-   * The share owner.
+   * The owner of the share.
    * 
    * @example
    * acs:ram::[accountId]:root
@@ -85,7 +78,7 @@ export class ReceivedShare extends $dara.Model {
   updatedAt?: number;
   /**
    * @remarks
-   * The updater.
+   * The user who last updated the share.
    * 
    * @example
    * acs:ram::[accountId]:root

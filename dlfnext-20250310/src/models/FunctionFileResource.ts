@@ -3,21 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class FunctionFileResource extends $dara.Model {
-  /**
-   * @remarks
-   * The resource type.
-   * 
-   * @example
-   * JAR
-   */
   resourceType?: string;
-  /**
-   * @remarks
-   * The resource path.
-   * 
-   * @example
-   * oss://tmp/SimpleUdf.jar
-   */
   uri?: string;
   static names(): { [key: string]: string } {
     return {

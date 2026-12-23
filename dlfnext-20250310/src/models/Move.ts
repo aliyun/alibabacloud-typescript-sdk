@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Move extends $dara.Model {
   /**
    * @remarks
-   * The name of the column.
+   * The name of the field.
    * 
    * @example
    * other_col_test
@@ -13,7 +13,7 @@ export class Move extends $dara.Model {
   fieldName?: string;
   /**
    * @remarks
-   * The name of the reference column.
+   * The name of the reference field.
    * 
    * @example
    * col_test
@@ -21,7 +21,7 @@ export class Move extends $dara.Model {
   referenceFieldName?: string;
   /**
    * @remarks
-   * The move type.
+   * The type of shift.
    * 
    * @example
    * FIRST

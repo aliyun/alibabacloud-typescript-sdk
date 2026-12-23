@@ -3,21 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class CacheClusterVSwitches extends $dara.Model {
-  /**
-   * @remarks
-   * The vSwitch ID.
-   * 
-   * @example
-   * vsw-bp1thxw8sgypzj2j*****
-   */
   vSwitchId?: string;
-  /**
-   * @remarks
-   * The zone of the instance.
-   * 
-   * @example
-   * cn-hangzhou-e
-   */
   zone?: string;
   static names(): { [key: string]: string } {
     return {
@@ -43,123 +29,19 @@ export class CacheClusterVSwitches extends $dara.Model {
 }
 
 export class CacheCluster extends $dara.Model {
-  /**
-   * @remarks
-   * The cluster ID.
-   * 
-   * @example
-   * dc-wqewqr*****
-   */
   clusterId?: string;
-  /**
-   * @remarks
-   * The cluster name.
-   * 
-   * @example
-   * cluster_name
-   */
   clusterName?: string;
-  /**
-   * @remarks
-   * The creation time.
-   * 
-   * @example
-   * 1744970111419
-   */
   createdAt?: number;
-  /**
-   * @remarks
-   * The name of the creator.
-   * 
-   * @example
-   * acs:ram::[accountId]:root
-   */
   createdBy?: string;
-  /**
-   * @remarks
-   * The deployed instance version.
-   * 
-   * @example
-   * 1.0.0
-   */
   deployInstanceVersion?: string;
-  /**
-   * @remarks
-   * The deployed options version.
-   * 
-   * @example
-   * 1
-   */
   deployOptionsVersion?: number;
-  /**
-   * @remarks
-   * The instance version.
-   * 
-   * @example
-   * 1.0.0
-   */
   instanceVersion?: string;
-  /**
-   * @remarks
-   * The cache cluster configuration.
-   * 
-   * @example
-   * {"worker.replicas":"2"}
-   */
   options?: { [key: string]: string };
-  /**
-   * @remarks
-   * The options version.
-   * 
-   * @example
-   * 1
-   */
   optionsVersion?: number;
-  /**
-   * @remarks
-   * The cache cluster status. Valid values:
-   * - NEW: The cluster is created but not started.
-   * - STARTING: The cluster is starting.
-   * - START_FAILED: The cluster failed to start.
-   * - RUNNING: The cluster is running.
-   * - PENDING_RESTART: The cluster is pending a restart.
-   * - PENDING_TERMINATE: The cluster is pending termination.
-   * - TERMINATING: The cluster is being terminated.
-   * - TERMINATE_FAILED: The cluster failed to terminate.
-   * - TERMINATED: The cluster is terminated.
-   * 
-   * @example
-   * RUNNING
-   */
   status?: string;
-  /**
-   * @remarks
-   * The update time.
-   * 
-   * @example
-   * 1764555848748
-   */
   updatedAt?: number;
-  /**
-   * @remarks
-   * The name of the updater.
-   * 
-   * @example
-   * acs:ram::[accountId]:root
-   */
   updatedBy?: string;
-  /**
-   * @remarks
-   * The list of vSwitches.
-   */
   vSwitches?: CacheClusterVSwitches[];
-  /**
-   * @remarks
-   * VPC ID
-   * 
-   * @example
-   * vpc-2ze****
-   */
   vpcId?: string;
   static names(): { [key: string]: string } {
     return {

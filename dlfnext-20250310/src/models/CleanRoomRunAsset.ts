@@ -5,26 +5,26 @@ import * as $dara from '@darabonba/typescript';
 export class CleanRoomRunAsset extends $dara.Model {
   /**
    * @remarks
-   * The asset version frozen at runtime.
+   * 运行启动时冻结的资产可见范围版本号。
    * 
    * @example
-   * 2
+   * 1
    */
   assetVersion?: number;
   /**
    * @remarks
-   * The asset referenced at runtime, in the format of <participant alias>.<asset alias>.
+   * 资产引用名称，格式为 <参与方别名>.<资产别名>。
    * 
    * @example
-   * owner.trips
+   * partner_a.users
    */
   ref?: string;
   /**
    * @remarks
-   * The Paimon snapshot ID frozen at runtime.
+   * 运行启动时冻结的源托管 Paimon 表快照 ID，确保整次运行读取一致的数据视图。
    * 
    * @example
-   * 1
+   * 42
    */
   snapshotId?: number;
   static names(): { [key: string]: string } {

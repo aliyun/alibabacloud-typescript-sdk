@@ -5,18 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class StatementResultSchema extends $dara.Model {
   /**
    * @remarks
-   * The column name.
-   * 
-   * @example
-   * name
+   * The name of the column.
    */
   name?: string;
   /**
    * @remarks
-   * The data type.
-   * 
-   * @example
-   * string
+   * The data type of the column.
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -45,71 +39,47 @@ export class StatementResultSchema extends $dara.Model {
 export class StatementResult extends $dara.Model {
   /**
    * @remarks
-   * The presigned URL of the Arrow IPC file. This parameter is returned when a result set exists. The URL is valid for 1 hour and contains full data. The value is null for an empty result set (rowCount == 0).
-   * 
-   * @example
-   * https://xxx.oss-cn-hangzhou.aliyuncs.com/xxxx
+   * A temporary URL to download the result set, provided only when the result set is too large to return directly.
    */
   downloadUrl?: string;
   /**
    * @remarks
-   * The error message. This parameter is returned only when the status is FAILED.
-   * 
-   * @example
-   * SQL_ERROR
+   * The error message, present only if the execution fails.
    */
   error?: string;
   /**
    * @remarks
-   * The error code. This parameter is returned only when the status is FAILED.
-   * 
-   * @example
-   * This feature is not implemented: xxx
+   * The error code, present only if the execution fails.
    */
   errorCode?: string;
   /**
    * @remarks
-   * The execution duration of the statement, in milliseconds.
-   * 
-   * @example
-   * 100
+   * The statement\"s total execution time, in milliseconds.
    */
   executionTime?: number;
   /**
    * @remarks
-   * The statement sequence number (0-based).
-   * 
-   * @example
-   * 0
+   * The zero-based index of the SQL statement in a batch execution.
    */
   index?: number;
   /**
    * @remarks
-   * The total number of rows in the result. The value is 0 for statements that do not return a result set.
-   * 
-   * @example
-   * 1000
+   * The number of rows affected or returned by the statement.
    */
   rowCount?: number;
   /**
    * @remarks
-   * The result column information. This parameter is returned when a result set exists.
+   * An array of objects describing the result set\"s schema. Each object defines a column.
    */
   schema?: StatementResultSchema[];
   /**
    * @remarks
-   * The SQL text of the statement.
-   * 
-   * @example
-   * select * from table_name;
+   * The original SQL statement.
    */
   sql?: string;
   /**
    * @remarks
-   * The status of the statement. Valid values: COMPLETED and FAILED.
-   * 
-   * @example
-   * COMPLETED
+   * The statement\"s execution status. Possible values are `RUNNING`, `FINISHED`, `CANCELED`, or `FAILED`.
    */
   status?: string;
   static names(): { [key: string]: string } {

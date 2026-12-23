@@ -17,7 +17,7 @@ export class DataField extends $dara.Model {
    * The ID of the table field.
    * 
    * @example
-   * 1
+   * 0
    */
   id?: number;
   /**
@@ -30,7 +30,7 @@ export class DataField extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The type of the table field.
+   * The data type of the table field.
    */
   type?: FullDataType;
   static names(): { [key: string]: string } {

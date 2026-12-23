@@ -5,15 +5,7 @@ import { RowFilter } from "./RowFilter";
 
 
 export class PermissionColumns extends $dara.Model {
-  /**
-   * @remarks
-   * The list of included column names.
-   */
   columnNames?: string[];
-  /**
-   * @remarks
-   * The list of excluded column names.
-   */
   excludedColumnNames?: string[];
   static names(): { [key: string]: string } {
     return {
@@ -48,88 +40,33 @@ export class Permission extends $dara.Model {
   /**
    * @remarks
    * The access type.
-   * 
-   * @example
-   * DROP
    */
   access?: string;
-  /**
-   * @remarks
-   * The column masking transformation rules mapped by column name. The key is the column name, and the value is the corresponding masking transformation configuration.
-   * 
-   * @example
-   * {
-   *   "phone": {
-   *     "expression": "CONCAT(\"***-**-****\")"
-   *   }
-   * }
-   */
   columnMasking?: { [key: string]: ColumnMask };
-  /**
-   * @remarks
-   * The custom columns.
-   */
   columns?: PermissionColumns;
   /**
    * @remarks
    * The database name.
-   * 
-   * @example
-   * database_name
    */
   database?: string;
-  /**
-   * @remarks
-   * The expiration time.
-   * 
-   * @example
-   * 1762398431157
-   */
   expireTime?: string;
-  /**
-   * @remarks
-   * The function name.
-   * 
-   * @example
-   * function_name
-   */
   function?: string;
   /**
    * @remarks
-   * The user resource descriptor.
-   * 
-   * @example
-   * acs:ram::[accountId]:user/user_name
+   * The resource descriptor for the user.
    */
   principal?: string;
   /**
    * @remarks
-   * The permission resource type.
-   * 
-   * @example
-   * CATALOG
+   * The resource type.
    */
   resourceType?: string;
-  /**
-   * @remarks
-   * The row filter.
-   */
   rowFilter?: RowFilter;
   /**
    * @remarks
-   * The table name.
-   * 
-   * @example
-   * table_name
+   * The data table name.
    */
   table?: string;
-  /**
-   * @remarks
-   * The view name.
-   * 
-   * @example
-   * view_name
-   */
   view?: string;
   static names(): { [key: string]: string } {
     return {

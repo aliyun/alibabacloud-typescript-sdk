@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ResourceTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key, up to 128 characters in length.
+   * 标签键,最长 128 个字符
    * 
    * @example
    * team
@@ -13,7 +13,7 @@ export class ResourceTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value, up to 256 characters in length.
+   * 标签值,最长 256 个字符
    * 
    * @example
    * recommendation

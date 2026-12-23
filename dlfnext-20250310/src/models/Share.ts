@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Share extends $dara.Model {
   /**
    * @remarks
-   * The comment information of the share.
+   * The comment on the share.
    * 
    * @example
    * demo
@@ -13,7 +13,7 @@ export class Share extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The creation time of the share.
+   * The time when the share was created.
    * 
    * @example
    * 1744970111419
@@ -21,19 +21,12 @@ export class Share extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The creator.
+   * The user who created the share.
    * 
    * @example
    * acs:ram::[accountId]:root
    */
   createdBy?: string;
-  /**
-   * @remarks
-   * Specifies whether write operations are allowed on shared resources.
-   * 
-   * @example
-   * false
-   */
   enableWrite?: boolean;
   /**
    * @remarks
@@ -69,7 +62,7 @@ export class Share extends $dara.Model {
   shareName?: string;
   /**
    * @remarks
-   * The update time.
+   * The time when the share was last updated.
    * 
    * @example
    * 1744970111419
@@ -77,7 +70,7 @@ export class Share extends $dara.Model {
   updatedAt?: number;
   /**
    * @remarks
-   * The updater.
+   * The user who last updated the share.
    * 
    * @example
    * acs:ram::[accountId]:root

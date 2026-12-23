@@ -29,7 +29,7 @@ export class IcebergPartitionField extends $dara.Model {
   sourceId?: number;
   /**
    * @remarks
-   * The transform rule.
+   * The transformation rule.
    * 
    * @example
    * day

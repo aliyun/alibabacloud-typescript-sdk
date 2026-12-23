@@ -22,7 +22,7 @@ export class Role extends $dara.Model {
   createdBy?: string;
   /**
    * @remarks
-   * The role description.
+   * The description of the role.
    * 
    * @example
    * role_description
@@ -38,7 +38,7 @@ export class Role extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * Indicates whether the role is a system role.
+   * Indicates whether the role is a predefined role.
    * 
    * @example
    * true
@@ -78,7 +78,7 @@ export class Role extends $dara.Model {
   updatedBy?: string;
   /**
    * @remarks
-   * The users for the role.
+   * A list of user information.
    */
   users?: User[];
   static names(): { [key: string]: string } {
