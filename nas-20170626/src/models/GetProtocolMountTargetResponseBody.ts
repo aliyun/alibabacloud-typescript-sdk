@@ -27,7 +27,7 @@ export class GetProtocolMountTargetResponseBodyProtocolMountTarget extends $dara
    * The description of the protocol service export directory.
    * 
    * @example
-   * The description of this protocol service export directory
+   * The description of the protocol service export directory
    */
   description?: string;
   /**
@@ -40,12 +40,20 @@ export class GetProtocolMountTargetResponseBodyProtocolMountTarget extends $dara
   exportId?: string;
   /**
    * @remarks
-   * The fileset ID.
+   * The Fileset ID.
    * 
    * @example
    * fset-299b4ca04de8****
    */
   fsetId?: string;
+  /**
+   * @remarks
+   * The mount target type. Valid values: CPFS-NFS and NFS.
+   * 
+   * @example
+   * CPFS-NFS
+   */
+  mountTargetType?: string;
   /**
    * @remarks
    * The path of the queried CPFS directory.
@@ -73,8 +81,8 @@ export class GetProtocolMountTargetResponseBodyProtocolMountTarget extends $dara
    * 
    * Valid values:
    * 
-   * - NFS: NFS file protocol.
-   * - SMB: SMB file protocol.
+   * - NFS: NFS protocol.
+   * - SMB: SMB protocol.
    * - cpfs: The protocol type supported by CPFS file systems.
    * 
    * @example
@@ -122,6 +130,7 @@ export class GetProtocolMountTargetResponseBodyProtocolMountTarget extends $dara
       description: 'Description',
       exportId: 'ExportId',
       fsetId: 'FsetId',
+      mountTargetType: 'MountTargetType',
       path: 'Path',
       protocolMountTargetDomain: 'ProtocolMountTargetDomain',
       protocolType: 'ProtocolType',
@@ -139,6 +148,7 @@ export class GetProtocolMountTargetResponseBodyProtocolMountTarget extends $dara
       description: 'string',
       exportId: 'string',
       fsetId: 'string',
+      mountTargetType: 'string',
       path: 'string',
       protocolMountTargetDomain: 'string',
       protocolType: 'string',
@@ -164,7 +174,7 @@ export class GetProtocolMountTargetResponseBodyProtocolMountTarget extends $dara
 export class GetProtocolMountTargetResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The next token. If the response is truncated, you can use NextToken to send another request to retrieve the remaining results.
+   * The token that is used to retrieve the next page of results when the returned results are truncated.
    * 
    * @example
    * M18xMA==

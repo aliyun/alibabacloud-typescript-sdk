@@ -24,7 +24,7 @@ export class DescribeProtocolMountTargetResponseBodyProtocolMountTargets extends
    * The description of the protocol service export directory.
    * 
    * @example
-   * The description of the protocol service export directory.
+   * 此协议服务导出目录的描述。
    */
   description?: string;
   /**
@@ -43,6 +43,14 @@ export class DescribeProtocolMountTargetResponseBodyProtocolMountTargets extends
    * fset-1902718ea0ae****
    */
   fsetId?: string;
+  /**
+   * @remarks
+   * The mount target type. Valid values: CPFS-NFS and NFS.
+   * 
+   * @example
+   * CPFS-NFS
+   */
+  mountTargetType?: string;
   /**
    * @remarks
    * The exported directory of the protocol service.
@@ -111,6 +119,7 @@ export class DescribeProtocolMountTargetResponseBodyProtocolMountTargets extends
       description: 'Description',
       exportId: 'ExportId',
       fsetId: 'FsetId',
+      mountTargetType: 'MountTargetType',
       path: 'Path',
       protocolMountTargetDomain: 'ProtocolMountTargetDomain',
       protocolServiceId: 'ProtocolServiceId',
@@ -129,6 +138,7 @@ export class DescribeProtocolMountTargetResponseBodyProtocolMountTargets extends
       description: 'string',
       exportId: 'string',
       fsetId: 'string',
+      mountTargetType: 'string',
       path: 'string',
       protocolMountTargetDomain: 'string',
       protocolServiceId: 'string',

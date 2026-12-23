@@ -77,6 +77,14 @@ export class CreateProtocolMountTargetRequest extends $dara.Model {
   fsetId?: string;
   /**
    * @remarks
+   * The mount target type. Valid values: CPFS-NFS and NFS.
+   * 
+   * @example
+   * CPFS-NFS
+   */
+  mountTargetType?: string;
+  /**
+   * @remarks
    * The path of the CPFS directory to be exported.
    * 
    * Limits:
@@ -145,6 +153,7 @@ export class CreateProtocolMountTargetRequest extends $dara.Model {
       dryRun: 'DryRun',
       fileSystemId: 'FileSystemId',
       fsetId: 'FsetId',
+      mountTargetType: 'MountTargetType',
       path: 'Path',
       protocolServiceId: 'ProtocolServiceId',
       vSwitchId: 'VSwitchId',
@@ -161,6 +170,7 @@ export class CreateProtocolMountTargetRequest extends $dara.Model {
       dryRun: 'boolean',
       fileSystemId: 'string',
       fsetId: 'string',
+      mountTargetType: 'string',
       path: 'string',
       protocolServiceId: 'string',
       vSwitchId: 'string',
