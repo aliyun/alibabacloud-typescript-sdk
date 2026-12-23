@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class TextModerationPlusResponseBodyDataAdvice extends $dara.Model {
   /**
    * @remarks
-   * The answer.
+   * The reply.
    * 
    * @example
-   * This is a sample answer
+   * This is a sample reply
    */
   answer?: string;
   /**
@@ -118,7 +118,7 @@ export class TextModerationPlusResponseBodyDataExtLlmContent extends $dara.Model
    * The output content.
    * 
    * @example
-   * Normal. The text contains no risky content
+   * Normal. No risk content is detected in the text
    */
   outputText?: string;
   static names(): { [key: string]: string } {
@@ -178,7 +178,7 @@ export class TextModerationPlusResponseBodyDataResultCustomizedHit extends $dara
    * The matched keywords, separated by commas.
    * 
    * @example
-   * Custom keywords
+   * Custom keyword
    */
   keyWords?: string;
   /**
@@ -223,7 +223,7 @@ export class TextModerationPlusResponseBodyDataResultRiskPositions extends $dara
   endPos?: number;
   /**
    * @remarks
-   * The violating keyword.
+   * The non-compliant keyword.
    * 
    * @example
    * Word A
@@ -273,7 +273,7 @@ export class TextModerationPlusResponseBodyDataResult extends $dara.Model {
   confidence?: number;
   /**
    * @remarks
-   * The custom keyword matches.
+   * The matched custom keywords.
    */
   customizedHit?: TextModerationPlusResponseBodyDataResultCustomizedHit[];
   /**
@@ -294,7 +294,7 @@ export class TextModerationPlusResponseBodyDataResult extends $dara.Model {
   label?: string;
   /**
    * @remarks
-   * The position information of risk words.
+   * The position information of the risk words.
    */
   riskPositions?: TextModerationPlusResponseBodyDataResultRiskPositions[];
   /**
@@ -405,7 +405,7 @@ export class TextModerationPlusResponseBodyDataSensitiveResult extends $dara.Mod
 export class TextModerationPlusResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The AccountId parameter specified in the request.
+   * The AccountId parameter provided in the request.
    * 
    * @example
    * 123456789
@@ -432,7 +432,7 @@ export class TextModerationPlusResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The data ID of the moderated object.
-   * > If dataId is specified in the request parameters, the corresponding data ID is returned here.
+   * > If you specify the dataId request parameter, the corresponding data ID is returned.
    * 
    * @example
    * text1234
@@ -453,7 +453,7 @@ export class TextModerationPlusResponseBodyData extends $dara.Model {
   ext?: TextModerationPlusResponseBodyDataExt;
   /**
    * @remarks
-   * The ID of the manual moderation task.
+   * The ID of the manual review task.
    * 
    * @example
    * xxxxx-xxxxx
@@ -566,7 +566,7 @@ export class TextModerationPlusResponseBodyData extends $dara.Model {
 export class TextModerationPlusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates success.
+   * The status code. A value of 200 indicates success.
    * 
    * @example
    * 200

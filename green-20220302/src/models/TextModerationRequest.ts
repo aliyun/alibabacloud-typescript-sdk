@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class TextModerationRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the moderation service. Valid values:
-   * - nickname_detection: user nickname
-   * - chat_detection: chat interaction
-   * - comment_detection: feed comment
-   * - pgc_detection: PGC educational material
+   * The service is offline and unavailable. The type of the moderation service. Valid values:
+   * - nickname_detection: user nicknames
+   * - chat_detection: chat interactions
+   * - comment_detection: feed comments
+   * - pgc_detection: professionally generated content (PGC) for teaching materials
    * 
    * @example
    * nickname_detection
@@ -17,7 +17,7 @@ export class TextModerationRequest extends $dara.Model {
   service?: string;
   /**
    * @remarks
-   * The parameter set required for the moderation service. The value is a JSON string.
+   * The set of parameters required by the moderation service. The value is a JSON string.
    * 
    * @example
    * {"content":"The map is still dark"}

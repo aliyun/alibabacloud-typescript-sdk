@@ -13,7 +13,7 @@ export class VideoModerationResultRequest extends $dara.Model {
   service?: string;
   /**
    * @remarks
-   * The set of parameters required by the moderation service. Specify the taskId of the moderation task to query. You can specify only one taskId at a time.
+   * The parameter set required by the moderation service. Specify the taskId of the moderation task to query. You can specify only one taskId at a time.
    * 
    * @example
    * {"taskId":"au_f_8PoWiZKoLbczp5HRn69VdT-1y8@U5"}

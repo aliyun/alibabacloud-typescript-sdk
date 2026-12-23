@@ -8,12 +8,12 @@ export class TextModerationPlusRequest extends $dara.Model {
    * The type of the moderation service.
    * 
    * @example
-   * ugc_moderation_byllm
+   * ugc_moderation_byllm_pro
    */
   service?: string;
   /**
    * @remarks
-   * The parameter set required for the moderation service. The value is a JSON string.
+   * The parameter set required by the moderation service. The value is a JSON string.
    * 
    * @example
    * {

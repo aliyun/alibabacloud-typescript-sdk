@@ -8,7 +8,7 @@ export class TextModerationResponseBodyDataExtLlmContent extends $dara.Model {
    * The output content.
    * 
    * @example
-   * Normal. The text contains no risky content
+   * Normal. No risky content in the text
    */
   outputText?: string;
   static names(): { [key: string]: string } {
@@ -65,7 +65,7 @@ export class TextModerationResponseBodyDataExt extends $dara.Model {
 export class TextModerationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The account ID passed in the request parameters.
+   * The account ID passed in the request parameters by the customer.
    * 
    * @example
    * 123456
@@ -74,7 +74,7 @@ export class TextModerationResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The data ID of the moderated object.
-   * > If dataId is specified in the moderation request parameters, the corresponding dataId is returned.
+   * > If the dataId parameter is passed in the request parameters, the corresponding data ID is returned here.
    * 
    * @example
    * text1234
@@ -90,7 +90,7 @@ export class TextModerationResponseBodyData extends $dara.Model {
   descriptions?: string;
   /**
    * @remarks
-   * The device ID passed in the request parameters.
+   * The device ID passed in the request parameters by the customer.
    * 
    * @example
    * device-demo-001
@@ -104,8 +104,8 @@ export class TextModerationResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The labels. Multiple labels are separated by commas (,). Valid values:
-   * - ad: advertisement
-   * - profanity: profanity
+   * - ad: advertising
+   * - profanity: abuse
    * - contraband: contraband
    * - sexual_content: pornography
    * - violence: violence and terrorism
@@ -121,7 +121,7 @@ export class TextModerationResponseBodyData extends $dara.Model {
   labels?: string;
   /**
    * @remarks
-   * The manual moderation task ID.
+   * The ID of the manual moderation task.
    * 
    * @example
    * xxxxx-xxxxx
@@ -129,19 +129,19 @@ export class TextModerationResponseBodyData extends $dara.Model {
   manualTaskId?: string;
   /**
    * @remarks
-   * The JSON string for cause identification, which contains the following fields:
-   * 1. riskTips: the fine-grained labels.
-   * 2. riskWords: the hit risk words.
-   * 3. adNums: the hit advertisement accounts.
-   * 4. customizedWords: the hit custom words.
-   * 5. customizedLibs: the names of the hit custom word libraries.
+   * The JSON string for cause location. The string contains the following fields:
+   * 1. riskTips: the fine-grained labels
+   * 2. riskWords: the hit risk words
+   * 3. adNums: the hit advertising accounts
+   * 4. customizedWords: the hit custom words
+   * 5. customizedLibs: the names of the hit custom word libraries
    * 6. riskLevel: the risk level, which is returned based on the risk level recommended by the system. Valid values:
    * - high: high risk
    * - medium: medium risk
    * - low: low risk
    * 
    * @example
-   * {\"riskLevel\":\"high\",\"riskTips\":\"Pornography_Vulgar words\",\"riskWords\":\"Pornographic services\"}
+   * {"riskLevel":"high","riskTips":"Pornography_Vulgar words","riskWords":"Pornographic services"}
    */
   reason?: string;
   static names(): { [key: string]: string } {
@@ -198,7 +198,7 @@ export class TextModerationResponseBody extends $dara.Model {
   data?: TextModerationResponseBodyData;
   /**
    * @remarks
-   * The response message returned for the request.
+   * The response message of the request.
    * 
    * @example
    * OK
