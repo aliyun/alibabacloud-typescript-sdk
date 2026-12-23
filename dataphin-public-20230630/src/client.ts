@@ -5820,6 +5820,74 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a resource file in a specified environment.
+   * 
+   * @remarks
+   * Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.
+   * 
+   * @param request - DeleteResourceWithEnvRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteResourceWithEnvResponse
+   */
+  async deleteResourceWithEnvWithOptions(request: $_model.DeleteResourceWithEnvRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteResourceWithEnvResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.comment)) {
+      query["Comment"] = request.comment;
+    }
+
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteResourceWithEnv",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteResourceWithEnvResponse>(await this.callApi(params, req, runtime), new $_model.DeleteResourceWithEnvResponse({}));
+  }
+
+  /**
+   * Deletes a resource file in a specified environment.
+   * 
+   * @remarks
+   * Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.
+   * 
+   * @param request - DeleteResourceWithEnvRequest
+   * @returns DeleteResourceWithEnvResponse
+   */
+  async deleteResourceWithEnv(request: $_model.DeleteResourceWithEnvRequest): Promise<$_model.DeleteResourceWithEnvResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteResourceWithEnvWithOptions(request, runtime);
+  }
+
+  /**
    * Deletes row-level permissions.
    * 
    * @param tmpReq - DeleteRowPermissionRequest
@@ -9743,6 +9811,74 @@ export default class Client extends OpenApi {
   async getFileStorageCredential(request: $_model.GetFileStorageCredentialRequest): Promise<$_model.GetFileStorageCredentialResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getFileStorageCredentialWithOptions(request, runtime);
+  }
+
+  /**
+   * Obtains temporary read and write authorization for file storage (supports specifying the environment).
+   * 
+   * @remarks
+   * Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.
+   * 
+   * @param request - GetFileStorageCredentialWithEnvRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetFileStorageCredentialWithEnvResponse
+   */
+  async getFileStorageCredentialWithEnvWithOptions(request: $_model.GetFileStorageCredentialWithEnvRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetFileStorageCredentialWithEnvResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.purpose)) {
+      query["Purpose"] = request.purpose;
+    }
+
+    if (!$dara.isNull(request.useVpcEndpoint)) {
+      query["UseVpcEndpoint"] = request.useVpcEndpoint;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetFileStorageCredentialWithEnv",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetFileStorageCredentialWithEnvResponse>(await this.callApi(params, req, runtime), new $_model.GetFileStorageCredentialWithEnvResponse({}));
+  }
+
+  /**
+   * Obtains temporary read and write authorization for file storage (supports specifying the environment).
+   * 
+   * @remarks
+   * Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.
+   * 
+   * @param request - GetFileStorageCredentialWithEnvRequest
+   * @returns GetFileStorageCredentialWithEnvResponse
+   */
+  async getFileStorageCredentialWithEnv(request: $_model.GetFileStorageCredentialWithEnvRequest): Promise<$_model.GetFileStorageCredentialWithEnvResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getFileStorageCredentialWithEnvWithOptions(request, runtime);
   }
 
   /**

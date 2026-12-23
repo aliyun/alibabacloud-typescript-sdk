@@ -16,7 +16,7 @@ export class ListStatPeriodsResponseBodyDataItems extends $dara.Model {
    * The name of the associated calendar. This can be empty if no calendar is associated.
    * 
    * @example
-   * 交易日历
+   * Trading calendar
    */
   calendarName?: string;
   /**
@@ -24,7 +24,7 @@ export class ListStatPeriodsResponseBodyDataItems extends $dara.Model {
    * The business description of the statistical period.
    * 
    * @example
-   * 最近1天
+   * Last 1 day
    */
   description?: string;
   /**
