@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUserInvitationCodesRequest extends $dara.Model {
   /**
    * @remarks
-   * 按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。
+   * Filters by enterprise AD domain name (applicable only to AD accounts). If this parameter is not specified, no filtering is performed.
    * 
    * @example
    * corp.example.com
@@ -45,7 +45,7 @@ export class ListUserInvitationCodesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Specifies the keyword for exact match against the invitation code or the user logon name EndUserId. Leading and trailing whitespaces are removed.
+   * Specifies the keyword for exact matching of the invitation code or the user logon name EndUserId. Leading and trailing whitespaces are removed.
    * 
    * @example
    * user-001
@@ -53,7 +53,7 @@ export class ListUserInvitationCodesRequest extends $dara.Model {
   searchKeyword?: string;
   /**
    * @remarks
-   * The usage status used to filter the results. ACTIVE indicates that the binding is not completed, and USED indicates that the binding is completed. To determine whether the code has expired, read the Expired field.
+   * Filters by usage status. ACTIVE indicates that the binding is not completed, and USED indicates that the binding is completed. To determine whether the code has expired, read Expired.
    * 
    * @example
    * USED
@@ -61,7 +61,7 @@ export class ListUserInvitationCodesRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Filters the results by the ID of the terminal group to which the invitation code belongs.
+   * Filters by the ID of the terminal group to which the invitation code belongs.
    * 
    * @example
    * tg-example
@@ -77,7 +77,7 @@ export class ListUserInvitationCodesRequest extends $dara.Model {
   userName?: string;
   /**
    * @remarks
-   * 按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。
+   * Filters by account type. Valid values: SIMPLE (convenience account) and AD (enterprise AD domain account). If this parameter is not specified, no filtering is performed.
    * 
    * @example
    * AD

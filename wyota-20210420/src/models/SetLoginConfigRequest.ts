@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class SetLoginConfigRequest extends $dara.Model {
   /**
    * @remarks
+   * 控制纳管软终端在登录流程中是否隐藏组织 ID 页面。取值：true（隐藏）、false（不隐藏，默认）。不传时保留分组原有配置。
+   * 
+   * @example
+   * true
+   */
+  hideOrgIdPage?: boolean;
+  /**
+   * @remarks
    * The main business type.
    * 
    * @example
@@ -29,6 +37,7 @@ export class SetLoginConfigRequest extends $dara.Model {
   terminalGroupId?: string;
   static names(): { [key: string]: string } {
     return {
+      hideOrgIdPage: 'HideOrgIdPage',
       mainBizType: 'MainBizType',
       officeSiteId: 'OfficeSiteId',
       terminalGroupId: 'TerminalGroupId',
@@ -37,6 +46,7 @@ export class SetLoginConfigRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      hideOrgIdPage: 'boolean',
       mainBizType: 'string',
       officeSiteId: 'string',
       terminalGroupId: 'string',
