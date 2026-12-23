@@ -28,7 +28,7 @@ export class GetPluginAttachmentResponseBodyData extends $dara.Model {
   gatewayInfo?: GatewayInfo;
   /**
    * @remarks
-   * The parent attached resource information.
+   * The parent mounted resource information.
    */
   parentResourceInfo?: ParentResourceInfo;
   /**
@@ -41,7 +41,7 @@ export class GetPluginAttachmentResponseBodyData extends $dara.Model {
   pluginAttachmentId?: string;
   /**
    * @remarks
-   * The plugin type information.
+   * The plugin class information.
    */
   pluginClassInfo?: PluginClassInfo;
   /**
@@ -62,7 +62,7 @@ export class GetPluginAttachmentResponseBodyData extends $dara.Model {
   pluginId?: string;
   /**
    * @remarks
-   * The list of attached resource information.
+   * The list of mounted resource information.
    */
   resourceInfos?: ResourceInfo[];
   static names(): { [key: string]: string } {

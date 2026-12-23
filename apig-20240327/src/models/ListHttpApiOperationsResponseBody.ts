@@ -87,7 +87,7 @@ export class ListHttpApiOperationsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID, which is used to track the call.
+   * The request ID, which is used to trace the call.
    * 
    * @example
    * 585657D2-1C20-5B8A-AF17-D727C6490BE4

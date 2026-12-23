@@ -7,54 +7,32 @@ import { HttpApiBackendMatchConditions } from "./HttpApiBackendMatchConditions";
 
 export class HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs extends $dara.Model {
   /**
-   * @remarks
-   * The associated service ID.
-   * 
    * @example
    * gs-xxx
    */
   gatewayServiceId?: string;
-  /**
-   * @remarks
-   * The match condition.
-   */
   match?: HttpApiBackendMatchConditions;
   /**
-   * @remarks
-   * The Kubernetes service name.
-   * 
    * @example
    * demo-service
    */
   name?: string;
   /**
-   * @remarks
-   * The Kubernetes service namespace.
-   * 
    * @example
    * default
    */
   namespace?: string;
   /**
-   * @remarks
-   * The service port.
-   * 
    * @example
    * 8080
    */
   port?: number;
   /**
-   * @remarks
-   * The protocol.
-   * 
    * @example
    * HTTP
    */
   protocol?: string;
   /**
-   * @remarks
-   * The service weight.
-   * 
    * @example
    * 100
    */
@@ -97,38 +75,22 @@ export class HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs
 
 export class HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs extends $dara.Model {
   /**
-   * @remarks
-   * The associated service ID.
-   * 
    * @example
    * gs-xxx
    */
   gatewayServiceId?: string;
-  /**
-   * @remarks
-   * The match condition.
-   */
   match?: HttpApiBackendMatchConditions;
   /**
-   * @remarks
-   * The function name.
-   * 
    * @example
    * demo-function
    */
   name?: string;
   /**
-   * @remarks
-   * The function version or alias.
-   * 
    * @example
    * LATEST
    */
   qualifier?: string;
   /**
-   * @remarks
-   * The service weight.
-   * 
    * @example
    * 100
    */
@@ -167,46 +129,27 @@ export class HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs extends
 
 export class HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs extends $dara.Model {
   /**
-   * @remarks
-   * The associated service ID.
-   * 
    * @example
    * gs-xxx
    */
   gatewayServiceId?: string;
   /**
-   * @remarks
-   * The service group.
-   * 
    * @example
    * DEFAULT_GROUP
    */
   groupName?: string;
-  /**
-   * @remarks
-   * The match condition.
-   */
   match?: HttpApiBackendMatchConditions;
   /**
-   * @remarks
-   * The Nacos service name.
-   * 
    * @example
    * spring-demo
    */
   name?: string;
   /**
-   * @remarks
-   * The Nacos namespace.
-   * 
    * @example
    * public
    */
   namespace?: string;
   /**
-   * @remarks
-   * The service weight.
-   * 
    * @example
    * 100
    */
@@ -247,27 +190,12 @@ export class HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs extends
 
 export class HttpApiPublishRevisionInfoCloudProductConfig extends $dara.Model {
   /**
-   * @remarks
-   * The cloud service type.
-   * 
    * @example
    * FC
    */
   cloudProductType?: string;
-  /**
-   * @remarks
-   * The container service configurations.
-   */
   containerServiceConfigs?: HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs[];
-  /**
-   * @remarks
-   * The Function Compute configurations.
-   */
   functionConfigs?: HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs[];
-  /**
-   * @remarks
-   * The MSE Nacos configurations.
-   */
   mseNacosConfigs?: HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs[];
   static names(): { [key: string]: string } {
     return {
@@ -306,20 +234,9 @@ export class HttpApiPublishRevisionInfoCloudProductConfig extends $dara.Model {
 }
 
 export class HttpApiPublishRevisionInfoDnsConfigs extends $dara.Model {
-  /**
-   * @remarks
-   * The list of DNS domain names.
-   */
   dnsList?: string[];
-  /**
-   * @remarks
-   * The match condition. This parameter takes effect only in the content-based scenario.
-   */
   match?: HttpApiBackendMatchConditions;
   /**
-   * @remarks
-   * The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
-   * 
    * @example
    * 100
    */
@@ -357,19 +274,13 @@ export class HttpApiPublishRevisionInfoDnsConfigs extends $dara.Model {
 
 export class HttpApiPublishRevisionInfoEnvironmentInfoGatewayInfo extends $dara.Model {
   /**
-   * @remarks
-   * The gateway ID.
-   * 
    * @example
    * gw-xxx
    */
   gatewayId?: string;
   /**
-   * @remarks
-   * The gateway name.
-   * 
    * @example
-   * Instance 1
+   * 实例1
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -397,30 +308,17 @@ export class HttpApiPublishRevisionInfoEnvironmentInfoGatewayInfo extends $dara.
 
 export class HttpApiPublishRevisionInfoEnvironmentInfo extends $dara.Model {
   /**
-   * @remarks
-   * The environment alias.
-   * 
    * @example
-   * Test
+   * 测试
    */
   alias?: string;
   /**
-   * @remarks
-   * The environment ID.
-   * 
    * @example
    * env-xxx
    */
   environmentId?: string;
-  /**
-   * @remarks
-   * The gateway instance information.
-   */
   gatewayInfo?: HttpApiPublishRevisionInfoEnvironmentInfoGatewayInfo;
   /**
-   * @remarks
-   * The environment name.
-   * 
    * @example
    * test
    */
@@ -457,46 +355,27 @@ export class HttpApiPublishRevisionInfoEnvironmentInfo extends $dara.Model {
 
 export class HttpApiPublishRevisionInfoServiceConfigs extends $dara.Model {
   /**
-   * @remarks
-   * The service ID.
-   * 
    * @example
    * gs-xxx
    */
   gatewayServiceId?: string;
-  /**
-   * @remarks
-   * The match condition.
-   */
   match?: HttpApiBackendMatchConditions;
   /**
-   * @remarks
-   * The service port.
-   * 
    * @example
    * 8080
    */
   port?: number;
   /**
-   * @remarks
-   * The service protocol.
-   * 
    * @example
    * HTTP
    */
   protocol?: string;
   /**
-   * @remarks
-   * The service version.
-   * 
    * @example
    * v1
    */
   version?: string;
   /**
-   * @remarks
-   * The weight.
-   * 
    * @example
    * 100
    */
@@ -536,20 +415,9 @@ export class HttpApiPublishRevisionInfoServiceConfigs extends $dara.Model {
 }
 
 export class HttpApiPublishRevisionInfoVipConfigs extends $dara.Model {
-  /**
-   * @remarks
-   * The list of fixed addresses.
-   */
   endpoints?: string[];
-  /**
-   * @remarks
-   * The match condition. This parameter takes effect only in the content-based scenario.
-   */
   match?: HttpApiBackendMatchConditions;
   /**
-   * @remarks
-   * The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
-   * 
    * @example
    * 100
    */
@@ -587,90 +455,45 @@ export class HttpApiPublishRevisionInfoVipConfigs extends $dara.Model {
 
 export class HttpApiPublishRevisionInfo extends $dara.Model {
   /**
-   * @remarks
-   * The API release scenario.
-   * 
    * @example
    * SingleService
    */
   backendScene?: string;
   /**
-   * @remarks
-   * The backend type.
-   * 
    * @example
    * Service
    */
   backendType?: string;
-  /**
-   * @remarks
-   * The cloud service configuration.
-   */
   cloudProductConfig?: HttpApiPublishRevisionInfoCloudProductConfig;
   /**
-   * @remarks
-   * The release timestamp.
-   * 
    * @example
    * 1718807057927
    */
   createTimestamp?: number;
-  /**
-   * @remarks
-   * The list of custom domain names.
-   */
   customDomains?: HttpApiDomainInfo[];
-  /**
-   * @remarks
-   * The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
-   */
   dnsConfigs?: HttpApiPublishRevisionInfoDnsConfigs[];
   /**
-   * @remarks
-   * The environment context.
-   * 
    * @example
-   * {"environmentId":"env-xxx","name":"test","alias":"Test","gatewayInfo":{"gatewayId":"gw-xxx","name":"Instance 1"}}
+   * env-xxx
    */
   environmentInfo?: HttpApiPublishRevisionInfoEnvironmentInfo;
   /**
-   * @remarks
-   * Indicates whether this is the current version.
-   * 
    * @example
    * true
    */
   isCurrentVersion?: boolean;
-  /**
-   * @remarks
-   * The API operations.
-   */
   operations?: HttpApiOperationInfo[];
   /**
-   * @remarks
-   * The version number of the API release.
-   * 
    * @example
    * apr-xxx
    */
   revisionId?: string;
-  /**
-   * @remarks
-   * The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.
-   */
   serviceConfigs?: HttpApiPublishRevisionInfoServiceConfigs[];
   /**
-   * @remarks
-   * The list of default domain names for the environment.
-   * 
    * @example
-   * [{"domainId":"d-xxx","name":"www.example.com","protocol":"HTTP"}]
+   * env-xxx.com
    */
   subDomains?: HttpApiDomainInfo[];
-  /**
-   * @remarks
-   * The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
-   */
   vipConfigs?: HttpApiPublishRevisionInfoVipConfigs[];
   static names(): { [key: string]: string } {
     return {

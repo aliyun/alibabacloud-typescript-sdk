@@ -112,7 +112,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   environmentInfo?: EnvironmentInfo;
   /**
    * @remarks
-   * The expiration mode. Valid values: LongTerm and ShortTerm.
+   * The expiration mode. Valid values: LongTerm, ShortTerm.
    * 
    * @example
    * ShortTerm
@@ -141,7 +141,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   gatewayInfo?: GatewayInfo;
   /**
    * @remarks
-   * The type of the authorized principal. Valid values: Consumer and ConsumerGroup.
+   * The type of the authorized principal. Valid values: Consumer, ConsumerGroup.
    * 
    * @example
    * ConsumerGroup

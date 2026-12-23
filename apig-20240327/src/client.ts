@@ -762,6 +762,51 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription period is fixed at one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order is accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance slot is reserved until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+   * 
+   * @param request - ChangeGatewayChargeTypeRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ChangeGatewayChargeTypeResponse
+   */
+  async changeGatewayChargeTypeWithOptions(gatewayId: string, request: $_model.ChangeGatewayChargeTypeRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ChangeGatewayChargeTypeResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.chargeType)) {
+      body["chargeType"] = request.chargeType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ChangeGatewayChargeType",
+      version: "2024-03-27",
+      protocol: "HTTPS",
+      pathname: `/v1/gateways/${$dara.URL.percentEncode(gatewayId)}/charge-type`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ChangeGatewayChargeTypeResponse>(await this.callApi(params, req, runtime), new $_model.ChangeGatewayChargeTypeResponse({}));
+  }
+
+  /**
+   * Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription period is fixed at one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order is accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance slot is reserved until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+   * 
+   * @param request - ChangeGatewayChargeTypeRequest
+   * @returns ChangeGatewayChargeTypeResponse
+   */
+  async changeGatewayChargeType(gatewayId: string, request: $_model.ChangeGatewayChargeTypeRequest): Promise<$_model.ChangeGatewayChargeTypeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.changeGatewayChargeTypeWithOptions(gatewayId, request, headers, runtime);
+  }
+
+  /**
    * Submits an upgrade or downgrade order for a dedicated API gateway.
    * 
    * @remarks
@@ -10052,10 +10097,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of API operations.
+   * Retrieves a list of API operations.
    * 
    * @remarks
-   * Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+   * Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.
    * 
    * @param request - ListHttpApiOperationsRequest
    * @param headers - map
@@ -10136,10 +10181,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of API operations.
+   * Retrieves a list of API operations.
    * 
    * @remarks
-   * Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+   * Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.
    * 
    * @param request - ListHttpApiOperationsRequest
    * @returns ListHttpApiOperationsResponse

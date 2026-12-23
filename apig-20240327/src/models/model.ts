@@ -905,6 +905,9 @@ export { BatchUndeployHttpApiRoutesResponse } from './BatchUndeployHttpApiRoutes
 export { BatchUpdateHttpApiOperationRequest } from './BatchUpdateHttpApiOperationRequest';
 export { BatchUpdateHttpApiOperationResponseBody } from './BatchUpdateHttpApiOperationResponseBody';
 export { BatchUpdateHttpApiOperationResponse } from './BatchUpdateHttpApiOperationResponse';
+export { ChangeGatewayChargeTypeRequest } from './ChangeGatewayChargeTypeRequest';
+export { ChangeGatewayChargeTypeResponseBody } from './ChangeGatewayChargeTypeResponseBody';
+export { ChangeGatewayChargeTypeResponse } from './ChangeGatewayChargeTypeResponse';
 export { ChangeGatewaySpecRequest } from './ChangeGatewaySpecRequest';
 export { ChangeGatewaySpecResponseBody } from './ChangeGatewaySpecResponseBody';
 export { ChangeGatewaySpecResponse } from './ChangeGatewaySpecResponse';
