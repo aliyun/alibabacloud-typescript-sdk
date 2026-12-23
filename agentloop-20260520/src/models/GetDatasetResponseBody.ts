@@ -3,6 +3,96 @@ import * as $dara from '@darabonba/typescript';
 import { IndexKey } from "./IndexKey";
 
 
+export class GetDatasetResponseBodyAttribution extends $dara.Model {
+  /**
+   * @example
+   * Datacurve AI
+   */
+  author?: string;
+  /**
+   * @example
+   * deepswe
+   */
+  catalogId?: string;
+  /**
+   * @example
+   * Apache-2.0
+   */
+  license?: string;
+  /**
+   * @example
+   * Apache License, Version 2.0
+   */
+  licenseText?: string;
+  /**
+   * @example
+   * DeepSWE
+   */
+  name?: string;
+  /**
+   * @example
+   * DeepSWE by Datacurve AI, licensed under Apache-2.0
+   */
+  notice?: string;
+  /**
+   * @example
+   * 2026-12-21
+   */
+  releaseId?: string;
+  /**
+   * @example
+   * 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+   */
+  sha256?: string;
+  /**
+   * @example
+   * https://github.com/datacurve-ai/deep-swe
+   */
+  sourceUrl?: string;
+  /**
+   * @example
+   * sample-20
+   */
+  variantId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      author: 'author',
+      catalogId: 'catalogId',
+      license: 'license',
+      licenseText: 'licenseText',
+      name: 'name',
+      notice: 'notice',
+      releaseId: 'releaseId',
+      sha256: 'sha256',
+      sourceUrl: 'sourceUrl',
+      variantId: 'variantId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      author: 'string',
+      catalogId: 'string',
+      license: 'string',
+      licenseText: 'string',
+      name: 'string',
+      notice: 'string',
+      releaseId: 'string',
+      sha256: 'string',
+      sourceUrl: 'string',
+      variantId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetDatasetResponseBody extends $dara.Model {
   /**
    * @remarks
@@ -12,6 +102,11 @@ export class GetDatasetResponseBody extends $dara.Model {
    * sop-agent
    */
   agentSpace?: string;
+  /**
+   * @remarks
+   * 复制自数据广场时的开源许可证与来源归属快照信息。
+   */
+  attribution?: GetDatasetResponseBodyAttribution;
   /**
    * @remarks
    * The time when the resource was created in RFC 3339 format.
@@ -113,6 +208,7 @@ export class GetDatasetResponseBody extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       agentSpace: 'agentSpace',
+      attribution: 'attribution',
       createTime: 'createTime',
       datasetName: 'datasetName',
       description: 'description',
@@ -129,6 +225,7 @@ export class GetDatasetResponseBody extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       agentSpace: 'string',
+      attribution: GetDatasetResponseBodyAttribution,
       createTime: 'string',
       datasetName: 'string',
       description: 'string',
@@ -143,6 +240,9 @@ export class GetDatasetResponseBody extends $dara.Model {
   }
 
   validate() {
+    if(this.attribution && typeof (this.attribution as any).validate === 'function') {
+      (this.attribution as any).validate();
+    }
     if(this.labels) {
       $dara.Model.validateMap(this.labels);
     }

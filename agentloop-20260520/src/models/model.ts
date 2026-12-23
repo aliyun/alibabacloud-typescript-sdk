@@ -77,6 +77,7 @@ export { GetContextStoreResponseBodyConfigSource } from './GetContextStoreRespon
 export { GetContextStoreResponseBodyConfigSourceStatus } from './GetContextStoreResponseBody';
 export { GetContextStoreResponseBodyConfigStoragePolicy } from './GetContextStoreResponseBody';
 export { GetContextStoreResponseBodyConfig } from './GetContextStoreResponseBody';
+export { GetDatasetResponseBodyAttribution } from './GetDatasetResponseBody';
 export { GetEvaluationRunResponseBodyEvaluatorProgress } from './GetEvaluationRunResponseBody';
 export { GetEvaluatorResponseBodyEvaluatorSkills } from './GetEvaluatorResponseBody';
 export { GetEvaluatorResponseBodyEvaluatorVersions } from './GetEvaluatorResponseBody';
