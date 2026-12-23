@@ -32,7 +32,7 @@ export class CreatePlaybookRequest extends $dara.Model {
   /**
    * @remarks
    * The language in which messages are received. Valid values:
-   * - **zh** (default): Chinese.
+   * - **zh**: Chinese. This is the default value.
    * - **en**: English.
    * 
    * @example

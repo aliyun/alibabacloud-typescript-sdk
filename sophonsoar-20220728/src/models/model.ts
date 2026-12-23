@@ -2,6 +2,7 @@ export { ComparePlaybooksResponseBodyCompareResult } from './ComparePlaybooksRes
 export { CopyPlaybookResponseBodyData } from './CopyPlaybookResponseBody';
 export { CopyPlaybookResponseBodyPage } from './CopyPlaybookResponseBody';
 export { CreatePlaybookResponseBodyData } from './CreatePlaybookResponseBody';
+export { DescribeApiListResponseBodyApiList } from './DescribeApiListResponseBody';
 export { DescribeComponentAssetsResponseBodyComponentAssets } from './DescribeComponentAssetsResponseBody';
 export { DescribeComponentPlaybookResponseBodyPlaybooks } from './DescribeComponentPlaybookResponseBody';
 export { DescribeDistinctReleasesResponseBodyRecords } from './DescribeDistinctReleasesResponseBody';
@@ -70,6 +71,9 @@ export { DeleteComponentAssetResponse } from './DeleteComponentAssetResponse';
 export { DeletePlaybookRequest } from './DeletePlaybookRequest';
 export { DeletePlaybookResponseBody } from './DeletePlaybookResponseBody';
 export { DeletePlaybookResponse } from './DeletePlaybookResponse';
+export { DescribeApiListRequest } from './DescribeApiListRequest';
+export { DescribeApiListResponseBody } from './DescribeApiListResponseBody';
+export { DescribeApiListResponse } from './DescribeApiListResponse';
 export { DescribeComponentAssetFormRequest } from './DescribeComponentAssetFormRequest';
 export { DescribeComponentAssetFormResponseBody } from './DescribeComponentAssetFormResponseBody';
 export { DescribeComponentAssetFormResponse } from './DescribeComponentAssetFormResponse';

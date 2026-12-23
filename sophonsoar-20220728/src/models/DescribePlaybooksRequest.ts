@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePlaybooksRequest extends $dara.Model {
   /**
    * @remarks
-   * The status of the playbook. Valid values:
+   * The enabled status of the playbook. Valid values:
    * 
-   * - **1**: Enabled.
-   * - **0**: Disabled.
+   * - **1**: The playbook is enabled.
+   * - **0**: The playbook is disabled.
    * 
    * @example
    * 1
@@ -16,7 +16,7 @@ export class DescribePlaybooksRequest extends $dara.Model {
   active?: number;
   /**
    * @remarks
-   * The end time of the query. Format: 13-digit timestamp.
+   * The end time of the query. The value is a 13-digit timestamp.
    * 
    * @example
    * 1683858064361
@@ -24,7 +24,7 @@ export class DescribePlaybooksRequest extends $dara.Model {
   endMillis?: number;
   /**
    * @remarks
-   * The language type of the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -43,8 +43,8 @@ export class DescribePlaybooksRequest extends $dara.Model {
   /**
    * @remarks
    * The sort order. Default value: **desc**. Valid values:
-   * - **desc**: descending order.
-   * - **asc**: ascending order.
+   * - **desc**: Descending order.
+   * - **asc**: Ascending order.
    * 
    * @example
    * desc
@@ -54,8 +54,8 @@ export class DescribePlaybooksRequest extends $dara.Model {
    * @remarks
    * The type of the playbook. Valid values:
    * 
-   * - **preset**: predefined playbook.
-   * - **user**: custom playbook.
+   * - **preset**: Preset playbook.
+   * - **user**: Custom playbook.
    * 
    * @example
    * user
@@ -63,7 +63,7 @@ export class DescribePlaybooksRequest extends $dara.Model {
   ownType?: string;
   /**
    * @remarks
-   * The page number from which to start displaying query results. Default value: 1, which indicates that results are displayed starting from page 1.
+   * The page number of the page to return. Default value: 1.
    * 
    * @example
    * 1
@@ -71,8 +71,8 @@ export class DescribePlaybooksRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paginated query. The default number of entries per page is 20. If the PageSize parameter is left empty, 10 entries are returned by default.
-   * > Do not leave PageSize empty.
+   * The maximum number of entries to return per page during paging in a paged query. Default value: 20. If this parameter is left empty, 10 entries are returned by default.
+   * > Do not leave this parameter empty.
    * 
    * @example
    * 10
@@ -80,16 +80,16 @@ export class DescribePlaybooksRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The playbook trigger type. Default value: **query all**. Valid values:
-   * - **template-incident**: security incident.
+   * The trigger method of the playbook. By default, all trigger methods are queried. Valid values:
+   * - **template-incident**: Security event.
    * - **template-ip**: IP entity.
-   * - **template-file**: file entity.
-   * - **template-process**: process entity.
-   * - **template-alert**: security alert.
-   * - **template-domain**: domain entity.
-   * - **template-container**: container entity.
-   * - **template-host**: host entity.
-   * - **template-custom**: custom.
+   * - **template-file**: File entity.
+   * - **template-process**: Process entity.
+   * - **template-alert**: Security alert.
+   * - **template-domain**: Domain name entity.
+   * - **template-container**: Container entity.
+   * - **template-host**: Host entity.
+   * - **template-custom**: Custom.
    * 
    * @example
    * template-alert
@@ -98,7 +98,7 @@ export class DescribePlaybooksRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the playbook.
-   * >You can call the [CreatePlaybook](~~CreatePlaybook~~) operation to obtain this parameter.
+   * > You can call the [CreatePlaybook](~~CreatePlaybook~~) operation to obtain this parameter.
    * 
    * @example
    * 8baa6cff-319e-4ede-97bc-1xxxxxx
@@ -106,7 +106,7 @@ export class DescribePlaybooksRequest extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The collection of playbook UUIDs. A maximum of 100 UUIDs are supported. Separate multiple UUIDs with commas (,).
+   * The UUIDs of the playbooks. You can specify up to 100 UUIDs. Separate multiple UUIDs with commas (,).
    * 
    * @example
    * 8baa6cff-319e-4ede-97bc-1xxxxxx,8rrt6cff-319e-4ede-97bc-1xxxxxx
@@ -114,9 +114,9 @@ export class DescribePlaybooksRequest extends $dara.Model {
   playbookUuids?: string;
   /**
    * @remarks
-   * The sorting basis. Default value: **1**. Valid values:
-   * - **1**: last modified time.
-   * - **2**: last execution time.
+   * The sorting criterion. Default value: **1**. Valid values:
+   * - **1**: Last modification time.
+   * - **2**: Last execution time.
    * 
    * @example
    * 1
@@ -124,7 +124,7 @@ export class DescribePlaybooksRequest extends $dara.Model {
   sort?: number;
   /**
    * @remarks
-   * The start time of the query. Format: 13-digit timestamp.
+   * The start time of the query. The value is a 13-digit timestamp.
    * 
    * @example
    * 1683526277415

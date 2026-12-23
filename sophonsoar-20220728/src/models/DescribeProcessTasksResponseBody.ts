@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeProcessTasksResponseBodyPage extends $dara.Model {
   /**
    * @remarks
-   * The current page number for paging in a paged query.
+   * The page number of the current page.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeProcessTasksResponseBodyPage extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for paging in a paged query.
+   * The number of entries displayed per page.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DescribeProcessTasksResponseBodyPage extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of queried entries.
+   * The total number of entries returned.
    * 
    * @example
    * 30
@@ -103,7 +103,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   errMsg?: string;
   /**
    * @remarks
-   * The error hint.
+   * The error tip.
    * 
    * @example
    * Verify that the input parameters of the components are correct
@@ -151,7 +151,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   processStrategyUuid?: string;
   /**
    * @remarks
-   * The dispatch time of the remediation task. The value is a 13-digit timestamp.
+   * The delivery time of the remediation task. The value is a 13-digit timestamp.
    * 
    * @example
    * 1700031183572
@@ -159,7 +159,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   processTime?: number;
   /**
    * @remarks
-   * The registered protection configuration for the current disposal task. The value is a JSON object string. After parsing, the corresponding location field is retrieved based on the Type. This field is empty if no registered location information is available.
+   * The location information of the registered protection settings for the task.
    * 
    * @example
    * {"Type":"WAF_RULE","RuleId":"24676384"}
@@ -170,7 +170,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   protectionConfig?: string;
   /**
    * @remarks
-   * The unblocking time of the remediation task. The value is a 13-digit timestamp.
+   * The unblock time of the remediation task. The value is a 13-digit timestamp.
    * 
    * @example
    * 1700031183572
@@ -202,7 +202,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   sceneName?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account for the response task.
+   * The ID of the Alibaba Cloud account.
    * 
    * @example
    * 123xxxxx234
@@ -210,7 +210,13 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The submission source of the remediation task.
+   * The submission source of the remediation task. Valid values:
+   * 
+   * - **system**: Triggered by manual remediation events.
+   * - **custom**: Triggered by events based on automated response rules.
+   * - **custom_alert**: Triggered by alerts based on automated response rules.
+   * - **soar-manual**: Triggered by manual playbook execution in SOAR.
+   * - **soar-mdr**: Triggered by Managed Security Service.
    * 
    * @example
    * system
@@ -226,7 +232,17 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The status of the remediation task.
+   * The status of the remediation task. Valid values:
+   * 
+   * - **11**: Remediation in progress.
+   * - **21**: Blocking in progress.
+   * - **22**: Isolation in progress.
+   * - **23**: Ended.
+   * - **24**: Whitelisted.
+   * - **20**: Succeeded.
+   * - **90**: Failed.
+   * - **91**: Unblock failed.
+   * - **92**: Isolation removal failed.
    * 
    * @example
    * 11
@@ -236,7 +252,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
    * @remarks
    * The trigger source of the response task. Valid values:
    * 
-   * - **system**: Triggered by manual event response.
+   * - **system**: Triggered by manual response to an event.
    * - **custom**: Triggered by an event based on an automatic response rule.
    * - **custom_alert**: Triggered by an alert based on an automatic response rule.
    * - **soar-manual**: Triggered by manually calling a playbook in SOAR.
@@ -324,7 +340,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
 export class DescribeProcessTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information displayed on the page.
+   * The pagination information.
    */
   page?: DescribeProcessTasksResponseBodyPage;
   /**
@@ -334,7 +350,7 @@ export class DescribeProcessTasksResponseBody extends $dara.Model {
   processTasks?: DescribeProcessTasksResponseBodyProcessTasks[];
   /**
    * @remarks
-   * The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+   * The ID of the request. The ID is generated by Alibaba Cloud for each request and can be used for troubleshooting.
    * 
    * @example
    * E7698CFB-4E1C-5840-8EC9-691B86729E94

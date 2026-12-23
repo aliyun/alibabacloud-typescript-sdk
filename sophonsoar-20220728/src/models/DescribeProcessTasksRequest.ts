@@ -15,8 +15,8 @@ export class DescribeProcessTasksRequest extends $dara.Model {
    * @remarks
    * The sort order. Valid values:
    * 
-   * - **desc**: Descending (default).
-   * - **asc**: Ascending.
+   * - **desc**: Descending order. This is the default value.
+   * - **asc**: Ascending order.
    * 
    * @example
    * desc
@@ -34,9 +34,9 @@ export class DescribeProcessTasksRequest extends $dara.Model {
    * @remarks
    * The type of the entity. Valid values:
    * 
-   * - **ip**: IP address.
-   * - **file**: File.
-   * - **process**: Process.
+   * - **ip**: IP address entity.
+   * - **file**: File entity.
+   * - **process**: Process entity.
    * 
    * @example
    * ip
@@ -60,7 +60,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
   eventUuid?: string;
   /**
    * @remarks
-   * The UUID of the workflow task execution record.
+   * The UUID of the flow task execution record.
    * 
    * @example
    * 550e8400-e29b-41d4-a716-4466***0000
@@ -70,7 +70,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
    * @remarks
    * The field by which to sort the results.
    * 
-   * > You can obtain the field name from the response of the relevant operation.
+   * > You can obtain the value of this parameter from the response of the operation.
    * 
    * @example
    * gmtCreate
@@ -86,7 +86,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query. The default number of entries per page is 20. If this parameter is left empty, 10 entries are returned by default during paging.
+   * Specifies the maximum number of entries to return per page in a paged query. The default number of entries for paging is 20. If the PageSize parameter is left empty, 10 entries are returned by default.
    * > Do not leave this parameter empty.
    * 
    * @example
@@ -95,7 +95,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Specifies the keyword for fuzzy match. The system searches entities, response scenarios, and response parameter fields.
+   * The keyword for fuzzy match. The system queries entities, response scenarios, and response parameter fields based on the keyword.
    * 
    * @example
    * 12.x.x.x
@@ -136,7 +136,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the response strategy.
-   * > You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to query this parameter.
+   * > You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to obtain this parameter.
    * 
    * @example
    * 92af3c79-1754-4646-9366-9ddbd1e45536_****
@@ -152,7 +152,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
   reqUuid?: string;
   /**
    * @remarks
-   * The ID of the response rule.
+   * The response rule ID.
    * 
    * @example
    * my-test-rule
@@ -161,7 +161,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
   /**
    * @remarks
    * The scenario code of the response task.
-   * > You can call the [DescribeEnumItems](~~DescribeEnumItems~~) operation to query this parameter.
+   * > You can call the [DescribeEnumItems](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sophonsoar-2022-07-28-describeenumitems) operation to obtain this parameter.
    * 
    * @example
    * event_xxx_whole_process
@@ -169,7 +169,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
   sceneCode?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account for the response task.
+   * The ID of the Alibaba Cloud account.
    * 
    * @example
    * 125xxxxx9870
@@ -177,9 +177,9 @@ export class DescribeProcessTasksRequest extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The trigger sources of the response tasks. The value is a string array. Valid values:
+   * The trigger source of the response task. The value is a string array. Valid values:
    * 
-   * - **system**: Triggered by manual event response.
+   * - **system**: Triggered by manual response to an event.
    * - **custom**: Triggered by an event based on an automatic response rule.
    * - **custom_alert**: Triggered by an alert based on an automatic response rule.
    * - **soar-manual**: Triggered by manually calling a playbook in SOAR.
@@ -193,7 +193,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
    * @remarks
    * The unique identifier of the response task.
    * 
-   * > This parameter is used to query a specific task. You can obtain the value from the response of the relevant operation.
+   * > You can use this parameter to query a specific task. You can obtain the value of this parameter from the response of the operation.
    * 
    * @example
    * 150xxxxxxxxx95066
@@ -201,7 +201,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The statuses of the response tasks. The value is a string. Valid values:
+   * The list of task statuses. The value is a string array. Valid values:
    * 
    * - **11**: Processing.
    * - **21**: Blocking.
@@ -211,7 +211,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
    * - **20**: Successful.
    * - **90**: Failed.
    * - **91**: Unblocking failed.
-   * - **92**: De-isolation failed.
+   * - **92**: Isolation removal failed.
    * 
    * @example
    * ["11","21"]
@@ -221,7 +221,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
    * @remarks
    * The trigger source of the response task. Valid values:
    * 
-   * - **system**: Triggered by manual event response.
+   * - **system**: Triggered by manual response to an event.
    * - **custom**: Triggered by an event based on an automatic response rule.
    * - **custom_alert**: Triggered by an alert based on an automatic response rule.
    * - **soar-manual**: Triggered by manually calling a playbook in SOAR.
@@ -233,7 +233,7 @@ export class DescribeProcessTasksRequest extends $dara.Model {
   triggerSource?: string;
   /**
    * @remarks
-   * The cloud service associated with the response tasks. The value is a string. Valid values:
+   * The cloud services associated with the response task. The value is a string array. Valid values:
    * 
    * - **WAF**: Web Application Firewall (WAF).
    * - **CFW**: Cloud Firewall.
