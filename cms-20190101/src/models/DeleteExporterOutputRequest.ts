@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteExporterOutputRequest extends $dara.Model {
   /**
    * @remarks
-   * The destination name of the configuration.
+   * The name of the monitoring data export destination to delete.
    * 
    * This parameter is required.
    * 

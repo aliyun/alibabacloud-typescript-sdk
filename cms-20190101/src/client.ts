@@ -1960,7 +1960,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * exporterrule
+   * Invokes the DeleteExporterRule API operation to delete export rules.
    * 
    * @deprecated OpenAPI DeleteExporterRule is deprecated
    * 
@@ -1993,7 +1993,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * exporterrule
+   * Invokes the DeleteExporterRule API operation to delete export rules.
    * 
    * @deprecated OpenAPI DeleteExporterRule is deprecated
    * 
@@ -9059,7 +9059,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * exporter
+   * Creates or modifies a monitoring data export configuration.
+   * 
+   * @remarks
+   * > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
    * 
    * @deprecated OpenAPI PutExporterOutput is deprecated
    * 
@@ -9104,7 +9107,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * exporter
+   * Creates or modifies a monitoring data export configuration.
+   * 
+   * @remarks
+   * > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
    * 
    * @deprecated OpenAPI PutExporterOutput is deprecated
    * 

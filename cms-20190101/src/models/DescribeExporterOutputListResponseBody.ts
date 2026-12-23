@@ -98,9 +98,7 @@ export class DescribeExporterOutputListResponseBodyDatapoints extends $dara.Mode
 export class DescribeExporterOutputListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code.
-   * 
-   * > A status code of 200 indicates success. Other values indicate failure.
+   * The status code returned by the operation. `200` indicates that the request is successful.
    * 
    * @example
    * 200
@@ -109,7 +107,7 @@ export class DescribeExporterOutputListResponseBody extends $dara.Model {
   datapoints?: DescribeExporterOutputListResponseBodyDatapoints;
   /**
    * @remarks
-   * The error message.
+   * The message returned by the operation. If the request fails, this field indicates the cause of the error.
    * 
    * @example
    * sucess
@@ -117,7 +115,7 @@ export class DescribeExporterOutputListResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The current page number.
+   * The page number of the returned result.
    * 
    * @example
    * 1
@@ -133,17 +131,12 @@ export class DescribeExporterOutputListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:  
-   * - `true`: The call was successful.
-   * - `false`: The call failed.
-   * 
-   * @example
-   * true
+   * Indicates whether the request is successful. `true` indicates success, and `false` indicates failure.
    */
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of export configurations that meet the query conditions.
    * 
    * @example
    * 25
