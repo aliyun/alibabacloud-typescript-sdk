@@ -3571,6 +3571,66 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the global configuration values of the current account by configuration item name.
+   * 
+   * @remarks
+   * To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+   * 
+   * @param request - GetGlobalConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetGlobalConfigResponse
+   */
+  async getGlobalConfigWithOptions(request: $_model.GetGlobalConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetGlobalConfigResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.globalConfigName)) {
+      body["GlobalConfigName"] = request.globalConfigName;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.roleFor)) {
+      body["RoleFor"] = request.roleFor;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetGlobalConfig",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetGlobalConfigResponse>(await this.callApi(params, req, runtime), new $_model.GetGlobalConfigResponse({}));
+  }
+
+  /**
+   * Queries the global configuration values of the current account by configuration item name.
+   * 
+   * @remarks
+   * To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+   * 
+   * @param request - GetGlobalConfigRequest
+   * @returns GetGlobalConfigResponse
+   */
+  async getGlobalConfig(request: $_model.GetGlobalConfigRequest): Promise<$_model.GetGlobalConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getGlobalConfigWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the details of an event.
    * 
    * @remarks
@@ -3960,6 +4020,70 @@ export default class Client extends OpenApi {
   async getNormalizationSchema(request: $_model.GetNormalizationSchemaRequest): Promise<$_model.GetNormalizationSchemaResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getNormalizationSchemaWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+   * 
+   * @remarks
+   * For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+   * 
+   * @param request - GetRemoteConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetRemoteConfigResponse
+   */
+  async getRemoteConfigWithOptions(request: $_model.GetRemoteConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetRemoteConfigResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.remoteConfigParameter)) {
+      body["RemoteConfigParameter"] = request.remoteConfigParameter;
+    }
+
+    if (!$dara.isNull(request.remoteConfigType)) {
+      body["RemoteConfigType"] = request.remoteConfigType;
+    }
+
+    if (!$dara.isNull(request.roleFor)) {
+      body["RoleFor"] = request.roleFor;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetRemoteConfig",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetRemoteConfigResponse>(await this.callApi(params, req, runtime), new $_model.GetRemoteConfigResponse({}));
+  }
+
+  /**
+   * Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+   * 
+   * @remarks
+   * For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+   * 
+   * @param request - GetRemoteConfigRequest
+   * @returns GetRemoteConfigResponse
+   */
+  async getRemoteConfig(request: $_model.GetRemoteConfigRequest): Promise<$_model.GetRemoteConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getRemoteConfigWithOptions(request, runtime);
   }
 
   /**
@@ -5262,6 +5386,82 @@ export default class Client extends OpenApi {
   async listDetectionRules(request: $_model.ListDetectionRulesRequest): Promise<$_model.ListDetectionRulesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listDetectionRulesWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+   * 
+   * @remarks
+   * The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
+   * 
+   * @param request - ListIncidentInvestigationsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListIncidentInvestigationsResponse
+   */
+  async listIncidentInvestigationsWithOptions(request: $_model.ListIncidentInvestigationsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListIncidentInvestigationsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.incidentUuid)) {
+      body["IncidentUuid"] = request.incidentUuid;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      body["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      body["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      body["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.roleFor)) {
+      body["RoleFor"] = request.roleFor;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListIncidentInvestigations",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListIncidentInvestigationsResponse>(await this.callApi(params, req, runtime), new $_model.ListIncidentInvestigationsResponse({}));
+  }
+
+  /**
+   * Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+   * 
+   * @remarks
+   * The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
+   * 
+   * @param request - ListIncidentInvestigationsRequest
+   * @returns ListIncidentInvestigationsResponse
+   */
+  async listIncidentInvestigations(request: $_model.ListIncidentInvestigationsRequest): Promise<$_model.ListIncidentInvestigationsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listIncidentInvestigationsWithOptions(request, runtime);
   }
 
   /**
@@ -8537,6 +8737,70 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates the global configuration of the current account by configuration item name.
+   * 
+   * @remarks
+   * When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+   * 
+   * @param request - UpdateGlobalConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateGlobalConfigResponse
+   */
+  async updateGlobalConfigWithOptions(request: $_model.UpdateGlobalConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateGlobalConfigResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.globalConfigName)) {
+      body["GlobalConfigName"] = request.globalConfigName;
+    }
+
+    if (!$dara.isNull(request.globalConfigValue)) {
+      body["GlobalConfigValue"] = request.globalConfigValue;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.roleFor)) {
+      body["RoleFor"] = request.roleFor;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateGlobalConfig",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateGlobalConfigResponse>(await this.callApi(params, req, runtime), new $_model.UpdateGlobalConfigResponse({}));
+  }
+
+  /**
+   * Updates the global configuration of the current account by configuration item name.
+   * 
+   * @remarks
+   * When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+   * 
+   * @param request - UpdateGlobalConfigRequest
+   * @returns UpdateGlobalConfigResponse
+   */
+  async updateGlobalConfig(request: $_model.UpdateGlobalConfigRequest): Promise<$_model.UpdateGlobalConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateGlobalConfigWithOptions(request, runtime);
+  }
+
+  /**
    * Updates a normalization rule.
    * 
    * @remarks
@@ -8904,6 +9168,92 @@ export default class Client extends OpenApi {
   async updateResponseRule(request: $_model.UpdateResponseRuleRequest): Promise<$_model.UpdateResponseRuleResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateResponseRuleWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates the custom tags and remarks for a specified alert, incident, or entity.
+   * 
+   * @remarks
+   * Pass the complete list of tags to be retained after the update. Failing to provide tags or passing an empty list may clear existing custom tags. When updating entity tags, you must also specify the associated incident through TargetRelation.
+   * 
+   * @param tmpReq - UpdateTagsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateTagsResponse
+   */
+  async updateTagsWithOptions(tmpReq: $_model.UpdateTagsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateTagsResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateTagsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.tags)) {
+      request.tagsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.tags, "Tags", "simple");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.remark)) {
+      body["Remark"] = request.remark;
+    }
+
+    if (!$dara.isNull(request.roleFor)) {
+      body["RoleFor"] = request.roleFor;
+    }
+
+    if (!$dara.isNull(request.roleType)) {
+      body["RoleType"] = request.roleType;
+    }
+
+    if (!$dara.isNull(request.tagsShrink)) {
+      body["Tags"] = request.tagsShrink;
+    }
+
+    if (!$dara.isNull(request.targetRelation)) {
+      body["TargetRelation"] = request.targetRelation;
+    }
+
+    if (!$dara.isNull(request.targetType)) {
+      body["TargetType"] = request.targetType;
+    }
+
+    if (!$dara.isNull(request.targetUuid)) {
+      body["TargetUuid"] = request.targetUuid;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateTags",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateTagsResponse>(await this.callApi(params, req, runtime), new $_model.UpdateTagsResponse({}));
+  }
+
+  /**
+   * Updates the custom tags and remarks for a specified alert, incident, or entity.
+   * 
+   * @remarks
+   * Pass the complete list of tags to be retained after the update. Failing to provide tags or passing an empty list may clear existing custom tags. When updating entity tags, you must also specify the associated incident through TargetRelation.
+   * 
+   * @param request - UpdateTagsRequest
+   * @returns UpdateTagsResponse
+   */
+  async updateTags(request: $_model.UpdateTagsRequest): Promise<$_model.UpdateTagsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateTagsWithOptions(request, runtime);
   }
 
   /**
