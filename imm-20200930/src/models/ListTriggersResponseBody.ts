@@ -6,9 +6,11 @@ import { DataIngestion } from "./DataIngestion";
 export class ListTriggersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results.
+   * The pagination token.
    * 
-   * If NextToken is empty, no next page exists.
+   * If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from NextToken.
+   * 
+   * Leave this parameter empty when you call this operation for the first time.
    * 
    * @example
    * MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpwZw==
@@ -24,7 +26,7 @@ export class ListTriggersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The triggers.
+   * The list of triggers.
    */
   triggers?: DataIngestion[];
   static names(): { [key: string]: string } {

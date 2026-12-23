@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCustomizedStoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the story.
+   * The object ID.
    * 
    * @example
    * 563062c0b085733f34ab****

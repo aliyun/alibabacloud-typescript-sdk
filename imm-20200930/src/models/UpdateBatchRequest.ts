@@ -6,7 +6,7 @@ import { Input } from "./Input";
 export class UpdateBatchRequestActions extends $dara.Model {
   /**
    * @remarks
-   * The template name.
+   * The name of the template.
    * 
    * @example
    * doc/convert
@@ -14,7 +14,7 @@ export class UpdateBatchRequestActions extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * A list of template parameters.
+   * The list of template parameters.
    */
   parameters?: string[];
   static names(): { [key: string]: string } {
@@ -46,12 +46,12 @@ export class UpdateBatchRequestActions extends $dara.Model {
 export class UpdateBatchRequest extends $dara.Model {
   /**
    * @remarks
-   * A list of data processing templates.
+   * The list of processing templates.
    */
   actions?: UpdateBatchRequestActions[];
   /**
    * @remarks
-   * The ID of the batch processing task. For more information, see [Create a batch processing task](https://help.aliyun.com/document_detail/606694.html).
+   * The ID of the batch task. For more information about how to obtain the batch task ID, see [Create a batch task](https://help.aliyun.com/document_detail/606694.html).
    * 
    * This parameter is required.
    * 
@@ -61,12 +61,12 @@ export class UpdateBatchRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The data source configuration.
+   * The input datasource config.
    */
   input?: Input;
   /**
    * @remarks
-   * The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+   * The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 
@@ -76,7 +76,7 @@ export class UpdateBatchRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * Custom tags used to search for and filter asynchronous tasks.
+   * The custom tags used to search and filter asynchronous tasks.
    * 
    * @example
    * {"key":"val"}

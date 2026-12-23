@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ResumeBatchResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * D2C628B8-35DF-473C-8A41-757F30******

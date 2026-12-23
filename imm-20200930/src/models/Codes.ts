@@ -6,12 +6,12 @@ import { Boundary } from "./Boundary";
 export class Codes extends $dara.Model {
   /**
    * @remarks
-   * The boundary of the code.
+   * The boundary information of the code.
    */
   boundary?: Boundary;
   /**
    * @remarks
-   * The confidence level of the code. A greater value indicates a higher confidence level. A value exceeding 0.8 signifies a high degree of confidence in the result.
+   * The confidence level of the code. A higher confidence level indicates higher reliability. A value greater than 0.8 is considered reliable.
    * 
    * @example
    * 0.9
@@ -19,7 +19,7 @@ export class Codes extends $dara.Model {
   confidence?: number;
   /**
    * @remarks
-   * The content of the code.
+   * The code content.
    * 
    * @example
    * https://www.example.com
@@ -27,12 +27,7 @@ export class Codes extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The type of the code.
-   * 
-   * Enumerated values:
-   * 
-   * *   qrcode
-   * *   barcode
+   * The code type.
    * 
    * @example
    * qrcode

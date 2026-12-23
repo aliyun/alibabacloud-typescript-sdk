@@ -11,8 +11,8 @@ export class ListBindingsResponseBody extends $dara.Model {
   bindings?: Binding[];
   /**
    * @remarks
-   * - The pagination token that is used when the total number of bindings exceeds the value of MaxResults.
-   * - Use this value as NextToken in the next request to obtain the remaining bindings.
+   * - The token used to return the next page when the total number of bindings exceeds the value of MaxResults.
+   * - Use this value as NextToken to obtain the remaining bindings in the next request.
    * - This parameter is returned only when not all bindings are returned.
    * 
    * @example
@@ -21,7 +21,7 @@ export class ListBindingsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * EFDFD356-C928-4A36-951A-6EB5A592****

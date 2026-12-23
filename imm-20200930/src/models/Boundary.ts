@@ -6,7 +6,7 @@ import { PointInt64 } from "./PointInt64";
 export class Boundary extends $dara.Model {
   /**
    * @remarks
-   * The height. Unit: pixel.
+   * Height
    * 
    * @example
    * 300
@@ -14,7 +14,7 @@ export class Boundary extends $dara.Model {
   height?: number;
   /**
    * @remarks
-   * The distance from the X-coordinate of the vertex to the left edge.
+   * Left
    * 
    * @example
    * 10
@@ -22,14 +22,12 @@ export class Boundary extends $dara.Model {
   left?: number;
   /**
    * @remarks
-   * The polygon formed by a number of points. This parameter takes effect only when the boundary describes a polygon rather than a rectangle.
-   * 
-   * >  This parameter is mutually exclusive to the following parameters that form a rectangle: Width, Height, Left, and Top. A boundary describes only a rectangle or a polygon.
+   * The polygon coordinate list.
    */
   polygon?: PointInt64[];
   /**
    * @remarks
-   * The distance from the Y-coordinate of the vertex to the top.
+   * Top
    * 
    * @example
    * 30
@@ -37,7 +35,7 @@ export class Boundary extends $dara.Model {
   top?: number;
   /**
    * @remarks
-   * The width. Unit: pixel.
+   * Width
    * 
    * @example
    * 200

@@ -3,29 +3,8 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class PPTDetails extends $dara.Model {
-  /**
-   * @remarks
-   * The image path of the PPT frame capture.
-   * 
-   * @example
-   * "ppts/video_snapshots_0.jpg"
-   */
   imagePath?: string;
-  /**
-   * @remarks
-   * The index of the PPT frame capture.
-   * 
-   * @example
-   * 0
-   */
   PPTShotIndex?: number;
-  /**
-   * @remarks
-   * The time in the video.
-   * 
-   * @example
-   * 5000
-   */
   startTime?: number;
   static names(): { [key: string]: string } {
     return {

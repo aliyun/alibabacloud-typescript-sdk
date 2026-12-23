@@ -6,7 +6,7 @@ import { WorkflowParameter } from "./WorkflowParameter";
 export class Dataset extends $dara.Model {
   /**
    * @remarks
-   * The number of OSS buckets currently bound to the dataset.
+   * The current number of OSS buckets bound to the dataset.
    * 
    * @example
    * 2
@@ -22,7 +22,7 @@ export class Dataset extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The maximum number of bindings allowed for each dataset.
+   * The maximum number of bindings for each dataset.
    * 
    * @example
    * 10
@@ -30,7 +30,7 @@ export class Dataset extends $dara.Model {
   datasetMaxBindCount?: number;
   /**
    * @remarks
-   * The maximum number of metadata entities allowed in the dataset.
+   * The maximum number of metadata entities in the dataset.
    * 
    * @example
    * 10000000000
@@ -38,7 +38,7 @@ export class Dataset extends $dara.Model {
   datasetMaxEntityCount?: number;
   /**
    * @remarks
-   * The maximum number of files allowed in the dataset.
+   * The maximum number of files in the dataset.
    * 
    * @example
    * 100000000
@@ -46,7 +46,7 @@ export class Dataset extends $dara.Model {
   datasetMaxFileCount?: number;
   /**
    * @remarks
-   * The maximum number of metadata relationships allowed in the dataset.
+   * The maximum number of metadata relations in the dataset.
    * 
    * @example
    * 100000000000
@@ -54,7 +54,7 @@ export class Dataset extends $dara.Model {
   datasetMaxRelationCount?: number;
   /**
    * @remarks
-   * The maximum total file size allowed in the dataset, in bytes.
+   * The maximum total size of files in the dataset, in bytes.
    * 
    * @example
    * 90000000000000000
@@ -62,7 +62,7 @@ export class Dataset extends $dara.Model {
   datasetMaxTotalFileSize?: number;
   /**
    * @remarks
-   * The dataset name.
+   * The name of the dataset.
    * 
    * @example
    * dataset001
@@ -73,7 +73,7 @@ export class Dataset extends $dara.Model {
    * The description of the dataset.
    * 
    * @example
-   * 测试数据集
+   * Test dataset
    */
   description?: string;
   /**
@@ -86,7 +86,7 @@ export class Dataset extends $dara.Model {
   fileCount?: number;
   /**
    * @remarks
-   * The project name.
+   * The name of the project.
    * 
    * @example
    * immtest
@@ -94,15 +94,15 @@ export class Dataset extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The workflow template ID.
+   * The ID of the workflow template.
    * 
    * @example
-   * DefaultId
+   * Official:ImageManagement
    */
   templateId?: string;
   /**
    * @remarks
-   * The total file size in the dataset, in bytes.
+   * The total size of files in the dataset, in bytes.
    * 
    * @example
    * 100000
@@ -110,9 +110,9 @@ export class Dataset extends $dara.Model {
   totalFileSize?: number;
   /**
    * @remarks
-   * The timestamp when the dataset was last modified, in RFC3339Nano format.
+   * The timestamp when the dataset was last updated, in RFC3339Nano format.
    * 
-   * >If the dataset has not been updated since it was created, this timestamp is the same as the creation timestamp.
+   * >After a dataset is created, if the dataset has not been updated, the update timestamp is the same as the creation timestamp.
    * 
    * @example
    * 2021-06-29T14:50:13.011643661+08:00

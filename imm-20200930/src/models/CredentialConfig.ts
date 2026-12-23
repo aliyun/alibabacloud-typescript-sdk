@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CredentialConfigChain extends $dara.Model {
   /**
    * @remarks
-   * The ID of the account that you use to grant permissions.
+   * The ID of the account that provides authorization.
    * 
    * @example
    * 10232100246xxxxx
@@ -13,7 +13,7 @@ export class CredentialConfigChain extends $dara.Model {
   assumeRoleFor?: string;
   /**
    * @remarks
-   * The RAM role that can be assumed.
+   * The RAM role that is allowed to be assumed.
    * 
    * @example
    * AliyunOSSRole
@@ -22,9 +22,8 @@ export class CredentialConfigChain extends $dara.Model {
   /**
    * @remarks
    * The role type. Valid values:
-   * 
-   * *   user: Alibaba Cloud account.
-   * *   service: Alibaba Cloud service.
+   * - user: Alibaba Cloud account.
+   * - service: Alibaba Cloud service.
    * 
    * @example
    * user
@@ -58,12 +57,12 @@ export class CredentialConfigChain extends $dara.Model {
 export class CredentialConfig extends $dara.Model {
   /**
    * @remarks
-   * The authorization chains. All roles in the array must have the `sts:AssumeRole` permission. You need to only grant other permissions, such as read and write permissions on OSS, to the last role in the array. You can grant permissions in the RAM console.
+   * The list of authorization chains. All roles in the array must be granted the `sts:AssumeRole` permission. Only the last role in the array requires additional permissions for actual access, such as read and write permissions on OSS. You can grant permissions in the Resource Access Management (RAM) console.
    */
   chain?: CredentialConfigChain[];
   /**
    * @remarks
-   * The policy that is attached to the role specified by the ServiceRole parameter. For example, the policy allows access to OSS. This parameter is optional.
+   * The access policy required for the role specified by the ServiceRole parameter, such as a policy that allows access to OSS. This parameter is optional.
    * 
    * @example
    * {"Statement": [{"Action": "oss:*","Effect": "Allow","Resource": "*"}],"Version": "1"}
@@ -71,7 +70,7 @@ export class CredentialConfig extends $dara.Model {
   policy?: string;
   /**
    * @remarks
-   * The service role in the account that is used to call an IMM API operation. The role must have the `sts:AssumeRole` permission. You can configure permissions for the role in the Resource Access Management (RAM) console.
+   * The service role. The account that calls the IMM API operation must create a role that has the `sts:AssumeRole` permission. You can configure the role in the Resource Access Management (RAM) console.
    * 
    * @example
    * AliyunSTSAssumeForIMMServiceRole

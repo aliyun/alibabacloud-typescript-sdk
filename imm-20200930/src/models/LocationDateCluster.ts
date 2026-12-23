@@ -6,12 +6,12 @@ import { Address } from "./Address";
 export class LocationDateCluster extends $dara.Model {
   /**
    * @remarks
-   * The addresses.
+   * The list of addresses in the group.
    */
   addresses?: Address[];
   /**
    * @remarks
-   * The time when the spatiotemporal cluster was created.
+   * The creation time of the group.
    * 
    * @example
    * 2022-11-16T13:14:34.882523669+08:00
@@ -37,7 +37,7 @@ export class LocationDateCluster extends $dara.Model {
   customLabels?: { [key: string]: any };
   /**
    * @remarks
-   * The end time of the spatiotemporal cluster.
+   * The end time of the group.
    * 
    * @example
    * 2022-05-02T23:59:59.999999999+08:00
@@ -45,15 +45,7 @@ export class LocationDateCluster extends $dara.Model {
   locationDateClusterEndTime?: string;
   /**
    * @remarks
-   * The administrative level of the spatiotemporal cluster.
-   * 
-   * Enumerated values:
-   * 
-   * *   country
-   * *   province
-   * *   city
-   * *   district
-   * *   township
+   * The administrative level of the group.
    * 
    * @example
    * province
@@ -61,7 +53,7 @@ export class LocationDateCluster extends $dara.Model {
   locationDateClusterLevel?: string;
   /**
    * @remarks
-   * The start time of the spatiotemporal cluster.
+   * The start time of the group.
    * 
    * @example
    * 2022-05-01T00:00:00+08:00
@@ -69,7 +61,7 @@ export class LocationDateCluster extends $dara.Model {
   locationDateClusterStartTime?: string;
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the group.
    * 
    * @example
    * location-date-cluster-14f48cb3-079d-4595-80c4-5735284b****
@@ -77,15 +69,15 @@ export class LocationDateCluster extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The custom title.
+   * The user-defined title.
    * 
    * @example
-   * 杭州一日游
+   * One-day trip to Hangzhou
    */
   title?: string;
   /**
    * @remarks
-   * The time when the spatiotemporal cluster was updated.
+   * The update time of the group.
    * 
    * @example
    * 2022-11-16T13:15:05.65746784+08:00

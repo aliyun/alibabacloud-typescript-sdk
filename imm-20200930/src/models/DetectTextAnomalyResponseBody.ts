@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DetectTextAnomalyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 91AC8C98-0F36-49D2-8290-742E24DF*****
@@ -13,10 +13,11 @@ export class DetectTextAnomalyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the text contains anomalies. Valid values:
+   * Indicates whether the text content is compliant. Valid values:
    * 
-   * *   pass: the text does not contain anomalies.
-   * *   block: the text contains anomalies.
+   * - pass: Compliant.
+   * 
+   * - block: Non-compliant.
    * 
    * @example
    * pass

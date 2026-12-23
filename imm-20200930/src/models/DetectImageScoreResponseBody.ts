@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DetectImageScoreResponseBodyImageScore extends $dara.Model {
   /**
    * @remarks
-   * The overall quality score.
+   * The overall visual quality score of the image.
    * 
    * @example
    * 0.6
@@ -35,12 +35,12 @@ export class DetectImageScoreResponseBodyImageScore extends $dara.Model {
 export class DetectImageScoreResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The quality score of the image.
+   * The image score.
    */
   imageScore?: DetectImageScoreResponseBodyImageScore;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 6E93D6C9-5AC0-49F9-914D-E02678D3****

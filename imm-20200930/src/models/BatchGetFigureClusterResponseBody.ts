@@ -11,7 +11,7 @@ export class BatchGetFigureClusterResponseBody extends $dara.Model {
   figureClusters?: FigureCluster[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * CA995EFD-083D-4F40-BE8A-BDF75FFF****

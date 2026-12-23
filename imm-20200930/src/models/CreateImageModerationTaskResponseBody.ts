@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateImageModerationTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The event ID.
+   * The ID of the event.
    * 
    * @example
    * 2E6-1I0FGn0zFnl5AflRfhzClma*****
@@ -21,7 +21,7 @@ export class CreateImageModerationTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * ImageModeration-179ef4f8-d583-4f0c-a293-7c0889c*****

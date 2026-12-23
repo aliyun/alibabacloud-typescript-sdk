@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ResumeBatchRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the batch processing task. You can obtain the ID of the batch processing task from the response of the [CreateBatch](https://help.aliyun.com/document_detail/606694.html) operation.
+   * The ID of the batch task. For more information about how to obtain the batch task ID, see [Create a batch task](https://help.aliyun.com/document_detail/606694.html).
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ResumeBatchRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The name of the project. You can obtain the name of the project from the response of the [CreateProject](https://help.aliyun.com/document_detail/478153.html) operation.
+   * The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 

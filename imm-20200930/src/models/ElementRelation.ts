@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ElementRelation extends $dara.Model {
   /**
    * @remarks
-   * The ID of the element.
+   * The ID of the document snippet.
    * 
    * @example
    * id1

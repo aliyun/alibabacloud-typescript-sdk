@@ -6,7 +6,7 @@ import { Label } from "./Label";
 export class GetVideoLabelClassificationResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The task error code.
+   * The error code of the task.
    * 
    * @example
    * ResourceNotFound
@@ -14,7 +14,7 @@ export class GetVideoLabelClassificationResultResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The time when the task ended. The time is in the ISO 8601 UTC timestamp format with millisecond-level precision.
+   * The end time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
    * 
    * @example
    * 2021-12-24T03:00:42.134971294Z
@@ -22,7 +22,7 @@ export class GetVideoLabelClassificationResultResponseBody extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The event ID.
+   * The ID of the event.
    * 
    * @example
    * 2F6-1Bz99Xi93EnRpNEyLudILJm****
@@ -35,7 +35,7 @@ export class GetVideoLabelClassificationResultResponseBody extends $dara.Model {
   labels?: Label[];
   /**
    * @remarks
-   * The task error message.
+   * The error message of the task.
    * 
    * @example
    * The specified resource project is not found.
@@ -43,7 +43,7 @@ export class GetVideoLabelClassificationResultResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The project name.
+   * The name of the project.
    * 
    * @example
    * immtest
@@ -51,7 +51,7 @@ export class GetVideoLabelClassificationResultResponseBody extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 7F84C6D9-5AC0-49F9-914D-F02678E3****
@@ -59,7 +59,7 @@ export class GetVideoLabelClassificationResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The time when the task started. The time is in the ISO 8601 UTC timestamp format with millisecond-level precision.
+   * The start time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
    * 
    * @example
    * 2021-12-24T03:00:38.892462383Z
@@ -67,7 +67,7 @@ export class GetVideoLabelClassificationResultResponseBody extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The task status.
+   * The status of the task.
    * 
    * @example
    * Succeeded
@@ -75,7 +75,7 @@ export class GetVideoLabelClassificationResultResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * VideoLabelClassification-2f157087-91df-4fda-8c3e-232407ec****
@@ -83,7 +83,7 @@ export class GetVideoLabelClassificationResultResponseBody extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The task type.
+   * The type of the task.
    * 
    * @example
    * VideoLabelClassification

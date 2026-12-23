@@ -10,7 +10,7 @@ export class DeleteStoryRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * test-dataset
+   * dataset001
    */
   datasetName?: string;
   /**
@@ -30,7 +30,7 @@ export class DeleteStoryRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * test-project
+   * immtest
    */
   projectName?: string;
   static names(): { [key: string]: string } {

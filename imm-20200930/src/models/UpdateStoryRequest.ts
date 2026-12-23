@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateStoryRequestCover extends $dara.Model {
   /**
    * @remarks
-   * The URI of the cover image.
-   * 
-   * Specify the OSS URI in the oss://${Bucket}/${Object} format, where `${Bucket}` is the name of the bucket in the same region as the current project and `${Object}` is the path of the object with the extension included.
+   * The storage location of the image file. The OSS address must follow the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of the OSS bucket that resides in the same area as the current project, and `${Object}` is the full path of the file, including the file name extension.
    * 
    * @example
    * oss://test-bucket/test-object
@@ -37,7 +35,7 @@ export class UpdateStoryRequestCover extends $dara.Model {
 export class UpdateStoryRequest extends $dara.Model {
   /**
    * @remarks
-   * The cover image of the story.
+   * The cover image.
    */
   cover?: UpdateStoryRequestCover;
   /**
@@ -50,7 +48,7 @@ export class UpdateStoryRequest extends $dara.Model {
   customId?: string;
   /**
    * @remarks
-   * The custom tags. You can specify up to 100 custom tags.
+   * The custom labels. A maximum of 100 custom labels are supported.
    * 
    * @example
    * {"key": "value"}

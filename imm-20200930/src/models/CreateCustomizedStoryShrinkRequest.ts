@@ -5,14 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCustomizedStoryShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The cover image of the story. You can specify an image as the cover image of the custom story.
+   * The cover of the story. You can specify an image as the cover for the custom story.
    * 
    * This parameter is required.
    */
   coverShrink?: string;
   /**
    * @remarks
-   * The custom labels. You can specify labels to help you identify and retrieve the story.
+   * The custom labels. These labels mark user-defined information for the story and can be used for retrieval.
    * 
    * @example
    * {
@@ -22,7 +22,7 @@ export class CreateCustomizedStoryShrinkRequest extends $dara.Model {
   customLabelsShrink?: string;
   /**
    * @remarks
-   * The name of the dataset.[](~~478160~~)
+   * The name of the dataset. For more information about how to obtain the name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
    * 
    * This parameter is required.
    * 
@@ -32,14 +32,14 @@ export class CreateCustomizedStoryShrinkRequest extends $dara.Model {
   datasetName?: string;
   /**
    * @remarks
-   * The files of the story. You can specify up to 100 files in a custom story.
+   * The list of files for the custom story. Each custom story supports up to 100 files.
    * 
    * This parameter is required.
    */
   filesShrink?: string;
   /**
    * @remarks
-   * The name of the project.[](~~478153~~)
+   * The name of the project. For more information about how to obtain the name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class CreateCustomizedStoryShrinkRequest extends $dara.Model {
   storyName?: string;
   /**
    * @remarks
-   * The subtype of the story. For information about valid subtypes, see [Story types and subtypes](https://help.aliyun.com/document_detail/2743998.html).
+   * The subtype of the story. Specifies the subtype of the album story to generate. For type descriptions and valid values, see [Story types and subtypes](https://help.aliyun.com/document_detail/2743998.html).
    * 
    * This parameter is required.
    * 
@@ -69,7 +69,7 @@ export class CreateCustomizedStoryShrinkRequest extends $dara.Model {
   storySubType?: string;
   /**
    * @remarks
-   * The type of the story. For information about valid types, see [Story types and subtypes](https://help.aliyun.com/document_detail/2743998.html).
+   * The type of the story. Specifies the type of the album story to generate. For type descriptions and valid values, see [Story types and subtypes](https://help.aliyun.com/document_detail/2743998.html).
    * 
    * This parameter is required.
    * 

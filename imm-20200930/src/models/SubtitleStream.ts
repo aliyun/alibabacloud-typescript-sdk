@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubtitleStream extends $dara.Model {
   /**
    * @remarks
-   * The bitrate. Unit: bit/s.
+   * The bitrate, in bits per second (bit/s).
    * 
    * @example
    * 74
@@ -21,7 +21,7 @@ export class SubtitleStream extends $dara.Model {
   codecLongName?: string;
   /**
    * @remarks
-   * The abbreviated name of the codec.
+   * The codec name.
    * 
    * @example
    * mov_text
@@ -29,7 +29,7 @@ export class SubtitleStream extends $dara.Model {
   codecName?: string;
   /**
    * @remarks
-   * The tag of the codec.
+   * The codec tag.
    * 
    * @example
    * 0x67337874
@@ -48,12 +48,12 @@ export class SubtitleStream extends $dara.Model {
    * The subtitle content.
    * 
    * @example
-   * 欢迎
+   * Welcome
    */
   content?: string;
   /**
    * @remarks
-   * The duration of the subtitle stream in seconds.
+   * The duration of the subtitle stream, in seconds (s).
    * 
    * @example
    * 71.378
@@ -61,7 +61,7 @@ export class SubtitleStream extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The height of the subtitles. Unit: pixels.
+   * The height of the subtitle, in pixels (px).
    * 
    * @example
    * 30
@@ -69,7 +69,7 @@ export class SubtitleStream extends $dara.Model {
   height?: number;
   /**
    * @remarks
-   * The index number of the subtitle stream.
+   * The index of the subtitle stream.
    * 
    * @example
    * 2
@@ -77,7 +77,7 @@ export class SubtitleStream extends $dara.Model {
   index?: number;
   /**
    * @remarks
-   * The subtitle language in the BCP 47 standard.
+   * The subtitle language, in BCP 47 format.
    * 
    * @example
    * en
@@ -85,7 +85,7 @@ export class SubtitleStream extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * The start time of the subtitle stream in seconds.
+   * The start time of the subtitle stream, in seconds (s).
    * 
    * @example
    * 0.000000
@@ -93,7 +93,7 @@ export class SubtitleStream extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The width of the subtitles. Unit: pixels.
+   * The width of the subtitle, in pixels (px).
    * 
    * @example
    * 600

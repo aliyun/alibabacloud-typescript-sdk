@@ -8,7 +8,7 @@ export class Address extends $dara.Model {
    * The full address.
    * 
    * @example
-   * 中国浙江省杭州市余杭区文一西路969号
+   * No. 969 West Wenyi Road, Yuhang District, Hangzhou, Zhejiang, China
    */
   addressLine?: string;
   /**
@@ -16,7 +16,7 @@ export class Address extends $dara.Model {
    * The city.
    * 
    * @example
-   * 杭州市
+   * Hangzhou
    */
   city?: string;
   /**
@@ -24,7 +24,7 @@ export class Address extends $dara.Model {
    * The country or region.
    * 
    * @example
-   * 中国
+   * China
    */
   country?: string;
   /**
@@ -32,15 +32,15 @@ export class Address extends $dara.Model {
    * The district.
    * 
    * @example
-   * 余杭区
+   * Yuhang District
    */
   district?: string;
   /**
    * @remarks
-   * The BCP 47 language code.
+   * The language, in BCP 47 format.
    * 
    * @example
-   * zh-hans
+   * zh-Hans
    */
   language?: string;
   /**
@@ -48,7 +48,7 @@ export class Address extends $dara.Model {
    * The province.
    * 
    * @example
-   * 浙江省
+   * Zhejiang Province
    */
   province?: string;
   /**
@@ -56,7 +56,7 @@ export class Address extends $dara.Model {
    * The street.
    * 
    * @example
-   * 文一西路
+   * West Wenyi Road
    */
   township?: string;
   static names(): { [key: string]: string } {

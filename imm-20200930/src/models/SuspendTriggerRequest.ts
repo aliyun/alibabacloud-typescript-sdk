@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SuspendTriggerRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the trigger.[](~~479912~~)
+   * The data integration ID. For more information, see [Create a trigger](https://help.aliyun.com/document_detail/479912.html).
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class SuspendTriggerRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The name of the project.[](~~478153~~)
+   * The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 

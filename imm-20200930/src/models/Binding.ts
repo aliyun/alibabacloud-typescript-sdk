@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Binding extends $dara.Model {
   /**
    * @remarks
-   * The timestamp when the binding between the dataset and the OSS bucket was created. The format is RFC3339Nano.
+   * The timestamp when the association between the dataset and the OSS bucket was created, in RFC3339Nano format.
    * 
    * @example
    * 2021-06-29T14:50:13.011643661+08:00
@@ -24,7 +24,6 @@ export class Binding extends $dara.Model {
    * The scan type. Valid values:
    * 
    * - FullScanning: A full scan is in progress.
-   * 
    * - IncrementalScanning: An incremental scan is in progress.
    * 
    * @example
@@ -44,24 +43,19 @@ export class Binding extends $dara.Model {
    * Reason
    * 
    * @example
-   * pause usage
+   * Suspended
    */
   reason?: string;
   /**
    * @remarks
-   * The state of the binding between the dataset and the OSS bucket. Valid values:
+   * The state of the association between the dataset and the OSS bucket. Valid values:
    * 
-   * - Ready: The binding is being prepared after it is created.
-   * 
-   * - Stopped: The binding is paused.
-   * 
-   * - Running: The binding is running.
-   * 
-   * - Retrying: The binding is being retried after it is created.
-   * 
-   * - Failed: The binding failed to be created.
-   * 
-   * - Deleted: The binding is deleted.
+   * - Ready: The association is being prepared after creation.
+   * - Stopped: The association is suspended.
+   * - Running: The association is running.
+   * - Retrying: The association creation is being retried.
+   * - Failed: The association failed to be created.
+   * - Deleted: The association is deleted.
    * 
    * @example
    * Running
@@ -69,9 +63,9 @@ export class Binding extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The URI of the Object Storage Service (OSS) bucket attached to the dataset.
+   * The URI of the Object Storage Service (OSS) bucket associated with the dataset.
    * 
-   * The format of an OSS bucket URI is `oss://${bucketname}`. The `bucketname` is the name of an OSS bucket that is in the same region as the current project.
+   * The OSS bucket URI is in the `oss://${bucketname}` format, where `bucketname` is the name of the OSS bucket that resides in the same region as the current project.
    * 
    * @example
    * oss://examplebucket
@@ -79,9 +73,9 @@ export class Binding extends $dara.Model {
   URI?: string;
   /**
    * @remarks
-   * The timestamp when the binding between the dataset and the OSS bucket was last modified. The format is RFC3339Nano.
+   * The timestamp when the association between the dataset and the OSS bucket was updated, in RFC3339Nano format.
    * 
-   * > After a binding is created, if the binding has not been paused or restarted, this timestamp is the same as the creation timestamp.
+   * >After an association is created, if it has not been suspended or restarted, the update timestamp is the same as the creation timestamp.
    * 
    * @example
    * 2021-06-29T14:50:13.011643661+08:00

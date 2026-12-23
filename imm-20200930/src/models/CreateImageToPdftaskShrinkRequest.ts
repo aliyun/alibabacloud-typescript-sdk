@@ -46,7 +46,7 @@ export class CreateImageToPDFTaskShrinkRequest extends $dara.Model {
    * @remarks
    * The OSS address where the output PDF file is stored.
    * 
-   * The address must be in the \\`oss\\://${bucketname}/${objectname}\\` format. \\`${bucketname}\\` must be an OSS bucket in the same region as the project. \\`${objectname}\\` must be the path of the file, including the file name.
+   * The address must be in the \`oss\://${bucketname}/${objectname}\` format. \`${bucketname}\` must be an OSS bucket in the same region as the project. \`${objectname}\` must be the path of the file, including the file name.
    * 
    * This parameter is required.
    * 

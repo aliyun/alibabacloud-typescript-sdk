@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RocketMQ extends $dara.Model {
   /**
    * @remarks
-   * The RocketMQ instance ID. Required for RocketMQ message notifications.
+   * InstanceId
    * 
    * @example
    * MQ_INST_11111111111_BYcNy2Nc
@@ -13,7 +13,7 @@ export class RocketMQ extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the RocketMQ topic. Required for RocketMQ message notifications.
+   * TopicName
    * 
    * @example
    * topic1

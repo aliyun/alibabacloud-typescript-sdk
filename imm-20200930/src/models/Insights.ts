@@ -7,7 +7,7 @@ import { VideoInsight } from "./VideoInsight";
 export class Insights extends $dara.Model {
   /**
    * @remarks
-   * The image summary and description.
+   * The summary and description of the image.
    * 
    * **if can be null:**
    * true
@@ -15,7 +15,7 @@ export class Insights extends $dara.Model {
   image?: ImageInsight;
   /**
    * @remarks
-   * The video summary and description.
+   * The summary and description of the video.
    * 
    * **if can be null:**
    * true

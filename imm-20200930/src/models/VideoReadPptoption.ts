@@ -3,13 +3,6 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class VideoReadPPTOption extends $dara.Model {
-  /**
-   * @remarks
-   * Specifies whether to fetch.
-   * 
-   * @example
-   * true
-   */
   extract?: boolean;
   static names(): { [key: string]: string } {
     return {

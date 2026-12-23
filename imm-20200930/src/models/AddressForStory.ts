@@ -8,7 +8,7 @@ export class AddressForStory extends $dara.Model {
    * The city.
    * 
    * @example
-   * 杭州市
+   * Hangzhou
    */
   city?: string;
   /**
@@ -16,7 +16,7 @@ export class AddressForStory extends $dara.Model {
    * The country.
    * 
    * @example
-   * 中国
+   * China
    */
   country?: string;
   /**
@@ -24,7 +24,7 @@ export class AddressForStory extends $dara.Model {
    * The district.
    * 
    * @example
-   * 滨江区
+   * Binjiang District
    */
   district?: string;
   /**
@@ -32,7 +32,7 @@ export class AddressForStory extends $dara.Model {
    * The province.
    * 
    * @example
-   * 浙江省
+   * Zhejiang Province
    */
   province?: string;
   /**
@@ -40,7 +40,7 @@ export class AddressForStory extends $dara.Model {
    * The township.
    * 
    * @example
-   * 长河街道
+   * Changhe Subdistrict
    */
   township?: string;
   static names(): { [key: string]: string } {

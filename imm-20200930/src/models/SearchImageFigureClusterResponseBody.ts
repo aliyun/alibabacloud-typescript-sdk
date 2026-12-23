@@ -6,12 +6,12 @@ import { Boundary } from "./Boundary";
 export class SearchImageFigureClusterResponseBodyClusters extends $dara.Model {
   /**
    * @remarks
-   * The bounding box of the face.
+   * The face bounding box information.
    */
   boundary?: Boundary;
   /**
    * @remarks
-   * The ID of the face cluster that contains faces similar to the face within the bounding box.
+   * The ID of the face cluster that contains faces similar to the face in the bounding box.
    * 
    * @example
    * Cluster-ca730577-06b1-42c7-a25b-8f2c7******
@@ -19,7 +19,7 @@ export class SearchImageFigureClusterResponseBodyClusters extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The similarity between the face within the bounding box and the face cluster. Valid value: 0 to 1.
+   * The similarity between the face and the selected face cluster. A larger value indicates a higher similarity. Valid values: 0 to 1.
    * 
    * @example
    * 0.87413794
@@ -56,7 +56,7 @@ export class SearchImageFigureClusterResponseBodyClusters extends $dara.Model {
 export class SearchImageFigureClusterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The face clusters.
+   * The array of face clusters.
    */
   clusters?: SearchImageFigureClusterResponseBodyClusters[];
   /**

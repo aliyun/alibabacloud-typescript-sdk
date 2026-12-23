@@ -8,7 +8,7 @@ import { FastFailPolicy } from "./FastFailPolicy";
 export class CreateTriggerRequestActions extends $dara.Model {
   /**
    * @remarks
-   * The fast-fail policy configuration.
+   * The configuration of the fast-fail execution policy.
    */
   fastFailPolicy?: FastFailPolicy;
   /**
@@ -23,7 +23,7 @@ export class CreateTriggerRequestActions extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * A list of template parameters.
+   * The list of template parameters.
    */
   parameters?: string[];
   static names(): { [key: string]: string } {
@@ -60,7 +60,7 @@ export class CreateTriggerRequestActions extends $dara.Model {
 export class CreateTriggerRequestNotification extends $dara.Model {
   /**
    * @remarks
-   * The parameter object for MNS notifications.
+   * The MNS notification parameter object.
    */
   MNS?: MNS;
   static names(): { [key: string]: string } {
@@ -90,28 +90,28 @@ export class CreateTriggerRequestNotification extends $dara.Model {
 export class CreateTriggerRequest extends $dara.Model {
   /**
    * @remarks
-   * A list of data processing templates.
+   * The list of processing templates.
    * 
    * This parameter is required.
    */
   actions?: CreateTriggerRequestActions[];
   /**
    * @remarks
-   * The data source configuration.
+   * The input datasource config.
    * 
    * This parameter is required.
    */
   input?: Input;
   /**
    * @remarks
-   * The notification recipient. Various message intermediaries are supported. For details about the message format, see Asynchronous notification message. Choose one of the following methods to receive messages:
+   * The Notification Recipient. Multiple message middleware services are supported. For details about the message format, see Asynchronous notification message format. Select one of the following methods to accept messages:
    * 
-   * Activate and connect to EventBridge in the same region as Intelligent Media Management (IMM) to receive task notifications. For more information, see IMM events. Activate Message Service (MNS) in the same region as IMM and configure a subscription.
+   * Activate and integrate the EventBridge event bus service in the same region as Intelligent Media Management (IMM) to promptly obtain node information notifications. For more information, see IMM events. Activate Message Service (MNS) in the same region as IMM and subscribe.
    */
   notification?: CreateTriggerRequestNotification;
   /**
    * @remarks
-   * The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+   * The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 
@@ -121,9 +121,9 @@ export class CreateTriggerRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The service role that grants Intelligent Media Management (IMM) permissions to access other cloud resources, such as Object Storage Service (OSS). The default value is AliyunIMMBatchTriggerRole.
+   * The service role that grants IMM the permissions to access other cloud resources such as OSS. Default value: AliyunIMMBatchTriggerRole.
    * 
-   * To use a custom service role, create a service role and grant permissions to the role in the Resource Access Management (RAM) console. For more information, see [Create a service role](https://help.aliyun.com/document_detail/116800.html) and [Grant permissions to a RAM role](https://help.aliyun.com/document_detail/116147.html).
+   * To use a custom service role, you can create a standard service role in the Resource Access Management (RAM) console and grant permissions to the role. For more information, see [Create a standard service role](https://help.aliyun.com/document_detail/116800.html) and [Grant permissions to a RAM role](https://help.aliyun.com/document_detail/116147.html).
    * 
    * This parameter is required.
    * 
@@ -133,7 +133,7 @@ export class CreateTriggerRequest extends $dara.Model {
   serviceRole?: string;
   /**
    * @remarks
-   * Custom tags used to search and filter asynchronous tasks.
+   * The custom tags used to search and filter asynchronous tasks.
    * 
    * @example
    * {"key":"val"}

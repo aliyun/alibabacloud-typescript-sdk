@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetOSSBucketAttachmentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the dataset was created. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+   * The creation time of the dataset. The format is an ISO 8601 UTC timestamp with millisecond precision.
    * 
    * @example
    * ""2023-12-19T17:29:34.790931971+08:00"
@@ -13,10 +13,10 @@ export class GetOSSBucketAttachmentResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The dataset description.
+   * The description of the dataset.
    * 
    * @example
-   * "数据集"
+   * "Dataset"
    */
   description?: string;
   /**
@@ -37,7 +37,7 @@ export class GetOSSBucketAttachmentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The time when the dataset was last updated. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+   * The update time of the dataset. The format is an ISO 8601 UTC timestamp with millisecond precision.
    * 
    * @example
    * "2023-12-19T17:29:34.790931971+08:00"

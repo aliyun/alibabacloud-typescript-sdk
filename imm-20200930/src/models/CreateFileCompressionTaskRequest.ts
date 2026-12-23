@@ -21,7 +21,7 @@ export class CreateFileCompressionTaskRequestSources extends $dara.Model {
    * 
    * > * Avoid creating files with duplicate names during the renaming process. If duplicate names exist, you may not be able to decompress the file in the compressed package. This depends on the decompression program you use.
    * >
-   * > * Format requirement: The value must start with a forward slash (\\`/\\`), such as `/new-dir/alias.doc`.
+   * > * Format requirement: The value must start with a forward slash (\`/\`), such as `/new-dir/alias.doc`.
    * 
    * @example
    * /new-dir/
@@ -43,11 +43,11 @@ export class CreateFileCompressionTaskRequestSources extends $dara.Model {
    * @remarks
    * The OSS address of the directory or file to package.
    * 
-   * The OSS address must be in the \\`oss\\://${Bucket}/${Object}\\` format. \\`${Bucket}\\` is the name of the OSS bucket that is in the same region as the current project. \\`${Object}\\` is described as follows:
+   * The OSS address must be in the \`oss\://${Bucket}/${Object}\` format. \`${Bucket}\` is the name of the OSS bucket that is in the same region as the current project. \`${Object}\` is described as follows:
    * 
-   * - To package a directory, \\`${Object}\\` is the directory name.
+   * - To package a directory, \`${Object}\` is the directory name.
    * 
-   * - To package a file, \\`${Object}\\` is the full path of the file, including the file name extension.
+   * - To package a file, \`${Object}\` is the full path of the file, including the file name extension.
    * 
    * @example
    * oss://test-bucket/test-object
@@ -115,9 +115,9 @@ export class CreateFileCompressionTaskRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The address where the file manifest is stored. The file manifest stores the \\`Sources\\` structure in JSON format on OSS. This is suitable for scenarios with many files to package.
+   * The address where the file manifest is stored. The file manifest stores the \`Sources\` structure in JSON format on OSS. This is suitable for scenarios with many files to package.
    * 
-   * > Specify either this parameter or `Sources`. In the manifest file, the `URI` parameter is required and the `Alias` parameter is optional. \\`SourceManifestURI\\` supports up to 80,000 packaging rules.
+   * > Specify either this parameter or `Sources`. In the manifest file, the `URI` parameter is required and the `Alias` parameter is optional. \`SourceManifestURI\` supports up to 80,000 packaging rules.
    * > >Warning: When you save the content to OSS, specify the OSS address of the file for this parameter.
    * 
    * The following is an example of the file structure:
@@ -134,15 +134,15 @@ export class CreateFileCompressionTaskRequest extends $dara.Model {
    * @remarks
    * A list of files to package and their packaging rules.
    * 
-   * > Specify either this parameter or \\`SourceManifestURI\\`. \\`Sources\\` supports a maximum of 100 packaging rules.
-   * > >Warning: If you have more than 100 packaging rules, use the \\`SourceManifestURI\\` parameter.
+   * > Specify either this parameter or \`SourceManifestURI\`. \`Sources\` supports a maximum of 100 packaging rules.
+   * > >Warning: If you have more than 100 packaging rules, use the \`SourceManifestURI\` parameter.
    */
   sources?: CreateFileCompressionTaskRequestSources[];
   /**
    * @remarks
    * The OSS address of the output file. The compressed file is named after the file name in this path, such as `name.zip`.
    * 
-   * The OSS address must be in the \\`oss\\://${Bucket}/${Object}\\` format. \\`${Bucket}\\` is the name of the OSS bucket that is in the same region as the current project. \\`${Object}\\` is the full path of the file, including the file name extension.
+   * The OSS address must be in the \`oss\://${Bucket}/${Object}\` format. \`${Bucket}\` is the name of the OSS bucket that is in the same region as the current project. \`${Object}\` is the full path of the file, including the file name extension.
    * 
    * This parameter is required.
    * 

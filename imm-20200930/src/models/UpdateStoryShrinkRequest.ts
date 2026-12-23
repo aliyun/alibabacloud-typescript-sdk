@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateStoryShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The cover image of the story.
+   * The cover image.
    */
   coverShrink?: string;
   /**
@@ -18,7 +18,7 @@ export class UpdateStoryShrinkRequest extends $dara.Model {
   customId?: string;
   /**
    * @remarks
-   * The custom tags. You can specify up to 100 custom tags.
+   * The custom labels. A maximum of 100 custom labels are supported.
    * 
    * @example
    * {"key": "value"}

@@ -14,17 +14,22 @@ export class SimilarImageCluster extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The custom tag.
+   * The custom labels.
+   * 
+   * @example
+   * {
+   *       "MyLabel": "test"
+   * }
    */
   customLabels?: { [key: string]: any };
   /**
    * @remarks
-   * The similar images.
+   * The list of similar image files.
    */
   files?: SimilarImage[];
   /**
    * @remarks
-   * The ID of the cluster.
+   * The similar image classification ID.
    * 
    * @example
    * SimilarImageCluster-748a041e-4ebc-4487-9e74-9c89b1****
@@ -32,7 +37,7 @@ export class SimilarImageCluster extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The time when the cluster was updated.
+   * The update time.
    * 
    * @example
    * 2023-02-08T09:42:34.354969088+08:00

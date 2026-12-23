@@ -6,11 +6,11 @@ import { Notification } from "./Notification";
 export class CreateLocationDateClusteringTaskRequestDateOptions extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of gap days allowed in a single spatio-temporal group. The value must be in the range of 0 to 99,999.
+   * The maximum allowed interval in days within a single spatiotemporal cluster. Valid values: 0 to 99999.
    * 
-   * For example, a user has photos from March 4–5 and March 7, but not from March 6. If you assume that the photos from March 4–7 belong to the same trip, set this parameter to `1 day`. This allows the gap of `1 day` on March 6 to be included in the same spatio-temporal cluster.
+   * For example, a user has photos taken on March 4 to 5 and March 7, but no photos on March 6. If you assume that March 4 to 7 should belong to the same trip, set this field to 1. This allows a 1-day gap such as March 6 to be classified into the same spatiotemporal cluster.
    * 
-   * Set this parameter to a value from 0 to 3.
+   * Recommended values: 0 to 3.
    * 
    * This parameter is required.
    * 
@@ -20,9 +20,9 @@ export class CreateLocationDateClusteringTaskRequestDateOptions extends $dara.Mo
   gapDays?: number;
   /**
    * @remarks
-   * The maximum number of days in a single spatio-temporal group. The value must be in the range of 1 to 99,999. Clusters with more days than this value are not detected or stored.
+   * The maximum number of days contained in a single spatiotemporal cluster. Valid values: 1 to 99999. Clusters with more days than this value are not detected or stored.
    * 
-   * For example, if a user takes photos in the same location for more than 15 consecutive days, this location might be their residence rather than a travel destination. If you want to exclude this time period and location from the spatio-temporal clusters, set this parameter to 15.
+   * For example, if a user takes photos in a place for more than 15 consecutive days, the place is likely a residence rather than a travel destination. If you do not want this period and location to be included in the spatiotemporal clusters, set this parameter to 15.
    * 
    * This parameter is required.
    * 
@@ -32,9 +32,9 @@ export class CreateLocationDateClusteringTaskRequestDateOptions extends $dara.Mo
   maxDays?: number;
   /**
    * @remarks
-   * The minimum number of days in a single spatio-temporal group. The value must be in the range of 1 to 99,999. Clusters with fewer days than this value are not detected or stored.
+   * The minimum number of days contained in a single spatiotemporal cluster. Valid values: 1 to 99999. Clusters with fewer days than this value are not detected or stored.
    * 
-   * For example, if you do not want to include one-day trips in the generated groups, set this parameter to 2.
+   * For example, if you do not want the generated clusters to include one-day trips, set this parameter to 2.
    * 
    * This parameter is required.
    * 
@@ -70,14 +70,12 @@ export class CreateLocationDateClusteringTaskRequestDateOptions extends $dara.Mo
 export class CreateLocationDateClusteringTaskRequestLocationOptions extends $dara.Model {
   /**
    * @remarks
-   * A list of administrative levels for grouping. You can select multiple levels.
+   * The list of administrative levels for clustering. Multiple values are supported.
    * 
-   * For example, a user uploads photos taken in Hangzhou from March 3 to March 5 and photos taken in Jiaxing from March 6 to March 8. If you set this parameter to `["city", "province"]`, the following spatio-temporal clusters are generated:
+   * For example, a user uploads photos taken in Hangzhou from March 3 to March 5 and photos taken in Jiaxing from March 6 to March 8. If this parameter is set to `["city", "province"]`, the generated spatiotemporal clusters include:
    * 
    * - March 3 to March 5, Hangzhou
-   * 
    * - March 6 to March 8, Jiaxing
-   * 
    * - March 3 to March 8, Zhejiang
    * 
    * This parameter is required.
@@ -110,7 +108,7 @@ export class CreateLocationDateClusteringTaskRequestLocationOptions extends $dar
 export class CreateLocationDateClusteringTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The dataset name. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
+   * The name of the dataset. For more information about how to obtain the dataset name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
    * 
    * This parameter is required.
    * 
@@ -121,7 +119,7 @@ export class CreateLocationDateClusteringTaskRequest extends $dara.Model {
   /**
    * @remarks
    * The date clustering settings.
-   * >Notice: Modifying this setting also affects existing spatio-temporal clusters in your `Dataset`.
+   * >Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.
    * 
    * This parameter is required.
    */
@@ -129,19 +127,19 @@ export class CreateLocationDateClusteringTaskRequest extends $dara.Model {
   /**
    * @remarks
    * The location clustering settings.
-   * >Notice: Modifying this setting also affects existing spatio-temporal clusters in your `Dataset`.
+   * >Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.
    * 
    * This parameter is required.
    */
   locationOptions?: CreateLocationDateClusteringTaskRequestLocationOptions;
   /**
    * @remarks
-   * The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+   * The message notification configuration. For more information, see Notification. For more information about the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
    */
   notification?: Notification;
   /**
    * @remarks
-   * The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+   * The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 
@@ -151,7 +149,7 @@ export class CreateLocationDateClusteringTaskRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * Custom tags used to search for and filter asynchronous tasks.
+   * The custom tags used to search for and filter asynchronous tasks.
    * 
    * @example
    * {
@@ -161,7 +159,7 @@ export class CreateLocationDateClusteringTaskRequest extends $dara.Model {
   tags?: { [key: string]: any };
   /**
    * @remarks
-   * Custom information that is returned in the asynchronous notification message. This helps you associate the notification message with your system. The maximum length is 2,048 bytes.
+   * The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. The maximum length is 2,048 bytes.
    * 
    * @example
    * test-data

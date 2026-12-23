@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TargetVideoFilterVideoDelogos extends $dara.Model {
   /**
    * @remarks
-   * The duration for which the mosaic is applied, in seconds (s). The default value is until the end of the video.
+   * The duration of the mosaic effect, in seconds. By default, the effect lasts until the end of the video.
    * 
    * @example
    * 15
@@ -13,11 +13,11 @@ export class TargetVideoFilterVideoDelogos extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The meanings differ depending on whether the value is an integer or decimal:
+   * The horizontal offset. The meaning varies based on whether the value is an integer or a decimal:
    * 
-   * - 0 (default): Both the offset in pixels and the ratio of horizontal offset to output resolution height are 0.
-   * - Integer: The offset in pixels (px). Value range: [1,4096].
-   * - Decimal: The ratio of horizontal offset to output resolution height. Value range: (0,1).
+   * - 0: The offset in pixels and the ratio of the horizontal offset to the output resolution height are both 0. This is the default value.
+   * - Integer: The offset in pixels (px). Valid values: [1, 4096].
+   * - Decimal: The ratio of the horizontal offset to the output resolution height. Valid values: (0, 1).
    * 
    * @example
    * 0
@@ -25,11 +25,11 @@ export class TargetVideoFilterVideoDelogos extends $dara.Model {
   dx?: number;
   /**
    * @remarks
-   * Default value: 0. The meanings differ depending on whether the value is an integer or decimal:
+   * The vertical offset. Default value: 0. The meaning varies based on whether the value is an integer or a decimal:
    * 
-   * - 0 (default): Both the offset in pixels and the ratio of vertical offset to output resolution height are 0.
-   * - Integer: The offset in pixels (px). Value range: [1,4096].
-   * - Decimal: The ratio of vertical offset to output resolution height. Value range: (0,1).
+   * - 0: The offset in pixels and the ratio of the vertical offset to the output resolution height are both 0. This is the default value.
+   * - Integer: The offset in pixels (px). Valid values: [1, 4096].
+   * - Decimal: The ratio of the vertical offset to the output resolution height. Valid values: (0, 1).
    * 
    * @example
    * 0
@@ -37,10 +37,10 @@ export class TargetVideoFilterVideoDelogos extends $dara.Model {
   dy?: number;
   /**
    * @remarks
-   * The height of the mosaic. The default value is the decimal 1.0, which fills the entire output video height. The meanings differ depending on whether the value is an integer or decimal:
+   * The height of the mosaic. Default value: 1.0 (decimal), which means the mosaic fills the height of the output video. The meaning varies based on whether the value is an integer or a decimal:
    * 
-   * - Integer: The pixel value, in pixels (px). Value range: [1,4096].
-   * - Decimal: The ratio relative to the output video resolution height. Value range: (0,1).
+   * - Integer: The height in pixels (px). Valid values: [1, 4096].
+   * - Decimal: The ratio of the mosaic height to the output video resolution height. Valid values: (0, 1).
    * 
    * @example
    * 40
@@ -50,10 +50,10 @@ export class TargetVideoFilterVideoDelogos extends $dara.Model {
    * @remarks
    * The reference position for adding the mosaic. Valid values:
    * 
-   * - topleft (default): top-left corner
-   * - topright: top-right corner
-   * - bottomright: bottom-right corner
-   * - bottomleft: bottom-left corner
+   * - topleft: Top-left corner. This is the default value.
+   * - topright: Top-right corner.
+   * - bottomright: Bottom-right corner.
+   * - bottomleft: Bottom-left corner.
    * 
    * @example
    * topleft
@@ -61,7 +61,7 @@ export class TargetVideoFilterVideoDelogos extends $dara.Model {
   referPos?: string;
   /**
    * @remarks
-   * The start time for adding the mosaic, in seconds (s). The default value is the start time of the video.
+   * The start time for adding the mosaic, in seconds. By default, the mosaic is added from the start of the video.
    * 
    * @example
    * 0
@@ -69,10 +69,10 @@ export class TargetVideoFilterVideoDelogos extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The width of the mosaic. The default value is the decimal 1.0, which fills the entire output video width. The meanings differ depending on whether the value is an integer or decimal:
+   * The width of the mosaic. Default value: 1.0 (decimal), which means the mosaic fills the width of the output video. The meaning varies based on whether the value is an integer or a decimal:
    * 
-   * - Integer: The pixel value, in pixels (px). Value range: [1,4096].
-   * - Decimal: The ratio relative to the output video resolution width. Value range: (0,1).
+   * - Integer: The width in pixels (px). Valid values: [1, 4096].
+   * - Decimal: The ratio of the mosaic width to the output video resolution width. Valid values: (0, 1).
    * 
    * @example
    * 100
@@ -114,7 +114,7 @@ export class TargetVideoFilterVideoDelogos extends $dara.Model {
 export class TargetVideoFilterVideoDesensitizationFace extends $dara.Model {
   /**
    * @remarks
-   * The blur radius. Value range: 1 to 100. A larger value typically results in a more blurred area.
+   * The blur radius. Valid values: 1 to 100. Generally, a larger value results in a more blurred license plate area.
    * 
    * @example
    * 100
@@ -122,9 +122,9 @@ export class TargetVideoFilterVideoDesensitizationFace extends $dara.Model {
   blurRadius?: number;
   /**
    * @remarks
-   * The face confidence threshold, which sets the lower limit of confidence for face recognition. If the confidence value of a detected face is lower than this threshold, the face is not desensitized.
-   * - Value range: 0.0 to 1.0.
-   * - Default value: 0.0 (no confidence filtering is performed).
+   * The face confidence threshold, which specifies the lower limit of confidence for face recognition. If the confidence of a detected face is less than this threshold, the face is not desensitized.
+   * - Valid values: 0.0 to 1.0.
+   * - Default value: 0.0, which indicates that confidence filtering is not performed.
    * 
    * @example
    * 0.4
@@ -132,18 +132,21 @@ export class TargetVideoFilterVideoDesensitizationFace extends $dara.Model {
   confidence?: number;
   /**
    * @remarks
-   * The minimum face size threshold, which sets the minimum size of faces to be desensitized. If the width or height of a detected face is smaller than this threshold, the face is not desensitized. Unit: pixels. Default value: 0, which indicates no restriction on face size.
+   * The minimum face size threshold, which specifies the minimum size of a face to be desensitized. If the width or height of a detected face is less than this threshold, the face is not desensitized. Unit: pixels. Default value: 0, which indicates that no limit is imposed on the face size.
    * 
    * @example
-   * 0.4
+   * 0
    */
   minSize?: number;
   /**
    * @remarks
-   * The detection box scaling ratio. Value range: 0.1 to 5.0. Scales both the width and height of the detection box based on its center.
-   * • > 1.0: Enlarges the blur area.
-   * • < 1.0: Reduces the blur area.
-   * • = 1.0: Uses the original detection box.
+   * The scaling ratio of the detection box. Valid values: 0.1 to 5.0. The width and height of the detection box are scaled simultaneously based on the center of the detection box.
+   * • > 1.0
+   * : Expands the blurred area.
+   * • < 1.0
+   * : Shrinks the blurred area.
+   * • = 1.0
+   * : Uses the original detection box.
    * 
    * @example
    * 1.0
@@ -151,10 +154,13 @@ export class TargetVideoFilterVideoDesensitizationFace extends $dara.Model {
   scaleRatio?: number;
   /**
    * @remarks
-   * The transparency and edge feathering intensity of the blur area. Value range: 0.0 to 1.0.
-   * • 0.0: Displays the full blur effect.
-   * • 1.0: No blur processing is performed. Only the original image is displayed.
-   * • 0.0 to 1.0: A larger value results in a higher proportion of the original image, a smaller actual blur radius, and typically a larger edge feathering range.
+   * The transparency of the blurred area and the edge feathering intensity. Valid values: 0.0 to 1.0.
+   * • 0.0
+   * : Displays the full blur effect.
+   * • 1.0
+   * : Does not apply blur and displays only the original image.
+   * • 0.0 to 1.0
+   * : A larger value indicates a higher proportion of the original image, a smaller actual blur radius, and generally a larger edge feathering range.
    * 
    * @example
    * 0.0
@@ -192,7 +198,7 @@ export class TargetVideoFilterVideoDesensitizationFace extends $dara.Model {
 export class TargetVideoFilterVideoDesensitizationLicensePlate extends $dara.Model {
   /**
    * @remarks
-   * The blur radius. Value range: 1 to 100. A larger value typically results in a more blurred area.
+   * The blur radius. Valid values: 1 to 100. Generally, a larger value results in a more blurred license plate area.
    * 
    * @example
    * 100
@@ -200,9 +206,9 @@ export class TargetVideoFilterVideoDesensitizationLicensePlate extends $dara.Mod
   blurRadius?: number;
   /**
    * @remarks
-   * The license plate confidence threshold, which sets the lower limit of confidence for license plate recognition. If the confidence value of a detected license plate is lower than this threshold, the license plate is not desensitized.
-   * - Value range: 0.0 to 1.0.
-   * - Default value: 0.0 (no confidence filtering is performed).
+   * The license plate confidence threshold, which specifies the lower limit of confidence for license plate recognition. If the confidence of a detected license plate is less than this threshold, the license plate is not desensitized.
+   * - Valid values: 0.0 to 1.0.
+   * - Default value: 0.0, which indicates that confidence filtering is not performed.
    * 
    * @example
    * 0.4
@@ -210,18 +216,21 @@ export class TargetVideoFilterVideoDesensitizationLicensePlate extends $dara.Mod
   confidence?: number;
   /**
    * @remarks
-   * The minimum license plate size threshold, which sets the minimum size of license plates to be desensitized. If the width or height of a detected license plate is smaller than this threshold, the license plate is not desensitized. Unit: pixels. Default value: 0, which indicates no restriction on license plate size.
+   * The minimum license plate size threshold, which specifies the minimum size of a license plate to be desensitized. If the width or height of a detected license plate is less than this threshold, the license plate is not desensitized. Unit: pixels. Default value: 0, which indicates that no limit is imposed on the license plate size.
    * 
    * @example
-   * 0.4
+   * 0
    */
   minSize?: number;
   /**
    * @remarks
-   * The detection box scaling ratio. Value range: 0.1 to 5.0. Scales both the width and height of the detection box based on its center.
-   * • > 1.0: Enlarges the blur area.
-   * • < 1.0: Reduces the blur area.
-   * • = 1.0: Uses the original detection box.
+   * The scaling ratio of the detection box. Valid values: 0.1 to 5.0. The width and height of the detection box are scaled simultaneously based on the center of the detection box.
+   * • > 1.0
+   * : Expands the blurred area.
+   * • < 1.0
+   * : Shrinks the blurred area.
+   * • = 1.0
+   * : Uses the original detection box.
    * 
    * @example
    * 1.0
@@ -229,10 +238,13 @@ export class TargetVideoFilterVideoDesensitizationLicensePlate extends $dara.Mod
   scaleRatio?: number;
   /**
    * @remarks
-   * The transparency and edge feathering intensity of the blur area. Value range: 0.0 to 1.0.
-   * • 0.0: Displays the full blur effect.
-   * • 1.0: No blur processing is performed. Only the original image is displayed.
-   * • 0.0 to 1.0: A larger value results in a higher proportion of the original image, a smaller actual blur radius, and typically a larger edge feathering range.
+   * The transparency of the blurred area and the edge feathering intensity. Valid values: 0.0 to 1.0.
+   * • 0.0
+   * : Displays the full blur effect.
+   * • 1.0
+   * : Does not apply blur and displays only the original image.
+   * • 0.0 to 1.0
+   * : A larger value indicates a higher proportion of the original image, a smaller actual blur radius, and generally a larger edge feathering range.
    * 
    * @example
    * 0.0
@@ -271,13 +283,13 @@ export class TargetVideoFilterVideoDesensitization extends $dara.Model {
   /**
    * @remarks
    * The face desensitization configuration.
-   * > This feature is in public preview. If you have any questions, join the DingTalk group for feedback. For the DingTalk group number, see [Contact us](https://help.aliyun.com/document_detail/84454.html).
+   * > This feature is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to [Contact us](https://help.aliyun.com/document_detail/84454.html).
    */
   face?: TargetVideoFilterVideoDesensitizationFace;
   /**
    * @remarks
    * The license plate desensitization configuration.
-   * > This feature is in public preview. If you have any questions, join the DingTalk group for feedback. For the DingTalk group number, see [Contact us](https://help.aliyun.com/document_detail/84454.html).
+   * > This feature is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to [Contact us](https://help.aliyun.com/document_detail/84454.html).
    */
   licensePlate?: TargetVideoFilterVideoDesensitizationLicensePlate;
   static names(): { [key: string]: string } {
@@ -309,12 +321,38 @@ export class TargetVideoFilterVideoDesensitization extends $dara.Model {
   }
 }
 
+export class TargetVideoFilterVideoSuperResolution extends $dara.Model {
+  strength?: string;
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      strength: 'Strength',
+      type: 'Type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      strength: 'string',
+      type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   /**
    * @remarks
-   * The border color of the watermark text. The format is #RRGGBB. Default value: #000000. Values such as "red" and "green" are also supported.
+   * The stroke color of the text watermark. Format: #RRGGBB. Default value: #000000. Values such as red and green are also supported.
    * 
-   * >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+   * >Notice:  This parameter takes effect only when the Type parameter is set to text.
    * 
    * @example
    * red
@@ -322,9 +360,9 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   borderColor?: string;
   /**
    * @remarks
-   * The border width of the text watermark, in pixels (px). The value must be an integer. Value range: [0,4096]. Default value: 0.
+   * The stroke width of the text watermark, in pixels (px). The value must be an integer. Valid values: [0, 4096]. Default value: 0.
    * 
-   * >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+   * >Notice:  This parameter takes effect only when the Type parameter is set to text.
    * 
    * @example
    * 2
@@ -332,9 +370,9 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   borderWidth?: number;
   /**
    * @remarks
-   * The content of the text watermark. The default value is empty.
+   * The content of the text watermark. Default value: empty.
    * 
-   * >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+   * >Notice:  This parameter takes effect only when the Type parameter is set to text.
    * 
    * @example
    * example
@@ -342,7 +380,7 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The duration for which the watermark is displayed, in seconds (s). The default value is until the end of the video.
+   * The duration of the watermark, in seconds. By default, the watermark lasts until the end of the video.
    * 
    * @example
    * 0
@@ -350,11 +388,11 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The meanings differ depending on whether the value is an integer or decimal:
+   * The horizontal offset. The meaning varies based on whether the value is an integer or a decimal:
    * 
-   * - 0 (default): Both the offset in pixels and the ratio of horizontal offset to output resolution height are 0.
-   * - Integer: The offset in pixels (px). Value range: [1,4096].
-   * - Decimal: The ratio of horizontal offset to output resolution height. Value range: (0,1).
+   * - 0: The offset in pixels and the ratio of the horizontal offset to the output resolution height are both 0. This is the default value.
+   * - Integer: The offset in pixels (px). Valid values: [1, 4096].
+   * - Decimal: The ratio of the horizontal offset to the output resolution height. Valid values: (0, 1).
    * 
    * @example
    * 0
@@ -362,13 +400,13 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   dx?: number;
   /**
    * @remarks
-   * The meanings differ depending on whether the value is an integer or decimal:
+   * The vertical offset. The meaning varies based on whether the value is an integer or a decimal:
    * 
-   * - 0 (default): Both the offset in pixels and the ratio of vertical offset to output resolution height are 0.
+   * - 0: The offset in pixels and the ratio of the vertical offset to the output resolution height are both 0. This is the default value.
    * 
-   * - Integer: The offset in pixels (px). Value range: [1,4096].
+   * - Integer: The offset in pixels (px). Valid values: [1, 4096].
    * 
-   * - Decimal: The ratio of vertical offset to output resolution height. Value range: (0,1).
+   * - Decimal: The ratio of the vertical offset to the output resolution height. Valid values: (0, 1).
    * 
    * @example
    * 0
@@ -376,9 +414,9 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   dy?: number;
   /**
    * @remarks
-   * The font transparency of the text watermark. Value range: (0,1]. Default value: 1, which indicates fully opaque.
+   * The font transparency of the text watermark. Valid values: (0, 1]. Default value: 1, which indicates completely opaque.
    * 
-   * >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+   * >Notice:  This parameter takes effect only when the Type parameter is set to text.
    * 
    * @example
    * 0.8
@@ -386,9 +424,9 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   fontApha?: number;
   /**
    * @remarks
-   * The font color of the watermark text. The format is #RRGGBB. Default value: #000000. Values such as "red" and "green" are also supported.
+   * The font color of the text watermark. Format: #RRGGBB. Default value: #000000. Values such as red and green are also supported.
    * 
-   * >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+   * >Notice:  This parameter takes effect only when the Type parameter is set to text.
    * 
    * @example
    * red
@@ -398,12 +436,12 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
    * @remarks
    * The font name of the text watermark. Valid values:
    * 
-   * - SourceHanSans-Regular (default)
+   * - SourceHanSans-Regular: Default value.
    * - SourceHanSans-Bold
    * - SourceHanSerif-Regular
    * - SourceHanSerif-Bold
    * 
-   * >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+   * >Notice:  This parameter takes effect only when the Type parameter is set to text.
    * 
    * @example
    * SourceHanSans-Bold
@@ -411,9 +449,9 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   fontName?: string;
   /**
    * @remarks
-   * The font size of the text watermark. Default value: 16. The value must be an integer. Value range: (4,120).
+   * The font size of the text watermark. Default value: 16. The value must be an integer. Valid values: (4, 120).
    * 
-   * >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+   * >Notice:  This parameter takes effect only when the Type parameter is set to text.
    * 
    * @example
    * 18
@@ -421,10 +459,10 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   fontSize?: number;
   /**
    * @remarks
-   * The height of the watermark image. The default value is the original height of the watermark image. The meanings differ depending on whether the value is an integer or decimal:
+   * The height of the watermark image. Default value: the height of the original watermark image. The meaning varies based on whether the value is an integer or a decimal:
    * 
-   * - Integer: The pixel value of the logo removal height, in pixels (px). Value range: [1,4096].
-   * - Decimal: The ratio relative to the output video resolution height. Value range: (0,1).
+   * - Integer: The height in pixels (px). Valid values: [1, 4096].
+   * - Decimal: The ratio of the watermark height to the output video resolution height. Valid values: (0, 1).
    * 
    * @example
    * 40
@@ -434,10 +472,10 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
    * @remarks
    * The reference position for adding the watermark. Valid values:
    * 
-   * - topleft (default): top-left corner
-   * - topright: top-right corner
-   * - bottomright: bottom-right corner
-   * - bottomleft: bottom-left corner
+   * - topleft: Top-left corner. This is the default value.
+   * - topright: Top-right corner.
+   * - bottomright: Bottom-right corner.
+   * - bottomleft: Bottom-left corner.
    * 
    * @example
    * topleft
@@ -445,7 +483,7 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   referPos?: string;
   /**
    * @remarks
-   * The start time for adding the watermark, in seconds (s). The default value is the start time of the video.
+   * The start time for adding the watermark, in seconds. By default, the watermark is added from the start of the video.
    * 
    * @example
    * 0
@@ -455,8 +493,8 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
    * @remarks
    * The watermark type. Valid values:
    * 
-   * - text (default): text watermark.
-   * - file: image or animated image watermark.
+   * - text: Text watermark. This is the default value.
+   * - file: Image or animated image watermark.
    * 
    * @example
    * text
@@ -464,11 +502,11 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The OSS URI of the watermark file. Supported formats are PNG and MOV.
+   * The OSS URL of the watermark file. Supported formats are PNG and MOV.
    * 
-   * The OSS URI format is `oss://<bucket>/<object>`, where `<bucket>` is the name of an OSS bucket in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
+   * The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
    * 
-   * >Notice:  This parameter takes effect when the `Type` parameter is set to `file`.</notice>
+   * >Notice:  This parameter takes effect only when the Type parameter is set to file.
    * 
    * @example
    * oss://test-bucket/watermark.jpg
@@ -476,10 +514,10 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
   URI?: string;
   /**
    * @remarks
-   * The width of the watermark image. The default value is the original width of the watermark image. The meanings differ depending on whether the value is an integer or decimal:
+   * The width of the watermark image. Default value: the width of the original watermark image. The meaning varies based on whether the value is an integer or a decimal:
    * 
-   * - Integer: The pixel value of the logo removal width, in pixels (px). Value range: [1,4096].
-   * - Decimal: The ratio relative to the output video resolution width. Value range: (0,1).
+   * - Integer: The width in pixels (px). Valid values: [1, 4096].
+   * - Decimal: The ratio of the watermark width to the output video resolution width. Valid values: (0, 1).
    * 
    * @example
    * 80
@@ -539,7 +577,7 @@ export class TargetVideoFilterVideoWatermarks extends $dara.Model {
 export class TargetVideoFilterVideo extends $dara.Model {
   /**
    * @remarks
-   * Blurs a rectangular area of the video to remove logos, station marks, and similar elements.
+   * Blurs a rectangular area of the video to remove logos, station logos, and other watermarks.
    */
   delogos?: TargetVideoFilterVideoDelogos[];
   /**
@@ -548,23 +586,24 @@ export class TargetVideoFilterVideo extends $dara.Model {
    * 
    * >Notice: 
    * 
-   * - This parameter is applicable only to the CreateMediaConvertTask API.
+   * - Only applicable to the CreateMediaConvertTask API.
    */
   desensitization?: TargetVideoFilterVideoDesensitization;
   /**
    * @remarks
-   * The video playback speed setting. Value range: [0.5,1.0]. Default value: 1.0.
+   * The video playback speed setting. Valid values: [0.5, 1.0]. Default value: 1.0.
    * 
-   * > - This is the ratio of the transcoded media file playback speed to the source media file default playback speed, not speed-up transcoding.
+   * > - The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.
    * 
    * >Notice: 
    * 
-   * - This parameter is applicable only to the CreateMediaConvertTask API.
+   * - Only applicable to the CreateMediaConvertTask API.
    * 
    * @example
    * 1.0
    */
   speed?: number;
+  superResolution?: TargetVideoFilterVideoSuperResolution;
   /**
    * @remarks
    * The list of video watermarks.
@@ -575,6 +614,7 @@ export class TargetVideoFilterVideo extends $dara.Model {
       delogos: 'Delogos',
       desensitization: 'Desensitization',
       speed: 'Speed',
+      superResolution: 'SuperResolution',
       watermarks: 'Watermarks',
     };
   }
@@ -584,6 +624,7 @@ export class TargetVideoFilterVideo extends $dara.Model {
       delogos: { 'type': 'array', 'itemType': TargetVideoFilterVideoDelogos },
       desensitization: TargetVideoFilterVideoDesensitization,
       speed: 'number',
+      superResolution: TargetVideoFilterVideoSuperResolution,
       watermarks: { 'type': 'array', 'itemType': TargetVideoFilterVideoWatermarks },
     };
   }
@@ -594,6 +635,9 @@ export class TargetVideoFilterVideo extends $dara.Model {
     }
     if(this.desensitization && typeof (this.desensitization as any).validate === 'function') {
       (this.desensitization as any).validate();
+    }
+    if(this.superResolution && typeof (this.superResolution as any).validate === 'function') {
+      (this.superResolution as any).validate();
     }
     if(Array.isArray(this.watermarks)) {
       $dara.Model.validateArray(this.watermarks);
@@ -609,10 +653,10 @@ export class TargetVideoFilterVideo extends $dara.Model {
 export class TargetVideoTranscodeVideo extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable adaptive long/short side mode. Valid values:
+   * Specifies whether to enable adaptive long and short sides. Valid values:
    * 
-   * - true: Enabled. The format of the **Resolution** parameter is `long side × short side`.
-   * - false (default): Disabled. The format of the **Resolution** parameter is `width × height`.
+   * - true: Enables adaptive long and short sides. In this case, the format of the **Resolution** parameter is `long side × short side`.
+   * - false: Disables adaptive long and short sides. In this case, the format of the **Resolution** parameter is `width × height`. This is the default value.
    * 
    * @example
    * true
@@ -628,9 +672,9 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
   BFrames?: number;
   /**
    * @remarks
-   * The video stream bitrate, in bits per second (bit/s).
+   * The bitrate of the video stream, in bit/s.
    * 
-   * > This parameter is mutually exclusive with **CRF**. If both this parameter and **CRF** are empty, encoding is performed with a **CRF** value of 23.
+   * > This parameter is mutually exclusive with **CRF**. If both this parameter and **CRF** are empty, the video is encoded with **CRF** set to 23.
    * 
    * @example
    * 128000
@@ -641,12 +685,12 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
    * The video bitrate option. Valid values:
    * 
    * - fixed: Always uses the specified target video bitrate.
-   * - adaptive: Uses the source video bitrate when it is lower than the specified target video bitrate.
-   * - fall: Returns a failure when the source video bitrate is lower than the specified target video bitrate.
+   * - adaptive: Uses the source video bitrate if it is less than the specified target video bitrate.
+   * - fall: Returns a failure if the source video bitrate is less than the specified target video bitrate.
    * 
    * Default value:
-   * - For the CreateMediaConvert API, the default value is fixed.
-   * - For the GenerateVideoPlaylist API, the default value is adaptive.
+   * - When the API is CreateMediaConvert, the default value is fixed.
+   * - When the API is GenerateVideoPlaylist, the default value is adaptive.
    * 
    * > This parameter must be set together with the **Bitrate** parameter.
    * 
@@ -656,9 +700,9 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
   bitrateOption?: string;
   /**
    * @remarks
-   * The decoding buffer size for variable bitrate, in bits per second (bps).
+   * The decode buffer size for variable bitrate, in bps.
    * 
-   * > This parameter takes effect only when used together with the **CRF** parameter.
+   * > This parameter is valid only when used together with the **CRF** parameter.
    * 
    * @example
    * 4000000
@@ -666,7 +710,7 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
   bufferSize?: number;
   /**
    * @remarks
-   * Specifies the constant quality mode. This parameter is mutually exclusive with the **Bitrate** parameter. The value range is [0,51]. A larger value results in lower video quality. The recommended value range is [18,38].
+   * Specifies the constant quality mode. This parameter is mutually exclusive with the **Bitrate** parameter. Valid values: [0, 51]. A larger value indicates lower image quality. Recommended values: [18, 38].
    * 
    * @example
    * 18
@@ -674,11 +718,11 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
   CRF?: number;
   /**
    * @remarks
-   * The video encoding format. Valid values:
+   * The video codec. Valid values:
    * 
-   * - For the CreateMediaConvert API: copy (default), h264, h265, vp9.
-   * <warning>When this parameter is set to copy, the video streams to be processed are directly copied to the output file, and other parameters under **TranscodeVideo** do not take effect. copy cannot be used for video concatenation and is typically used for container format conversion scenarios.</warning>
-   * - For the GenerateVideoPlaylist API: h264 (default), h265.
+   * - When the API is CreateMediaConvert: copy (default), h264, h265, and vp9.
+   * <warning>When this parameter is set to copy, the video stream to be processed is directly copied to the output file, and the other parameters under **TranscodeVideo** become invalid. The copy value cannot be used for video concatenation and is typically used in remuxing scenarios.
+   * - When the API is GenerateVideoPlaylist: h264 (default) and h265.
    * 
    * @example
    * h264
@@ -686,7 +730,7 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
   codec?: string;
   /**
    * @remarks
-   * The video frame rate. The default value is the same as the source video.
+   * The video frame rate. By default, this parameter is consistent with the source video.
    * 
    * @example
    * 25
@@ -697,12 +741,12 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
    * The frame rate option. Valid values:
    * 
    * - fixed: Always uses the specified target video frame rate.
-   * - adaptive: Uses the source video frame rate when it is lower than the specified target video frame rate.
-   * - fall: Returns a failure when the source video frame rate is lower than the specified target video frame rate.
+   * - adaptive: Uses the source video frame rate if it is less than the specified target video frame rate.
+   * - fall: Returns a failure if the source video frame rate is less than the specified target video frame rate.
    * 
    * Default value:
-   * - For the CreateMediaConvert API, the default value is fixed.
-   * - For the GenerateVideoPlaylist API, the default value is adaptive.
+   * - When the API is CreateMediaConvert, the default value is fixed.
+   * - When the API is GenerateVideoPlaylist, the default value is adaptive.
    * 
    * > This parameter must be set together with the **FrameRate** parameter.
    * 
@@ -714,7 +758,7 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
    * @remarks
    * The number of frames between keyframes. Default value: 150.
    * 
-   * > This parameter is not supported for the GenerateVideoPlaylist API.
+   * > This parameter is not supported when the API is GenerateVideoPlaylist.
    * 
    * @example
    * 60
@@ -722,9 +766,9 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
   GOPSize?: number;
   /**
    * @remarks
-   * The maximum bitrate limit for variable bitrate. When using this parameter, the BufferSize parameter must be specified.
+   * The maximum bitrate limit for variable bitrate. When this parameter is used, the BufferSize parameter must be specified.
    * 
-   * > This parameter takes effect only when used together with the **CRF** parameter.
+   * > This parameter is valid only when used together with the **CRF** parameter.
    * 
    * @example
    * 128000
@@ -732,7 +776,7 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
   maxBitrate?: number;
   /**
    * @remarks
-   * The pixel format. The default value is the same as the source video. Valid values:
+   * The pixel format. By default, this parameter is consistent with the source video. Valid values:
    * 
    * - yuv420p
    * - yuv422p
@@ -742,7 +786,7 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
    * - yuv444p10le
    * - yuva420p
    * 
-   * > yuva420p is available only for the CreateMediaConvert API, and the **Codec** parameter must be set to vp9.
+   * > yuva420p is available only when the API is CreateMediaConvert and the **Codec** parameter is set to vp9.
    * 
    * @example
    * yuv420p
@@ -758,12 +802,12 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
   refs?: number;
   /**
    * @remarks
-   * The resolution of the output video in the format of `widthxheight`. The default value is the same as the playback resolution of the source video. You can specify both width and height, or specify only width or height. You can also use the **AdaptiveResolutionDirection** parameter to specify both long and short sides, or only the long side or short side. The value range for a single side is (0,4096].
+   * The resolution of the output video. Format: `width x height`. By default, this parameter is consistent with the playback resolution of the source video. You can configure both width and height, or configure only width or height. You can also configure both long and short sides, or configure only the long side or short side together with the **AdaptiveResolutionDirection** parameter. The valid value for a single side is (0, 4096].
    * 
-   * - Example 1: If **AdaptiveResolutionDirection** is false, `1280x720` sets the width to 1280 and height to 720. `1280x` sets the width to 1280 and keeps the height the same as the source video. `x720` sets the height to 720 and keeps the width the same as the source video.
-   * - Example 2: If **AdaptiveResolutionDirection** is true, `1280x720` sets the long side to 1280 and short side to 720. `1280x` sets the long side to 1280 and keeps the short side the same as the source video. `x720` sets the short side to 720 and keeps the long side the same as the source video.
+   * - Example 1: If **AdaptiveResolutionDirection** is false, `1280x720` sets the width to 1280 and the height to 720; `1280x` sets the width to 1280 and keeps the height the same as the source video; `x720` sets the height to 720 and keeps the width the same as the source video.
+   * - Example 2: If **AdaptiveResolutionDirection** is true, `1280x720` sets the long side to 1280 and the short side to 720; `1280x` sets the long side to 1280 and keeps the short side the same as the source video; `x720` sets the short side to 720 and keeps the long side the same as the source video.
    * 
-   * > If the source video contains rotation information, the width/height and long/short side determination is based on the post-rotation state, which is the playback resolution.
+   * > If the source video contains rotation information, the width, height, long side, and short side are determined based on the rotated state, which is the playback resolution.
    * 
    * @example
    * 640x480
@@ -774,12 +818,12 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
    * The resolution option. Valid values:
    * 
    * - fixed: Always uses the specified target video resolution.
-   * - adaptive: Uses the source video resolution when the source video resolution area is smaller than the specified target video resolution area.
-   * - fall: Returns a failure when the source video resolution area is smaller than the specified target video resolution area.
+   * - adaptive: Uses the source video resolution if its area is less than the area of the specified target video resolution.
+   * - fall: Returns a failure if the area of the source video resolution is less than the area of the specified target video resolution.
    * 
    * Default value:
-   * - For the CreateMediaConvert API, the default value is fixed.
-   * - For the GenerateVideoPlaylist API, the default value is adaptive.
+   * - When the API is CreateMediaConvert, the default value is fixed.
+   * - When the API is GenerateVideoPlaylist, the default value is adaptive.
    * 
    * > This parameter must be set together with the **Resolution** parameter.
    * 
@@ -789,9 +833,9 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
   resolutionOption?: string;
   /**
    * @remarks
-   * The clockwise rotation degree of the video. Valid values:
+   * The clockwise rotation angle of the video. Valid values:
    * 
-   * - 0 (default)
+   * - 0: Default value.
    * - 90
    * - 180
    * - 270
@@ -804,10 +848,10 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
    * @remarks
    * The scaling mode. Valid values:
    * 
-   * - stretch (default): Fixed width/height or long/short sides. Forces scaling and stretches to fill blank areas.
-   * - crop: Proportional scaling. Scales to the minimum resolution that extends beyond the specified width/height or long/short side rectangle, then center-crops the excess.
-   * - fill: Proportional scaling. Scales to the maximum resolution within the specified width/height or long/short side rectangle, then fills blank areas with black using center alignment.
-   * - fit: Proportional scaling. Scales to the maximum resolution within the specified width/height or long/short side rectangle.
+   * - stretch: Fixes the width and height or the long and short sides, forces scaling, and stretches the video to fill the blank areas. This is the default value.
+   * - crop: Scales the video proportionally to the minimum resolution that extends beyond the rectangular frame of the specified width and height or long and short sides, and then crops the excess part from the center.
+   * - fill: Scales the video proportionally to the maximum resolution within the rectangular frame of the specified width and height or long and short sides, and then fills the blank areas with black from the center.
+   * - fit: Scales the video proportionally to the maximum resolution within the rectangular frame of the specified width and height or long and short sides.
    * 
    * > This parameter must be set together with the **Resolution** parameter.
    * 
@@ -817,14 +861,15 @@ export class TargetVideoTranscodeVideo extends $dara.Model {
   scaleType?: string;
   /**
    * @remarks
-   * Enables the lightweight HD mode. Valid values:
+   * Specifies whether to enable the lightweight high-definition mode. Valid values:
    * 
-   * 0: Default value. Disabled.
+   * 0: Disables the lightweight high-definition mode. This is the default value.
    * 
-   * 1: Uses the lightweight HD mode for transcoding.
-   * > For optimal results, use the officially recommended Bitrate or CRF parameters for video transcoding encoding with lightweight HD.
+   * 1: Enables the lightweight high-definition mode for transcoding.
+   * > For the best results, use the officially recommended Bitrate or CRF parameter for video transcoding in lightweight high-definition mode.
    * >
-   * >Notice: Lightweight HD supports only h.264/h.265 formats, only yuv420p, 8-bit depth, and does not support multi-target video transcoding output or video concatenation. For more information, see [Lightweight HD product introduction](https://help.aliyun.com/document_detail/2984556.html).
+   * >Notice: The lightweight high-definition mode supports only the H.264 and H.265 formats, yuv420p, and 8-bit depth. It does not support multi-target video transcoding output or video concatenation. For more information, refer to [Lightweight high-definition mode product introduction](https://help.aliyun.com/document_detail/2984556.html).
+   * </notice>
    * 
    * @example
    * 0
@@ -890,8 +935,8 @@ export class TargetVideo extends $dara.Model {
    * @remarks
    * Specifies whether to disable video stream generation. Valid values:
    * 
-   * - true: Disabled. The output file does not contain a video stream.
-   * - false (default): Not disabled.
+   * - true: Disables video stream generation. The output file will not contain a video stream.
+   * - false: Does not disable video stream generation. This is the default value.
    * 
    * @example
    * false
@@ -899,25 +944,25 @@ export class TargetVideo extends $dara.Model {
   disableVideo?: boolean;
   /**
    * @remarks
-   * The video processing parameters. This parameter does not take effect when the **TranscodeVideo** parameter is empty or when **TranscodeVideo.Codec** is set to copy.
+   * The video processing parameters. This parameter is invalid when the **TranscodeVideo** parameter is empty or **TranscodeVideo.Codec** is set to copy.
    * 
-   * > This parameter is not supported for the GenerateVideoPlaylist API.
+   * > This parameter is not supported when the API is GenerateVideoPlaylist.
    */
   filterVideo?: TargetVideoFilterVideo;
   /**
    * @remarks
-   * The list of video stream index numbers to process from the source file. An empty value (default) indicates that the video stream with the smallest index number (the first video stream) is processed. An index number greater than 100 indicates that all video streams are processed.
+   * The list of index numbers of the video streams in the source file to be processed. An empty value (default) indicates that the video stream with the smallest index number (the first video stream) is processed. An index number greater than 100 indicates that all video streams are processed.
    * 
-   * - Example: `[0,1]` processes video streams with index numbers 0 and 1. `[1]` processes the video stream with index number 1. `[101]` processes all video streams.
+   * - Example: `[0,1]` processes the video streams with index numbers 0 and 1; `[1]` processes the video stream with index number 1; `[101]` processes all video streams.
    * 
-   * > Only video streams with existing index numbers are processed. If a video stream corresponding to an index number does not exist, that index number is ignored.
+   * > Only video streams with existing index numbers are processed. If a video stream corresponding to an index number does not exist, the index number is ignored.
    */
   stream?: number[];
   /**
    * @remarks
-   * The video transcoding parameters. An empty value indicates that video processing is disabled and the output file does not contain a video stream.
+   * The video transcoding parameters. An empty value indicates that video processing is disabled, and the output file will not contain a video stream.
    * 
-   * > Setting this parameter to an empty value to disable video processing is not recommended.
+   * > Do not disable video processing by setting this parameter to an empty value.
    */
   transcodeVideo?: TargetVideoTranscodeVideo;
   static names(): { [key: string]: string } {

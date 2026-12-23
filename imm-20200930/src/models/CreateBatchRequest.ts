@@ -8,12 +8,12 @@ import { FastFailPolicy } from "./FastFailPolicy";
 export class CreateBatchRequestActions extends $dara.Model {
   /**
    * @remarks
-   * The fast-fail policy configuration.
+   * The configuration of the fast-fail execution policy.
    */
   fastFailPolicy?: FastFailPolicy;
   /**
    * @remarks
-   * The template name.
+   * The name of the template.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class CreateBatchRequestActions extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * A list of template parameters.
+   * The list of template parameters.
    */
   parameters?: string[];
   static names(): { [key: string]: string } {
@@ -60,7 +60,7 @@ export class CreateBatchRequestActions extends $dara.Model {
 export class CreateBatchRequestNotification extends $dara.Model {
   /**
    * @remarks
-   * The parameters for MNS notifications.
+   * The MNS notification parameter object.
    */
   MNS?: MNS;
   static names(): { [key: string]: string } {
@@ -90,29 +90,29 @@ export class CreateBatchRequestNotification extends $dara.Model {
 export class CreateBatchRequest extends $dara.Model {
   /**
    * @remarks
-   * A list of processing templates.
+   * The list of processing templates.
    * 
    * This parameter is required.
    */
   actions?: CreateBatchRequestActions[];
   /**
    * @remarks
-   * The input data source configuration.
+   * The input datasource config.
    * 
    * This parameter is required.
    */
   input?: Input;
   /**
    * @remarks
-   * The notification recipient. Multiple middleware services are supported. For details about the message format, see Asynchronous notification message. Select one of the following methods to receive messages:
+   * The notification recipient. Multiple message middleware services are supported. For details about the asynchronous notification message format, select one of the following methods to accept messages. The usage methods are as follows:
    * 
-   * Activate and access EventBridge in the same region as Intelligent Media Management (IMM) to promptly receive task notifications. For more information, see IMM events.
-   * Activate MNS in the same region as IMM and configure a subscription.
+   * Activate and integrate the EventBridge event bus service in the same region as Intelligent Media Management (IMM) to obtain node information notifications promptly. For more information, see IMM events.
+   * Activate Message Service (MNS) in the same region as IMM and configure a subscribe relationship.
    */
   notification?: CreateBatchRequestNotification;
   /**
    * @remarks
-   * The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+   * The name of the project. For information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 
@@ -122,9 +122,9 @@ export class CreateBatchRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The service role that grants IMM the permissions to access other cloud resources, such as OSS. The default value is AliyunIMMBatchTriggerRole.
+   * The service role that grants IMM the permissions to access other cloud resources, such as OSS. Default value: AliyunIMMBatchTriggerRole.
    * 
-   * To use a custom service role, create a service role and grant permissions to the role in the RAM console. For more information, see [Create a service role](https://help.aliyun.com/document_detail/116800.html) and [Grant permissions to a RAM role](https://help.aliyun.com/document_detail/116147.html).
+   * To use a custom service role, you can create a standard service role in the Resource Access Management (RAM) console and grant permissions to the role. For more information, see [Create a standard service role](https://help.aliyun.com/document_detail/116800.html) and [Grant permissions to the role](https://help.aliyun.com/document_detail/116147.html).
    * 
    * This parameter is required.
    * 
@@ -134,7 +134,7 @@ export class CreateBatchRequest extends $dara.Model {
   serviceRole?: string;
   /**
    * @remarks
-   * Custom tags used to search and filter asynchronous tasks.
+   * The custom tags used to search and filter asynchronous tasks.
    * 
    * @example
    * {"key": "val"}

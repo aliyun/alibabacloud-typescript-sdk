@@ -21,9 +21,10 @@ export class CreateHighlightTaskShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The highlight recognition mode. Valid values:
+   * 
    * - Scene: scene and frame recognition
-   * - Average: average clip recognition
-   * Default value: Average.
+   * 
+   * - Average: average clip recognition. This is the default value.
    * 
    * @example
    * Average
@@ -31,7 +32,7 @@ export class CreateHighlightTaskShrinkRequest extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
+   * The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
    */
   notificationShrink?: string;
   /**
@@ -53,7 +54,7 @@ export class CreateHighlightTaskShrinkRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The list of media resources to be processed. You can specify up to 10 videos.
+   * The list of media resources to be processed. A maximum of 10 videos are supported.
    * 
    * This parameter is required.
    */
@@ -69,8 +70,11 @@ export class CreateHighlightTaskShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The processing type. Valid values:
+   * 
    * - Retrieval: highlight extraction
+   * 
    * - Concat: video composition
+   * 
    * - Compose: one-click video creation
    * 
    * This parameter is required.

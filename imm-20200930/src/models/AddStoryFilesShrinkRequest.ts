@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddStoryFilesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the dataset.
+   * The dataset name.
    * 
    * This parameter is required.
    * 
@@ -15,14 +15,14 @@ export class AddStoryFilesShrinkRequest extends $dara.Model {
   datasetName?: string;
   /**
    * @remarks
-   * The objects that you want to add.
+   * The list of files to add.
    * 
    * This parameter is required.
    */
   filesShrink?: string;
   /**
    * @remarks
-   * The ID of the story.
+   * The story ID.
    * 
    * This parameter is required.
    * 
@@ -32,7 +32,7 @@ export class AddStoryFilesShrinkRequest extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The name of the project.
+   * The project name.
    * 
    * This parameter is required.
    * 

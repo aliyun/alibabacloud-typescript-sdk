@@ -6,7 +6,7 @@ import { Story } from "./Story";
 export class QueryStoriesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token. An empty value indicates that all data has been read.
+   * The pagination token returned for the current call. An empty value indicates that all data has been read.
    * 
    * @example
    * MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3Qx****

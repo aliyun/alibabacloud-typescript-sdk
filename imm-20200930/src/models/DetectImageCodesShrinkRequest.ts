@@ -17,7 +17,7 @@ export class DetectImageCodesShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * test-project
+   * immtest
    */
   projectName?: string;
   /**
@@ -29,7 +29,7 @@ export class DetectImageCodesShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * oss://test-bucket/test-object.jpg
+   * oss://bucketname/objectname
    */
   sourceURI?: string;
   static names(): { [key: string]: string } {

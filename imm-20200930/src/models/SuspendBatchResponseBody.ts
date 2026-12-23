@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SuspendBatchResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * EC564A9A-BA5C-4499-A087-D9B9E76E*****

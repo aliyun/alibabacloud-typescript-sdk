@@ -4,26 +4,8 @@ import { DocumentChapterSummarizeOption } from "./DocumentChapterSummarizeOption
 
 
 export class DocumentReadSummaryOption extends $dara.Model {
-  /**
-   * @remarks
-   * Specifies whether to extract the chapter-level summary of the article.
-   * 
-   * @example
-   * true
-   */
   chapterSummarize?: boolean;
-  /**
-   * @remarks
-   * The chapter-level summary options for the article.
-   */
   chapterSummarizeOption?: DocumentChapterSummarizeOption;
-  /**
-   * @remarks
-   * Specifies whether to extract the article summary.
-   * 
-   * @example
-   * true
-   */
   summarize?: boolean;
   static names(): { [key: string]: string } {
     return {

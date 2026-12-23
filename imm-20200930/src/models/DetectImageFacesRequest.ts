@@ -18,7 +18,7 @@ export class DetectImageFacesRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * test-project
+   * immtest
    */
   projectName?: string;
   /**

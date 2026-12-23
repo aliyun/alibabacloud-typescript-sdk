@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchGetFigureClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the dataset.
+   * The dataset name.
    * 
    * This parameter is required.
    * 
@@ -22,7 +22,7 @@ export class BatchGetFigureClusterRequest extends $dara.Model {
   objectIds?: string[];
   /**
    * @remarks
-   * The name of the project.
+   * The project name.
    * 
    * This parameter is required.
    * 

@@ -6,9 +6,6 @@ export class FigureClusterForReqCoverFigures extends $dara.Model {
   /**
    * @remarks
    * The figure ID.
-   * 
-   * @example
-   * 2cb3c51e-b406-4b0c-af1b-897d88e1****
    */
   figureId?: string;
   static names(): { [key: string]: string } {
@@ -71,41 +68,26 @@ export class FigureClusterForReq extends $dara.Model {
   /**
    * @remarks
    * The custom ID.
-   * 
-   * @example
-   * abc
    */
   customId?: string;
   /**
    * @remarks
    * A key-value map of custom labels that can be used to search for the figure cluster.
-   * 
-   * @example
-   * {"Bucket": "examplebucket"}
    */
   customLabels?: { [key: string]: any };
   /**
    * @remarks
-   * The metadata lock version. This parameter enables optimistic locking to prevent conflicting updates during high concurrency. To ensure data consistency, pass the current MetaLockVersion value when updating a figure cluster. You can retrieve this value from a Get or List operation. The service proceeds with the update only if the provided version matches the system\\"s current version. The initial value is 0 and is incremented by 1 after each successful update.
-   * 
-   * @example
-   * 1
+   * The metadata lock version. This parameter enables optimistic locking to prevent conflicting updates during high concurrency. To ensure data consistency, pass the current MetaLockVersion value when updating a figure cluster. You can retrieve this value from a Get or List operation. The service proceeds with the update only if the provided version matches the system\"s current version. The initial value is 0 and is incremented by 1 after each successful update.
    */
   metaLockVersion?: number;
   /**
    * @remarks
    * The cluster name.
-   * 
-   * @example
-   * abc
    */
   name?: string;
   /**
    * @remarks
    * The object ID of the cluster.
-   * 
-   * @example
-   * Cluster-99b1c333-86dc-45da-8c6****
    */
   objectId?: string;
   static names(): { [key: string]: string } {

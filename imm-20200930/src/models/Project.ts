@@ -106,9 +106,6 @@ export class Project extends $dara.Model {
   /**
    * @remarks
    * The description of the project.
-   * 
-   * @example
-   * test project
    */
   description?: string;
   /**

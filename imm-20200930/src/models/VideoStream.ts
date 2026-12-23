@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class VideoStream extends $dara.Model {
   /**
    * @remarks
-   * The average frame rate of the video stream.
+   * AverageFrameRate
    * 
    * @example
    * 25/1
@@ -13,7 +13,7 @@ export class VideoStream extends $dara.Model {
   averageFrameRate?: string;
   /**
    * @remarks
-   * The bit depth.
+   * BitDepth
    * 
    * @example
    * 8
@@ -21,7 +21,7 @@ export class VideoStream extends $dara.Model {
   bitDepth?: number;
   /**
    * @remarks
-   * The bitrate. Unit: bit/s.
+   * Bitrate
    * 
    * @example
    * 5407765
@@ -29,7 +29,7 @@ export class VideoStream extends $dara.Model {
   bitrate?: number;
   /**
    * @remarks
-   * The full name of the codec.
+   * CodecLongName
    * 
    * @example
    * H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
@@ -37,7 +37,7 @@ export class VideoStream extends $dara.Model {
   codecLongName?: string;
   /**
    * @remarks
-   * The abbreviated name of the codec.
+   * CodecName
    * 
    * @example
    * h264
@@ -45,7 +45,7 @@ export class VideoStream extends $dara.Model {
   codecName?: string;
   /**
    * @remarks
-   * The tag of the codec.
+   * CodecTag
    * 
    * @example
    * 0x31637661
@@ -53,7 +53,7 @@ export class VideoStream extends $dara.Model {
   codecTag?: string;
   /**
    * @remarks
-   * The description of the codec tag.
+   * CodecTagString
    * 
    * @example
    * avc1
@@ -61,7 +61,7 @@ export class VideoStream extends $dara.Model {
   codecTagString?: string;
   /**
    * @remarks
-   * The time base of the codec.
+   * CodecTimeBase
    * 
    * @example
    * 1373627/83160000
@@ -69,7 +69,7 @@ export class VideoStream extends $dara.Model {
   codecTimeBase?: string;
   /**
    * @remarks
-   * The primary colors.
+   * ColorPrimaries
    * 
    * @example
    * bt709
@@ -77,7 +77,7 @@ export class VideoStream extends $dara.Model {
   colorPrimaries?: string;
   /**
    * @remarks
-   * The color range.
+   * ColorRange
    * 
    * @example
    * tv
@@ -85,7 +85,7 @@ export class VideoStream extends $dara.Model {
   colorRange?: string;
   /**
    * @remarks
-   * The color space.
+   * ColorSpace
    * 
    * @example
    * bt709
@@ -93,7 +93,7 @@ export class VideoStream extends $dara.Model {
   colorSpace?: string;
   /**
    * @remarks
-   * The color transfer function.
+   * ColorTransfer
    * 
    * @example
    * bt709
@@ -101,7 +101,7 @@ export class VideoStream extends $dara.Model {
   colorTransfer?: string;
   /**
    * @remarks
-   * The display aspect ratio of the video stream.
+   * DisplayAspectRatio
    * 
    * @example
    * 16:9
@@ -109,7 +109,7 @@ export class VideoStream extends $dara.Model {
   displayAspectRatio?: string;
   /**
    * @remarks
-   * The duration of the video stream. Unit: seconds.
+   * Duration
    * 
    * @example
    * 22.88
@@ -117,7 +117,7 @@ export class VideoStream extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The number of frames.
+   * FrameCount
    * 
    * @example
    * 572
@@ -125,7 +125,7 @@ export class VideoStream extends $dara.Model {
   frameCount?: number;
   /**
    * @remarks
-   * The frame rate of the video stream.
+   * FrameRate
    * 
    * @example
    * 25/1
@@ -133,7 +133,7 @@ export class VideoStream extends $dara.Model {
   frameRate?: string;
   /**
    * @remarks
-   * Specifies whether the video stream contains B frames.
+   * HasBFrames
    * 
    * @example
    * 2
@@ -141,7 +141,7 @@ export class VideoStream extends $dara.Model {
   hasBFrames?: number;
   /**
    * @remarks
-   * The image height of the video stream. Unit: pixels.
+   * Height
    * 
    * @example
    * 720
@@ -149,7 +149,7 @@ export class VideoStream extends $dara.Model {
   height?: number;
   /**
    * @remarks
-   * The index number of the video stream.
+   * Index
    * 
    * @example
    * 0
@@ -157,7 +157,7 @@ export class VideoStream extends $dara.Model {
   index?: number;
   /**
    * @remarks
-   * The language used in the video stream. The language is indicated by using a BCP 47 language tag.
+   * Language
    * 
    * @example
    * en
@@ -165,7 +165,7 @@ export class VideoStream extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * The level.
+   * Level
    * 
    * @example
    * 40
@@ -173,7 +173,7 @@ export class VideoStream extends $dara.Model {
   level?: number;
   /**
    * @remarks
-   * The pixel format of the video stream.
+   * PixelFormat
    * 
    * @example
    * yuv420p
@@ -181,7 +181,7 @@ export class VideoStream extends $dara.Model {
   pixelFormat?: string;
   /**
    * @remarks
-   * The profile.
+   * Profile
    * 
    * @example
    * High
@@ -189,7 +189,7 @@ export class VideoStream extends $dara.Model {
   profile?: string;
   /**
    * @remarks
-   * The image rotation angle of the video stream.
+   * Rotate
    * 
    * @example
    * 90
@@ -197,7 +197,7 @@ export class VideoStream extends $dara.Model {
   rotate?: string;
   /**
    * @remarks
-   * The sampling aspect ratio of the video stream.
+   * SampleAspectRatio
    * 
    * @example
    * 1:1
@@ -205,7 +205,7 @@ export class VideoStream extends $dara.Model {
   sampleAspectRatio?: string;
   /**
    * @remarks
-   * The start time of the video stream. Unit: seconds.
+   * StartTime
    * 
    * @example
    * 0.000000
@@ -213,7 +213,7 @@ export class VideoStream extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The time base.
+   * TimeBase
    * 
    * @example
    * 1/12800
@@ -221,7 +221,7 @@ export class VideoStream extends $dara.Model {
   timeBase?: string;
   /**
    * @remarks
-   * The image width of the video stream. Unit: pixels.
+   * Width
    * 
    * @example
    * 1280

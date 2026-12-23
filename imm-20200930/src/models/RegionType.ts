@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class RegionType extends $dara.Model {
   /**
    * @remarks
-   * The name of the region.
+   * The region name.
    * 
    * @example
-   * 华北2（北京）
+   * China North 2 (Beijing)
    */
   localName?: string;
   /**
    * @remarks
-   * The ID of the region.
+   * The region ID.
    * 
    * @example
    * cn-beijing

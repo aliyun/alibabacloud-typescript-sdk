@@ -7,15 +7,11 @@ import { Resource } from "./Resource";
 export class Runtime extends $dara.Model {
   /**
    * @remarks
-   * The hyperparameter information for the model training runtime.
-   * 
    * This parameter is required.
    */
   hyperparameters?: Hyperparameters;
   /**
    * @remarks
-   * The execution resource configuration information.
-   * 
    * This parameter is required.
    */
   resource?: Resource;

@@ -57,12 +57,12 @@ export class GetImageModerationResultResponseBodyModerationResultFramesBlockFram
 export class GetImageModerationResultResponseBodyModerationResultFrames extends $dara.Model {
   /**
    * @remarks
-   * The frames that violate content policies.
+   * The frames that contain violations.
    */
   blockFrames?: GetImageModerationResultResponseBodyModerationResultFramesBlockFrames[];
   /**
    * @remarks
-   * The total number of frames that were moderated.
+   * The total number of detected frames.
    * 
    * @example
    * 30
@@ -102,18 +102,18 @@ export class GetImageModerationResultResponseBodyModerationResult extends $dara.
   categories?: string[];
   /**
    * @remarks
-   * The frame information for video or animated image moderation.
+   * The information about the frames detected in videos and animated images.
    */
   frames?: GetImageModerationResultResponseBodyModerationResultFrames;
   /**
    * @remarks
    * The recommended action. Valid values:
    * 
-   * - pass: The image is normal. No further action is required.
+   * - pass: The image is normal and no further action is required.
    * 
-   * - review: The moderation result is uncertain. Manual review is required.
+   * - review: The moderation result is uncertain and manual review is required.
    * 
-   * - block: The image violates content policies. Further action is recommended, such as deleting or restricting the image.
+   * - block: The image contains violations and further actions such as deletion or restriction are recommended.
    * 
    * @example
    * block
@@ -121,7 +121,7 @@ export class GetImageModerationResultResponseBodyModerationResult extends $dara.
   suggestion?: string;
   /**
    * @remarks
-   * The storage location of the OSS file. The address follows the format oss://${bucketname}/${objectname}, where bucketname is the name of an OSS bucket in the same region as the current project, and objectname is the file path.
+   * The storage location of the OSS file. The address format of the storage location is oss://${bucketname}/${objectname}, where bucketname is the name of the OSS bucket that resides in the same region as the current project, and objectname is the file path.
    * 
    * @example
    * oss://test-bucket/test-object
@@ -171,7 +171,7 @@ export class GetImageModerationResultResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The end time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+   * The end time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
    * 
    * @example
    * 2023-04-03T09:44:32Z
@@ -179,7 +179,7 @@ export class GetImageModerationResultResponseBody extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The event ID.
+   * The ID of the event.
    * 
    * @example
    * 1B6-1XBMX3BixLMILvXVGtlkr******
@@ -195,12 +195,12 @@ export class GetImageModerationResultResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The content moderation result.
+   * The moderation result.
    */
   moderationResult?: GetImageModerationResultResponseBodyModerationResult;
   /**
    * @remarks
-   * The project name.
+   * The name of the project.
    * 
    * @example
    * test-project
@@ -208,7 +208,7 @@ export class GetImageModerationResultResponseBody extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * E6A120B1-BEB3-0F63-A7C2-0783B6******
@@ -216,7 +216,7 @@ export class GetImageModerationResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The start time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+   * The start time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
    * 
    * @example
    * 2023-04-03T09:44:31.029Z
@@ -227,8 +227,8 @@ export class GetImageModerationResultResponseBody extends $dara.Model {
    * The running status of the task. Valid values:
    * 
    * - Running: The task is running.
-   * - Succeeded: The task is completed successfully.
-   * - Failed: The task failed.
+   * - Succeeded: The task is completed and successful.
+   * - Failed: The task is completed and failed.
    * 
    * @example
    * Succeeded
@@ -236,7 +236,7 @@ export class GetImageModerationResultResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * ImageModeration-ff207203-3f93-4645-a041-7b8f0f******
@@ -244,7 +244,7 @@ export class GetImageModerationResultResponseBody extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The task type.
+   * The type of the task.
    * 
    * @example
    * ImageModeration

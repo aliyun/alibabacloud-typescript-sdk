@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code of the task.
+   * The task error code.
    * 
    * @example
    * ResourceNotFound
@@ -13,7 +13,7 @@ export class GetTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The time when the task ended. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+   * The end time of the task. The time follows the ISO 8601 standard in UTC and is accurate to milliseconds.
    * 
    * @example
    * 2021-12-24T03:01:49.480109219Z
@@ -29,7 +29,7 @@ export class GetTaskResponseBody extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The error message of the task.
+   * The task error message.
    * 
    * @example
    * The specified resource project is not found.
@@ -37,10 +37,10 @@ export class GetTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The task progress. Valid values: 0 to 100. Unit: percent (%).
+   * The task progress. Valid values: 0 to 100. Unit: percentage (%).
    * 
-   * > -  The GetTask operation does not support this parameter.
-   * > -  This parameter is meaningful only when the task status `State` is `Running`.
+   * > - The GetTask API operation does not currently support this parameter.
+   * > - This parameter is meaningful only when the task status State is Running.
    * 
    * @example
    * 100
@@ -64,7 +64,7 @@ export class GetTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The time when the task started. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+   * The start time of the task. The time follows the ISO 8601 standard in UTC and is accurate to milliseconds.
    * 
    * @example
    * 2021-12-24T03:01:41.662060377Z
@@ -72,13 +72,13 @@ export class GetTaskResponseBody extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The running status of the task. Valid values:
+   * The task status. Valid values:
    * 
    * - Running: The task is running.
    * 
-   * - Succeeded: The task is completed.
+   * - Succeeded: The task is completed and succeeded.
    * 
-   * - Failed: The task failed.
+   * - Failed: The task is completed and failed.
    * 
    * @example
    * Running
@@ -86,7 +86,7 @@ export class GetTaskResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The task tags. These are the tags that the user passed in when creating the task.
+   * The task tags, which are the tags specified by the user when the task is created.
    * 
    * @example
    * {"test": "val1"}
@@ -115,7 +115,7 @@ export class GetTaskResponseBody extends $dara.Model {
   taskRequestDefinition?: string;
   /**
    * @remarks
-   * The type of the task. For valid values, see [Task type list](https://help.aliyun.com/document_detail/2743993.html).
+   * The task type. For valid values, see [Task types](https://help.aliyun.com/document_detail/2743993.html).
    * 
    * @example
    * FileCompression
@@ -123,7 +123,7 @@ export class GetTaskResponseBody extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The custom information specified by the user.
+   * The user-defined information.
    * 
    * @example
    * {"ID": "user1","Name": "test-user1","Avatar": "http://example.com?id=user1"}

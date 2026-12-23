@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetImageModerationResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The project name.
+   * The name of the project.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetImageModerationResultRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class GetImageModerationResultRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The task type.
+   * The type of the task.
    * 
    * This parameter is required.
    * 

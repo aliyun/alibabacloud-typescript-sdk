@@ -6,7 +6,7 @@ import { TaskInfo } from "./TaskInfo";
 export class ListTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The length of the returned result list.
+   * The number of tasks returned in the current request.
    * 
    * @example
    * 1
@@ -14,9 +14,9 @@ export class ListTasksResponseBody extends $dara.Model {
   maxResults?: string;
   /**
    * @remarks
-   * The pagination token. The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. This parameter has a value only when not all results are returned.
+   * The pagination token. If the total number of tasks exceeds the value of MaxResults, you can use this token to retrieve the remaining tasks. This parameter is returned only when not all tasks that meet the conditions are returned.
    * 
-   * You can specify the value of the NextToken parameter in the next request to list remaining results.
+   * Pass this value as the NextToken parameter in the next request to retrieve the remaining tasks.
    * 
    * @example
    * MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpwZw==
@@ -40,7 +40,7 @@ export class ListTasksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The tasks.
+   * The list of tasks.
    */
   tasks?: TaskInfo[];
   static names(): { [key: string]: string } {

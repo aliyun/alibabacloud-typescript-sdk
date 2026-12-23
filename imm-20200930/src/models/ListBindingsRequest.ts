@@ -14,7 +14,7 @@ export class ListBindingsRequest extends $dara.Model {
   /**
    * @remarks
    * - The maximum number of bindings to return. Valid values: 0 to 200.
-   * - If this parameter is not specified or is set to 0, the default value is 100.
+   * - If you do not specify this parameter or set it to 0, the default value is 100.
    * 
    * @example
    * 20
@@ -30,7 +30,7 @@ export class ListBindingsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * - The pagination token that is used when the total number of bindings exceeds the value of MaxResults.
+   * - The token used to return the next page when the total number of bindings exceeds the value of MaxResults.
    * - The list of bindings is returned in lexicographical order starting from the NextToken value.
    * - Leave this parameter empty when you call this operation for the first time.
    * 
@@ -50,7 +50,7 @@ export class ListBindingsRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The URI of the source OSS bucket, which is used to filter the bindings associated with the bucket.
+   * The URI of the source OSS bucket.
    * 
    * @example
    * oss://example-bucket

@@ -7,12 +7,12 @@ export class SearchImageFigureClusterShrinkRequest extends $dara.Model {
    * @remarks
    * **If you have no special requirements, leave this parameter empty.**
    * 
-   * The authorization chain settings. For more information, see [Use authorization chains to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
+   * The chain authorization configuration. This parameter is optional. For more information, see [Use chain authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
    */
   credentialConfigShrink?: string;
   /**
    * @remarks
-   * The name of the dataset.[](~~478160~~)
+   * The name of the dataset. For more information about how to obtain the dataset name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
    * 
    * This parameter is required.
    * 
@@ -22,7 +22,7 @@ export class SearchImageFigureClusterShrinkRequest extends $dara.Model {
   datasetName?: string;
   /**
    * @remarks
-   * The name of the project.[](~~478153~~)
+   * The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 
@@ -32,9 +32,9 @@ export class SearchImageFigureClusterShrinkRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The OSS URI of the image.
+   * The OSS URL of the image.
    * 
-   * Specify the OSS URI in the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of the bucket in the same region as the current project and `${Object}` is the path of the object with the extension included.
+   * The OSS URL must be in the `oss://${Bucket}/${Object}` format. `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project. `${Object}` is the full path of the file, including the file name extension.
    * 
    * @example
    * oss://test-bucket/test-object

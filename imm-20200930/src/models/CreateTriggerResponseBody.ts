@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTriggerResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data ingestion ID.
+   * The data access ID.
    * 
    * @example
    * trigger-9f72636a-0f0c-4baf-ae78-38b27b******
@@ -13,7 +13,7 @@ export class CreateTriggerResponseBody extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * EC564A9A-BA5C-4499-A087-D9B9E76E*****

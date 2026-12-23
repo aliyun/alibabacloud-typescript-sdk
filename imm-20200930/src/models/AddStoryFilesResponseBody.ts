@@ -13,7 +13,7 @@ export class AddStoryFilesResponseBodyFiles extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned.
+   * The error message.
    * 
    * @example
    * The specified resource %s is not found.
@@ -21,9 +21,9 @@ export class AddStoryFilesResponseBodyFiles extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The URI of the object.
+   * The file address.
    * 
-   * The OSS URI follows the `oss://{bucketname}/{objectname}` format, where `bucketname` is the name of the bucket in the same region as the current project and `objectname` is the path of the object with the extension included.
+   * The address format is `oss://{bucketname}/{objectname}`, where `bucketname` is the name of the OSS bucket that resides in the same region as the current project, and `objectname` is the file path including the file name.
    * 
    * @example
    * oss://test-bucket/test-object
@@ -57,7 +57,7 @@ export class AddStoryFilesResponseBodyFiles extends $dara.Model {
 export class AddStoryFilesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The objects that were added.
+   * The list of added files.
    */
   files?: AddStoryFilesResponseBodyFiles[];
   /**

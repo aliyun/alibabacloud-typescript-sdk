@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AssumeRoleChainNode extends $dara.Model {
   /**
    * @remarks
-   * The UID of the account.
+   * The account UID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AssumeRoleChainNode extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * The role.
+   * The authorized role.
    * 
    * This parameter is required.
    * 
@@ -25,10 +25,10 @@ export class AssumeRoleChainNode extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * The type of the account. Valid values:
+   * The account type. Valid values:
    * 
-   * *   user: Alibaba Cloud account.
-   * *   service: Alibaba Cloud service.
+   * - user: Alibaba Cloud account
+   * - service: Alibaba Cloud service
    * 
    * This parameter is required.
    * 

@@ -26,7 +26,7 @@ export class CreateOfficeConversionTaskRequestSources extends $dara.Model {
    * @remarks
    * The OSS address of the source image.
    * 
-   * The OSS address must be in the oss\\://${Bucket}/${Object} format. ${Bucket} is the name of the OSS bucket that is in the same region as the current project. ${Object} is the full path of the file, including the file name extension.
+   * The OSS address must be in the oss\://${Bucket}/${Object} format. ${Bucket} is the name of the OSS bucket that is in the same region as the current project. ${Object} is the full path of the file, including the file name extension.
    * 
    * Supported image formats: jpg, jp2, png, tiff, webp, bmp, and svg.
    * 
@@ -69,7 +69,7 @@ export class CreateOfficeConversionTaskRequest extends $dara.Model {
    * @remarks
    * The end page for the document conversion. The default value is -1, which indicates that all pages from the start page to the last page are converted.
    * 
-   * > - If the source file is a spreadsheet, you must specify the worksheet number (\\`SheetIndex\\`).
+   * > - If the source file is a spreadsheet, you must specify the worksheet number (\`SheetIndex\`).
    * >
    * > - If the document has many pages, we recommend that you convert them in batches. Otherwise, the conversion may time out.
    * >
@@ -190,7 +190,7 @@ export class CreateOfficeConversionTaskRequest extends $dara.Model {
   notification?: Notification;
   /**
    * @remarks
-   * The page numbers to convert. This parameter has a higher priority than the \\`StartPage\\` and \\`EndPage\\` parameters. The format is as follows:
+   * The page numbers to convert. This parameter has a higher priority than the \`StartPage\` and \`EndPage\` parameters. The format is as follows:
    * 
    * - Separate multiple page numbers with commas (,), for example, 1,2.
    * 
@@ -312,7 +312,7 @@ export class CreateOfficeConversionTaskRequest extends $dara.Model {
    * @remarks
    * The storage address of the source data.
    * 
-   * The OSS address must be in the oss\\://${Bucket}/${Object} format. \\`${Bucket}\\` is the name of the OSS bucket that is in the same region as the current project. \\`${Object}\\` is the full path of the file, including the file name extension.
+   * The OSS address must be in the oss\://${Bucket}/${Object} format. \`${Bucket}\` is the name of the OSS bucket that is in the same region as the current project. \`${Object}\` is the full path of the file, including the file name extension.
    * 
    * @example
    * oss://test-bucket/test-object
@@ -372,7 +372,7 @@ export class CreateOfficeConversionTaskRequest extends $dara.Model {
    * 
    * The address must be in the `oss://{bucket}/{tags.custom}/{dirname}/{barename}.{autoext}` format. For more information, see [TargetURI templates](https://help.aliyun.com/document_detail/465762.html).
    * 
-   * > Specify either this parameter or \\`TargetURIPrefix\\`.
+   * > Specify either this parameter or \`TargetURIPrefix\`.
    * 
    * @example
    * oss://examplebucket/outputDocument.pdf
@@ -382,9 +382,9 @@ export class CreateOfficeConversionTaskRequest extends $dara.Model {
    * @remarks
    * The prefix of the storage address for the output file after document conversion.
    * 
-   * The prefix must be in the `oss://${Bucket}/${Prefix}/` format. \\`${Bucket}\\` is the name of the OSS bucket that is in the same region as the current project. \\`${Prefix}\\` is the prefix of the storage address for the output file.
+   * The prefix must be in the `oss://${Bucket}/${Prefix}/` format. \`${Bucket}\` is the name of the OSS bucket that is in the same region as the current project. \`${Prefix}\` is the prefix of the storage address for the output file.
    * 
-   * > Specify either this parameter or \\`TargetURI\\`.
+   * > Specify either this parameter or \`TargetURI\`.
    * 
    * @example
    * oss://examplebucket/outputprefix/

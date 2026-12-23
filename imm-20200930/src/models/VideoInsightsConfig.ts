@@ -6,20 +6,8 @@ import { VideoInsightsMultiStreamConfig } from "./VideoInsightsMultiStreamConfig
 
 
 export class VideoInsightsConfig extends $dara.Model {
-  /**
-   * @remarks
-   * The video synopsis configuration.
-   */
   caption?: VideoInsightsCaptionConfig;
-  /**
-   * @remarks
-   * The label configuration.
-   */
   label?: VideoInsightsLabelConfig;
-  /**
-   * @remarks
-   * The video multi-stream configuration.
-   */
   multiStream?: VideoInsightsMultiStreamConfig;
   static names(): { [key: string]: string } {
     return {

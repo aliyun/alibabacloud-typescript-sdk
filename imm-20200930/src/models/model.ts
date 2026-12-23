@@ -18,6 +18,7 @@ export { TargetVideoFilterVideoDelogos } from './TargetVideo';
 export { TargetVideoFilterVideoDesensitizationFace } from './TargetVideo';
 export { TargetVideoFilterVideoDesensitizationLicensePlate } from './TargetVideo';
 export { TargetVideoFilterVideoDesensitization } from './TargetVideo';
+export { TargetVideoFilterVideoSuperResolution } from './TargetVideo';
 export { TargetVideoFilterVideoWatermarks } from './TargetVideo';
 export { TargetVideoFilterVideo } from './TargetVideo';
 export { TargetVideoTranscodeVideo } from './TargetVideo';

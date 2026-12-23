@@ -19,17 +19,11 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The allowed origins for cross-origin requests.
-   * 
-   * @example
-   * https://aliyundoc.com
    */
   accessControlAllowOrigin?: string;
   /**
    * @remarks
    * The allowed methods for the cross-origin request.
-   * 
-   * @example
-   * PUT
    */
   accessControlRequestMethod?: string;
   /**
@@ -40,25 +34,16 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The album.
-   * 
-   * @example
-   * FirstAlbum
    */
   album?: string;
   /**
    * @remarks
    * The album artist.
-   * 
-   * @example
-   * Jane
    */
   albumArtist?: string;
   /**
    * @remarks
    * The artist.
-   * 
-   * @example
-   * Jane
    */
   artist?: string;
   /**
@@ -74,9 +59,6 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The bitrate, in bit/s.
-   * 
-   * @example
-   * 13091201
    */
   bitrate?: number;
   /**
@@ -84,17 +66,11 @@ export class File extends $dara.Model {
    * The web cache behavior that the browser should use when the object is downloaded.
    * 
    * This parameter is returned only if the Cache-Control HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
-   * 
-   * @example
-   * no-cache
    */
   cacheControl?: string;
   /**
    * @remarks
    * The composer.
-   * 
-   * @example
-   * Jane
    */
   composer?: string;
   /**
@@ -102,9 +78,6 @@ export class File extends $dara.Model {
    * The name of the object when it is downloaded.
    * 
    * This parameter is returned only if the Content-Disposition HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
-   * 
-   * @example
-   * attachment; filename =test.jpg
    */
   contentDisposition?: string;
   /**
@@ -112,9 +85,6 @@ export class File extends $dara.Model {
    * The content encoding format of the object when it is downloaded.
    * 
    * This parameter is returned only if the Content-Encoding HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
-   * 
-   * @example
-   * UTF-8
    */
   contentEncoding?: string;
   /**
@@ -122,33 +92,21 @@ export class File extends $dara.Model {
    * The language of the object content.
    * 
    * This parameter is returned only if the Content-Language HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
-   * 
-   * @example
-   * zh-CN
    */
   contentLanguage?: string;
   /**
    * @remarks
    * The MD5 hash of the object content.
-   * 
-   * @example
-   * HZwoCnxPZ/fvhz4oRJ2+Fw==
    */
   contentMd5?: string;
   /**
    * @remarks
    * The content type of the file (MIME type).
-   * 
-   * @example
-   * image/jpeg
    */
   contentType?: string;
   /**
    * @remarks
    * The time when the metadata was created. The time is in the RFC3339Nano format.
-   * 
-   * @example
-   * 2021-06-29T14:50:13.011643661+08:00
    */
   createTime?: string;
   /**
@@ -161,53 +119,31 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The custom ID of the file, which you can use to associate the file with an ID in your business system. When the file is indexed into a dataset, this ID is stored as a metadata attribute. We recommend using a globally unique value.
-   * 
-   * @example
-   * member-image-id-0001
    */
   customId?: string;
   /**
    * @remarks
    * Custom key-value labels for the file. This parameter is optional and can be used to store business-specific data and to filter queries.
-   * 
-   * @example
-   * {
-   *       "MemberName": "Tim",
-   *       "Enabled": "True",
-   *       "ItemCount": "10"
-   * }
    */
   customLabels?: { [key: string]: any };
   /**
    * @remarks
    * The dataset name. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
-   * 
-   * @example
-   * test-dataset
    */
   datasetName?: string;
   /**
    * @remarks
    * The total duration of the video, in seconds.
-   * 
-   * @example
-   * 15.263000
    */
   duration?: number;
   /**
    * @remarks
    * An ETag is generated when an object is created. The ETag identifies the content of an object.
-   * 
-   * @example
-   * "1D9C280A7C4F67F7EF873E28449****"
    */
   ETag?: string;
   /**
    * @remarks
    * The original EXIF information of the image, stored as a serialized JSON object. For more information, see [Obtain image information](https://help.aliyun.com/document_detail/44975.html).
-   * 
-   * @example
-   * {"Compression":{"value":"6"},"DateTime":{"value":"2020:08:19 17:11:11"}}
    */
   EXIF?: string;
   /**
@@ -218,9 +154,6 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The number of figures.
-   * 
-   * @example
-   * 10
    */
   figureCount?: number;
   /**
@@ -231,65 +164,41 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The time when the file was last accessed. The time is in the RFC3339Nano format.
-   * 
-   * @example
-   * 2021-06-29T14:50:13.011643661+08:00
    */
   fileAccessTime?: string;
   /**
    * @remarks
    * The time when the file was created. The time is in the RFC3339Nano format.
-   * 
-   * @example
-   * 2021-06-29T14:50:13.011643661+08:00
    */
   fileCreateTime?: string;
   /**
    * @remarks
    * The hash of the file.
-   * 
-   * @example
-   * 1d9c280a7c4f67f7ef873e28449dbe17
    */
   fileHash?: string;
   /**
    * @remarks
    * The time when the file was last modified. The time is in the RFC3339Nano format.
-   * 
-   * @example
-   * 2021-06-29T14:50:13.011643661+08:00
    */
   fileModifiedTime?: string;
   /**
    * @remarks
    * The name of the file. For an OSS object, this parameter is the ObjectKey.
-   * 
-   * @example
-   * sampleobject.jpg
    */
   filename?: string;
   /**
    * @remarks
    * The full name of the media format.
-   * 
-   * @example
-   * QuickTime / MOV
    */
   formatLongName?: string;
   /**
    * @remarks
    * The name of the media format.
-   * 
-   * @example
-   * mov
    */
   formatName?: string;
   /**
    * @remarks
    * The height of the image, in pixels (px).
-   * 
-   * @example
-   * 500
    */
   imageHeight?: number;
   /**
@@ -300,9 +209,6 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The width of the image, in pixels (px).
-   * 
-   * @example
-   * 270
    */
   imageWidth?: number;
   /**
@@ -323,25 +229,16 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The language in BCP 47 format.
-   * 
-   * @example
-   * eng
    */
   language?: string;
   /**
    * @remarks
    * The GPS latitude and longitude.
-   * 
-   * @example
-   * 30.134390,120.074997
    */
   latLong?: string;
   /**
    * @remarks
    * The media type of the file.
-   * 
-   * @example
-   * image
    */
   mediaType?: string;
   /**
@@ -354,25 +251,16 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The text detected in the image.
-   * 
-   * @example
-   * 阿里云IMM
    */
   OCRTexts?: string;
   /**
    * @remarks
    * The CRC-64 value of the object.
-   * 
-   * @example
-   * 559890638950338001
    */
   OSSCRC64?: string;
   /**
    * @remarks
    * The OSS delete marker.
-   * 
-   * @example
-   * CAEQMhiBgIDXiaaB0BYiIGQzYmRkZGUxMTM1ZDRjOTZhNjk4YjRjMTAyZjhl****
    */
   OSSDeleteMarker?: string;
   /**
@@ -380,25 +268,16 @@ export class File extends $dara.Model {
    * The expiration time of the OSS object.
    * 
    * This parameter is returned only if the Expires HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
-   * 
-   * @example
-   * 2120-01-01T12:00:00.000Z
    */
   OSSExpiration?: string;
   /**
    * @remarks
    * The type of the OSS object. A common value is `Normal`.
-   * 
-   * @example
-   * Normal
    */
   OSSObjectType?: string;
   /**
    * @remarks
    * The storage class of the OSS object.
-   * 
-   * @example
-   * Standard
    */
   OSSStorageClass?: string;
   /**
@@ -406,9 +285,6 @@ export class File extends $dara.Model {
    * The tags of the OSS object.
    * 
    * For more information, see [Object tagging](https://help.aliyun.com/document_detail/106678.html).
-   * 
-   * @example
-   * {"key": "val"}
    */
   OSSTagging?: { [key: string]: any };
   /**
@@ -416,17 +292,11 @@ export class File extends $dara.Model {
    * The number of tags on the OSS object.
    * 
    * This parameter is returned only if tags are set for the OSS object. For more information, see [Object tagging](https://help.aliyun.com/document_detail/106678.html).
-   * 
-   * @example
-   * 2
    */
   OSSTaggingCount?: number;
   /**
    * @remarks
    * The URI of the OSS file. This parameter is returned only if the URI is a PDS address.
-   * 
-   * @example
-   * oss://examplebucket/sampleobject.jpg
    */
   OSSURI?: string;
   /**
@@ -434,9 +304,6 @@ export class File extends $dara.Model {
    * The user-defined metadata of the OSS object.
    * 
    * This parameter is returned only if user-defined metadata is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
-   * 
-   * @example
-   * {"key": "val"}
    */
   OSSUserMeta?: { [key: string]: any };
   /**
@@ -444,41 +311,26 @@ export class File extends $dara.Model {
    * The version ID of the OSS object.
    * 
    * This parameter is returned only if versioning is enabled for the bucket. For more information, see [Overview of versioning](https://help.aliyun.com/document_detail/109695.html).
-   * 
-   * @example
-   * CAEQNhiBgMDJgZCA0BYiIDc4MGZjZGI2OTBjOTRmNTE5NmU5NmFhZjhjYmY0****
    */
   OSSVersionId?: string;
   /**
    * @remarks
    * The access control list (ACL) of the OSS object.
-   * 
-   * @example
-   * default
    */
   objectACL?: string;
   /**
    * @remarks
    * The unique ID of the object.
-   * 
-   * @example
-   * 75d5de2c50754e3dadd5c35dbca5f9949369e37eb342a73821f690c94c36c7f7
    */
   objectId?: string;
   /**
    * @remarks
    * File index status.
-   * 
-   * @example
-   * Indexed
    */
   objectStatus?: string;
   /**
    * @remarks
    * The type of the object. The value is always **file**.
-   * 
-   * @example
-   * file
    */
   objectType?: string;
   /**
@@ -486,17 +338,11 @@ export class File extends $dara.Model {
    * The rotation value of the image, read from its EXIF data.
    * 
    * This parameter is returned only if this value is available in the EXIF data.
-   * 
-   * @example
-   * 0
    */
   orientation?: number;
   /**
    * @remarks
    * The ID of the Alibaba Cloud account.
-   * 
-   * @example
-   * 102321002467****
    */
   ownerId?: string;
   /**
@@ -504,49 +350,31 @@ export class File extends $dara.Model {
    * The number of pages.
    * 
    * > This feature is not supported.
-   * 
-   * @example
-   * 5
    */
   pageCount?: number;
   /**
    * @remarks
    * The performer.
-   * 
-   * @example
-   * Jane
    */
   performer?: string;
   /**
    * @remarks
    * The time when the photo was taken.
-   * 
-   * @example
-   * 2021-06-29T14:50:13.011643661+08:00
    */
   produceTime?: string;
   /**
    * @remarks
    * The number of programs in the media container.
-   * 
-   * @example
-   * 1
    */
   programCount?: number;
   /**
    * @remarks
    * The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
-   * 
-   * @example
-   * test-project
    */
   projectName?: string;
   /**
    * @remarks
    * The reason the file failed to be indexed.
-   * 
-   * @example
-   * [InternalError] The request has been failed due to some unknown error. status: 500, requestId: CC5ACFBD-BB7A-496D-A9D6-****
    */
   reason?: string;
   /**
@@ -564,9 +392,6 @@ export class File extends $dara.Model {
    * The encryption algorithm of the object.
    * 
    * This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
-   * 
-   * @example
-   * SM4
    */
   serverSideDataEncryption?: string;
   /**
@@ -574,17 +399,11 @@ export class File extends $dara.Model {
    * The server-side encryption method.
    * 
    * This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
-   * 
-   * @example
-   * AES256
    */
   serverSideEncryption?: string;
   /**
    * @remarks
    * The encryption algorithm used for server-side encryption with customer-provided keys.
-   * 
-   * @example
-   * SM4
    */
   serverSideEncryptionCustomerAlgorithm?: string;
   /**
@@ -592,33 +411,21 @@ export class File extends $dara.Model {
    * The ID of the customer master key (CMK) that is managed by KMS.
    * 
    * This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
-   * 
-   * @example
-   * 9468da86-3509-4f8d-a61e-6eab1eac****
    */
   serverSideEncryptionKeyId?: string;
   /**
    * @remarks
    * The size of the file, in bytes.
-   * 
-   * @example
-   * 1000
    */
   size?: number;
   /**
    * @remarks
    * The start time of the first frame, in seconds.
-   * 
-   * @example
-   * 0.000000
    */
   startTime?: number;
   /**
    * @remarks
    * The number of media streams in the media container.
-   * 
-   * @example
-   * 1
    */
   streamCount?: number;
   /**
@@ -631,17 +438,11 @@ export class File extends $dara.Model {
    * The timezone.
    * 
    * > This feature is not supported.
-   * 
-   * @example
-   * ""
    */
   timezone?: string;
   /**
    * @remarks
    * The title of the file.
-   * 
-   * @example
-   * test
    */
   title?: string;
   /**
@@ -649,9 +450,6 @@ export class File extends $dara.Model {
    * A reserved parameter.
    * 
    * > This feature is not supported.
-   * 
-   * @example
-   * -
    */
   travelClusterId?: string;
   /**
@@ -661,25 +459,16 @@ export class File extends $dara.Model {
    * An OSS URI must be in the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of the bucket in the same region as the current project and `${Object}` is the full path to the object, including the file extension.
    * 
    * A PDS URI must be in the `pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}` format.
-   * 
-   * @example
-   * oss://test-bucket/test-object.jpg
    */
   URI?: string;
   /**
    * @remarks
    * The time when the metadata was last updated. The time is in the RFC3339Nano format.
-   * 
-   * @example
-   * 2021-06-29T14:50:13.011643661+08:00
    */
   updateTime?: string;
   /**
    * @remarks
    * The height of the video, in pixels (px).
-   * 
-   * @example
-   * 1920
    */
   videoHeight?: number;
   /**
@@ -690,9 +479,6 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The width of the video, in pixels (px).
-   * 
-   * @example
-   * 1080
    */
   videoWidth?: number;
   static names(): { [key: string]: string } {

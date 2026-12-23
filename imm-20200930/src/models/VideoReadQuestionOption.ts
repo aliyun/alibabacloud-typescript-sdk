@@ -3,21 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class VideoReadQuestionOption extends $dara.Model {
-  /**
-   * @remarks
-   * The number of keywords. Valid values: 0 to 10.
-   * 
-   * @example
-   * 1
-   */
   count?: number;
-  /**
-   * @remarks
-   * Specifies whether to fetch.
-   * 
-   * @example
-   * true
-   */
   extract?: boolean;
   static names(): { [key: string]: string } {
     return {

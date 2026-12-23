@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListTasksShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The task end time range. You can specify this parameter to filter tasks that end within the specified range.
+   * The time range for the task end time. You can use this parameter to filter tasks that ended within a specific time period.
    */
   endTimeRangeShrink?: string;
   /**
    * @remarks
-   * The maximum number of results to return. Valid value range: (0, 100]. Default value: 100.
+   * The maximum number of tasks to return. Valid values: 1 to 100. Default value: 100.
    * 
    * @example
    * 1
@@ -20,9 +20,9 @@ export class ListTasksShrinkRequest extends $dara.Model {
    * @remarks
    * The pagination token.
    * 
-   * The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. The next call to the operation returns results lexicographically after the NextToken parameter value.
+   * If the total number of files exceeds the specified MaxResults value, this token is used for pagination. The list of file information is returned in lexicographical order starting from the NextToken.
    * 
-   * >  Leave this parameter empty in your first call to the operation.
+   * > Leave this parameter empty when you call this operation for the first time in a query.
    * 
    * @example
    * MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpwZw==
@@ -32,8 +32,9 @@ export class ListTasksShrinkRequest extends $dara.Model {
    * @remarks
    * The sort order. Valid values:
    * 
-   * *   asc: in ascending order. This is the default value.
-   * *   desc: in descending order.
+   * - asc (default): ascending order
+   * 
+   * - desc: descending order
    * 
    * @example
    * asc
@@ -41,7 +42,7 @@ export class ListTasksShrinkRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The name of the project.[](~~478153~~)
+   * The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 
@@ -51,7 +52,7 @@ export class ListTasksShrinkRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * Specifies whether to return request parameters in the initial request to create the task. Default value: False.
+   * Specifies whether to return the initial request parameters used to create the task. Default value: false.
    * 
    * @example
    * True
@@ -59,11 +60,13 @@ export class ListTasksShrinkRequest extends $dara.Model {
   requestDefinition?: boolean;
   /**
    * @remarks
-   * The field used to sort the results by. Valid values:
+   * The sorting rules for the returned node information list. Valid values:
    * 
-   * *   TaskId: sorts the results by task ID. This is the default sort field.
-   * *   StartTime: sorts the results by task start time.
-   * *   StartTime: sorts the results by task end time.
+   * - TaskId (default): the node ID.
+   * 
+   * - StartTime: the node start time.
+   * 
+   * - EndTime: the node end time.
    * 
    * @example
    * TaskId
@@ -71,16 +74,18 @@ export class ListTasksShrinkRequest extends $dara.Model {
   sort?: string;
   /**
    * @remarks
-   * The task start time range. You can specify this parameter to filter tasks that start within the specified range.
+   * The time range for the task start time. You can use this parameter to filter tasks that started within a specific time period.
    */
   startTimeRangeShrink?: string;
   /**
    * @remarks
-   * The task status. Valid values:
+   * The running status of the task. Valid values:
    * 
-   * *   Running: The task is running.
-   * *   Succeeded: The task is successful.
-   * *   Failed: The task failed.
+   * - Running: The task is running.
+   * 
+   * - Succeeded: The task execution succeeded.
+   * 
+   * - Failed: The task execution failed.
    * 
    * @example
    * Succeeded
@@ -88,7 +93,7 @@ export class ListTasksShrinkRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The custom tags of tasks.
+   * The custom task tag. If you specified the Tag parameter when creating a task, you can use this parameter to search for the task.
    * 
    * @example
    * test=val1
@@ -96,7 +101,7 @@ export class ListTasksShrinkRequest extends $dara.Model {
   tagSelector?: string;
   /**
    * @remarks
-   * The task types.
+   * The list of task types to query.
    */
   taskTypesShrink?: string;
   static names(): { [key: string]: string } {

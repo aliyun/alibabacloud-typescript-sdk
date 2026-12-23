@@ -63,7 +63,7 @@ export class QueryFigureClustersRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The field used for sorting. By default, this parameter is left empty, which indicates that the results are sorted by cluster ID.
+   * The field by which to sort. By default, this parameter is empty, which indicates that the results are sorted by cluster ID.
    * 
    * @example
    * ImageCount

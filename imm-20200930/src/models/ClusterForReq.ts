@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class ClusterForReqCoverFigures extends $dara.Model {
   /**
    * @remarks
-   * The person ID.
+   * The figure object ID.
    * 
    * @example
    * 2cb3c51e-b406-4b0c-af1b-897d88e1****
@@ -37,7 +37,7 @@ export class ClusterForReqCoverFigures extends $dara.Model {
 export class ClusterForReqCover extends $dara.Model {
   /**
    * @remarks
-   * The persons.
+   * The list of figures.
    */
   figures?: ClusterForReqCoverFigures[];
   static names(): { [key: string]: string } {
@@ -67,7 +67,7 @@ export class ClusterForReqCover extends $dara.Model {
 export class ClusterForReq extends $dara.Model {
   /**
    * @remarks
-   * The cover.
+   * The cover information object.
    */
   cover?: ClusterForReqCover;
   /**
@@ -88,7 +88,7 @@ export class ClusterForReq extends $dara.Model {
   customLabels?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the cluster.
+   * The group name.
    * 
    * @example
    * abc
@@ -96,7 +96,7 @@ export class ClusterForReq extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The group object ID.
    * 
    * @example
    * Cluster-99b1c333-86dc-45da-8c6****

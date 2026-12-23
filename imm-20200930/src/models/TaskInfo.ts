@@ -13,7 +13,7 @@ export class TaskInfo extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The end time of the task.
+   * The task end time.
    * 
    * @example
    * 2021-12-24T03:01:49.480109219Z
@@ -29,7 +29,7 @@ export class TaskInfo extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The progress of the task.
+   * The task progress.
    * 
    * @example
    * 0
@@ -37,7 +37,7 @@ export class TaskInfo extends $dara.Model {
   progress?: number;
   /**
    * @remarks
-   * The start time of the task.
+   * The task start time.
    * 
    * @example
    * 2021-12-24T03:01:41.662060377Z
@@ -45,11 +45,13 @@ export class TaskInfo extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The status of the task. Valid values:
+   * The task running status. Valid values:
    * 
-   * *   Running: The task is running.
-   * *   Succeeded: The task is successful.
-   * *   Failed: The task failed.
+   * - Running: The task is running.
+   * 
+   * - Succeeded: The task succeeded.
+   * 
+   * - Failed: The task failed.
    * 
    * @example
    * Running
@@ -57,12 +59,15 @@ export class TaskInfo extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tags of the task. You can search for tasks by tag.
+   * The tag information of the task, used to search for tasks by tag.
+   * 
+   * @example
+   * {"key": "val"}
    */
   tags?: { [key: string]: any };
   /**
    * @remarks
-   * The ID of the task.
+   * The task ID.
    * 
    * @example
    * c2b277b9-0d30-4882-ad6d-ad661382****
@@ -70,7 +75,7 @@ export class TaskInfo extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The parameter definition in the JSON string format. For more information, see the Request parameters section of the topic about an asynchronous processing task.
+   * The format is a JSON string. The content refers to the request parameter definitions for various data processing asynchronous nodes.
    * 
    * @example
    * {
@@ -83,7 +88,7 @@ export class TaskInfo extends $dara.Model {
   taskRequestDefinition?: string;
   /**
    * @remarks
-   * The type of the task.
+   * The task type.
    * 
    * @example
    * VideoLabelClassification
@@ -91,7 +96,7 @@ export class TaskInfo extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The custom user data.
+   * The user-defined data.
    * 
    * @example
    * {"ID": "user1","Name": "test-user1","Avatar": "http://example.com?id=user1"}

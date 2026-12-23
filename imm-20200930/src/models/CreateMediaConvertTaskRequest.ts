@@ -11,7 +11,7 @@ import { TargetVideo } from "./TargetVideo";
 export class CreateMediaConvertTaskRequestSourcesSubtitles extends $dara.Model {
   /**
    * @remarks
-   * The language of the subtitle. The value must comply with the ISO 639-2 standard.
+   * The subtitle language. The reference standard is ISO 639-2. Default value: empty.
    * 
    * @example
    * eng
@@ -19,7 +19,7 @@ export class CreateMediaConvertTaskRequestSourcesSubtitles extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * The subtitle delay, in seconds. The default value is 0.
+   * The subtitle delay time, in seconds. Default value: 0.
    * 
    * @example
    * 10.5
@@ -27,8 +27,8 @@ export class CreateMediaConvertTaskRequestSourcesSubtitles extends $dara.Model {
   timeOffset?: number;
   /**
    * @remarks
-   * The OSS URI of the object. The URI must use the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of an OSS bucket in the same region as the project, and `${Object}` is the full path to the object, including its file extension.
-   * Supported subtitle formats include: srt, vtt, mov_text, ass, dvd_sub, and pgs.
+   * The OSS URL format is `oss://${Bucket}/${Object}`, where `${Bucket}` is the name of the OSS bucket in the same area as the current project, and `${Object}` is the full path of the file including the file name extension.
+   * Supported subtitle formats: srt, vtt, mov_text, ass, dvd_sub, and pgs.
    * 
    * @example
    * oss://test-bucket/test-object
@@ -62,15 +62,11 @@ export class CreateMediaConvertTaskRequestSourcesSubtitles extends $dara.Model {
 export class CreateMediaConvertTaskRequestSources extends $dara.Model {
   /**
    * @remarks
-   * The alignment mode for the added audio and video streams. Valid values include:
-   * 
-   * - false (default): No alignment is performed.
-   * 
-   * - loop: Aligns content by looping the audio or video.
-   * 
-   * - pad: Aligns content by padding with silent frames or black frames.
-   * 
-   * > * This parameter only takes effect if Attached is set to true.
+   * The alignment policy for adding audio and video streams. Valid values:
+   * - false (default): No alignment.
+   * - loop: Loops audio and video content for alignment.
+   * - pad: Aligns video by padding silent frames and black frames.
+   * > - This parameter is valid only when the Attached parameter is set to true.
    * 
    * @example
    * false
@@ -78,9 +74,9 @@ export class CreateMediaConvertTaskRequestSources extends $dara.Model {
   alignMode?: string;
   /**
    * @remarks
-   * If true, adds the current source media file to the output as a synchronized audio stream or video stream. The default is false.
+   * Specifies whether to add the current source media file as a synchronously played audio or video stream to the output media file. Default value: false.
    * 
-   * > - You cannot set Attached to true for the source media file referenced by AlignmentIndex.
+   * > - The Attached parameter of the source pointed to by the AlignmentIndex parameter cannot be set to true.
    * 
    * @example
    * false
@@ -88,11 +84,10 @@ export class CreateMediaConvertTaskRequestSources extends $dara.Model {
   attached?: boolean;
   /**
    * @remarks
-   * Specifies whether to disable the audio from the source media file. Valid values include:
+   * Specifies whether to disable the audio in the source media file. Valid values:
    * 
-   * - true: Disables the audio.
-   * 
-   * - false (default): Includes the audio.
+   * - true: Disabled.
+   * - false (default): Not disabled.
    * 
    * @example
    * false
@@ -100,11 +95,10 @@ export class CreateMediaConvertTaskRequestSources extends $dara.Model {
   disableAudio?: boolean;
   /**
    * @remarks
-   * Specifies whether to disable the video from the source media file. Valid values include:
+   * Specifies whether to disable the video in the source media file. Valid values:
    * 
-   * - true: Disables the video.
-   * 
-   * - false (default): Includes the video.
+   * - true: Disabled.
+   * - false (default): Not disabled.
    * 
    * @example
    * false
@@ -112,7 +106,7 @@ export class CreateMediaConvertTaskRequestSources extends $dara.Model {
   disableVideo?: boolean;
   /**
    * @remarks
-   * The duration of media transcoding in seconds. The default value, 0, transcodes the media until its end.
+   * The duration of media transcoding, in seconds. Default value: 0, which indicates transcoding until the end of the video.
    * 
    * @example
    * 0
@@ -120,11 +114,9 @@ export class CreateMediaConvertTaskRequestSources extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The start time of media transcoding, in seconds. Valid values include:
-   * 
-   * - 0 (default): Transcoding starts from the beginning of the media file.
-   * 
-   * - n (a value greater than 0): Transcoding starts n seconds into the media file.
+   * The start time of media transcoding, in seconds. Valid values:
+   * - 0 (default): Transcoding starts from the beginning of the media.
+   * - n (greater than 0): Transcoding starts n seconds after the beginning of the media.
    * 
    * @example
    * 0
@@ -132,12 +124,12 @@ export class CreateMediaConvertTaskRequestSources extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * A list of subtitles to add.
+   * The list of subtitles to add. Default value: empty.
    */
   subtitles?: CreateMediaConvertTaskRequestSourcesSubtitles[];
   /**
    * @remarks
-   * The OSS URI of the object. The URI must use the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of an OSS bucket in the same region as the project, and `${Object}` is the full path to the object, including its file extension.
+   * The OSS URL format is `oss://${Bucket}/${Object}`, where `${Bucket}` is the name of the OSS bucket in the same area as the current project, and `${Object}` is the full path of the file including the file name extension.
    * 
    * @example
    * oss://test-bucket/test-object
@@ -184,7 +176,7 @@ export class CreateMediaConvertTaskRequestSources extends $dara.Model {
 export class CreateMediaConvertTaskRequestTargetGroupsTargetsSegment extends $dara.Model {
   /**
    * @remarks
-   * The duration of each segment, in seconds.
+   * The segment duration, in seconds.
    * 
    * @example
    * 30
@@ -192,7 +184,7 @@ export class CreateMediaConvertTaskRequestTargetGroupsTargetsSegment extends $da
   duration?: number;
   /**
    * @remarks
-   * The media packaging format. Only `hls` is supported.
+   * The media packaging format. Only hls is supported.
    * 
    * @example
    * hls
@@ -200,7 +192,7 @@ export class CreateMediaConvertTaskRequestTargetGroupsTargetsSegment extends $da
   format?: string;
   /**
    * @remarks
-   * The starting sequence number for segments. The default is 0.
+   * The start number of segments. Default value: 0.
    * 
    * @example
    * 5
@@ -234,13 +226,14 @@ export class CreateMediaConvertTaskRequestTargetGroupsTargetsSegment extends $da
 export class CreateMediaConvertTaskRequestTargetGroupsTargets extends $dara.Model {
   /**
    * @remarks
-   * The audio processing parameters.
-   * >Notice: If this parameter is left empty, the first audio stream, if it exists, is copied directly to the output file.
+   * The audio processing parameter settings.
+   * >Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.
+   * </notice>
    */
   audio?: TargetAudio;
   /**
    * @remarks
-   * The packaging container type. Only `mp4` and `ts` are supported.
+   * The packaging container type. Only mp4 and ts are supported.
    * 
    * @example
    * mp4
@@ -248,14 +241,13 @@ export class CreateMediaConvertTaskRequestTargetGroupsTargets extends $dara.Mode
   container?: string;
   /**
    * @remarks
-   * The media packaging settings.
+   * The media packaging configurations.
    */
   segment?: CreateMediaConvertTaskRequestTargetGroupsTargetsSegment;
   /**
    * @remarks
-   * The playback speed of the output media. The value must be between 0.5 and 1.0, inclusive. The default value is 1.0.
-   * 
-   * > This parameter specifies the default playback speed of the output file as a ratio of the source file\\"s speed. It does not perform speed-up transcoding.
+   * The media playback speed setting. Valid values: [0.5, 1.0]. Default value: 1.0.
+   * > The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.
    * 
    * @example
    * 1.0
@@ -263,19 +255,19 @@ export class CreateMediaConvertTaskRequestTargetGroupsTargets extends $dara.Mode
   speed?: number;
   /**
    * @remarks
-   * If true, removes metadata from the output file. The default is false.
+   * Specifies whether to remove metadata. Default value: false.
    */
   stripMetadata?: boolean;
   /**
    * @remarks
-   * The subtitle processing parameters.
-   * >Notice: You must use the `Subtitle.ExtractSubtitle` parameter to package subtitle streams. The `URI` in `Subtitle.ExtractSubtitle` must be in the same directory as or a subdirectory of `TargetGroups.URI`. The `Format` in `Subtitle.ExtractSubtitle` must be `vtt`. You only need to configure this parameter in one `Target` to package all subtitle streams.
+   * The subtitle processing parameter settings. 
+   * >Notice: You must use the Subtitle.ExtractSubtitle parameter to package subtitle streams. The Subtitle.ExtractSubtitle.URI must be in the same directory as TargetGroups.URI or in its subdirectory. Subtitle.ExtractSubtitle.Format must be set to vtt. You only need to configure this in one Target to package all subtitle streams.
    */
   subtitle?: TargetSubtitle;
   /**
    * @remarks
-   * The OSS URI of the output HLS media playlist file for the subtask.
-   * >Notice: This URI must be in the same directory as or a subdirectory of `TargetGroups.URI`.
+   * The OSS address of the HLS Media Playlist file output by the packaging subtask.
+   * >Notice: This URI must be in the same directory as or a subdirectory of TargetGroups.URI.
    * 
    * @example
    * oss://test-bucket/test-target-object.mp4
@@ -283,8 +275,9 @@ export class CreateMediaConvertTaskRequestTargetGroupsTargets extends $dara.Mode
   URI?: string;
   /**
    * @remarks
-   * The video processing parameters.
-   * >Notice: If this parameter is left empty, the first video stream, if it exists, is copied directly to the output file.
+   * The video processing parameter settings.
+   * >Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.
+   * </notice>
    */
   video?: TargetVideo;
   static names(): { [key: string]: string } {
@@ -337,12 +330,12 @@ export class CreateMediaConvertTaskRequestTargetGroupsTargets extends $dara.Mode
 export class CreateMediaConvertTaskRequestTargetGroups extends $dara.Model {
   /**
    * @remarks
-   * A list of media packaging subtasks. Each `Target` corresponds to a variant stream (`#EXT-X-STREAM-INF`) in the HLS master playlist and generates a corresponding HLS media playlist.
+   * The list of media packaging subtasks. Each Target corresponds to a variant stream (#EXT-X-STREAM-INF) in the HLS Master Playlist and generates the corresponding HLS Media Playlist.
    */
   targets?: CreateMediaConvertTaskRequestTargetGroupsTargets[];
   /**
    * @remarks
-   * The OSS URI of the output HLS master playlist file for the packaging task.
+   * The OSS address of the HLS Master Playlist file output by the packaging task.
    * 
    * @example
    * oss://test-bucket/test-object/master.m3u8
@@ -377,11 +370,11 @@ export class CreateMediaConvertTaskRequestTargetGroups extends $dara.Model {
 export class CreateMediaConvertTaskRequestTargetsAttachedPicture extends $dara.Model {
   /**
    * @remarks
-   * A list of indexes of the attached pictures in the source file to process. An empty list (default) indicates that no attached pictures are retained. An index of -1 indicates that all attached pictures are retained.
+   * The list of index numbers of the source file cover images to be processed. A null value (default) indicates that no cover images are retained. An index number of -1 indicates that all cover images are retained. 
    * 
-   * - Example: `[0,1]` processes the attached pictures with index 0 and 1; `[1]` processes the attached picture with index 1; `[-1]` processes all attached pictures.
+   * - Example: [0,1] processes the cover images with index numbers 0 and 1; [1] processes the cover image with index number 1; [-1] processes all cover images.
    * 
-   * > If a specified index does not correspond to an existing attached picture, it is ignored.
+   * > Only cover images with existing index numbers are processed. If the cover image corresponding to an index number does not exist, the index number is ignored.
    */
   stream?: number[];
   static names(): { [key: string]: string } {
@@ -411,11 +404,11 @@ export class CreateMediaConvertTaskRequestTargetsAttachedPicture extends $dara.M
 export class CreateMediaConvertTaskRequestTargetsData extends $dara.Model {
   /**
    * @remarks
-   * A list of indexes of the data streams in the source file to process. An empty list (default) indicates that no data streams are retained. An index of -1 indicates that all data streams are retained.
+   * The list of index numbers of the source file data streams to be processed. A null value (default) indicates that no data streams are retained. An index number of -1 indicates that all data streams are retained.
    * 
-   * - Example: `[0,1]` processes the data streams with index 0 and 1; `[1]` processes the data stream with index 1; `[-1]` processes all data streams.
+   * - Example: [0,1] processes the data streams with index numbers 0 and 1; [1] processes the data stream with index number 1; [-1] processes all data streams.
    * 
-   * > If a specified index does not correspond to an existing data stream, it is ignored.
+   * > Only data streams with existing index numbers are processed. If the data stream corresponding to an index number does not exist, the index number is ignored.
    */
   stream?: number[];
   static names(): { [key: string]: string } {
@@ -445,7 +438,7 @@ export class CreateMediaConvertTaskRequestTargetsData extends $dara.Model {
 export class CreateMediaConvertTaskRequestTargetsSegment extends $dara.Model {
   /**
    * @remarks
-   * The duration of each segment, in seconds.
+   * The segment length, in seconds.
    * 
    * @example
    * 30
@@ -453,10 +446,8 @@ export class CreateMediaConvertTaskRequestTargetsSegment extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The segmentation method. Valid values include:
-   * 
+   * The media segmentation format. Valid values:
    * - hls
-   * 
    * - dash
    * 
    * @example
@@ -465,7 +456,7 @@ export class CreateMediaConvertTaskRequestTargetsSegment extends $dara.Model {
   format?: string;
   /**
    * @remarks
-   * The starting sequence number. This parameter is supported only for HLS. The default value is 0.
+   * The start number. This parameter is supported only for hls. Default value: 0.
    * 
    * @example
    * 5
@@ -499,28 +490,24 @@ export class CreateMediaConvertTaskRequestTargetsSegment extends $dara.Model {
 export class CreateMediaConvertTaskRequestTargets extends $dara.Model {
   /**
    * @remarks
-   * Settings for retaining attached pictures.
-   * >Notice: Retaining attached pictures is supported only when the `Container` parameter is set to `mp4` or `mkv`.
+   * The cover image retention configurations. By default, cover images are not retained.
+   * >Notice: Cover images can be retained only when Container is set to mp4 or mkv.
    */
   attachedPicture?: CreateMediaConvertTaskRequestTargetsAttachedPicture;
   /**
    * @remarks
-   * The audio processing parameters.
-   * >Notice: If this parameter is left empty, the first audio stream, if it exists, is copied directly to the output file.
+   * The audio processing parameter settings.
+   * >Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.
+   * </notice>
    */
   audio?: TargetAudio;
   /**
    * @remarks
-   * The media container type. Valid container types include:
-   * 
-   * - Audio/video containers: mp4, mkv, mov, asf, avi, mxf, ts, flv
-   * 
-   * - Audio-only containers: mp3, aac, flac, oga, ac3, opus
-   * 
-   * 
-   *   >Notice: 
-   * 
-   *   The `Container` and `URI` parameters must be set together. To perform only subtitle extraction, frame capture, sprite generation, or animated image generation, leave both `Container` and `URI` empty. In this case, parameters such as `Segment`, `Video`, `Audio`, and `Speed` are ignored.
+   * The media container type. Valid values:
+   * - Audio and video containers: mp4, mkv, mov, asf, avi, mxf, ts, and flv.
+   * - Audio containers: mp3, aac, flac, oga, ac3, and opus.
+   * >Notice: The Container and URI parameters must be set at the same time. If you only extract subtitles, extract frames, generate sprite images, or convert media to animated images, you must set both Container and URI to null. In this case, parameters such as Segment, Video, Audio, and Speed are invalid.
+   * </notice>
    * 
    * @example
    * mp4
@@ -528,25 +515,24 @@ export class CreateMediaConvertTaskRequestTargets extends $dara.Model {
   container?: string;
   /**
    * @remarks
-   * Settings for retaining data streams.
-   * >Notice: Retaining data streams is supported only when the `Container` parameter is set to `mp4`.
+   * The data stream retention configurations. By default, data streams are not retained.
+   * >Notice: Data streams can be retained only when Container is set to mp4.
    */
   data?: CreateMediaConvertTaskRequestTargetsData;
   /**
    * @remarks
-   * The parameters for frame capture, sprite generation, and animated image generation.
+   * The parameter settings for frame capture, sprite snapshot capture, and animated image generation.
    */
   image?: TargetImage;
   /**
    * @remarks
-   * Settings for media segmentation.
+   * The media segmentation settings. By default, segmentation is not performed.
    */
   segment?: CreateMediaConvertTaskRequestTargetsSegment;
   /**
    * @remarks
-   * The playback speed of the output media. The value must be between 0.5 and 1.0, inclusive. The default value is 1.0.
-   * 
-   * > This parameter specifies the default playback speed of the output file as a ratio of the source file\\"s speed. It does not perform speed-up transcoding.
+   * The media playback speed setting. Valid values: [0.5, 1.0]. Default value: 1.0.
+   * > The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.
    * 
    * @example
    * 1.0
@@ -554,28 +540,25 @@ export class CreateMediaConvertTaskRequestTargets extends $dara.Model {
   speed?: number;
   /**
    * @remarks
-   * If true, removes metadata such as `title` and `album` from the media file. The default is false.
+   * Specifies whether to remove metadata such as `title` and `album` from the media file. Default value: false.
    */
   stripMetadata?: boolean;
   /**
    * @remarks
-   * The subtitle processing parameters.
-   * >Notice: If this parameter is left empty, the first subtitle stream, if it exists, is copied directly to the output file.
+   * The subtitle processing parameter settings.
+   * >Notice: If Subtitle is empty, the first subtitle stream (if any) is directly copied to the output file.
+   * </notice>
    */
   subtitle?: TargetSubtitle;
   /**
    * @remarks
-   * The OSS URI of the output file for media transcoding.
+   * The OSS URL of the media transcoding output file.
    * 
-   * The URI must be in the `oss://${Bucket}/${Object}` format. In this format, `${Bucket}` is the name of the OSS bucket, which must be in the same region as the project, and `${Object}` is the full path to the object, including the file extension.
-   * 
-   * - If the **URI** has a file extension, all output media files are saved to this **URI**. If multiple files are generated, they will overwrite each other.
-   * 
-   * - If the **URI** does not have a file extension, the final output URI is generated based on the **URI**, **Container**, and **Segment** parameters. For example, if the **URI** is `oss://examplebucket/outputVideo`:
-   * 
-   *   - If **Container** is `mp4` and **Segment** is empty, the OSS URI of the generated media file is `oss://examplebucket/outputVideo.mp4`.
-   * 
-   *   - If **Container** is `ts` and **Format** in **Segment** is `hls`, the process generates an m3u8 file with the OSS URI `oss://examplebucket/outputVideo.m3u8` and multiple TS files prefixed with `oss://examplebucket/outputVideo`.
+   * The OSS URL format is `oss://${Bucket}/${Object}`, where `${Bucket}` is the name of the OSS bucket in the same region as the current project, and `${Object}` is the full path of the file including the file extension.
+   * - If **URI** has file name extension, the OSS URL of the transcoded media file is the same as **URI**. If multiple output files are generated, they may overwrite each other.
+   * - If **URI** does not have file name extension, the OSS URL of the transcoded media file is determined by the **URI**, **Container**, and **Segment** parameters. For example, if **URI** is `oss://examplebucket/outputVideo`:
+   *    - If **Container** is `mp4` and **Segment** is empty, the OSS URL of the generated media file is `oss://examplebucket/outputVideo.mp4`.
+   *    - If **Container** is `ts` and **Format** in **Segment** is `hls`, an m3u8 file with the OSS URL `oss://examplebucket/outputVideo.m3u8` and multiple ts files with the `oss://examplebucket/outputVideo` prefix are generated.
    * 
    * @example
    * oss://test-bucket/test-target-object.mp4
@@ -583,8 +566,9 @@ export class CreateMediaConvertTaskRequestTargets extends $dara.Model {
   URI?: string;
   /**
    * @remarks
-   * The video processing parameters.
-   * >Notice: If this parameter is left empty, the first video stream, if it exists, is copied directly to the output file.
+   * The video processing parameter settings.
+   * >Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.
+   * </notice>
    */
   video?: TargetVideo;
   static names(): { [key: string]: string } {
@@ -652,7 +636,7 @@ export class CreateMediaConvertTaskRequestTargets extends $dara.Model {
 export class CreateMediaConvertTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * When concatenating media files, this specifies the index of the primary file in the Sources list. The default transcoding parameters (such as resolution and frame rate from the `Video` and `Audio` objects) are taken from this primary file. The default index is 0.
+   * The index of the primary media file in the concatenation list during media concatenation. The primary media file provides the default transcoding parameters such as resolution and frame rate in Video and Audio. Default value: 0, which aligns with the first media file in the concatenation list.
    * 
    * @example
    * 0
@@ -660,14 +644,14 @@ export class CreateMediaConvertTaskRequest extends $dara.Model {
   alignmentIndex?: number;
   /**
    * @remarks
-   * **You can leave this parameter empty if you do not have special requirements.**
+   * **Leave this parameter empty unless otherwise required.**
    * 
-   * The chained authorization configuration. For more information, see [Use chained authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
+   * The chained authorization configurations. For more information, see [Use chained authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
    */
   credentialConfig?: CredentialConfig;
   /**
    * @remarks
-   * The message notification settings. For more information, click Notification. For information about the format of asynchronous notifications, see [Asynchronous notification format](https://help.aliyun.com/document_detail/2743997.html).
+   * The message notification configurations. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
    */
   notification?: Notification;
   /**
@@ -682,14 +666,14 @@ export class CreateMediaConvertTaskRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * A list of media files. If you provide more than one file, they are concatenated in the order of their URIs.
+   * The list of media files. If the list contains more than one element, the concatenation feature is enabled. The concatenation order is the same as the order of the input video file URIs.
    * 
    * This parameter is required.
    */
   sources?: CreateMediaConvertTaskRequestSources[];
   /**
    * @remarks
-   * Custom tags for searching and filtering asynchronous tasks.
+   * The custom tags used to search and filter asynchronous tasks.
    * 
    * @example
    * {"test":"val1"}
@@ -697,17 +681,17 @@ export class CreateMediaConvertTaskRequest extends $dara.Model {
   tags?: { [key: string]: any };
   /**
    * @remarks
-   * A list of media packaging tasks to convert and package the input media into HLS outputs. Each TargetGroup corresponds to one HLS master playlist.
+   * The list of media packaging tasks. Input media files are converted and packaged into HLS outputs. Each TargetGroup corresponds to an HLS Master Playlist. Multiple tasks can be configured.
    */
   targetGroups?: CreateMediaConvertTaskRequestTargetGroups[];
   /**
    * @remarks
-   * A list of media processing tasks.
+   * The list of media processing tasks. Multiple tasks can be configured.
    */
   targets?: CreateMediaConvertTaskRequestTargets[];
   /**
    * @remarks
-   * The custom user data. This data is returned in the asynchronous notification, allowing you to associate the notification with your internal system. The maximum length is 2,048 bytes.
+   * The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. Maximum length: 2048 bytes.
    * 
    * @example
    * {"ID": "testuid","Name": "test-user","Avatar": "http://test.com/testuid"}

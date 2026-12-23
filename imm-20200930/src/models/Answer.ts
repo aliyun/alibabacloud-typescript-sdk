@@ -6,15 +6,15 @@ import { ReferenceFile } from "./ReferenceFile";
 export class Answer extends $dara.Model {
   /**
    * @remarks
-   * The answer.
+   * The answer content.
    * 
    * @example
-   * 你好
+   * Hello
    */
   content?: string;
   /**
    * @remarks
-   * The reference sources of the answer.
+   * The sources of the answer content, namely the reference files.
    */
   references?: ReferenceFile[];
   static names(): { [key: string]: string } {

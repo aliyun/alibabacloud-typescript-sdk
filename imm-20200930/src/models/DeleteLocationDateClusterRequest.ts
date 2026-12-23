@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteLocationDateClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the dataset. For information about how to create a dataset, see [CreateDataset](https://help.aliyun.com/document_detail/478160.html).
+   * The name of the dataset. For more information about how to obtain the name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteLocationDateClusterRequest extends $dara.Model {
   datasetName?: string;
   /**
    * @remarks
-   * The ID of the group to be deleted.
+   * The ID of the group to delete.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class DeleteLocationDateClusterRequest extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The name of the project. For more information, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
+   * The name of the project. For more information about how to obtain the name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 

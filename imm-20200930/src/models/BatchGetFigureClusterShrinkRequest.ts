@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchGetFigureClusterShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the dataset.
+   * The dataset name.
    * 
    * This parameter is required.
    * 
@@ -22,7 +22,7 @@ export class BatchGetFigureClusterShrinkRequest extends $dara.Model {
   objectIdsShrink?: string;
   /**
    * @remarks
-   * The name of the project.
+   * The project name.
    * 
    * This parameter is required.
    * 

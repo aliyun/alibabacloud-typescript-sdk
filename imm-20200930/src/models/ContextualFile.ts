@@ -6,7 +6,7 @@ import { Element } from "./Element";
 export class ContextualFile extends $dara.Model {
   /**
    * @remarks
-   * The Multipurpose Internet Mail Extensions (MIME) type of the file.
+   * ContentType
    * 
    * @example
    * text/x-imm-faq
@@ -14,7 +14,7 @@ export class ContextualFile extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The dataset name.
+   * DatasetName
    * 
    * @example
    * test-dataset
@@ -22,12 +22,12 @@ export class ContextualFile extends $dara.Model {
   datasetName?: string;
   /**
    * @remarks
-   * Elements.
+   * Elements
    */
   elements?: Element[];
   /**
    * @remarks
-   * The media type of the file.
+   * MediaType
    * 
    * @example
    * document
@@ -35,7 +35,7 @@ export class ContextualFile extends $dara.Model {
   mediaType?: string;
   /**
    * @remarks
-   * The URI path of the OSS file. This parameter is used only when the URI is a PDS address.
+   * OSSURI
    * 
    * @example
    * oss://test-bucket/test-object.jpg
@@ -43,7 +43,7 @@ export class ContextualFile extends $dara.Model {
   OSSURI?: string;
   /**
    * @remarks
-   * The identifier of the file in the dataset.
+   * ObjectId
    * 
    * @example
    * 0939d7ed-73fa-4009-bbe6-fbbe07b92b2e
@@ -51,7 +51,7 @@ export class ContextualFile extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The user ID.
+   * OwnerId
    * 
    * @example
    * 1482910009923706
@@ -59,7 +59,7 @@ export class ContextualFile extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * The project name.
+   * ProjectName
    * 
    * @example
    * test-project
@@ -67,9 +67,7 @@ export class ContextualFile extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The URI of the file.
-   * The format of an OSS URI is oss\\://${bucketname}/${objectname}. ${bucketname} is the name of an OSS bucket in the same region as the current project. ${objectname} is the file path.
-   * The format of a PDS URI is pds\\://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}.
+   * URI
    * 
    * @example
    * oss://test-bucket

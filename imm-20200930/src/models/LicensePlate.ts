@@ -22,7 +22,7 @@ export class LicensePlate extends $dara.Model {
    * The license plate number.
    * 
    * @example
-   * 鲁A8***8
+   * 川A0123
    */
   content?: string;
   static names(): { [key: string]: string } {

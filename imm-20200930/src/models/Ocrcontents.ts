@@ -6,12 +6,12 @@ import { Boundary } from "./Boundary";
 export class OCRContents extends $dara.Model {
   /**
    * @remarks
-   * The boundary information.
+   * The boundary.
    */
   boundary?: Boundary;
   /**
    * @remarks
-   * The confidence level of the content. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+   * The confidence level of the text. Valid values range from 0 (lowest confidence) to 1 (highest confidence).
    * 
    * @example
    * 0.8254936695098877
@@ -19,15 +19,15 @@ export class OCRContents extends $dara.Model {
   confidence?: number;
   /**
    * @remarks
-   * The content.
+   * The text content.
    * 
    * @example
-   * 欢迎使用智能媒体管理
+   * Welcome to Intelligent Media Management
    */
   contents?: string;
   /**
    * @remarks
-   * The BCP 47 language code. This parameter is not supported in the current version.
+   * The language in BCP 47 format. This parameter is not supported in the current version.
    * 
    * @example
    * zh-hans

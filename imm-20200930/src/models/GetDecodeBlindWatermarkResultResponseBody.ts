@@ -16,12 +16,12 @@ export class GetDecodeBlindWatermarkResultResponseBody extends $dara.Model {
    * The watermark content.
    * 
    * @example
-   * 阿里云版权所有
+   * Alibaba Cloud Copyright
    */
   content?: string;
   /**
    * @remarks
-   * The time when the task ended. The time is in the ISO 8601 UTC timestamp format with millisecond precision.
+   * The end time of the task. Format: ISO 8601 UTC timestamp with millisecond precision.
    * 
    * @example
    * 2024-03-03T09:45:56.87Z
@@ -45,7 +45,7 @@ export class GetDecodeBlindWatermarkResultResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The project name.
+   * The name of the project.
    * 
    * @example
    * test-project
@@ -53,7 +53,7 @@ export class GetDecodeBlindWatermarkResultResponseBody extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 93126E40-0296-4129-95E3-AFAC709372E5
@@ -61,7 +61,7 @@ export class GetDecodeBlindWatermarkResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The time when the task started. The time is in the ISO 8601 UTC timestamp format with millisecond precision.
+   * The start time of the task. Format: ISO 8601 UTC timestamp with millisecond precision.
    * 
    * @example
    * 2024-03-03T09:44:31.029Z
@@ -69,7 +69,7 @@ export class GetDecodeBlindWatermarkResultResponseBody extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The task status.
+   * The running status of the task.
    * 
    * @example
    * Succeeded
@@ -93,7 +93,7 @@ export class GetDecodeBlindWatermarkResultResponseBody extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The custom information.
+   * The user-defined data.
    * 
    * @example
    * {"ID": "user1","Name": "test-user1","Avatar": "http://example.com?id=user1"}

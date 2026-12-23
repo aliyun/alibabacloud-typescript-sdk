@@ -6,20 +6,8 @@ import { SmartClusterConfig } from "./SmartClusterConfig";
 
 
 export class DatasetConfig extends $dara.Model {
-  /**
-   * @remarks
-   * The content awareness configuration.
-   */
   insights?: InsightsConfig;
-  /**
-   * @remarks
-   * The reverse image search configuration.
-   */
   reverseImage?: ReverseImageConfig;
-  /**
-   * @remarks
-   * The intelligent clustering configuration.
-   */
   smartCluster?: SmartClusterConfig;
   static names(): { [key: string]: string } {
     return {

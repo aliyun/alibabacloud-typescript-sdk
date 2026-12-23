@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateTriggerShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The processing templates.
+   * The list of processing templates.
    */
   actionsShrink?: string;
   /**
    * @remarks
-   * The ID of the trigger. You can obtain the ID of the trigger from the response of the [CreateTrigger](https://help.aliyun.com/document_detail/479912.html) operation.
+   * The data ingestion ID. For more information about how to obtain the ID, see [Create a trigger](https://help.aliyun.com/document_detail/479912.html).
    * 
    * This parameter is required.
    * 
@@ -20,12 +20,12 @@ export class UpdateTriggerShrinkRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The data source configurations.
+   * The input datasource config.
    */
   inputShrink?: string;
   /**
    * @remarks
-   * The name of the project. You can obtain the name of the project from the response of the [CreateProject](https://help.aliyun.com/document_detail/478153.html) operation.
+   * The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class UpdateTriggerShrinkRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The custom tags. You can search for or filter asynchronous tasks by custom tag.
+   * The custom labels used to search and filter asynchronous tasks.
    * 
    * @example
    * {"test": "val1"}

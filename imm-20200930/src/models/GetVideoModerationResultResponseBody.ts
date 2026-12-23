@@ -13,7 +13,7 @@ export class GetVideoModerationResultResponseBodyModerationResultFramesBlockFram
   label?: string;
   /**
    * @remarks
-   * The offset of the frame.
+   * The frame offset.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class GetVideoModerationResultResponseBodyModerationResultFramesBlockFram
   offset?: number;
   /**
    * @remarks
-   * The confidence score of the violation.
+   * The confidence level of the violation.
    * 
    * @example
    * 10
@@ -55,12 +55,12 @@ export class GetVideoModerationResultResponseBodyModerationResultFramesBlockFram
 export class GetVideoModerationResultResponseBodyModerationResultFrames extends $dara.Model {
   /**
    * @remarks
-   * The frames that contain violations.
+   * The non-compliant frames.
    */
   blockFrames?: GetVideoModerationResultResponseBodyModerationResultFramesBlockFrames[];
   /**
    * @remarks
-   * The total number of frames inspected.
+   * The total number of detected frames.
    * 
    * @example
    * 12
@@ -100,16 +100,16 @@ export class GetVideoModerationResultResponseBodyModerationResult extends $dara.
   categories?: string[];
   /**
    * @remarks
-   * The frame-related information for video and animated image moderation.
+   * The information about the frames detected in the video or animated image.
    */
   frames?: GetVideoModerationResultResponseBodyModerationResultFrames;
   /**
    * @remarks
-   * The moderation result suggestion. Valid values:
+   * The moderation suggestion. Valid values:
    * 
-   * - **block**: Violation detected.
-   * - **review**: Suspected violation.
-   * - **pass**: Passed.
+   * - **block**: Non-compliant.
+   * - **review**: Suspected.
+   * - **pass**: Compliant.
    * 
    * @example
    * block
@@ -117,7 +117,7 @@ export class GetVideoModerationResultResponseBodyModerationResult extends $dara.
   suggestion?: string;
   /**
    * @remarks
-   * The file URI. The storage address of the OSS file. The address follows the format `oss://${bucketname}/${objectname}`, where `bucketname` is the name of an OSS bucket in the same region as the current project, and `objectname` is the file path.
+   * The file URI. The storage address of the OSS file. The address format is `oss://${bucketname}/${objectname}`, where `bucketname` is the name of the OSS bucket that resides in the same region as the current project, and `objectname` is the file path.
    * 
    * @example
    * oss://test-bucket/test-object
@@ -167,7 +167,7 @@ export class GetVideoModerationResultResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The time when the task ended. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+   * The task end time. Format: ISO 8601 UTC timestamp (millisecond precision).
    * 
    * @example
    * 2023-04-03T10:20:56.87Z
@@ -191,7 +191,7 @@ export class GetVideoModerationResultResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The content moderation details.
+   * The moderation details.
    */
   moderationResult?: GetVideoModerationResultResponseBodyModerationResult;
   /**
@@ -212,7 +212,7 @@ export class GetVideoModerationResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The time when the task started. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+   * The task start time. Format: ISO 8601 UTC timestamp (millisecond precision).
    * 
    * @example
    * 2023-04-03T10:20:41.432Z
@@ -248,7 +248,7 @@ export class GetVideoModerationResultResponseBody extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The custom user data.
+   * The user-defined data.
    * 
    * @example
    * {

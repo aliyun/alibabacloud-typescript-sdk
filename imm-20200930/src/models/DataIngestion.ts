@@ -9,7 +9,7 @@ import { FastFailPolicy } from "./FastFailPolicy";
 export class DataIngestionActions extends $dara.Model {
   /**
    * @remarks
-   * The configuration of the fast-fail policy for data processing.
+   * The fast-fail policy configuration for data processing.
    */
   fastFailPolicy?: FastFailPolicy;
   /**
@@ -59,7 +59,7 @@ export class DataIngestionActions extends $dara.Model {
 export class DataIngestionNotification extends $dara.Model {
   /**
    * @remarks
-   * The MNS Endpoint.
+   * The MNS endpoint.
    * 
    * @example
    * http://1111111111.mns.cn-hangzhou.aliyuncs.com
@@ -169,12 +169,12 @@ export class DataIngestionStatistic extends $dara.Model {
 export class DataIngestion extends $dara.Model {
   /**
    * @remarks
-   * A list of processing templates.
+   * The list of processing templates.
    */
   actions?: DataIngestionActions[];
   /**
    * @remarks
-   * The time when the task was created.
+   * The task creation time.
    * 
    * @example
    * 2020-11-10T03:50:28Z
@@ -190,7 +190,7 @@ export class DataIngestion extends $dara.Model {
   error?: string;
   /**
    * @remarks
-   * The unique ID of the data ingestion.
+   * The unique identifier of the data import.
    * 
    * @example
    * trigger-9f72636a-0f0c-4baf-ae78-38b27bfe****
@@ -211,12 +211,12 @@ export class DataIngestion extends $dara.Model {
   marker?: string;
   /**
    * @remarks
-   * The notification for task completion.
+   * The task completion notification.
    */
   notification?: DataIngestionNotification;
   /**
    * @remarks
-   * The scanning phase.
+   * The scan phase.
    * 
    * @example
    * IncrementalScanning
@@ -232,17 +232,12 @@ export class DataIngestion extends $dara.Model {
   serviceRole?: string;
   /**
    * @remarks
-   * The state of the batch processing task:
-   * 
+   * The batch task status. Valid values:
    * - Ready: The task is ready. A newly created task is in the Ready state.
-   * 
-   * - Running: The task is running. This is the state of a task that is executing normally.
-   * 
-   * - Failed: The task failed. An error occurred during task execution, and the task cannot be automatically recovered.
-   * 
-   * - Suspended: The task is paused.
-   * 
-   * - Succeeded: The task is complete.
+   * - Running: The task is running. This is the normal execution state.
+   * - Failed: The task failed. An error occurred during task execution and the task cannot be automatically recovered.
+   * - Suspended: The task is suspended.
+   * - Succeeded: The task is completed.
    * 
    * @example
    * Succeeded
@@ -256,11 +251,14 @@ export class DataIngestion extends $dara.Model {
   /**
    * @remarks
    * The task tags.
+   * 
+   * @example
+   * {"key1": "value1", "key2": "value2"}
    */
   tags?: { [key: string]: any };
   /**
    * @remarks
-   * The time when the task was last updated.
+   * The task update time.
    * 
    * @example
    * 2021-12-18T07:40:29Z

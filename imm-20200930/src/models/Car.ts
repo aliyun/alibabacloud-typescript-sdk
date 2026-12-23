@@ -7,22 +7,30 @@ import { LicensePlate } from "./LicensePlate";
 export class Car extends $dara.Model {
   /**
    * @remarks
-   * The boundary information.
+   * The bounding box of the vehicle.
    */
   boundary?: Boundary;
   /**
    * @remarks
-   * The vehicle color. Valid values
+   * The vehicle color. Valid values:
    * 
-   * *   white
-   * *   grey
-   * *   yellow
-   * *   red
-   * *   green
-   * *   blue
-   * *   black
-   * *   purple
-   * *   brown
+   * - white: White.
+   * 
+   * - grey: Grey.
+   * 
+   * - yellow: Yellow.
+   * 
+   * - red: Red.
+   * 
+   * - green: Green.
+   * 
+   * - blue: Blue.
+   * 
+   * - black: Black.
+   * 
+   * - purple: Purple.
+   * 
+   * - brown: Brown.
    * 
    * @example
    * white
@@ -30,7 +38,7 @@ export class Car extends $dara.Model {
   carColor?: string;
   /**
    * @remarks
-   * The confidence level of the vehicle color. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+   * The confidence level of the vehicle color. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
    * 
    * @example
    * 0.604
@@ -40,10 +48,13 @@ export class Car extends $dara.Model {
    * @remarks
    * The vehicle type. Valid values:
    * 
-   * *   car
-   * *   bus
-   * *   truck
-   * *   van
+   * - car: Car.
+   * 
+   * - bus: Bus.
+   * 
+   * - truck: Truck.
+   * 
+   * - van: Van.
    * 
    * @example
    * van
@@ -51,7 +62,7 @@ export class Car extends $dara.Model {
   carType?: string;
   /**
    * @remarks
-   * The confidence level of the vehicle type. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+   * The confidence level of the vehicle type. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
    * 
    * @example
    * 0.516
@@ -59,7 +70,7 @@ export class Car extends $dara.Model {
   carTypeConfidence?: number;
   /**
    * @remarks
-   * The confidence level of the vehicle detection result. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+   * The confidence level of the vehicle. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
    * 
    * @example
    * 0.999
@@ -67,7 +78,7 @@ export class Car extends $dara.Model {
   confidence?: number;
   /**
    * @remarks
-   * The license plates.
+   * The list of license plates.
    */
   licensePlates?: LicensePlate[];
   static names(): { [key: string]: string } {

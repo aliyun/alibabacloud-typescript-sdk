@@ -16,7 +16,7 @@ export class CreateFigureClustersMergingTaskRequest extends $dara.Model {
   datasetName?: string;
   /**
    * @remarks
-   * The ID of the source clustering group. You must specify a value for either \\`From\\` or \\`Froms\\`. You cannot specify values for both parameters.
+   * The ID of the source clustering group. You must specify a value for either \`From\` or \`Froms\`. You cannot specify values for both parameters.
    * 
    * @example
    * Cluster-2ab85905-23ba-4632-b2d8-1c21cfe****
@@ -24,7 +24,7 @@ export class CreateFigureClustersMergingTaskRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * A list of the IDs of the source clustering groups. You must specify a value for either \\`From\\` or \\`Froms\\`. You cannot specify values for both parameters. The list can contain up to 100 IDs.
+   * A list of the IDs of the source clustering groups. You must specify a value for either \`From\` or \`Froms\`. You cannot specify values for both parameters. The list can contain up to 100 IDs.
    */
   froms?: string[];
   /**

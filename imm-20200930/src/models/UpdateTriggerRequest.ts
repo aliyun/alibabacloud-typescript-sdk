@@ -6,7 +6,7 @@ import { Input } from "./Input";
 export class UpdateTriggerRequestActions extends $dara.Model {
   /**
    * @remarks
-   * The template name.
+   * The name of the template.
    * 
    * @example
    * doc/convert
@@ -14,7 +14,7 @@ export class UpdateTriggerRequestActions extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The template parameters.
+   * The list of template parameters.
    */
   parameters?: string[];
   static names(): { [key: string]: string } {
@@ -46,12 +46,12 @@ export class UpdateTriggerRequestActions extends $dara.Model {
 export class UpdateTriggerRequest extends $dara.Model {
   /**
    * @remarks
-   * The processing templates.
+   * The list of processing templates.
    */
   actions?: UpdateTriggerRequestActions[];
   /**
    * @remarks
-   * The ID of the trigger. You can obtain the ID of the trigger from the response of the [CreateTrigger](https://help.aliyun.com/document_detail/479912.html) operation.
+   * The data ingestion ID. For more information about how to obtain the ID, see [Create a trigger](https://help.aliyun.com/document_detail/479912.html).
    * 
    * This parameter is required.
    * 
@@ -61,12 +61,12 @@ export class UpdateTriggerRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The data source configurations.
+   * The input datasource config.
    */
   input?: Input;
   /**
    * @remarks
-   * The name of the project. You can obtain the name of the project from the response of the [CreateProject](https://help.aliyun.com/document_detail/478153.html) operation.
+   * The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
    * 
    * This parameter is required.
    * 
@@ -76,7 +76,7 @@ export class UpdateTriggerRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The custom tags. You can search for or filter asynchronous tasks by custom tag.
+   * The custom labels used to search and filter asynchronous tasks.
    * 
    * @example
    * {"test": "val1"}

@@ -6,15 +6,24 @@ import { AssumeRoleChainNode } from "./AssumeRoleChainNode";
 export class AssumeRoleChain extends $dara.Model {
   /**
    * @remarks
-   * The authorization chains.
+   * The list of authorization links.
    */
   chain?: AssumeRoleChainNode[];
   /**
    * @remarks
-   * The policy.
+   * The authorization policy.
    * 
    * @example
-   * test
+   * {
+   *   "Statement": [
+   *     {
+   *       "Action": "oss:*",
+   *       "Effect": "Allow",
+   *       "Resource": "*"
+   *     }
+   *   ],
+   *   "Version": "1"
+   * }
    */
   policy?: string;
   static names(): { [key: string]: string } {

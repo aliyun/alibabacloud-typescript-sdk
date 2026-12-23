@@ -7,25 +7,9 @@ import { DocumentReadSummaryOption } from "./DocumentReadSummaryOption";
 
 
 export class DocumentReadOption extends $dara.Model {
-  /**
-   * @remarks
-   * The document intensive reading keyword extraction options.
-   */
   keyword?: DocumentReadKeywordOption;
-  /**
-   * @remarks
-   * The document intensive reading guide options.
-   */
   narrator?: DocumentReadNarratorOption;
-  /**
-   * @remarks
-   * The document intensive reading question guide options.
-   */
   question?: DocumentReadQuestionOption;
-  /**
-   * @remarks
-   * The document intensive reading summary options.
-   */
   summary?: DocumentReadSummaryOption;
   static names(): { [key: string]: string } {
     return {

@@ -9,17 +9,17 @@ export class ContextualMessage extends $dara.Model {
    * The message content.
    * 
    * @example
-   * 你好
+   * Hello
    */
   content?: string;
   /**
    * @remarks
-   * The files involved in the dialogue.
+   * The list of files in the conversation.
    */
   files?: ContextualFile[];
   /**
    * @remarks
-   * The role in the dialogue.
+   * The conversation role.
    * 
    * @example
    * user
