@@ -21,10 +21,16 @@ export class CreateTokenPlanKeyRequest extends $dara.Model {
    * API key description
    */
   description?: string;
+  /**
+   * @example
+   * 默认API Key
+   */
+  name?: string;
   static names(): { [key: string]: string } {
     return {
       accountId: 'AccountId',
       description: 'Description',
+      name: 'Name',
     };
   }
 
@@ -32,6 +38,7 @@ export class CreateTokenPlanKeyRequest extends $dara.Model {
     return {
       accountId: 'string',
       description: 'string',
+      name: 'string',
     };
   }
 

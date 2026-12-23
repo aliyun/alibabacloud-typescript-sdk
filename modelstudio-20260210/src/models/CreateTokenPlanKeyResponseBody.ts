@@ -28,6 +28,11 @@ export class CreateTokenPlanKeyResponseBodyData extends $dara.Model {
    */
   description?: string;
   /**
+   * @example
+   * MAIN
+   */
+  keyType?: string;
+  /**
    * @remarks
    * The masked API key returned by Model Studio, such as sk_***cdef.
    * 
@@ -35,6 +40,16 @@ export class CreateTokenPlanKeyResponseBodyData extends $dara.Model {
    * sk_***6
    */
   maskedApiKey?: string;
+  /**
+   * @example
+   * 默认API Key
+   */
+  name?: string;
+  /**
+   * @example
+   * 12345
+   */
+  parentApiKeyId?: string;
   /**
    * @remarks
    * The plaintext API key returned by Model Studio. This key is returned only once upon creation.
@@ -56,7 +71,10 @@ export class CreateTokenPlanKeyResponseBodyData extends $dara.Model {
       apiKeyId: 'ApiKeyId',
       createdAt: 'CreatedAt',
       description: 'Description',
+      keyType: 'KeyType',
       maskedApiKey: 'MaskedApiKey',
+      name: 'Name',
+      parentApiKeyId: 'ParentApiKeyId',
       plainApiKey: 'PlainApiKey',
       sourceId: 'SourceId',
     };
@@ -67,7 +85,10 @@ export class CreateTokenPlanKeyResponseBodyData extends $dara.Model {
       apiKeyId: 'string',
       createdAt: 'string',
       description: 'string',
+      keyType: 'string',
       maskedApiKey: 'string',
+      name: 'string',
+      parentApiKeyId: 'string',
       plainApiKey: 'string',
       sourceId: 'string',
     };

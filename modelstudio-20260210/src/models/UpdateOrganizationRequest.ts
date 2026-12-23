@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateOrganizationRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the organization.
+   * The organization description.
    * 
    * @example
    * New organization description
@@ -13,7 +13,7 @@ export class UpdateOrganizationRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the organization.
+   * The organization name.
    * 
    * @example
    * New organization name

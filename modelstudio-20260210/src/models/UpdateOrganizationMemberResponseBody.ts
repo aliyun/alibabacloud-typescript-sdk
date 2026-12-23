@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateOrganizationMemberResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. This parameter is empty if the request is successful.
+   * The response status code.
    * 
    * @example
    * 200
@@ -16,12 +16,12 @@ export class UpdateOrganizationMemberResponseBody extends $dara.Model {
    * The HTTP status code.
    * 
    * @example
-   * None
+   * 200
    */
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message. This parameter is empty if the request is successful.
+   * The response message.
    * 
    * @example
    * Successful

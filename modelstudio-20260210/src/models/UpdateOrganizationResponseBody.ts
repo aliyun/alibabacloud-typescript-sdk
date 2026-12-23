@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateOrganizationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The description of the organization.
+   * The organization description.
    * 
    * @example
    * Organization description
@@ -13,7 +13,7 @@ export class UpdateOrganizationResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The time when the organization was created.
+   * The creation time.
    * 
    * @example
    * 2025-12-11T02:19:27Z
@@ -21,7 +21,7 @@ export class UpdateOrganizationResponseBodyData extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the organization was updated.
+   * The update time.
    * 
    * @example
    * 2025-07-08 13:59:11
@@ -29,7 +29,7 @@ export class UpdateOrganizationResponseBodyData extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The name of the organization.
+   * The organization name.
    * 
    * @example
    * Organization name
@@ -37,7 +37,7 @@ export class UpdateOrganizationResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the product namespace.
+   * The product namespace ID.
    * 
    * @example
    * namespace-1
@@ -45,7 +45,7 @@ export class UpdateOrganizationResponseBodyData extends $dara.Model {
   namespaceId?: string;
   /**
    * @remarks
-   * The ID of the organization.
+   * The organization ID.
    * 
    * @example
    * org_123456789
@@ -70,7 +70,6 @@ export class UpdateOrganizationResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The status. Valid values:
-   * 
    * - ACTIVE
    * - FROZEN
    * 
@@ -134,7 +133,7 @@ export class UpdateOrganizationResponseBody extends $dara.Model {
    * The HTTP status code.
    * 
    * @example
-   * None
+   * 200
    */
   httpStatusCode?: number;
   /**
@@ -147,7 +146,7 @@ export class UpdateOrganizationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The request ID.
    * 
    * @example
    * EC0B0D42-A88C-55F5-AF48-498B8207F6BC

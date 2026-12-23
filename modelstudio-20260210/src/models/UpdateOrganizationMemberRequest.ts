@@ -10,7 +10,7 @@ export class UpdateOrganizationMemberRequest extends $dara.Model {
   accountIds?: string[];
   /**
    * @remarks
-   * The code of the new role. In batch operations, this role is applied to all specified accounts.
+   * The code of the new role. In batch operations, all accounts are updated to this role.
    * 
    * This parameter is required.
    * 

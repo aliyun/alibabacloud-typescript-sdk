@@ -333,6 +333,10 @@ export default class Client extends OpenApi {
       query["Description"] = request.description;
     }
 
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: headers,
       query: OpenApiUtil.query(query),
@@ -546,6 +550,89 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.
+   * 
+   * @remarks
+   * This operation performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.
+   * ### Before you begin
+   * The identity used to invoke the operation must have access permissions to the target workspace. Before the shutdown of audit logs, you must first perform a shutdown of inference logs for the same workspace.
+   * ### Usage notes
+   * - Currently, only `resourceType=model` and `resourceId=all` are supported.
+   * - If both audit logs and inference logs are enabled, invoke this operation with `telemetryType=InferenceLog` first, and then invoke it with `telemetryType=AuditLog`.
+   * - Repeated invocations with the same configuration after shutdown do not update the configuration again. However, concurrent changes may still return a fault indicating that status changes are too frequent.
+   * - This operation performs a shutdown of the log delivery configuration. The retention of historical logs is managed by the data retention policy in Simple Log Service.
+   * - After a successful invocation, you can query the configuration by using `GetTelemetrySettings`. To re-enable the configuration, invoke `EnableTelemetry`.
+   * 
+   * @param request - DisableTelemetryRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DisableTelemetryResponse
+   */
+  async disableTelemetryWithOptions(request: $_model.DisableTelemetryRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DisableTelemetryResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.locale)) {
+      query["locale"] = request.locale;
+    }
+
+    if (!$dara.isNull(request.resourceId)) {
+      query["resourceId"] = request.resourceId;
+    }
+
+    if (!$dara.isNull(request.resourceType)) {
+      query["resourceType"] = request.resourceType;
+    }
+
+    if (!$dara.isNull(request.telemetryType)) {
+      query["telemetryType"] = request.telemetryType;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["workspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DisableTelemetry",
+      version: "2026-02-10",
+      protocol: "HTTPS",
+      pathname: `/modelstudio/telemetry-settings/disable`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DisableTelemetryResponse>(await this.callApi(params, req, runtime), new $_model.DisableTelemetryResponse({}));
+  }
+
+  /**
+   * Performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.
+   * 
+   * @remarks
+   * This operation performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.
+   * ### Before you begin
+   * The identity used to invoke the operation must have access permissions to the target workspace. Before the shutdown of audit logs, you must first perform a shutdown of inference logs for the same workspace.
+   * ### Usage notes
+   * - Currently, only `resourceType=model` and `resourceId=all` are supported.
+   * - If both audit logs and inference logs are enabled, invoke this operation with `telemetryType=InferenceLog` first, and then invoke it with `telemetryType=AuditLog`.
+   * - Repeated invocations with the same configuration after shutdown do not update the configuration again. However, concurrent changes may still return a fault indicating that status changes are too frequent.
+   * - This operation performs a shutdown of the log delivery configuration. The retention of historical logs is managed by the data retention policy in Simple Log Service.
+   * - After a successful invocation, you can query the configuration by using `GetTelemetrySettings`. To re-enable the configuration, invoke `EnableTelemetry`.
+   * 
+   * @param request - DisableTelemetryRequest
+   * @returns DisableTelemetryResponse
+   */
+  async disableTelemetry(request: $_model.DisableTelemetryRequest): Promise<$_model.DisableTelemetryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.disableTelemetryWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Enables an API key.
    * 
    * @remarks
@@ -588,6 +675,111 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.enableApiKeyWithOptions(apiKeyId, request, headers, runtime);
+  }
+
+  /**
+   * Enables audit or inference log delivery for all models in a specified workspace.
+   * 
+   * @remarks
+   * *Make sure that you fully understand the [Billable methods and pricing](https://www.alibabacloud.com/help/en/sls/billing-overview/) of Simple Log Service before you invoke this operation.**
+   * This operation enables model log telemetry for a specified workspace and configures log delivery to a log storage instance after initialization.
+   * The following telemetry types are supported:
+   * - **Model audit logs**: Records information such as the request identity, model name, duration, invocation status, and usage of model invocations.
+   * - **Model inference logs**: Records the input and output information of model invocations.
+   * ### Before you begin
+   * 1. Simple Log Service is activated, and the service-linked role for Simple Log Service is authorized.
+   * 2. The caller has access permissions to the target workspace.
+   * 3. You have called `InitTelemetryStoreInstance` to initialize the storage instance for the corresponding log type, and confirmed that `instanceStatus` is `Ready` by calling `GetTelemetryStoreInstance`.
+   * 4. Before enabling inference logs, you must first enable audit logs for the same workspace.
+   * The mapping between the log types of this operation and the storage instance operations is as follows:
+   * | `telemetryType` of this operation | `serviceType` of the storage instance operation |
+   * |---|---|
+   * | `AuditLog` | `ModelAuditLog` |
+   * | `InferenceLog` | `ModelInferenceLog` |
+   * ### Usage notes
+   * - Currently, log delivery can only be enabled for all models in the target workspace. `resourceType` must be set to `model`, and `resourceId` must be set to `all`.
+   * - You must call this operation separately to enable audit logs and inference logs.
+   * - Repeated calls with the same configuration that is already enabled do not update the configuration again. Concurrent changes may still return an error indicating that the status changes too frequently.
+   * - After a successful call, you can query the telemetry settings by calling `GetTelemetrySettings` and disable log delivery by calling `DisableTelemetry`.
+   * 
+   * @param request - EnableTelemetryRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns EnableTelemetryResponse
+   */
+  async enableTelemetryWithOptions(request: $_model.EnableTelemetryRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.EnableTelemetryResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.locale)) {
+      query["locale"] = request.locale;
+    }
+
+    if (!$dara.isNull(request.resourceId)) {
+      query["resourceId"] = request.resourceId;
+    }
+
+    if (!$dara.isNull(request.resourceType)) {
+      query["resourceType"] = request.resourceType;
+    }
+
+    if (!$dara.isNull(request.telemetryType)) {
+      query["telemetryType"] = request.telemetryType;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["workspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "EnableTelemetry",
+      version: "2026-02-10",
+      protocol: "HTTPS",
+      pathname: `/modelstudio/telemetry-settings/enable`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.EnableTelemetryResponse>(await this.callApi(params, req, runtime), new $_model.EnableTelemetryResponse({}));
+  }
+
+  /**
+   * Enables audit or inference log delivery for all models in a specified workspace.
+   * 
+   * @remarks
+   * *Make sure that you fully understand the [Billable methods and pricing](https://www.alibabacloud.com/help/en/sls/billing-overview/) of Simple Log Service before you invoke this operation.**
+   * This operation enables model log telemetry for a specified workspace and configures log delivery to a log storage instance after initialization.
+   * The following telemetry types are supported:
+   * - **Model audit logs**: Records information such as the request identity, model name, duration, invocation status, and usage of model invocations.
+   * - **Model inference logs**: Records the input and output information of model invocations.
+   * ### Before you begin
+   * 1. Simple Log Service is activated, and the service-linked role for Simple Log Service is authorized.
+   * 2. The caller has access permissions to the target workspace.
+   * 3. You have called `InitTelemetryStoreInstance` to initialize the storage instance for the corresponding log type, and confirmed that `instanceStatus` is `Ready` by calling `GetTelemetryStoreInstance`.
+   * 4. Before enabling inference logs, you must first enable audit logs for the same workspace.
+   * The mapping between the log types of this operation and the storage instance operations is as follows:
+   * | `telemetryType` of this operation | `serviceType` of the storage instance operation |
+   * |---|---|
+   * | `AuditLog` | `ModelAuditLog` |
+   * | `InferenceLog` | `ModelInferenceLog` |
+   * ### Usage notes
+   * - Currently, log delivery can only be enabled for all models in the target workspace. `resourceType` must be set to `model`, and `resourceId` must be set to `all`.
+   * - You must call this operation separately to enable audit logs and inference logs.
+   * - Repeated calls with the same configuration that is already enabled do not update the configuration again. Concurrent changes may still return an error indicating that the status changes too frequently.
+   * - After a successful call, you can query the telemetry settings by calling `GetTelemetrySettings` and disable log delivery by calling `DisableTelemetry`.
+   * 
+   * @param request - EnableTelemetryRequest
+   * @returns EnableTelemetryResponse
+   */
+  async enableTelemetry(request: $_model.EnableTelemetryRequest): Promise<$_model.EnableTelemetryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.enableTelemetryWithOptions(request, headers, runtime);
   }
 
   /**
@@ -1000,6 +1192,180 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the observability settings for model audit logs or inference logs of the current account.
+   * 
+   * @remarks
+   * This operation queries the observability configurations for model audit logs or inference logs of the current account.
+   * ### Query scope
+   * - resourceType currently supports only `model`. resourceIds currently supports only `["all"]`.
+   * - If a sub-workspace ID is used, only the configurations of that workspace are returned.
+   * - If a main workspace ID is used, configurations of multiple workspaces under the account may be returned. Refer to the workspaceId in each record.
+   * - Use telemetryType=AuditLog to query audit logs and telemetryType=InferenceLog to query inference logs.
+   * ### Result description
+   * This operation returns the saved observability settings. It does not perform storage initialization or toggle operations, nor does it check the actual delivery status of Simple Log Service (SLS) or CloudMonitor (CMS) in real time. If no matching configuration is found, data: [] is returned. An empty array is not equivalent to returning a `disable` record.
+   * telemetryStatus=`enable` indicates that the configuration is enabled, and `disable` indicates that the configuration is disabled. To verify the storage readiness, call GetTelemetryStoreInstance.
+   * 
+   * @param tmpReq - GetTelemetrySettingsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetTelemetrySettingsResponse
+   */
+  async getTelemetrySettingsWithOptions(tmpReq: $_model.GetTelemetrySettingsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetTelemetrySettingsResponse> {
+    tmpReq.validate();
+    let request = new $_model.GetTelemetrySettingsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.resourceIds)) {
+      request.resourceIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.resourceIds, "resourceIds", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.locale)) {
+      query["locale"] = request.locale;
+    }
+
+    if (!$dara.isNull(request.resourceIdsShrink)) {
+      query["resourceIds"] = request.resourceIdsShrink;
+    }
+
+    if (!$dara.isNull(request.resourceType)) {
+      query["resourceType"] = request.resourceType;
+    }
+
+    if (!$dara.isNull(request.telemetryType)) {
+      query["telemetryType"] = request.telemetryType;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["workspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetTelemetrySettings",
+      version: "2026-02-10",
+      protocol: "HTTPS",
+      pathname: `/modelstudio/telemetry-settings`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetTelemetrySettingsResponse>(await this.callApi(params, req, runtime), new $_model.GetTelemetrySettingsResponse({}));
+  }
+
+  /**
+   * Queries the observability settings for model audit logs or inference logs of the current account.
+   * 
+   * @remarks
+   * This operation queries the observability configurations for model audit logs or inference logs of the current account.
+   * ### Query scope
+   * - resourceType currently supports only `model`. resourceIds currently supports only `["all"]`.
+   * - If a sub-workspace ID is used, only the configurations of that workspace are returned.
+   * - If a main workspace ID is used, configurations of multiple workspaces under the account may be returned. Refer to the workspaceId in each record.
+   * - Use telemetryType=AuditLog to query audit logs and telemetryType=InferenceLog to query inference logs.
+   * ### Result description
+   * This operation returns the saved observability settings. It does not perform storage initialization or toggle operations, nor does it check the actual delivery status of Simple Log Service (SLS) or CloudMonitor (CMS) in real time. If no matching configuration is found, data: [] is returned. An empty array is not equivalent to returning a `disable` record.
+   * telemetryStatus=`enable` indicates that the configuration is enabled, and `disable` indicates that the configuration is disabled. To verify the storage readiness, call GetTelemetryStoreInstance.
+   * 
+   * @param request - GetTelemetrySettingsRequest
+   * @returns GetTelemetrySettingsResponse
+   */
+  async getTelemetrySettings(request: $_model.GetTelemetrySettingsRequest): Promise<$_model.GetTelemetrySettingsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getTelemetrySettingsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the service activation status and observability storage instance status for the log type associated with the current account.
+   * 
+   * @remarks
+   * Queries the activation status of Simple Log Service and the observability storage instance status for the log type associated with the current account. This operation does not create a new observability storage instance or enable log delivery for the workspace.
+   * ### Prerequisites and sharing scope
+   * - The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.
+   * - Model log storage instances are shared by account, current service region, and log type. The `workspaceId` is used for authentication and call context, and does not mean that each workspace has an independent storage instance.
+   * - `serviceType=ModelAuditLog` corresponds to model audit logs. `ModelInferenceLog` corresponds to model inference logs.
+   * ### Response status
+   * If Simple Log Service is not activated, the operation can still return `success=true` and `serviceOpenStatus=false`. In this case, the instance status and instance information may be empty. Activate Simple Log Service first.
+   * If Simple Log Service is activated, determine the instance status based on `instanceStatus`:
+   * | instanceStatus | Meaning | Recommended action |
+   * |---|---|---|
+   * | `NotExist` | No storage instance is found. | Call `InitTelemetryStoreInstance` to initialize the instance. |
+   * | `NotReady` | The instance is being initialized or is temporarily unavailable for queries. | Retry the query later. |
+   * | `Ready` | The storage instance is ready. | Call `EnableTelemetry` to enable log delivery. |
+   * `success=true` only indicates that the current query is successful. It does not mean that the instance is ready or that log delivery is enabled. To check the log delivery switch, call `GetTelemetrySettings`.
+   * 
+   * @param request - GetTelemetryStoreInstanceRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetTelemetryStoreInstanceResponse
+   */
+  async getTelemetryStoreInstanceWithOptions(request: $_model.GetTelemetryStoreInstanceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetTelemetryStoreInstanceResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.locale)) {
+      query["locale"] = request.locale;
+    }
+
+    if (!$dara.isNull(request.serviceType)) {
+      query["serviceType"] = request.serviceType;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["workspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetTelemetryStoreInstance",
+      version: "2026-02-10",
+      protocol: "HTTPS",
+      pathname: `/modelstudio/telemetry-store-instances`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetTelemetryStoreInstanceResponse>(await this.callApi(params, req, runtime), new $_model.GetTelemetryStoreInstanceResponse({}));
+  }
+
+  /**
+   * Queries the service activation status and observability storage instance status for the log type associated with the current account.
+   * 
+   * @remarks
+   * Queries the activation status of Simple Log Service and the observability storage instance status for the log type associated with the current account. This operation does not create a new observability storage instance or enable log delivery for the workspace.
+   * ### Prerequisites and sharing scope
+   * - The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.
+   * - Model log storage instances are shared by account, current service region, and log type. The `workspaceId` is used for authentication and call context, and does not mean that each workspace has an independent storage instance.
+   * - `serviceType=ModelAuditLog` corresponds to model audit logs. `ModelInferenceLog` corresponds to model inference logs.
+   * ### Response status
+   * If Simple Log Service is not activated, the operation can still return `success=true` and `serviceOpenStatus=false`. In this case, the instance status and instance information may be empty. Activate Simple Log Service first.
+   * If Simple Log Service is activated, determine the instance status based on `instanceStatus`:
+   * | instanceStatus | Meaning | Recommended action |
+   * |---|---|---|
+   * | `NotExist` | No storage instance is found. | Call `InitTelemetryStoreInstance` to initialize the instance. |
+   * | `NotReady` | The instance is being initialized or is temporarily unavailable for queries. | Retry the query later. |
+   * | `Ready` | The storage instance is ready. | Call `EnableTelemetry` to enable log delivery. |
+   * `success=true` only indicates that the current query is successful. It does not mean that the instance is ready or that log delivery is enabled. To check the log delivery switch, call `GetTelemetrySettings`.
+   * 
+   * @param request - GetTelemetryStoreInstanceRequest
+   * @returns GetTelemetryStoreInstanceResponse
+   */
+  async getTelemetryStoreInstance(request: $_model.GetTelemetryStoreInstanceRequest): Promise<$_model.GetTelemetryStoreInstanceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getTelemetryStoreInstanceWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Retrieves the details and organization information of a TokenPlan account.
    * 
    * @remarks
@@ -1130,6 +1496,95 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getTokenPlanOrgInviteConfigWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Initializes the observability storage instance for the specified log type of the current account and returns the service activation status and instance status.
+   * 
+   * @remarks
+   * *Before you invoke this operation, make sure that you fully understand the [Billable methods and pricing](https://www.alibabacloud.com/help/en/sls/billing-overview/) of Simple Log Service (SLS).**
+   * Initializes the observability storage instance for the specified log type of the current account. If the instance is ready, the current instance status is returned. If initialization is required, the corresponding storage resources are created or prepared. After initialization, you must invoke `EnableTelemetry` to enable log delivery for the workspace.
+   * ### Prerequisites and sharing scope
+   * - The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.
+   * - Activate Simple Log Service first. This operation does not activate Simple Log Service on your behalf.
+   * - Model log storage instances are shared by account, current service region, and log type. The `workspaceId` is used for authentication and call context, and does not mean that each workspace has an independent storage instance.
+   * - `serviceType=ModelAuditLog` corresponds to model audit logs. `ModelInferenceLog` corresponds to model inference logs. The two log types must be initialized separately.
+   * ### Status and What to do next
+   * If Simple Log Service is not activated, the operation can return a Normal response with `success=true` and `serviceOpenStatus=false`. The instance status and instance information may be empty. Activate Simple Log Service first.
+   * | instanceStatus | Meaning | Recommended operation |
+   * |---|---|---|
+   * | `NotExist` | No storage instance is found. | Invoke `InitTelemetryStoreInstance` to initialize the instance. |
+   * | `NotReady` | The instance is in initialization or is temporarily unqueryable. | Query again later. |
+   * | `Ready` | The storage instance is ready. | Invoke `EnableTelemetry` to enable delivery. |
+   * Initialization may not be completed within a single invoke. If `NotReady` is returned, invoke `GetTelemetryStoreInstance` later to query the status, and then invoke `EnableTelemetry` after the status becomes `Ready`. If a ready instance already exists, repeated invokes return the existing instance status.
+   * `success=true` indicates that the current request is processed successfully. It does not indicate that the instance is ready or that log delivery for the workspace is enabled.
+   * 
+   * @param request - InitTelemetryStoreInstanceRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns InitTelemetryStoreInstanceResponse
+   */
+  async initTelemetryStoreInstanceWithOptions(request: $_model.InitTelemetryStoreInstanceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.InitTelemetryStoreInstanceResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.locale)) {
+      query["locale"] = request.locale;
+    }
+
+    if (!$dara.isNull(request.serviceType)) {
+      query["serviceType"] = request.serviceType;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["workspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "InitTelemetryStoreInstance",
+      version: "2026-02-10",
+      protocol: "HTTPS",
+      pathname: `/modelstudio/telemetry-store-instances`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.InitTelemetryStoreInstanceResponse>(await this.callApi(params, req, runtime), new $_model.InitTelemetryStoreInstanceResponse({}));
+  }
+
+  /**
+   * Initializes the observability storage instance for the specified log type of the current account and returns the service activation status and instance status.
+   * 
+   * @remarks
+   * *Before you invoke this operation, make sure that you fully understand the [Billable methods and pricing](https://www.alibabacloud.com/help/en/sls/billing-overview/) of Simple Log Service (SLS).**
+   * Initializes the observability storage instance for the specified log type of the current account. If the instance is ready, the current instance status is returned. If initialization is required, the corresponding storage resources are created or prepared. After initialization, you must invoke `EnableTelemetry` to enable log delivery for the workspace.
+   * ### Prerequisites and sharing scope
+   * - The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.
+   * - Activate Simple Log Service first. This operation does not activate Simple Log Service on your behalf.
+   * - Model log storage instances are shared by account, current service region, and log type. The `workspaceId` is used for authentication and call context, and does not mean that each workspace has an independent storage instance.
+   * - `serviceType=ModelAuditLog` corresponds to model audit logs. `ModelInferenceLog` corresponds to model inference logs. The two log types must be initialized separately.
+   * ### Status and What to do next
+   * If Simple Log Service is not activated, the operation can return a Normal response with `success=true` and `serviceOpenStatus=false`. The instance status and instance information may be empty. Activate Simple Log Service first.
+   * | instanceStatus | Meaning | Recommended operation |
+   * |---|---|---|
+   * | `NotExist` | No storage instance is found. | Invoke `InitTelemetryStoreInstance` to initialize the instance. |
+   * | `NotReady` | The instance is in initialization or is temporarily unqueryable. | Query again later. |
+   * | `Ready` | The storage instance is ready. | Invoke `EnableTelemetry` to enable delivery. |
+   * Initialization may not be completed within a single invoke. If `NotReady` is returned, invoke `GetTelemetryStoreInstance` later to query the status, and then invoke `EnableTelemetry` after the status becomes `Ready`. If a ready instance already exists, repeated invokes return the existing instance status.
+   * `success=true` indicates that the current request is processed successfully. It does not indicate that the instance is ready or that log delivery for the workspace is enabled.
+   * 
+   * @param request - InitTelemetryStoreInstanceRequest
+   * @returns InitTelemetryStoreInstanceResponse
+   */
+  async initTelemetryStoreInstance(request: $_model.InitTelemetryStoreInstanceRequest): Promise<$_model.InitTelemetryStoreInstanceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.initTelemetryStoreInstanceWithOptions(request, headers, runtime);
   }
 
   /**
@@ -2000,7 +2455,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the organization information.
+   * Updates the organization information.
    * 
    * @param request - UpdateOrganizationRequest
    * @param headers - map
@@ -2037,7 +2492,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the organization information.
+   * Updates the organization information.
    * 
    * @param request - UpdateOrganizationRequest
    * @returns UpdateOrganizationResponse
@@ -2049,7 +2504,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the roles of organization members.
+   * Updates the roles of organization members.
    * 
    * @param request - UpdateOrganizationMemberRequest
    * @param headers - map
@@ -2086,7 +2541,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the roles of organization members.
+   * Updates the roles of organization members.
    * 
    * @param request - UpdateOrganizationMemberRequest
    * @returns UpdateOrganizationMemberResponse

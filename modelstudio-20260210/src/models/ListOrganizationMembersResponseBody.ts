@@ -318,6 +318,11 @@ export class ListOrganizationMembersResponseBodyData extends $dara.Model {
    */
   accountName?: string;
   /**
+   * @example
+   * 1
+   */
+  apiKeyCount?: number;
+  /**
    * @remarks
    * API Key ID
    * 
@@ -404,6 +409,7 @@ export class ListOrganizationMembersResponseBodyData extends $dara.Model {
       accountBizId: 'AccountBizId',
       accountId: 'AccountId',
       accountName: 'AccountName',
+      apiKeyCount: 'ApiKeyCount',
       apiKeyId: 'ApiKeyId',
       email: 'Email',
       gmtCreate: 'GmtCreate',
@@ -423,6 +429,7 @@ export class ListOrganizationMembersResponseBodyData extends $dara.Model {
       accountBizId: 'string',
       accountId: 'string',
       accountName: 'string',
+      apiKeyCount: 'number',
       apiKeyId: 'string',
       email: 'string',
       gmtCreate: 'string',

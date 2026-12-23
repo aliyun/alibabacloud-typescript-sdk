@@ -12,6 +12,11 @@ export class RotateTokenPlanKeyResponseBodyData extends $dara.Model {
    */
   apiKeyId?: string;
   /**
+   * @example
+   * MAIN
+   */
+  keyType?: string;
+  /**
    * @remarks
    * The new masked API key returned by Model Studio, such as sk_***cdef.
    * 
@@ -19,6 +24,11 @@ export class RotateTokenPlanKeyResponseBodyData extends $dara.Model {
    * sk_***6
    */
   maskedApiKey?: string;
+  /**
+   * @example
+   * 123456
+   */
+  parentApiKeyId?: string;
   /**
    * @remarks
    * The new plaintext API key returned by Model Studio. This key is returned only once during the reset operation.
@@ -46,7 +56,9 @@ export class RotateTokenPlanKeyResponseBodyData extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       apiKeyId: 'ApiKeyId',
+      keyType: 'KeyType',
       maskedApiKey: 'MaskedApiKey',
+      parentApiKeyId: 'ParentApiKeyId',
       plainApiKey: 'PlainApiKey',
       resetAt: 'ResetAt',
       sourceId: 'SourceId',
@@ -56,7 +68,9 @@ export class RotateTokenPlanKeyResponseBodyData extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       apiKeyId: 'string',
+      keyType: 'string',
       maskedApiKey: 'string',
+      parentApiKeyId: 'string',
       plainApiKey: 'string',
       resetAt: 'string',
       sourceId: 'string',
