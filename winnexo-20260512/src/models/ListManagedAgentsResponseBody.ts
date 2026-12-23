@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListManagedAgentsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * 数字员工 ID，使用十进制字符串
+   * The ID of the digital employee, represented as a decimal string.
    * 
    * @example
    * 123456
@@ -13,7 +13,7 @@ export class ListManagedAgentsResponseBodyItems extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * 使用授权模式，SPECIFIED_USERS 为指定用户，ALL_USERS 为所有用户
+   * The authorization mode. Valid values: SPECIFIED_USERS: Specified users. ALL_USERS: All users.
    * 
    * @example
    * SPECIFIED_USERS
@@ -21,15 +21,15 @@ export class ListManagedAgentsResponseBodyItems extends $dara.Model {
   authMode?: string;
   /**
    * @remarks
-   * 数字员工展示名，最长 100 字符
+   * The display name of the digital employee. Maximum length: 100 characters.
    * 
    * @example
-   * 销售助理
+   * Sales Assistant
    */
   displayName?: string;
   /**
    * @remarks
-   * 图谱技术名。未绑定时为空
+   * The technical name of the graph. This parameter is empty when no graph is bound.
    * 
    * @example
    * sales_graph
@@ -37,7 +37,7 @@ export class ListManagedAgentsResponseBodyItems extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * 数字员工是否启用
+   * Indicates whether the digital employee is enabled.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class ListManagedAgentsResponseBodyItems extends $dara.Model {
   isActive?: boolean;
   /**
    * @remarks
-   * 租户内唯一的数字员工技术名
+   * The technical name of the digital employee, which is unique within the tenant.
    * 
    * @example
    * sales_assistant
@@ -85,7 +85,7 @@ export class ListManagedAgentsResponseBodyItems extends $dara.Model {
 export class ListManagedAgentsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 业务执行状态码，成功时为 200
+   * The business execution status code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -93,12 +93,12 @@ export class ListManagedAgentsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 本页可管理的数字员工摘要，无结果时为空数组
+   * The summaries of the manageable digital employees on the current page. If no results are found, an empty array is returned.
    */
   items?: ListManagedAgentsResponseBodyItems[];
   /**
    * @remarks
-   * 业务结果描述，失败时包含错误说明
+   * The business result description. If the request fails, this parameter contains the error message.
    * 
    * @example
    * success
@@ -106,7 +106,7 @@ export class ListManagedAgentsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 当前页码。请求从 1 开始，默认第 1 页
+   * The current page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -114,7 +114,7 @@ export class ListManagedAgentsResponseBody extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * 每页条数，默认 20，最大 100
+   * The number of entries per page. Default value: 20. Maximum value: 100.
    * 
    * @example
    * 20
@@ -122,7 +122,7 @@ export class ListManagedAgentsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * 本次请求的追踪标识
+   * The tracking ID of the request.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -130,7 +130,7 @@ export class ListManagedAgentsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * 授权范围和筛选条件内的总记录数
+   * The total number of records within the authorization scope and filter conditions.
    * 
    * @example
    * 1

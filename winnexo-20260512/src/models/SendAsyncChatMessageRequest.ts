@@ -220,12 +220,52 @@ export class SendAsyncChatMessageRequestFiles extends $dara.Model {
 export class SendAsyncChatMessageRequestSegments extends $dara.Model {
   /**
    * @remarks
+   * 业务动作 ID
+   * 
+   * @example
+   * 208
+   */
+  actionId?: string;
+  /**
+   * @remarks
+   * 技能或连接编码
+   * 
+   * @example
+   * quickbi
+   */
+  code?: string;
+  /**
+   * @remarks
+   * 多环境连接标识
+   * 
+   * @example
+   * prod
+   */
+  connectionId?: string;
+  /**
+   * @remarks
    * The display content of the segment.
    * 
    * @example
    * Previous session
    */
   content?: string;
+  /**
+   * @remarks
+   * 主对象所属图谱
+   * 
+   * @example
+   * crm
+   */
+  graphName?: string;
+  /**
+   * @remarks
+   * 是否为目录
+   * 
+   * @example
+   * false
+   */
+  isDir?: boolean;
   /**
    * @remarks
    * The category of the mentioned object.
@@ -260,6 +300,14 @@ export class SendAsyncChatMessageRequestSegments extends $dara.Model {
   objectType?: string;
   /**
    * @remarks
+   * 动作发布版本
+   * 
+   * @example
+   * 3
+   */
+  publishedVersion?: number;
+  /**
+   * @remarks
    * The session type.
    * 
    * @example
@@ -274,27 +322,49 @@ export class SendAsyncChatMessageRequestSegments extends $dara.Model {
    * mention
    */
   type?: string;
+  /**
+   * @remarks
+   * 指定产出版本
+   * 
+   * @example
+   * v1
+   */
+  versionId?: string;
   static names(): { [key: string]: string } {
     return {
+      actionId: 'actionId',
+      code: 'code',
+      connectionId: 'connectionId',
       content: 'content',
+      graphName: 'graphName',
+      isDir: 'isDir',
       mentionType: 'mentionType',
       name: 'name',
       objectId: 'objectId',
       objectType: 'objectType',
+      publishedVersion: 'publishedVersion',
       sessionType: 'sessionType',
       type: 'type',
+      versionId: 'versionId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      actionId: 'string',
+      code: 'string',
+      connectionId: 'string',
       content: 'string',
+      graphName: 'string',
+      isDir: 'boolean',
       mentionType: 'string',
       name: 'string',
       objectId: 'string',
       objectType: 'string',
+      publishedVersion: 'number',
       sessionType: 'string',
       type: 'string',
+      versionId: 'string',
     };
   }
 

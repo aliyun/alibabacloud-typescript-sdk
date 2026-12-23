@@ -2,6 +2,86 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile extends $dara.Model {
+  /**
+   * @remarks
+   * 工作项文件 ID
+   * 
+   * @example
+   * art_1
+   */
+  artifactId?: string;
+  /**
+   * @remarks
+   * 文件内容类型
+   * 
+   * @example
+   * text/markdown
+   */
+  contentType?: string;
+  /**
+   * @remarks
+   * 是否支持下载
+   * 
+   * @example
+   * true
+   */
+  downloadable?: boolean;
+  /**
+   * @remarks
+   * 报告文件名
+   * 
+   * @example
+   * 运行总结.md
+   */
+  fileName?: string;
+  /**
+   * @remarks
+   * 是否支持在线预览
+   * 
+   * @example
+   * true
+   */
+  previewable?: boolean;
+  /**
+   * @remarks
+   * 需重新鉴权的文件访问入口
+   * 
+   * @example
+   * /api/v1/collaboration-groups/work-items/artifacts/access
+   */
+  refUrl?: string;
+  static names(): { [key: string]: string } {
+    return {
+      artifactId: 'artifactId',
+      contentType: 'contentType',
+      downloadable: 'downloadable',
+      fileName: 'fileName',
+      previewable: 'previewable',
+      refUrl: 'refUrl',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      artifactId: 'string',
+      contentType: 'string',
+      downloadable: 'boolean',
+      fileName: 'string',
+      previewable: 'boolean',
+      refUrl: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools extends $dara.Model {
   /**
    * @remarks
@@ -149,6 +229,14 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   runSummaryError?: string;
   /**
    * @remarks
+   * 运行总结报告文件；历史文本总结或文件尚未生成时为空
+   * 
+   * @example
+   * {"artifactId":"art_1","fileName":"运行总结.md","contentType":"text/markdown","refUrl":"/api/v1/collaboration-groups/work-items/artifacts/access?...","previewable":true,"downloadable":true}
+   */
+  runSummaryFile?: GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile;
+  /**
+   * @remarks
    * The generation time of the run summary, in ISO8601 format.
    * 
    * @example
@@ -210,6 +298,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
       result: 'result',
       runSummary: 'runSummary',
       runSummaryError: 'runSummaryError',
+      runSummaryFile: 'runSummaryFile',
       runSummaryGeneratedAt: 'runSummaryGeneratedAt',
       runSummarySources: 'runSummarySources',
       runSummaryStatus: 'runSummaryStatus',
@@ -234,6 +323,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
       result: 'any',
       runSummary: 'any',
       runSummaryError: 'string',
+      runSummaryFile: GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile,
       runSummaryGeneratedAt: 'string',
       runSummarySources: { 'type': 'array', 'itemType': 'any' },
       runSummaryStatus: 'string',
@@ -244,6 +334,9 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   }
 
   validate() {
+    if(this.runSummaryFile && typeof (this.runSummaryFile as any).validate === 'function') {
+      (this.runSummaryFile as any).validate();
+    }
     if(Array.isArray(this.runSummarySources)) {
       $dara.Model.validateArray(this.runSummarySources);
     }

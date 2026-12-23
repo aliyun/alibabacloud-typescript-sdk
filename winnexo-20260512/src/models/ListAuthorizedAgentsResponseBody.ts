@@ -2,6 +2,56 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class ListAuthorizedAgentsResponseBodyItems extends $dara.Model {
+  /**
+   * @remarks
+   * 头像地址，未配置或有歧义时返回空字符串
+   * 
+   * @example
+   * https://example.com/avatar.png
+   */
+  avatarUrl?: string;
+  /**
+   * @remarks
+   * 展示名，缺失或有歧义时返回技术名
+   * 
+   * @example
+   * 销售助手
+   */
+  displayName?: string;
+  /**
+   * @remarks
+   * 数字员工技术名
+   * 
+   * @example
+   * sales
+   */
+  operatingObjectName?: string;
+  static names(): { [key: string]: string } {
+    return {
+      avatarUrl: 'avatarUrl',
+      displayName: 'displayName',
+      operatingObjectName: 'operatingObjectName',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      avatarUrl: 'string',
+      displayName: 'string',
+      operatingObjectName: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListAuthorizedAgentsResponseBody extends $dara.Model {
   /**
    * @remarks
@@ -19,6 +69,11 @@ export class ListAuthorizedAgentsResponseBody extends $dara.Model {
    * 200
    */
   code?: string;
+  /**
+   * @remarks
+   * 与 agentNames 同序的授权数字员工展示信息
+   */
+  items?: ListAuthorizedAgentsResponseBodyItems[];
   /**
    * @remarks
    * The status code description.
@@ -39,6 +94,7 @@ export class ListAuthorizedAgentsResponseBody extends $dara.Model {
     return {
       agentNames: 'agentNames',
       code: 'code',
+      items: 'items',
       message: 'message',
       requestId: 'requestId',
     };
@@ -48,6 +104,7 @@ export class ListAuthorizedAgentsResponseBody extends $dara.Model {
     return {
       agentNames: { 'type': 'array', 'itemType': 'string' },
       code: 'string',
+      items: { 'type': 'array', 'itemType': ListAuthorizedAgentsResponseBodyItems },
       message: 'string',
       requestId: 'string',
     };
@@ -56,6 +113,9 @@ export class ListAuthorizedAgentsResponseBody extends $dara.Model {
   validate() {
     if(Array.isArray(this.agentNames)) {
       $dara.Model.validateArray(this.agentNames);
+    }
+    if(Array.isArray(this.items)) {
+      $dara.Model.validateArray(this.items);
     }
     super.validate();
   }

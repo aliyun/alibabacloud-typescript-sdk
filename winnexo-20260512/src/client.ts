@@ -5424,6 +5424,260 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Submits a follow-up question for session scan results. Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+   * 
+   * @remarks
+   * Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+   * 
+   * @param tmpReq - CreateSessionScanMessageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSessionScanMessageResponse
+   */
+  async createSessionScanMessageWithOptions(tmpReq: $_model.CreateSessionScanMessageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSessionScanMessageResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateSessionScanMessageShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.referenceFileIds)) {
+      request.referenceFileIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.referenceFileIds, "referenceFileIds", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.segments)) {
+      request.segmentsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.segments, "segments", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.skillCodes)) {
+      request.skillCodesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.skillCodes, "skillCodes", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.confirmationTurnId)) {
+      body["confirmationTurnId"] = request.confirmationTurnId;
+    }
+
+    if (!$dara.isNull(request.content)) {
+      body["content"] = request.content;
+    }
+
+    if (!$dara.isNull(request.referenceFileIdsShrink)) {
+      body["referenceFileIds"] = request.referenceFileIdsShrink;
+    }
+
+    if (!$dara.isNull(request.requestKey)) {
+      body["requestKey"] = request.requestKey;
+    }
+
+    if (!$dara.isNull(request.segmentsShrink)) {
+      body["segments"] = request.segmentsShrink;
+    }
+
+    if (!$dara.isNull(request.skillCodesShrink)) {
+      body["skillCodes"] = request.skillCodesShrink;
+    }
+
+    if (!$dara.isNull(request.targetSkillCode)) {
+      body["targetSkillCode"] = request.targetSkillCode;
+    }
+
+    if (!$dara.isNull(request.taskKey)) {
+      body["taskKey"] = request.taskKey;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateSessionScanMessage",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/createSessionScanMessage`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateSessionScanMessageResponse>(await this.callApi(params, req, runtime), new $_model.CreateSessionScanMessageResponse({}));
+  }
+
+  /**
+   * Submits a follow-up question for session scan results. Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+   * 
+   * @remarks
+   * Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+   * 
+   * @param request - CreateSessionScanMessageRequest
+   * @returns CreateSessionScanMessageResponse
+   */
+  async createSessionScanMessage(request: $_model.CreateSessionScanMessageRequest): Promise<$_model.CreateSessionScanMessageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createSessionScanMessageWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+   * 
+   * @remarks
+   * Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+   * 
+   * @param tmpReq - CreateSessionScanTaskRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSessionScanTaskResponse
+   */
+  async createSessionScanTaskWithOptions(tmpReq: $_model.CreateSessionScanTaskRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSessionScanTaskResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateSessionScanTaskShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.agents)) {
+      request.agentsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.agents, "agents", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.analysis)) {
+      request.analysisShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.analysis, "analysis", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.fixedWindow)) {
+      request.fixedWindowShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.fixedWindow, "fixedWindow", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.schedule)) {
+      request.scheduleShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.schedule, "schedule", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.scope)) {
+      request.scopeShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.scope, "scope", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.agentsShrink)) {
+      body["agents"] = request.agentsShrink;
+    }
+
+    if (!$dara.isNull(request.allPositions)) {
+      body["allPositions"] = request.allPositions;
+    }
+
+    if (!$dara.isNull(request.analysisShrink)) {
+      body["analysis"] = request.analysisShrink;
+    }
+
+    if (!$dara.isNull(request.analysisType)) {
+      body["analysisType"] = request.analysisType;
+    }
+
+    if (!$dara.isNull(request.executionMode)) {
+      body["executionMode"] = request.executionMode;
+    }
+
+    if (!$dara.isNull(request.fixedWindowShrink)) {
+      body["fixedWindow"] = request.fixedWindowShrink;
+    }
+
+    if (!$dara.isNull(request.graphName)) {
+      body["graphName"] = request.graphName;
+    }
+
+    if (!$dara.isNull(request.includeCollaboration)) {
+      body["includeCollaboration"] = request.includeCollaboration;
+    }
+
+    if (!$dara.isNull(request.maxRetryCount)) {
+      body["maxRetryCount"] = request.maxRetryCount;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.requestKey)) {
+      body["requestKey"] = request.requestKey;
+    }
+
+    if (!$dara.isNull(request.scheduleShrink)) {
+      body["schedule"] = request.scheduleShrink;
+    }
+
+    if (!$dara.isNull(request.scopeShrink)) {
+      body["scope"] = request.scopeShrink;
+    }
+
+    if (!$dara.isNull(request.startImmediately)) {
+      body["startImmediately"] = request.startImmediately;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateSessionScanTask",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/createSessionScanTask`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateSessionScanTaskResponse>(await this.callApi(params, req, runtime), new $_model.CreateSessionScanTaskResponse({}));
+  }
+
+  /**
+   * Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+   * 
+   * @remarks
+   * Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+   * 
+   * @param request - CreateSessionScanTaskRequest
+   * @returns CreateSessionScanTaskResponse
+   */
+  async createSessionScanTask(request: $_model.CreateSessionScanTaskRequest): Promise<$_model.CreateSessionScanTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createSessionScanTaskWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Creates an enterprise knowledge base root directory or subdirectory in the current tenant, and configures digital employee associations and AI version summaries for standard enterprise root directories.
    * 
    * @remarks
@@ -6390,10 +6644,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除 CodeAgent Session
+   * Deletes the CodeAgent sandbox resources associated with the specified session. If the env parameter is not provided, the default CodeAgent environment is used. This operation does not delete session records or chat messages on the WINNEXO platform.
    * 
    * @remarks
-   * 删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。
+   * Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.
    * 
    * @param request - DeleteAgentSessionRequest
    * @param headers - map
@@ -6452,10 +6706,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除 CodeAgent Session
+   * Deletes the CodeAgent sandbox resources associated with the specified session. If the env parameter is not provided, the default CodeAgent environment is used. This operation does not delete session records or chat messages on the WINNEXO platform.
    * 
    * @remarks
-   * 删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。
+   * Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.
    * 
    * @param request - DeleteAgentSessionRequest
    * @returns DeleteAgentSessionResponse
@@ -9531,6 +9785,219 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+   * 
+   * @remarks
+   * Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+   * 
+   * @param request - GetSessionScanExecutionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSessionScanExecutionResponse
+   */
+  async getSessionScanExecutionWithOptions(request: $_model.GetSessionScanExecutionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSessionScanExecutionResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.taskKey)) {
+      query["taskKey"] = request.taskKey;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSessionScanExecution",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/getSessionScanExecution`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSessionScanExecutionResponse>(await this.callApi(params, req, runtime), new $_model.GetSessionScanExecutionResponse({}));
+  }
+
+  /**
+   * Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+   * 
+   * @remarks
+   * Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+   * 
+   * @param request - GetSessionScanExecutionRequest
+   * @returns GetSessionScanExecutionResponse
+   */
+  async getSessionScanExecution(request: $_model.GetSessionScanExecutionRequest): Promise<$_model.GetSessionScanExecutionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getSessionScanExecutionWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+   * 
+   * @remarks
+   * Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+   * 
+   * @param request - GetSessionScanResultRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSessionScanResultResponse
+   */
+  async getSessionScanResultWithOptions(request: $_model.GetSessionScanResultRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSessionScanResultResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.generationId)) {
+      query["generationId"] = request.generationId;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.taskKey)) {
+      query["taskKey"] = request.taskKey;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSessionScanResult",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/getSessionScanResult`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSessionScanResultResponse>(await this.callApi(params, req, runtime), new $_model.GetSessionScanResultResponse({}));
+  }
+
+  /**
+   * Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+   * 
+   * @remarks
+   * Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+   * 
+   * @param request - GetSessionScanResultRequest
+   * @returns GetSessionScanResultResponse
+   */
+  async getSessionScanResult(request: $_model.GetSessionScanResultRequest): Promise<$_model.GetSessionScanResultResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getSessionScanResultWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+   * 
+   * @remarks
+   * Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+   * 
+   * @param request - GetSessionScanTaskRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSessionScanTaskResponse
+   */
+  async getSessionScanTaskWithOptions(request: $_model.GetSessionScanTaskRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSessionScanTaskResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.definitionId)) {
+      query["definitionId"] = request.definitionId;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSessionScanTask",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/getSessionScanTask`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSessionScanTaskResponse>(await this.callApi(params, req, runtime), new $_model.GetSessionScanTaskResponse({}));
+  }
+
+  /**
+   * Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+   * 
+   * @remarks
+   * Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+   * 
+   * @param request - GetSessionScanTaskRequest
+   * @returns GetSessionScanTaskResponse
+   */
+  async getSessionScanTask(request: $_model.GetSessionScanTaskRequest): Promise<$_model.GetSessionScanTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getSessionScanTaskWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Retrieves the details of a skill.
    * 
    * @remarks
@@ -11445,6 +11912,91 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the list of application connections for a digital worker.
+   * 
+   * @remarks
+   * Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.
+   * 
+   * @param request - ListAgentConnectionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAgentConnectionsResponse
+   */
+  async listAgentConnectionsWithOptions(request: $_model.ListAgentConnectionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAgentConnectionsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.keyword)) {
+      body["keyword"] = request.keyword;
+    }
+
+    if (!$dara.isNull(request.operatingObjectName)) {
+      body["operatingObjectName"] = request.operatingObjectName;
+    }
+
+    if (!$dara.isNull(request.page)) {
+      body["page"] = request.page;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      body["status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAgentConnections",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/listAgentConnections`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAgentConnectionsResponse>(await this.callApi(params, req, runtime), new $_model.ListAgentConnectionsResponse({}));
+  }
+
+  /**
+   * Queries the list of application connections for a digital worker.
+   * 
+   * @remarks
+   * Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.
+   * 
+   * @param request - ListAgentConnectionsRequest
+   * @returns ListAgentConnectionsResponse
+   */
+  async listAgentConnections(request: $_model.ListAgentConnectionsRequest): Promise<$_model.ListAgentConnectionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAgentConnectionsWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Queries all digital employees of a tenant.
    * 
    * @remarks
@@ -12079,6 +12631,93 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listAuthorizedUsersWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries available business actions.
+   * 
+   * @remarks
+   * Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.
+   * 
+   * @param tmpReq - ListAvailableBusinessActionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAvailableBusinessActionsResponse
+   */
+  async listAvailableBusinessActionsWithOptions(tmpReq: $_model.ListAvailableBusinessActionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAvailableBusinessActionsResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListAvailableBusinessActionsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.employeeRefs)) {
+      request.employeeRefsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.employeeRefs, "employeeRefs", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.employeeRefsShrink)) {
+      body["employeeRefs"] = request.employeeRefsShrink;
+    }
+
+    if (!$dara.isNull(request.page)) {
+      body["page"] = request.page;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.search)) {
+      body["search"] = request.search;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAvailableBusinessActions",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/listAvailableBusinessActions`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAvailableBusinessActionsResponse>(await this.callApi(params, req, runtime), new $_model.ListAvailableBusinessActionsResponse({}));
+  }
+
+  /**
+   * Queries available business actions.
+   * 
+   * @remarks
+   * Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.
+   * 
+   * @param request - ListAvailableBusinessActionsRequest
+   * @returns ListAvailableBusinessActionsResponse
+   */
+  async listAvailableBusinessActions(request: $_model.ListAvailableBusinessActionsRequest): Promise<$_model.ListAvailableBusinessActionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAvailableBusinessActionsWithOptions(request, headers, runtime);
   }
 
   /**
@@ -13341,10 +13980,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分页查询可管理的数字员工
+   * Performs a paging query of the digital employees that the current caller is authorized to manage. The caller must have view permissions. This operation supports filtering by keyword, activation status, and graph, and calculates the total count based on the authorization scope and filter conditions.
    * 
    * @remarks
-   * 查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+   * Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.
    * 
    * @param request - ListManagedAgentsRequest
    * @param headers - map
@@ -13411,10 +14050,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分页查询可管理的数字员工
+   * Performs a paging query of the digital employees that the current caller is authorized to manage. The caller must have view permissions. This operation supports filtering by keyword, activation status, and graph, and calculates the total count based on the authorization scope and filter conditions.
    * 
    * @remarks
-   * 查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+   * Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.
    * 
    * @param request - ListManagedAgentsRequest
    * @returns ListManagedAgentsResponse
@@ -14023,6 +14662,235 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listScheduledTasksWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+   * 
+   * @remarks
+   * Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+   * 
+   * @param request - ListSessionScanExecutionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSessionScanExecutionsResponse
+   */
+  async listSessionScanExecutionsWithOptions(request: $_model.ListSessionScanExecutionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListSessionScanExecutionsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.definitionId)) {
+      query["definitionId"] = request.definitionId;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSessionScanExecutions",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/listSessionScanExecutions`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSessionScanExecutionsResponse>(await this.callApi(params, req, runtime), new $_model.ListSessionScanExecutionsResponse({}));
+  }
+
+  /**
+   * Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+   * 
+   * @remarks
+   * Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+   * 
+   * @param request - ListSessionScanExecutionsRequest
+   * @returns ListSessionScanExecutionsResponse
+   */
+  async listSessionScanExecutions(request: $_model.ListSessionScanExecutionsRequest): Promise<$_model.ListSessionScanExecutionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listSessionScanExecutionsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+   * 
+   * @remarks
+   * Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+   * 
+   * @param request - ListSessionScanMessagesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSessionScanMessagesResponse
+   */
+  async listSessionScanMessagesWithOptions(request: $_model.ListSessionScanMessagesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListSessionScanMessagesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.beforeFailedGenerationId)) {
+      query["beforeFailedGenerationId"] = request.beforeFailedGenerationId;
+    }
+
+    if (!$dara.isNull(request.beforeMessageId)) {
+      query["beforeMessageId"] = request.beforeMessageId;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.taskKey)) {
+      query["taskKey"] = request.taskKey;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSessionScanMessages",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/listSessionScanMessages`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSessionScanMessagesResponse>(await this.callApi(params, req, runtime), new $_model.ListSessionScanMessagesResponse({}));
+  }
+
+  /**
+   * Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+   * 
+   * @remarks
+   * Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+   * 
+   * @param request - ListSessionScanMessagesRequest
+   * @returns ListSessionScanMessagesResponse
+   */
+  async listSessionScanMessages(request: $_model.ListSessionScanMessagesRequest): Promise<$_model.ListSessionScanMessagesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listSessionScanMessagesWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+   * 
+   * @remarks
+   * Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+   * 
+   * @param request - ListSessionScanTasksRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSessionScanTasksResponse
+   */
+  async listSessionScanTasksWithOptions(request: $_model.ListSessionScanTasksRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListSessionScanTasksResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.executionMode)) {
+      query["executionMode"] = request.executionMode;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSessionScanTasks",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/listSessionScanTasks`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSessionScanTasksResponse>(await this.callApi(params, req, runtime), new $_model.ListSessionScanTasksResponse({}));
+  }
+
+  /**
+   * Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+   * 
+   * @remarks
+   * Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+   * 
+   * @param request - ListSessionScanTasksRequest
+   * @returns ListSessionScanTasksResponse
+   */
+  async listSessionScanTasks(request: $_model.ListSessionScanTasksRequest): Promise<$_model.ListSessionScanTasksResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listSessionScanTasksWithOptions(request, headers, runtime);
   }
 
   /**
@@ -19412,6 +20280,83 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs an asynchronous commit for a scan with the current configuration and returns an execute ID to query the progress.
+   * 
+   * @remarks
+   * Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.
+   * 
+   * @param request - RunSessionScanTaskRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RunSessionScanTaskResponse
+   */
+  async runSessionScanTaskWithOptions(request: $_model.RunSessionScanTaskRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RunSessionScanTaskResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.confirmScopeChange)) {
+      body["confirmScopeChange"] = request.confirmScopeChange;
+    }
+
+    if (!$dara.isNull(request.definitionId)) {
+      body["definitionId"] = request.definitionId;
+    }
+
+    if (!$dara.isNull(request.requestKey)) {
+      body["requestKey"] = request.requestKey;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RunSessionScanTask",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/runSessionScanTask`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RunSessionScanTaskResponse>(await this.callApi(params, req, runtime), new $_model.RunSessionScanTaskResponse({}));
+  }
+
+  /**
+   * Performs an asynchronous commit for a scan with the current configuration and returns an execute ID to query the progress.
+   * 
+   * @remarks
+   * Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.
+   * 
+   * @param request - RunSessionScanTaskRequest
+   * @returns RunSessionScanTaskResponse
+   */
+  async runSessionScanTask(request: $_model.RunSessionScanTaskRequest): Promise<$_model.RunSessionScanTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.runSessionScanTaskWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Triggers the asynchronous execution of a skill and immediately returns the run ID.
    * 
    * @remarks
@@ -23512,6 +24457,145 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateScheduledTaskWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+   * 
+   * @remarks
+   * Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+   * 
+   * @param tmpReq - UpdateSessionScanTaskRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateSessionScanTaskResponse
+   */
+  async updateSessionScanTaskWithOptions(tmpReq: $_model.UpdateSessionScanTaskRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateSessionScanTaskResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateSessionScanTaskShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.agents)) {
+      request.agentsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.agents, "agents", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.analysis)) {
+      request.analysisShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.analysis, "analysis", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.fixedWindow)) {
+      request.fixedWindowShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.fixedWindow, "fixedWindow", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.scope)) {
+      request.scopeShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.scope, "scope", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.agentsShrink)) {
+      body["agents"] = request.agentsShrink;
+    }
+
+    if (!$dara.isNull(request.allPositions)) {
+      body["allPositions"] = request.allPositions;
+    }
+
+    if (!$dara.isNull(request.analysisShrink)) {
+      body["analysis"] = request.analysisShrink;
+    }
+
+    if (!$dara.isNull(request.analysisType)) {
+      body["analysisType"] = request.analysisType;
+    }
+
+    if (!$dara.isNull(request.confirmScopeChange)) {
+      body["confirmScopeChange"] = request.confirmScopeChange;
+    }
+
+    if (!$dara.isNull(request.definitionId)) {
+      body["definitionId"] = request.definitionId;
+    }
+
+    if (!$dara.isNull(request.executionMode)) {
+      body["executionMode"] = request.executionMode;
+    }
+
+    if (!$dara.isNull(request.fixedWindowShrink)) {
+      body["fixedWindow"] = request.fixedWindowShrink;
+    }
+
+    if (!$dara.isNull(request.graphName)) {
+      body["graphName"] = request.graphName;
+    }
+
+    if (!$dara.isNull(request.includeCollaboration)) {
+      body["includeCollaboration"] = request.includeCollaboration;
+    }
+
+    if (!$dara.isNull(request.maxRetryCount)) {
+      body["maxRetryCount"] = request.maxRetryCount;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.scopeShrink)) {
+      body["scope"] = request.scopeShrink;
+    }
+
+    if (!$dara.isNull(request.version)) {
+      body["version"] = request.version;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateSessionScanTask",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/updateSessionScanTask`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateSessionScanTaskResponse>(await this.callApi(params, req, runtime), new $_model.UpdateSessionScanTaskResponse({}));
+  }
+
+  /**
+   * Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+   * 
+   * @remarks
+   * Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+   * 
+   * @param request - UpdateSessionScanTaskRequest
+   * @returns UpdateSessionScanTaskResponse
+   */
+  async updateSessionScanTask(request: $_model.UpdateSessionScanTaskRequest): Promise<$_model.UpdateSessionScanTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateSessionScanTaskWithOptions(request, headers, runtime);
   }
 
   /**
