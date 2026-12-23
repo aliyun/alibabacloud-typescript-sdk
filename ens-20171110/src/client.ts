@@ -17040,6 +17040,10 @@ export default class Client extends OpenApi {
       query["AutoInstallCloudAssistant"] = request.autoInstallCloudAssistant;
     }
 
+    if (!$dara.isNull(request.autoInstallSAS)) {
+      query["AutoInstallSAS"] = request.autoInstallSAS;
+    }
+
     if (!$dara.isNull(request.autoReleaseTime)) {
       query["AutoReleaseTime"] = request.autoReleaseTime;
     }

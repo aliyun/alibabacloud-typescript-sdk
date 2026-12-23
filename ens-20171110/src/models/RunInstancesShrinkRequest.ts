@@ -58,6 +58,11 @@ export class RunInstancesShrinkRequest extends $dara.Model {
   autoInstallCloudAssistant?: boolean;
   /**
    * @remarks
+   * Specifies whether to install the cloud security component.
+   */
+  autoInstallSAS?: boolean;
+  /**
+   * @remarks
    * The automatic release time of the pay-as-you-go instance. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
    * 
    * - If the value of seconds (`ss`) is not `00`, the time is automatically set to the start of the current minute (`mm`).
@@ -499,6 +504,7 @@ export class RunInstancesShrinkRequest extends $dara.Model {
     return {
       amount: 'Amount',
       autoInstallCloudAssistant: 'AutoInstallCloudAssistant',
+      autoInstallSAS: 'AutoInstallSAS',
       autoReleaseTime: 'AutoReleaseTime',
       autoRenew: 'AutoRenew',
       autoUseCoupon: 'AutoUseCoupon',
@@ -551,6 +557,7 @@ export class RunInstancesShrinkRequest extends $dara.Model {
     return {
       amount: 'number',
       autoInstallCloudAssistant: 'boolean',
+      autoInstallSAS: 'boolean',
       autoReleaseTime: 'string',
       autoRenew: 'boolean',
       autoUseCoupon: 'string',
