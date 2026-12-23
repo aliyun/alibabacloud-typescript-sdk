@@ -1579,7 +1579,7 @@ export default class Client extends OpenApi {
      */
     getStandAloneReports(request: $_model.GetStandAloneReportsRequest): Promise<$_model.GetStandAloneReportsResponse>;
     /**
-     * Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.
+     * Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.
      *
      * @param request - ListAgentUsageConversationsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1587,7 +1587,7 @@ export default class Client extends OpenApi {
      */
     listAgentUsageConversationsWithOptions(request: $_model.ListAgentUsageConversationsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAgentUsageConversationsResponse>;
     /**
-     * Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.
+     * Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.
      *
      * @param request - ListAgentUsageConversationsRequest
      * @returns ListAgentUsageConversationsResponse
@@ -2153,7 +2153,7 @@ export default class Client extends OpenApi {
      * Modifies the SSL configuration of an RDS AI application instance.
      *
      * @remarks
-     * ### Supported engine
+     * ### Supported engines
      * RDS PostgreSQL
      * ### Related documentation
      * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -2167,7 +2167,7 @@ export default class Client extends OpenApi {
      * Modifies the SSL configuration of an RDS AI application instance.
      *
      * @remarks
-     * ### Supported engine
+     * ### Supported engines
      * RDS PostgreSQL
      * ### Related documentation
      * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -2206,11 +2206,11 @@ export default class Client extends OpenApi {
      */
     modifyInstanceStorageConfig(request: $_model.ModifyInstanceStorageConfigRequest): Promise<$_model.ModifyInstanceStorageConfigResponse>;
     /**
-     * Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.
+     * Modifies the SSL configurations of multiple RDS AI application instances.
      *
      * @remarks
      * ### Supported engines
-     * ApsaraDB RDS for PostgreSQL
+     * RDS PostgreSQL
      * ### Related documentation
      * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
      *
@@ -2220,11 +2220,11 @@ export default class Client extends OpenApi {
      */
     modifyInstancesSSLWithOptions(tmpReq: $_model.ModifyInstancesSSLRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyInstancesSSLResponse>;
     /**
-     * Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.
+     * Modifies the SSL configurations of multiple RDS AI application instances.
      *
      * @remarks
      * ### Supported engines
-     * ApsaraDB RDS for PostgreSQL
+     * RDS PostgreSQL
      * ### Related documentation
      * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
      *
