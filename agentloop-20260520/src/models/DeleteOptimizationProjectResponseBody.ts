@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteOptimizationProjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the deletion operation is completed.
+   * Indicates whether the deletion operation is complete.
    * 
    * @example
    * true

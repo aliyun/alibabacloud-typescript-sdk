@@ -6,7 +6,7 @@ import { OptimizationProjectSummary } from "./OptimizationProjectSummary";
 export class ListOptimizationProjectsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of items per page for the current query.
+   * The maximum number of results per page for this query.
    * 
    * @example
    * 20
@@ -14,7 +14,7 @@ export class ListOptimizationProjectsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * An empty string indicates that the last page has been reached.
+   * An empty string indicates that the last page is reached.
    * 
    * @example
    * eyJ2IjoxLCJsayI6ImRpbmd0YWxrLXFhIn0.9-SlYAIYfBTWhYruMsV3m1UPW0JDDb1GDtwT5aTT0Wg

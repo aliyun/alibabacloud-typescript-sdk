@@ -192,6 +192,126 @@ export class GetPipelineRunResponseBodyAsyncNodes extends $dara.Model {
   }
 }
 
+export class GetPipelineRunResponseBodyBackfill extends $dara.Model {
+  /**
+   * @remarks
+   * The UUID v4 confirmed for the current run, which is shared across all windows.
+   * 
+   * @example
+   * e806cf4b-3548-45cc-9404-0f1567aa2147
+   */
+  backfillId?: string;
+  /**
+   * @remarks
+   * The business key columns used to match the source table. At least one column must be selected. Records are considered identical only if the values in all selected columns are exactly the same.
+   */
+  keyColumns?: string[];
+  /**
+   * @remarks
+   * The policy for handling business key conflicts. Valid values: SkipExisting (skips existing records) and UpdateExisting (updates changed writable columns only when the business key uniquely matches). Both policies insert missing records.
+   * 
+   * @example
+   * SkipExisting
+   */
+  onConflict?: string;
+  static names(): { [key: string]: string } {
+    return {
+      backfillId: 'backfillId',
+      keyColumns: 'keyColumns',
+      onConflict: 'onConflict',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      backfillId: 'string',
+      keyColumns: { 'type': 'array', 'itemType': 'string' },
+      onConflict: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.keyColumns)) {
+      $dara.Model.validateArray(this.keyColumns);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetPipelineRunResponseBodyBackfillStats extends $dara.Model {
+  /**
+   * @remarks
+   * The number of records that cannot be written due to invalid business keys, multiple row matches during overwrites, or different values for the same key on the same page.
+   * 
+   * @example
+   * 0
+   */
+  conflicts?: number;
+  /**
+   * @remarks
+   * The number of records that are confirmed to be inserted.
+   * 
+   * @example
+   * 9
+   */
+  inserted?: number;
+  /**
+   * @remarks
+   * The number of records skipped based on the policy after an existing business key is matched. This includes duplicate inputs with identical content within the same batch.
+   * 
+   * @example
+   * 15
+   */
+  skipped?: number;
+  /**
+   * @remarks
+   * The number of records whose write results cannot be confirmed. Verify the destination data first to prevent duplicate writes.
+   * 
+   * @example
+   * 0
+   */
+  unconfirmed?: number;
+  /**
+   * @remarks
+   * The number of records that are confirmed to be updated. This value is 0 when the SkipExisting policy is used.
+   * 
+   * @example
+   * 0
+   */
+  updated?: number;
+  static names(): { [key: string]: string } {
+    return {
+      conflicts: 'conflicts',
+      inserted: 'inserted',
+      skipped: 'skipped',
+      unconfirmed: 'unconfirmed',
+      updated: 'updated',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      conflicts: 'number',
+      inserted: 'number',
+      skipped: 'number',
+      unconfirmed: 'number',
+      updated: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetPipelineRunResponseBodyNodeExecutionsInputRef extends $dara.Model {
   /**
    * @remarks
@@ -703,6 +823,16 @@ export class GetPipelineRunResponseBody extends $dara.Model {
   attempt?: number;
   /**
    * @remarks
+   * The frozen configuration for the current backfill.
+   */
+  backfill?: GetPipelineRunResponseBodyBackfill;
+  /**
+   * @remarks
+   * The write statistics for the backfill. This applies only to backfills. It indicates the current progress during execution and may be omitted if statistics are not yet available.
+   */
+  backfillStats?: GetPipelineRunResponseBodyBackfillStats;
+  /**
+   * @remarks
    * The semantic error code.
    * 
    * @example
@@ -857,7 +987,7 @@ export class GetPipelineRunResponseBody extends $dara.Model {
   triggerTime?: string;
   /**
    * @remarks
-   * The trigger type. Valid values: Scheduled, Manual, and RunOnce.
+   * The trigger type: Scheduled, Manual, or RunOnce.
    * 
    * @example
    * Scheduled
@@ -868,6 +998,8 @@ export class GetPipelineRunResponseBody extends $dara.Model {
       agentSpaceName: 'agentSpaceName',
       asyncNodes: 'asyncNodes',
       attempt: 'attempt',
+      backfill: 'backfill',
+      backfillStats: 'backfillStats',
       errorCode: 'errorCode',
       errorMessage: 'errorMessage',
       finishTime: 'finishTime',
@@ -896,6 +1028,8 @@ export class GetPipelineRunResponseBody extends $dara.Model {
       agentSpaceName: 'string',
       asyncNodes: { 'type': 'array', 'itemType': GetPipelineRunResponseBodyAsyncNodes },
       attempt: 'number',
+      backfill: GetPipelineRunResponseBodyBackfill,
+      backfillStats: GetPipelineRunResponseBodyBackfillStats,
       errorCode: 'string',
       errorMessage: 'string',
       finishTime: 'string',
@@ -922,6 +1056,12 @@ export class GetPipelineRunResponseBody extends $dara.Model {
   validate() {
     if(Array.isArray(this.asyncNodes)) {
       $dara.Model.validateArray(this.asyncNodes);
+    }
+    if(this.backfill && typeof (this.backfill as any).validate === 'function') {
+      (this.backfill as any).validate();
+    }
+    if(this.backfillStats && typeof (this.backfillStats as any).validate === 'function') {
+      (this.backfillStats as any).validate();
     }
     if(Array.isArray(this.nodeExecutions)) {
       $dara.Model.validateArray(this.nodeExecutions);

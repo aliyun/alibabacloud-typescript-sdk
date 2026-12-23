@@ -43,6 +43,14 @@ export class RunPipelineResponseBody extends $dara.Model {
    * Pending
    */
   status?: string;
+  /**
+   * @remarks
+   * The trigger type. A standard run returns RunOnce, and a historical backfill returns Backfill. If a retry uses the same client token, the trigger type of the original run is returned.
+   * 
+   * @example
+   * Backfill
+   */
+  triggerType?: string;
   static names(): { [key: string]: string } {
     return {
       agentSpaceName: 'agentSpaceName',
@@ -50,6 +58,7 @@ export class RunPipelineResponseBody extends $dara.Model {
       requestId: 'requestId',
       runId: 'runId',
       status: 'status',
+      triggerType: 'triggerType',
     };
   }
 
@@ -60,6 +69,7 @@ export class RunPipelineResponseBody extends $dara.Model {
       requestId: 'string',
       runId: 'string',
       status: 'string',
+      triggerType: 'string',
     };
   }
 

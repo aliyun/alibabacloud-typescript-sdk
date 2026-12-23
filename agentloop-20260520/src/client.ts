@@ -254,6 +254,150 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+   * 
+   * @remarks
+   * Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+   * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+   * 
+   * @param request - CreateChatRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateChatResponse
+   */
+  async *createChatWithSSE(request: $_model.CreateChatRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): AsyncGenerator<$_model.CreateChatResponse, any, unknown> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.action)) {
+      body["action"] = request.action;
+    }
+
+    if (!$dara.isNull(request.digitalEmployeeName)) {
+      body["digitalEmployeeName"] = request.digitalEmployeeName;
+    }
+
+    if (!$dara.isNull(request.messages)) {
+      body["messages"] = request.messages;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.threadId)) {
+      body["threadId"] = request.threadId;
+    }
+
+    if (!$dara.isNull(request.variables)) {
+      body["variables"] = request.variables;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateChat",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/chat`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    let sseResp = await this.callSSEApi(params, req, runtime);
+
+    for await (let resp of sseResp) {
+      if (!$dara.isNull(resp.event) && !$dara.isNull(resp.event.data)) {
+        let data = JSON.parse(resp.event.data);
+        yield $dara.cast<$_model.CreateChatResponse>({
+          statusCode: resp.statusCode,
+          headers: resp.headers,
+          id: resp.event.id,
+          event: resp.event.event,
+          body: data,
+        }, new $_model.CreateChatResponse({}));
+      }
+
+    }
+  }
+
+  /**
+   * Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+   * 
+   * @remarks
+   * Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+   * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+   * 
+   * @param request - CreateChatRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateChatResponse
+   */
+  async createChatWithOptions(request: $_model.CreateChatRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateChatResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.action)) {
+      body["action"] = request.action;
+    }
+
+    if (!$dara.isNull(request.digitalEmployeeName)) {
+      body["digitalEmployeeName"] = request.digitalEmployeeName;
+    }
+
+    if (!$dara.isNull(request.messages)) {
+      body["messages"] = request.messages;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.threadId)) {
+      body["threadId"] = request.threadId;
+    }
+
+    if (!$dara.isNull(request.variables)) {
+      body["variables"] = request.variables;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateChat",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/chat`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateChatResponse>(await this.callApi(params, req, runtime), new $_model.CreateChatResponse({}));
+  }
+
+  /**
+   * Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+   * 
+   * @remarks
+   * Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+   * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+   * 
+   * @param request - CreateChatRequest
+   * @returns CreateChatResponse
+   */
+  async createChat(request: $_model.CreateChatRequest): Promise<$_model.CreateChatResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createChatWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Creates a context store.
    * 
    * @param request - CreateContextStoreRequest
@@ -998,6 +1142,179 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 为当前主账号创建 Loopie 智能体。
+   * 
+   * @remarks
+   * 首次使用全局助手前调用一次，将 `name` 设为 `agentloop_bot`。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 `GetLoopieAgent` 查询，或调用 `CreateLoopieThread` 创建会话。
+   * 
+   * @param request - CreateLoopieAgentRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateLoopieAgentResponse
+   */
+  async createLoopieAgentWithOptions(request: $_model.CreateLoopieAgentRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLoopieAgentResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["name"] = request.name;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateLoopieAgent",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agents`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateLoopieAgentResponse>(await this.callApi(params, req, runtime), new $_model.CreateLoopieAgentResponse({}));
+  }
+
+  /**
+   * 为当前主账号创建 Loopie 智能体。
+   * 
+   * @remarks
+   * 首次使用全局助手前调用一次，将 `name` 设为 `agentloop_bot`。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 `GetLoopieAgent` 查询，或调用 `CreateLoopieThread` 创建会话。
+   * 
+   * @param request - CreateLoopieAgentRequest
+   * @returns CreateLoopieAgentResponse
+   */
+  async createLoopieAgent(request: $_model.CreateLoopieAgentRequest): Promise<$_model.CreateLoopieAgentResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createLoopieAgentWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.
+   * 
+   * @remarks
+   * Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
+   * 
+   * @param request - CreateLoopieArtifactUploadTokenRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateLoopieArtifactUploadTokenResponse
+   */
+  async createLoopieArtifactUploadTokenWithOptions(request: $_model.CreateLoopieArtifactUploadTokenRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLoopieArtifactUploadTokenResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.artifactPath)) {
+      body["artifactPath"] = request.artifactPath;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["name"] = request.name;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateLoopieArtifactUploadToken",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/artifact/uploadToken`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateLoopieArtifactUploadTokenResponse>(await this.callApi(params, req, runtime), new $_model.CreateLoopieArtifactUploadTokenResponse({}));
+  }
+
+  /**
+   * Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.
+   * 
+   * @remarks
+   * Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
+   * 
+   * @param request - CreateLoopieArtifactUploadTokenRequest
+   * @returns CreateLoopieArtifactUploadTokenResponse
+   */
+  async createLoopieArtifactUploadToken(request: $_model.CreateLoopieArtifactUploadTokenRequest): Promise<$_model.CreateLoopieArtifactUploadTokenResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createLoopieArtifactUploadTokenWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates a Loopie session and returns the session ID for sending messages and querying history.
+   * 
+   * @remarks
+   * Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.
+   * 
+   * @param request - CreateLoopieThreadRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateLoopieThreadResponse
+   */
+  async createLoopieThreadWithOptions(name: string, request: $_model.CreateLoopieThreadRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLoopieThreadResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.agentspace)) {
+      body["agentspace"] = request.agentspace;
+    }
+
+    if (!$dara.isNull(request.attributes)) {
+      body["attributes"] = request.attributes;
+    }
+
+    if (!$dara.isNull(request.title)) {
+      body["title"] = request.title;
+    }
+
+    if (!$dara.isNull(request.variables)) {
+      body["variables"] = request.variables;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateLoopieThread",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agents/${$dara.URL.percentEncode(name)}/threads`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateLoopieThreadResponse>(await this.callApi(params, req, runtime), new $_model.CreateLoopieThreadResponse({}));
+  }
+
+  /**
+   * Creates a Loopie session and returns the session ID for sending messages and querying history.
+   * 
+   * @remarks
+   * Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.
+   * 
+   * @param request - CreateLoopieThreadRequest
+   * @returns CreateLoopieThreadResponse
+   */
+  async createLoopieThread(name: string, request: $_model.CreateLoopieThreadRequest): Promise<$_model.CreateLoopieThreadResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createLoopieThreadWithOptions(name, request, headers, runtime);
+  }
+
+  /**
    * Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
    * 
    * @param request - CreateMultiModalTaskRequest
@@ -1070,7 +1387,7 @@ export default class Client extends OpenApi {
    * Creates an optimization project.
    * 
    * @remarks
-   * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+   * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
    * 
    * @param request - CreateOptimizationProjectRequest
    * @param headers - map
@@ -1124,7 +1441,7 @@ export default class Client extends OpenApi {
    * Creates an optimization project.
    * 
    * @remarks
-   * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+   * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
    * 
    * @param request - CreateOptimizationProjectRequest
    * @returns CreateOptimizationProjectResponse
@@ -1892,7 +2209,7 @@ export default class Client extends OpenApi {
    * Deletes an optimization project.
    * 
    * @remarks
-   * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.
+   * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
    * 
    * @param request - DeleteOptimizationProjectRequest
    * @param headers - map
@@ -1928,7 +2245,7 @@ export default class Client extends OpenApi {
    * Deletes an optimization project.
    * 
    * @remarks
-   * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.
+   * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
    * 
    * @param request - DeleteOptimizationProjectRequest
    * @returns DeleteOptimizationProjectResponse
@@ -2741,10 +3058,210 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the Loopie agent of the current Alibaba Cloud account by business name.
+   * 
+   * @remarks
+   * Currently, the `name` parameter is fixed to `agentloop_bot`. Call `CreateLoopieAgent` to initialize the agent before the first use.
+   * 
+   * @param request - GetLoopieAgentRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetLoopieAgentResponse
+   */
+  async getLoopieAgentWithOptions(name: string, request: $_model.GetLoopieAgentRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetLoopieAgentResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetLoopieAgent",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agents/${$dara.URL.percentEncode(name)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetLoopieAgentResponse>(await this.callApi(params, req, runtime), new $_model.GetLoopieAgentResponse({}));
+  }
+
+  /**
+   * Queries the Loopie agent of the current Alibaba Cloud account by business name.
+   * 
+   * @remarks
+   * Currently, the `name` parameter is fixed to `agentloop_bot`. Call `CreateLoopieAgent` to initialize the agent before the first use.
+   * 
+   * @param request - GetLoopieAgentRequest
+   * @returns GetLoopieAgentResponse
+   */
+  async getLoopieAgent(name: string, request: $_model.GetLoopieAgentRequest): Promise<$_model.GetLoopieAgentResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getLoopieAgentWithOptions(name, request, headers, runtime);
+  }
+
+  /**
+   * 为指定的 Loopie 产物文件生成临时下载地址。
+   * 
+   * @remarks
+   * 请在返回的 `expire` 时间前使用下载地址。`artifactPath` 须指向具体文件（不能以 `/` 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。
+   * 
+   * @param request - GetLoopieArtifactDownloadUrlRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetLoopieArtifactDownloadUrlResponse
+   */
+  async getLoopieArtifactDownloadUrlWithOptions(request: $_model.GetLoopieArtifactDownloadUrlRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetLoopieArtifactDownloadUrlResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.artifactPath)) {
+      query["artifactPath"] = request.artifactPath;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["name"] = request.name;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetLoopieArtifactDownloadUrl",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/artifact/downloadUrl`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetLoopieArtifactDownloadUrlResponse>(await this.callApi(params, req, runtime), new $_model.GetLoopieArtifactDownloadUrlResponse({}));
+  }
+
+  /**
+   * 为指定的 Loopie 产物文件生成临时下载地址。
+   * 
+   * @remarks
+   * 请在返回的 `expire` 时间前使用下载地址。`artifactPath` 须指向具体文件（不能以 `/` 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。
+   * 
+   * @param request - GetLoopieArtifactDownloadUrlRequest
+   * @returns GetLoopieArtifactDownloadUrlResponse
+   */
+  async getLoopieArtifactDownloadUrl(request: $_model.GetLoopieArtifactDownloadUrlRequest): Promise<$_model.GetLoopieArtifactDownloadUrlResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getLoopieArtifactDownloadUrlWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the title, status, and context of a Loopie session by session ID.
+   * 
+   * @remarks
+   * Obtain the `threadId` through `CreateLoopieThread` or `ListLoopieThreads`. To read historical messages, call `GetLoopieThreadData`.
+   * 
+   * @param request - GetLoopieThreadRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetLoopieThreadResponse
+   */
+  async getLoopieThreadWithOptions(name: string, threadId: string, request: $_model.GetLoopieThreadRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetLoopieThreadResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetLoopieThread",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agents/${$dara.URL.percentEncode(name)}/threads/${$dara.URL.percentEncode(threadId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetLoopieThreadResponse>(await this.callApi(params, req, runtime), new $_model.GetLoopieThreadResponse({}));
+  }
+
+  /**
+   * Queries the title, status, and context of a Loopie session by session ID.
+   * 
+   * @remarks
+   * Obtain the `threadId` through `CreateLoopieThread` or `ListLoopieThreads`. To read historical messages, call `GetLoopieThreadData`.
+   * 
+   * @param request - GetLoopieThreadRequest
+   * @returns GetLoopieThreadResponse
+   */
+  async getLoopieThread(name: string, threadId: string, request: $_model.GetLoopieThreadRequest): Promise<$_model.GetLoopieThreadResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getLoopieThreadWithOptions(name, threadId, request, headers, runtime);
+  }
+
+  /**
+   * Queries the historical messages of a Loopie session by session ID by using paging.
+   * 
+   * @remarks
+   * Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
+   * 
+   * @param request - GetLoopieThreadDataRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetLoopieThreadDataResponse
+   */
+  async getLoopieThreadDataWithOptions(name: string, threadId: string, request: $_model.GetLoopieThreadDataRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetLoopieThreadDataResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetLoopieThreadData",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agents/${$dara.URL.percentEncode(name)}/threads/${$dara.URL.percentEncode(threadId)}/data`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetLoopieThreadDataResponse>(await this.callApi(params, req, runtime), new $_model.GetLoopieThreadDataResponse({}));
+  }
+
+  /**
+   * Queries the historical messages of a Loopie session by session ID by using paging.
+   * 
+   * @remarks
+   * Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
+   * 
+   * @param request - GetLoopieThreadDataRequest
+   * @returns GetLoopieThreadDataResponse
+   */
+  async getLoopieThreadData(name: string, threadId: string, request: $_model.GetLoopieThreadDataRequest): Promise<$_model.GetLoopieThreadDataResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getLoopieThreadDataWithOptions(name, threadId, request, headers, runtime);
+  }
+
+  /**
    * Queries an optimization project.
    * 
    * @remarks
-   * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.
+   * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.
    * 
    * @param request - GetOptimizationProjectRequest
    * @param headers - map
@@ -2774,7 +3291,7 @@ export default class Client extends OpenApi {
    * Queries an optimization project.
    * 
    * @remarks
-   * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.
+   * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.
    * 
    * @param request - GetOptimizationProjectRequest
    * @returns GetOptimizationProjectResponse
@@ -3877,10 +4394,148 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.
+   * 
+   * @remarks
+   * The session artifact folder uses `threads/{threadId}/`, and the upload folder uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
+   * 
+   * @param request - ListLoopieArtifactsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListLoopieArtifactsResponse
+   */
+  async listLoopieArtifactsWithOptions(name: string, request: $_model.ListLoopieArtifactsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListLoopieArtifactsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.artifactPath)) {
+      query["artifactPath"] = request.artifactPath;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListLoopieArtifacts",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agents/${$dara.URL.percentEncode(name)}/artifacts`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListLoopieArtifactsResponse>(await this.callApi(params, req, runtime), new $_model.ListLoopieArtifactsResponse({}));
+  }
+
+  /**
+   * Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.
+   * 
+   * @remarks
+   * The session artifact folder uses `threads/{threadId}/`, and the upload folder uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
+   * 
+   * @param request - ListLoopieArtifactsRequest
+   * @returns ListLoopieArtifactsResponse
+   */
+  async listLoopieArtifacts(name: string, request: $_model.ListLoopieArtifactsRequest): Promise<$_model.ListLoopieArtifactsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listLoopieArtifactsWithOptions(name, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.
+   * 
+   * @remarks
+   * Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, keep the filter conditions unchanged and continue to paginate, even if the `threads` array on the current page is empty. When filtering for global assistant sessions, filter by `attributes.entry_type` being `global_assistant` in the returned items.
+   * 
+   * @param request - ListLoopieThreadsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListLoopieThreadsResponse
+   */
+  async listLoopieThreadsWithOptions(name: string, request: $_model.ListLoopieThreadsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListLoopieThreadsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.agentspace)) {
+      query["agentspace"] = request.agentspace;
+    }
+
+    if (!$dara.isNull(request.includeMission)) {
+      query["includeMission"] = request.includeMission;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.objectId)) {
+      query["objectId"] = request.objectId;
+    }
+
+    if (!$dara.isNull(request.objectType)) {
+      query["objectType"] = request.objectType;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.threadId)) {
+      query["threadId"] = request.threadId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListLoopieThreads",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agents/${$dara.URL.percentEncode(name)}/threads`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListLoopieThreadsResponse>(await this.callApi(params, req, runtime), new $_model.ListLoopieThreadsResponse({}));
+  }
+
+  /**
+   * Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.
+   * 
+   * @remarks
+   * Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, keep the filter conditions unchanged and continue to paginate, even if the `threads` array on the current page is empty. When filtering for global assistant sessions, filter by `attributes.entry_type` being `global_assistant` in the returned items.
+   * 
+   * @param request - ListLoopieThreadsRequest
+   * @returns ListLoopieThreadsResponse
+   */
+  async listLoopieThreads(name: string, request: $_model.ListLoopieThreadsRequest): Promise<$_model.ListLoopieThreadsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listLoopieThreadsWithOptions(name, request, headers, runtime);
+  }
+
+  /**
    * Lists optimization projects.
    * 
    * @remarks
-   * Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.
+   * Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.
    * 
    * @param request - ListOptimizationProjectsRequest
    * @param headers - map
@@ -3920,7 +4575,7 @@ export default class Client extends OpenApi {
    * Lists optimization projects.
    * 
    * @remarks
-   * Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.
+   * Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.
    * 
    * @param request - ListOptimizationProjectsRequest
    * @returns ListOptimizationProjectsResponse
@@ -4633,6 +5288,10 @@ export default class Client extends OpenApi {
   async runPipelineWithOptions(agentSpace: string, pipelineName: string, request: $_model.RunPipelineRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RunPipelineResponse> {
     request.validate();
     let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.backfill)) {
+      body["backfill"] = request.backfill;
+    }
+
     if (!$dara.isNull(request.fromTime)) {
       body["fromTime"] = request.fromTime;
     }
@@ -5694,7 +6353,7 @@ export default class Client extends OpenApi {
    * Updates an optimization project.
    * 
    * @remarks
-   * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+   * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
    * 
    * @param request - UpdateOptimizationProjectRequest
    * @param headers - map
@@ -5744,7 +6403,7 @@ export default class Client extends OpenApi {
    * Updates an optimization project.
    * 
    * @remarks
-   * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+   * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
    * 
    * @param request - UpdateOptimizationProjectRequest
    * @returns UpdateOptimizationProjectResponse

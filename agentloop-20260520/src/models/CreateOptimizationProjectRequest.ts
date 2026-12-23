@@ -13,12 +13,12 @@ export class CreateOptimizationProjectRequest extends $dara.Model {
    * The description of the optimization project. The maximum length is 256 characters. NUL characters are not allowed.
    * 
    * @example
-   * Improve issue troubleshooting and response accuracy
+   * Improve issue troubleshooting and answer accuracy
    */
   description?: string;
   /**
    * @remarks
-   * The display name of the optimization project. The length is 1 to 128 single-line characters after leading and trailing whitespaces are removed.
+   * The display name of the optimization project. The length must be 1 to 128 single-line characters after trimming leading and trailing whitespace.
    * 
    * This parameter is required.
    * 
@@ -28,7 +28,7 @@ export class CreateOptimizationProjectRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The name of the optimization project. The length is 3 to 28 characters after leading and trailing whitespaces are removed. It can contain lowercase letters, digits, hyphens, and underscores, and must start and end with a lowercase letter or a digit.
+   * The name of the optimization project. The length must be 3 to 28 characters after trimming leading and trailing whitespace. It can contain lowercase letters, digits, hyphens, and underscores, and must start and end with a lowercase letter or digit.
    * 
    * This parameter is required.
    * 
@@ -38,7 +38,7 @@ export class CreateOptimizationProjectRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The idempotency token. Use the same value for retries of the same request. The maximum length is 256 UTF-8 bytes after leading and trailing whitespaces are removed. The gateway also accepts values passed in the JSON request body by legacy clients. If the value is passed in both places, the values must be identical.
+   * The idempotency token. Use the same value for retries of the same request. The maximum length is 256 UTF-8 bytes after trimming leading and trailing whitespace. The gateway also accepts this value in the JSON request body from legacy clients. If the value is provided in both places, they must match.
    * 
    * @example
    * a1b2c3d4-1234-5678-90ab-cdef12345678

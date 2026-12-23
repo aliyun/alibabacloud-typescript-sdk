@@ -6,7 +6,7 @@ import { OptimizationProject } from "./OptimizationProject";
 export class GetOptimizationProjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the optimization project.
+   * The optimization project details.
    * 
    * @example
    * {"projectName":"dingtalk-qa","status":"Active"}

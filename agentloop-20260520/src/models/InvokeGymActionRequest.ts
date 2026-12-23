@@ -18,7 +18,7 @@ export class InvokeGymActionRequest extends $dara.Model {
    * Extended parameters for the action. When action is smoke, supports sampleInput (JSON object or string) and force (boolean, default false); when action is release, supports optional reason (string, up to 256 characters)
    * 
    * @example
-   * {"sampleInput":{"query":"请返回连通性自检响应"},"force":false}
+   * {"sampleInput":{"query":"Return the connectivity self-check response"},"force":false}
    */
   params?: { [key: string]: any };
   /**
