@@ -19187,6 +19187,80 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 查询指定用户对某篇听记的权限
+   * 
+   * @param tmpReq - QueryUserMinutesPermissionRequest
+   * @param tmpHeader - QueryUserMinutesPermissionHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns QueryUserMinutesPermissionResponse
+   */
+  async queryUserMinutesPermissionWithOptions(tmpReq: $_model.QueryUserMinutesPermissionRequest, tmpHeader: $_model.QueryUserMinutesPermissionHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.QueryUserMinutesPermissionResponse> {
+    tmpReq.validate();
+    let request = new $_model.QueryUserMinutesPermissionShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    let headers = new $_model.QueryUserMinutesPermissionShrinkHeaders({ });
+    OpenApiUtil.convert(tmpHeader, headers);
+    if (!$dara.isNull(tmpHeader.accountContext)) {
+      headers.accountContextShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpHeader.accountContext, "AccountContext", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.tenantContext)) {
+      request.tenantContextShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.tenantContext, "TenantContext", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.tenantContextShrink)) {
+      body["TenantContext"] = request.tenantContextShrink;
+    }
+
+    if (!$dara.isNull(request.staffId)) {
+      body["staffId"] = request.staffId;
+    }
+
+    if (!$dara.isNull(request.taskUuid)) {
+      body["taskUuid"] = request.taskUuid;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.accountContextShrink)) {
+      realHeaders["AccountContext"] = typeof headers.accountContextShrink === "string" ? headers.accountContextShrink : JSON.stringify(headers.accountContextShrink);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "QueryUserMinutesPermission",
+      version: "2023-04-26",
+      protocol: "HTTPS",
+      pathname: `/dingtalk/v1/minutes/queryUserMinutesPermission`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.QueryUserMinutesPermissionResponse>(await this.callApi(params, req, runtime), new $_model.QueryUserMinutesPermissionResponse({}));
+  }
+
+  /**
+   * 查询指定用户对某篇听记的权限
+   * 
+   * @param request - QueryUserMinutesPermissionRequest
+   * @returns QueryUserMinutesPermissionResponse
+   */
+  async queryUserMinutesPermission(request: $_model.QueryUserMinutesPermissionRequest): Promise<$_model.QueryUserMinutesPermissionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.QueryUserMinutesPermissionHeaders({ });
+    return await this.queryUserMinutesPermissionWithOptions(request, headers, runtime);
+  }
+
+  /**
    * 收回勋章
    * 
    * @param tmpReq - RecallHonorRequest
