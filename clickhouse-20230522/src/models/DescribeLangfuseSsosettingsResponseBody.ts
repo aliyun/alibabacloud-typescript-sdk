@@ -13,7 +13,7 @@ export class DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs extends $dara
   authAllowAccountLinking?: string;
   /**
    * @remarks
-   * The authentication check parameters of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple parameters with commas (,).
+   * The authentication check parameter of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple values with commas (,).
    * 
    * @example
    * pkce,state
@@ -21,7 +21,7 @@ export class DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs extends $dara
   authChecks?: string;
   /**
    * @remarks
-   * The email domain names that require SSO logon. Separate multiple domain names with commas (,).
+   * The email address domains that require SSO logon. Separate multiple domains with commas (,).
    * 
    * @example
    * company1.com,company2.com
@@ -63,7 +63,7 @@ export class DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs extends $dara
   clientID?: string;
   /**
    * @remarks
-   * The parameter in the SSO endpoint response used to retrieve the user\"s email address.
+   * The parameter in the response from the SSO endpoint used to retrieve the user\"s email address.
    * 
    * @example
    * email
@@ -79,7 +79,7 @@ export class DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs extends $dara
   enableSSOAuth?: string;
   /**
    * @remarks
-   * Indicates whether to use the ID token. This parameter must be set to true for OIDC SSO logon.
+   * Indicates whether the ID token is used. This parameter must be set to true for OIDC SSO logon.
    * 
    * @example
    * true
@@ -95,7 +95,7 @@ export class DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs extends $dara
   issuer?: string;
   /**
    * @remarks
-   * The parameter in the SSO endpoint response used to retrieve the username.
+   * The parameter in the response from the SSO endpoint used to retrieve the username.
    * 
    * @example
    * name
@@ -103,7 +103,7 @@ export class DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs extends $dara
   nameClaim?: string;
   /**
    * @remarks
-   * The scope parameter of the SSO configuration. Separate multiple parameters with spaces.
+   * The scope parameter of the SSO configuration. Separate multiple values with spaces.
    * 
    * @example
    * openid email profile
@@ -127,7 +127,7 @@ export class DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs extends $dara
   ssoConfigName?: string;
   /**
    * @remarks
-   * The parameter in the SSO endpoint response used to retrieve the unique ID of the user.
+   * The parameter in the response from the SSO endpoint used to retrieve the unique ID of the user.
    * 
    * @example
    * sub

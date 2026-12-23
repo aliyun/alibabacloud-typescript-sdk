@@ -570,12 +570,18 @@ export default class Client extends OpenApi {
   /**
    * Creates a Langfuse instance.
    * 
-   * @param request - CreateLangfuseInstanceRequest
+   * @param tmpReq - CreateLangfuseInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateLangfuseInstanceResponse
    */
-  async createLangfuseInstanceWithOptions(request: $_model.CreateLangfuseInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLangfuseInstanceResponse> {
-    request.validate();
+  async createLangfuseInstanceWithOptions(tmpReq: $_model.CreateLangfuseInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLangfuseInstanceResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateLangfuseInstanceShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.multiZone)) {
+      request.multiZoneShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.multiZone, "MultiZone", "json");
+    }
+
     let query = { };
     if (!$dara.isNull(request.clickHouseInstanceId)) {
       query["ClickHouseInstanceId"] = request.clickHouseInstanceId;
@@ -587,6 +593,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.clientToken)) {
       query["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.multiZoneShrink)) {
+      query["MultiZone"] = request.multiZoneShrink;
     }
 
     if (!$dara.isNull(request.regionId)) {
@@ -2308,7 +2318,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SSO logon configuration of a Langfuse instance.
+   * Queries the SSO logon configuration information of a Langfuse instance.
    * 
    * @param request - DescribeLangfuseSSOSettingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2343,7 +2353,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SSO logon configuration of a Langfuse instance.
+   * Queries the SSO logon configuration information of a Langfuse instance.
    * 
    * @param request - DescribeLangfuseSSOSettingsRequest
    * @returns DescribeLangfuseSSOSettingsResponse
@@ -3557,7 +3567,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the logon configuration of a Langfuse instance.
+   * Modifies the logon configuration of a Langfuse instance.
    * 
    * @param request - ModifyLangfuseLoginSettingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3604,7 +3614,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the logon configuration of a Langfuse instance.
+   * Modifies the logon configuration of a Langfuse instance.
    * 
    * @param request - ModifyLangfuseLoginSettingsRequest
    * @returns ModifyLangfuseLoginSettingsResponse

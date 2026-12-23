@@ -45,7 +45,7 @@ export class DescribeLangfuseInstanceAttributeResponseBodyDataMultiZones extends
 export class DescribeLangfuseInstanceAttributeResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The name of the associated AI gateway instance, in the format of cgw- followed by 16 hexadecimal characters. This parameter is empty if no AI gateway is associated.
+   * The name of the associated AI gateway instance. The format is cgw- followed by 16 hexadecimal characters. If no AI gateway is associated, an empty value is returned.
    * 
    * @example
    * cgw-3f7a1c9e2b4d6058
@@ -85,7 +85,7 @@ export class DescribeLangfuseInstanceAttributeResponseBodyData extends $dara.Mod
   clickhouseInstanceType?: string;
   /**
    * @remarks
-   * The creation time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format.
+   * The creation time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
    * 
    * @example
    * 2023-09-14T08:14:48Z
@@ -102,9 +102,11 @@ export class DescribeLangfuseInstanceAttributeResponseBodyData extends $dara.Mod
   /**
    * @remarks
    * The zone deployment status of the cluster. Valid values:
-   * - single_az: The server is deployed in the primary zone specified by ZoneId.
-   * - multi_az: The server is deployed in multiple zones specified by MultiZones.
-   * The keeper is always deployed in multiple zones specified by MultiZones.
+   * 
+   * - single_az: The server is deployed to the primary zone specified by ZoneId.
+   * - multi_az: The server is deployed to multiple zones specified by MultiZones.
+   * 
+   * The keeper is always deployed to multiple zones specified by MultiZones.
    * 
    * @example
    * single_az
@@ -123,15 +125,15 @@ export class DescribeLangfuseInstanceAttributeResponseBodyData extends $dara.Mod
    * Specifies whether registration through the Langfuse UI is disabled. Valid values:
    * - true: Registration is disabled.
    * - false: Registration is allowed.
-   * Default value: false.
+   * If this parameter is not specified, false is returned.
    */
   disableSignup?: boolean;
   /**
    * @remarks
-   * Specifies whether username and password logon is disabled. Valid values:
-   * - true: Disabled.
-   * - false: Allowed.
-   * Default value: false. If username and password logon is disabled, users can only log on through SSO.
+   * Specifies whether logon with a username and password is disabled. Valid values:
+   * - true: Logon with a username and password is disabled.
+   * - false: Logon with a username and password is allowed.
+   * If this parameter is not specified, false is returned. After logon with a username and password is disabled, users can only log on through SSO.
    */
   disableUsernamePassword?: boolean;
   /**
@@ -152,7 +154,8 @@ export class DescribeLangfuseInstanceAttributeResponseBodyData extends $dara.Mod
   engineVersion?: string;
   /**
    * @remarks
-   * The expiration time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format. This parameter is empty for pay-as-you-go clusters.
+   * The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
+   * > For pay-as-you-go clusters, no expiration time is available and an empty value is returned.
    * 
    * @example
    * 2024-04-17T08:14:48Z
@@ -161,6 +164,7 @@ export class DescribeLangfuseInstanceAttributeResponseBodyData extends $dara.Mod
   /**
    * @remarks
    * The instance class. Valid values:
+   * 
    * - enterprise: Enterprise Edition.
    * 
    * @example
@@ -193,10 +197,10 @@ export class DescribeLangfuseInstanceAttributeResponseBodyData extends $dara.Mod
   lockReason?: string;
   /**
    * @remarks
-   * The type of the logon access endpoint, which determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:
-   * - public: Public network.
-   * - vpc: VPC internal network.
-   * Default value: public.
+   * The type of the logon access endpoint, which determines whether the public endpoint or the VPC internal endpoint is used as the base URL for SSO callbacks. Valid values:
+   * - public: The public endpoint.
+   * - vpc: The VPC internal endpoint.
+   * If this parameter is not specified, public is returned.
    * 
    * @example
    * public
@@ -257,7 +261,7 @@ export class DescribeLangfuseInstanceAttributeResponseBodyData extends $dara.Mod
   status?: string;
   /**
    * @remarks
-   * The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion, in the yyyy-MM-ddTHH:mm:ssZ format (UTC time). This parameter is empty if no upgrade is scheduled.
+   * The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion. Format: yyyy-MM-ddTHH:mm:ssZ (UTC). If no upgrade is scheduled, an empty value is returned.
    * 
    * @example
    * 2026-05-10T05:00:00Z
