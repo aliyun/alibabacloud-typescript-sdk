@@ -336,6 +336,14 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   accountName?: string;
   /**
    * @remarks
+   * The application identifier. It is derived from the ali-das comment at the end of the SQL statement in the slow query log and is supported only by MySQL and PolarDB for MySQL engines.
+   * 
+   * @example
+   * hdm-app
+   */
+  app?: string;
+  /**
+   * @remarks
    * The average CPU time, in milliseconds.
    * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
@@ -1172,6 +1180,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   static names(): { [key: string]: string } {
     return {
       accountName: 'AccountName',
+      app: 'App',
       avgCPUTime: 'AvgCPUTime',
       avgCPUTimeSeconds: 'AvgCPUTimeSeconds',
       avgDocExamined: 'AvgDocExamined',
@@ -1278,6 +1287,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   static types(): { [key: string]: any } {
     return {
       accountName: 'string',
+      app: 'string',
       avgCPUTime: 'number',
       avgCPUTimeSeconds: 'number',
       avgDocExamined: 'number',

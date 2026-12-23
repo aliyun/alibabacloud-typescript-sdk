@@ -44,6 +44,9 @@ export class ChatResponseBody extends $dara.Model {
    */
   delta?: string;
   /**
+   * @remarks
+   * The SSE sequence.
+   * 
    * @example
    * 100
    */
