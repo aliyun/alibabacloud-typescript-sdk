@@ -21,7 +21,7 @@ export class MedicalModelInferenceResponseBodyAudioFrames extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * Indicates whether it is the last audio frame.
+   * Indicates whether this is the last audio frame.
    */
   last?: boolean;
   /**
@@ -42,7 +42,7 @@ export class MedicalModelInferenceResponseBodyAudioFrames extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The audio or error frame type.
+   * The type of the audio or error frame.
    * 
    * @example
    * audio
@@ -82,7 +82,7 @@ export class MedicalModelInferenceResponseBodyAudioFrames extends $dara.Model {
 export class MedicalModelInferenceResponseBodyCommunication extends $dara.Model {
   /**
    * @remarks
-   * The same as the business request ID when present.
+   * The business request ID, which is the same as the original request ID when present.
    * 
    * @example
    * med-model-text-001
@@ -90,7 +90,7 @@ export class MedicalModelInferenceResponseBodyCommunication extends $dara.Model 
   requestId?: string;
   /**
    * @remarks
-   * The business response frame identifier.
+   * The business response frame ID.
    * 
    * @example
    * 1
@@ -132,7 +132,7 @@ export class MedicalModelInferenceResponseBodyCommunication extends $dara.Model 
 export class MedicalModelInferenceResponseBodyDataExtraInfoInputResources extends $dara.Model {
   /**
    * @remarks
-   * The original content block index.
+   * The index of the original content block.
    * 
    * @example
    * 1
@@ -140,7 +140,7 @@ export class MedicalModelInferenceResponseBodyDataExtraInfoInputResources extend
   contentIndex?: number;
   /**
    * @remarks
-   * The resource file name.
+   * The name of the resource file.
    * 
    * @example
    * report.png
@@ -148,7 +148,7 @@ export class MedicalModelInferenceResponseBodyDataExtraInfoInputResources extend
   fileName?: string;
   /**
    * @remarks
-   * The resource ID after transfer.
+   * The ID of the transferred resource.
    * 
    * @example
    * ws_123
@@ -164,7 +164,7 @@ export class MedicalModelInferenceResponseBodyDataExtraInfoInputResources extend
   type?: string;
   /**
    * @remarks
-   * The resource URL after transfer.
+   * The URL of the transferred resource.
    * 
    * @example
    * https://example.com/report.png
@@ -202,7 +202,7 @@ export class MedicalModelInferenceResponseBodyDataExtraInfoInputResources extend
 export class MedicalModelInferenceResponseBodyDataExtraInfo extends $dara.Model {
   /**
    * @remarks
-   * The transfer results of the input resources for the current round.
+   * The transfer results of the input resources for this round.
    */
   inputResources?: MedicalModelInferenceResponseBodyDataExtraInfoInputResources[];
   static names(): { [key: string]: string } {
@@ -232,7 +232,7 @@ export class MedicalModelInferenceResponseBodyDataExtraInfo extends $dara.Model 
 export class MedicalModelInferenceResponseBodyDataMessagesMetaDataMultiLoad extends $dara.Model {
   /**
    * @remarks
-   * The optional additional item content.
+   * The content of the optional additional item.
    * 
    * @example
    * {"list":[{"image_url":"https://example.com/image.jpg","image_width":"800","image_height":"600"}]}
@@ -240,7 +240,7 @@ export class MedicalModelInferenceResponseBodyDataMessagesMetaDataMultiLoad exte
   content?: any;
   /**
    * @remarks
-   * The optional additional item correlation identifier.
+   * The correlation ID of the optional additional item.
    * 
    * @example
    * image_waterfall_1
@@ -248,7 +248,7 @@ export class MedicalModelInferenceResponseBodyDataMessagesMetaDataMultiLoad exte
   sourceSeq?: string;
   /**
    * @remarks
-   * The optional additional item type.
+   * The type of the optional additional item.
    * 
    * @example
    * image_waterfall
@@ -298,12 +298,12 @@ export class MedicalModelInferenceResponseBodyDataMessagesMetaData extends $dara
   content?: any;
   /**
    * @remarks
-   * The optional additional list in compatible responses.
+   * The optional additional list in the compatibility response.
    */
   multiLoad?: MedicalModelInferenceResponseBodyDataMessagesMetaDataMultiLoad[];
   /**
    * @remarks
-   * The optional message correlation identifier.
+   * The optional message correlation ID.
    * 
    * @example
    * bar_thinking_1
@@ -360,7 +360,7 @@ export class MedicalModelInferenceResponseBodyDataMessages extends $dara.Model {
   content?: any;
   /**
    * @remarks
-   * The extension metadata associated with this message.
+   * The extended metadata associated with this message.
    */
   metaData?: MedicalModelInferenceResponseBodyDataMessagesMetaData;
   /**
@@ -420,7 +420,7 @@ export class MedicalModelInferenceResponseBodyData extends $dara.Model {
   debug?: any;
   /**
    * @remarks
-   * The business extension information, which may include inputResources.
+   * The business extended information, which may include inputResources.
    */
   extraInfo?: MedicalModelInferenceResponseBodyDataExtraInfo;
   /**
@@ -462,7 +462,7 @@ export class MedicalModelInferenceResponseBodyData extends $dara.Model {
 export class MedicalModelInferenceResponseBodyError extends $dara.Model {
   /**
    * @remarks
-   * The business error code for the client to identify the failure type.
+   * The business error code used by the client to identify the failure type.
    * 
    * @example
    * INVALID_REQUEST_ERROR
@@ -478,7 +478,7 @@ export class MedicalModelInferenceResponseBodyError extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The business request correlation ID of the failed call, used for troubleshooting.
+   * The business request correlation ID of the failed call, used to troubleshoot the issue.
    * 
    * @example
    * med-model-text-001
@@ -512,17 +512,17 @@ export class MedicalModelInferenceResponseBodyError extends $dara.Model {
 export class MedicalModelInferenceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The optional list of audio frames in the response. It can be empty or omitted when no audio is present.
+   * The optional list of audio frames in the response. This list can be empty or omitted when no audio is present.
    */
   audioFrames?: MedicalModelInferenceResponseBodyAudioFrames[];
   /**
    * @remarks
-   * The information used to associate response frames with the original business request and session.
+   * The information used to associate the response frame with the original business request and session.
    */
   communication?: MedicalModelInferenceResponseBodyCommunication;
   /**
    * @remarks
-   * The business data returned in this response, including messages and optional extension information.
+   * The business data returned in this response, including messages and optional extended information.
    */
   data?: MedicalModelInferenceResponseBodyData;
   /**
@@ -532,7 +532,7 @@ export class MedicalModelInferenceResponseBody extends $dara.Model {
   error?: MedicalModelInferenceResponseBodyError;
   /**
    * @remarks
-   * The optional business request correlation ID. For the POP request ID, see x-acs-request-id.
+   * The optional business request correlation ID. For the POP request ID, refer to x-acs-request-id.
    * 
    * @example
    * med-model-text-001
