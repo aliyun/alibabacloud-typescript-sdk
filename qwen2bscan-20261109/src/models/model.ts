@@ -1,0 +1,9 @@
+export { OpenQwenScanServiceRequest } from './OpenQwenScanServiceRequest';
+export { OpenQwenScanServiceResponseBody } from './OpenQwenScanServiceResponseBody';
+export { OpenQwenScanServiceResponse } from './OpenQwenScanServiceResponse';
+export { QwenScanDocRequest } from './QwenScanDocRequest';
+export { QwenScanDocResponseBody } from './QwenScanDocResponseBody';
+export { QwenScanDocResponse } from './QwenScanDocResponse';
+export { QwenScanOcrRequest } from './QwenScanOcrRequest';
+export { QwenScanOcrResponseBody } from './QwenScanOcrResponseBody';
+export { QwenScanOcrResponse } from './QwenScanOcrResponse';
