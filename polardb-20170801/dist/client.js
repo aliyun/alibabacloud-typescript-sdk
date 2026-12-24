@@ -5393,15 +5393,32 @@ class Client extends openapi_core_1.default {
     /**
      * Creates a knowledge base.
      *
-     * @param request - CreateKnowledgeBaseRequest
+     * @param tmpReq - CreateKnowledgeBaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
      * @returns CreateKnowledgeBaseResponse
      */
-    async createKnowledgeBaseWithOptions(request, runtime) {
-        request.validate();
+    async createKnowledgeBaseWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.CreateKnowledgeBaseShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.shardingStrategyConfig)) {
+            request.shardingStrategyConfigShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.shardingStrategyConfig, "ShardingStrategyConfig", "json");
+        }
         let query = {};
+        if (!$dara.isNull(request.administrators)) {
+            query["Administrators"] = request.administrators;
+        }
         if (!$dara.isNull(request.description)) {
             query["Description"] = request.description;
+        }
+        if (!$dara.isNull(request.embeddingDimension)) {
+            query["EmbeddingDimension"] = request.embeddingDimension;
+        }
+        if (!$dara.isNull(request.embeddingModel)) {
+            query["EmbeddingModel"] = request.embeddingModel;
+        }
+        if (!$dara.isNull(request.indexMode)) {
+            query["IndexMode"] = request.indexMode;
         }
         if (!$dara.isNull(request.knowledgeBaseType)) {
             query["KnowledgeBaseType"] = request.knowledgeBaseType;
@@ -5415,11 +5432,20 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.regionId)) {
             query["RegionId"] = request.regionId;
         }
+        if (!$dara.isNull(request.rerankModel)) {
+            query["RerankModel"] = request.rerankModel;
+        }
         if (!$dara.isNull(request.searchMode)) {
             query["SearchMode"] = request.searchMode;
         }
+        if (!$dara.isNull(request.shardingStrategyConfigShrink)) {
+            query["ShardingStrategyConfig"] = request.shardingStrategyConfigShrink;
+        }
         if (!$dara.isNull(request.sourceDeleteSyncEnabled)) {
             query["SourceDeleteSyncEnabled"] = request.sourceDeleteSyncEnabled;
+        }
+        if (!$dara.isNull(request.stagingEnabled)) {
+            query["StagingEnabled"] = request.stagingEnabled;
         }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
@@ -33204,15 +33230,26 @@ class Client extends openapi_core_1.default {
     /**
      * Updates a knowledge base.
      *
-     * @param request - UpdateKnowledgeBaseRequest
+     * @param tmpReq - UpdateKnowledgeBaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
      * @returns UpdateKnowledgeBaseResponse
      */
-    async updateKnowledgeBaseWithOptions(request, runtime) {
-        request.validate();
+    async updateKnowledgeBaseWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.UpdateKnowledgeBaseShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.shardingStrategyConfig)) {
+            request.shardingStrategyConfigShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.shardingStrategyConfig, "ShardingStrategyConfig", "json");
+        }
         let query = {};
+        if (!$dara.isNull(request.administrators)) {
+            query["Administrators"] = request.administrators;
+        }
         if (!$dara.isNull(request.description)) {
             query["Description"] = request.description;
+        }
+        if (!$dara.isNull(request.inheritSpaceStrategy)) {
+            query["InheritSpaceStrategy"] = request.inheritSpaceStrategy;
         }
         if (!$dara.isNull(request.knowledgeBaseId)) {
             query["KnowledgeBaseId"] = request.knowledgeBaseId;
@@ -33226,8 +33263,14 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.searchMode)) {
             query["SearchMode"] = request.searchMode;
         }
+        if (!$dara.isNull(request.shardingStrategyConfigShrink)) {
+            query["ShardingStrategyConfig"] = request.shardingStrategyConfigShrink;
+        }
         if (!$dara.isNull(request.sourceDeleteSyncEnabled)) {
             query["SourceDeleteSyncEnabled"] = request.sourceDeleteSyncEnabled;
+        }
+        if (!$dara.isNull(request.stagingEnabled)) {
+            query["StagingEnabled"] = request.stagingEnabled;
         }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
@@ -33328,6 +33371,12 @@ class Client extends openapi_core_1.default {
         let query = {};
         if (!$dara.isNull(request.description)) {
             query["Description"] = request.description;
+        }
+        if (!$dara.isNull(request.embeddingDimension)) {
+            query["EmbeddingDimension"] = request.embeddingDimension;
+        }
+        if (!$dara.isNull(request.embeddingModel)) {
+            query["EmbeddingModel"] = request.embeddingModel;
         }
         if (!$dara.isNull(request.knowledgeSpaceId)) {
             query["KnowledgeSpaceId"] = request.knowledgeSpaceId;

@@ -13,6 +13,22 @@ export class UpdateKnowledgeSpaceShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
+   * The new vector dimensions. If only the vector dimensions are modified, the current embedding model is retained.
+   * 
+   * @example
+   * 1536
+   */
+  embeddingDimension?: number;
+  /**
+   * @remarks
+   * The name of the new embedding model for the knowledge base. If omitted, the current model is retained. Changing this value triggers a rebuild of the affected vector indexes.
+   * 
+   * @example
+   * qwen3.7-text-embedding
+   */
+  embeddingModel?: string;
+  /**
+   * @remarks
    * The unique identifier of the knowledge space.
    * 
    * This parameter is required.
@@ -57,12 +73,17 @@ export class UpdateKnowledgeSpaceShrinkRequest extends $dara.Model {
   rerankModel?: string;
   /**
    * @remarks
-   * The default chunking strategy configuration for the knowledge space. Simple strategies and composite strategies matched by content type are supported.
+   * The default chunking strategy configuration for the knowledge base. If omitted, the existing chunking strategy is retained. Supports simple strategies and composite strategies matched by content type.
+   * 
+   * @example
+   * {"DefaultStrategy":{"Type":"hybrid"}}
    */
   shardingStrategyConfigShrink?: string;
   static names(): { [key: string]: string } {
     return {
       description: 'Description',
+      embeddingDimension: 'EmbeddingDimension',
+      embeddingModel: 'EmbeddingModel',
       knowledgeSpaceId: 'KnowledgeSpaceId',
       LLMModel: 'LLMModel',
       name: 'Name',
@@ -75,6 +96,8 @@ export class UpdateKnowledgeSpaceShrinkRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       description: 'string',
+      embeddingDimension: 'number',
+      embeddingModel: 'string',
       knowledgeSpaceId: 'string',
       LLMModel: 'string',
       name: 'string',

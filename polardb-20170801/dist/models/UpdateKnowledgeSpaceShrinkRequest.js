@@ -30,6 +30,8 @@ class UpdateKnowledgeSpaceShrinkRequest extends $dara.Model {
     static names() {
         return {
             description: 'Description',
+            embeddingDimension: 'EmbeddingDimension',
+            embeddingModel: 'EmbeddingModel',
             knowledgeSpaceId: 'KnowledgeSpaceId',
             LLMModel: 'LLMModel',
             name: 'Name',
@@ -41,6 +43,8 @@ class UpdateKnowledgeSpaceShrinkRequest extends $dara.Model {
     static types() {
         return {
             description: 'string',
+            embeddingDimension: 'number',
+            embeddingModel: 'string',
             knowledgeSpaceId: 'string',
             LLMModel: 'string',
             name: 'string',

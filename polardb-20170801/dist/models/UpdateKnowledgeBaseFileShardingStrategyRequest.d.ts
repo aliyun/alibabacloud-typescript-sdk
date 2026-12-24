@@ -35,9 +35,7 @@ export declare class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrat
     parameters?: UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigDefaultStrategyParameters;
     /**
      * @remarks
-     * The type of the default chunking strategy. Valid values:
-     * - hybrid: Splits by document structure and limits the token count.
-     * - hierarchical: Splits only by document structure.
+     * The default chunking strategy type. Valid values: hybrid (chunks by document structure and limits the number of tokens) or hierarchical (chunks only by document structure).
      *
      * This parameter is required.
      *
@@ -59,7 +57,7 @@ export declare class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrat
 export declare class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesMatch extends $dara.Model {
     /**
      * @remarks
-     * The content type. Currently, only table is supported, which matches content that is parsed as tables.
+     * The content type. Currently, only table is supported, which matches content parsed as tables.
      *
      * @example
      * table
@@ -110,14 +108,12 @@ export declare class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrat
 export declare class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesStrategy extends $dara.Model {
     /**
      * @remarks
-     * The chunking strategy parameters of the override rule. MaxTokens takes effect only when Type is set to hybrid. MarkdownTables supports auto, on, or off.
+     * The chunking strategy parameters for the override rule. MaxTokens takes effect only when Type=hybrid. MarkdownTables supports auto, on, or off.
      */
     parameters?: UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesStrategyParameters;
     /**
      * @remarks
-     * The chunking strategy type of the override rule. Valid values:
-     * - hybrid
-     * - hierarchical
+     * The chunking strategy type of the override rule. Valid values: hybrid or hierarchical.
      *
      * This parameter is required.
      *
@@ -139,14 +135,14 @@ export declare class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrat
 export declare class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRules extends $dara.Model {
     /**
      * @remarks
-     * The rule match condition. Currently, only exact matching by content type for table content is supported.
+     * The rule matching condition. Currently, only exact match for table content by content type is supported.
      *
      * This parameter is required.
      */
     match?: UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesMatch;
     /**
      * @remarks
-     * The chunking strategy to use when the rule is matched.
+     * The chunking strategy used after a successful match.
      *
      * This parameter is required.
      */
@@ -165,14 +161,14 @@ export declare class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrat
 export declare class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfig extends $dara.Model {
     /**
      * @remarks
-     * The default chunking strategy. This strategy is used when no rule is matched.
+     * The default chunking strategy. This strategy is used when no rules are matched.
      *
      * This parameter is required.
      */
     defaultStrategy?: UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigDefaultStrategy;
     /**
      * @remarks
-     * The list of override rules that are matched in order. Currently, a maximum of one exact-match rule with ContentType set to table is supported.
+     * The list of override rules matched in sequence. Currently, up to one exact match rule for ContentType=table is supported.
      */
     rules?: UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRules[];
     static names(): {
@@ -228,6 +224,9 @@ export declare class UpdateKnowledgeBaseFileShardingStrategyRequest extends $dar
     /**
      * @remarks
      * The file-level chunking strategy configuration. This parameter is required when InheritSpaceStrategy is not set to true.
+     *
+     * @example
+     * {"DefaultStrategy":{"Type":"hybrid"}}
      */
     shardingStrategyConfig?: UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfig;
     static names(): {

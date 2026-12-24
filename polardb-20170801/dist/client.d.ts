@@ -1405,11 +1405,11 @@ export default class Client extends OpenApi {
     /**
      * Creates a knowledge base.
      *
-     * @param request - CreateKnowledgeBaseRequest
+     * @param tmpReq - CreateKnowledgeBaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
      * @returns CreateKnowledgeBaseResponse
      */
-    createKnowledgeBaseWithOptions(request: $_model.CreateKnowledgeBaseRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateKnowledgeBaseResponse>;
+    createKnowledgeBaseWithOptions(tmpReq: $_model.CreateKnowledgeBaseRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateKnowledgeBaseResponse>;
     /**
      * Creates a knowledge base.
      *
@@ -9618,11 +9618,11 @@ export default class Client extends OpenApi {
     /**
      * Updates a knowledge base.
      *
-     * @param request - UpdateKnowledgeBaseRequest
+     * @param tmpReq - UpdateKnowledgeBaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
      * @returns UpdateKnowledgeBaseResponse
      */
-    updateKnowledgeBaseWithOptions(request: $_model.UpdateKnowledgeBaseRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateKnowledgeBaseResponse>;
+    updateKnowledgeBaseWithOptions(tmpReq: $_model.UpdateKnowledgeBaseRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateKnowledgeBaseResponse>;
     /**
      * Updates a knowledge base.
      *

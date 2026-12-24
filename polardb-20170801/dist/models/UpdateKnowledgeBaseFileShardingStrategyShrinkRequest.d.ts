@@ -41,6 +41,9 @@ export declare class UpdateKnowledgeBaseFileShardingStrategyShrinkRequest extend
     /**
      * @remarks
      * The file-level chunking strategy configuration. This parameter is required when InheritSpaceStrategy is not set to true.
+     *
+     * @example
+     * {"DefaultStrategy":{"Type":"hybrid"}}
      */
     shardingStrategyConfigShrink?: string;
     static names(): {
