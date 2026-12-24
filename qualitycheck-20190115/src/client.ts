@@ -2681,7 +2681,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the quality check result details of a specified file for review. The details include the transcribed text, recording URL, and information about matched check items. You can use this information to listen to the recording, view the transcribed text, and locate the matched check items to review the file.
+   * Retrieves the quality check result details of a specified file for file review. The details include the transcribed text, recording URL, and hit detection item information. With this information, you can listen to the recording, view the transcribed text, and check the hit locations of the detection items to review the file.
    * 
    * @param request - GetResultToReviewRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2716,7 +2716,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the quality check result details of a specified file for review. The details include the transcribed text, recording URL, and information about matched check items. You can use this information to listen to the recording, view the transcribed text, and locate the matched check items to review the file.
+   * Retrieves the quality check result details of a specified file for file review. The details include the transcribed text, recording URL, and hit detection item information. With this information, you can listen to the recording, view the transcribed text, and check the hit locations of the detection items to review the file.
    * 
    * @param request - GetResultToReviewRequest
    * @returns GetResultToReviewResponse
@@ -4444,6 +4444,70 @@ export default class Client extends OpenApi {
   async runCompletionMessage(request: $_model.RunCompletionMessageRequest): Promise<$_model.RunCompletionMessageResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.runCompletionMessageWithOptions(request, runtime);
+  }
+
+  /**
+   * Invokes the Lingque decision model and returns structured decision results and token usage based on the input context and questions.
+   * 
+   * @remarks
+   * Uses a single synchronous call to classify, make binary judgments, or score the same material. For example, you can pass in an after-sales conversation to simultaneously determine the refund status, whether the refund is completed, and the processing progress. You do not need to create quality inspection rules or submit quality inspection tasks.
+   * 1. **Select a model.** Explicitly specify `ModelCode` in the request and set it to `JEV_PLUS` or `JEV_TURBO`. Do not specify `model` in `Input`.
+   * 2. **Ask questions.** Place the business material in `Input.state` and the questions in `Input.questions`. To perform a single classification, pass only one `choice` question.
+   * 3. **Read the results.** After a successful call, retrieve the structured results from `Data.answers` by question ID. The API returns all results at once and does not support streaming text.
+   * 
+   * @param tmpReq - RunDecisionModelRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RunDecisionModelResponse
+   */
+  async runDecisionModelWithOptions(tmpReq: $_model.RunDecisionModelRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RunDecisionModelResponse> {
+    tmpReq.validate();
+    let request = new $_model.RunDecisionModelShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.input)) {
+      request.inputShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.input, "Input", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.inputShrink)) {
+      body["Input"] = request.inputShrink;
+    }
+
+    if (!$dara.isNull(request.modelCode)) {
+      body["ModelCode"] = request.modelCode;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RunDecisionModel",
+      version: "2019-01-15",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RunDecisionModelResponse>(await this.callApi(params, req, runtime), new $_model.RunDecisionModelResponse({}));
+  }
+
+  /**
+   * Invokes the Lingque decision model and returns structured decision results and token usage based on the input context and questions.
+   * 
+   * @remarks
+   * Uses a single synchronous call to classify, make binary judgments, or score the same material. For example, you can pass in an after-sales conversation to simultaneously determine the refund status, whether the refund is completed, and the processing progress. You do not need to create quality inspection rules or submit quality inspection tasks.
+   * 1. **Select a model.** Explicitly specify `ModelCode` in the request and set it to `JEV_PLUS` or `JEV_TURBO`. Do not specify `model` in `Input`.
+   * 2. **Ask questions.** Place the business material in `Input.state` and the questions in `Input.questions`. To perform a single classification, pass only one `choice` question.
+   * 3. **Read the results.** After a successful call, retrieve the structured results from `Data.answers` by question ID. The API returns all results at once and does not support streaming text.
+   * 
+   * @param request - RunDecisionModelRequest
+   * @returns RunDecisionModelResponse
+   */
+  async runDecisionModel(request: $_model.RunDecisionModelRequest): Promise<$_model.RunDecisionModelResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.runDecisionModelWithOptions(request, runtime);
   }
 
   /**

@@ -7,17 +7,11 @@ export class TaskGraphFlow extends $dara.Model {
   /**
    * @remarks
    * Flow scoring logic settings
-   * 
-   * @example
-   * 1
    */
   flowRuleScoreType?: number;
   /**
    * @remarks
    * Canvas ID of the flow
-   * 
-   * @example
-   * 1
    */
   id?: number;
   /**
@@ -28,33 +22,21 @@ export class TaskGraphFlow extends $dara.Model {
   /**
    * @remarks
    * Rule ID
-   * 
-   * @example
-   * 1
    */
   rid?: number;
   /**
    * @remarks
    * Rule Name
-   * 
-   * @example
-   * 违规
    */
   ruleName?: string;
   /**
    * @remarks
    * Used for frontend display
-   * 
-   * @example
-   * {}
    */
   showProperties?: string;
   /**
    * @remarks
    * Skip if the first session node is not hit
-   * 
-   * @example
-   * true
    */
   skipWhenFirstSessionNodeMiss?: boolean;
   static names(): { [key: string]: string } {

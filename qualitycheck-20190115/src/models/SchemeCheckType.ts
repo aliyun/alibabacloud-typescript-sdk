@@ -6,65 +6,41 @@ export class SchemeCheckTypeSchemeScoreInfoList extends $dara.Model {
   /**
    * @remarks
    * Rule Name
-   * 
-   * @example
-   * 示例规则
    */
   name?: string;
   /**
    * @remarks
    * Rule ID
-   * 
-   * @example
-   * 1
    */
   rid?: number;
   /**
    * @remarks
    * Agent rating: default 0, [0, 100]
-   * 
-   * @example
-   * 1
    */
   scoreNum?: number;
   /**
    * @remarks
    * 0 – Add or subtract points after triggering a rule
-   * 
-   * @example
-   * 0
    */
   scoreNumType?: number;
   /**
    * @remarks
    * 0 – Score when hitting an edge zone
-   * 
-   * @example
-   * 0
    */
   scoreRuleHitType?: number;
   /**
    * @remarks
    * 1 for adding points, 3 for deducting points; default is 1
-   * 
-   * @example
-   * 1
    */
   scoreType?: number;
   /**
    * @remarks
    * Flow ID
-   * 
-   * @example
-   * 1
    */
   taskFlowId?: number;
   /**
    * @remarks
    * Flow name
-   * 
-   * @example
-   * 示例流程
    */
   taskFlowName?: string;
   static names(): { [key: string]: string } {
@@ -106,65 +82,41 @@ export class SchemeCheckTypeTaskFlowScoreInfoListSchemeScoreInfoList extends $da
   /**
    * @remarks
    * Rule Name
-   * 
-   * @example
-   * 示例规则
    */
   name?: string;
   /**
    * @remarks
    * Rule ID
-   * 
-   * @example
-   * 1
    */
   rid?: number;
   /**
    * @remarks
    * Agent score: default is 0, range [0, 100]
-   * 
-   * @example
-   * 11
    */
   scoreNum?: number;
   /**
    * @remarks
    * 0 – Points added or deducted after a rule is triggered
-   * 
-   * @example
-   * 0
    */
   scoreNumType?: number;
   /**
    * @remarks
    * 0—score when a hit occurs at an edge zone
-   * 
-   * @example
-   * 0
    */
   scoreRuleHitType?: number;
   /**
    * @remarks
    * 1 for adding points, 3 for deducting points; default is 1
-   * 
-   * @example
-   * 1
    */
   scoreType?: number;
   /**
    * @remarks
    * Flow ID
-   * 
-   * @example
-   * 1
    */
   taskFlowId?: number;
   /**
    * @remarks
    * flow name
-   * 
-   * @example
-   * 示例流程
    */
   taskFlowName?: string;
   static names(): { [key: string]: string } {
@@ -211,25 +163,16 @@ export class SchemeCheckTypeTaskFlowScoreInfoList extends $dara.Model {
   /**
    * @remarks
    * Flow ID
-   * 
-   * @example
-   * 1
    */
   taskFlowId?: number;
   /**
    * @remarks
    * flow name
-   * 
-   * @example
-   * 示例流程
    */
   taskFlowName?: string;
   /**
    * @remarks
    * \"Flow version: 0: tree, 1: graph\"
-   * 
-   * @example
-   * 1
    */
   taskFlowType?: number;
   static names(): { [key: string]: string } {
@@ -266,33 +209,21 @@ export class SchemeCheckType extends $dara.Model {
   /**
    * @remarks
    * Check item name
-   * 
-   * @example
-   * 流程规则
    */
   checkName?: string;
   /**
    * @remarks
    * Quality inspection dimension ID
-   * 
-   * @example
-   * 1
    */
   checkType?: number;
   /**
    * @remarks
    * Is enabled
-   * 
-   * @example
-   * 1
    */
   enable?: number;
   /**
    * @remarks
    * Quality inspection scheme ID
-   * 
-   * @example
-   * 1
    */
   schemeId?: number;
   /**
@@ -303,17 +234,11 @@ export class SchemeCheckType extends $dara.Model {
   /**
    * @remarks
    * Final score
-   * 
-   * @example
-   * 50
    */
   score?: number;
   /**
    * @remarks
    * Original score
-   * 
-   * @example
-   * 1
    */
   sourceScore?: number;
   /**

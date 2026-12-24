@@ -1019,7 +1019,7 @@ export class GetResultToReviewResponseBodyData extends $dara.Model {
   audioScheme?: string;
   /**
    * @remarks
-   * The audio URL, excluding http:// and https://. This value and AudioScheme form the complete URL.
+   * The audio URL. This value does not include http:// or https:// and forms a complete URL with AudioScheme.
    * 
    * @example
    * sca-ccc-test.oss-cn-beijing.aliyuncs.com/xxxxx
@@ -1064,10 +1064,10 @@ export class GetResultToReviewResponseBodyData extends $dara.Model {
   smartCheckScore?: number;
   /**
    * @remarks
-   * The current status of the task. Valid values:
-   * - 0: The task is not completed.
-   * - 1: The task is completed.
-   * You can use this field to determine whether the task is completed. Any other value indicates an error.
+   * The current status of the task. You can use this field to determine whether the task is complete. Valid values:
+   * - 0: The task is not complete.
+   * - 1: The task is complete.
+   * Any other value indicates an error.
    * 
    * @example
    * 1
@@ -1156,7 +1156,7 @@ export class GetResultToReviewResponseBodyData extends $dara.Model {
 export class GetResultToReviewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, and any other value indicates failure. You can use this field to determine the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
    * 
    * @example
    * 200
@@ -1169,7 +1169,7 @@ export class GetResultToReviewResponseBody extends $dara.Model {
   data?: GetResultToReviewResponseBodyData;
   /**
    * @remarks
-   * The error details when an error occurs, or **successful** when the request is successful.
+   * The error message. This field displays the error details when an error occurs, or **successful** when the request succeeds.
    * 
    * @example
    * successful
@@ -1185,7 +1185,7 @@ export class GetResultToReviewResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. **true** indicates success, and **false** or **null** indicates failure.
+   * Indicates whether the request is successful. You can use this field to determine the request status. A value of **true** indicates success, whereas **false** or **null** indicates failure.
    * 
    * @example
    * true

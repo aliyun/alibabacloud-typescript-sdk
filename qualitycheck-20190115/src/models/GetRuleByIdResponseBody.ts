@@ -15,9 +15,6 @@ export class GetRuleByIdResponseBody extends $dara.Model {
   /**
    * @remarks
    * The detailed information about the rule.
-   * 
-   * @example
-   * 无
    */
   data?: RulesInfo;
   /**
