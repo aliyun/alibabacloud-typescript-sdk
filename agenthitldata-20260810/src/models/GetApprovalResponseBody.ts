@@ -98,6 +98,17 @@ export class GetApprovalResponseBody extends $dara.Model {
   actionPlan?: string;
   /**
    * @remarks
+   * The execution scenario of the agent.
+   * 
+   * - Chat
+   * - ScheduledTask
+   * 
+   * @example
+   * Chat
+   */
+  agentScene?: string;
+  /**
+   * @remarks
    * The ID of the approval ticket. You can use this ID to query the details of the approval ticket or process the approval ticket.
    * 
    * @example
@@ -256,6 +267,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       actionPlan: 'ActionPlan',
+      agentScene: 'AgentScene',
       approvalReqId: 'ApprovalReqId',
       approvedAt: 'ApprovedAt',
       approverPrincipalId: 'ApproverPrincipalId',
@@ -281,6 +293,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       actionPlan: 'string',
+      agentScene: 'string',
       approvalReqId: 'string',
       approvedAt: 'string',
       approverPrincipalId: 'string',

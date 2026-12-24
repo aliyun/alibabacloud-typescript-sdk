@@ -5,6 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class ListApprovalsResponseBodyApprovals extends $dara.Model {
   /**
    * @remarks
+   * The execution scenario of the agent.
+   * - Chat
+   * - ScheduledTask
+   * 
+   * @example
+   * Chat
+   */
+  agentScene?: string;
+  /**
+   * @remarks
    * The approval ID. Use this ID to query approval details or process the approval.
    * 
    * @example
@@ -101,6 +111,7 @@ export class ListApprovalsResponseBodyApprovals extends $dara.Model {
   title?: string;
   static names(): { [key: string]: string } {
     return {
+      agentScene: 'AgentScene',
       approvalReqId: 'ApprovalReqId',
       clientAgentName: 'ClientAgentName',
       createdAt: 'CreatedAt',
@@ -117,6 +128,7 @@ export class ListApprovalsResponseBodyApprovals extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      agentScene: 'string',
       approvalReqId: 'string',
       clientAgentName: 'string',
       createdAt: 'string',
