@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RegexRule extends $dara.Model {
   /**
    * @remarks
-   * The matching rule.
+   * The match rule.
    * 
    * This parameter is required.
    * 

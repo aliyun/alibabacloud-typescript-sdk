@@ -10,7 +10,7 @@ export class Alias extends $dara.Model {
   additionalVersionWeight?: { [key: string]: number };
   /**
    * @remarks
-   * The name of the alias.
+   * The alias.
    * 
    * @example
    * prod
@@ -18,7 +18,7 @@ export class Alias extends $dara.Model {
   aliasName?: string;
   /**
    * @remarks
-   * The time when the alias was created.
+   * The creation time.
    * 
    * @example
    * 2006-01-02T15:04:05Z07:00
@@ -26,7 +26,7 @@ export class Alias extends $dara.Model {
   createdTime?: string;
   /**
    * @remarks
-   * The description of the alias.
+   * The alias description.
    * 
    * @example
    * alias for pre env
@@ -34,7 +34,7 @@ export class Alias extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The time when the alias was modified.
+   * The modification time.
    * 
    * @example
    * 2006-01-02T15:04:05Z07:00
@@ -42,7 +42,7 @@ export class Alias extends $dara.Model {
   lastModifiedTime?: string;
   /**
    * @remarks
-   * The version to which the alias points.
+   * The version pointed to by the alias.
    * 
    * @example
    * 1

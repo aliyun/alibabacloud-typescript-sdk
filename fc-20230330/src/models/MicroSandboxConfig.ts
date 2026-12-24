@@ -7,12 +7,18 @@ import { Step } from "./Step";
 export class MicroSandboxConfig extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ACR Enterprise Edition image repository instance. It is used in combination with MicroSandbox images. This parameter is optional. If it is not provided, the server resolves it on demand.
+   * The ID of the ACR Enterprise Edition image repository instance. It is used in pair with the MicroSandbox image. This parameter is optional. If it is not provided, the server resolves it on demand.
+   * 
+   * @example
+   * cri-xxxxxxxxxx
    */
   acrInstanceId?: string;
   /**
    * @remarks
    * The image address.
+   * 
+   * @example
+   * fc-e2b-registry.cn-hangzhou.cr.aliyuncs.com/runtime/base:v0.0.53
    */
   image?: string;
   /**
@@ -38,7 +44,7 @@ export class MicroSandboxConfig extends $dara.Model {
   registryConfig?: RegistryConfig;
   /**
    * @remarks
-   * The startup command.
+   * The start command.
    * 
    * @example
    * /usr/local/bin/start-service

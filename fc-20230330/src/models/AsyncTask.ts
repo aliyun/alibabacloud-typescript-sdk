@@ -14,7 +14,7 @@ export class AsyncTask extends $dara.Model {
   alreadyRetriedTimes?: number;
   /**
    * @remarks
-   * The final state of the asynchronous task.
+   * The final status of the asynchronous task.
    * 
    * @example
    * Succeeded
@@ -30,7 +30,7 @@ export class AsyncTask extends $dara.Model {
   durationMs?: number;
   /**
    * @remarks
-   * The end time of the asynchronous task. Unit: milliseconds.
+   * The end time of the asynchronous task, in milliseconds.
    * 
    * @example
    * 1633449590000
@@ -38,12 +38,12 @@ export class AsyncTask extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The events of the asynchronous task.
+   * The list of asynchronous task events.
    */
   events?: AsyncTaskEvent[];
   /**
    * @remarks
-   * The Alibaba Cloud Resource Name (ARN) of the function.
+   * The function resource identifier.
    * 
    * @example
    * acs:fc:cn-shanghai:1234/functions/my-func
@@ -51,7 +51,7 @@ export class AsyncTask extends $dara.Model {
   functionArn?: string;
   /**
    * @remarks
-   * The ID of the instance that corresponds to the asynchronous task.
+   * The ID of the instance corresponding to the asynchronous task.
    * 
    * @example
    * D4-*******9FD1-882707E
@@ -67,7 +67,7 @@ export class AsyncTask extends $dara.Model {
   qualifier?: string;
   /**
    * @remarks
-   * The ID of the request corresponding to this asynchronous task.
+   * The request ID corresponding to the asynchronous task.
    * 
    * @example
    * e026ae92-61e5-472f-b32d-1c9e3c4e****
@@ -75,7 +75,7 @@ export class AsyncTask extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The content of the response after the asynchronous task is executed. The maximum size is 1 MB. This parameter is in public preview. If you want to use this parameter, [contact us](https://help.aliyun.com/document_detail/2513733.html).
+   * The response content after the asynchronous task execution is complete. The size limit is 1 MB. This field is currently in closed beta. To use it, [contact us](https://help.aliyun.com/document_detail/2513733.html) to request access.
    * 
    * @example
    * result
@@ -83,7 +83,7 @@ export class AsyncTask extends $dara.Model {
   returnPayload?: string;
   /**
    * @remarks
-   * The start time of the asynchronous task. Unit: milliseconds.
+   * The start time of the asynchronous task, in milliseconds.
    * 
    * @example
    * 1633449590000
@@ -91,17 +91,16 @@ export class AsyncTask extends $dara.Model {
   startedTime?: number;
   /**
    * @remarks
-   * The state of the asynchronous task.
-   * 
-   * *   Enqueued: The asynchronous invocation is enqueued and waiting to be executed.
-   * *   Succeeded: The invocation is successful.
-   * *   Failed: The invocation fails.
-   * *   Running: The invocation is being executed.
-   * *   Stopped: The invocation is terminated.
-   * *   Stopping: The invocation is being terminated.
-   * *   Invalid: The invocation is invalid and not executed due to specific reasons. For example, the function is deleted.
-   * *   Expired: The maximum validity period of messages is specified for asynchronous invocation. The invocation is discarded and not executed because the specified maximum validity period of messages expires.
-   * *   Retrying: The asynchronous invocation is being retried due to an execution error.
+   * The execution status of the asynchronous task. Valid values:
+   * - Enqueued: The asynchronous message is enqueued and waiting to be processed.
+   * - Succeeded: The invocation succeeded.
+   * - Failed: The invocation failed.
+   * - Running: The invocation is running.
+   * - Stopped: The invocation was stopped.
+   * - Stopping: The invocation is being stopped.
+   * - Invalid: The invocation is in an invalid state because the function was deleted or for other reasons. The task was not executed.
+   * - Expired: A maximum queue waiting period was configured for the task, and the task was discarded due to expiration. The task was not executed.
+   * - Retrying: The asynchronous invocation is being retried due to an execution error.
    * 
    * @example
    * Running
@@ -109,7 +108,7 @@ export class AsyncTask extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The error message for an asynchronous task failure.
+   * The error message for the asynchronous task failure.
    * 
    * @example
    * UnhandledInvocationError
@@ -125,7 +124,7 @@ export class AsyncTask extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The content of the input parameter during asynchronous task execution.
+   * The input payload during the execution of the asynchronous task.
    * 
    * @example
    * body

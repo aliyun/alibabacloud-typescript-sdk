@@ -8,21 +8,33 @@ import { PolarFsConfig } from "./PolarFsConfig";
 
 
 export class UpdateSessionInput extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to allow the session to access the Internet.
+   */
   allowInternetAccess?: boolean;
   /**
    * @remarks
-   * Specifies whether to save only the file system during auto-pause.
+   * The auto-pause file system only.
    */
   autoPauseFileSystemOnly?: boolean;
   /**
    * @remarks
-   * Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session ID expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.
+   * Default value: false. Indicates that after a session ID expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. When set to true, the session ID cannot be reused after the session expires.
    * 
    * @example
    * false
    */
   disableSessionIdReuse?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to enable automatic session pause.
+   */
   enableAutoPause?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to enable automatic session resume.
+   */
   enableAutoResume?: boolean;
   /**
    * @remarks
@@ -31,18 +43,22 @@ export class UpdateSessionInput extends $dara.Model {
   juiceFsConfig?: JuiceFsConfig;
   /**
    * @remarks
-   * The NAS mount point configuration for the session.
+   * The session NAS mount point configuration.
    */
   nasConfig?: NASConfig;
+  /**
+   * @remarks
+   * The session network configuration to be updated.
+   */
   network?: UpdateSessionNetworkConfig;
   /**
    * @remarks
-   * The OSS mount point configuration for the session.
+   * The session OSS mount point configuration.
    */
   ossMountConfig?: OSSMountConfig;
   /**
    * @remarks
-   * The deep sleep retention period in seconds. The minimum value is 600, and the maximum value is determined by the plan configuration. If this parameter is not specified, the original value is retained. The update takes effect upon the next successful pause. This parameter cannot be modified when the session is in the Paused state.
+   * The deep sleep retention duration in seconds. The minimum value is 600, and the upper limit is determined by the plan configuration. If not specified, the original value is retained. The update takes effect on the next successful pause. Modification is not allowed in the paused state.
    * 
    * @example
    * 86400
@@ -50,7 +66,7 @@ export class UpdateSessionInput extends $dara.Model {
   pausedExpirationSeconds?: number;
   /**
    * @remarks
-   * The PolarFS mount point configuration for the session.
+   * The session PolarFS mount point configuration.
    */
   polarFsConfig?: PolarFsConfig;
   /**
@@ -63,7 +79,7 @@ export class UpdateSessionInput extends $dara.Model {
   sessionIdleTimeoutInSeconds?: number;
   /**
    * @remarks
-   * The session time-to-live.
+   * The session lifecycle.
    * 
    * @example
    * 21600
@@ -71,7 +87,7 @@ export class UpdateSessionInput extends $dara.Model {
   sessionTTLInSeconds?: number;
   /**
    * @remarks
-   * The retention period for subsequently created user snapshots in seconds. The minimum value is 600, and the maximum value is determined by the plan configuration. If this parameter is not specified, the original value is retained. This update only affects snapshots created after the update, and the expiration time of existing snapshots remains unchanged.
+   * The retention duration for subsequently created user snapshots in seconds. The minimum value is 600, and the upper limit is determined by the plan configuration. If not specified, the original value is retained. This only affects snapshots created after the update, and the expiration time of existing snapshots remains unchanged.
    * 
    * @example
    * 86400

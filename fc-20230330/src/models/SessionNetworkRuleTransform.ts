@@ -6,12 +6,12 @@ import { SessionNetworkHeaderValueReplacement } from "./SessionNetworkHeaderValu
 export class SessionNetworkRuleTransform extends $dara.Model {
   /**
    * @remarks
-   * The list of rules for replacing placeholders in HTTP header values before the request is forwarded to the matched host.
+   * The list of rules for replacing placeholders in HTTP header values before forwarding requests to the matched host.
    */
   headerValueReplacements?: SessionNetworkHeaderValueReplacement[];
   /**
    * @remarks
-   * The HTTP headers injected or overwritten before the request is forwarded to the matched host. Header values are returned in plaintext in GetSession and ListSessions.
+   * The HTTP headers injected or overwritten before forwarding requests to the matched host. Header values are returned in plaintext in GetSession and ListSessions.
    */
   headers?: { [key: string]: string };
   static names(): { [key: string]: string } {

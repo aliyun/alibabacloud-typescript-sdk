@@ -6,7 +6,7 @@ import { DestinationConfig } from "./DestinationConfig";
 export class AsyncConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable the asynchronous task feature.
+   * Specifies whether the asynchronous task is enabled.
    * 
    * @example
    * true
@@ -14,7 +14,7 @@ export class AsyncConfig extends $dara.Model {
   asyncTask?: boolean;
   /**
    * @remarks
-   * The time when the asynchronous invocation configuration was created.
+   * The creation time.
    * 
    * @example
    * 2006-01-02T15:04:05Z07:00
@@ -27,7 +27,7 @@ export class AsyncConfig extends $dara.Model {
   destinationConfig?: DestinationConfig;
   /**
    * @remarks
-   * The Alibaba Cloud Resource Name (ARN) of the function.
+   * The function ARN.
    * 
    * @example
    * acs:fc:cn-shanghai:1234/functions/my-func
@@ -35,7 +35,7 @@ export class AsyncConfig extends $dara.Model {
   functionArn?: string;
   /**
    * @remarks
-   * The time when the asynchronous invocation was last modified.
+   * The last modified time.
    * 
    * @example
    * 2006-01-02T15:04:05Z07:00
@@ -43,7 +43,7 @@ export class AsyncConfig extends $dara.Model {
   lastModifiedTime?: string;
   /**
    * @remarks
-   * The maximum time to live (TTL) value of an event.
+   * The maximum event age in seconds.
    * 
    * @example
    * 3600
@@ -51,7 +51,7 @@ export class AsyncConfig extends $dara.Model {
   maxAsyncEventAgeInSeconds?: number;
   /**
    * @remarks
-   * The number of times when an asynchronous invocation is retried.
+   * The maximum number of retries for asynchronous invocations.
    * 
    * @example
    * 3

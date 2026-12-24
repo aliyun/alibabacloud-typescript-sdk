@@ -13,7 +13,7 @@ export class ListSnapshotsRequest extends $dara.Model {
   functionName?: string;
   /**
    * @remarks
-   * The maximum number of snapshots to return. Valid values: 1 to 100. Default value: 20.
+   * The maximum number of snapshots to return in this request. Valid values: 1 to 100. Default value: 20.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class ListSnapshotsRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The pagination token used to retrieve more results.
+   * The starting token used to return more results.
    * 
    * @example
    * caeba0be03****f84eb48b699f0a4883
@@ -37,7 +37,7 @@ export class ListSnapshotsRequest extends $dara.Model {
   qualifier?: string;
   /**
    * @remarks
-   * The source session ID from which the snapshot was created. When specified, functionName must also be specified.
+   * The source session ID used to create the snapshot. If specified, functionName must also be specified.
    * 
    * @example
    * test-session-id-1

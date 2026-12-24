@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListScalingConfigsRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the function.
+   * The function name.
    * 
    * @example
    * my-func

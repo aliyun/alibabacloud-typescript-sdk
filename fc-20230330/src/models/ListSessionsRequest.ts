@@ -13,7 +13,7 @@ export class ListSessionsRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The starting token for pagination.
+   * The pagination token.
    * 
    * @example
    * MTIzNCNhYmM=
@@ -29,7 +29,7 @@ export class ListSessionsRequest extends $dara.Model {
   qualifier?: string;
   /**
    * @remarks
-   * The session ID used for filtering. If you specify this parameter, all active or expired status information associated with this session is returned.
+   * The session ID used for filtering. If specified, all active and expired status information associated with this session is returned.
    * 
    * @example
    * test-session-id-1
@@ -37,7 +37,7 @@ export class ListSessionsRequest extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The session status used for filtering. By default, all session information in the Active or Expired state is returned. You can specify Active to retrieve only active session information, or specify Expired to retrieve only expired session information.
+   * The session status to filter. By default, session information for all active and expired sessions is returned. You can specify Active to retrieve only active session information, or specify Expired to retrieve only expired session information.
    * 
    * @example
    * Active

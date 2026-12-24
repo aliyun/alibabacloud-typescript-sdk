@@ -7,9 +7,6 @@ export class ListScalingConfigsOutput extends $dara.Model {
   /**
    * @remarks
    * Paging token for the next request.
-   * 
-   * @example
-   * next_token
    */
   nextToken?: string;
   /**

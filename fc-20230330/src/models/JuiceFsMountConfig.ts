@@ -3,25 +3,41 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class JuiceFsMountConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The additional JuiceFS mount parameters.
+   */
   args?: string[];
   /**
    * @remarks
    * The directory mounted to the function.
+   * 
+   * @example
+   * /mnt/dir
    */
   mountDir?: string;
   /**
    * @remarks
    * The JuiceFS remote directory.
+   * 
+   * @example
+   * /share
    */
   remoteDir?: string;
   /**
    * @remarks
    * The token information.
+   * 
+   * @example
+   * example-juicefs-token
    */
   token?: string;
   /**
    * @remarks
    * The JuiceFS name.
+   * 
+   * @example
+   * my-juicefs
    */
   volumeName?: string;
   static names(): { [key: string]: string } {

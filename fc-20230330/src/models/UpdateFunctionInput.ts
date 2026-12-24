@@ -12,6 +12,7 @@ import { MicroSandboxConfig } from "./MicroSandboxConfig";
 import { NASConfig } from "./Nasconfig";
 import { OSSMountConfig } from "./OssmountConfig";
 import { PolarFsConfig } from "./PolarFsConfig";
+import { SecurityGuardConfig } from "./SecurityGuardConfig";
 import { TracingConfig } from "./TracingConfig";
 import { VPCConfig } from "./Vpcconfig";
 
@@ -19,12 +20,12 @@ import { VPCConfig } from "./Vpcconfig";
 export class UpdateFunctionInput extends $dara.Model {
   /**
    * @remarks
-   * The ZIP package of the function code. Specify either code or customContainerConfig.
+   * The function code ZIP package. Specify either code or customContainerConfig.
    */
   code?: InputCodeLocation;
   /**
    * @remarks
-   * The CPU specification of the function in vCPU. The value must be a multiple of 0.05 vCPU.
+   * The CPU specification of the function, in vCPUs. The value must be a multiple of 0.05 vCPU.
    * 
    * @example
    * 1
@@ -32,7 +33,7 @@ export class UpdateFunctionInput extends $dara.Model {
   cpu?: number;
   /**
    * @remarks
-   * The custom container runtime configuration. After this parameter is configured, the function can use a custom container image for execution. Specify either code or customContainerConfig.
+   * The configuration of the custom container runtime. After the configuration is successful, the function can use a custom container image for execution. Specify either code or customContainerConfig.
    */
   customContainerConfig?: CustomContainerConfig;
   /**
@@ -56,10 +57,10 @@ export class UpdateFunctionInput extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to disable STS token injection. Valid values:
-   * - None: Injects STS tokens in all methods.
-   * - Env: Does not inject STS tokens through environment variables.
-   * - Request: Does not inject STS tokens through requests, including context and headers.
-   * - All: Does not inject STS tokens in any method.
+   * - None: Injects tokens into both environment variables and requests.
+   * - Env: Does not inject tokens into environment variables.
+   * - Request: Does not inject tokens into requests, including context and headers.
+   * - All: Does not inject tokens into either environment variables or requests.
    * 
    * @example
    * Env
@@ -74,7 +75,7 @@ export class UpdateFunctionInput extends $dara.Model {
   disableOndemand?: boolean;
   /**
    * @remarks
-   * The disk specification of the function in MB. Valid values: 512 and 10240.
+   * The disk size of the function, in MB. Valid values: 512 and 10240.
    * 
    * @example
    * 512
@@ -82,7 +83,7 @@ export class UpdateFunctionInput extends $dara.Model {
   diskSize?: number;
   /**
    * @remarks
-   * Specifies whether to allow provisioned instances of GPU functions to be long-running. When this feature is enabled, function instances that are created are not injected with STS tokens.
+   * Specifies whether to allow provisioned instances of GPU functions to remain long-lived. When this feature is enabled, STS tokens are not injected into the created function instances.
    * 
    * @deprecated
    */
@@ -99,7 +100,7 @@ export class UpdateFunctionInput extends $dara.Model {
   gpuConfig?: GPUConfig;
   /**
    * @remarks
-   * The function entry point. The specific format is related to the runtime.
+   * The entry point for function execution. The specific format depends on the runtime.
    * 
    * @example
    * index.handler
@@ -115,7 +116,7 @@ export class UpdateFunctionInput extends $dara.Model {
   idleTimeout?: number;
   /**
    * @remarks
-   * The maximum concurrency of an instance.
+   * The maximum concurrency of the instance.
    * 
    * @example
    * 1
@@ -123,12 +124,15 @@ export class UpdateFunctionInput extends $dara.Model {
   instanceConcurrency?: number;
   /**
    * @remarks
-   * The instance isolation mode.
+   * The isolation mode of the instance.
+   * 
+   * @example
+   * SHARE
    */
   instanceIsolationMode?: string;
   /**
    * @remarks
-   * The instance lifecycle hook method configuration.
+   * The instance lifecycle hook configuration.
    */
   instanceLifecycleConfig?: InstanceLifecycleConfig;
   /**
@@ -141,12 +145,12 @@ export class UpdateFunctionInput extends $dara.Model {
   internetAccess?: boolean;
   /**
    * @remarks
-   * The JuiceFs mount configuration.
+   * The JuiceFS mount configuration.
    */
   juiceFsConfig?: JuiceFsConfig;
   /**
    * @remarks
-   * The list of layers. Multiple layers are merged in descending order of array index. Content from a layer with a smaller index overwrites files with the same name from a layer with a larger index.
+   * The list of layers. Multiple layers are merged in descending order of array indices. The content of a layer with a smaller index overwrites the files with the same name in layers with larger indices.
    */
   layers?: string[];
   /**
@@ -156,12 +160,16 @@ export class UpdateFunctionInput extends $dara.Model {
   logConfig?: LogConfig;
   /**
    * @remarks
-   * The memory specification of the function in MB. The value must be a multiple of 64 MB. The memory specification varies depending on the function instance type.
+   * The memory size of the function, in MB. The value must be a multiple of 64 MB. The memory size varies based on the function instance type.
    * 
    * @example
    * 512
    */
   memorySize?: number;
+  /**
+   * @remarks
+   * The MicroSandbox configuration.
+   */
   microSandboxConfig?: MicroSandboxConfig;
   /**
    * @remarks
@@ -175,12 +183,12 @@ export class UpdateFunctionInput extends $dara.Model {
   ossMountConfig?: OSSMountConfig;
   /**
    * @remarks
-   * The PolarFs configuration. After this parameter is configured, the function can access the specified PolarFs resources.
+   * The PolarFS configuration. After this parameter is configured, the function can access the specified PolarFS resources.
    */
   polarFsConfig?: PolarFsConfig;
   /**
    * @remarks
-   * The RAM role that grants Function Compute the required permissions. Scenarios include: 1. Sending logs generated by the function to your Logstore. 2. Generating temporary access tokens for the function to access other cloud resources during the execute procedure.
+   * The RAM role that grants the required permissions to Function Compute. Use scenarios include: 1. Sending logs generated by the function to your Logstore. 2. Generating temporary access tokens for the function to access other cloud resources during execution.
    * 
    * @example
    * acs:ram::188077086902****:role/fc-test
@@ -194,9 +202,10 @@ export class UpdateFunctionInput extends $dara.Model {
    * nodejs14
    */
   runtime?: string;
+  securityGuardConfig?: SecurityGuardConfig;
   /**
    * @remarks
-   * The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie-based affinity, set this parameter to GENERATED_COOKIE. To use header-based affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied, and requests are routed based on the default scheduling policy of Function Compute.
+   * The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie affinity, set this parameter to GENERATED_COOKIE. To use header affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied, and requests are routed based on the default scheduling policy of Function Compute.
    * 
    * @example
    * MCP_SSE
@@ -204,15 +213,15 @@ export class UpdateFunctionInput extends $dara.Model {
   sessionAffinity?: string;
   /**
    * @remarks
-   * The session affinity configuration that corresponds to the sessionAffinity type. For MCP_SSE affinity, populate the MCPSSESessionAffinityConfig configuration. For cookie-based affinity, populate the CookieSessionAffinityConfig configuration. For header field affinity, populate the HeaderFieldSessionAffinityConfig configuration.
+   * The affinity configuration required when a session affinity type is set. For MCP_SSE affinity, specify the MCPSSESessionAffinityConfig configuration. For cookie affinity, specify the CookieSessionAffinityConfig configuration. For header field affinity, specify the HeaderFieldSessionAffinityConfig configuration.
    * 
    * @example
-   * {\\"sseEndpointPath\\":\\"/sse\\", \\"sessionConcurrencyPerInstance\\":20}
+   * {\"sseEndpointPath\":\"/sse\", \"sessionConcurrencyPerInstance\":20}
    */
   sessionAffinityConfig?: string;
   /**
    * @remarks
-   * The timeout period for function execution, in seconds. Minimum value: 1. Default value: 3. The function is terminated if it exceeds this time limit.
+   * The timeout period for function execution, in seconds. Minimum value: 1. Default value: 3. If the function execution exceeds this period, the execution is terminated.
    * 
    * @example
    * 60
@@ -220,7 +229,7 @@ export class UpdateFunctionInput extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The Tracing Analysis configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed by internal function operations.
+   * The tracing configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed within functions.
    */
   tracingConfig?: TracingConfig;
   /**
@@ -258,6 +267,7 @@ export class UpdateFunctionInput extends $dara.Model {
       polarFsConfig: 'polarFsConfig',
       role: 'role',
       runtime: 'runtime',
+      securityGuardConfig: 'securityGuardConfig',
       sessionAffinity: 'sessionAffinity',
       sessionAffinityConfig: 'sessionAffinityConfig',
       timeout: 'timeout',
@@ -296,6 +306,7 @@ export class UpdateFunctionInput extends $dara.Model {
       polarFsConfig: PolarFsConfig,
       role: 'string',
       runtime: 'string',
+      securityGuardConfig: SecurityGuardConfig,
       sessionAffinity: 'string',
       sessionAffinityConfig: 'string',
       timeout: 'number',
@@ -346,6 +357,9 @@ export class UpdateFunctionInput extends $dara.Model {
     }
     if(this.polarFsConfig && typeof (this.polarFsConfig as any).validate === 'function') {
       (this.polarFsConfig as any).validate();
+    }
+    if(this.securityGuardConfig && typeof (this.securityGuardConfig as any).validate === 'function') {
+      (this.securityGuardConfig as any).validate();
     }
     if(this.tracingConfig && typeof (this.tracingConfig as any).validate === 'function') {
       (this.tracingConfig as any).validate();

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstancesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time (UNIX timestamp in milliseconds).
+   * The end time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790899200000
@@ -47,7 +47,7 @@ export class ListInstancesShrinkRequest extends $dara.Model {
   startKey?: string;
   /**
    * @remarks
-   * The start time (UNIX timestamp in milliseconds).
+   * The start time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1790812800000

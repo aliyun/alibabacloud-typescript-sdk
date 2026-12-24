@@ -6,12 +6,12 @@ import { PutScalingConfigInput } from "./PutScalingConfigInput";
 export class PutScalingConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The elastic configuration for the function.
+   * The elastic configuration of the function.
    */
   body?: PutScalingConfigInput;
   /**
    * @remarks
-   * The function alias.
+   * The alias of the function.
    * 
    * @example
    * LATEST

@@ -6,7 +6,7 @@ import { UpdateCustomDomainInput } from "./UpdateCustomDomainInput";
 export class UpdateCustomDomainRequest extends $dara.Model {
   /**
    * @remarks
-   * The information about the custom domain name.
+   * The custom domain name information.
    * 
    * This parameter is required.
    */

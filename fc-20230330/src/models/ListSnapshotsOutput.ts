@@ -6,12 +6,15 @@ import { Snapshot } from "./Snapshot";
 export class ListSnapshotsOutput extends $dara.Model {
   /**
    * @remarks
-   * The token used to retrieve the next page of results. This parameter is not returned if no more results are available.
+   * The token for querying the next page. This parameter is not returned when no more results are available.
+   * 
+   * @example
+   * MTIzNCNhYmM=
    */
   nextToken?: string;
   /**
    * @remarks
-   * The list of snapshots.
+   * The snapshot list.
    * 
    * This parameter is required.
    */

@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class PutLayerACLRequest extends $dara.Model {
   /**
    * @remarks
-   * The access permissions of the layer. Valid values: 1 (public) and 0 (private). The default value is 0.
+   * Sets the access permissions for the layer. Valid values:
+   * - 1: Public.
+   * - 0: Private.
+   * Default value: 0.
    * 
    * @example
    * 1
@@ -13,7 +16,7 @@ export class PutLayerACLRequest extends $dara.Model {
   acl?: string;
   /**
    * @remarks
-   * Specifies whether to make the layer public. Valid values: true and false.
+   * Specifies whether the layer is public. Valid values: true and false.
    * 
    * @example
    * true

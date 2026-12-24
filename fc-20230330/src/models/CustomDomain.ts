@@ -35,6 +35,10 @@ export class CustomDomain extends $dara.Model {
    * The HTTPS certificate information.
    */
   certConfig?: CertConfig;
+  /**
+   * @remarks
+   * The Cross-Origin Resource Sharing (CORS) configuration of the custom domain name.
+   */
   corsConfig?: CORSConfig;
   /**
    * @remarks
@@ -52,6 +56,10 @@ export class CustomDomain extends $dara.Model {
    * example.com
    */
   domainName?: string;
+  /**
+   * @remarks
+   * Specifies whether the custom domain name is used for E2B micro-sandboxes.
+   */
   isE2B?: boolean;
   /**
    * @remarks
@@ -63,7 +71,7 @@ export class CustomDomain extends $dara.Model {
   lastModifiedTime?: string;
   /**
    * @remarks
-   * The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both the HTTP and HTTPS protocols.
+   * The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both HTTP and HTTPS protocols.
    * 
    * @example
    * HTTP
@@ -71,7 +79,7 @@ export class CustomDomain extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The route table that maps paths to functions when the custom domain name is accessed.
+   * The route table that maps the PATH to the function when the custom domain name is accessed.
    */
   routeConfig?: RouteConfig;
   /**
@@ -84,12 +92,12 @@ export class CustomDomain extends $dara.Model {
   subdomainCount?: string;
   /**
    * @remarks
-   * The TLS configuration.
+   * The TLS configuration information.
    */
   tlsConfig?: TLSConfig;
   /**
    * @remarks
-   * The Web Application Firewall (WAF) configuration.
+   * The Web Application Firewall configuration information.
    */
   wafConfig?: WAFConfig;
   static names(): { [key: string]: string } {

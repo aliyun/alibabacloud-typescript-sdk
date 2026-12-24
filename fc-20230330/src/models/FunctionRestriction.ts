@@ -3,13 +3,23 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class FunctionRestriction extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether invocations are disabled.
+   */
   disable?: boolean;
   /**
+   * @remarks
+   * The last modification time of the function invocation limit configuration.
+   * 
    * @example
    * 2026-10-01T10:00:00Z
    */
   lastModifiedTime?: string;
   /**
+   * @remarks
+   * The reason for disabling function invocations.
+   * 
    * @example
    * Function invocation is disabled.
    */

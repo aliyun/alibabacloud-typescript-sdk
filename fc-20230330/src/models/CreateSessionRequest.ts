@@ -6,12 +6,12 @@ import { CreateSessionInput } from "./CreateSessionInput";
 export class CreateSessionRequest extends $dara.Model {
   /**
    * @remarks
-   * The configuration for creating the session.
+   * The configuration for creating a session.
    */
   body?: CreateSessionInput;
   /**
    * @remarks
-   * The version or alias to which the session belongs.
+   * The version or alias of the function.
    * 
    * @example
    * aliasName1

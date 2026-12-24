@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCustomDomainsRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of custom domain names to return.
+   * The number of custom domain names returned.
    * 
    * @example
    * 10

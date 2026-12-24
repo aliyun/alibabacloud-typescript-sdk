@@ -14,7 +14,7 @@ export class NASConfig extends $dara.Model {
   groupId?: number;
   /**
    * @remarks
-   * The mount targets.
+   * The list of mount points.
    */
   mountPoints?: NASMountConfig[];
   /**

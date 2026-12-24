@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PublishVersionInput extends $dara.Model {
   /**
    * @remarks
-   * The description of the layer version.
+   * The version description.
    * 
    * @example
    * my version

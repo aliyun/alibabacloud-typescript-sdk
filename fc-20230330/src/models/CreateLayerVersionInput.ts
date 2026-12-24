@@ -11,7 +11,7 @@ export class CreateLayerVersionInput extends $dara.Model {
   code?: InputCodeLocation;
   /**
    * @remarks
-   * The runtimes that are supported by the layer.
+   * The list of runtime environments supported by the layer.
    */
   compatibleRuntime?: string[];
   /**
@@ -24,7 +24,7 @@ export class CreateLayerVersionInput extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The license agreement for the layer.
+   * The license agreement of the layer.
    * 
    * @example
    * Apache

@@ -45,7 +45,7 @@ export class CORSConfig extends $dara.Model {
   exposeHeaders?: string[];
   /**
    * @remarks
-   * The preflight request cache time, in seconds.
+   * The cache duration for preflight requests, in seconds.
    * 
    * @example
    * 3600

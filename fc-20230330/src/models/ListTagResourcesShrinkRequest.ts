@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTagResourcesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of resources to return.
+   * The resource count.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class ListTagResourcesShrinkRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The token that is used to retrieve the next page of results.
+   * The token used to start the next query.
    * 
    * @example
    * MTIzNCNhYmM=
@@ -38,7 +38,7 @@ export class ListTagResourcesShrinkRequest extends $dara.Model {
    * @remarks
    * The list of tags.
    * 
-   * You can specify up to 20 tags.
+   * You can specify up to 20 tags in a single query.
    */
   tagShrink?: string;
   static names(): { [key: string]: string } {

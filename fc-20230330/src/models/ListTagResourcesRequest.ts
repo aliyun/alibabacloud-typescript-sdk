@@ -7,7 +7,7 @@ export class ListTagResourcesRequestTag extends $dara.Model {
    * @remarks
    * The tag key.
    * 
-   * The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+   * The key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * k1
@@ -17,7 +17,7 @@ export class ListTagResourcesRequestTag extends $dara.Model {
    * @remarks
    * The tag value.
    * 
-   * The tag value can be up to 128 characters in length. It can be an empty string.
+   * The value can be up to 128 characters in length and can be an empty string.
    * 
    * @example
    * v1
@@ -49,7 +49,7 @@ export class ListTagResourcesRequestTag extends $dara.Model {
 export class ListTagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of resources to return.
+   * The resource count.
    * 
    * @example
    * 10
@@ -57,7 +57,7 @@ export class ListTagResourcesRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The token that is used to retrieve the next page of results.
+   * The token used to start the next query.
    * 
    * @example
    * MTIzNCNhYmM=
@@ -82,7 +82,7 @@ export class ListTagResourcesRequest extends $dara.Model {
    * @remarks
    * The list of tags.
    * 
-   * You can specify up to 20 tags.
+   * You can specify up to 20 tags in a single query.
    */
   tag?: ListTagResourcesRequestTag[];
   static names(): { [key: string]: string } {

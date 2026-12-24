@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PutConcurrencyInput extends $dara.Model {
   /**
    * @remarks
-   * The reserved concurrency of the function. Other functions cannot use the concurrency. The reserved concurrency includes the total concurrency of provisioned instances and on-demand instances.
+   * The reserved concurrency, which is a portion of the account concurrency reserved for the function and cannot be used by other functions. The reserved concurrency includes the total concurrency of provisioned instances and on-demand instances.
    * 
    * This parameter is required.
    * 

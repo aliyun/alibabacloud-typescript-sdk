@@ -13,7 +13,7 @@ export class FunctionLockInfo extends $dara.Model {
   lockedAt?: string;
   /**
    * @remarks
-   * The name of the locking entity.
+   * The name of the lock owner.
    * 
    * @example
    * AgentRun

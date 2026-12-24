@@ -3,6 +3,10 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ResumeSessionRequest extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to save only the file system.
+   */
   fileSystemOnly?: boolean;
   /**
    * @remarks

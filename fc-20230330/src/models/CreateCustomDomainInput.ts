@@ -26,7 +26,7 @@ export class CreateCustomDomainInput extends $dara.Model {
   corsConfig?: CORSConfig;
   /**
    * @remarks
-   * The domain name. Specify a custom domain name that has an ICP filing obtained through Alibaba Cloud or has been added to Alibaba Cloud for ICP filing.
+   * The domain name. Enter a custom domain name that has an ICP filing or has been transferred for ICP filing on Alibaba Cloud.
    * 
    * This parameter is required.
    * 
@@ -34,13 +34,17 @@ export class CreateCustomDomainInput extends $dara.Model {
    * example.com
    */
   domainName?: string;
+  /**
+   * @remarks
+   * Specifies whether the custom domain name is used for the E2B micro-sandbox.
+   */
   isE2B?: boolean;
   /**
    * @remarks
    * The protocol types supported by the domain name. Valid values:
-   * - HTTP: Only the HTTP protocol is supported.
-   * - HTTPS: Only the HTTPS protocol is supported.
-   * - HTTP,HTTPS: Both the HTTP and HTTPS protocols are supported.
+   * - HTTP: Supports only the HTTP protocol.
+   * - HTTPS: Supports only the HTTPS protocol.
+   * - HTTP,HTTPS: Supports both the HTTP and HTTPS protocols.
    * 
    * @example
    * HTTP
@@ -58,7 +62,7 @@ export class CreateCustomDomainInput extends $dara.Model {
   tlsConfig?: TLSConfig;
   /**
    * @remarks
-   * The WAF configuration information.
+   * The Web Application Firewall (WAF) configuration information.
    */
   wafConfig?: WAFConfig;
   static names(): { [key: string]: string } {

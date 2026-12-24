@@ -6,33 +6,21 @@ export class ScheduledPolicy extends $dara.Model {
   /**
    * @remarks
    * The end time.
-   * 
-   * @example
-   * 1633449590000
    */
   endTime?: string;
   /**
    * @remarks
    * The policy name.
-   * 
-   * @example
-   * student_app_shop_analyzer
    */
   name?: string;
   /**
    * @remarks
    * The schedule configuration.
-   * 
-   * @example
-   * 。
    */
   scheduleExpression?: string;
   /**
    * @remarks
    * The start time.
-   * 
-   * @example
-   * 1764432000000
    */
   startTime?: string;
   /**
@@ -45,17 +33,11 @@ export class ScheduledPolicy extends $dara.Model {
    * > - When the scheduled policy is active, target is 5 and defaultTarget is 1.
    * >
    * > - When the scheduled policy is inactive, both target and defaultTarget are 1.
-   * 
-   * @example
-   * 5
    */
   target?: number;
   /**
    * @remarks
    * The time zone. If this parameter is left empty, the times for startTime, endTime, and scheduleExpression must be in UTC format.
-   * 
-   * @example
-   * 。
    */
   timeZone?: string;
   static names(): { [key: string]: string } {

@@ -14,6 +14,7 @@ import { MicroSandboxConfig } from "./MicroSandboxConfig";
 import { NASConfig } from "./Nasconfig";
 import { OSSMountConfig } from "./OssmountConfig";
 import { PolarFsConfig } from "./PolarFsConfig";
+import { SecurityGuardConfig } from "./SecurityGuardConfig";
 import { Tag } from "./Tag";
 import { TracingConfig } from "./TracingConfig";
 import { VPCConfig } from "./Vpcconfig";
@@ -38,7 +39,7 @@ export class Function extends $dara.Model {
   codeSize?: number;
   /**
    * @remarks
-   * The CPU specification of the function, in vCPUs, in multiples of 0.05 vCPU. The minimum value is 0.05 and the maximum value is 16. The ratio of cpu to memorySize (in GB) must be between 1:1 and 1:4.
+   * The CPU specification of the function, in vCPUs. The value must be a multiple of 0.05 vCPU. The minimum value is 0.05 and the maximum value is 16. The ratio of CPU to memory size (in GB) must be between 1:1 and 1:4.
    * 
    * @example
    * 1
@@ -46,7 +47,7 @@ export class Function extends $dara.Model {
   cpu?: number;
   /**
    * @remarks
-   * The creation time of the function.
+   * The time when the function was created.
    * 
    * @example
    * 2023-04-01T08:15:27Z
@@ -54,7 +55,7 @@ export class Function extends $dara.Model {
   createdTime?: string;
   /**
    * @remarks
-   * The custom container runtime configuration. After successful configuration, the function can use a custom container image to execute the function. Either code or customContainerConfig must be specified.
+   * The configuration for the custom container runtime. After this configuration is successful, the function can use a custom container image for execution. You must specify either code or customContainerConfig.
    */
   customContainerConfig?: CustomContainerConfig;
   /**
@@ -77,11 +78,11 @@ export class Function extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to disable STS token injection. Valid values:
-   * None: Injects STS tokens in all ways.
-   * Env: Does not inject STS tokens through environment variables.
-   * Request: Does not inject STS tokens through requests, including context and headers.
-   * All: Does not inject STS tokens in any way.
+   * Specifies whether to disable Security Token Service (STS) token injection. Valid values:
+   * - None: Injects tokens into both environment variables and requests.
+   * - Env: Does not inject tokens into environment variables.
+   * - Request: Does not inject tokens into requests, including context and headers.
+   * - All: Does not inject tokens into either environment variables or requests.
    * 
    * @example
    * Env
@@ -89,7 +90,7 @@ export class Function extends $dara.Model {
   disableInjectCredentials?: string;
   /**
    * @remarks
-   * Specifies whether to disable the creation of on-demand instances. When enabled, on-demand instances are not created and only provisioned instances can be used.
+   * Specifies whether to disable the creation of on-demand instances. If this feature is enabled, on-demand instances are not created, and only provisioned instances can be used.
    * 
    * @deprecated
    */
@@ -104,19 +105,19 @@ export class Function extends $dara.Model {
   diskSize?: number;
   /**
    * @remarks
-   * When a sessionAffinity type is set, the corresponding affinity configuration must be specified. For MCP_SSE affinity, configure MCPSSESessionAffinityConfig. For cookie-based affinity, configure CookieSessionAffinityConfig. For header field affinity, configure HeaderFieldSessionAffinityConfig.
+   * When you set the session affinity type, you must configure the related affinity settings. For MCP_SSE affinity, populate the MCPSSESessionAffinityConfig configuration. For cookie affinity, populate the CookieSessionAffinityConfig configuration. For header field affinity, populate the HeaderFieldSessionAffinityConfig configuration.
    * 
    * @deprecated
    */
   enableLongLiving?: boolean;
   /**
    * @remarks
-   * The environment variables of the function, which can be accessed in the runtime environment.
+   * The environment variables of the function. You can access the configured environment variables in the runtime environment.
    */
   environmentVariables?: { [key: string]: string };
   /**
    * @remarks
-   * The function resource identifier.
+   * The Alibaba Cloud Resource Name (ARN) of the function.
    * 
    * @example
    * acs:fc:cn-shanghai:123:functions/functionName
@@ -145,7 +146,7 @@ export class Function extends $dara.Model {
   gpuConfig?: GPUConfig;
   /**
    * @remarks
-   * The function entry point for execution. The specific format depends on the runtime.
+   * The entry point for function execution. The specific format depends on the runtime.
    * 
    * @example
    * index.handler
@@ -153,7 +154,7 @@ export class Function extends $dara.Model {
   handler?: string;
   /**
    * @remarks
-   * The instance deferred release time.
+   * The idle timeout period before an instance is released.
    * 
    * @example
    * 100
@@ -161,7 +162,7 @@ export class Function extends $dara.Model {
   idleTimeout?: number;
   /**
    * @remarks
-   * The maximum instance concurrency.
+   * The maximum concurrency of the instance.
    * 
    * @example
    * 1
@@ -169,26 +170,33 @@ export class Function extends $dara.Model {
   instanceConcurrency?: number;
   /**
    * @remarks
-   * The instance isolation mode.
+   * The isolation mode of the instance.
+   * 
+   * @example
+   * SHARE
    */
   instanceIsolationMode?: string;
   /**
    * @remarks
-   * The instance lifecycle hook method configuration.
+   * The configuration for instance lifecycle hooks.
    */
   instanceLifecycleConfig?: InstanceLifecycleConfig;
   /**
    * @remarks
-   * Specifies whether the function is allowed to access the Internet. Default value: true.
+   * Specifies whether to allow the function to access the Internet. Default value: true.
    * 
    * @example
    * true
    */
   internetAccess?: boolean;
+  /**
+   * @remarks
+   * The configuration for function invocation restrictions.
+   */
   invocationRestriction?: FunctionRestriction;
   /**
    * @remarks
-   * The JuiceFs mount configuration.
+   * The JuiceFS mount configuration.
    */
   juiceFsConfig?: JuiceFsConfig;
   /**
@@ -201,7 +209,7 @@ export class Function extends $dara.Model {
   lastModifiedTime?: string;
   /**
    * @remarks
-   * The status of the most recent function update operation. When a function is created, this value is Successful. Valid values: Successful, Failed, and InProgress.
+   * The status of the most recent function update operation. When a function is successfully created, this value is Successful. Valid values: Successful, Failed, and InProgress.
    * 
    * @example
    * InProgress
@@ -209,7 +217,7 @@ export class Function extends $dara.Model {
   lastUpdateStatus?: string;
   /**
    * @remarks
-   * The reason why the most recent function update operation has the current status.
+   * The reason for the current status of the most recent function update operation.
    * 
    * @example
    * The system is currently processing the acceleration optimization for the image.
@@ -217,7 +225,7 @@ export class Function extends $dara.Model {
   lastUpdateStatusReason?: string;
   /**
    * @remarks
-   * The status code of the reason why the most recent function update operation has the current status.
+   * The status code indicating the reason for the current status of the most recent function update operation.
    * 
    * @example
    * ImageOptimizing
@@ -230,7 +238,7 @@ export class Function extends $dara.Model {
   layers?: FunctionLayer[];
   /**
    * @remarks
-   * The function lock information.
+   * The lock information of the function.
    * 
    * @example
    * {"lockedBy":"AgentRun","lockedAt":"2025-04-05T10:00:00Z","lockedResources":["function","trigger","version","alias"]}
@@ -243,36 +251,43 @@ export class Function extends $dara.Model {
   logConfig?: LogConfig;
   /**
    * @remarks
-   * The memory specification of the function, in MB, in multiples of 64 MB. The minimum value is 128 MB and the maximum value is 32 GB. The ratio of cpu to memorySize (in GB) must be between 1:1 and 1:4.
+   * The memory specification of the function, in MB. The value must be a multiple of 64 MB. The minimum value is 128 MB and the maximum value is 32 GB. The ratio of CPU to memory size (in GB) must be between 1:1 and 1:4.
    * 
    * @example
    * 512
    */
   memorySize?: number;
+  /**
+   * @remarks
+   * The MicroSandbox configuration.
+   */
   microSandboxConfig?: MicroSandboxConfig;
   /**
    * @remarks
-   * The NAS configuration. After this parameter is configured, the function can access the specified NAS resources.
+   * The Apsara File Storage NAS configuration. After this parameter is configured, the function can access the specified NAS resources.
    */
   nasConfig?: NASConfig;
   /**
    * @remarks
-   * The OSS mount configuration.
+   * The Object Storage Service (OSS) mount configuration.
    */
   ossMountConfig?: OSSMountConfig;
   /**
    * @remarks
-   * The PolarFs configuration. After you configure this parameter, the function can access the specified PolarFs resource.
+   * The PolarFS configuration. After this parameter is configured, the function can access the specified PolarFS resources.
    */
   polarFsConfig?: PolarFsConfig;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
+   * 
+   * @example
+   * rg-a1b2c3d4e5f6g7h
    */
   resourceGroupId?: string;
   /**
    * @remarks
-   * The RAM role granted by the user to Function Compute. After this parameter is set, Function Compute assumes this role to generate temporary access credentials. You can use the temporary access credentials of this role in the function to access specified Alibaba Cloud services, such as OSS and OTS.
+   * The Resource Access Management (RAM) role that grants the required permissions to Function Compute. After this role is configured, Function Compute assumes the role to generate temporary access credentials. You can use the temporary access credentials of this role in the function to access specified Alibaba Cloud services, such as OSS and Tablestore.
    * 
    * @example
    * acs:ram::188077086902****:role/fc-test
@@ -280,15 +295,16 @@ export class Function extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * The runtime environment of the function. Currently supported runtime environments include: nodejs12, nodejs14, nodejs16, nodejs18, nodejs20, go1, python3, python3.9, python3.10, python3.12, java8, java11, php7.2, dotnetcore3.1, custom, custom.debian10, custom.debian11, custom.debian12, and custom-container.
+   * The runtime environment of the function. Supported runtime environments include nodejs12, nodejs14, nodejs16, nodejs18, nodejs20, go1, python3, python3.9, python3.10, python3.12, java8, java11, php7.2, dotnetcore3.1, custom, custom.debian10, custom.debian11, custom.debian12, and custom-container.
    * 
    * @example
    * python3.10
    */
   runtime?: string;
+  securityGuardConfig?: SecurityGuardConfig;
   /**
    * @remarks
-   * The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this to MCP_SSE. To use cookie-based affinity, set this to GENERATED_COOKIE. To use header-based affinity, set this to HEADER_FIELD. If not set or set to NONE, no affinity is applied and requests are routed based on the default Function Compute scheduling policy.
+   * The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie affinity, set this parameter to GENERATED_COOKIE. To use header affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity takes effect, and requests are routed based on the default scheduling policy of Function Compute.
    * 
    * @example
    * MCP_SSE
@@ -296,10 +312,10 @@ export class Function extends $dara.Model {
   sessionAffinity?: string;
   /**
    * @remarks
-   * When a sessionAffinity type is set, the corresponding affinity configuration must be specified. For MCP_SSE affinity, configure MCPSSESessionAffinityConfig. For cookie-based affinity, configure CookieSessionAffinityConfig. For header field affinity, configure HeaderFieldSessionAffinityConfig.
+   * When you set the session affinity type, you must configure the related affinity settings. For MCP_SSE affinity, populate the MCPSSESessionAffinityConfig configuration. For cookie affinity, populate the CookieSessionAffinityConfig configuration. For header field affinity, populate the HeaderFieldSessionAffinityConfig configuration.
    * 
    * @example
-   * {\\"sseEndpointPath\\":\\"/sse\\", \\"sessionConcurrencyPerInstance\\":20}
+   * {\"sseEndpointPath\":\"/sse\", \"sessionConcurrencyPerInstance\":20}
    */
   sessionAffinityConfig?: string;
   /**
@@ -312,7 +328,7 @@ export class Function extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The reason why the function is in the current state.
+   * The reason for the current state of the function.
    * 
    * @example
    * Function creating
@@ -320,7 +336,7 @@ export class Function extends $dara.Model {
   stateReason?: string;
   /**
    * @remarks
-   * The status code of the reason why the function is in the current state.
+   * The status code for the reason why the function is in the current state.
    * 
    * @example
    * Creating
@@ -333,7 +349,7 @@ export class Function extends $dara.Model {
   tags?: Tag[];
   /**
    * @remarks
-   * The timeout period for function execution, in seconds. The minimum value is 1, the maximum value is 86400, and the default value is 3. The function is terminated if it exceeds this time limit.
+   * The timeout period for function execution, in seconds. Valid values: 1 to 86400. Default value: 3. If the execution exceeds this period, the function is terminated.
    * 
    * @example
    * 60
@@ -341,7 +357,7 @@ export class Function extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The tracing configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed by internal function operations.
+   * The tracing configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed within functions.
    */
   tracingConfig?: TracingConfig;
   /**
@@ -391,6 +407,7 @@ export class Function extends $dara.Model {
       resourceGroupId: 'resourceGroupId',
       role: 'role',
       runtime: 'runtime',
+      securityGuardConfig: 'securityGuardConfig',
       sessionAffinity: 'sessionAffinity',
       sessionAffinityConfig: 'sessionAffinityConfig',
       state: 'state',
@@ -445,6 +462,7 @@ export class Function extends $dara.Model {
       resourceGroupId: 'string',
       role: 'string',
       runtime: 'string',
+      securityGuardConfig: SecurityGuardConfig,
       sessionAffinity: 'string',
       sessionAffinityConfig: 'string',
       state: 'string',
@@ -502,6 +520,9 @@ export class Function extends $dara.Model {
     }
     if(this.polarFsConfig && typeof (this.polarFsConfig as any).validate === 'function') {
       (this.polarFsConfig as any).validate();
+    }
+    if(this.securityGuardConfig && typeof (this.securityGuardConfig as any).validate === 'function') {
+      (this.securityGuardConfig as any).validate();
     }
     if(Array.isArray(this.tags)) {
       $dara.Model.validateArray(this.tags);

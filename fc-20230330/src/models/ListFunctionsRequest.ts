@@ -6,7 +6,7 @@ import { Tag } from "./Tag";
 export class ListFunctionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The description used to filter functions.
+   * The function descriptions used for filtering.
    * 
    * @example
    * test_description
@@ -14,11 +14,11 @@ export class ListFunctionsRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The version of the function. Valid values:
+   * The version to which the function belongs. Valid values:
    * - v3: Lists only Function Compute 3.0 functions.
    * - v2: Lists only Function Compute 2.0 functions.
    * 
-   * Default value: empty. An empty value indicates that both Function Compute 3.0 and Function Compute 2.0 functions are listed.
+   * If you leave this parameter empty, both Function Compute 3.0 and Function Compute 2.0 functions are listed.
    * 
    * @example
    * v3
@@ -34,7 +34,7 @@ export class ListFunctionsRequest extends $dara.Model {
   functionName?: string;
   /**
    * @remarks
-   * The GPU type used to filter functions.
+   * The GPU types of the functions used for filtering.
    * 
    * @example
    * fc.gpu.tesla.1
@@ -42,7 +42,7 @@ export class ListFunctionsRequest extends $dara.Model {
   gpuType?: string;
   /**
    * @remarks
-   * The number of functions to return. Valid values: 1 to 100.
+   * The number of functions to return. Minimum value: 1. Maximum value: 100.
    * 
    * @example
    * 10
@@ -74,7 +74,7 @@ export class ListFunctionsRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The runtime used to filter functions.
+   * The function runtimes used for filtering.
    * 
    * @example
    * python3.10
@@ -82,7 +82,7 @@ export class ListFunctionsRequest extends $dara.Model {
   runtime?: string;
   /**
    * @remarks
-   * The tags used to filter functions.
+   * The function tags used for filtering.
    */
   tags?: Tag[];
   static names(): { [key: string]: string } {

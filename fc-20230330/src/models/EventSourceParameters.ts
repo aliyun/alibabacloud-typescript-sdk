@@ -9,35 +9,11 @@ import { SourceRocketMQParameters } from "./SourceRocketMqparameters";
 
 
 export class EventSourceParameters extends $dara.Model {
-  /**
-   * @remarks
-   * Custom parameter settings when the event source is Data Transmission Service DTS.
-   */
   sourceDTSParameters?: SourceDTSParameters;
-  /**
-   * @remarks
-   * Custom parameter settings when the event source is Kafka.
-   */
   sourceKafkaParameters?: SourceKafkaParameters;
-  /**
-   * @remarks
-   * Custom parameter settings when the event source is Simple Message Queue (formerly MNS).
-   */
   sourceMNSParameters?: SourceMNSParameters;
-  /**
-   * @remarks
-   * Custom parameter settings when the event source is ApsaraMQ for MQTT.
-   */
   sourceMQTTParameters?: SourceMQTTParameters;
-  /**
-   * @remarks
-   * Custom parameter settings when the event source is Message Queue for RabbitMQ.
-   */
   sourceRabbitMQParameters?: SourceRabbitMQParameters;
-  /**
-   * @remarks
-   * Custom parameter settings when the event source is Message Queue for RocketMQ.
-   */
   sourceRocketMQParameters?: SourceRocketMQParameters;
   static names(): { [key: string]: string } {
     return {

@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class PauseSessionRequest extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to save only the file system.
+   * 
+   * @example
+   * true
+   */
   fileSystemOnly?: string;
   /**
    * @remarks

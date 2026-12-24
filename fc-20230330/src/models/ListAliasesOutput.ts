@@ -6,12 +6,12 @@ import { Alias } from "./Alias";
 export class ListAliasesOutput extends $dara.Model {
   /**
    * @remarks
-   * The information about aliases.
+   * The alias list.
    */
   aliases?: Alias[];
   /**
    * @remarks
-   * The next version.
+   * The next version name.
    * 
    * @example
    * test

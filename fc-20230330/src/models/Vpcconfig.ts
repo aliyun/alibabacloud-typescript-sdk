@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class VPCConfig extends $dara.Model {
   /**
    * @remarks
-   * The RAM role that is assumed by Function Compute to access VPC.
+   * The RAM role that grants Function Compute the required permissions to access the user VPC.
    * 
    * @example
    * acs:ram::188077086902****:role/fc-test
@@ -21,7 +21,7 @@ export class VPCConfig extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * The list of vSwitches.
+   * The vSwitch list.
    */
   vSwitchIds?: string[];
   /**

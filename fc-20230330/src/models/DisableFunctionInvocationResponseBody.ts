@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DisableFunctionInvocationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the function invocation was successfully disabled.
+   * Indicates whether the function invocations are successfully disabled.
    * 
    * @example
    * true

@@ -8,6 +8,10 @@ import { PolarFsConfig } from "./PolarFsConfig";
 
 
 export class Session extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to allow the session to access the Internet.
+   */
   allowInternetAccess?: boolean;
   /**
    * @remarks
@@ -16,7 +20,7 @@ export class Session extends $dara.Model {
   autoPauseFileSystemOnly?: boolean;
   /**
    * @remarks
-   * The function instance ID associated with the session.
+   * The instance ID of the function associated with the session.
    * 
    * @example
    * c-68999e02-16a1955c-d2a03d1ccs
@@ -24,7 +28,7 @@ export class Session extends $dara.Model {
   containerId?: string;
   /**
    * @remarks
-   * The creation time of the session.
+   * The time when the session was created.
    * 
    * @example
    * 2025-04-01T08:15:27Z
@@ -32,13 +36,21 @@ export class Session extends $dara.Model {
   createdTime?: string;
   /**
    * @remarks
-   * Specifies whether to disable session ID reuse. Default value: False. A value of False indicates that after a session expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. A value of True indicates that after a session expires, the session ID cannot be reused.
+   * Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.
    * 
    * @example
    * false
    */
   disableSessionIdReuse?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to enable auto-pause for the session.
+   */
   enableAutoPause?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to enable auto-resume for the session.
+   */
   enableAutoResume?: boolean;
   /**
    * @remarks
@@ -63,18 +75,22 @@ export class Session extends $dara.Model {
   lastModifiedTime?: string;
   /**
    * @remarks
-   * The NAS configuration. After this configuration is applied, the instance associated with the session can access the specified NAS resources.
+   * The NAS configuration. After this configuration is applied, the instance associated with the session can access specified NAS resources.
    */
   nasConfig?: NASConfig;
+  /**
+   * @remarks
+   * The network configuration of the session.
+   */
   network?: CreateSessionNetworkConfig;
   /**
    * @remarks
-   * The OSS mount configuration, which allows the associated function instance to access the specified OSS resources.
+   * The OSS mount configuration, which allows the associated function instance to access specified OSS resources.
    */
   ossMountConfig?: OSSMountConfig;
   /**
    * @remarks
-   * The deep hibernation retention duration for the saved session, in seconds. The minimum value is 600. The timing starts each time the session successfully enters deep hibernation. If this parameter is not configured, this field may not be returned.
+   * The retention duration for the session in deep hibernation, in seconds. The minimum value is 600. The timing starts each time the session successfully enters deep hibernation. If not configured, this field may not be returned.
    * 
    * @example
    * 600
@@ -82,12 +98,12 @@ export class Session extends $dara.Model {
   pausedExpirationSeconds?: number;
   /**
    * @remarks
-   * The PolarFS mount configuration, which allows the associated function instance to access the specified PolarFS resources.
+   * The PolarFS mount configuration, which allows the associated function instance to access specified PolarFS resources.
    */
   polarFsConfig?: PolarFsConfig;
   /**
    * @remarks
-   * The qualifier passed by the user when creating the session. If no qualifier is passed, the default value LATEST is used.
+   * The qualifier passed when the session is created. If not specified, the default value LATEST is used.
    * 
    * @example
    * AliasName1
@@ -111,7 +127,7 @@ export class Session extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The session idle timeout.
+   * The idle timeout of the session.
    * 
    * @example
    * 1800
@@ -119,7 +135,7 @@ export class Session extends $dara.Model {
   sessionIdleTimeoutInSeconds?: number;
   /**
    * @remarks
-   * The session status. Active indicates that the session is valid, and Expired indicates that the session has expired.
+   * The status of the session. Valid values: Active: The session is valid. Expired: The session has expired.
    * 
    * @example
    * Active
@@ -127,7 +143,7 @@ export class Session extends $dara.Model {
   sessionStatus?: string;
   /**
    * @remarks
-   * The maximum session lifetime.
+   * The maximum time-to-live (TTL) of the session.
    * 
    * @example
    * 21600
@@ -135,12 +151,19 @@ export class Session extends $dara.Model {
   sessionTTLInSeconds?: number;
   /**
    * @remarks
-   * The retention duration for subsequent user snapshots saved in the session, in seconds. The minimum value is 600. Updating this policy affects only newly created user snapshots and does not modify the expiration time of existing snapshots.
+   * The retention duration for subsequent user snapshots saved by the session, in seconds. The minimum value is 600. Updating this policy only affects newly created user snapshots and does not modify the expiration time of existing snapshots.
    * 
    * @example
    * 600
    */
   snapshotExpirationSeconds?: number;
+  /**
+   * @remarks
+   * The traffic access token of the session.
+   * 
+   * @example
+   * example-traffic-access-token
+   */
   trafficAccessToken?: string;
   static names(): { [key: string]: string } {
     return {

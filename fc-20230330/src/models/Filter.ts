@@ -4,10 +4,6 @@ import { Key } from "./Key";
 
 
 export class Filter extends $dara.Model {
-  /**
-   * @remarks
-   * Description of event filter rules.
-   */
   key?: Key;
   static names(): { [key: string]: string } {
     return {

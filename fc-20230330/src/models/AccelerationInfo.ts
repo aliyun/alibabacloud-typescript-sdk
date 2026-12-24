@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AccelerationInfo extends $dara.Model {
   /**
    * @remarks
-   * The status of image acceleration.
+   * The image acceleration status.
    * 
    * @example
    * Ready
