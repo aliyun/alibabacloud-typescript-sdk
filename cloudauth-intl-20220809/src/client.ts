@@ -2220,6 +2220,10 @@ export default class Client extends OpenApi {
       body["SceneCode"] = request.sceneCode;
     }
 
+    if (!$dara.isNull(request.sceneId)) {
+      body["SceneId"] = request.sceneId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
       body: OpenApiUtil.parseToMap(body),
@@ -3341,6 +3345,10 @@ export default class Client extends OpenApi {
       query["MerchantBizId"] = request.merchantBizId;
     }
 
+    if (!$dara.isNull(request.sceneId)) {
+      query["SceneId"] = request.sceneId;
+    }
+
     if (!$dara.isNull(request.sourceFacePictureUrl)) {
       query["SourceFacePictureUrl"] = request.sourceFacePictureUrl;
     }
@@ -3651,6 +3659,10 @@ export default class Client extends OpenApi {
       body["SceneCode"] = request.sceneCode;
     }
 
+    if (!$dara.isNull(request.sceneId)) {
+      body["SceneId"] = request.sceneId;
+    }
+
     if (!$dara.isNull(request.sourceFacePicture)) {
       body["SourceFacePicture"] = request.sourceFacePicture;
     }
@@ -3881,6 +3893,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.productCode)) {
       query["ProductCode"] = request.productCode;
+    }
+
+    if (!$dara.isNull(request.sceneId)) {
+      query["SceneId"] = request.sceneId;
     }
 
     let body : {[key: string ]: any} = { };
@@ -4357,6 +4373,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.returnFaces)) {
       query["ReturnFaces"] = request.returnFaces;
+    }
+
+    if (!$dara.isNull(request.sceneId)) {
+      query["SceneId"] = request.sceneId;
     }
 
     if (!$dara.isNull(request.sourceFacePictureFile)) {
@@ -5394,6 +5414,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.sceneCode)) {
       query["SceneCode"] = request.sceneCode;
+    }
+
+    if (!$dara.isNull(request.sceneId)) {
+      query["SceneId"] = request.sceneId;
     }
 
     if (!$dara.isNull(request.securityLevel)) {

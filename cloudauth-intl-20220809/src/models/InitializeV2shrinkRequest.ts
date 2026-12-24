@@ -481,6 +481,7 @@ export class InitializeV2ShrinkRequest extends $dara.Model {
    * 1234567890
    */
   sceneCode?: string;
+  sceneId?: string;
   /**
    * @remarks
    * The pattern that represents different security levels of the authentication flow. Valid values:
@@ -680,6 +681,7 @@ export class InitializeV2ShrinkRequest extends $dara.Model {
       returnUrl: 'ReturnUrl',
       saveFacePicture: 'SaveFacePicture',
       sceneCode: 'SceneCode',
+      sceneId: 'SceneId',
       securityLevel: 'SecurityLevel',
       showAlbumIcon: 'ShowAlbumIcon',
       showGuidePage: 'ShowGuidePage',
@@ -748,6 +750,7 @@ export class InitializeV2ShrinkRequest extends $dara.Model {
       returnUrl: 'string',
       saveFacePicture: 'string',
       sceneCode: 'string',
+      sceneId: 'string',
       securityLevel: 'string',
       showAlbumIcon: 'string',
       showGuidePage: 'string',

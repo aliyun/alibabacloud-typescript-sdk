@@ -140,6 +140,7 @@ export class DocOcrMaxV2Request extends $dara.Model {
    * 1234567890
    */
   sceneCode?: string;
+  sceneId?: string;
   static names(): { [key: string]: string } {
     return {
       authorize: 'Authorize',
@@ -156,6 +157,7 @@ export class DocOcrMaxV2Request extends $dara.Model {
       ocrValueStandard: 'OcrValueStandard',
       productCode: 'ProductCode',
       sceneCode: 'SceneCode',
+      sceneId: 'SceneId',
     };
   }
 
@@ -175,6 +177,7 @@ export class DocOcrMaxV2Request extends $dara.Model {
       ocrValueStandard: 'string',
       productCode: 'string',
       sceneCode: 'string',
+      sceneId: 'string',
     };
   }
 

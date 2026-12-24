@@ -91,6 +91,7 @@ export class FaceVerifyIntlRequest extends $dara.Model {
    * 1
    */
   returnFaces?: string;
+  sceneId?: string;
   /**
    * @remarks
    * The Base64-encoded portrait photo.
@@ -191,6 +192,7 @@ export class FaceVerifyIntlRequest extends $dara.Model {
       merchantUserId: 'MerchantUserId',
       productCode: 'ProductCode',
       returnFaces: 'ReturnFaces',
+      sceneId: 'SceneId',
       sourceFacePicture: 'SourceFacePicture',
       sourceFacePictureFile: 'SourceFacePictureFile',
       sourceFacePictureUrl: 'SourceFacePictureUrl',
@@ -213,6 +215,7 @@ export class FaceVerifyIntlRequest extends $dara.Model {
       merchantUserId: 'string',
       productCode: 'string',
       returnFaces: 'string',
+      sceneId: 'string',
       sourceFacePicture: 'string',
       sourceFacePictureFile: 'string',
       sourceFacePictureUrl: 'string',

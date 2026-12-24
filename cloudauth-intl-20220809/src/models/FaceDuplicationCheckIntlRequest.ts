@@ -122,6 +122,7 @@ export class FaceDuplicationCheckIntlRequest extends $dara.Model {
    * 1234567890
    */
   sceneCode?: string;
+  sceneId?: string;
   /**
    * @remarks
    * The Base64-encoded portrait photo.
@@ -198,6 +199,7 @@ export class FaceDuplicationCheckIntlRequest extends $dara.Model {
       returnFaces: 'ReturnFaces',
       saveFacePicture: 'SaveFacePicture',
       sceneCode: 'SceneCode',
+      sceneId: 'SceneId',
       sourceFacePicture: 'SourceFacePicture',
       sourceFacePictureUrl: 'SourceFacePictureUrl',
       targetFacePicture: 'TargetFacePicture',
@@ -222,6 +224,7 @@ export class FaceDuplicationCheckIntlRequest extends $dara.Model {
       returnFaces: 'string',
       saveFacePicture: 'string',
       sceneCode: 'string',
+      sceneId: 'string',
       sourceFacePicture: 'string',
       sourceFacePictureUrl: 'string',
       targetFacePicture: 'string',

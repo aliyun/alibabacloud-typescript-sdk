@@ -77,6 +77,7 @@ export class FaceLivenessV2AdvanceRequest extends $dara.Model {
    * FACE_LIVENESS_MIN_PRO
    */
   productCode?: string;
+  sceneId?: string;
   static names(): { [key: string]: string } {
     return {
       faceAttributeCheck: 'FaceAttributeCheck',
@@ -87,6 +88,7 @@ export class FaceLivenessV2AdvanceRequest extends $dara.Model {
       merchantBizId: 'MerchantBizId',
       merchantUserId: 'MerchantUserId',
       productCode: 'ProductCode',
+      sceneId: 'SceneId',
     };
   }
 
@@ -100,6 +102,7 @@ export class FaceLivenessV2AdvanceRequest extends $dara.Model {
       merchantBizId: 'string',
       merchantUserId: 'string',
       productCode: 'string',
+      sceneId: 'string',
     };
   }
 

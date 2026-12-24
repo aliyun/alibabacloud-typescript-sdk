@@ -28,6 +28,7 @@ export class FaceCompareV2Request extends $dara.Model {
    * e0c34a77f5ac40a5aa5e6ed20c353888
    */
   merchantBizId?: string;
+  sceneId?: string;
   /**
    * @remarks
    * The Base64-encoded portrait photo.
@@ -91,6 +92,7 @@ export class FaceCompareV2Request extends $dara.Model {
       facePictureQualityCheck: 'FacePictureQualityCheck',
       faceQualityCheck: 'FaceQualityCheck',
       merchantBizId: 'MerchantBizId',
+      sceneId: 'SceneId',
       sourceFacePicture: 'SourceFacePicture',
       sourceFacePictureFile: 'SourceFacePictureFile',
       sourceFacePictureUrl: 'SourceFacePictureUrl',
@@ -105,6 +107,7 @@ export class FaceCompareV2Request extends $dara.Model {
       facePictureQualityCheck: 'string',
       faceQualityCheck: 'string',
       merchantBizId: 'string',
+      sceneId: 'string',
       sourceFacePicture: 'string',
       sourceFacePictureFile: 'string',
       sourceFacePictureUrl: 'string',
