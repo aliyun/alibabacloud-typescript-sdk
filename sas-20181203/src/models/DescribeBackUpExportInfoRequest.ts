@@ -42,12 +42,14 @@ export class DescribeBackUpExportInfoRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
       exportType: 'ExportType',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -57,6 +59,7 @@ export class DescribeBackUpExportInfoRequest extends $dara.Model {
       exportType: 'string',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

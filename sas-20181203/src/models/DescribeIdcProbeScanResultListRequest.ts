@@ -56,6 +56,7 @@ export class DescribeIdcProbeScanResultListRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The status list of the corresponding probes. Separate multiple values with commas. Valid values:
@@ -77,6 +78,7 @@ export class DescribeIdcProbeScanResultListRequest extends $dara.Model {
       foundStartTime: 'FoundStartTime',
       logicalExp: 'LogicalExp',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
     };
   }
@@ -89,6 +91,7 @@ export class DescribeIdcProbeScanResultListRequest extends $dara.Model {
       foundStartTime: 'number',
       logicalExp: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       status: 'string',
     };
   }

@@ -14,15 +14,18 @@ export class DescribeContainerStatisticsRequest extends $dara.Model {
    * Cccfd68c474454665ace07efce924****
    */
   clusterId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       clusterId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

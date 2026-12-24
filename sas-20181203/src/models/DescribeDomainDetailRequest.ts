@@ -15,6 +15,7 @@ export class DescribeDomainDetailRequest extends $dara.Model {
    * example.com
    */
   domainName?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The IP address of the access source.
@@ -26,6 +27,7 @@ export class DescribeDomainDetailRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       domainName: 'DomainName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -33,6 +35,7 @@ export class DescribeDomainDetailRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       domainName: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

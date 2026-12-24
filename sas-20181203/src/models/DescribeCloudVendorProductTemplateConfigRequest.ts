@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCloudVendorProductTemplateConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * Set the language type for request and response messages, default is **zh**. Values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -14,10 +14,11 @@ export class DescribeCloudVendorProductTemplateConfigRequest extends $dara.Model
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * Cloud asset vendor. Values:
-   * - **CHAITIN**: Chaitin Technology
+   * The cloud asset vendor. Valid values:
+   * - **CHAITIN**: Chaitin
    * - **FORTINET**: Fortinet
    * - **THREATBOOK**: ThreatBook
    * 
@@ -28,6 +29,7 @@ export class DescribeCloudVendorProductTemplateConfigRequest extends $dara.Model
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       vendor: 'Vendor',
     };
   }
@@ -35,6 +37,7 @@ export class DescribeCloudVendorProductTemplateConfigRequest extends $dara.Model
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       vendor: 'string',
     };
   }

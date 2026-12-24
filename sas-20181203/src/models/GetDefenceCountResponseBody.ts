@@ -29,7 +29,7 @@ export class GetDefenceCountResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of handled security alerts in Security Center.
+   * The number of security alerts handled by Security Center.
    * 
    * @example
    * 3

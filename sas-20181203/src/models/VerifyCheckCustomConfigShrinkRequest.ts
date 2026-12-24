@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class VerifyCheckCustomConfigShrinkRequestCustomConfigs extends $dara.Model {
   /**
    * @remarks
-   * The name of the custom configuration item for the check item. The name is unique within the same check item.
+   * The name of the custom configuration item for the check item. The name must be unique within the same check item.
    * 
    * @example
    * IPList
@@ -13,7 +13,7 @@ export class VerifyCheckCustomConfigShrinkRequestCustomConfigs extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
    * 
    * @example
    * DELETE
@@ -63,7 +63,7 @@ export class VerifyCheckCustomConfigShrinkRequestRepairConfigs extends $dara.Mod
   flowId?: string;
   /**
    * @remarks
-   * The name of the repair parameter for the check item. The name is unique within the same check item.
+   * The name of the repair parameter for the check item. The name must be unique within the same check item.
    * 
    * @example
    * IPLists
@@ -71,7 +71,7 @@ export class VerifyCheckCustomConfigShrinkRequestRepairConfigs extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
    * 
    * @example
    * DELETE
@@ -137,6 +137,10 @@ export class VerifyCheckCustomConfigShrinkRequest extends $dara.Model {
    */
   repairConfigs?: VerifyCheckCustomConfigShrinkRequestRepairConfigs[];
   /**
+   * @remarks
+   * The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -144,8 +148,8 @@ export class VerifyCheckCustomConfigShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The parameter validation type for Threat Detection Service. Valid values:
-   * - **REPAIR_CONFIG**: repair and custom parameter validation (default).
-   * - **CHECK_ITEM_CONFIG**: custom check item validation.
+   * - **REPAIR_CONFIG**: repair and custom parameter validation (default)
+   * - **CHECK_ITEM_CONFIG**: custom check item validation
    * 
    * @example
    * REPAIR_CONFIG

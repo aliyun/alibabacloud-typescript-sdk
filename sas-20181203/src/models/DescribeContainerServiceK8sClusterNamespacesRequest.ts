@@ -11,6 +11,7 @@ export class DescribeContainerServiceK8sClusterNamespacesRequest extends $dara.M
    * cf4435fefd45d4b1b8643f3a0bea3****
    */
   clusterId?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -23,6 +24,7 @@ export class DescribeContainerServiceK8sClusterNamespacesRequest extends $dara.M
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
     };
@@ -31,6 +33,7 @@ export class DescribeContainerServiceK8sClusterNamespacesRequest extends $dara.M
   static types(): { [key: string]: any } {
     return {
       clusterId: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
     };

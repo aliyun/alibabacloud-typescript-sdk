@@ -182,6 +182,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
    * cn-hangzhou
    */
   repoRegionId?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The collection of scan ranges.
@@ -220,6 +221,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
       repoName: 'RepoName',
       repoNamespace: 'RepoNamespace',
       repoRegionId: 'RepoRegionId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanRange: 'ScanRange',
       status: 'Status',
     };
@@ -246,6 +248,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
       repoName: 'string',
       repoNamespace: 'string',
       repoRegionId: 'string',
+      resourceDirectoryAccountId: 'number',
       scanRange: { 'type': 'array', 'itemType': 'string' },
       status: 'string',
     };

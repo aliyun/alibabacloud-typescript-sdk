@@ -19,6 +19,7 @@ export class DescribeDingTalkRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The notification name.
@@ -31,6 +32,7 @@ export class DescribeDingTalkRequest extends $dara.Model {
     return {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleActionName: 'RuleActionName',
     };
   }
@@ -39,6 +41,7 @@ export class DescribeDingTalkRequest extends $dara.Model {
     return {
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       ruleActionName: 'string',
     };
   }

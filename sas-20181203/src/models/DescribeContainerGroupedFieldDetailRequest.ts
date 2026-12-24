@@ -30,10 +30,12 @@ export class DescribeContainerGroupedFieldDetailRequest extends $dara.Model {
    * pod
    */
   groupField?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       criteria: 'Criteria',
       groupField: 'GroupField',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -41,6 +43,7 @@ export class DescribeContainerGroupedFieldDetailRequest extends $dara.Model {
     return {
       criteria: 'string',
       groupField: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

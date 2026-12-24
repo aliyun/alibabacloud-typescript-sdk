@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateBackupPolicyResponseBodyBackupPolicy extends $dara.Model {
   /**
    * @remarks
-   * The ID of the anti-ransomware policy.
+   * The ID of the anti-ransomware protection policy.
    * 
    * @example
    * 1301575
@@ -14,10 +14,10 @@ export class CreateBackupPolicyResponseBodyBackupPolicy extends $dara.Model {
   /**
    * @remarks
    * The status of the policy. Valid values:
-   * - **enabled**: The protection is enabled.
-   * - **disabled**: The protection is disabled.    
+   * - **enabled**: Protection is enabled.
+   * - **disabled**: Protection is disabled.    
    * 
-   * > By default, the protection is enabled after the policy is created.
+   * > By default, protection is enabled after the policy is created.
    * 
    * @example
    * enabled
@@ -49,7 +49,7 @@ export class CreateBackupPolicyResponseBodyBackupPolicy extends $dara.Model {
 export class CreateBackupPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the anti-ransomware policy.
+   * The information about the protection policy.
    */
   backupPolicy?: CreateBackupPolicyResponseBodyBackupPolicy;
   /**

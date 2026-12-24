@@ -21,7 +21,7 @@ export class ListCheckInstanceResultResponseBodyBasicDataInstanceInfoConfig exte
   showName?: string;
   /**
    * @remarks
-   * The value of the configuration for the current asset.
+   * The value of the corresponding configuration for the current asset.
    * 
    * @example
    * 8080
@@ -60,7 +60,7 @@ export class ListCheckInstanceResultResponseBodyBasicDataInstanceInfo extends $d
   config?: ListCheckInstanceResultResponseBodyBasicDataInstanceInfoConfig[];
   /**
    * @remarks
-   * The time of the first check. The value is a UNIX timestamp in milliseconds.
+   * The time when the first check was performed. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1716447535531
@@ -68,7 +68,7 @@ export class ListCheckInstanceResultResponseBodyBasicDataInstanceInfo extends $d
   firstUpdateTime?: number;
   /**
    * @remarks
-   * The time of the latest check. The value is a UNIX timestamp in milliseconds.
+   * The time when the last check was performed. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1716447535531
@@ -144,12 +144,12 @@ export class ListCheckInstanceResultResponseBodyBasicData extends $dara.Model {
    * @remarks
    * The statuses of the check items. Separate multiple statuses with commas (,). Valid values:
    * 
-   * - **PASS**: passed
-   * - **NOT_PASS**: not passed
-   * - **CHECKING**: checking
-   * - **NOT_CHECK**: not checked
-   * - **WHITELIST**: whitelisted
-   * - **FAILED**: failed
+   * - **PASS**: Passed.
+   * - **NOT_PASS**: Not passed.
+   * - **CHECKING**: Checking.
+   * - **NOT_CHECK**: Not checked.
+   * - **WHITELIST**: Whitelisted.
+   * - **FAILED**: Failed.
    * 
    * @example
    * NOT_PASS
@@ -157,7 +157,7 @@ export class ListCheckInstanceResultResponseBodyBasicData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The abnormal status message of the check item.
+   * The exception status message of the check item.
    * 
    * @example
    * The check task failed
@@ -230,8 +230,8 @@ export class ListCheckInstanceResultResponseBodyColumnsGrids extends $dara.Model
    * @remarks
    * The type of the check result for the instance. Valid values:
    * 
-   * - **text**: text
-   * - **link**: link
+   * - **text**: Text.
+   * - **link**: Link.
    * 
    * @example
    * text
@@ -265,7 +265,7 @@ export class ListCheckInstanceResultResponseBodyColumnsGrids extends $dara.Model
 export class ListCheckInstanceResultResponseBodyColumns extends $dara.Model {
   /**
    * @remarks
-   * The list of metadata for the list type.
+   * The metadata list for the list type.
    */
   grids?: ListCheckInstanceResultResponseBodyColumnsGrids[];
   /**
@@ -279,8 +279,8 @@ export class ListCheckInstanceResultResponseBodyColumns extends $dara.Model {
   /**
    * @remarks
    * Specifies whether search is supported. Valid values:
-   * - **true**: yes
-   * - **false**: no
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -306,8 +306,8 @@ export class ListCheckInstanceResultResponseBodyColumns extends $dara.Model {
    * @remarks
    * The property type of the check result for the instance. Valid values:
    * 
-   * - **text**: text
-   * - **link**: link
+   * - **text**: Text.
+   * - **link**: Link.
    * 
    * @example
    * text
@@ -358,7 +358,7 @@ export class ListCheckInstanceResultResponseBodyPageInfo extends $dara.Model {
   count?: string;
   /**
    * @remarks
-   * The page number of the current page returned for a paging query.
+   * The page number of the current page returned during paging for a paged query.
    * 
    * @example
    * 1
@@ -366,7 +366,7 @@ export class ListCheckInstanceResultResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned per page for a paging query.
+   * The maximum number of entries returned per page during paging for a paged query.
    * 
    * @example
    * 20
@@ -436,7 +436,7 @@ export class ListCheckInstanceResultResponseBody extends $dara.Model {
   columns?: ListCheckInstanceResultResponseBodyColumns[];
   /**
    * @remarks
-   * The information displayed on the page during a paging query.
+   * The paging information displayed for a paged query.
    */
   pageInfo?: ListCheckInstanceResultResponseBodyPageInfo;
   /**

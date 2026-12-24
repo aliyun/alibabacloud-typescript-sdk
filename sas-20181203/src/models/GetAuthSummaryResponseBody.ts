@@ -55,7 +55,7 @@ export class GetAuthSummaryResponseBodyEdrSummary extends $dara.Model {
 export class GetAuthSummaryResponseBodyMachine extends $dara.Model {
   /**
    * @remarks
-   * The number of cores for assets that are bound to authorizations.
+   * The number of cores for assets bound with authorization.
    * 
    * @example
    * 10
@@ -63,7 +63,7 @@ export class GetAuthSummaryResponseBodyMachine extends $dara.Model {
   bindCoreCount?: number;
   /**
    * @remarks
-   * The number of assets that are bound to authorizations.
+   * The number of bound assets.
    * 
    * @example
    * 10
@@ -71,7 +71,7 @@ export class GetAuthSummaryResponseBodyMachine extends $dara.Model {
   bindEcsCount?: number;
   /**
    * @remarks
-   * The number of cores for assets that are bound to pay-as-you-go authorizations.
+   * The number of cores for assets bound with pay-as-you-go authorization.
    * 
    * @example
    * 10
@@ -79,7 +79,7 @@ export class GetAuthSummaryResponseBodyMachine extends $dara.Model {
   postPaidBindCoreCount?: number;
   /**
    * @remarks
-   * The number of assets that are bound to pay-as-you-go authorizations.
+   * The number of assets bound with pay-as-you-go authorization.
    * 
    * @example
    * 10
@@ -103,7 +103,7 @@ export class GetAuthSummaryResponseBodyMachine extends $dara.Model {
   riskEcsCount?: number;
   /**
    * @remarks
-   * The total number of cores for assets.
+   * The total number of cores for all assets.
    * 
    * @example
    * 10
@@ -119,7 +119,7 @@ export class GetAuthSummaryResponseBodyMachine extends $dara.Model {
   totalEcsCount?: number;
   /**
    * @remarks
-   * The number of cores for assets that are not bound to authorizations.
+   * The number of cores for unbound assets.
    * 
    * @example
    * 10
@@ -127,7 +127,7 @@ export class GetAuthSummaryResponseBodyMachine extends $dara.Model {
   unBindCoreCount?: number;
   /**
    * @remarks
-   * The number of assets that are not bound to authorizations.
+   * The number of unbound assets.
    * 
    * @example
    * 10
@@ -176,9 +176,9 @@ export class GetAuthSummaryResponseBodyPostPaidVersionSummary extends $dara.Mode
   /**
    * @remarks
    * The type of authorization consumed during binding. Valid values:
-   * - **ASSET**: Consumes the number of authorizations.
-   * - **CORE**: Consumes the number of authorization cores.
-   * - **ASSET_AND_CORE**: Consumes both the number of authorizations and the number of authorization cores.
+   * - **ASSET**: Consumes asset authorizations.
+   * - **CORE**: Consumes core authorizations.
+   * - **ASSET_AND_CORE**: Consumes both asset and core authorizations.
    * 
    * @example
    * ASSET
@@ -186,7 +186,7 @@ export class GetAuthSummaryResponseBodyPostPaidVersionSummary extends $dara.Mode
   authBindType?: string;
   /**
    * @remarks
-   * The number of free authorization cores.
+   * The number of free core authorizations.
    * 
    * @example
    * 0
@@ -194,7 +194,7 @@ export class GetAuthSummaryResponseBodyPostPaidVersionSummary extends $dara.Mode
   freeCoreCount?: number;
   /**
    * @remarks
-   * The number of free authorizations.
+   * The number of free asset authorizations.
    * 
    * @example
    * 0
@@ -223,7 +223,7 @@ export class GetAuthSummaryResponseBodyPostPaidVersionSummary extends $dara.Mode
   index?: number;
   /**
    * @remarks
-   * The number of used authorization cores.
+   * The number of used core authorizations.
    * > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
    * 
    * @example
@@ -232,7 +232,7 @@ export class GetAuthSummaryResponseBodyPostPaidVersionSummary extends $dara.Mode
   usedCoreCount?: number;
   /**
    * @remarks
-   * The number of used authorizations.
+   * The number of used asset authorizations.
    * > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
    * 
    * @example
@@ -241,7 +241,7 @@ export class GetAuthSummaryResponseBodyPostPaidVersionSummary extends $dara.Mode
   usedEcsCount?: number;
   /**
    * @remarks
-   * The pay-as-you-go edition bound to the host asset. Valid values:  
+   * The pay-as-you-go edition bound to the host assets. Valid values:  
    * - **1**: Free Edition 
    * - **3**: Enterprise Edition
    * - **5**: Premium Edition
@@ -291,9 +291,9 @@ export class GetAuthSummaryResponseBodyVersionSummary extends $dara.Model {
   /**
    * @remarks
    * The type of authorization consumed during binding. Valid values:
-   * - ASSET: Consumes the number of authorizations.
-   * - CORE: Consumes the number of authorization cores.
-   * - ASSET_AND_CORE: Consumes both the number of authorizations and the number of authorization cores.
+   * - ASSET: Consumes asset authorizations.
+   * - CORE: Consumes core authorizations.
+   * - ASSET_AND_CORE: Consumes both asset and core authorizations.
    * 
    * @example
    * ASSET
@@ -314,7 +314,7 @@ export class GetAuthSummaryResponseBodyVersionSummary extends $dara.Model {
   index?: number;
   /**
    * @remarks
-   * The total number of authorization cores.
+   * The total number of core authorizations.
    * > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
    * 
    * @example
@@ -323,7 +323,7 @@ export class GetAuthSummaryResponseBodyVersionSummary extends $dara.Model {
   totalCoreAuthCount?: number;
   /**
    * @remarks
-   * The total number of authorizations for the current edition.
+   * The total number of asset authorizations for the current edition.
    * > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
    * 
    * @example
@@ -332,7 +332,7 @@ export class GetAuthSummaryResponseBodyVersionSummary extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The total number of authorizations.
+   * The total number of asset authorizations.
    * > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
    * 
    * @example
@@ -341,7 +341,7 @@ export class GetAuthSummaryResponseBodyVersionSummary extends $dara.Model {
   totalEcsAuthCount?: number;
   /**
    * @remarks
-   * The number of unused authorizations.
+   * The number of unused asset authorizations.
    * > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
    * 
    * @example
@@ -350,7 +350,7 @@ export class GetAuthSummaryResponseBodyVersionSummary extends $dara.Model {
   unUsedCount?: number;
   /**
    * @remarks
-   * The number of unused authorization cores.
+   * The number of unused core authorizations.
    * > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
    * 
    * @example
@@ -359,7 +359,7 @@ export class GetAuthSummaryResponseBodyVersionSummary extends $dara.Model {
   unusedCoreAuthCount?: number;
   /**
    * @remarks
-   * The number of unused authorizations.
+   * The number of unused asset authorizations.
    * > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
    * 
    * @example
@@ -368,7 +368,7 @@ export class GetAuthSummaryResponseBodyVersionSummary extends $dara.Model {
   unusedEcsAuthCount?: number;
   /**
    * @remarks
-   * The number of used authorization cores.
+   * The number of used core authorizations.
    * > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
    * 
    * @example
@@ -377,7 +377,7 @@ export class GetAuthSummaryResponseBodyVersionSummary extends $dara.Model {
   usedCoreCount?: number;
   /**
    * @remarks
-   * The number of used authorizations.
+   * The number of used asset authorizations.
    * > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
    * 
    * @example
@@ -443,7 +443,7 @@ export class GetAuthSummaryResponseBodyVersionSummary extends $dara.Model {
 export class GetAuthSummaryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow pay-as-you-go authorization when you make a new purchase. Valid values:
+   * Specifies whether pay-as-you-go authorization is allowed for new purchases. Valid values:
    * - **0**: Not allowed.
    * - **1**: Allowed.
    * 
@@ -453,7 +453,7 @@ export class GetAuthSummaryResponseBody extends $dara.Model {
   allowPartialBuy?: number;
   /**
    * @remarks
-   * Specifies whether to allow upgrading to pay-as-you-go authorization during an upgrade. Valid values:
+   * Specifies whether upgrading to pay-as-you-go authorization is allowed during an upgrade. Valid values:
    * - **0**: Not allowed.
    * - **1**: Allowed.
    * 
@@ -463,7 +463,7 @@ export class GetAuthSummaryResponseBody extends $dara.Model {
   allowUpgradePartialBuy?: number;
   /**
    * @remarks
-   * Specifies whether to allow immediate unbinding of all bound assets. Valid values:
+   * Specifies whether all bound assets can be immediately unbound. Valid values:
    * - **0**: No.
    * - **1**: Yes.
    * 
@@ -473,8 +473,7 @@ export class GetAuthSummaryResponseBody extends $dara.Model {
   allowUserUnbind?: number;
   /**
    * @remarks
-   * Specifies whether to automatically bind new assets when you activate the subscription service for Security Center. Valid values:
-   * 
+   * Specifies whether newly added assets are automatically bound when the subscription Host and Container Security service is activated. Valid values:
    * - **0**: Disabled.
    * - **1**: Enabled.
    * 
@@ -484,7 +483,7 @@ export class GetAuthSummaryResponseBody extends $dara.Model {
   autoBind?: number;
   /**
    * @remarks
-   * Specifies whether to verify the machine version for cluster nodes. Valid values:
+   * Specifies whether cluster nodes need to verify the machine version. Valid values:
    * - **0**: No.
    * - **1**: Yes.
    * 
@@ -494,7 +493,7 @@ export class GetAuthSummaryResponseBody extends $dara.Model {
   clusterNodeCheck?: number;
   /**
    * @remarks
-   * Specifies whether to authorize all assets by default. Valid values:
+   * Specifies whether default authorization is applied to all assets. Valid values:
    * - **0**: No.
    * - **1**: Yes.
    * 
@@ -522,7 +521,7 @@ export class GetAuthSummaryResponseBody extends $dara.Model {
   hasPreBindSetting?: boolean;
   /**
    * @remarks
-   * The highest edition of Security Center that you purchased. Valid values:
+   * The highest purchased edition of Security Center. Valid values:
    * - **1**: Free Edition
    * - **3**: Enterprise Edition
    * - **5**: Premium Edition
@@ -547,7 +546,7 @@ export class GetAuthSummaryResponseBody extends $dara.Model {
   invalidBindStatus?: string;
   /**
    * @remarks
-   * Specifies whether multiple editions are used. Valid values:
+   * Specifies whether multiple versions are used. Valid values:
    * - **0**: No.
    * - **1**: Yes.
    * 
@@ -562,7 +561,7 @@ export class GetAuthSummaryResponseBody extends $dara.Model {
   machine?: GetAuthSummaryResponseBodyMachine;
   /**
    * @remarks
-   * The protection edition of the pay-as-you-go service for Security Center. This is the highest protection edition among all bound hosts. Valid values:  
+   * The protection edition of the pay-as-you-go Host and Container Security service. This is the highest protection edition among all bound hosts. Valid values:  
    * - **1**: Free Edition 
    * - **3**: Enterprise Edition
    * - **5**: Premium Edition
@@ -575,7 +574,7 @@ export class GetAuthSummaryResponseBody extends $dara.Model {
   postPaidHighestVersion?: string;
   /**
    * @remarks
-   * Specifies whether to automatically bind new hosts for the pay-as-you-go service of Security Center. Valid values:
+   * Specifies whether newly added hosts are automatically bound for the pay-as-you-go Host and Container Security service. Valid values:
    * - **0**: Disabled.
    * - **1**: Enabled.
    * 
@@ -585,7 +584,7 @@ export class GetAuthSummaryResponseBody extends $dara.Model {
   postPaidHostAutoBind?: string;
   /**
    * @remarks
-   * The edition to which new assets are automatically bound for the pay-as-you-go service of Security Center. Valid values:
+   * The edition to which newly added assets are automatically bound for the pay-as-you-go Host and Container Security service. Valid values:
    * - **1**: Free Edition 
    * - **3**: Enterprise Edition
    * - **5**: Premium Edition
@@ -598,12 +597,12 @@ export class GetAuthSummaryResponseBody extends $dara.Model {
   postPaidHostAutoBindVersion?: string;
   /**
    * @remarks
-   * The pay-as-you-go service authorization statistics for Security Center.
+   * The service authorization statistics for the pay-as-you-go Host and Container Security.
    */
   postPaidVersionSummary?: GetAuthSummaryResponseBodyPostPaidVersionSummary[];
   /**
    * @remarks
-   * The ID of the request. This ID is generated by Alibaba Cloud and can be used to troubleshoot issues.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 0B48AB3C-***-B9270EF46038

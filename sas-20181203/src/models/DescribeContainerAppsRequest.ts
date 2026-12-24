@@ -40,12 +40,14 @@ export class DescribeContainerAppsRequest extends $dara.Model {
    * 200
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
       currentPage: 'CurrentPage',
       fieldValue: 'FieldValue',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -55,6 +57,7 @@ export class DescribeContainerAppsRequest extends $dara.Model {
       currentPage: 'number',
       fieldValue: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

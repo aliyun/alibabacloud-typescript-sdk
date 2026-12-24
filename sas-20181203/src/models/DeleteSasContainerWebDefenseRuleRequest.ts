@@ -3,6 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DeleteSasContainerWebDefenseRuleRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The rule ID.
@@ -16,12 +17,14 @@ export class DeleteSasContainerWebDefenseRuleRequest extends $dara.Model {
   ruleId?: number;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleId: 'RuleId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       ruleId: 'number',
     };
   }

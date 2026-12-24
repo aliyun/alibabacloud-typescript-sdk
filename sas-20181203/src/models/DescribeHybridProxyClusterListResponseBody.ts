@@ -45,7 +45,7 @@ export class DescribeHybridProxyClusterListResponseBodyClusterList extends $dara
   installCommand?: string;
   /**
    * @remarks
-   * The access address of the cluster, which can be an IP address or a domain name.
+   * The access address of the cluster, which is an IP address or a domain name.
    * 
    * @example
    * 114.115.XXX.XXX
@@ -53,7 +53,7 @@ export class DescribeHybridProxyClusterListResponseBodyClusterList extends $dara
   ip?: string;
   /**
    * @remarks
-   * The timestamp of the last heartbeat from the cluster. Unit: milliseconds.
+   * The timestamp of the last heartbeat of the cluster. Unit: milliseconds.
    * 
    * @example
    * 1608304654000
@@ -133,7 +133,7 @@ export class DescribeHybridProxyClusterListResponseBodyPageInfo extends $dara.Mo
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -141,7 +141,7 @@ export class DescribeHybridProxyClusterListResponseBodyPageInfo extends $dara.Mo
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned per page in a paging query.
+   * The maximum number of entries per page during paging in a paged query.
    * 
    * @example
    * 20

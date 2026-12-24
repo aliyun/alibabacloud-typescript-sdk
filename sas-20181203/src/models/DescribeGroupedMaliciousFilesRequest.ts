@@ -149,6 +149,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
    * cn-shanghai
    */
   repoRegionId?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The scan ranges.
@@ -171,6 +172,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
       repoName: 'RepoName',
       repoNamespace: 'RepoNamespace',
       repoRegionId: 'RepoRegionId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanRange: 'ScanRange',
     };
   }
@@ -192,6 +194,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
       repoName: 'string',
       repoNamespace: 'string',
       repoRegionId: 'string',
+      resourceDirectoryAccountId: 'number',
       scanRange: { 'type': 'array', 'itemType': 'string' },
     };
   }

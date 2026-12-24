@@ -17,6 +17,15 @@ export class DescribeClusterNetworkRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The start timestamp. Unit: milliseconds.
    * 
    * > The difference between the start timestamp and end timestamp cannot exceed **7** days.
@@ -30,6 +39,7 @@ export class DescribeClusterNetworkRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       endTime: 'EndTime',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       startTime: 'StartTime',
     };
   }
@@ -37,6 +47,7 @@ export class DescribeClusterNetworkRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       endTime: 'number',
+      resourceDirectoryAccountId: 'number',
       startTime: 'number',
     };
   }

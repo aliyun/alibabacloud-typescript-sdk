@@ -3,9 +3,10 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeCommonOverallConfigListRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 119.136.XX.XX
@@ -13,15 +14,14 @@ export class DescribeCommonOverallConfigListRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The types of the configuration items.
-   * 
-   * >  You can query up to 50 types at a time.
+   * The list of configuration types. A single query supports a maximum of 50 configuration types.
    * 
    * This parameter is required.
    */
   typeList?: string[];
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       typeList: 'TypeList',
     };
@@ -29,6 +29,7 @@ export class DescribeCommonOverallConfigListRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       typeList: { 'type': 'array', 'itemType': 'string' },
     };

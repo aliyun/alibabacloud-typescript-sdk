@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSearchConditionRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the saved search condition.
-   * > Call the [DescribeSearchCondition](~~DescribeSearchCondition~~) operation to obtain the name.
+   * The name of the frequently used filter condition.
+   * > Call the [DescribeSearchCondition](~~DescribeSearchCondition~~) operation to obtain the value.
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,16 @@ export class DeleteSearchConditionRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The source IP address.
    * 
    * @example
    * 19.12.XX.XX
@@ -27,7 +36,7 @@ export class DeleteSearchConditionRequest extends $dara.Model {
    * The asset type. Default value: ecs. Valid values:
    * 
    * -  **ecs**: host asset
-   * -  **cloud_product**: cloud service.
+   * -  **cloud_product**: cloud service
    * 
    * @example
    * ecs
@@ -36,6 +45,7 @@ export class DeleteSearchConditionRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       name: 'Name',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       type: 'Type',
     };
@@ -44,6 +54,7 @@ export class DeleteSearchConditionRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       name: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       type: 'string',
     };

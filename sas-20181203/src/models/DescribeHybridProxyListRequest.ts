@@ -27,11 +27,13 @@ export class DescribeHybridProxyListRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterName: 'ClusterName',
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -40,6 +42,7 @@ export class DescribeHybridProxyListRequest extends $dara.Model {
       clusterName: 'string',
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -27,6 +27,7 @@ export class DescribeCustomBlockRecordsRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -44,6 +45,7 @@ export class DescribeCustomBlockRecordsRequest extends $dara.Model {
       blockIp: 'BlockIp',
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       status: 'Status',
     };
@@ -54,6 +56,7 @@ export class DescribeCustomBlockRecordsRequest extends $dara.Model {
       blockIp: 'string',
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       status: 'number',
     };

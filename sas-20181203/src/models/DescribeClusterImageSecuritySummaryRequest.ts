@@ -79,6 +79,15 @@ export class DescribeClusterImageSecuritySummaryRequest extends $dara.Model {
    * 3.54.0.1
    */
   imageTag?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -97,6 +106,7 @@ export class DescribeClusterImageSecuritySummaryRequest extends $dara.Model {
       imageRepoName: 'ImageRepoName',
       imageRepoNamespace: 'ImageRepoNamespace',
       imageTag: 'ImageTag',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
     };
@@ -111,6 +121,7 @@ export class DescribeClusterImageSecuritySummaryRequest extends $dara.Model {
       imageRepoName: 'string',
       imageRepoNamespace: 'string',
       imageTag: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
     };

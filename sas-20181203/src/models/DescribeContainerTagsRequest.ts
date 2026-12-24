@@ -75,6 +75,7 @@ export class DescribeContainerTagsRequest extends $dara.Model {
    * 200
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       appName: 'AppName',
@@ -84,6 +85,7 @@ export class DescribeContainerTagsRequest extends $dara.Model {
       fieldValue: 'FieldValue',
       namespace: 'Namespace',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -96,6 +98,7 @@ export class DescribeContainerTagsRequest extends $dara.Model {
       fieldValue: 'string',
       namespace: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -39,6 +39,7 @@ export class DescribeBackupPoliciesRequest extends $dara.Model {
    * 10
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The status of the anti-ransomware mitigation policy.
@@ -59,6 +60,7 @@ export class DescribeBackupPoliciesRequest extends $dara.Model {
       machineRemark: 'MachineRemark',
       name: 'Name',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
     };
   }
@@ -69,6 +71,7 @@ export class DescribeBackupPoliciesRequest extends $dara.Model {
       machineRemark: 'string',
       name: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       status: 'string',
     };
   }

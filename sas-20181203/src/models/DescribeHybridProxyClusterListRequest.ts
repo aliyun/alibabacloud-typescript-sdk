@@ -13,7 +13,7 @@ export class DescribeHybridProxyClusterListRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -21,17 +21,27 @@ export class DescribeHybridProxyClusterListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paging query.
+   * The maximum number of entries per page during paging in a paged query.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts of the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterName: 'ClusterName',
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -40,6 +50,7 @@ export class DescribeHybridProxyClusterListRequest extends $dara.Model {
       clusterName: 'string',
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

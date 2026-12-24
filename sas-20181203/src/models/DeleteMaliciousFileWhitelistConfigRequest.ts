@@ -11,15 +11,18 @@ export class DeleteMaliciousFileWhitelistConfigRequest extends $dara.Model {
    * 1
    */
   configId?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       configId: 'ConfigId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       configId: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

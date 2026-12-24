@@ -4,6 +4,10 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetAuthVersionStatisticRequest extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

@@ -14,15 +14,18 @@ export class DeleteInstallCodeRequest extends $dara.Model {
    * 1q****
    */
   captchaCode?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       captchaCode: 'CaptchaCode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       captchaCode: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

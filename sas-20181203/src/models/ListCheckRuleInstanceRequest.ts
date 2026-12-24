@@ -6,7 +6,7 @@ export class ListCheckRuleInstanceRequestInstanceList extends $dara.Model {
   /**
    * @remarks
    * The instance ID of the asset.
-   * > You can invoke the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+   * > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
    * 
    * @example
    * i-wz9fdluqx20mp2x7****
@@ -14,8 +14,8 @@ export class ListCheckRuleInstanceRequestInstanceList extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The region where the asset resides.
-   * > You can call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+   * The region where the asset is located.
+   * > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
    * 
    * @example
    * cn-hongkong
@@ -47,7 +47,7 @@ export class ListCheckRuleInstanceRequestInstanceList extends $dara.Model {
 export class ListCheckRuleInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page for a paged query.
+   * The page number of the current page for paging in a paged query.
    * 
    * @example
    * 1
@@ -55,25 +55,29 @@ export class ListCheckRuleInstanceRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The list of instances.
+   * The instance list.
    */
   instanceList?: ListCheckRuleInstanceRequestInstanceList[];
   /**
    * @remarks
-   * The maximum number of entries to return on each page for a paged query. Default value: **20**.
+   * The maximum number of entries to return on each page for paging in a paged query. Default value: **20**.
    * 
    * @example
    * 20
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The ID of the rule.
+   * The rule ID.
    * > You can call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
    * 
    * This parameter is required.

@@ -17,6 +17,10 @@ export class RemoveCheckInstanceResultWhiteListRequest extends $dara.Model {
    */
   instanceIds?: string[];
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
    * @example
    * 127608589417****
    */

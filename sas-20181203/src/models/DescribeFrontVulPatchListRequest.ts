@@ -6,9 +6,9 @@ export class DescribeFrontVulPatchListRequest extends $dara.Model {
   /**
    * @remarks
    * The information about the Windows system vulnerability to query. The value is a JSON string that contains the following fields:
-   * - **name**: the vulnerability name.
-   * - **uuid**: the UUID of the server that has the vulnerability.
-   * - **tag**: the vulnerability tag. Set this field to **system**, which indicates a system vulnerability.
+   * - **name**: the name of the vulnerability.
+   * - **uuid**: the UUID of the server where the vulnerability exists.
+   * - **tag**: the tag of the vulnerability. Set the value to **system**, which indicates a system vulnerability.
    * 
    * This parameter is required.
    * 
@@ -21,7 +21,7 @@ export class DescribeFrontVulPatchListRequest extends $dara.Model {
    * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -29,7 +29,7 @@ export class DescribeFrontVulPatchListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The method to handle the vulnerability. Set this parameter to **vul_fix**, which indicates fixing the vulnerability.
+   * The operation type for the vulnerability. Set the value to **vul_fix**, which indicates fixing the vulnerability.
    * 
    * This parameter is required.
    * 
@@ -39,7 +39,16 @@ export class DescribeFrontVulPatchListRequest extends $dara.Model {
   operateType?: string;
   /**
    * @remarks
-   * The type of vulnerability to query. Set this parameter to **sys**, which indicates a Windows vulnerability.
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The type of the vulnerability to query. Set the value to **sys**, which indicates a Windows system vulnerability.
    * 
    * This parameter is required.
    * 
@@ -52,6 +61,7 @@ export class DescribeFrontVulPatchListRequest extends $dara.Model {
       info: 'Info',
       lang: 'Lang',
       operateType: 'OperateType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -61,6 +71,7 @@ export class DescribeFrontVulPatchListRequest extends $dara.Model {
       info: 'string',
       lang: 'string',
       operateType: 'string',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

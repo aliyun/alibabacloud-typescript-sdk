@@ -16,6 +16,7 @@ export class DescribeCloudVendorTrialConfigRequest extends $dara.Model {
    * 23**
    */
   authId?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The cloud asset vendor. Valid values:
@@ -31,6 +32,7 @@ export class DescribeCloudVendorTrialConfigRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       authId: 'AuthId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       vendor: 'Vendor',
     };
   }
@@ -38,6 +40,7 @@ export class DescribeCloudVendorTrialConfigRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       authId: 'number',
+      resourceDirectoryAccountId: 'number',
       vendor: 'string',
     };
   }

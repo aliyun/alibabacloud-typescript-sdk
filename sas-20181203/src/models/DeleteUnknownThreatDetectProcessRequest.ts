@@ -8,15 +8,18 @@ export class DeleteUnknownThreatDetectProcessRequest extends $dara.Model {
    * The list of process IDs. This parameter is required. If it is not provided, the service returns InvalidId (HTTP 400) with the error message: Id must not be null idList must not be null!
    */
   processIdList?: string[];
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       processIdList: 'ProcessIdList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       processIdList: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

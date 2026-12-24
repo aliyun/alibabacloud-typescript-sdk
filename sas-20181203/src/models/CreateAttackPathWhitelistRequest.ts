@@ -25,9 +25,9 @@ export class CreateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
   assetType?: number;
   /**
    * @remarks
-   * The instance ID of the cloud service asset.
+   * Instance ID of the cloud service asset instance.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the instance ID of the cloud service asset.
+   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
    * 
    * @example
    * i-8vb0e8qdaj0yyxjo****
@@ -36,8 +36,8 @@ export class CreateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
   /**
    * @remarks
    * The node type. Valid values:
-   * - **start**: start node.
-   * - **end**: end node.
+   * - **start**: Start node.
+   * - **end**: End node.
    * 
    * @example
    * start
@@ -105,7 +105,7 @@ export class CreateAttackPathWhitelistRequest extends $dara.Model {
    * The path name.
    * 
    * > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name.
-   * > This parameter is required. If this parameter is not specified, the API returns a 400 InvalidParam error.
+   * > This parameter is required. If you do not specify this parameter, the API returns a 400 InvalidParam error.
    * 
    * @example
    * ecs_get_credential_by_create_login_profile
@@ -131,6 +131,10 @@ export class CreateAttackPathWhitelistRequest extends $dara.Model {
    */
   remark?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -149,8 +153,8 @@ export class CreateAttackPathWhitelistRequest extends $dara.Model {
    * @remarks
    * The whitelist type. Valid values:
    * 
-   * - **ALL_ASSET**: all assets.
-   * - **PART_ASSET**: partial assets.
+   * - **ALL_ASSET**: All assets.
+   * - **PART_ASSET**: Partial assets.
    * 
    * This parameter is required.
    * 

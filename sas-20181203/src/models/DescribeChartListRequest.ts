@@ -35,11 +35,13 @@ export class DescribeChartListRequest extends $dara.Model {
    * 720549
    */
   reportId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
       projectCode: 'ProjectCode',
       reportId: 'ReportId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -48,6 +50,7 @@ export class DescribeChartListRequest extends $dara.Model {
       lang: 'string',
       projectCode: 'string',
       reportId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -5,9 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCustomBlockInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The IP address that you want to specify in the rule.
+   * The IP address blocked to prevent brute-force attacks.
+   * > Invoke the [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) operation to obtain this parameter.
    * 
-   * >  You can call the [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) operation to obtain the IP address.
+   * This parameter is required. If it is not provided, the service returns an InvalidParam fault (HTTP 400), and the error message is: The parameter blockIp should not be empty.
    * 
    * @example
    * 47.92.33.1xx
@@ -15,10 +16,14 @@ export class DescribeCustomBlockInstancesRequest extends $dara.Model {
   blockIp?: string;
   /**
    * @remarks
-   * The traffic direction that you want to specify in the custom rule. Valid values:
+   * The traffic direction disabled in the custom rule.
+   * Valid values:
+   * - **in**: Inbound traffic. 
+   * - **out**: Outbound traffic.
    * 
-   * *   **in**: inbound
-   * *   **out**: outbound
+   * This parameter is required. If it is not provided, the service returns an InvalidParam fault (HTTP 400), and the error message is: The parameter bound should not be empty.
+   * 
+   * > Invoke the [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) operation to obtain this parameter.
    * 
    * @example
    * in
@@ -26,7 +31,7 @@ export class DescribeCustomBlockInstancesRequest extends $dara.Model {
   bound?: string;
   /**
    * @remarks
-   * The page number. Default value: **1**.
+   * The page number of the returned results. Default value: **1**.
    * 
    * @example
    * 8
@@ -34,20 +39,20 @@ export class DescribeCustomBlockInstancesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: **20**.
+   * The number of check item entries to display on each page during paging in a paged query. Default value: **20**, which indicates that 20 check item entries are displayed on each page.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * Specifies whether the rule is enabled for the server.
-   * 
-   * *   **2**: enabling failed
-   * *   **1**: enabled
-   * *   **0**: disabled
+   * The enabling status of the rule for the corresponding instance.
+   * - **2**: Failed to enable.
+   * - **1**: Enabled.
+   * - **0**: Disabled.
    * 
    * @example
    * 1
@@ -59,6 +64,7 @@ export class DescribeCustomBlockInstancesRequest extends $dara.Model {
       bound: 'Bound',
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       status: 'Status',
     };
@@ -70,6 +76,7 @@ export class DescribeCustomBlockInstancesRequest extends $dara.Model {
       bound: 'string',
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       status: 'number',
     };

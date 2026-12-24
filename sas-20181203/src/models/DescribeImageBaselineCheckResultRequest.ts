@@ -25,7 +25,7 @@ export class DescribeImageBaselineCheckResultRequest extends $dara.Model {
   criteriaType?: string;
   /**
    * @remarks
-   * The page number of the current page when paging in a paged query. Default value: 20, which indicates the first page.
+   * The page number of the current page during a paging query. Default value: 20, which indicates the first page.
    * 
    * @example
    * 1
@@ -33,7 +33,7 @@ export class DescribeImageBaselineCheckResultRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The UUID of the image.
+   * The image UUID.
    * 
    * This parameter is required.
    * 
@@ -53,7 +53,7 @@ export class DescribeImageBaselineCheckResultRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of logon configuration entries to return on each page when paging in a paged query. Default value: **20**, which indicates that 20 logon configuration entries are displayed on each page.
+   * The number of logon configuration entries to return on each page during a paging query. Default value: **20**, which indicates that 20 logon configuration entries are returned on each page.
    * 
    * @example
    * 20
@@ -61,13 +61,22 @@ export class DescribeImageBaselineCheckResultRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The risk level of the baselines to query. Separate multiple risk levels with commas (,). By default, all risk levels are queried. Valid values:
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
-   * - **high**: high risk
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The risk level of the baseline to query. Separate multiple levels with commas (,). By default, all levels are queried. Valid values:
    * 
-   * - **medium**: medium risk
+   * - **high**: high-risk
    * 
-   * - **low**: low risk
+   * - **medium**: medium-risk
+   * 
+   * - **low**: low-risk
    * 
    * @example
    * high,medium,low
@@ -86,6 +95,7 @@ export class DescribeImageBaselineCheckResultRequest extends $dara.Model {
       imageUuid: 'ImageUuid',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevel: 'RiskLevel',
       scanRange: 'ScanRange',
     };
@@ -99,6 +109,7 @@ export class DescribeImageBaselineCheckResultRequest extends $dara.Model {
       imageUuid: 'string',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       riskLevel: 'string',
       scanRange: { 'type': 'array', 'itemType': 'string' },
     };

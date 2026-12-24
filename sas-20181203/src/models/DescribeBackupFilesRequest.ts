@@ -31,6 +31,7 @@ export class DescribeBackupFilesRequest extends $dara.Model {
    * “”
    */
   path?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The hash value of the backup file version.
@@ -58,6 +59,7 @@ export class DescribeBackupFilesRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
       path: 'Path',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       snapshotHash: 'SnapshotHash',
       uuid: 'Uuid',
     };
@@ -68,6 +70,7 @@ export class DescribeBackupFilesRequest extends $dara.Model {
       currentPage: 'string',
       pageSize: 'string',
       path: 'string',
+      resourceDirectoryAccountId: 'number',
       snapshotHash: 'string',
       uuid: 'string',
     };

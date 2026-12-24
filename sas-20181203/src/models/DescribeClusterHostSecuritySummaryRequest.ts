@@ -40,6 +40,7 @@ export class DescribeClusterHostSecuritySummaryRequest extends $dara.Model {
    * c1fdb5fd8d42e425d88fd73eec7be****
    */
   containerFieldValue?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -65,6 +66,7 @@ export class DescribeClusterHostSecuritySummaryRequest extends $dara.Model {
       clusterId: 'ClusterId',
       containerFieldName: 'ContainerFieldName',
       containerFieldValue: 'ContainerFieldValue',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
       targetType: 'TargetType',
@@ -76,6 +78,7 @@ export class DescribeClusterHostSecuritySummaryRequest extends $dara.Model {
       clusterId: 'string',
       containerFieldName: 'string',
       containerFieldValue: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
       targetType: 'string',

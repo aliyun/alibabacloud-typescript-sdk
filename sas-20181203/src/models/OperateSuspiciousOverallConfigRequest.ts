@@ -18,7 +18,7 @@ export class OperateSuspiciousOverallConfigRequest extends $dara.Model {
   config?: string;
   /**
    * @remarks
-   * Specifies the language type for requests and response messages. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -32,13 +32,17 @@ export class OperateSuspiciousOverallConfigRequest extends $dara.Model {
    * Specifies whether to configure assets. Default value: **false**. Valid values:
    * - **true**: Yes
    * - **false**: No
-   * > This value is valid only when **config** is set to **on**.
+   * > This value takes effect only when **Config** is set to **on**.
    * 
    * @example
    * true
    */
   noTargetAsOn?: boolean;
   /**
+   * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 1766185894104675
    */

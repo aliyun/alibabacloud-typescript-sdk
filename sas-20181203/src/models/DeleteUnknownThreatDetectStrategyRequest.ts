@@ -11,15 +11,18 @@ export class DeleteUnknownThreatDetectStrategyRequest extends $dara.Model {
    * 123
    */
   idList?: number[];
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       idList: 'IdList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       idList: { 'type': 'array', 'itemType': 'number' },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

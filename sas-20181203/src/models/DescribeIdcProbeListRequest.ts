@@ -28,6 +28,7 @@ export class DescribeIdcProbeListRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The status of the probe. Valid values:
@@ -44,6 +45,7 @@ export class DescribeIdcProbeListRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       idcName: 'IdcName',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
     };
   }
@@ -53,6 +55,7 @@ export class DescribeIdcProbeListRequest extends $dara.Model {
       currentPage: 'number',
       idcName: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       status: 'number',
     };
   }

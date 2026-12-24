@@ -17,6 +17,7 @@ export class DeleteVulAutoRepairConfigRequest extends $dara.Model {
    * > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve the configuration IDs.
    */
   configIdList?: number[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The vulnerability type. Valid values: 
@@ -31,6 +32,7 @@ export class DeleteVulAutoRepairConfigRequest extends $dara.Model {
     return {
       aliasName: 'AliasName',
       configIdList: 'ConfigIdList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -39,6 +41,7 @@ export class DeleteVulAutoRepairConfigRequest extends $dara.Model {
     return {
       aliasName: 'string',
       configIdList: { 'type': 'array', 'itemType': 'number' },
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

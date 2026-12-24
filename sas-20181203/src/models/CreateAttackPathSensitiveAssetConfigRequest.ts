@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList extends $dara.Model {
   /**
    * @remarks
-   * The subtype of the cloud service asset.
+   * The subtype of the cloud asset.
    * 
-   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud asset.
    * 
    * This parameter is required.
    * 
@@ -17,9 +17,9 @@ export class CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
   assetSubType?: number;
   /**
    * @remarks
-   * The type of the cloud service asset.
+   * The type of the cloud asset.
    * 
-   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud asset.
    * 
    * This parameter is required.
    * 
@@ -29,9 +29,9 @@ export class CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
   assetType?: number;
   /**
    * @remarks
-   * The instance ID of the cloud service asset.
+   * Instance ID of the cloud asset instance.
    * 
-   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the instance ID of the cloud service asset.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query instance ID of the cloud asset instance.
    * 
    * This parameter is required.
    * 
@@ -41,9 +41,9 @@ export class CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
   instanceId?: string;
   /**
    * @remarks
-   * The region ID of the cloud service asset instance.
+   * The region ID of the cloud asset instance.
    * 
-   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud service asset instance.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud asset instance.
    * 
    * This parameter is required.
    * 
@@ -53,9 +53,9 @@ export class CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
   regionId?: string;
   /**
    * @remarks
-   * The vendor of the cloud service asset.
+   * The vendor of the cloud asset.
    * 
-   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud service asset.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud asset.
    * 
    * This parameter is required.
    * 
@@ -95,7 +95,7 @@ export class CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
 export class CreateAttackPathSensitiveAssetConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of cloud service assets.
+   * The list of cloud assets.
    * 
    * This parameter is required.
    */
@@ -112,6 +112,10 @@ export class CreateAttackPathSensitiveAssetConfigRequest extends $dara.Model {
    */
   configType?: string;
   /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

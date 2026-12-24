@@ -25,6 +25,7 @@ export class DescribeContainerCriteriaRequest extends $dara.Model {
    * true
    */
   includeMulticloud?: boolean;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The value of the search field. Fuzzy search is supported for application names, node names, namespaces, cluster names, public IP addresses, pod IP addresses, regions, pods, instance IDs, cluster IDs, and container IDs.
@@ -37,6 +38,7 @@ export class DescribeContainerCriteriaRequest extends $dara.Model {
     return {
       groupField: 'GroupField',
       includeMulticloud: 'IncludeMulticloud',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       value: 'Value',
     };
   }
@@ -45,6 +47,7 @@ export class DescribeContainerCriteriaRequest extends $dara.Model {
     return {
       groupField: 'string',
       includeMulticloud: 'boolean',
+      resourceDirectoryAccountId: 'number',
       value: 'string',
     };
   }

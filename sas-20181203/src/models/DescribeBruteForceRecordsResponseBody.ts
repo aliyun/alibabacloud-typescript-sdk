@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Model {
   /**
    * @remarks
-   * The status of the host network extension. Valid values:
-   * 
-   * *   **true**: online
-   * *   **false**: offline
+   * The online status of the host network plug-in. Valid values:
+   * - **true**: Online.
+   * - **false**: Offline.
    * 
    * @example
    * false
@@ -16,7 +15,7 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   aliNetOnline?: boolean;
   /**
    * @remarks
-   * The timestamp when the block action on the IP address becomes invalid.
+   * The UNIX timestamp when the IP blocking in defense against brute-force attacks expires.
    * 
    * @example
    * 1671506882063
@@ -24,7 +23,7 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   blockExpireDate?: number;
   /**
    * @remarks
-   * The IP address that is blocked.
+   * The IP address blocked in defense against brute-force attacks.
    * 
    * @example
    * 10.12.XX.XX
@@ -33,9 +32,8 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   /**
    * @remarks
    * The blocking type. Valid values:
-   * 
-   * *   **group**: security group
-   * *   **alinet**: host network extension
+   * - **group**: Security group blocking.
+   * - **alinet**: Host network plug-in blocking.
    * 
    * @example
    * alinet
@@ -43,7 +41,7 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   blockType?: string;
   /**
    * @remarks
-   * The error code returned when the defense rule fails to block the IP address.
+   * The error code returned when IP blocking fails.
    * 
    * @example
    * InstanceSecurityGroupLimitExceeded
@@ -51,7 +49,7 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   errorCode?: string;
   /**
    * @remarks
-   * The ID of the primary key that is recorded in the defense rule.
+   * The primary key ID of the blocking rule record for defense against brute-force attacks.
    * 
    * @example
    * 112XX
@@ -59,7 +57,7 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   id?: number;
   /**
    * @remarks
-   * The instance name of the server.
+   * The name of the server instance.
    * 
    * @example
    * record-test-***
@@ -75,7 +73,7 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   internetIp?: string;
   /**
    * @remarks
-   * The private IP address.
+   * The internal IP address.
    * 
    * @example
    * 192.168.XX.XX
@@ -83,7 +81,7 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   intranetIp?: string;
   /**
    * @remarks
-   * The port that is attacked.
+   * The port protected in defense against brute-force attacks.
    * 
    * @example
    * 22/22
@@ -91,7 +89,7 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   port?: string;
   /**
    * @remarks
-   * The name of the defense rule.
+   * The name of the rule.
    * 
    * @example
    * AntiRuleName
@@ -99,10 +97,9 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   ruleName?: string;
   /**
    * @remarks
-   * The type of the defense rule. Valid values:
-   * 
-   * *   **userRule**: custom rule
-   * *   **blinkRule**: system rule
+   * The source of the rule delivery. Valid values:
+   * - **userRule**: User-defined rule.
+   * - **blinkRule**: System rule.
    * 
    * @example
    * userRule
@@ -110,11 +107,10 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   source?: string;
   /**
    * @remarks
-   * The status of the defense rule. Valid values:
-   * 
-   * *   **0**: invalid
-   * *   **1**: enabled
-   * *   **2**: failed
+   * The status of the defense rule against brute-force attacks. Valid values:
+   * - **0**: Invalid.
+   * - **1**: Enabled.
+   * - **2**: Failed.
    * 
    * @example
    * 2
@@ -122,7 +118,7 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
   status?: number;
   /**
    * @remarks
-   * The UUID of the server on which the defense rule takes effect.
+   * The UUID of the server to which the record applies.
    * 
    * @example
    * 6d5b361f-958d-48a8-a9d2-d6e82c1****
@@ -178,7 +174,7 @@ export class DescribeBruteForceRecordsResponseBodyMachineList extends $dara.Mode
 export class DescribeBruteForceRecordsResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries on the current page.
    * 
    * @example
    * 10
@@ -186,7 +182,7 @@ export class DescribeBruteForceRecordsResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -194,7 +190,7 @@ export class DescribeBruteForceRecordsResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page. Default value: **20**.
+   * The maximum number of entries returned per page in a paging query. Default value: **20**.
    * 
    * @example
    * 20
@@ -202,7 +198,7 @@ export class DescribeBruteForceRecordsResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 263
@@ -238,7 +234,7 @@ export class DescribeBruteForceRecordsResponseBodyPageInfo extends $dara.Model {
 export class DescribeBruteForceRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The IP addresses.
+   * The list of records for defense against brute-force attacks.
    */
   machineList?: DescribeBruteForceRecordsResponseBodyMachineList[];
   /**
@@ -248,7 +244,7 @@ export class DescribeBruteForceRecordsResponseBody extends $dara.Model {
   pageInfo?: DescribeBruteForceRecordsResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The request ID. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 7E0618A9-D5EF-4220-9471-C42B5E92719F

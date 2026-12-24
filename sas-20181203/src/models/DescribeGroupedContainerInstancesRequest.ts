@@ -73,6 +73,7 @@ export class DescribeGroupedContainerInstancesRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       criteria: 'Criteria',
@@ -82,6 +83,7 @@ export class DescribeGroupedContainerInstancesRequest extends $dara.Model {
       includeMulticloud: 'IncludeMulticloud',
       logicalExp: 'LogicalExp',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -94,6 +96,7 @@ export class DescribeGroupedContainerInstancesRequest extends $dara.Model {
       includeMulticloud: 'boolean',
       logicalExp: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

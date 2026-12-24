@@ -38,6 +38,7 @@ export class DescribeDomainListRequest extends $dara.Model {
    * 10
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address.
@@ -52,6 +53,7 @@ export class DescribeDomainListRequest extends $dara.Model {
       domainType: 'DomainType',
       fuzzyDomain: 'FuzzyDomain',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -62,6 +64,7 @@ export class DescribeDomainListRequest extends $dara.Model {
       domainType: 'string',
       fuzzyDomain: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

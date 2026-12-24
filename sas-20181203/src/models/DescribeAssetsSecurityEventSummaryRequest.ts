@@ -48,6 +48,7 @@ export class DescribeAssetsSecurityEventSummaryRequest extends $dara.Model {
    * arms-prom-operator
    */
   containerFieldValue?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -62,6 +63,7 @@ export class DescribeAssetsSecurityEventSummaryRequest extends $dara.Model {
       clusterId: 'ClusterId',
       containerFieldName: 'ContainerFieldName',
       containerFieldValue: 'ContainerFieldValue',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
     };
@@ -72,6 +74,7 @@ export class DescribeAssetsSecurityEventSummaryRequest extends $dara.Model {
       clusterId: 'string',
       containerFieldName: 'string',
       containerFieldValue: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
     };

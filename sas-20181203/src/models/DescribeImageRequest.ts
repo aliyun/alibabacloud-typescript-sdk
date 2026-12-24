@@ -47,12 +47,14 @@ export class DescribeImageRequest extends $dara.Model {
    * 1.8.0.15
    */
   imageTag?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       imageInstanceId: 'ImageInstanceId',
       imageRegionId: 'ImageRegionId',
       imageRepoId: 'ImageRepoId',
       imageTag: 'ImageTag',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -62,6 +64,7 @@ export class DescribeImageRequest extends $dara.Model {
       imageRegionId: 'string',
       imageRepoId: 'string',
       imageTag: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

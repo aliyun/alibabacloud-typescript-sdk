@@ -7,13 +7,14 @@ export class DescribeAssetsScaProcessNumRequest extends $dara.Model {
    * @remarks
    * The type of the application process. Default value: java. Valid values:
    * 
-   * *   **java**
-   * *   **php**
+   * - **java**: Java process.
+   * - **php**: PHP process.
    * 
    * @example
    * java
    */
   bizType?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The UUIDs of the servers.
@@ -24,6 +25,7 @@ export class DescribeAssetsScaProcessNumRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       bizType: 'BizType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuidList: 'UuidList',
     };
   }
@@ -31,6 +33,7 @@ export class DescribeAssetsScaProcessNumRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       bizType: 'string',
+      resourceDirectoryAccountId: 'number',
       uuidList: { 'type': 'array', 'itemType': 'string' },
     };
   }

@@ -21,6 +21,7 @@ export class DescribeDomainSecureVulListRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address.
@@ -42,6 +43,7 @@ export class DescribeDomainSecureVulListRequest extends $dara.Model {
     return {
       from: 'From',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       type: 'Type',
     };
@@ -51,6 +53,7 @@ export class DescribeDomainSecureVulListRequest extends $dara.Model {
     return {
       from: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       type: 'string',
     };

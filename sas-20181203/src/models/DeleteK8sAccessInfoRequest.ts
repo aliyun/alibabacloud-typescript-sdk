@@ -51,6 +51,7 @@ export class DeleteK8sAccessInfoRequest extends $dara.Model {
    * 200
    */
   id?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       aliyunYundunGatewayApiName: 'AliyunYundunGatewayApiName',
@@ -58,6 +59,7 @@ export class DeleteK8sAccessInfoRequest extends $dara.Model {
       aliyunYundunGatewayProjectName: 'AliyunYundunGatewayProjectName',
       clusterId: 'ClusterId',
       id: 'Id',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -68,6 +70,7 @@ export class DeleteK8sAccessInfoRequest extends $dara.Model {
       aliyunYundunGatewayProjectName: 'string',
       clusterId: 'string',
       id: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

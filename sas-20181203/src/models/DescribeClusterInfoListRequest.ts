@@ -3,6 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeClusterInfoListRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The operation value. The value specifies the ID of the cluster.
@@ -38,6 +39,7 @@ export class DescribeClusterInfoListRequest extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       target: 'Target',
       targetType: 'TargetType',
       type: 'Type',
@@ -46,6 +48,7 @@ export class DescribeClusterInfoListRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       target: 'string',
       targetType: 'string',
       type: 'string',

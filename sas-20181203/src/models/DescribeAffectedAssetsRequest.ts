@@ -31,11 +31,13 @@ export class DescribeAffectedAssetsRequest extends $dara.Model {
    * 10
    */
   pageSize?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       current: 'Current',
       levels: 'Levels',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -44,6 +46,7 @@ export class DescribeAffectedAssetsRequest extends $dara.Model {
       current: 'string',
       levels: 'string',
       pageSize: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

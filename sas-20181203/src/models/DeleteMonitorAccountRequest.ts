@@ -15,15 +15,18 @@ export class DeleteMonitorAccountRequest extends $dara.Model {
    * 1840517068******
    */
   accountId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       accountId: 'AccountId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       accountId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

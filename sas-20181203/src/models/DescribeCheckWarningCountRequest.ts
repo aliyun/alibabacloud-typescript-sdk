@@ -15,6 +15,15 @@ export class DescribeCheckWarningCountRequest extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder. This is an Alibaba Cloud account.
+   * >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The ID of the risk item.
    * 
    * > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to obtain the ID of the risk item.
@@ -38,6 +47,7 @@ export class DescribeCheckWarningCountRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       checkId: 'CheckId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskId: 'RiskId',
       status: 'Status',
     };
@@ -46,6 +56,7 @@ export class DescribeCheckWarningCountRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       checkId: 'number',
+      resourceDirectoryAccountId: 'number',
       riskId: 'number',
       status: 'number',
     };

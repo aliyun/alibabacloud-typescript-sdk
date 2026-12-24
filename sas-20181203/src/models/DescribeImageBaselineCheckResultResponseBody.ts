@@ -38,9 +38,9 @@ export class DescribeImageBaselineCheckResultResponseBodyBaselineResult extends 
   /**
    * @remarks
    * The risk level of the baseline. Valid values:
-   * - **high**: high risk
-   * - **medium**: medium risk
-   * - **low**: low risk
+   * - **high**: high-risk
+   * - **medium**: medium-risk
+   * - **low**: low-risk
    * 
    * @example
    * high
@@ -140,7 +140,7 @@ export class DescribeImageBaselineCheckResultResponseBodyBaselineResult extends 
 export class DescribeImageBaselineCheckResultResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page when paging in a paged query.
+   * The number of entries returned on the current page for a paging query.
    * 
    * @example
    * 10
@@ -148,7 +148,7 @@ export class DescribeImageBaselineCheckResultResponseBodyPageInfo extends $dara.
   count?: number;
   /**
    * @remarks
-   * The page number of the current page when paging in a paged query.
+   * The page number of the current page for a paging query.
    * 
    * @example
    * 1
@@ -156,7 +156,7 @@ export class DescribeImageBaselineCheckResultResponseBodyPageInfo extends $dara.
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned per page when paging in a paged query.
+   * The maximum number of entries to return on each page for a paging query.
    * 
    * @example
    * 20
@@ -200,12 +200,12 @@ export class DescribeImageBaselineCheckResultResponseBodyPageInfo extends $dara.
 export class DescribeImageBaselineCheckResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the image baseline check results.
+   * The details of the image baseline check list.
    */
   baselineResult?: DescribeImageBaselineCheckResultResponseBodyBaselineResult[];
   /**
    * @remarks
-   * The paging information for a paged query.
+   * The page information for a paging query.
    */
   pageInfo?: DescribeImageBaselineCheckResultResponseBodyPageInfo;
   /**

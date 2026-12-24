@@ -46,6 +46,7 @@ export class DescribeHybridProxyLinkedClientListRequest extends $dara.Model {
    * test
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The unique key of the Security Center client. You can query the asset to obtain the UUID of the Security Center client installed on the server.
@@ -61,6 +62,7 @@ export class DescribeHybridProxyLinkedClientListRequest extends $dara.Model {
       pageSize: 'PageSize',
       proxyUuid: 'ProxyUuid',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuid: 'Uuid',
     };
   }
@@ -72,6 +74,7 @@ export class DescribeHybridProxyLinkedClientListRequest extends $dara.Model {
       pageSize: 'number',
       proxyUuid: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       uuid: 'string',
     };
   }

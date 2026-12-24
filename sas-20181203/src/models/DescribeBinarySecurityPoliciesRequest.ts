@@ -27,6 +27,7 @@ export class DescribeBinarySecurityPoliciesRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -52,6 +53,7 @@ export class DescribeBinarySecurityPoliciesRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       name: 'Name',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
       status: 'Status',
@@ -63,6 +65,7 @@ export class DescribeBinarySecurityPoliciesRequest extends $dara.Model {
       currentPage: 'number',
       name: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
       status: 'string',

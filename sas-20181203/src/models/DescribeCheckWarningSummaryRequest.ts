@@ -68,6 +68,7 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
    * 10
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The name of the baseline check risk item.
@@ -151,6 +152,7 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
       groupId: 'GroupId',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskName: 'RiskName',
       riskStatus: 'RiskStatus',
       sourceIp: 'SourceIp',
@@ -171,6 +173,7 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
       groupId: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       riskName: 'string',
       riskStatus: 'number',
       sourceIp: 'string',

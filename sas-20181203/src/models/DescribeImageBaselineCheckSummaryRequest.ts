@@ -58,6 +58,7 @@ export class DescribeImageBaselineCheckSummaryRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The risk level of the baselines to query. Separate multiple levels with commas (,). Valid values:
@@ -85,6 +86,7 @@ export class DescribeImageBaselineCheckSummaryRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevel: 'RiskLevel',
       scanRange: 'ScanRange',
     };
@@ -98,6 +100,7 @@ export class DescribeImageBaselineCheckSummaryRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       riskLevel: 'string',
       scanRange: { 'type': 'array', 'itemType': 'string' },
     };

@@ -22,6 +22,7 @@ export class DescribeDataSourceRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The IP address of the access source.
@@ -34,6 +35,7 @@ export class DescribeDataSourceRequest extends $dara.Model {
     return {
       configType: 'ConfigType',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -42,6 +44,7 @@ export class DescribeDataSourceRequest extends $dara.Model {
     return {
       configType: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

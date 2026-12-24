@@ -45,7 +45,7 @@ export class VerifyCheckCustomConfigRequestCustomCheckConfigCloudAssetInstance e
 export class VerifyCheckCustomConfigRequestCustomCheckConfig extends $dara.Model {
   /**
    * @remarks
-   * The definition rule for the custom check item.
+   * The definition rule of the custom check item.
    * 
    * @example
    * {"AssociatedData":{"ToDataList":[{"DataName":"ACS_ECS_Instance","PropertyPath":"InstanceId","FromPropertyPath":"InstanceId"}]},"MatchProperty":{"Operator":"AND","MatchProperties":[{"DataName":"ACS_ECS_Disk","PropertyPath":"DiskId","MatchOperator":"EQ","MatchPropertyValue":"testId"}]}}
@@ -68,28 +68,28 @@ export class VerifyCheckCustomConfigRequestCustomCheckConfig extends $dara.Model
    * @remarks
    * The asset type of the cloud service. Valid values:
    * 
-   * - **ECS**: cloud server.
-   * - **SLB**: load balancing.
-   * - **RDS**: RDS database.
-   * - **MONGODB**: MongoDB database.
-   * - **KVSTORE**: Redis database.
-   * - **ACR**: Container Registry (ACR).
-   * - **CSK**: Container Service for Kubernetes (CSK).
-   * - **VPC**: Virtual Private Cloud (VPC).
-   * - **ACTIONTRAIL**: ActionTrail.
-   * - **CDN**: Content Delivery Network (CDN).
-   * - **CAS**: SSL Certificates Service.
-   * - **RDC**: Apsara Devops.
-   * - **RAM**: Resource Access Management (RAM).
-   * - **DDOS**: distributed denial of service.
-   * - **WAF**: Web Application Firewall (WAF).
-   * - **OSS**: Object Storage Service (OSS).
-   * - **POLARDB**: PolarDB.
-   * - **POSTGRESQL**: PostgreSQL.
-   * - **MSE**: Microservices Engine (MSE).
-   * - **NAS**: File Storage NAS.
-   * - **SDDP**: Sensitive Data Discovery and Protection (SDDP).
-   * - **EIP**: Elastic IP Address (EIP).
+   * - **ECS**: Elastic Compute Service (ECS)
+   * - **SLB**: Server Load Balancer (SLB)
+   * - **RDS**: ApsaraDB RDS
+   * - **MONGODB**: MongoDB database
+   * - **KVSTORE**: Redis database
+   * - **ACR**: Container Registry (ACR)
+   * - **CSK**: Container Service for Kubernetes (CSK)
+   * - **VPC**: Virtual Private Cloud (VPC)
+   * - **ACTIONTRAIL**: ActionTrail
+   * - **CDN**: Content Delivery Network (CDN)
+   * - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
+   * - **RDC**: Apsara DevOps
+   * - **RAM**: Resource Access Management (RAM)
+   * - **DDOS**: Anti-DDoS
+   * - **WAF**: Web Application Firewall (WAF)
+   * - **OSS**: Object Storage Service (OSS)
+   * - **POLARDB**: PolarDB
+   * - **POSTGRESQL**: ApsaraDB RDS for PostgreSQL
+   * - **MSE**: Microservices Engine (MSE)
+   * - **NAS**: File Storage NAS (NAS)
+   * - **SDDP**: Sensitive Data Discovery and Protection (SDDP)
+   * - **EIP**: Elastic IP Address (EIP)
    * 
    * @example
    * ECS
@@ -98,11 +98,11 @@ export class VerifyCheckCustomConfigRequestCustomCheckConfig extends $dara.Model
   /**
    * @remarks
    * The cloud asset vendor. Valid values:
-   * - **ALIYUN**: Alibaba Cloud.
-   * - **Tencent**: Tencent Cloud.
-   * - **HUAWEICLOUD**: Huawei Cloud.
-   * - **Azure**: Microsoft Azure.
-   * - **AWS**: Amazon Web Services (AWS).
+   * - **ALIYUN**: Alibaba Cloud
+   * - **Tencent**: Tencent Cloud
+   * - **HUAWEICLOUD**: Huawei Cloud
+   * - **Azure**: Microsoft Azure
+   * - **AWS**: Amazon Web Services (AWS)
    * 
    * @example
    * ALIYUN
@@ -143,7 +143,7 @@ export class VerifyCheckCustomConfigRequestCustomCheckConfig extends $dara.Model
 export class VerifyCheckCustomConfigRequestCustomConfigs extends $dara.Model {
   /**
    * @remarks
-   * The name of the custom configuration item for the check item. The name is unique within the same check item.
+   * The name of the custom configuration item for the check item. The name must be unique within the same check item.
    * 
    * @example
    * IPList
@@ -151,7 +151,7 @@ export class VerifyCheckCustomConfigRequestCustomConfigs extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
    * 
    * @example
    * DELETE
@@ -201,7 +201,7 @@ export class VerifyCheckCustomConfigRequestRepairConfigs extends $dara.Model {
   flowId?: string;
   /**
    * @remarks
-   * The name of the repair parameter for the check item. The name is unique within the same check item.
+   * The name of the repair parameter for the check item. The name must be unique within the same check item.
    * 
    * @example
    * IPLists
@@ -209,7 +209,7 @@ export class VerifyCheckCustomConfigRequestRepairConfigs extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
    * 
    * @example
    * DELETE
@@ -275,6 +275,10 @@ export class VerifyCheckCustomConfigRequest extends $dara.Model {
    */
   repairConfigs?: VerifyCheckCustomConfigRequestRepairConfigs[];
   /**
+   * @remarks
+   * The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -282,8 +286,8 @@ export class VerifyCheckCustomConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The parameter validation type for Threat Detection Service. Valid values:
-   * - **REPAIR_CONFIG**: repair and custom parameter validation (default).
-   * - **CHECK_ITEM_CONFIG**: custom check item validation.
+   * - **REPAIR_CONFIG**: repair and custom parameter validation (default)
+   * - **CHECK_ITEM_CONFIG**: custom check item validation
    * 
    * @example
    * REPAIR_CONFIG

@@ -15,7 +15,7 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The page number of the current page returned for a paging query.
+   * The page number of the current page returned during paging for a paged query.
    * 
    * @example
    * 1
@@ -31,7 +31,7 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
   instanceIdKey?: string;
   /**
    * @remarks
-   * The instance IDs of the cloud services to query.
+   * The instance ID set of the cloud services to query.
    */
   instanceIds?: string[];
   /**
@@ -45,8 +45,8 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -54,7 +54,7 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page for a paging query. Maximum value: 100.
+   * The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.
    * 
    * @example
    * 20
@@ -69,13 +69,16 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
    */
   regionIdKey?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the folder of the resource directory. A member account is an Alibaba Cloud account. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The sort types for the check items.
+   * The sort types of the check items.
    */
   sortTypes?: string[];
   /**

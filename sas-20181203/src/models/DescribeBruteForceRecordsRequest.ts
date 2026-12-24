@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBruteForceRecordsRequest extends $dara.Model {
   /**
    * @remarks
-   * The IP address that is blocked.
+   * The IP address blocked in defense against brute-force attacks.
    * 
    * @example
    * 175.106.XX.XX
@@ -13,7 +13,7 @@ export class DescribeBruteForceRecordsRequest extends $dara.Model {
   blockIp?: string;
   /**
    * @remarks
-   * The number of the page to return.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -21,15 +21,15 @@ export class DescribeBruteForceRecordsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The ID of the server.
+   * The instance ID of the server to query.
    * 
    * @example
-   * i-bp1g6wxdwps7s9dz****
+   * i-bp1fu4aqltf1huhc****
    */
   instanceId?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page. We recommend that you do not leave this parameter empty.
+   * The maximum number of entries to return per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned. Specify a value for this parameter.
    * 
    * @example
    * 20
@@ -40,17 +40,17 @@ export class DescribeBruteForceRecordsRequest extends $dara.Model {
    * The name or IP address of the server to query.
    * 
    * @example
-   * 1.2.XX.XX
+   * 222.185.XX.XX
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The status of the defense rule. Valid values:
-   * 
-   * *   **0**: invalid
-   * *   **1**: enabled
-   * *   **2**: failed
+   * The status of the defense rule against brute-force attacks. Valid values:
+   * - **0**: Invalid.
+   * - **1**: Enabled.
+   * - **2**: Failed.
    * 
    * @example
    * 1
@@ -63,6 +63,7 @@ export class DescribeBruteForceRecordsRequest extends $dara.Model {
       instanceId: 'InstanceId',
       pageSize: 'PageSize',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       status: 'Status',
     };
@@ -75,6 +76,7 @@ export class DescribeBruteForceRecordsRequest extends $dara.Model {
       instanceId: 'string',
       pageSize: 'number',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       status: 'number',
     };

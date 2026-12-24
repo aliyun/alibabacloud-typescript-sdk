@@ -11,6 +11,7 @@ export class DescribeClusterVulStatisticsRequest extends $dara.Model {
    * c471f0f61b9c04f8380556e922cf1****
    */
   clusterId?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The type of vulnerability that you want to query. Valid values:
@@ -26,6 +27,7 @@ export class DescribeClusterVulStatisticsRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       types: 'Types',
     };
   }
@@ -33,6 +35,7 @@ export class DescribeClusterVulStatisticsRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clusterId: 'string',
+      resourceDirectoryAccountId: 'number',
       types: 'string',
     };
   }

@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOrUpdateAutoTagRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to check the rule on the backend. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * Specifies whether to perform a backend check. Valid values:
+   * - **true**: yes
+   * - **false**: no
    * 
    * @example
    * false
@@ -23,6 +22,9 @@ export class CreateOrUpdateAutoTagRuleRequest extends $dara.Model {
    */
   expression?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in a resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -37,9 +39,7 @@ export class CreateOrUpdateAutoTagRuleRequest extends $dara.Model {
   ruleDesc?: string;
   /**
    * @remarks
-   * The ID of the rule.
-   * 
-   * >  You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to query the ID.
+   * The rule ID. You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain the value.
    * 
    * @example
    * 300566
@@ -47,7 +47,7 @@ export class CreateOrUpdateAutoTagRuleRequest extends $dara.Model {
   ruleId?: number;
   /**
    * @remarks
-   * The name of the rule.
+   * The rule name.
    * 
    * This parameter is required.
    * 
@@ -57,10 +57,10 @@ export class CreateOrUpdateAutoTagRuleRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The tag specified by the operation type of the rule.
+   * The tagging content.
    * 
-   * *   If TagType is set to group, set this parameter to {"groupId":XXX}. XXX specifies the ID of the group. You can call the [DescribeGroupStruct](~~DescribeGroupStruct~~) operation to query the ID.
-   * *   If TagType is set to tag, set this parameter to {"tagId":XXX}. XXX specifies the ID of the tag. You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the ID.
+   * * If TagType is set to group, set this parameter to {"groupId":XXX}, where XXX is the group ID. You can call the [DescribeGroupStruct](~~DescribeGroupStruct~~) operation to obtain the value.
+   * * If TagType is set to tag, set this parameter to {"tagId":XXX}, where XXX is the tag ID. You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to obtain the value.
    * 
    * @example
    * {"tagId":7804789}
@@ -68,10 +68,9 @@ export class CreateOrUpdateAutoTagRuleRequest extends $dara.Model {
   tagContext?: string;
   /**
    * @remarks
-   * The operation type of the rule. Valid values:
-   * 
-   * *   **group**
-   * *   **tag**
+   * The tagging type. Valid values:
+   * - **group**: group
+   * - **tag**: tag
    * 
    * This parameter is required.
    * 

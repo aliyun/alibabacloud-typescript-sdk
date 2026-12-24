@@ -5,23 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteLoginBaseConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The content of the logon security settings to delete. The content varies based on the type of the logon security settings. Valid values:
-   * 
-   * *   **login_common_ip**: approved logon IP addresses
-   * 
-   * Example: {"ip":"10.23.23.23"}.
-   * 
-   * *   **login_common_time**: approved logon time ranges
-   * 
-   * Example: {"startTime":"06:00:00","endTime":"16:00:00"}.
-   * 
-   * *   **login_common_account**: approved logon accounts
-   * 
-   * Example: {"account":"test_account_001"}.
-   * 
-   * *   **login_common_location**: approved logon locations
-   * 
-   * Example: {"location":"Shanghai"}.
+   * Specifies the detailed content of the configuration to delete. Different configuration types correspond to different configuration information. Valid values:
+   * - **login_common_ip**: common logon IP address.  
+   * Example: {"ip":"10.23.23.23"}
+   * - **login_common_time**: common logon time.  
+   * Example: {"startTime":"06:00:00","endTime":"16:00:00"}
+   * - **login_common_account**: common logon account.  
+   * Example: {"account":"test_account_001"}
+   * - **login_common_location**: common logon location.  
+   * Example: {"location":"Shanghai"}
    * 
    * This parameter is required.
    * 
@@ -29,11 +21,11 @@ export class DeleteLoginBaseConfigRequest extends $dara.Model {
    * {"startTime":"06:00:00","endTime":"16:00:00"}
    */
   config?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The UUID of the server whose logon security settings you want to delete.
-   * 
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+   * Specifies the UUID of the server for which you want to delete the configuration.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
    * 
    * @example
    * 4fe8e1cd-3c37-4851-b9de-124da32c****
@@ -41,12 +33,11 @@ export class DeleteLoginBaseConfigRequest extends $dara.Model {
   target?: string;
   /**
    * @remarks
-   * The type of the logon security settings to delete. Valid values:
-   * 
-   * *   **login_common_ip**: approved logon IP addresses
-   * *   **login_common_time**: approved logon time ranges
-   * *   **login_common_account**: approved logon accounts
-   * *   **login_common_location**: approved logon locations
+   * Specifies the type of the common logon configuration to delete. Valid values:
+   * - **login_common_ip**: common logon IP address
+   * - **login_common_time**: common logon time
+   * - **login_common_account**: common logon account
+   * - **login_common_location**: common logon location
    * 
    * This parameter is required.
    * 
@@ -57,6 +48,7 @@ export class DeleteLoginBaseConfigRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       config: 'Config',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       target: 'Target',
       type: 'Type',
     };
@@ -65,6 +57,7 @@ export class DeleteLoginBaseConfigRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       config: 'string',
+      resourceDirectoryAccountId: 'number',
       target: 'string',
       type: 'string',
     };

@@ -13,15 +13,18 @@ export class DescribeHybridProxyPolicyRequest extends $dara.Model {
    * test-idc
    */
   clusterName?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterName: 'ClusterName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       clusterName: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

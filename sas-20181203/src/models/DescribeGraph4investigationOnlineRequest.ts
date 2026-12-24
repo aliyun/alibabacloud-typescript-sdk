@@ -44,6 +44,7 @@ export class DescribeGraph4InvestigationOnlineRequest extends $dara.Model {
    * hundun_dc_online
    */
   namespace?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The vertex ID. You do not need to specify this parameter.
@@ -58,6 +59,7 @@ export class DescribeGraph4InvestigationOnlineRequest extends $dara.Model {
       anomalyUuid: 'AnomalyUuid',
       lang: 'Lang',
       namespace: 'Namespace',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       vertexId: 'VertexId',
     };
   }
@@ -68,6 +70,7 @@ export class DescribeGraph4InvestigationOnlineRequest extends $dara.Model {
       anomalyUuid: 'string',
       lang: 'string',
       namespace: 'string',
+      resourceDirectoryAccountId: 'number',
       vertexId: 'string',
     };
   }

@@ -13,7 +13,7 @@ export class SubmitOperationTaskRequestOperationTaskInstances extends $dara.Mode
   instanceId?: string;
   /**
    * @remarks
-   * The region ID of the server.
+   * The ID of the region where the server resides.
    * 
    * @example
    * cn-hangzhou
@@ -21,7 +21,7 @@ export class SubmitOperationTaskRequestOperationTaskInstances extends $dara.Mode
   regionId?: string;
   /**
    * @remarks
-   * The task ID to roll back when performing a rollback task.
+   * The ID of the task to roll back.
    * 
    * @example
    * 7d0b10e35e80c9e5ebac5f1054****
@@ -32,10 +32,10 @@ export class SubmitOperationTaskRequestOperationTaskInstances extends $dara.Mode
    * The asset vendor. Valid values:
    * 
    * - **0**: Alibaba Cloud asset
-   * - **1**: asset outside the cloud
+   * - **1**: Non-cloud asset
    * - **2**: IDC asset
-   * - **3**, **4**, **5**, **7**: asset from another cloud provider
-   * - **8**: lightweight asset
+   * - **3**, **4**, **5**, **7**: Assets on other clouds
+   * - **8**: Lightweight asset
    * 
    * @example
    * 7
@@ -71,7 +71,7 @@ export class SubmitOperationTaskRequestOperationTaskInstances extends $dara.Mode
 export class SubmitOperationTaskRequestRepairTempParam extends $dara.Model {
   /**
    * @remarks
-   * The name of the temporary remediation parameter.
+   * The name of the temporary repair parameter.
    * 
    * @example
    * IPPort
@@ -79,7 +79,7 @@ export class SubmitOperationTaskRequestRepairTempParam extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The value of the temporary remediation parameter.
+   * The value of the temporary repair parameter.
    * 
    * @example
    * 192.168.1XX.1XX
@@ -113,7 +113,7 @@ export class SubmitOperationTaskRequest extends $dara.Model {
    * @remarks
    * The ID of the check item.
    * 
-   * > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
+   * > You can call the [ListCheckResult](~~ListCheckResult~~) operation to retrieve the check item ID.
    * 
    * This parameter is required.
    * 
@@ -123,9 +123,11 @@ export class SubmitOperationTaskRequest extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The task dimension for the submitted operation task. Valid values:
-   * - INSTANCE: instance dimension
-   * - CHECK_ID: check item dimension
+   * The dimension of the operation task to submit. Valid values:
+   * - INSTANCE: Instance dimension.
+   * - CHECK_ID: Check item dimension.
+   * 
+   * This parameter is required. If this parameter is not specified, the service returns CspmParamIllegal (HTTP 400).
    * 
    * @example
    * CHECK_ID
@@ -133,13 +135,13 @@ export class SubmitOperationTaskRequest extends $dara.Model {
   dimensionType?: string;
   /**
    * @remarks
-   * The asset information required to submit instance tasks.
+   * The asset information required to submit the instance task.
    */
   operationTaskInstances?: SubmitOperationTaskRequestOperationTaskInstances[];
   /**
    * @remarks
-   * The relation key associated with cross-page selection when submitting the operation.
-   * > Call the [CreateAssetSelectionConfig](~~CreateAssetSelectionConfig~~) operation and use the BusinessType field to obtain the relation key.
+   * The association key for cross-page selection when submitting the operation.
+   * > You can call the [CreateAssetSelectionConfig](~~CreateAssetSelectionConfig~~) operation and use the BusinessType field to obtain the association key.
    * 
    * @example
    * CSPM_OPERATION_RELATION_KEY_173***
@@ -147,19 +149,23 @@ export class SubmitOperationTaskRequest extends $dara.Model {
   relationKey?: string;
   /**
    * @remarks
-   * The temporary parameters required for the remediation task.
+   * The temporary parameters required for the repair task.
    */
   repairTempParam?: SubmitOperationTaskRequestRepairTempParam[];
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The task type for the submitted task. Valid values:
-   * - REPAIR: remediation task
-   * - ROLLBACK: rollback task
+   * The type of the task to submit. Valid values:
+   * - REPAIR: Repair task.
+   * - ROLLBACK: Rollback task.
    * 
    * This parameter is required.
    * 

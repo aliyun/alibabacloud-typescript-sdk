@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClusterBasicInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster that you want to query.
+   * The ID of the cluster to query.
    * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
    * 
    * This parameter is required.
@@ -16,8 +16,17 @@ export class DescribeClusterBasicInfoRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The operation dimension of the target switch configuration. Valid values:
-   * - **Cluster**: cluster ID.
+   * The ID of the member accounts of the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The operation dimension for the target switch configuration. Valid values:
+   * - **Cluster**: cluster ID
    * 
    * This parameter is required.
    * 
@@ -29,7 +38,7 @@ export class DescribeClusterBasicInfoRequest extends $dara.Model {
    * @remarks
    * The configuration type. Valid values:
    * - **containerNetwork**: container network topology switch
-   * - **interceptionSwitch**: cluster microsegmentation switch.
+   * - **interceptionSwitch**: cluster micro-segmentation switch
    * 
    * This parameter is required.
    * 
@@ -40,6 +49,7 @@ export class DescribeClusterBasicInfoRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       targetType: 'TargetType',
       type: 'Type',
     };
@@ -48,6 +58,7 @@ export class DescribeClusterBasicInfoRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clusterId: 'string',
+      resourceDirectoryAccountId: 'number',
       targetType: 'string',
       type: 'string',
     };

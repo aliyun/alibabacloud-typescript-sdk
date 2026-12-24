@@ -36,6 +36,7 @@ export class DescribeAntiBruteForceRulesRequest extends $dara.Model {
    * 10
    */
   pageSize?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -51,6 +52,7 @@ export class DescribeAntiBruteForceRulesRequest extends $dara.Model {
       id: 'Id',
       name: 'Name',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
     };
@@ -62,6 +64,7 @@ export class DescribeAntiBruteForceRulesRequest extends $dara.Model {
       id: 'number',
       name: 'string',
       pageSize: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
     };

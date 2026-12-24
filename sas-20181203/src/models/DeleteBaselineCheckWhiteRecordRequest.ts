@@ -25,6 +25,10 @@ export class DeleteBaselineCheckWhiteRecordRequest extends $dara.Model {
    */
   recordIds?: number[];
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -32,7 +36,7 @@ export class DeleteBaselineCheckWhiteRecordRequest extends $dara.Model {
   /**
    * @remarks
    * The data source. Valid values:
-   * - **default**: server baseline
+   * - **default**: host baseline
    * - **agentless**: agentless baseline
    * 
    * @example

@@ -5,12 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteAntiBruteForceRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the brute-force attacks defense rules that you want to delete.
+   * The IDs of the rules against brute-force attacks to delete.
    * 
    * This parameter is required.
    */
   ids?: number[];
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
    * @example
    * 127608589417****
    */

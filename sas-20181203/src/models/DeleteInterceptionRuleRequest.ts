@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteInterceptionRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster that you want to query.
+   * The ID of the cluster to query.
    * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
    * 
    * This parameter is required.
@@ -16,12 +16,22 @@ export class DeleteInterceptionRuleRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The IDs of the rules that you want to delete.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The IDs of the rules to delete.
    */
   ruleIds?: number[];
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleIds: 'RuleIds',
     };
   }
@@ -29,6 +39,7 @@ export class DeleteInterceptionRuleRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clusterId: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleIds: { 'type': 'array', 'itemType': 'number' },
     };
   }

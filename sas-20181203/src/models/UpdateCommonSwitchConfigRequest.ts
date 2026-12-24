@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class UpdateCommonSwitchConfigRequest extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 1766185894104675
    */
@@ -12,8 +15,8 @@ export class UpdateCommonSwitchConfigRequest extends $dara.Model {
    * @remarks
    * Specifies whether the switch takes effect by default. Valid values:
    * 
-   * - **add**: Takes effect by default for newly added servers.
-   * - **del**: Does not take effect by default for newly added servers.
+   * - **add**: The switch takes effect by default for newly added servers.
+   * - **del**: The switch does not take effect by default for newly added servers.
    * 
    * @example
    * add
@@ -21,8 +24,7 @@ export class UpdateCommonSwitchConfigRequest extends $dara.Model {
   targetDefault?: string;
   /**
    * @remarks
-   * The general switch type.
-   * >You can obtain this parameter from the SwitchId response parameter of the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) and [ListSystemClientRules](~~ListSystemClientRules~~) operations.
+   * The general switch type. You can obtain this parameter from the SwitchId response parameter of the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) and [ListSystemClientRules](~~ListSystemClientRules~~) operations.
    * 
    * @example
    * USER-DEFINE-RULE-SWITCH-TYPE_190****

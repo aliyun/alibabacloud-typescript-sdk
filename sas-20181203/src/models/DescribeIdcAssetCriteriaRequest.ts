@@ -3,6 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeIdcAssetCriteriaRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * Indicates whether the corresponding IP address is valid. Valid values:
@@ -26,6 +27,7 @@ export class DescribeIdcAssetCriteriaRequest extends $dara.Model {
   value?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
       value: 'Value',
     };
@@ -33,6 +35,7 @@ export class DescribeIdcAssetCriteriaRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       status: 'number',
       value: 'string',
     };

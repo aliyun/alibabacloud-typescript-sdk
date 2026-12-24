@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCheckDetailResponseBodyAssistInfo extends $dara.Model {
   /**
    * @remarks
-   * The link to the help information when the help information type is link.
+   * The link when the help information type is link.
    * 
    * @example
    * https://www.alibabacloud.com/help/en/resource-access-management/latest/faq-about-ram-users
@@ -15,8 +15,8 @@ export class GetCheckDetailResponseBodyAssistInfo extends $dara.Model {
    * @remarks
    * The type of the help information for the check item risk. Valid values:
    * 
-   * - **text**: text
-   * - **link**: link
+   * - **text**: Text
+   * - **link**: Link
    * 
    * @example
    * text
@@ -24,7 +24,7 @@ export class GetCheckDetailResponseBodyAssistInfo extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The text content of the help information when the help information type is text.
+   * The text content when the help information type is text.
    * 
    * @example
    * Configure an IP address whitelist
@@ -58,7 +58,7 @@ export class GetCheckDetailResponseBodyAssistInfo extends $dara.Model {
 export class GetCheckDetailResponseBodyCustomConfigs extends $dara.Model {
   /**
    * @remarks
-   * The default string value of the custom configuration item.
+   * The default value string of the custom configuration item.
    * 
    * @example
    * 12
@@ -66,7 +66,7 @@ export class GetCheckDetailResponseBodyCustomConfigs extends $dara.Model {
   defaultValue?: string;
   /**
    * @remarks
-   * The name of the custom configuration item. The name is unique within the same check item.
+   * The name of the custom configuration item. It is unique within the same check item.
    * 
    * @example
    * SessionTimeMax
@@ -90,7 +90,7 @@ export class GetCheckDetailResponseBodyCustomConfigs extends $dara.Model {
   typeDefine?: string;
   /**
    * @remarks
-   * The user-configured string value of the custom configuration item.
+   * The user-configured value string of the custom configuration item.
    * 
    * @example
    * 11
@@ -128,7 +128,7 @@ export class GetCheckDetailResponseBodyCustomConfigs extends $dara.Model {
 export class GetCheckDetailResponseBodyDescription extends $dara.Model {
   /**
    * @remarks
-   * The link to the check item description.
+   * The link in the description of the check item.
    * 
    * @example
    * https://www.alibabacloud.com/help/en/object-storage-service/latest/tutorial-implement-data-sharing-across-departments-based-on-bucket-policies
@@ -136,7 +136,7 @@ export class GetCheckDetailResponseBodyDescription extends $dara.Model {
   link?: string;
   /**
    * @remarks
-   * The type of the description. The value is fixed to text.
+   * The type of the description. Fixed value: text.
    * 
    * @example
    * text
@@ -219,8 +219,8 @@ export class GetCheckDetailResponseBodyRepairSettingRepairConfigs extends $dara.
   /**
    * @remarks
    * Specifies whether the parameter type is displayed in the console. Valid values:
-   * - 0: Displays the parameter values for rollback and real-time assets.
-   * - 1: Displays only the real-time values of the corresponding parameters for the asset.
+   * - 0: Displays the rollback and real-time parameter values of the asset.
+   * - 1: Displays only the real-time value of the corresponding parameter for the asset.
    * - 2: Not displayed in the console.
    * 
    * @example
@@ -229,7 +229,7 @@ export class GetCheckDetailResponseBodyRepairSettingRepairConfigs extends $dara.
   consoleParamType?: string;
   /**
    * @remarks
-   * Specifies whether the repair parameter supports custom user configuration. Valid values:
+   * Specifies whether the repair parameter supports custom configuration. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -243,7 +243,7 @@ export class GetCheckDetailResponseBodyRepairSettingRepairConfigs extends $dara.
    * Specifies whether the data is encrypted. Valid values:
    * - 0: No encryption is required.
    * - 1: Encrypted transmission is required. 
-   * - 2: Encrypted transmission and secondary user confirmation are required.
+   * - 2: Encrypted transmission is required, and secondary confirmation from the user is required.
    * 
    * @example
    * 1
@@ -251,7 +251,7 @@ export class GetCheckDetailResponseBodyRepairSettingRepairConfigs extends $dara.
   dataTransformType?: string;
   /**
    * @remarks
-   * The default string value of the repair configuration parameter.
+   * The default value string of the repair configuration parameter.
    * 
    * @example
    * 1
@@ -261,7 +261,7 @@ export class GetCheckDetailResponseBodyRepairSettingRepairConfigs extends $dara.
    * @remarks
    * Specifies whether the user needs to fill in this parameter. Valid values:
    * - 0: The parameter has a default value.
-   * - 1: The parameter does not have a default value, and the user must fill it in.
+   * - 1: The parameter has no default value, and the user must fill it in.
    * - 2: The parameter can be empty.
    * 
    * @example
@@ -283,7 +283,7 @@ export class GetCheckDetailResponseBodyRepairSettingRepairConfigs extends $dara.
   flowId?: string;
   /**
    * @remarks
-   * The name of the custom repair parameter. The name is unique within the same check item.
+   * The name of the custom repair parameter. It is unique within the same check item.
    * 
    * @example
    * navicat
@@ -308,9 +308,9 @@ export class GetCheckDetailResponseBodyRepairSettingRepairConfigs extends $dara.
   /**
    * @remarks
    * The usage type of the parameter. Valid values:
-   * - 1: Asset parameter required for repair.
-   * - 2: Parameter transmitted by the user during repair.
-   * - 3: Temporary parameter passed by the user.
+   * - 1: The asset parameter required for repair.
+   * - 2: The parameter that the user needs to transmit during repair.
+   * - 3: The temporary parameter passed by the user.
    * 
    * @example
    * 1
@@ -383,7 +383,7 @@ export class GetCheckDetailResponseBodyRepairSetting extends $dara.Model {
   repairConfigs?: GetCheckDetailResponseBodyRepairSettingRepairConfigs[];
   /**
    * @remarks
-   * Specifies whether a restart is required after the repair operation for the check item. Valid values:
+   * Specifies whether a restart is required after the repair. Valid values:
    * 
    * - **true**: A restart is required.
    * - **false**: No restart is required.
@@ -396,8 +396,8 @@ export class GetCheckDetailResponseBodyRepairSetting extends $dara.Model {
    * @remarks
    * Specifies whether the check item supports the repair feature. Valid values:
    * 
-   * - **true**: Supported.
-   * - **false**: Not supported.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -453,7 +453,7 @@ export class GetCheckDetailResponseBodyRepairSetting extends $dara.Model {
 export class GetCheckDetailResponseBodySolution extends $dara.Model {
   /**
    * @remarks
-   * The link to the Solutions when the Solutions type is link.
+   * The link when the Solutions type is link.
    * 
    * @example
    * https://www.alibabacloud.com/help/en/object-storage-service/latest/tutorial-implement-data-sharing-across-departments-based-on-bucket-policies
@@ -461,10 +461,10 @@ export class GetCheckDetailResponseBodySolution extends $dara.Model {
   link?: string;
   /**
    * @remarks
-   * The type of the Solutions for the check item risk. Valid values:
+   * The type of the Solutions to the check item risk. Valid values:
    * 
-   * - **text**: text
-   * - **link**: link
+   * - **text**: Text
+   * - **link**: Link
    * 
    * @example
    * text
@@ -472,7 +472,7 @@ export class GetCheckDetailResponseBodySolution extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The text content of the Solutions when the Solutions type is text.
+   * The text content when the Solutions type is text.
    * 
    * @example
    * Enter the MSE product console - registration and configuration center - instance list, click the corresponding instance name to enter the instance details, find the public network whitelist setting option in the basic information, and configure the whitelist according to business needs. It is forbidden to configure 0.0.0.0 or the whitelist as null.
@@ -521,7 +521,7 @@ export class GetCheckDetailResponseBody extends $dara.Model {
   description?: GetCheckDetailResponseBodyDescription;
   /**
    * @remarks
-   * >Notice: This parameter is deprecated.</notice>
+   * >Notice: **[Deprecated]** This parameter is deprecated.</notice>
    * 
    * @example
    * true
@@ -536,7 +536,7 @@ export class GetCheckDetailResponseBody extends $dara.Model {
   repairSetting?: GetCheckDetailResponseBodyRepairSetting;
   /**
    * @remarks
-   * >Notice: This parameter is deprecated.</notice>
+   * >Notice: **[Deprecated]** This parameter is deprecated.</notice>
    * 
    * @example
    * 1
@@ -546,7 +546,7 @@ export class GetCheckDetailResponseBody extends $dara.Model {
   repairSupportType?: number;
   /**
    * @remarks
-   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 15A6ED6A-DBFE-5255-A248-289907809BEC
@@ -554,7 +554,7 @@ export class GetCheckDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The Solutions for the check item risk.
+   * The Solutions to the check item risk.
    */
   solution?: GetCheckDetailResponseBodySolution;
   static names(): { [key: string]: string } {

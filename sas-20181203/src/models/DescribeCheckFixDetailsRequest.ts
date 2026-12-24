@@ -23,6 +23,7 @@ export class DescribeCheckFixDetailsRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The ID of the baseline.
@@ -37,6 +38,7 @@ export class DescribeCheckFixDetailsRequest extends $dara.Model {
     return {
       checkIds: 'CheckIds',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskId: 'RiskId',
     };
   }
@@ -45,6 +47,7 @@ export class DescribeCheckFixDetailsRequest extends $dara.Model {
     return {
       checkIds: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       riskId: 'number',
     };
   }

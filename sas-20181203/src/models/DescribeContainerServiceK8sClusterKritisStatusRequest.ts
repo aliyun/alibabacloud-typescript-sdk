@@ -12,6 +12,7 @@ export class DescribeContainerServiceK8sClusterKritisStatusRequest extends $dara
    * c0e9efc6dea5f41db93b7e977123c****
    */
   clusterId?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -24,6 +25,7 @@ export class DescribeContainerServiceK8sClusterKritisStatusRequest extends $dara
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
     };
@@ -32,6 +34,7 @@ export class DescribeContainerServiceK8sClusterKritisStatusRequest extends $dara
   static types(): { [key: string]: any } {
     return {
       clusterId: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
     };

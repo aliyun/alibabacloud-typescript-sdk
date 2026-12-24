@@ -22,6 +22,7 @@ export class DescribeClusterScannerListRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of scanner statuses. Valid values:
@@ -38,6 +39,7 @@ export class DescribeClusterScannerListRequest extends $dara.Model {
     return {
       clusterIdList: 'ClusterIdList',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       statusList: 'StatusList',
     };
   }
@@ -46,6 +48,7 @@ export class DescribeClusterScannerListRequest extends $dara.Model {
     return {
       clusterIdList: { 'type': 'array', 'itemType': 'string' },
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       statusList: { 'type': 'array', 'itemType': 'string' },
     };
   }

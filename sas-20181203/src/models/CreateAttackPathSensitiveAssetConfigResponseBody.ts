@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAttackPathSensitiveAssetConfigResponseBodyAttackPathSensitiveAssetConfig extends $dara.Model {
   /**
    * @remarks
-   * The ID of the sensitive asset configuration for attack paths.
+   * The ID of the attack path sensitive asset configuration.
    * 
    * @example
    * apsac-123
@@ -35,7 +35,7 @@ export class CreateAttackPathSensitiveAssetConfigResponseBodyAttackPathSensitive
 export class CreateAttackPathSensitiveAssetConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The sensitive asset configuration data for attack paths.
+   * The attack path sensitive asset configuration data.
    */
   attackPathSensitiveAssetConfig?: CreateAttackPathSensitiveAssetConfigResponseBodyAttackPathSensitiveAssetConfig;
   /**

@@ -5,12 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCheckItemRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the check items.
+   * The list of check item IDs.
    * 
    * This parameter is required.
    */
   checkIds?: number[];
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

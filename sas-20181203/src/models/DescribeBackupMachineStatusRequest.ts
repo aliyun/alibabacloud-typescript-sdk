@@ -25,6 +25,7 @@ export class DescribeBackupMachineStatusRequest extends $dara.Model {
    * 2.0.0
    */
   policyVersion?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The UUID of the server to query.
@@ -40,6 +41,7 @@ export class DescribeBackupMachineStatusRequest extends $dara.Model {
     return {
       policyId: 'PolicyId',
       policyVersion: 'PolicyVersion',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuid: 'Uuid',
     };
   }
@@ -48,6 +50,7 @@ export class DescribeBackupMachineStatusRequest extends $dara.Model {
     return {
       policyId: 'number',
       policyVersion: 'string',
+      resourceDirectoryAccountId: 'number',
       uuid: 'string',
     };
   }

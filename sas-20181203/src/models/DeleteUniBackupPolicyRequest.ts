@@ -19,10 +19,12 @@ export class DeleteUniBackupPolicyRequest extends $dara.Model {
    * 123,124
    */
   policyIds?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       policyId: 'PolicyId',
       policyIds: 'PolicyIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -30,6 +32,7 @@ export class DeleteUniBackupPolicyRequest extends $dara.Model {
     return {
       policyId: 'number',
       policyIds: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

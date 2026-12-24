@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeExposedCheckWarningRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type for the request and response. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -15,8 +15,17 @@ export class DescribeExposedCheckWarningRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The type to which the baseline belongs.
-   * > The **TypeName** field returned by calling the [DescribeRiskType](~~DescribeRiskType~~) operation.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * Specifies the type to which the baseline belongs.
+   * > The value of the **TypeName** field returned by the [DescribeRiskType](~~DescribeRiskType~~) operation.
    * 
    * @example
    * weak_password
@@ -24,8 +33,8 @@ export class DescribeExposedCheckWarningRequest extends $dara.Model {
   typeName?: string;
   /**
    * @remarks
-   * The UUID of the server to query. Separate multiple UUIDs with commas (,).
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of a server.
+   * The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUIDs of the servers.
    * 
    * @example
    * 6541631a-7d47-41fd-9fef-9518113f****
@@ -34,6 +43,7 @@ export class DescribeExposedCheckWarningRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       typeName: 'TypeName',
       uuids: 'Uuids',
     };
@@ -42,6 +52,7 @@ export class DescribeExposedCheckWarningRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       typeName: 'string',
       uuids: 'string',
     };

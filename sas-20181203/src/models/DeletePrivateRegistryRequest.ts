@@ -6,7 +6,7 @@ export class DeletePrivateRegistryRequest extends $dara.Model {
   /**
    * @remarks
    * The image repository ID.
-   * >Call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
+   * >You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -14,15 +14,26 @@ export class DeletePrivateRegistryRequest extends $dara.Model {
    * 22233
    */
   registryId?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       registryId: 'RegistryId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       registryId: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 
