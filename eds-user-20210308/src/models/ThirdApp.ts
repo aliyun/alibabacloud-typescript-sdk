@@ -48,11 +48,17 @@ export class ThirdAppOidcSsoConfigEndpoints extends $dara.Model {
   /**
    * @remarks
    * The logout endpoint.
+   * 
+   * @example
+   * https://example.com/app/login/app-example/oidc/logout
    */
   logoutEndpoint?: string;
   /**
    * @remarks
    * The revocation endpoint.
+   * 
+   * @example
+   * https://example.com/app/login/app-example/oidc/revoke
    */
   revokeEndpoint?: string;
   /**
@@ -127,22 +133,22 @@ export class ThirdAppOidcSsoConfig extends $dara.Model {
   codeEffectiveTime?: number;
   /**
    * @remarks
-   * Specifies whether to enable authorized logon.
+   * Specifies whether authorization logon is enabled.
    */
   enableAuthLogin?: boolean;
   /**
    * @remarks
-   * The endpoints.
+   * The domain name.
    */
   endpoints?: ThirdAppOidcSsoConfigEndpoints;
   /**
    * @remarks
-   * The grant scopes.
+   * The authorization.
    */
   grantScopes?: string[];
   /**
    * @remarks
-   * The grant types.
+   * The type.
    */
   grantTypes?: string[];
   /**
@@ -228,7 +234,7 @@ export class ThirdAppOidcSsoConfig extends $dara.Model {
 export class ThirdAppSecrets extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether it is enabled.
+   * Specifies whether the secret is enabled.
    */
   enable?: boolean;
   /**
@@ -276,7 +282,7 @@ export class ThirdApp extends $dara.Model {
    * The application name.
    * 
    * @example
-   * 示例业务应用
+   * Sample business application
    */
   name?: string;
   /**

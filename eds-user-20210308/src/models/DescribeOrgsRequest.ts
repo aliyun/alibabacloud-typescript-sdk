@@ -56,9 +56,6 @@ export class DescribeOrgsRequest extends $dara.Model {
   /**
    * @remarks
    * The switch mapping for additional response information. This parameter controls whether to return organization paths and resource policy information.
-   * 
-   * @example
-   * {"OrgPath":true}
    */
   showExtras?: { [key: string]: any };
   static names(): { [key: string]: string } {

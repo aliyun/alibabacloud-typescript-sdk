@@ -107,9 +107,6 @@ export class FilterUsersShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The mapping of fuzzy match conditions for user information. This parameter supports fields such as username, description, phone number, email address, nickname, and employee ID.
-   * 
-   * @example
-   * {"nameFilter":"alice"}
    */
   filterMapShrink?: string;
   /**
@@ -198,9 +195,6 @@ export class FilterUsersShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The mapping of switches for additional return information. This parameter controls whether to display desktop policy information.
-   * 
-   * @example
-   * {"resourcePolicy":"true"}
    */
   showExtras?: { [key: string]: string };
   /**

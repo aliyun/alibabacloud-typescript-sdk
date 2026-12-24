@@ -92,7 +92,14 @@ export default class Client extends OpenApi {
    */
   async authorizeSaseWithOptions(request: $_model.AuthorizeSaseRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AuthorizeSaseResponse> {
     request.validate();
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+    let query = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      query["BusinessChannel"] = request.businessChannel;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "AuthorizeSase",
       version: "2021-03-08",

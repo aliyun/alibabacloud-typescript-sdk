@@ -51,9 +51,6 @@ export class DescribeGroupsResponseBodyGroups extends $dara.Model {
   /**
    * @remarks
    * The list of allocated resources.
-   * 
-   * @example
-   * {}
    */
   authedResources?: { [key: string]: string };
   /**

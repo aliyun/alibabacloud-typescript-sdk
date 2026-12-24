@@ -127,9 +127,6 @@ export class DescribeUserResponseBodyUser extends $dara.Model {
   /**
    * @remarks
    * The extended information.
-   * 
-   * @example
-   * {}
    */
   extras?: { [key: string]: string };
   /**

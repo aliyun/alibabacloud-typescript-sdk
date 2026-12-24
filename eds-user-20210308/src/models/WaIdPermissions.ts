@@ -3,39 +3,10 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class WaIdPermissions extends $dara.Model {
-  /**
-   * @remarks
-   * code
-   * 
-   * @example
-   * DESKTOP_LIST
-   */
   code?: string;
-  /**
-   * @remarks
-   * basic
-   */
   isBasicChild?: boolean;
-  /**
-   * @remarks
-   * name
-   * 
-   * @example
-   * Cloud computer list
-   */
   name?: string;
-  /**
-   * @remarks
-   * subPermissions
-   */
   subPermissions?: WaIdPermissions[];
-  /**
-   * @remarks
-   * type
-   * 
-   * @example
-   * ConsoleAction
-   */
   type?: string;
   static names(): { [key: string]: string } {
     return {

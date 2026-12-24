@@ -3,13 +3,20 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class AuthorizeSaseRequest extends $dara.Model {
+  /**
+   * @example
+   * ENTERPRISE
+   */
+  businessChannel?: string;
   static names(): { [key: string]: string } {
     return {
+      businessChannel: 'BusinessChannel',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      businessChannel: 'string',
     };
   }
 
