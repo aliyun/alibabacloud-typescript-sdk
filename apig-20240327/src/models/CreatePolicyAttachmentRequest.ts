@@ -27,17 +27,15 @@ export class CreatePolicyAttachmentRequest extends $dara.Model {
    * @remarks
    * The environment ID.
    * 
-   * This parameter is required.
-   * 
    * @example
    * env-cquqsollhtgid***
+   * 
+   * @deprecated
    */
   environmentId?: string;
   /**
    * @remarks
    * The gateway instance ID.
-   * 
-   * This parameter is required.
    * 
    * @example
    * gw-cq7l5s5lhtgi6qas***

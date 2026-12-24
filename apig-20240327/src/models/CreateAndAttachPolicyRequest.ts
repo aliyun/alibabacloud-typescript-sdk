@@ -54,6 +54,8 @@ export class CreateAndAttachPolicyRequest extends $dara.Model {
    * 
    * @example
    * env-test
+   * 
+   * @deprecated
    */
   environmentId?: string;
   /**

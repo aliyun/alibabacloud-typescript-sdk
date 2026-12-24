@@ -32,6 +32,8 @@ export class ListPoliciesRequest extends $dara.Model {
    * 
    * @example
    * env-cq7l5s5lhtgi6qasrdc0
+   * 
+   * @deprecated
    */
   environmentId?: string;
   /**
