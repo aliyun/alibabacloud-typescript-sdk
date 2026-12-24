@@ -175,6 +175,11 @@ export class ListLlmTemplatesResponseBodyDataPrices extends $dara.Model {
 export class ListLlmTemplatesResponseBodyData extends $dara.Model {
   /**
    * @remarks
+   * When querying by model group, only wuying-plan returns capability codes consistent with the model catalog. An empty array is returned if no matching capabilities are found, and the field is omitted if no model pool data is matched.
+   */
+  capabilities?: string[];
+  /**
+   * @remarks
    * The model configuration JSON object.
    * 
    * @example
@@ -307,6 +312,7 @@ export class ListLlmTemplatesResponseBodyData extends $dara.Model {
   status?: string;
   static names(): { [key: string]: string } {
     return {
+      capabilities: 'Capabilities',
       config: 'Config',
       creditMultiplier: 'CreditMultiplier',
       description: 'Description',
@@ -328,6 +334,7 @@ export class ListLlmTemplatesResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      capabilities: { 'type': 'array', 'itemType': 'string' },
       config: 'string',
       creditMultiplier: ListLlmTemplatesResponseBodyDataCreditMultiplier,
       description: 'string',
@@ -348,6 +355,9 @@ export class ListLlmTemplatesResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.capabilities)) {
+      $dara.Model.validateArray(this.capabilities);
+    }
     if(this.creditMultiplier && typeof (this.creditMultiplier as any).validate === 'function') {
       (this.creditMultiplier as any).validate();
     }
