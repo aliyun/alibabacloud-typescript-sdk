@@ -7722,6 +7722,142 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the details of an atomic metric.
+   * 
+   * @remarks
+   * Queries an atomic metric by using the object ID returned by ListAtomicIndex. Set QueryDraft to true to query a newly created and unsubmitted metric. If this parameter is omitted, the submitted content in the current environment is queried. Use AtomIndexType to distinguish between common and derived atomic metrics, and view the calculation logic for each period based on AtomicIndexLogics. To query historical versions, first call GetObjectVersions to obtain the version number, and then call GetAtomicIndexVersion.
+   * 
+   * @param request - GetAtomicIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAtomicIndexResponse
+   */
+  async getAtomicIndexWithOptions(request: $_model.GetAtomicIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAtomicIndexResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.queryDraft)) {
+      query["QueryDraft"] = request.queryDraft;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAtomicIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAtomicIndexResponse>(await this.callApi(params, req, runtime), new $_model.GetAtomicIndexResponse({}));
+  }
+
+  /**
+   * Retrieves the details of an atomic metric.
+   * 
+   * @remarks
+   * Queries an atomic metric by using the object ID returned by ListAtomicIndex. Set QueryDraft to true to query a newly created and unsubmitted metric. If this parameter is omitted, the submitted content in the current environment is queried. Use AtomIndexType to distinguish between common and derived atomic metrics, and view the calculation logic for each period based on AtomicIndexLogics. To query historical versions, first call GetObjectVersions to obtain the version number, and then call GetAtomicIndexVersion.
+   * 
+   * @param request - GetAtomicIndexRequest
+   * @returns GetAtomicIndexResponse
+   */
+  async getAtomicIndex(request: $_model.GetAtomicIndexRequest): Promise<$_model.GetAtomicIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getAtomicIndexWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+   * 
+   * @remarks
+   * Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+   * 
+   * @param request - GetAtomicIndexVersionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAtomicIndexVersionResponse
+   */
+  async getAtomicIndexVersionWithOptions(request: $_model.GetAtomicIndexVersionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAtomicIndexVersionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.modelVersion)) {
+      query["ModelVersion"] = request.modelVersion;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAtomicIndexVersion",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAtomicIndexVersionResponse>(await this.callApi(params, req, runtime), new $_model.GetAtomicIndexVersionResponse({}));
+  }
+
+  /**
+   * Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+   * 
+   * @remarks
+   * Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+   * 
+   * @param request - GetAtomicIndexVersionRequest
+   * @returns GetAtomicIndexVersionResponse
+   */
+  async getAtomicIndexVersion(request: $_model.GetAtomicIndexVersionRequest): Promise<$_model.GetAtomicIndexVersionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getAtomicIndexVersionWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the details of an offline computing task.
    * 
    * @param request - GetBatchTaskInfoRequest
@@ -8063,6 +8199,142 @@ export default class Client extends OpenApi {
   async getBelongAssetMapping(request: $_model.GetBelongAssetMappingRequest): Promise<$_model.GetBelongAssetMappingResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getBelongAssetMappingWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries a business filter by using the object ID returned by ListBizCondition.
+   * 
+   * @remarks
+   * Queries a business filter by using the object ID returned by ListBizCondition. Set QueryDraft to true to query an object that is created but not submitted. If this parameter is omitted, the submitted content in the current environment is queried. Use BizConditionType to distinguish between basic and composite filters, and view filter expressions or composite relationships in BizConditionLogics. To query a historical version, call GetObjectVersions to obtain the version number, and then call GetBizConditionVersion.
+   * 
+   * @param request - GetBizConditionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetBizConditionResponse
+   */
+  async getBizConditionWithOptions(request: $_model.GetBizConditionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetBizConditionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.queryDraft)) {
+      query["QueryDraft"] = request.queryDraft;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetBizCondition",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetBizConditionResponse>(await this.callApi(params, req, runtime), new $_model.GetBizConditionResponse({}));
+  }
+
+  /**
+   * Queries a business filter by using the object ID returned by ListBizCondition.
+   * 
+   * @remarks
+   * Queries a business filter by using the object ID returned by ListBizCondition. Set QueryDraft to true to query an object that is created but not submitted. If this parameter is omitted, the submitted content in the current environment is queried. Use BizConditionType to distinguish between basic and composite filters, and view filter expressions or composite relationships in BizConditionLogics. To query a historical version, call GetObjectVersions to obtain the version number, and then call GetBizConditionVersion.
+   * 
+   * @param request - GetBizConditionRequest
+   * @returns GetBizConditionResponse
+   */
+  async getBizCondition(request: $_model.GetBizConditionRequest): Promise<$_model.GetBizConditionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getBizConditionWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves the snapshot of a business condition saved in a commit.
+   * 
+   * @remarks
+   * Retrieves the snapshot of a business condition saved in a commit. First, call GetObjectVersions with Type=BIZ_CONDITION. After selecting a record, set Id and ModelVersion to the values of ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetBizCondition and pass QueryDraft=true instead.
+   * 
+   * @param request - GetBizConditionVersionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetBizConditionVersionResponse
+   */
+  async getBizConditionVersionWithOptions(request: $_model.GetBizConditionVersionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetBizConditionVersionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.modelVersion)) {
+      query["ModelVersion"] = request.modelVersion;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetBizConditionVersion",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetBizConditionVersionResponse>(await this.callApi(params, req, runtime), new $_model.GetBizConditionVersionResponse({}));
+  }
+
+  /**
+   * Retrieves the snapshot of a business condition saved in a commit.
+   * 
+   * @remarks
+   * Retrieves the snapshot of a business condition saved in a commit. First, call GetObjectVersions with Type=BIZ_CONDITION. After selecting a record, set Id and ModelVersion to the values of ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetBizCondition and pass QueryDraft=true instead.
+   * 
+   * @param request - GetBizConditionVersionRequest
+   * @returns GetBizConditionVersionResponse
+   */
+  async getBizConditionVersion(request: $_model.GetBizConditionVersionRequest): Promise<$_model.GetBizConditionVersionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getBizConditionVersionWithOptions(request, runtime);
   }
 
   /**
@@ -9576,6 +9848,74 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+   * 
+   * @remarks
+   * Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+   * 
+   * @param request - GetDerivedIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetDerivedIndexResponse
+   */
+  async getDerivedIndexWithOptions(request: $_model.GetDerivedIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetDerivedIndexResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.queryDraft)) {
+      query["QueryDraft"] = request.queryDraft;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetDerivedIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetDerivedIndexResponse>(await this.callApi(params, req, runtime), new $_model.GetDerivedIndexResponse({}));
+  }
+
+  /**
+   * Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+   * 
+   * @remarks
+   * Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+   * 
+   * @param request - GetDerivedIndexRequest
+   * @returns GetDerivedIndexResponse
+   */
+  async getDerivedIndex(request: $_model.GetDerivedIndexRequest): Promise<$_model.GetDerivedIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getDerivedIndexWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the optional configurations for a derived metric. Release version: v6.5.0.
    * 
    * @remarks
@@ -9637,6 +9977,74 @@ export default class Client extends OpenApi {
   async getDerivedIndexOptions(request: $_model.GetDerivedIndexOptionsRequest): Promise<$_model.GetDerivedIndexOptionsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getDerivedIndexOptionsWithOptions(request, runtime);
+  }
+
+  /**
+   * Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+   * 
+   * @remarks
+   * Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+   * 
+   * @param request - GetDerivedIndexVersionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetDerivedIndexVersionResponse
+   */
+  async getDerivedIndexVersionWithOptions(request: $_model.GetDerivedIndexVersionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetDerivedIndexVersionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.modelVersion)) {
+      query["ModelVersion"] = request.modelVersion;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetDerivedIndexVersion",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetDerivedIndexVersionResponse>(await this.callApi(params, req, runtime), new $_model.GetDerivedIndexVersionResponse({}));
+  }
+
+  /**
+   * Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+   * 
+   * @remarks
+   * Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+   * 
+   * @param request - GetDerivedIndexVersionRequest
+   * @returns GetDerivedIndexVersionResponse
+   */
+  async getDerivedIndexVersion(request: $_model.GetDerivedIndexVersionRequest): Promise<$_model.GetDerivedIndexVersionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getDerivedIndexVersionWithOptions(request, runtime);
   }
 
   /**
@@ -9702,6 +10110,74 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the ModelId from CreateDimTable or ListLogicalTables. Checks the dimension type and primary key in DimDTO, and refers to EnumDimensionValueList for enum values. Specifies QueryDraft=true for a newly created but unsubmitted table. Retains the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specifies RefMainSourceFieldName for each source instead of directly returning the entire details.
+   * 
+   * @remarks
+   * Obtain the ModelId from CreateDimTable or ListLogicalTables. Check the dimension type and primary key in DimDTO. For enum values, see EnumDimensionValueList. Specify QueryDraft=true when querying a newly created but unsubmitted table. Retain the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specify RefMainSourceFieldName for each source instead of directly passing back the entire details.
+   * 
+   * @param request - GetDimTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetDimTableResponse
+   */
+  async getDimTableWithOptions(request: $_model.GetDimTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetDimTableResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.queryDraft)) {
+      query["QueryDraft"] = request.queryDraft;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetDimTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetDimTableResponse>(await this.callApi(params, req, runtime), new $_model.GetDimTableResponse({}));
+  }
+
+  /**
+   * Retrieves the ModelId from CreateDimTable or ListLogicalTables. Checks the dimension type and primary key in DimDTO, and refers to EnumDimensionValueList for enum values. Specifies QueryDraft=true for a newly created but unsubmitted table. Retains the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specifies RefMainSourceFieldName for each source instead of directly returning the entire details.
+   * 
+   * @remarks
+   * Obtain the ModelId from CreateDimTable or ListLogicalTables. Check the dimension type and primary key in DimDTO. For enum values, see EnumDimensionValueList. Specify QueryDraft=true when querying a newly created but unsubmitted table. Retain the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specify RefMainSourceFieldName for each source instead of directly passing back the entire details.
+   * 
+   * @param request - GetDimTableRequest
+   * @returns GetDimTableResponse
+   */
+  async getDimTable(request: $_model.GetDimTableRequest): Promise<$_model.GetDimTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getDimTableWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the folder directory tree.
    * 
    * @param request - GetDirectoryTreeRequest
@@ -9753,6 +10229,74 @@ export default class Client extends OpenApi {
   async getDirectoryTree(request: $_model.GetDirectoryTreeRequest): Promise<$_model.GetDirectoryTreeResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getDirectoryTreeWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the details of a fact table.
+   * 
+   * @remarks
+   * Obtain the ModelId from CreateFactTable or ListLogicalTables. Check the business activity, main table, and primary key in FactTableDTO. Set QueryDraft to true when querying an unsubmitted newly created table. When calling UpdateFactTable to save the full structure, retain the existing field IDs in AttributeList. For tables with a primary key, you must also specify RefMainSourceFieldName for each source, and you cannot directly pass back the entire details.
+   * 
+   * @param request - GetFactTableRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetFactTableResponse
+   */
+  async getFactTableWithOptions(request: $_model.GetFactTableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetFactTableResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.modelId)) {
+      query["ModelId"] = request.modelId;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.queryDraft)) {
+      query["QueryDraft"] = request.queryDraft;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetFactTable",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetFactTableResponse>(await this.callApi(params, req, runtime), new $_model.GetFactTableResponse({}));
+  }
+
+  /**
+   * Queries the details of a fact table.
+   * 
+   * @remarks
+   * Obtain the ModelId from CreateFactTable or ListLogicalTables. Check the business activity, main table, and primary key in FactTableDTO. Set QueryDraft to true when querying an unsubmitted newly created table. When calling UpdateFactTable to save the full structure, retain the existing field IDs in AttributeList. For tables with a primary key, you must also specify RefMainSourceFieldName for each source, and you cannot directly pass back the entire details.
+   * 
+   * @param request - GetFactTableRequest
+   * @returns GetFactTableResponse
+   */
+  async getFactTable(request: $_model.GetFactTableRequest): Promise<$_model.GetFactTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getFactTableWithOptions(request, runtime);
   }
 
   /**
@@ -9947,6 +10491,142 @@ export default class Client extends OpenApi {
   async getGranularityBySummaryId(request: $_model.GetGranularityBySummaryIdRequest): Promise<$_model.GetGranularityBySummaryIdResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getGranularityBySummaryIdWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+   * 
+   * @remarks
+   * Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+   * 
+   * @param request - GetHomoAtomicIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetHomoAtomicIndexResponse
+   */
+  async getHomoAtomicIndexWithOptions(request: $_model.GetHomoAtomicIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetHomoAtomicIndexResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.queryDraft)) {
+      query["QueryDraft"] = request.queryDraft;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetHomoAtomicIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetHomoAtomicIndexResponse>(await this.callApi(params, req, runtime), new $_model.GetHomoAtomicIndexResponse({}));
+  }
+
+  /**
+   * Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+   * 
+   * @remarks
+   * Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+   * 
+   * @param request - GetHomoAtomicIndexRequest
+   * @returns GetHomoAtomicIndexResponse
+   */
+  async getHomoAtomicIndex(request: $_model.GetHomoAtomicIndexRequest): Promise<$_model.GetHomoAtomicIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getHomoAtomicIndexWithOptions(request, runtime);
+  }
+
+  /**
+   * Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+   * 
+   * @remarks
+   * Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+   * 
+   * @param request - GetHomoBizConditionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetHomoBizConditionResponse
+   */
+  async getHomoBizConditionWithOptions(request: $_model.GetHomoBizConditionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetHomoBizConditionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.queryDraft)) {
+      query["QueryDraft"] = request.queryDraft;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetHomoBizCondition",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetHomoBizConditionResponse>(await this.callApi(params, req, runtime), new $_model.GetHomoBizConditionResponse({}));
+  }
+
+  /**
+   * Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+   * 
+   * @remarks
+   * Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+   * 
+   * @param request - GetHomoBizConditionRequest
+   * @returns GetHomoBizConditionResponse
+   */
+  async getHomoBizCondition(request: $_model.GetHomoBizConditionRequest): Promise<$_model.GetHomoBizConditionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getHomoBizConditionWithOptions(request, runtime);
   }
 
   /**
@@ -10769,6 +11449,74 @@ export default class Client extends OpenApi {
   async getNodeUpDownStream(request: $_model.GetNodeUpDownStreamRequest): Promise<$_model.GetNodeUpDownStreamResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getNodeUpDownStreamWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+   * 
+   * @remarks
+   * Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+   * 
+   * @param request - GetObjectVersionsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetObjectVersionsResponse
+   */
+  async getObjectVersionsWithOptions(request: $_model.GetObjectVersionsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetObjectVersionsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["Type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetObjectVersions",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetObjectVersionsResponse>(await this.callApi(params, req, runtime), new $_model.GetObjectVersionsResponse({}));
+  }
+
+  /**
+   * Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+   * 
+   * @remarks
+   * Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+   * 
+   * @param request - GetObjectVersionsRequest
+   * @returns GetObjectVersionsResponse
+   */
+  async getObjectVersions(request: $_model.GetObjectVersionsRequest): Promise<$_model.GetObjectVersionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getObjectVersionsWithOptions(request, runtime);
   }
 
   /**
@@ -15062,6 +15810,98 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @remarks
+   * Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @param tmpReq - ListAtomicIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAtomicIndexResponse
+   */
+  async listAtomicIndexWithOptions(tmpReq: $_model.ListAtomicIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAtomicIndexResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListAtomicIndexShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.atomicIndexFilterCriteria)) {
+      request.atomicIndexFilterCriteriaShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.atomicIndexFilterCriteria, "AtomicIndexFilterCriteria", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.paginationCriteria)) {
+      request.paginationCriteriaShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.paginationCriteria, "PaginationCriteria", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.searchCriteria)) {
+      request.searchCriteriaShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.searchCriteria, "SearchCriteria", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.bizUnitId)) {
+      query["BizUnitId"] = request.bizUnitId;
+    }
+
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.atomicIndexFilterCriteriaShrink)) {
+      body["AtomicIndexFilterCriteria"] = request.atomicIndexFilterCriteriaShrink;
+    }
+
+    if (!$dara.isNull(request.paginationCriteriaShrink)) {
+      body["PaginationCriteria"] = request.paginationCriteriaShrink;
+    }
+
+    if (!$dara.isNull(request.searchCriteriaShrink)) {
+      body["SearchCriteria"] = request.searchCriteriaShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAtomicIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAtomicIndexResponse>(await this.callApi(params, req, runtime), new $_model.ListAtomicIndexResponse({}));
+  }
+
+  /**
+   * Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @remarks
+   * Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @param request - ListAtomicIndexRequest
+   * @returns ListAtomicIndexResponse
+   */
+  async listAtomicIndex(request: $_model.ListAtomicIndexRequest): Promise<$_model.ListAtomicIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listAtomicIndexWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the specific field list of APIs applied for by an application.
    * 
    * @remarks
@@ -15249,6 +16089,98 @@ export default class Client extends OpenApi {
   async listBatchTemplates(request: $_model.ListBatchTemplatesRequest): Promise<$_model.ListBatchTemplatesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listBatchTemplatesWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @remarks
+   * Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @param tmpReq - ListBizConditionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListBizConditionResponse
+   */
+  async listBizConditionWithOptions(tmpReq: $_model.ListBizConditionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListBizConditionResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListBizConditionShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.bizConditionFilterCriteria)) {
+      request.bizConditionFilterCriteriaShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.bizConditionFilterCriteria, "BizConditionFilterCriteria", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.paginationCriteria)) {
+      request.paginationCriteriaShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.paginationCriteria, "PaginationCriteria", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.searchCriteria)) {
+      request.searchCriteriaShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.searchCriteria, "SearchCriteria", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.bizUnitId)) {
+      query["BizUnitId"] = request.bizUnitId;
+    }
+
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.bizConditionFilterCriteriaShrink)) {
+      body["BizConditionFilterCriteria"] = request.bizConditionFilterCriteriaShrink;
+    }
+
+    if (!$dara.isNull(request.paginationCriteriaShrink)) {
+      body["PaginationCriteria"] = request.paginationCriteriaShrink;
+    }
+
+    if (!$dara.isNull(request.searchCriteriaShrink)) {
+      body["SearchCriteria"] = request.searchCriteriaShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListBizCondition",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListBizConditionResponse>(await this.callApi(params, req, runtime), new $_model.ListBizConditionResponse({}));
+  }
+
+  /**
+   * Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @remarks
+   * Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @param request - ListBizConditionRequest
+   * @returns ListBizConditionResponse
+   */
+  async listBizCondition(request: $_model.ListBizConditionRequest): Promise<$_model.ListBizConditionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listBizConditionWithOptions(request, runtime);
   }
 
   /**
@@ -16215,6 +17147,98 @@ export default class Client extends OpenApi {
   async listDatasets(request: $_model.ListDatasetsRequest): Promise<$_model.ListDatasetsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listDatasetsWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @remarks
+   * Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @param tmpReq - ListDerivedIndexRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListDerivedIndexResponse
+   */
+  async listDerivedIndexWithOptions(tmpReq: $_model.ListDerivedIndexRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListDerivedIndexResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListDerivedIndexShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.derivedIndexFilterCriteria)) {
+      request.derivedIndexFilterCriteriaShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.derivedIndexFilterCriteria, "DerivedIndexFilterCriteria", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.paginationCriteria)) {
+      request.paginationCriteriaShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.paginationCriteria, "PaginationCriteria", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.searchCriteria)) {
+      request.searchCriteriaShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.searchCriteria, "SearchCriteria", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.bizUnitId)) {
+      query["BizUnitId"] = request.bizUnitId;
+    }
+
+    if (!$dara.isNull(request.env)) {
+      query["Env"] = request.env;
+    }
+
+    if (!$dara.isNull(request.opTenantId)) {
+      query["OpTenantId"] = request.opTenantId;
+    }
+
+    if (!$dara.isNull(request.opUserId)) {
+      query["OpUserId"] = request.opUserId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.derivedIndexFilterCriteriaShrink)) {
+      body["DerivedIndexFilterCriteria"] = request.derivedIndexFilterCriteriaShrink;
+    }
+
+    if (!$dara.isNull(request.paginationCriteriaShrink)) {
+      body["PaginationCriteria"] = request.paginationCriteriaShrink;
+    }
+
+    if (!$dara.isNull(request.searchCriteriaShrink)) {
+      body["SearchCriteria"] = request.searchCriteriaShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListDerivedIndex",
+      version: "2023-06-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListDerivedIndexResponse>(await this.callApi(params, req, runtime), new $_model.ListDerivedIndexResponse({}));
+  }
+
+  /**
+   * Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @remarks
+   * Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+   * 
+   * @param request - ListDerivedIndexRequest
+   * @returns ListDerivedIndexResponse
+   */
+  async listDerivedIndex(request: $_model.ListDerivedIndexRequest): Promise<$_model.ListDerivedIndexResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listDerivedIndexWithOptions(request, runtime);
   }
 
   /**
@@ -19456,10 +20480,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 下线事实表
+   * Takes a fact table offline. Available since v6.5.0.
    * 
    * @remarks
-   * 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+   * Takes a submitted fact table offline. A fact table cannot be taken offline if it only has a draft. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult by using the same tenant, operation user, and ProjectId. If the status is RUNNING, query the result later. Do not initiate the operation repeatedly.
    * 
    * @param request - OfflineFactTableRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19506,10 +20530,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 下线事实表
+   * Takes a fact table offline. Available since v6.5.0.
    * 
    * @remarks
-   * 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+   * Takes a submitted fact table offline. A fact table cannot be taken offline if it only has a draft. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult by using the same tenant, operation user, and ProjectId. If the status is RUNNING, query the result later. Do not initiate the operation repeatedly.
    * 
    * @param request - OfflineFactTableRequest
    * @returns OfflineFactTableResponse

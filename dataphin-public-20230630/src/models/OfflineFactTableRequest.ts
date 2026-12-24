@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OfflineFactTableRequest extends $dara.Model {
   /**
    * @remarks
-   * 必填，传事实表的 ModelId，可取自 CreateFactTable 或 ListLogicalTables 的 FACT 行。
+   * Required. The ModelId of the fact table. You can obtain it from the FACT row returned by CreateFactTable or ListLogicalTables.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class OfflineFactTableRequest extends $dara.Model {
   modelId?: number;
   /**
    * @remarks
-   * 选填，下线原因或变更说明。最多 128 个字符，省略时使用空字符串。
+   * Optional. The reason for taking the table offline or the change description. The maximum length is 128 characters. If omitted, an empty string is used.
    * 
    * @example
    * c21c3ac0a
@@ -23,7 +23,7 @@ export class OfflineFactTableRequest extends $dara.Model {
   offlineComment?: string;
   /**
    * @remarks
-   * 必填，操作所在的租户 ID。项目、业务板块及引用的模型必须属于该租户。后续查询和提交使用同一租户。
+   * The tenant ID.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class OfflineFactTableRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * 选填，实际操作用户的 ID 字符串。操作后查询异步结果时，须保持操作用户一致。
+   * The ID of the operation user.
    * 
    * @example
    * 30001011
@@ -41,7 +41,7 @@ export class OfflineFactTableRequest extends $dara.Model {
   opUserId?: string;
   /**
    * @remarks
-   * 必填，传目标项目的正整数 ID。基础模式操作生产环境，标准模式操作开发环境，无需另传 Env。
+   * Required. The positive integer ID of the target project. In basic mode, operations are performed in the production environment. In standard mode, operations are performed in the development environment. You do not need to specify Env.
    * 
    * This parameter is required.
    * 
