@@ -170,6 +170,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
    * 43
    */
   costTime?: number;
+  creditsDeducted?: boolean;
   /**
    * @remarks
    * The error message returned when the task fails.
@@ -257,6 +258,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
    * }
    */
   fonts?: { [key: string]: string[] };
+  fullPreviewAllowed?: boolean;
   /**
    * @remarks
    * The ID of the organization to which the task belongs.
@@ -339,6 +341,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
       config: 'Config',
       costCredits: 'CostCredits',
       costTime: 'CostTime',
+      creditsDeducted: 'CreditsDeducted',
       errorMessage: 'ErrorMessage',
       estimatedCostCredits: 'EstimatedCostCredits',
       estimatedTime: 'EstimatedTime',
@@ -347,6 +350,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
       fileName: 'FileName',
       finishedAt: 'FinishedAt',
       fonts: 'Fonts',
+      fullPreviewAllowed: 'FullPreviewAllowed',
       orgId: 'OrgId',
       originalFileName: 'OriginalFileName',
       pageCount: 'PageCount',
@@ -368,6 +372,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
       config: GetTranslationTaskResponseBodyDataConfig,
       costCredits: 'number',
       costTime: 'number',
+      creditsDeducted: 'boolean',
       errorMessage: 'string',
       estimatedCostCredits: 'number',
       estimatedTime: 'number',
@@ -376,6 +381,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
       fileName: 'string',
       finishedAt: 'string',
       fonts: { 'type': 'map', 'keyType': 'string', 'valueType': { 'type': 'array', 'itemType': 'string' } },
+      fullPreviewAllowed: 'boolean',
       orgId: 'string',
       originalFileName: 'string',
       pageCount: 'number',

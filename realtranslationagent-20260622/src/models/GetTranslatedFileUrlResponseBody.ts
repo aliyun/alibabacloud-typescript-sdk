@@ -27,11 +27,13 @@ export class GetTranslatedFileUrlResponseBodyData extends $dara.Model {
    * translated_a_file.pptx
    */
   fileName?: string;
+  topUpRequired?: boolean;
   static names(): { [key: string]: string } {
     return {
       downloadUrl: 'DownloadUrl',
       expireTime: 'ExpireTime',
       fileName: 'FileName',
+      topUpRequired: 'TopUpRequired',
     };
   }
 
@@ -40,6 +42,7 @@ export class GetTranslatedFileUrlResponseBodyData extends $dara.Model {
       downloadUrl: 'string',
       expireTime: 'number',
       fileName: 'string',
+      topUpRequired: 'boolean',
     };
   }
 

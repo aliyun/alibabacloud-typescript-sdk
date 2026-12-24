@@ -4,6 +4,8 @@ export { GetTranslatedFileUrlResponseBodyData } from './GetTranslatedFileUrlResp
 export { GetTranslationTaskResponseBodyDataConfig } from './GetTranslationTaskResponseBody';
 export { GetTranslationTaskResponseBodyDataExtractedTerms } from './GetTranslationTaskResponseBody';
 export { GetTranslationTaskResponseBodyData } from './GetTranslationTaskResponseBody';
+export { ListTranslationTasksResponseBodyDataConcurrencyCategories } from './ListTranslationTasksResponseBody';
+export { ListTranslationTasksResponseBodyDataConcurrency } from './ListTranslationTasksResponseBody';
 export { ListTranslationTasksResponseBodyDataList } from './ListTranslationTasksResponseBody';
 export { ListTranslationTasksResponseBodyData } from './ListTranslationTasksResponseBody';
 export { SubmitTranslationTaskRequestConfig } from './SubmitTranslationTaskRequest';

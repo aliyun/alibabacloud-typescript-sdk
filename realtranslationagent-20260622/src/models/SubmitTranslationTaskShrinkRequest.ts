@@ -54,6 +54,7 @@ export class SubmitTranslationTaskShrinkRequest extends $dara.Model {
    * f9c35b0453b
    */
   taskId?: string;
+  useNewCommercialFlow?: boolean;
   static names(): { [key: string]: string } {
     return {
       APIKey: 'APIKey',
@@ -61,6 +62,7 @@ export class SubmitTranslationTaskShrinkRequest extends $dara.Model {
       configShrink: 'Config',
       customTermsShrink: 'CustomTerms',
       taskId: 'TaskId',
+      useNewCommercialFlow: 'UseNewCommercialFlow',
     };
   }
 
@@ -71,6 +73,7 @@ export class SubmitTranslationTaskShrinkRequest extends $dara.Model {
       configShrink: 'string',
       customTermsShrink: 'string',
       taskId: 'string',
+      useNewCommercialFlow: 'boolean',
     };
   }
 

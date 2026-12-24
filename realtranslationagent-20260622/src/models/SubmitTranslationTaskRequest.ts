@@ -173,6 +173,7 @@ export class SubmitTranslationTaskRequest extends $dara.Model {
    * f9c35b0453b
    */
   taskId?: string;
+  useNewCommercialFlow?: boolean;
   static names(): { [key: string]: string } {
     return {
       APIKey: 'APIKey',
@@ -180,6 +181,7 @@ export class SubmitTranslationTaskRequest extends $dara.Model {
       config: 'Config',
       customTerms: 'CustomTerms',
       taskId: 'TaskId',
+      useNewCommercialFlow: 'UseNewCommercialFlow',
     };
   }
 
@@ -190,6 +192,7 @@ export class SubmitTranslationTaskRequest extends $dara.Model {
       config: SubmitTranslationTaskRequestConfig,
       customTerms: { 'type': 'array', 'itemType': SubmitTranslationTaskRequestCustomTerms },
       taskId: 'string',
+      useNewCommercialFlow: 'boolean',
     };
   }
 

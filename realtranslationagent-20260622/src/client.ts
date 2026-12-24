@@ -374,6 +374,10 @@ export default class Client extends OpenApi {
       query["TaskId"] = request.taskId;
     }
 
+    if (!$dara.isNull(request.useNewCommercialFlow)) {
+      query["UseNewCommercialFlow"] = request.useNewCommercialFlow;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -452,6 +456,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.taskId)) {
       body["TaskId"] = request.taskId;
+    }
+
+    if (!$dara.isNull(request.useNewCommercialFlow)) {
+      body["UseNewCommercialFlow"] = request.useNewCommercialFlow;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({

@@ -95,6 +95,7 @@ export class ListTranslationTasksRequest extends $dara.Model {
    * f9c35b0453b
    */
   taskId?: string;
+  useNewCommercialFlow?: boolean;
   static names(): { [key: string]: string } {
     return {
       APIKey: 'APIKey',
@@ -107,6 +108,7 @@ export class ListTranslationTasksRequest extends $dara.Model {
       status: 'Status',
       targetLanguage: 'TargetLanguage',
       taskId: 'TaskId',
+      useNewCommercialFlow: 'UseNewCommercialFlow',
     };
   }
 
@@ -122,6 +124,7 @@ export class ListTranslationTasksRequest extends $dara.Model {
       status: 'string',
       targetLanguage: 'string',
       taskId: 'string',
+      useNewCommercialFlow: 'boolean',
     };
   }
 

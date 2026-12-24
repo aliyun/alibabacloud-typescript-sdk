@@ -2,6 +2,80 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class ListTranslationTasksResponseBodyDataConcurrencyCategories extends $dara.Model {
+  /**
+   * @example
+   * 1
+   */
+  limit?: number;
+  /**
+   * @example
+   * 1
+   */
+  processingTaskCount?: number;
+  /**
+   * @example
+   * OFFICE
+   */
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      limit: 'Limit',
+      processingTaskCount: 'ProcessingTaskCount',
+      type: 'Type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      limit: 'number',
+      processingTaskCount: 'number',
+      type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListTranslationTasksResponseBodyDataConcurrency extends $dara.Model {
+  categories?: ListTranslationTasksResponseBodyDataConcurrencyCategories[];
+  /**
+   * @example
+   * FREE
+   */
+  seatTier?: string;
+  static names(): { [key: string]: string } {
+    return {
+      categories: 'Categories',
+      seatTier: 'SeatTier',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      categories: { 'type': 'array', 'itemType': ListTranslationTasksResponseBodyDataConcurrencyCategories },
+      seatTier: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.categories)) {
+      $dara.Model.validateArray(this.categories);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
@@ -252,6 +326,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
 }
 
 export class ListTranslationTasksResponseBodyData extends $dara.Model {
+  concurrency?: ListTranslationTasksResponseBodyDataConcurrency;
   /**
    * @remarks
    * The data list.
@@ -285,6 +360,7 @@ export class ListTranslationTasksResponseBodyData extends $dara.Model {
   total?: number;
   static names(): { [key: string]: string } {
     return {
+      concurrency: 'Concurrency',
       list: 'List',
       maxResults: 'MaxResults',
       nextToken: 'NextToken',
@@ -294,6 +370,7 @@ export class ListTranslationTasksResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      concurrency: ListTranslationTasksResponseBodyDataConcurrency,
       list: { 'type': 'array', 'itemType': ListTranslationTasksResponseBodyDataList },
       maxResults: 'number',
       nextToken: 'string',
@@ -302,6 +379,9 @@ export class ListTranslationTasksResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(this.concurrency && typeof (this.concurrency as any).validate === 'function') {
+      (this.concurrency as any).validate();
+    }
     if(Array.isArray(this.list)) {
       $dara.Model.validateArray(this.list);
     }
