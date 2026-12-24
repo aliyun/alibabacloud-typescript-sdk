@@ -1,188 +1,56 @@
 // This file is auto-generated, don't edit it
-/**
- */
-import Util, * as $Util from '@alicloud/tea-util';
-import OpenApi, * as $OpenApi from '@alicloud/openapi-client';
-import OpenApiUtil from '@alicloud/openapi-util';
-import EndpointUtil from '@alicloud/endpoint-util';
-import * as $tea from '@alicloud/tea-typescript';
+import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
+import OpenApi from '@alicloud/openapi-core';
+import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
-export class GetSddpVersionRequest extends $tea.Model {
-  clientToken?: string;
-  static names(): { [key: string]: string } {
-    return {
-      clientToken: 'ClientToken',
-    };
-  }
 
-  static types(): { [key: string]: any } {
-    return {
-      clientToken: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class GetSddpVersionResponseBody extends $tea.Model {
-  content?: number;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      content: 'Content',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      content: 'number',
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class GetSddpVersionResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: GetSddpVersionResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: GetSddpVersionResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class UpgradeSddpVersionRequest extends $tea.Model {
-  clientToken?: string;
-  ossVersion?: number;
-  static names(): { [key: string]: string } {
-    return {
-      clientToken: 'ClientToken',
-      ossVersion: 'OssVersion',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      clientToken: 'string',
-      ossVersion: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class UpgradeSddpVersionResponseBody extends $tea.Model {
-  content?: string;
-  requestId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      content: 'Content',
-      requestId: 'RequestId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      content: 'string',
-      requestId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class UpgradeSddpVersionResponse extends $tea.Model {
-  headers?: { [key: string]: string };
-  statusCode?: number;
-  body?: UpgradeSddpVersionResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: UpgradeSddpVersionResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
+import * as $_model from './models/model';
+export * from './models/model';
 
 export default class Client extends OpenApi {
 
-  constructor(config: $OpenApi.Config) {
+  constructor(config: $OpenApiUtil.Config) {
     super(config);
-    this._endpointRule = "";
+    this._productId = "OssSddp";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
+    this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("osssddp", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
   }
 
 
   getEndpoint(productId: string, regionId: string, endpointRule: string, network: string, suffix: string, endpointMap: {[key: string ]: string}, endpoint: string): string {
-    if (!Util.empty(endpoint)) {
+    if (!$dara.isNull(endpoint)) {
       return endpoint;
     }
 
-    if (!Util.isUnset(endpointMap) && !Util.empty(endpointMap[regionId])) {
+    if (!$dara.isNull(endpointMap) && !$dara.isNull(endpointMap[regionId])) {
       return endpointMap[regionId];
     }
 
-    return EndpointUtil.getEndpointRules(productId, regionId, endpointRule, network, suffix);
+    return OpenApiUtil.getEndpointRules(productId, regionId, endpointRule, network, suffix);
   }
 
   /**
-   * 查看用户的敏感数据保护版本信息
+   * Queries the Sensitive Data Discovery and Protection (SDDP) version information of the user.
    * 
    * @param request - GetSddpVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetSddpVersionResponse
    */
-  async getSddpVersionWithOptions(request: GetSddpVersionRequest, runtime: $Util.RuntimeOptions): Promise<GetSddpVersionResponse> {
-    Util.validateModel(request);
+  async getSddpVersionWithOptions(request: $_model.GetSddpVersionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetSddpVersionResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.clientToken)) {
+    if (!$dara.isNull(request.clientToken)) {
       query["ClientToken"] = request.clientToken;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "GetSddpVersion",
       version: "2024-02-22",
       protocol: "HTTPS",
@@ -193,42 +61,1386 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<GetSddpVersionResponse>(await this.callApi(params, req, runtime), new GetSddpVersionResponse({}));
+    return $dara.cast<$_model.GetSddpVersionResponse>(await this.callApi(params, req, runtime), new $_model.GetSddpVersionResponse({}));
   }
 
   /**
-   * 查看用户的敏感数据保护版本信息
+   * Queries the Sensitive Data Discovery and Protection (SDDP) version information of the user.
    * 
    * @param request - GetSddpVersionRequest
    * @returns GetSddpVersionResponse
    */
-  async getSddpVersion(request: GetSddpVersionRequest): Promise<GetSddpVersionResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async getSddpVersion(request: $_model.GetSddpVersionRequest): Promise<$_model.GetSddpVersionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.getSddpVersionWithOptions(request, runtime);
   }
 
   /**
-   * 升级敏感数据保护版本
+   * Creates multiple OSS console identification tasks.
+   * 
+   * @param request - SddpBatchCreateTasksRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpBatchCreateTasksResponse
+   */
+  async sddpBatchCreateTasksWithOptions(request: $_model.SddpBatchCreateTasksRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpBatchCreateTasksResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketList)) {
+      query["BucketList"] = request.bucketList;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.concurrency)) {
+      query["Concurrency"] = request.concurrency;
+    }
+
+    if (!$dara.isNull(request.incrementScan)) {
+      query["IncrementScan"] = request.incrementScan;
+    }
+
+    if (!$dara.isNull(request.instantlyScan)) {
+      query["InstantlyScan"] = request.instantlyScan;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.scanPeriodConfig)) {
+      query["ScanPeriodConfig"] = request.scanPeriodConfig;
+    }
+
+    if (!$dara.isNull(request.unStructIdentifyRange)) {
+      query["UnStructIdentifyRange"] = request.unStructIdentifyRange;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpBatchCreateTasks",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpBatchCreateTasksResponse>(await this.callApi(params, req, runtime), new $_model.SddpBatchCreateTasksResponse({}));
+  }
+
+  /**
+   * Creates multiple OSS console identification tasks.
+   * 
+   * @param request - SddpBatchCreateTasksRequest
+   * @returns SddpBatchCreateTasksResponse
+   */
+  async sddpBatchCreateTasks(request: $_model.SddpBatchCreateTasksRequest): Promise<$_model.SddpBatchCreateTasksResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpBatchCreateTasksWithOptions(request, runtime);
+  }
+
+  /**
+   * 检查数安服务关联角色
+   * 
+   * @remarks
+   * 角色不存在时 Exists 返回 false。可调用 SddpCreateServiceLinkedRole 创建角色。
+   * 
+   * @param request - SddpCheckServiceLinkedRoleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpCheckServiceLinkedRoleResponse
+   */
+  async sddpCheckServiceLinkedRoleWithOptions(request: $_model.SddpCheckServiceLinkedRoleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpCheckServiceLinkedRoleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpCheckServiceLinkedRole",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpCheckServiceLinkedRoleResponse>(await this.callApi(params, req, runtime), new $_model.SddpCheckServiceLinkedRoleResponse({}));
+  }
+
+  /**
+   * 检查数安服务关联角色
+   * 
+   * @remarks
+   * 角色不存在时 Exists 返回 false。可调用 SddpCreateServiceLinkedRole 创建角色。
+   * 
+   * @param request - SddpCheckServiceLinkedRoleRequest
+   * @returns SddpCheckServiceLinkedRoleResponse
+   */
+  async sddpCheckServiceLinkedRole(request: $_model.SddpCheckServiceLinkedRoleRequest): Promise<$_model.SddpCheckServiceLinkedRoleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpCheckServiceLinkedRoleWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a service-linked role for Sensitive Data Discovery and Protection for the current account to allow the service to access authorized OSS resources.
+   * 
+   * @remarks
+   * The caller must have the permissions to create the service-linked role. You can call SddpCheckServiceLinkedRole to check whether the role already exists.
+   * 
+   * @param request - SddpCreateServiceLinkedRoleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpCreateServiceLinkedRoleResponse
+   */
+  async sddpCreateServiceLinkedRoleWithOptions(request: $_model.SddpCreateServiceLinkedRoleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpCreateServiceLinkedRoleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpCreateServiceLinkedRole",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpCreateServiceLinkedRoleResponse>(await this.callApi(params, req, runtime), new $_model.SddpCreateServiceLinkedRoleResponse({}));
+  }
+
+  /**
+   * Creates a service-linked role for Sensitive Data Discovery and Protection for the current account to allow the service to access authorized OSS resources.
+   * 
+   * @remarks
+   * The caller must have the permissions to create the service-linked role. You can call SddpCheckServiceLinkedRole to check whether the role already exists.
+   * 
+   * @param request - SddpCreateServiceLinkedRoleRequest
+   * @returns SddpCreateServiceLinkedRoleResponse
+   */
+  async sddpCreateServiceLinkedRole(request: $_model.SddpCreateServiceLinkedRoleRequest): Promise<$_model.SddpCreateServiceLinkedRoleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpCreateServiceLinkedRoleWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a periodic sensitive data identification task for a specified OSS bucket and returns the task ID.
+   * 
+   * @remarks
+   * The scan configuration applies to the bucket specified in the request. If the bucket already has a task of this type, the operation returns the existing task ID. You can call SddpGetTask to query the task, or call SddpModifyTask to modify the scan scope and scheduling configuration.
+   * 
+   * @param request - SddpCreateTaskRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpCreateTaskResponse
+   */
+  async sddpCreateTaskWithOptions(request: $_model.SddpCreateTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpCreateTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.concurrency)) {
+      query["Concurrency"] = request.concurrency;
+    }
+
+    if (!$dara.isNull(request.incrementScan)) {
+      query["IncrementScan"] = request.incrementScan;
+    }
+
+    if (!$dara.isNull(request.instantlyScan)) {
+      query["InstantlyScan"] = request.instantlyScan;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.scanPeriodConfig)) {
+      query["ScanPeriodConfig"] = request.scanPeriodConfig;
+    }
+
+    if (!$dara.isNull(request.unStructIdentifyRange)) {
+      query["UnStructIdentifyRange"] = request.unStructIdentifyRange;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpCreateTask",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpCreateTaskResponse>(await this.callApi(params, req, runtime), new $_model.SddpCreateTaskResponse({}));
+  }
+
+  /**
+   * Creates a periodic sensitive data identification task for a specified OSS bucket and returns the task ID.
+   * 
+   * @remarks
+   * The scan configuration applies to the bucket specified in the request. If the bucket already has a task of this type, the operation returns the existing task ID. You can call SddpGetTask to query the task, or call SddpModifyTask to modify the scan scope and scheduling configuration.
+   * 
+   * @param request - SddpCreateTaskRequest
+   * @returns SddpCreateTaskResponse
+   */
+  async sddpCreateTask(request: $_model.SddpCreateTaskRequest): Promise<$_model.SddpCreateTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpCreateTaskWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes the periodic recognition task for a specified OSS bucket and revokes the data security authorization for the bucket.
+   * 
+   * @remarks
+   * Deleting a task also clears its associated subtasks and execution records. If the bucket does not have a corresponding task, the API operation still returns a success response. To temporarily stop scheduling, use SddpUpdateTaskStatus.
+   * 
+   * @param request - SddpDeleteTaskRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpDeleteTaskResponse
+   */
+  async sddpDeleteTaskWithOptions(request: $_model.SddpDeleteTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpDeleteTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpDeleteTask",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpDeleteTaskResponse>(await this.callApi(params, req, runtime), new $_model.SddpDeleteTaskResponse({}));
+  }
+
+  /**
+   * Deletes the periodic recognition task for a specified OSS bucket and revokes the data security authorization for the bucket.
+   * 
+   * @remarks
+   * Deleting a task also clears its associated subtasks and execution records. If the bucket does not have a corresponding task, the API operation still returns a success response. To temporarily stop scheduling, use SddpUpdateTaskStatus.
+   * 
+   * @param request - SddpDeleteTaskRequest
+   * @returns SddpDeleteTaskResponse
+   */
+  async sddpDeleteTask(request: $_model.SddpDeleteTaskRequest): Promise<$_model.SddpDeleteTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpDeleteTaskWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs an asynchronous commit for sensitive data detection on a specified OSS object, or queries the detection results of a commit by result ID.
+   * 
+   * @remarks
+   * When submitting a task, specify BucketRegionId, BucketName, and ObjectKey, and omit ResultId. Save the returned ResultId and call this operation to query the results by using the same account, region, bucket, and object name. You can continue to query the results when State is PROCESSING, read Result when State is SUCCESS, and read ErrorMessage when State is FAILED. Result status records are retained for 24 hours.
+   * 
+   * @param request - SddpDetectOssObjectRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpDetectOssObjectResponse
+   */
+  async sddpDetectOssObjectWithOptions(request: $_model.SddpDetectOssObjectRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpDetectOssObjectResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.objectKey)) {
+      query["ObjectKey"] = request.objectKey;
+    }
+
+    if (!$dara.isNull(request.resultId)) {
+      query["ResultId"] = request.resultId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpDetectOssObject",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpDetectOssObjectResponse>(await this.callApi(params, req, runtime), new $_model.SddpDetectOssObjectResponse({}));
+  }
+
+  /**
+   * Performs an asynchronous commit for sensitive data detection on a specified OSS object, or queries the detection results of a commit by result ID.
+   * 
+   * @remarks
+   * When submitting a task, specify BucketRegionId, BucketName, and ObjectKey, and omit ResultId. Save the returned ResultId and call this operation to query the results by using the same account, region, bucket, and object name. You can continue to query the results when State is PROCESSING, read Result when State is SUCCESS, and read ErrorMessage when State is FAILED. Result status records are retained for 24 hours.
+   * 
+   * @param request - SddpDetectOssObjectRequest
+   * @returns SddpDetectOssObjectResponse
+   */
+  async sddpDetectOssObject(request: $_model.SddpDetectOssObjectRequest): Promise<$_model.SddpDetectOssObjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpDetectOssObjectWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the name and actual region of a specified Object Storage Service (OSS) bucket in the current account.
+   * 
+   * @remarks
+   * This operation queries bucket metadata from OSS by using a service-linked role. Use the returned RegionId to call subsequent recognition task or dashboard operations.
+   * 
+   * @param request - SddpGetBucketInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpGetBucketInfoResponse
+   */
+  async sddpGetBucketInfoWithOptions(request: $_model.SddpGetBucketInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpGetBucketInfoResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpGetBucketInfo",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpGetBucketInfoResponse>(await this.callApi(params, req, runtime), new $_model.SddpGetBucketInfoResponse({}));
+  }
+
+  /**
+   * Queries the name and actual region of a specified Object Storage Service (OSS) bucket in the current account.
+   * 
+   * @remarks
+   * This operation queries bucket metadata from OSS by using a service-linked role. Use the returned RegionId to call subsequent recognition task or dashboard operations.
+   * 
+   * @param request - SddpGetBucketInfoRequest
+   * @returns SddpGetBucketInfoResponse
+   */
+  async sddpGetBucketInfo(request: $_model.SddpGetBucketInfoRequest): Promise<$_model.SddpGetBucketInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpGetBucketInfoWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the recognition summary of a specified OSS bucket, including the number of objects, sensitive data, rule hits, model tags, and scan usage.
+   * 
+   * @remarks
+   * Calculated based on the OSS recognition results in the specified region, where each object is subject to the latest recognition result. Usage is calculated in UTC+8, comparing the cumulative total of the current month with the previous full calendar month. The unit of textDetectSize is bytes, and the units of aiTextUsed and aiImageUsed are the number of calls. If available is false, the usage data is temporarily unavailable.
+   * 
+   * @param request - SddpGetBucketStatisticsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpGetBucketStatisticsResponse
+   */
+  async sddpGetBucketStatisticsWithOptions(request: $_model.SddpGetBucketStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpGetBucketStatisticsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpGetBucketStatistics",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpGetBucketStatisticsResponse>(await this.callApi(params, req, runtime), new $_model.SddpGetBucketStatisticsResponse({}));
+  }
+
+  /**
+   * Queries the recognition summary of a specified OSS bucket, including the number of objects, sensitive data, rule hits, model tags, and scan usage.
+   * 
+   * @remarks
+   * Calculated based on the OSS recognition results in the specified region, where each object is subject to the latest recognition result. Usage is calculated in UTC+8, comparing the cumulative total of the current month with the previous full calendar month. The unit of textDetectSize is bytes, and the units of aiTextUsed and aiImageUsed are the number of calls. If available is false, the usage data is temporarily unavailable.
+   * 
+   * @param request - SddpGetBucketStatisticsRequest
+   * @returns SddpGetBucketStatisticsResponse
+   */
+  async sddpGetBucketStatistics(request: $_model.SddpGetBucketStatisticsRequest): Promise<$_model.SddpGetBucketStatisticsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpGetBucketStatisticsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the Object Storage Service (OSS) recognition overview for a specified region under the current account, including asset counts, rule hits, file categorization, trends, and recognition usage.
+   * 
+   * @remarks
+   * Calculates data based on OSS recognition results in the specified region. Each object uses its latest recognition result. The aggregation scope is the specified region. Usage is calculated in UTC+8, comparing the cumulative total of the current month with the previous full calendar month. The unit of textDetectSize is bytes, and the units of aiTextUsed and aiImageUsed are API calls. If available is false, usage data is temporarily unavailable.
+   * 
+   * @param request - SddpGetDataDashboardRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpGetDataDashboardResponse
+   */
+  async sddpGetDataDashboardWithOptions(request: $_model.SddpGetDataDashboardRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpGetDataDashboardResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpGetDataDashboard",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpGetDataDashboardResponse>(await this.callApi(params, req, runtime), new $_model.SddpGetDataDashboardResponse({}));
+  }
+
+  /**
+   * Queries the Object Storage Service (OSS) recognition overview for a specified region under the current account, including asset counts, rule hits, file categorization, trends, and recognition usage.
+   * 
+   * @remarks
+   * Calculates data based on OSS recognition results in the specified region. Each object uses its latest recognition result. The aggregation scope is the specified region. Usage is calculated in UTC+8, comparing the cumulative total of the current month with the previous full calendar month. The unit of textDetectSize is bytes, and the units of aiTextUsed and aiImageUsed are API calls. If available is false, usage data is temporarily unavailable.
+   * 
+   * @param request - SddpGetDataDashboardRequest
+   * @returns SddpGetDataDashboardResponse
+   */
+  async sddpGetDataDashboard(request: $_model.SddpGetDataDashboardRequest): Promise<$_model.SddpGetDataDashboardResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpGetDataDashboardWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the details of rule hits in the latest recognition result of a specified OSS object.
+   * 
+   * @remarks
+   * You can obtain the object name by calling SddpListObjects. This operation reads existing results. To submit a new single-file recognition task, call SddpDetectOssObject.
+   * 
+   * @param request - SddpGetObjectRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpGetObjectResponse
+   */
+  async sddpGetObjectWithOptions(request: $_model.SddpGetObjectRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpGetObjectResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.objectName)) {
+      query["ObjectName"] = request.objectName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpGetObject",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpGetObjectResponse>(await this.callApi(params, req, runtime), new $_model.SddpGetObjectResponse({}));
+  }
+
+  /**
+   * Queries the details of rule hits in the latest recognition result of a specified OSS object.
+   * 
+   * @remarks
+   * You can obtain the object name by calling SddpListObjects. This operation reads existing results. To submit a new single-file recognition task, call SddpDetectOssObject.
+   * 
+   * @param request - SddpGetObjectRequest
+   * @returns SddpGetObjectResponse
+   */
+  async sddpGetObject(request: $_model.SddpGetObjectRequest): Promise<$_model.SddpGetObjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpGetObjectWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the configuration and last run time of a recognition task for a specified OSS bucket.
+   * 
+   * @remarks
+   * Locates a recognition task by region and bucket. If no corresponding task has been created, the task details are empty. If an ID is provided, it must match the task of the specified bucket.
+   * 
+   * @param request - SddpGetTaskRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpGetTaskResponse
+   */
+  async sddpGetTaskWithOptions(request: $_model.SddpGetTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpGetTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpGetTask",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpGetTaskResponse>(await this.callApi(params, req, runtime), new $_model.SddpGetTaskResponse({}));
+  }
+
+  /**
+   * Queries the configuration and last run time of a recognition task for a specified OSS bucket.
+   * 
+   * @remarks
+   * Locates a recognition task by region and bucket. If no corresponding task has been created, the task details are empty. If an ID is provided, it must match the task of the specified bucket.
+   * 
+   * @param request - SddpGetTaskRequest
+   * @returns SddpGetTaskResponse
+   */
+  async sddpGetTask(request: $_model.SddpGetTaskRequest): Promise<$_model.SddpGetTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpGetTaskWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the categories, recognition models, and model switches of the built-in new national standard recognition template for OSS in the current account.
+   * 
+   * @remarks
+   * Returns the categories and recognition models in the built-in OSS template. You can use the model ID to call SddpUpdateTemplateRuleStatus to modify the model switch or the AI recognition switch.
+   * 
+   * @param request - SddpGetTemplateRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpGetTemplateResponse
+   */
+  async sddpGetTemplateWithOptions(request: $_model.SddpGetTemplateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpGetTemplateResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpGetTemplate",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpGetTemplateResponse>(await this.callApi(params, req, runtime), new $_model.SddpGetTemplateResponse({}));
+  }
+
+  /**
+   * Queries the categories, recognition models, and model switches of the built-in new national standard recognition template for OSS in the current account.
+   * 
+   * @remarks
+   * Returns the categories and recognition models in the built-in OSS template. You can use the model ID to call SddpUpdateTemplateRuleStatus to modify the model switch or the AI recognition switch.
+   * 
+   * @param request - SddpGetTemplateRequest
+   * @returns SddpGetTemplateResponse
+   */
+  async sddpGetTemplate(request: $_model.SddpGetTemplateRequest): Promise<$_model.SddpGetTemplateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpGetTemplateWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries OSS buckets that have been synchronized in a specified region by using paging, and filters the results by name and Data Security Center authorization status.
+   * 
+   * @remarks
+   * The authorization status is based on whether a recognition task exists for the bucket. Paused tasks still retain authorization. For newly created buckets, you can call SddpSyncAssets to trigger asset synchronization and then query the synchronized records.
+   * 
+   * @param request - SddpListBucketStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpListBucketStatusResponse
+   */
+  async sddpListBucketStatusWithOptions(request: $_model.SddpListBucketStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpListBucketStatusResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.authStatus)) {
+      query["AuthStatus"] = request.authStatus;
+    }
+
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpListBucketStatus",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpListBucketStatusResponse>(await this.callApi(params, req, runtime), new $_model.SddpListBucketStatusResponse({}));
+  }
+
+  /**
+   * Queries OSS buckets that have been synchronized in a specified region by using paging, and filters the results by name and Data Security Center authorization status.
+   * 
+   * @remarks
+   * The authorization status is based on whether a recognition task exists for the bucket. Paused tasks still retain authorization. For newly created buckets, you can call SddpSyncAssets to trigger asset synchronization and then query the synchronized records.
+   * 
+   * @param request - SddpListBucketStatusRequest
+   * @returns SddpListBucketStatusResponse
+   */
+  async sddpListBucketStatus(request: $_model.SddpListBucketStatusRequest): Promise<$_model.SddpListBucketStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpListBucketStatusWithOptions(request, runtime);
+  }
+
+  /**
+   * 查询 OSS 地域识别看板：listBuckets
+   * 
+   * @remarks
+   * 根据指定地域的 OSS 识别结果计算，每个对象以最新一次识别结果为准。筛选在按 Bucket 聚合之后应用。分页偏移量（CurrentPage 减 1 后乘以 PageSize）不得超过 1000000。
+   * 
+   * @param request - SddpListDashboardBucketsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpListDashboardBucketsResponse
+   */
+  async sddpListDashboardBucketsWithOptions(request: $_model.SddpListDashboardBucketsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpListDashboardBucketsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.orderBy)) {
+      query["OrderBy"] = request.orderBy;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.riskLevels)) {
+      query["RiskLevels"] = request.riskLevels;
+    }
+
+    if (!$dara.isNull(request.searchKey)) {
+      query["SearchKey"] = request.searchKey;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpListDashboardBuckets",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpListDashboardBucketsResponse>(await this.callApi(params, req, runtime), new $_model.SddpListDashboardBucketsResponse({}));
+  }
+
+  /**
+   * 查询 OSS 地域识别看板：listBuckets
+   * 
+   * @remarks
+   * 根据指定地域的 OSS 识别结果计算，每个对象以最新一次识别结果为准。筛选在按 Bucket 聚合之后应用。分页偏移量（CurrentPage 减 1 后乘以 PageSize）不得超过 1000000。
+   * 
+   * @param request - SddpListDashboardBucketsRequest
+   * @returns SddpListDashboardBucketsResponse
+   */
+  async sddpListDashboardBuckets(request: $_model.SddpListDashboardBucketsRequest): Promise<$_model.SddpListDashboardBucketsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpListDashboardBucketsWithOptions(request, runtime);
+  }
+
+  /**
+   * 查询 OSS 地域识别看板：listFileCategories
+   * 
+   * @remarks
+   * 将返回的 Code 用作 SddpListObjects 的 FileCategoryCode，可按文件分类筛选对象。
+   * 
+   * @param request - SddpListFileCategoriesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpListFileCategoriesResponse
+   */
+  async sddpListFileCategoriesWithOptions(request: $_model.SddpListFileCategoriesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpListFileCategoriesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpListFileCategories",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpListFileCategoriesResponse>(await this.callApi(params, req, runtime), new $_model.SddpListFileCategoriesResponse({}));
+  }
+
+  /**
+   * 查询 OSS 地域识别看板：listFileCategories
+   * 
+   * @remarks
+   * 将返回的 Code 用作 SddpListObjects 的 FileCategoryCode，可按文件分类筛选对象。
+   * 
+   * @param request - SddpListFileCategoriesRequest
+   * @returns SddpListFileCategoriesResponse
+   */
+  async sddpListFileCategories(request: $_model.SddpListFileCategoriesRequest): Promise<$_model.SddpListFileCategoriesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpListFileCategoriesWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paged query on the object recognition results of a specified Object Storage Service (OSS) bucket, supporting paging and filtering by object name, risk level, rule, or file categorization.
+   * 
+   * @remarks
+   * The results are calculated based on the OSS recognition results in the specified region. Each object is subject to its latest recognition result. If no sort field is specified, the results are sorted in descending order of scan time, and objects with the same scan time are sorted in ascending order of object name. If Truncated is true, you can add 1 to CurrentPage to query the next page. The pagination offset, which is calculated by subtracting 1 from CurrentPage and then multiplying the result by PageSize, cannot exceed 1,000,000.
+   * 
+   * @param request - SddpListObjectsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpListObjectsResponse
+   */
+  async sddpListObjectsWithOptions(request: $_model.SddpListObjectsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpListObjectsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.fileCategoryCode)) {
+      query["FileCategoryCode"] = request.fileCategoryCode;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.orderBy)) {
+      query["OrderBy"] = request.orderBy;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.riskLevels)) {
+      query["RiskLevels"] = request.riskLevels;
+    }
+
+    if (!$dara.isNull(request.ruleIds)) {
+      query["RuleIds"] = request.ruleIds;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpListObjects",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpListObjectsResponse>(await this.callApi(params, req, runtime), new $_model.SddpListObjectsResponse({}));
+  }
+
+  /**
+   * Performs a paged query on the object recognition results of a specified Object Storage Service (OSS) bucket, supporting paging and filtering by object name, risk level, rule, or file categorization.
+   * 
+   * @remarks
+   * The results are calculated based on the OSS recognition results in the specified region. Each object is subject to its latest recognition result. If no sort field is specified, the results are sorted in descending order of scan time, and objects with the same scan time are sorted in ascending order of object name. If Truncated is true, you can add 1 to CurrentPage to query the next page. The pagination offset, which is calculated by subtracting 1 from CurrentPage and then multiplying the result by PageSize, cannot exceed 1,000,000.
+   * 
+   * @param request - SddpListObjectsRequest
+   * @returns SddpListObjectsResponse
+   */
+  async sddpListObjects(request: $_model.SddpListObjectsRequest): Promise<$_model.SddpListObjectsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpListObjectsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the regions where OSS assets of the current account are synchronized and the number of buckets in each region.
+   * 
+   * @remarks
+   * The results are sorted in descending order of the number of buckets. If the number of buckets is the same, the results are sorted in ascending order of region ID. Regions that are not synchronized to asset records do not appear in the results.
+   * 
+   * @param request - SddpListRegionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpListRegionResponse
+   */
+  async sddpListRegionWithOptions(request: $_model.SddpListRegionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpListRegionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpListRegion",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpListRegionResponse>(await this.callApi(params, req, runtime), new $_model.SddpListRegionResponse({}));
+  }
+
+  /**
+   * Queries the regions where OSS assets of the current account are synchronized and the number of buckets in each region.
+   * 
+   * @remarks
+   * The results are sorted in descending order of the number of buckets. If the number of buckets is the same, the results are sorted in ascending order of region ID. Regions that are not synchronized to asset records do not appear in the results.
+   * 
+   * @param request - SddpListRegionRequest
+   * @returns SddpListRegionResponse
+   */
+  async sddpListRegion(request: $_model.SddpListRegionRequest): Promise<$_model.SddpListRegionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpListRegionWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paging query of Object Storage Service (OSS) epoch identification nodes in a specified region and allows filtering by node name.
+   * 
+   * @param request - SddpListTasksRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpListTasksResponse
+   */
+  async sddpListTasksWithOptions(request: $_model.SddpListTasksRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpListTasksResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpListTasks",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpListTasksResponse>(await this.callApi(params, req, runtime), new $_model.SddpListTasksResponse({}));
+  }
+
+  /**
+   * Performs a paging query of Object Storage Service (OSS) epoch identification nodes in a specified region and allows filtering by node name.
+   * 
+   * @param request - SddpListTasksRequest
+   * @returns SddpListTasksResponse
+   */
+  async sddpListTasks(request: $_model.SddpListTasksRequest): Promise<$_model.SddpListTasksResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpListTasksWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the periodic identification task of a specified OSS bucket, including the scheduling cycle, scan scope, and scan concurrency.
+   * 
+   * @remarks
+   * The bucket must already have an identification task. The request must include the complete periodic configuration and scan scope. To pause or resume the task, call SddpUpdateTaskStatus.
+   * 
+   * @param request - SddpModifyTaskRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpModifyTaskResponse
+   */
+  async sddpModifyTaskWithOptions(request: $_model.SddpModifyTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpModifyTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.concurrency)) {
+      query["Concurrency"] = request.concurrency;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.incrementScan)) {
+      query["IncrementScan"] = request.incrementScan;
+    }
+
+    if (!$dara.isNull(request.instantlyScan)) {
+      query["InstantlyScan"] = request.instantlyScan;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.scanPeriodConfig)) {
+      query["ScanPeriodConfig"] = request.scanPeriodConfig;
+    }
+
+    if (!$dara.isNull(request.unStructIdentifyRange)) {
+      query["UnStructIdentifyRange"] = request.unStructIdentifyRange;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpModifyTask",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpModifyTaskResponse>(await this.callApi(params, req, runtime), new $_model.SddpModifyTaskResponse({}));
+  }
+
+  /**
+   * Modifies the periodic identification task of a specified OSS bucket, including the scheduling cycle, scan scope, and scan concurrency.
+   * 
+   * @remarks
+   * The bucket must already have an identification task. The request must include the complete periodic configuration and scan scope. To pause or resume the task, call SddpUpdateTaskStatus.
+   * 
+   * @param request - SddpModifyTaskRequest
+   * @returns SddpModifyTaskResponse
+   */
+  async sddpModifyTask(request: $_model.SddpModifyTaskRequest): Promise<$_model.SddpModifyTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpModifyTaskWithOptions(request, runtime);
+  }
+
+  /**
+   * Asynchronously triggers the synchronization of Object Storage Service (OSS) bucket assets for the current account. After the request is accepted, you can query the synchronized asset records.
+   * 
+   * @remarks
+   * Accepted indicates that the synchronization request is accepted. You can call SddpListRegion to view the regions of existing assets and then call SddpListBucketStatus to query the buckets in each region.
+   * 
+   * @param request - SddpSyncAssetsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpSyncAssetsResponse
+   */
+  async sddpSyncAssetsWithOptions(request: $_model.SddpSyncAssetsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpSyncAssetsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpSyncAssets",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpSyncAssetsResponse>(await this.callApi(params, req, runtime), new $_model.SddpSyncAssetsResponse({}));
+  }
+
+  /**
+   * Asynchronously triggers the synchronization of Object Storage Service (OSS) bucket assets for the current account. After the request is accepted, you can query the synchronized asset records.
+   * 
+   * @remarks
+   * Accepted indicates that the synchronization request is accepted. You can call SddpListRegion to view the regions of existing assets and then call SddpListBucketStatus to query the buckets in each region.
+   * 
+   * @param request - SddpSyncAssetsRequest
+   * @returns SddpSyncAssetsResponse
+   */
+  async sddpSyncAssets(request: $_model.SddpSyncAssetsRequest): Promise<$_model.SddpSyncAssetsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpSyncAssetsWithOptions(request, runtime);
+  }
+
+  /**
+   * Pauses or resumes the periodic recognition task for a specified OSS bucket.
+   * 
+   * @remarks
+   * Pausing prevents subsequent periodic scheduling and stops subtasks that are still being created or running. After resumption, subsequent tasks continue to be scheduled based on the original cycle.
+   * 
+   * @param request - SddpUpdateTaskStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpUpdateTaskStatusResponse
+   */
+  async sddpUpdateTaskStatusWithOptions(request: $_model.SddpUpdateTaskStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpUpdateTaskStatusResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpUpdateTaskStatus",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpUpdateTaskStatusResponse>(await this.callApi(params, req, runtime), new $_model.SddpUpdateTaskStatusResponse({}));
+  }
+
+  /**
+   * Pauses or resumes the periodic recognition task for a specified OSS bucket.
+   * 
+   * @remarks
+   * Pausing prevents subsequent periodic scheduling and stops subtasks that are still being created or running. After resumption, subsequent tasks continue to be scheduled based on the original cycle.
+   * 
+   * @param request - SddpUpdateTaskStatusRequest
+   * @returns SddpUpdateTaskStatusResponse
+   */
+  async sddpUpdateTaskStatus(request: $_model.SddpUpdateTaskStatusRequest): Promise<$_model.SddpUpdateTaskStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpUpdateTaskStatusWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the model switch or AI recognition switch for a specified recognition model in the built-in new national standard template for OSS for the current account.
+   * 
+   * @remarks
+   * Use SddpGetTemplate to obtain the model ID whose CategoryType is 1. Specify at least one of Status and LlmStatus. If you specify only one of them, the other switch retains its existing settings.
+   * 
+   * @param request - SddpUpdateTemplateRuleStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SddpUpdateTemplateRuleStatusResponse
+   */
+  async sddpUpdateTemplateRuleStatusWithOptions(request: $_model.SddpUpdateTemplateRuleStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SddpUpdateTemplateRuleStatusResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.llmStatus)) {
+      query["LlmStatus"] = request.llmStatus;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SddpUpdateTemplateRuleStatus",
+      version: "2024-02-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SddpUpdateTemplateRuleStatusResponse>(await this.callApi(params, req, runtime), new $_model.SddpUpdateTemplateRuleStatusResponse({}));
+  }
+
+  /**
+   * Modifies the model switch or AI recognition switch for a specified recognition model in the built-in new national standard template for OSS for the current account.
+   * 
+   * @remarks
+   * Use SddpGetTemplate to obtain the model ID whose CategoryType is 1. Specify at least one of Status and LlmStatus. If you specify only one of them, the other switch retains its existing settings.
+   * 
+   * @param request - SddpUpdateTemplateRuleStatusRequest
+   * @returns SddpUpdateTemplateRuleStatusResponse
+   */
+  async sddpUpdateTemplateRuleStatus(request: $_model.SddpUpdateTemplateRuleStatusRequest): Promise<$_model.SddpUpdateTemplateRuleStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.sddpUpdateTemplateRuleStatusWithOptions(request, runtime);
+  }
+
+  /**
+   * Upgrades the Sensitive Data Discovery and Protection (SDDP) version.
    * 
    * @param request - UpgradeSddpVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UpgradeSddpVersionResponse
    */
-  async upgradeSddpVersionWithOptions(request: UpgradeSddpVersionRequest, runtime: $Util.RuntimeOptions): Promise<UpgradeSddpVersionResponse> {
-    Util.validateModel(request);
+  async upgradeSddpVersionWithOptions(request: $_model.UpgradeSddpVersionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpgradeSddpVersionResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.clientToken)) {
+    if (!$dara.isNull(request.clientToken)) {
       query["ClientToken"] = request.clientToken;
     }
 
-    if (!Util.isUnset(request.ossVersion)) {
+    if (!$dara.isNull(request.ossVersion)) {
       query["OssVersion"] = request.ossVersion;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "UpgradeSddpVersion",
       version: "2024-02-22",
       protocol: "HTTPS",
@@ -239,17 +1451,17 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<UpgradeSddpVersionResponse>(await this.callApi(params, req, runtime), new UpgradeSddpVersionResponse({}));
+    return $dara.cast<$_model.UpgradeSddpVersionResponse>(await this.callApi(params, req, runtime), new $_model.UpgradeSddpVersionResponse({}));
   }
 
   /**
-   * 升级敏感数据保护版本
+   * Upgrades the Sensitive Data Discovery and Protection (SDDP) version.
    * 
    * @param request - UpgradeSddpVersionRequest
    * @returns UpgradeSddpVersionResponse
    */
-  async upgradeSddpVersion(request: UpgradeSddpVersionRequest): Promise<UpgradeSddpVersionResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  async upgradeSddpVersion(request: $_model.UpgradeSddpVersionRequest): Promise<$_model.UpgradeSddpVersionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.upgradeSddpVersionWithOptions(request, runtime);
   }
 
