@@ -29,6 +29,14 @@ export class ExperimentPlanData extends $dara.Model {
   datasetId?: string;
   /**
    * @remarks
+   * The dataset historical version number.
+   * 
+   * @example
+   * v1
+   */
+  datasetVersion?: string;
+  /**
+   * @remarks
    * The description.
    * 
    * @example
@@ -104,6 +112,7 @@ export class ExperimentPlanData extends $dara.Model {
       config: 'config',
       createdAt: 'createdAt',
       datasetId: 'datasetId',
+      datasetVersion: 'datasetVersion',
       description: 'description',
       experimentCount: 'experimentCount',
       experimentType: 'experimentType',
@@ -121,6 +130,7 @@ export class ExperimentPlanData extends $dara.Model {
       config: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       createdAt: 'number',
       datasetId: 'string',
+      datasetVersion: 'string',
       description: 'string',
       experimentCount: 'number',
       experimentType: 'string',

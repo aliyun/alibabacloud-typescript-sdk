@@ -7,12 +7,15 @@ import { PromptTemplateItem } from "./PromptTemplateItem";
 export class ExperimentConfig extends $dara.Model {
   /**
    * @remarks
-   * The endpoint connector ID, which is required in user or agent mode.
+   * The ID of the endpoint connector. This parameter is required when the mode is set to user or agent.
+   * 
+   * @example
+   * otv-odezh-1x1h75w7330v19783f2n4ootvro96751
    */
   endpointConnectorId?: string;
   /**
    * @remarks
-   * The experiment label (A, B, C, D, or E).
+   * The experiment label (A/B/C/D/E).
    * 
    * @example
    * A
@@ -20,7 +23,7 @@ export class ExperimentConfig extends $dara.Model {
   label?: string;
   /**
    * @remarks
-   * The model name, which can be set to agent for agent scenarios.
+   * The model name. Set this parameter to agent for agent scenarios.
    * 
    * @example
    * qwen-max
@@ -49,7 +52,7 @@ export class ExperimentConfig extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The prompt message template, which supports {{variable name}} placeholders.
+   * The prompt message template. This template supports the {{variable name}} placeholder.
    * 
    * @example
    * [{"role":"user","content":"Please answer: {{question}}"}]
@@ -57,7 +60,7 @@ export class ExperimentConfig extends $dara.Model {
   promptTemplate?: PromptTemplateItem[];
   /**
    * @remarks
-   * The agent request body template, which is required in agent mode and supports {{variable name}} placeholders.
+   * The request body template for the agent. This parameter is required in agent mode and supports the {{variable name}} placeholder.
    * 
    * @example
    * {"input":"{{question}}"}
@@ -65,7 +68,7 @@ export class ExperimentConfig extends $dara.Model {
   requestBodyTemplate?: string;
   /**
    * @remarks
-   * The agent request header template, which is optional in agent mode and supports {{variable name}} placeholders.
+   * The request header template for the agent. This parameter is optional in agent mode and supports the {{variable name}} placeholder.
    * 
    * @example
    * {"Content-Type: application/json" }
@@ -73,7 +76,7 @@ export class ExperimentConfig extends $dara.Model {
   requestHeaderTemplate?: string;
   /**
    * @remarks
-   * The agent request method. Valid values: POST (default) and GET.
+   * The request method for the agent. Valid values: POST (default) and GET.
    * 
    * @example
    * POST

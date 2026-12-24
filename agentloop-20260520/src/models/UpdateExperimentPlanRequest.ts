@@ -31,6 +31,14 @@ export class UpdateExperimentPlanRequest extends $dara.Model {
   datasetProject?: string;
   /**
    * @remarks
+   * Optional. If omitted, the original value is retained. If an empty string or an explicit null is specified, the system reverts to the current real-time data.
+   * 
+   * @example
+   * v1
+   */
+  datasetVersion?: string;
+  /**
+   * @remarks
    * The description.
    * 
    * @example
@@ -106,6 +114,7 @@ export class UpdateExperimentPlanRequest extends $dara.Model {
       config: 'config',
       datasetId: 'datasetId',
       datasetProject: 'datasetProject',
+      datasetVersion: 'datasetVersion',
       description: 'description',
       evaluators: 'evaluators',
       experimentType: 'experimentType',
@@ -123,6 +132,7 @@ export class UpdateExperimentPlanRequest extends $dara.Model {
       config: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       datasetId: 'string',
       datasetProject: 'string',
+      datasetVersion: 'string',
       description: 'string',
       evaluators: { 'type': 'array', 'itemType': Evaluator },
       experimentType: 'string',

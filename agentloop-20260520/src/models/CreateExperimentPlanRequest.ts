@@ -23,6 +23,14 @@ export class CreateExperimentPlanRequest extends $dara.Model {
   datasetId?: string;
   /**
    * @remarks
+   * Optional. If missing or blank, the current real-time data is used.
+   * 
+   * @example
+   * v1
+   */
+  datasetVersion?: string;
+  /**
+   * @remarks
    * The description of the experiment plan.
    * 
    * @example
@@ -103,6 +111,7 @@ export class CreateExperimentPlanRequest extends $dara.Model {
     return {
       config: 'config',
       datasetId: 'datasetId',
+      datasetVersion: 'datasetVersion',
       description: 'description',
       evaluators: 'evaluators',
       experimentType: 'experimentType',
@@ -119,6 +128,7 @@ export class CreateExperimentPlanRequest extends $dara.Model {
     return {
       config: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       datasetId: 'string',
+      datasetVersion: 'string',
       description: 'string',
       evaluators: { 'type': 'array', 'itemType': Evaluator },
       experimentType: 'string',

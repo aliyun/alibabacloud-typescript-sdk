@@ -55,6 +55,14 @@ export class ExperimentRecord extends $dara.Model {
   datasetProject?: string;
   /**
    * @remarks
+   * The dataset historical version number.
+   * 
+   * @example
+   * v1
+   */
+  datasetVersion?: string;
+  /**
+   * @remarks
    * The error message.
    * 
    * @example
@@ -197,6 +205,7 @@ export class ExperimentRecord extends $dara.Model {
       dataSourceType: 'dataSourceType',
       datasetId: 'datasetId',
       datasetProject: 'datasetProject',
+      datasetVersion: 'datasetVersion',
       errorMessage: 'errorMessage',
       evaluationTaskId: 'evaluationTaskId',
       evaluators: 'evaluators',
@@ -225,6 +234,7 @@ export class ExperimentRecord extends $dara.Model {
       dataSourceType: 'string',
       datasetId: 'string',
       datasetProject: 'string',
+      datasetVersion: 'string',
       errorMessage: 'string',
       evaluationTaskId: 'string',
       evaluators: { 'type': 'array', 'itemType': Evaluator },

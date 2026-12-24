@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetLoopieArtifactDownloadUrlRequest extends $dara.Model {
   /**
    * @remarks
+   * The path of the artifact file. Specify a file under threads/{threadId}/ or upload/. The maximum length of the path is 1,024 bytes.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class GetLoopieArtifactDownloadUrlRequest extends $dara.Model {
   artifactPath?: string;
   /**
    * @remarks
+   * The service name of the Loopie assistant. Set this parameter to agentloop_bot.
+   * 
    * This parameter is required.
    * 
    * @example

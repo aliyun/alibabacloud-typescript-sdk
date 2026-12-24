@@ -31,6 +31,14 @@ export class GetExperimentPlanResponseBody extends $dara.Model {
   datasetId?: string;
   /**
    * @remarks
+   * The historical version number of the dataset.
+   * 
+   * @example
+   * v1
+   */
+  datasetVersion?: string;
+  /**
+   * @remarks
    * The description.
    * 
    * @example
@@ -138,6 +146,7 @@ export class GetExperimentPlanResponseBody extends $dara.Model {
       config: 'config',
       createdAt: 'createdAt',
       datasetId: 'datasetId',
+      datasetVersion: 'datasetVersion',
       description: 'description',
       evaluators: 'evaluators',
       experimentType: 'experimentType',
@@ -159,6 +168,7 @@ export class GetExperimentPlanResponseBody extends $dara.Model {
       config: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       createdAt: 'number',
       datasetId: 'string',
+      datasetVersion: 'string',
       description: 'string',
       evaluators: { 'type': 'array', 'itemType': Evaluator },
       experimentType: 'string',
