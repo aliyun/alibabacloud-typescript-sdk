@@ -112,7 +112,7 @@ export class UpdateNodePoolComponentInstanceRequestRollingPolicy extends $dara.M
   maxParallelism?: number;
   /**
    * @remarks
-   * The automatic pause policy during the node upgrade process. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
+   * The automatic pause policy during the node upgrade. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
    * 
    * @example
    * NotPause
@@ -148,7 +148,7 @@ export class UpdateNodePoolComponentInstanceRequestRollingPolicy extends $dara.M
 export class UpdateNodePoolComponentInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The node component configuration.
+   * The configuration of the node component.
    */
   config?: UpdateNodePoolComponentInstanceRequestConfig;
   /**
@@ -171,7 +171,7 @@ export class UpdateNodePoolComponentInstanceRequest extends $dara.Model {
   rollingPolicy?: UpdateNodePoolComponentInstanceRequestRollingPolicy;
   /**
    * @remarks
-   * The node component version.
+   * The version of the node component.
    * 
    * @example
    * 1.33.3-aliyun.1

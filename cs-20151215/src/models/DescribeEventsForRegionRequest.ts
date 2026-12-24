@@ -21,7 +21,10 @@ export class DescribeEventsForRegionRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Set the value to the next_token value returned by the previous API call.
+   * The pagination token. Set the value to the next_token value returned from the previous API call.
+   * 
+   * @example
+   * 0123456789ab4cde8f0123456789abcd
    */
   nextToken?: string;
   /**
@@ -34,7 +37,7 @@ export class DescribeEventsForRegionRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of results to display per page.
+   * The maximum number of results to display on each page.
    * 
    * Valid values: 1 to 100.
    * 

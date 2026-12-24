@@ -55,7 +55,7 @@ export class AttachInstancesResponseBodyList extends $dara.Model {
 export class AttachInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of node addition information.
+   * The list of node addition results.
    */
   list?: AttachInstancesResponseBodyList[];
   /**

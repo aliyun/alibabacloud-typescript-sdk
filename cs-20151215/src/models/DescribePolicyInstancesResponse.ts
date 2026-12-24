@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePolicyInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The UID of the policy instance enforcer.
+   * The UID of the policy instance implementer.
    * 
    * @example
    * 16298168****
@@ -69,10 +69,14 @@ export class DescribePolicyInstancesResponseBody extends $dara.Model {
   policySeverity?: string;
   /**
    * @remarks
-   * The enforcement scope of the policy instance. A value of "*" indicates all namespaces in the cluster. Otherwise, the names of the target namespaces are returned, separated by commas (,).
+   * The enforcement scope of the policy instance.
+   * 
+   * A value of * indicates all namespaces in the cluster.
+   * 
+   * Otherwise, the names of the affected namespaces are returned. Multiple namespaces are separated by commas (,).
    * 
    * @example
-   * *
+   * nwnyxfi
    */
   policyScope?: string;
   /**
@@ -89,7 +93,7 @@ export class DescribePolicyInstancesResponseBody extends $dara.Model {
   policyAction?: string;
   /**
    * @remarks
-   * **[Deprecated]** The creation time. Do not use this parameter.
+   * **[Deprecated]** The creation time. Do not use this field.
    * 
    * @example
    * 2024-10-29T18:09:12+08:00
@@ -99,7 +103,7 @@ export class DescribePolicyInstancesResponseBody extends $dara.Model {
   created?: string;
   /**
    * @remarks
-   * **[Deprecated]** The update time. Do not use this parameter.
+   * **[Deprecated]** The update time. Do not use this field.
    * 
    * @example
    * 2024-10-29T18:09:12+08:00
@@ -109,7 +113,7 @@ export class DescribePolicyInstancesResponseBody extends $dara.Model {
   updated?: string;
   /**
    * @remarks
-   * **[Deprecated]** The resource ID. Do not use this parameter.
+   * **[Deprecated]** The resource ID. Do not use this field.
    * 
    * @example
    * 123456***
@@ -119,7 +123,7 @@ export class DescribePolicyInstancesResponseBody extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * **[Deprecated]** The count of processed violations in the cluster. Do not use this parameter.
+   * **[Deprecated]** The count of processed violations in the cluster. Do not use this field.
    * 
    * @example
    * 0
@@ -129,7 +133,7 @@ export class DescribePolicyInstancesResponseBody extends $dara.Model {
   totalViolations?: number;
   /**
    * @remarks
-   * **[Deprecated]** The deletion status. Do not use this parameter.
+   * **[Deprecated]** The deletion status. Do not use this field.
    * 
    * @example
    * 0

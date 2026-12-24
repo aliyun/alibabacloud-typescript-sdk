@@ -7,7 +7,7 @@ export class UpgradeClusterRequestRollingPolicy extends $dara.Model {
    * @remarks
    * The maximum number of worker nodes that can be upgraded in parallel per batch.
    * 
-   * During the worker node upgrade process, nodes are upgraded in sequence based on the specified maximum parallelism. The number of nodes upgraded in each batch increases in the sequence of 1, 2, 4, 8, and so on, until the maximum parallelism is reached. After the maximum parallelism is reached, each subsequent batch upgrades the maximum number of nodes in parallel.
+   * During the worker node upgrade process, nodes are upgraded in sequence based on the specified maximum parallelism. The number of nodes upgraded in each batch increases in the sequence of 1, 2, 4, 8, and so on, until the maximum parallelism is reached. After the maximum parallelism is reached, each batch upgrades the maximum number of nodes in parallel.
    * 
    * @example
    * 3
@@ -39,7 +39,7 @@ export class UpgradeClusterRequestRollingPolicy extends $dara.Model {
 export class UpgradeClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]** Do not specify this parameter.
+   * **[Deprecated]** You do not need to specify this parameter.
    * 
    * @example
    * null
@@ -74,7 +74,7 @@ export class UpgradeClusterRequest extends $dara.Model {
   rollingPolicy?: UpgradeClusterRequestRollingPolicy;
   /**
    * @remarks
-   * **[Deprecated]** Use the next_version parameter instead.
+   * **[Deprecated]** Use the `next_version` parameter instead.
    * 
    * @example
    * null

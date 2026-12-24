@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QuotasValue extends $dara.Model {
   /**
    * @remarks
-   * The quota value. If the quota is exceeded, [submit an application in Quota Center](https://quotas.console.aliyun.com/products/csk/quotas) to increase the quota.
+   * The quota value. To increase the quota, [submit an application in Quota Center](https://quotas.console.aliyun.com/products/csk/quotas).
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class QuotasValue extends $dara.Model {
   operationCode?: string;
   /**
    * @remarks
-   * Specifies whether the quota can be adjusted.
+   * Specifies whether the quota is adjustable.
    * 
    * @example
    * true

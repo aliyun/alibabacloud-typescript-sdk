@@ -246,6 +246,7 @@ export { ListNodePoolComponentsResponseBodyComponents } from './ListNodePoolComp
 export { ListOperationPlansResponseBodyPlans } from './ListOperationPlansResponseBody';
 export { ListOperationPlansForRegionResponseBodyPlansStateReason } from './ListOperationPlansForRegionResponseBody';
 export { ListOperationPlansForRegionResponseBodyPlans } from './ListOperationPlansForRegionResponseBody';
+export { ListSessionsResponseBodySessions } from './ListSessionsResponseBody';
 export { ListTagResourcesResponseBodyTagResourcesTagResource } from './ListTagResourcesResponseBody';
 export { ListTagResourcesResponseBodyTagResources } from './ListTagResourcesResponseBody';
 export { ListUserKubeConfigStatesResponseBodyPage } from './ListUserKubeConfigStatesResponseBody';
@@ -566,6 +567,9 @@ export { ListOperationPlansResponse } from './ListOperationPlansResponse';
 export { ListOperationPlansForRegionRequest } from './ListOperationPlansForRegionRequest';
 export { ListOperationPlansForRegionResponseBody } from './ListOperationPlansForRegionResponseBody';
 export { ListOperationPlansForRegionResponse } from './ListOperationPlansForRegionResponse';
+export { ListSessionsRequest } from './ListSessionsRequest';
+export { ListSessionsResponseBody } from './ListSessionsResponseBody';
+export { ListSessionsResponse } from './ListSessionsResponse';
 export { ListTagResourcesRequest } from './ListTagResourcesRequest';
 export { ListTagResourcesShrinkRequest } from './ListTagResourcesShrinkRequest';
 export { ListTagResourcesResponseBody } from './ListTagResourcesResponseBody';

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClusterTasksRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results to return per request.
+   * The maximum number of results to return for a single request.
    * 
    * @example
    * 100
@@ -13,7 +13,10 @@ export class DescribeClusterTasksRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Set the value to the next_token parameter value returned from the previous API call.
+   * The query token. Set the value to the next_token value returned from the previous API call.
+   * 
+   * @example
+   * 0123456789ab4cde8f0123456789abcd
    */
   nextToken?: string;
   /**
@@ -26,7 +29,7 @@ export class DescribeClusterTasksRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of items per page.
+   * The number of entries to return on each page.
    * 
    * @example
    * 20

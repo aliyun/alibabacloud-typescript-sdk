@@ -13,7 +13,7 @@ export class InvokeAgentResponseBodyOutcomeInterrupts extends $dara.Model {
   expiresAt?: string;
   /**
    * @remarks
-   * The interrupt ID, which is used as resume[].interruptId when resuming the run.
+   * The ID of the interrupt. This ID is used as resume[].interruptId when resuming the run.
    * 
    * This parameter is required.
    * 
@@ -26,12 +26,12 @@ export class InvokeAgentResponseBodyOutcomeInterrupts extends $dara.Model {
    * The approval description or follow-up question text displayed to the user.
    * 
    * @example
-   * Do you want to proceed?
+   * Execute?
    */
   message?: string;
   /**
    * @remarks
-   * The optional extension information of the interrupt, which cannot replace tool events.
+   * The optional extension information of the interrupt. This information cannot replace tool events.
    * 
    * @example
    * {}
@@ -49,7 +49,7 @@ export class InvokeAgentResponseBodyOutcomeInterrupts extends $dara.Model {
   reason?: string;
   /**
    * @remarks
-   * The JSON Schema for the response. Tool approval requires decision=yes/no, and follow-up questions use strings.
+   * The JSON schema of the response. Tool approval requires decision=yes/no, and follow-up questions use strings.
    * 
    * @example
    * {"type":"object","properties":{"decision":{"type":"string","enum":["yes","no"]}},"required":["decision"]}
@@ -57,7 +57,7 @@ export class InvokeAgentResponseBodyOutcomeInterrupts extends $dara.Model {
   responseSchema?: { [key: string]: any };
   /**
    * @remarks
-   * The optional associated tool invoke ID, which is the same as the toolCallId of the preceding TOOL_CALL_START event.
+   * The optional associated tool invoke ID. This ID is the same as the toolCallId of the preceding TOOL_CALL_START event.
    * 
    * @example
    * call-1
@@ -113,7 +113,7 @@ export class InvokeAgentResponseBodyOutcome extends $dara.Model {
   interrupts?: InvokeAgentResponseBodyOutcomeInterrupts[];
   /**
    * @remarks
-   * The outcome type. A value of success indicates normal completion, and interrupt indicates waiting for a response. When the value is interrupt, the interrupts array contains at least one item.
+   * The outcome type. A value of success indicates normal completion. A value of interrupt indicates waiting for a response, and the interrupts array contains at least one item.
    * 
    * This parameter is required.
    * 
@@ -158,7 +158,7 @@ export class InvokeAgentResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The tool output text for the TOOL_CALL_RESULT event, which may be truncated.
+   * The output text of the tool for the TOOL_CALL_RESULT event. The text may be truncated.
    * 
    * @example
    * done
@@ -166,7 +166,7 @@ export class InvokeAgentResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The incremental fragment of text, reasoning, or tool parameters. Fragments with the same ID are concatenated in order.
+   * The incremental fragment of text, reasoning, or tool parameters. Fragments with the same ID are concatenated in sequence.
    * 
    * @example
    * Hello
@@ -214,7 +214,7 @@ export class InvokeAgentResponseBody extends $dara.Model {
   parentMessageId?: string;
   /**
    * @remarks
-   * The role of the message. The role is assistant for text messages and tool for tool results.
+   * The role of the message. The role is assistant for current text messages and tool for tool results.
    * 
    * @example
    * assistant
@@ -230,7 +230,7 @@ export class InvokeAgentResponseBody extends $dara.Model {
   runId?: string;
   /**
    * @remarks
-   * The session snapshot for the STATE_SNAPSHOT event, which includes sessionId and requestId.
+   * The thread snapshot for the STATE_SNAPSHOT event, which includes sessionId and requestId.
    * 
    * @example
    * {"sessionId":"abcdef0123456789abcdef0123456789","requestId":"req-1"}
@@ -238,7 +238,7 @@ export class InvokeAgentResponseBody extends $dara.Model {
   snapshot?: any;
   /**
    * @remarks
-   * The thread ID for RUN_STARTED and RUN_FINISHED events. It is consistent with the request and the session snapshot.
+   * The thread ID for RUN_STARTED and RUN_FINISHED events. This ID is consistent with the request and the thread snapshot.
    * 
    * @example
    * abcdef0123456789abcdef0123456789
@@ -246,7 +246,7 @@ export class InvokeAgentResponseBody extends $dara.Model {
   threadId?: string;
   /**
    * @remarks
-   * The tool invoke ID. It associates TOOL_CALL_START/ARGS/END/RESULT events with approval interrupts.
+   * The tool invoke ID. This ID associates TOOL_CALL_START, ARGS, END, and RESULT events with approval breaks.
    * 
    * @example
    * call-1
@@ -262,7 +262,7 @@ export class InvokeAgentResponseBody extends $dara.Model {
   toolCallName?: string;
   /**
    * @remarks
-   * The event type of the SSE data object. For the required fields of each event type, see the response description.
+   * The event type of the Server-Sent Events (SSE) data object. For the required fields of each event type, see the response description.
    * 
    * This parameter is required.
    * 
@@ -272,7 +272,7 @@ export class InvokeAgentResponseBody extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The extension value of the CUSTOM event, which can be any JSON object or null.
+   * The extension value of the CUSTOM event. The value can be any JSON object or null.
    * 
    * @example
    * {"reference":null,"actions":[],"messageId":null}

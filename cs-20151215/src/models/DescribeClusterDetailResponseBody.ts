@@ -8,7 +8,7 @@ import { InstanceMetadataOptions } from "./InstanceMetadataOptions";
 export class DescribeClusterDetailResponseBodyAutoMode extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether auto mode is enabled.
+   * Specifies whether to enable the intelligent managed mode.
    * 
    * @example
    * false
@@ -38,7 +38,7 @@ export class DescribeClusterDetailResponseBodyAutoMode extends $dara.Model {
 export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether auto-renewal is enabled for the node.
+   * Specifies whether to enable auto-renewal for the nodes.
    * 
    * @example
    * true
@@ -46,7 +46,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   autoRenew?: boolean;
   /**
    * @remarks
-   * The auto-renewal period for the node.
+   * The auto-renewal period for the nodes.
    * 
    * @example
    * 1
@@ -54,7 +54,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   autoRenewPeriod?: number;
   /**
    * @remarks
-   * The billing method for the control plane node.
+   * The billing method for the control plane nodes.
    * 
    * @example
    * PrePaid
@@ -62,7 +62,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   chargeType?: string;
   /**
    * @remarks
-   * Specifies whether CloudMonitor is installed on the node.
+   * Specifies whether to install the CloudMonitor agent on the nodes.
    * 
    * @example
    * true
@@ -70,7 +70,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   cloudMonitorFlags?: boolean;
   /**
    * @remarks
-   * The CPU management policy for the node.
+   * The CPU management policy for the nodes.
    * 
    * @example
    * none
@@ -102,12 +102,12 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   imageType?: string;
   /**
    * @remarks
-   * The metadata access configuration for the ECS instance.
+   * The metadata access configuration for the ECS instances.
    */
   instanceMetadataOptions?: InstanceMetadataOptions;
   /**
    * @remarks
-   * The instance types of the node.
+   * The instance types of the nodes.
    */
   instanceTypes?: string[];
   /**
@@ -120,7 +120,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   keyPair?: string;
   /**
    * @remarks
-   * The service port range for nodes.
+   * The service port range for the nodes.
    * 
    * @example
    * 30000-32767
@@ -128,7 +128,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   nodePortRange?: string;
   /**
    * @remarks
-   * The subscription period for the node.
+   * The subscription period for the nodes.
    * 
    * @example
    * 1
@@ -136,7 +136,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   period?: number;
   /**
    * @remarks
-   * The unit of the subscription period for the node.
+   * The unit of the subscription period for the nodes.
    * 
    * @example
    * Month
@@ -152,7 +152,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   runtime?: string;
   /**
    * @remarks
-   * Specifies whether Alibaba Cloud OS security hardening is enabled.
+   * Specifies whether to enable security hardening for Alibaba Cloud OS.
    * 
    * @example
    * true
@@ -168,7 +168,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   size?: number;
   /**
    * @remarks
-   * Specifies whether MLPS 2.0 security hardening is enabled.
+   * Specifies whether to enable MLPS 2.0 security hardening.
    * 
    * @example
    * false
@@ -176,7 +176,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   socEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether performance bursting is enabled for the system cloud disk of the node.
+   * Specifies whether to enable bursting for the system cloud disks of the nodes.
    * 
    * @example
    * true
@@ -184,7 +184,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   systemDiskBurstingEnabled?: boolean;
   /**
    * @remarks
-   * The category of the system cloud disk for the node.
+   * The category of the system cloud disks for the nodes.
    * 
    * @example
    * cloud_essd
@@ -192,7 +192,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   systemDiskCategory?: string;
   /**
    * @remarks
-   * The performance level of the system cloud disk for the node. This parameter takes effect only for ESSDs.
+   * The performance level of the system cloud disks for the nodes. This parameter takes effect only for ESSDs.
    * 
    * @example
    * PL1
@@ -200,7 +200,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   systemDiskPerformanceLevel?: string;
   /**
    * @remarks
-   * The provisioned read and write IOPS for the system cloud disk of the node.
+   * The provisioned read and write IOPS for the system cloud disks of the nodes.
    * 
    * @example
    * 1000
@@ -208,7 +208,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   systemDiskProvisionedIops?: number;
   /**
    * @remarks
-   * The size of the system cloud disk for the node. The minimum value is 40.
+   * The size of the system cloud disks for the nodes. Minimum value: 40.
    * 
    * @example
    * 120
@@ -216,7 +216,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
   systemDiskSize?: number;
   /**
    * @remarks
-   * The ID of the automatic snapshot policy for the node.
+   * The ID of the automatic snapshot policy for the system cloud disks of the nodes.
    * 
    * @example
    * sp-2zej1nogjvovnz4z****
@@ -298,13 +298,13 @@ export class DescribeClusterDetailResponseBodyControlPlaneConfig extends $dara.M
 export class DescribeClusterDetailResponseBodyControlPlaneEndpointsConfigInternalDnsConfig extends $dara.Model {
   /**
    * @remarks
-   * The VPCs where the resolution of the internal domain name records takes effect. By default, this includes the VPC where the cluster is deployed.
+   * The VPC scope where the resolution of internal DNS records takes effect. By default, this includes the VPC where the cluster is deployed.
    */
   bindVpcs?: string[];
   /**
    * @remarks
-   * Specifies whether internal domain name access is enabled for the cluster. Valid values: 
-   * - true: Internal domain name access is enabled. Node-side components such as kubelet and kube-proxy access the API server by using the internal domain name.
+   * Specifies whether to enable internal DNS access for the cluster. Valid values: 
+   * - true: Internal DNS access is enabled. Node-side components such as kubelet and kube-proxy access the API server by using the internal domain name of the cluster.
    * 
    * @example
    * true
@@ -355,7 +355,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneEndpointsConfigLoadBal
   endpointType?: string;
   /**
    * @remarks
-   * The Server Load Balancer (SLB) instance associated with the endpoint.
+   * The SLB instance associated with the endpoint.
    * 
    * @example
    * nlb-0ogk9aaxxxxxxx
@@ -389,7 +389,7 @@ export class DescribeClusterDetailResponseBodyControlPlaneEndpointsConfigLoadBal
 export class DescribeClusterDetailResponseBodyControlPlaneEndpointsConfig extends $dara.Model {
   /**
    * @remarks
-   * The internal DNS configuration of the cluster, which applies to ACK managed clusters. The internal domain name is used by node-side system components such as kubelet and kube-proxy to access the API server. If internal domain name access is not enabled, node-side system components access the API server by using the CLB IP address.
+   * The internal DNS configuration of the cluster, which applies to ACK managed clusters. The internal domain name of the cluster is used by node-side system components such as kubelet and kube-proxy to access the API server. If internal domain name access is not enabled, node-side system components access the API server by using the IP address of the CLB instance.
    */
   internalDnsConfig?: DescribeClusterDetailResponseBodyControlPlaneEndpointsConfigInternalDnsConfig;
   /**
@@ -429,10 +429,12 @@ export class DescribeClusterDetailResponseBodyControlPlaneEndpointsConfig extend
 export class DescribeClusterDetailResponseBodyOperationPolicyClusterAutoUpgrade extends $dara.Model {
   /**
    * @remarks
-   * The automatic upgrade channel of the cluster. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html). Valid values:
-   * - patch: the latest patch version.
-   * - stable: the second latest minor version.
-   * - rapid: the latest minor version.
+   * The automatic upgrade channel for the cluster. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html).
+   * 
+   * Valid values:
+   * - patch: the latest patch version
+   * - stable: the second latest minor version
+   * - rapid: the latest minor version
    * 
    * @example
    * patch
@@ -440,7 +442,7 @@ export class DescribeClusterDetailResponseBodyOperationPolicyClusterAutoUpgrade 
   channel?: string;
   /**
    * @remarks
-   * Specifies whether to enable automatic cluster upgrade.
+   * Specifies whether automatic upgrade is enabled for the cluster.
    * 
    * @example
    * true
@@ -472,7 +474,7 @@ export class DescribeClusterDetailResponseBodyOperationPolicyClusterAutoUpgrade 
 export class DescribeClusterDetailResponseBodyOperationPolicy extends $dara.Model {
   /**
    * @remarks
-   * The automatic upgrade configuration of the cluster.
+   * The automatic upgrade configuration for the cluster.
    */
   clusterAutoUpgrade?: DescribeClusterDetailResponseBodyOperationPolicyClusterAutoUpgrade;
   static names(): { [key: string]: string } {
@@ -502,7 +504,7 @@ export class DescribeClusterDetailResponseBodyOperationPolicy extends $dara.Mode
 export class DescribeClusterDetailResponseBodyRrsaConfig extends $dara.Model {
   /**
    * @remarks
-   * The default audience of the OpenID Connect (OIDC) token. If multiple values are specified, they are separated by commas (,). The values are used as an array for the `aud` field in the OIDC token.
+   * The default audience of the OpenID Connect (OIDC) token. If multiple values are included, they are separated by commas (,). This value is used as an array for the `aud` field in the OIDC token.
    * 
    * @example
    * https://kubernetes.default.svc,https://example.***.com
@@ -510,7 +512,7 @@ export class DescribeClusterDetailResponseBodyRrsaConfig extends $dara.Model {
   audience?: string;
   /**
    * @remarks
-   * Specifies whether to enable RRSA.
+   * Specifies whether RRSA is enabled.
    * 
    * @example
    * true
@@ -518,7 +520,7 @@ export class DescribeClusterDetailResponseBodyRrsaConfig extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The issuer of the OIDC token. If multiple values are specified, they are separated by commas (,). The first value is used as the `iss` field in the OIDC token and the issuer URL of the OIDC identity provider (IdP).
+   * The issuer of the OIDC token. If multiple values are included, they are separated by commas (,). The first value is used as the `iss` field in the OIDC token and the issuer URL of the OIDC identity provider (IdP).
    * 
    * @example
    * https://oidc-ack-***,https://kubernetes.default.svc
@@ -526,12 +528,12 @@ export class DescribeClusterDetailResponseBodyRrsaConfig extends $dara.Model {
   issuer?: string;
   /**
    * @remarks
-   * The URL of the OIDC public key.
+   * The URL of the JSON Web Key Set (JWKS) for the OIDC IdP.
    */
   jwksUrl?: string;
   /**
    * @remarks
-   * The maximum validity period that can be configured for the OIDC token.
+   * The maximum configurable expiration time of the OIDC token.
    * 
    * @example
    * 12h
@@ -596,7 +598,7 @@ export class DescribeClusterDetailResponseBodyRrsaConfig extends $dara.Model {
 export class DescribeClusterDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The auto mode configuration.
+   * The intelligent managed mode configuration.
    */
   autoMode?: DescribeClusterDetailResponseBodyAutoMode;
   /**
@@ -617,15 +619,15 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The specifications of the cluster when cluster_type is set to ManagedKubernetes and profile is configured. Valid values:
+   * The specification of the cluster when `cluster_type` is set to `ManagedKubernetes` and `profile` is configured. Valid values:
    * 
-   * - ack.standard: Basic Edition. This is the default value if this parameter is left empty.
-   * - ack.pro.small: Pro Edition.
-   * - ack.pro.xlarge: Pro XL.
-   * - ack.pro.2xlarge: Pro 2XL.
-   * - ack.pro.4xlarge: Pro 4XL. You must contact customer service to apply for whitelist access.
+   * - `ack.standard`: Basic Edition. This is the default value if this parameter is left empty.
+   * - `ack.pro.small`: Pro Edition.
+   * - `ack.pro.xlarge`: Pro XL.
+   * - `ack.pro.2xlarge`: Pro 2XL.
+   * - `ack.pro.4xlarge`: Pro 4XL. To use this specification, contact customer service to apply for whitelist access.
    * 
-   * Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by the <props="china">[ACK Pro provisioned control plane](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane)<props="intl">[ACK Pro provisioned control plane](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane). By pre-allocating and dedicating control plane resources, these tiers ensure consistently high levels of API concurrency and pod scheduling capabilities. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.
+   * Pro XL, Pro 2XL, and Pro 4XL are three tiers provided by the <props="china">[ACK Pro provisioned control plane](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane)<props="intl">[ACK Pro provisioned control plane](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane). By pre-allocating and dedicating control plane resources, these tiers ensure consistently high levels of API concurrency and pod scheduling capabilities. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.
    * 
    * For more information about the cluster management fees for Pro Edition and provisioned control plane editions, see <props="china">[Cluster management fees](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee)<props="intl">[Cluster management fees](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee).
    * 
@@ -637,9 +639,11 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
    * @remarks
    * The cluster type. Valid values:
    * 
-   * - Kubernetes: ACK dedicated cluster.
-   * - ManagedKubernetes: ACK ACK cluster, including ACK ACK clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).
-   * - ExternalKubernetes: registered cluster.
+   * - `Kubernetes`: ACK dedicated cluster.
+   *  
+   * - `ManagedKubernetes`: ACK ACK clusters, including ACK ACK clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).
+   *  
+   * - `ExternalKubernetes`: registered cluster.
    * 
    * @example
    * Kubernetes
@@ -647,7 +651,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   clusterType?: string;
   /**
    * @remarks
-   * The Pod CIDR block for Flannel network configuration.
+   * The pod CIDR block for Flannel network configuration.
    * 
    * @example
    * 172.20.xx.xx/16
@@ -655,7 +659,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   containerCidr?: string;
   /**
    * @remarks
-   * The control plane configuration for an ACK dedicated cluster.
+   * The control plane configuration for dedicated clusters.
    */
   controlPlaneConfig?: DescribeClusterDetailResponseBodyControlPlaneConfig;
   /**
@@ -702,7 +706,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   dockerVersion?: string;
   /**
    * @remarks
-   * The instance ID of the Ingress LB for the cluster.
+   * The instance ID of the Server Load Balancer (SLB) used for the cluster Ingress.
    * 
    * @example
    * lb-2zehc05z3b8dwiifh****
@@ -712,7 +716,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   externalLoadbalancerId?: string;
   /**
    * @remarks
-   * The custom Subject Alternative Names (SANs) for the API server certificate.
+   * The custom Subject Alternative Names (SANs) of the API server certificate.
    */
   extraSans?: string[];
   /**
@@ -725,9 +729,9 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   initVersion?: string;
   /**
    * @remarks
-   * The IP protocol stack of the cluster. Valid values:
-   * - ipv4: The cluster supports only the IPv4 protocol stack.
-   * - dual: The cluster supports both IPv4 and IPv6 protocol stacks.
+   * The IP stack of the cluster. Valid values:
+   * - ipv4: Creates a cluster that supports only the IPv4 stack.
+   * - dual: Creates a cluster that supports both IPv4 and IPv6 stacks.
    * 
    * @example
    * ipv4
@@ -735,12 +739,12 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   ipStack?: string;
   /**
    * @remarks
-   * The maintenance window configuration of the cluster. This parameter takes effect only for managed clusters, namely ACK Pro clusters.
+   * The maintenance window configuration of the cluster. This configuration takes effect only for managed clusters, namely ACK Pro clusters.
    */
   maintenanceWindow?: MaintenanceWindow;
   /**
    * @remarks
-   * The access endpoint of the cluster, including the internal network access endpoint and the public network access endpoint.
+   * The access endpoints of the cluster, including the internal network access endpoint and the public network access endpoint.
    * 
    * @example
    * {\"intranet_api_server_endpoint\":\"https://192.168.xx.xx:6443\"***}
@@ -764,7 +768,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The network type of the cluster, such as VPC.
+   * The network type used by the cluster, such as VPC.
    * 
    * @example
    * vpc
@@ -782,7 +786,9 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   nextVersion?: string;
   /**
    * @remarks
-   * The size of the subnet mask allocated to nodes, which determines the number of IP addresses that can be allocated to each node. This parameter applies only to the Flannel network plugin.
+   * Applicable only to the Flannel network plugin. 
+   * 
+   * The size of the subnet mask allocated to nodes, which determines the number of IP addresses that can be allocated to each node.
    * 
    * @example
    * 26
@@ -802,12 +808,13 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   parameters?: { [key: string]: string };
   /**
    * @remarks
-   * Specifies whether to enable PrivateZone for the cluster. Valid values:  
+   * Specifies whether PrivateZone is enabled for the cluster.  
    * 
-   * - `true`: enabled.
-   * - `false`: disabled.
+   * Valid values:
+   * - `true`: Enabled.
+   * - `false`: Disabled.
    * 
-   * Default value: false.
+   * Default value: `false`.
    * 
    * @example
    * false
@@ -817,15 +824,13 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   privateZone?: boolean;
   /**
    * @remarks
-   * The subtype of the cluster. Valid values:
+   * The child class of the cluster.
    * 
-   * - `Default`: ACK managed cluster, including ACK cluster Pro and ACK cluster Basic.
-   *  
-   * - `Edge`: ACK Edge cluster, including ACK Edge cluster Pro and ACK Edge cluster Basic.
-   *  
-   * - `Serverless`: ACK Serverless cluster, including ACK Serverless cluster Pro and ACK Serverless cluster Basic.
-   *  
-   * - `Lingjun`: ACK Lingjun cluster, which provides only the Pro edition.
+   * Valid values:
+   * - `Default`: ACK managed clusters, including ACK cluster Pro Edition and ACK cluster Basic Edition.
+   * - `Edge`: ACK Edge clusters, including ACK Edge cluster Pro Edition and ACK Edge cluster Basic Edition.
+   * - `Serverless`: ACK Serverless clusters, including ACK Serverless cluster Pro Edition and ACK Serverless cluster Basic Edition.
+   * - `Lingjun`: ACK Lingjun clusters, providing only the Pro edition.
    * 
    * @example
    * Default
@@ -833,10 +838,11 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   profile?: string;
   /**
    * @remarks
-   * The kube-proxy mode. Valid values:
+   * The kube-proxy mode.
    * 
-   * - `iptables`: the mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes Services are configured by using iptables rules. This mode provides average performance and is significantly affected by the cluster scale. It is suitable for clusters with a small number of Services.
-   * - `ipvs`: the high-performance kube-proxy mode. Service discovery and load balancing for Kubernetes Services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of Services and scenarios that require high-performance load balancing.
+   * Valid values:
+   * - `iptables`: Uses the mature and stable kube-proxy mode, where service discovery and load balancing for Kubernetes Services are configured by using iptables rules. This mode provides average performance and is significantly affected by the cluster scale. It is suitable for clusters with a small number of Services.
+   * - `ipvs`: Uses the high-performance kube-proxy mode, where service discovery and load balancing for Kubernetes Services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of Services and scenarios that require high-performance load balancing.
    * 
    * @example
    * ipvs
@@ -873,7 +879,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * The CIDR block of the Service network.
+   * The CIDR block of the service network.
    * 
    * This parameter is required.
    * 
@@ -891,7 +897,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The cluster status. Valid values:
+   * The running status of the cluster. Valid values:
    * 
    * - `initial`: The cluster is being created.
    * - `failed`: The cluster creation failed.
@@ -915,7 +921,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use container_cidr to obtain the Pod CIDR block. The Pod CIDR block. It must be a valid private CIDR block, specifically one of the following CIDR blocks or their subnets: 10.0.0.0/8, 172.16.0.0/12 to 172.31.0.0/16, and 192.168.0.0/16. It cannot overlap with the CIDR block of the VPC or the CIDR blocks used by existing Kubernetes clusters in the VPC. It cannot be modified after the cluster is created. For more information about cluster network planning, see [Plan CIDR blocks for Kubernetes clusters in a VPC](https://help.aliyun.com/document_detail/~~86500~~).
+   * The Pod CIDR block.
    * 
    * @example
    * 172.20.xx.xx/16
@@ -925,7 +931,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   subnetCidr?: string;
   /**
    * @remarks
-   * The cluster version support policy. The value is case-sensitive. Valid values:
+   * The cluster version support policy. Valid values (case-sensitive):
    * - Standard: Standard support.
    * - Extended: Extended support. After the standard support period ends, the cluster enters the extended support period and continues to receive CVE patch updates.
    * If this policy is not set for an existing cluster, Standard is returned.
@@ -936,7 +942,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   supportPolicy?: string;
   /**
    * @remarks
-   * The cluster resource tags.
+   * The resource tags of the cluster.
    */
   tags?: Tag[];
   /**
@@ -965,7 +971,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * **[Deprecated]** To query the vSwitches for the control plane, use vswitch_ids. To query the vSwitches for the data plane, use the vswitch_ids of the node pool. The vSwitch ID.
+   * The vSwitch ID. **[Deprecated]** To query the vSwitches for the control plane, use vswitch_ids. To query the vSwitches for the data plane, query the vswitch_ids of the node pool.
    * 
    * @example
    * vsw-2zete8s4qocqg0mf6****,vsw-2zete8s4qocqg0mf6****
@@ -980,7 +986,7 @@ export class DescribeClusterDetailResponseBody extends $dara.Model {
   vswitchIds?: string[];
   /**
    * @remarks
-   * The name of the RAM role for worker nodes. It is used to authorize ECS instances as worker nodes in the cluster.
+   * The name of the Resource Access Management (RAM) role for worker nodes, which provides authorization for an ECS instance to serve as a worker node in the cluster.
    * 
    * @example
    * KubernetesWorkerRole-ec87d15b-edca-4302-933f-c8a16bf0****

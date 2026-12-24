@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateKMSEncryptionRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to disable the encryption at rest feature for Secrets.
+   * Specifies whether to disable the Secret encryption at rest feature.
    * 
    * * `true`: Disables the encryption at rest feature.
    * * `false`: Enables the encryption at rest feature.
@@ -16,14 +16,14 @@ export class UpdateKMSEncryptionRequest extends $dara.Model {
   disableEncryption?: boolean;
   /**
    * @remarks
-   * The KMS key ID used for the encryption at rest feature for Secrets.
+   * The KMS key ID used for the Secret encryption at rest feature.
    * 
-   * >Notice: You cannot use a service key. You can only use a master key or a customer master key (CMK). The key type must be `Aliyun_AES_256`, and the key usage must be `ENCRYPT/DECRYPT`.
-   * 
-   * 
+   * >Notice: You cannot use a service key. You must use a master key or a customer master key (CMK). The key type must be `Aliyun_AES_256`, and the key usage must be `ENCRYPT/DECRYPT`.
    * 
    * 
-   * >Warning: Do not disable or delete the KMS key in the KMS console or by calling API operations during the start or shutdown procedure of the encryption at rest feature, or after the feature is started. Otherwise, the cluster API server becomes inactive. As a result, objects such as Secrets and ServiceAccounts cannot be retrieved, which affects the normal operation of your applications.
+   * 
+   * 
+   * >Warning: Do not use the KMS console or OpenAPI to disable or delete this KMS key during the procedure of enabling or shutdown of the encryption at rest feature, or after the feature is successfully enabled. Otherwise, the cluster API server becomes inactive, which prevents you from retrieving objects such as Secrets and ServiceAccounts and affects the normal operation of your applications.
    * 
    * @example
    * key-abc***

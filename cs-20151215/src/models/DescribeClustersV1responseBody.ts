@@ -7,7 +7,7 @@ import { Tag } from "./Tag";
 export class DescribeClustersV1ResponseBodyClustersOperationPolicyClusterAutoUpgrade extends $dara.Model {
   /**
    * @remarks
-   * The cluster auto-upgrade channel. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html).
+   * The cluster auto upgrade channel. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html).
    * 
    * Valid values:
    * - patch: The latest patch version.
@@ -20,7 +20,7 @@ export class DescribeClustersV1ResponseBodyClustersOperationPolicyClusterAutoUpg
   channel?: string;
   /**
    * @remarks
-   * Indicates whether cluster auto-upgrade is enabled.
+   * Indicates whether cluster auto upgrade is enabled.
    * 
    * @example
    * true
@@ -52,7 +52,7 @@ export class DescribeClustersV1ResponseBodyClustersOperationPolicyClusterAutoUpg
 export class DescribeClustersV1ResponseBodyClustersOperationPolicy extends $dara.Model {
   /**
    * @remarks
-   * The cluster auto-upgrade.
+   * The cluster auto upgrade.
    */
   clusterAutoUpgrade?: DescribeClustersV1ResponseBodyClustersOperationPolicyClusterAutoUpgrade;
   static names(): { [key: string]: string } {
@@ -90,7 +90,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   clusterDomain?: string;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * c3fb96524f9274b4495df0f12a6b5****
@@ -98,7 +98,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The cluster specifications.
+   * The specification of the cluster.
    * 
    * @example
    * ack.standard
@@ -114,7 +114,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   clusterType?: string;
   /**
    * @remarks
-   * The Pod network CIDR block for Flannel network configuration.
+   * The CIDR block for pods in the Flannel network configuration.
    * 
    * @example
    * 172.20.xx.xx/16
@@ -122,7 +122,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   containerCidr?: string;
   /**
    * @remarks
-   * The cluster creation time.
+   * The time when the cluster was created.
    * 
    * @example
    * 2025-04-07T09:57:26+08:00
@@ -138,10 +138,10 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   currentVersion?: string;
   /**
    * @remarks
-   * Indicates whether deletion protection is enabled for the cluster to prevent accidental deletion through the console or API operations. Valid values:
+   * Indicates whether deletion protection is enabled for the cluster to prevent accidental deletion through the console or API. Valid values:
    * 
-   * - `true`: Deletion protection is enabled. The cluster cannot be deleted through the console or API operations.
-   * - `false`: Deletion protection is disabled. The cluster can be deleted through the console or API operations.
+   * - `true`: Deletion protection is enabled. The cluster cannot be deleted through the console or API.
+   * - `false`: Deletion protection is disabled. The cluster can be deleted through the console or API.
    * 
    * @example
    * true
@@ -149,7 +149,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   deletionProtection?: boolean;
   /**
    * @remarks
-   * The Docker version of the cluster.
+   * The Docker version used by the cluster.
    * 
    * @example
    * 19.03.5
@@ -159,7 +159,9 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   dockerVersion?: string;
   /**
    * @remarks
-   * The Ingress Server Load Balancer (SLB) instance in the cluster. Default instance type: guaranteed-performance (slb.s1.small).
+   * The ID of the Server Load Balancer (SLB) instance used for the Ingress in the cluster.
+   * 
+   * Default instance type: guaranteed-performance (slb.s1.small).
    * 
    * @example
    * lb-2vcrbmlevo6kjpgch****
@@ -169,7 +171,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   externalLoadbalancerId?: string;
   /**
    * @remarks
-   * The cluster version. For the Kubernetes versions supported by ACK, see [Kubernetes version overview](https://help.aliyun.com/document_detail/185269.html).
+   * The cluster version. For the Kubernetes versions supported by ACK, see [Overview of Kubernetes versions](https://help.aliyun.com/document_detail/185269.html).
    * 
    * @example
    * 1.32.1-aliyun.1
@@ -177,9 +179,9 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   initVersion?: string;
   /**
    * @remarks
-   * The IP protocol stack of the cluster. Valid values:
-   * - `ipv4`: Creates a cluster that supports only the IPv4 protocol stack.
-   * - `dual`: Creates a cluster that supports the dual-stack IPv4/IPv6 protocol stack.
+   * The IP stack of the cluster. Valid values:
+   * - ipv4: Creates a cluster that supports only the IPv4 stack.
+   * - dual: Creates a cluster that supports both IPv4 and IPv6 stacks.
    * 
    * @example
    * ipv4
@@ -187,12 +189,12 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   ipStack?: string;
   /**
    * @remarks
-   * The cluster maintenance window. This feature takes effect only in ACK managed clusters and ACK Serverless clusters.
+   * The maintenance window of the cluster. This feature takes effect only in ACK managed clusters and ACK Serverless clusters.
    */
   maintenanceWindow?: MaintenanceWindow;
   /**
    * @remarks
-   * The access addresses of the cluster API server, including the internal network access address and the public network access address.
+   * The access endpoints of the cluster API server, including the internal network access address and the public network access address.
    * 
    * @example
    * {\"api_server_endpoint\":\"\",\"intranet_api_server_endpoint\":\"https://192.168.xx.xx:6443\"}
@@ -200,7 +202,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   masterUrl?: string;
   /**
    * @remarks
-   * The metadata information of the cluster.
+   * The metadata of the cluster.
    * 
    * @example
    * {\"Addons\":[{\"config\":***}}
@@ -208,7 +210,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   metaData?: string;
   /**
    * @remarks
-   * The cluster name. Fuzzy match is supported.
+   * The cluster name. You can use this parameter to perform a fuzzy search.
    * 
    * @example
    * cluster-demo
@@ -239,12 +241,12 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   nextVersion?: string;
   /**
    * @remarks
-   * The automated O&M policy of the cluster.
+   * The cluster auto O&M policy.
    */
   operationPolicy?: DescribeClustersV1ResponseBodyClustersOperationPolicy;
   /**
    * @remarks
-   * The Private Zone configuration of the cluster. Valid values:
+   * Indicates whether Private Zone is enabled for the cluster. Valid values:
    * 
    * - `true`: Private Zone is enabled.
    * - `false`: Private Zone is disabled.
@@ -257,7 +259,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   privateZone?: boolean;
   /**
    * @remarks
-   * The cluster subtype.
+   * The subtype of the cluster.
    * 
    * @example
    * Default
@@ -267,7 +269,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
    * @remarks
    * The kube-proxy mode. Valid values:
    * 
-   * - `iptables`: The mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using iptables rules. However, the performance is average and heavily affected by the scale. This mode is suitable for clusters with a small number of services.
+   * - `iptables`: The mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using iptables rules. This mode provides average performance and is significantly affected by the scale of services. It is suitable for clusters with a small number of services.
    * - `ipvs`: The high-performance kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of services and scenarios that require high-performance load balancing.
    * 
    * @example
@@ -300,7 +302,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * The service network CIDR block.
+   * The CIDR block for services.
    * 
    * This parameter is required.
    * 
@@ -310,7 +312,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   serviceCidr?: string;
   /**
    * @remarks
-   * The current number of nodes in the cluster, including master nodes and worker nodes.
+   * The current number of nodes in the cluster, including the master node and worker nodes.
    * 
    * @example
    * 5
@@ -318,7 +320,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The running status of the cluster. Valid values:
+   * The running state of the cluster. Valid values:
    * 
    * - `initial`: The cluster is being created.
    * - `failed`: The cluster failed to be created.
@@ -333,7 +335,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
    * - `deleting`: The cluster is being deleted.
    * - `deleted`: The cluster is deleted.
    * - `delete_failed`: The cluster failed to be deleted.
-   * - `waiting`: The cluster is waiting to be connected.
+   * - `waiting`: Waiting for the accessed state.
    * - `disconnected`: The cluster is disconnected.
    * 
    * @example
@@ -342,7 +344,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use container_cidr to obtain the Pod network CIDR block.
+   * **[Deprecated]** Use container_cidr to obtain the pod CIDR block.
    * 
    * @example
    * null
@@ -396,7 +398,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
   vswitchIds?: string[];
   /**
    * @remarks
-   * The name of the worker RAM role, which is used to authorize ECS instances as worker nodes of the cluster.
+   * The name of the Resource Access Management (RAM) role for worker nodes, which is used for the authorization of an ECS instance to serve as a worker node in the cluster.
    * 
    * @example
    * KubernetesWorkerRole-ec87d15b-edca-4302-933f-c8a16bf0****
@@ -530,7 +532,7 @@ export class DescribeClustersV1ResponseBodyPageInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 20
@@ -538,7 +540,7 @@ export class DescribeClustersV1ResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries.
+   * The total count.
    * 
    * @example
    * 50
@@ -572,7 +574,7 @@ export class DescribeClustersV1ResponseBodyPageInfo extends $dara.Model {
 export class DescribeClustersV1ResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of cluster information.
+   * The list of cluster details.
    */
   clusters?: DescribeClustersV1ResponseBodyClusters[];
   /**

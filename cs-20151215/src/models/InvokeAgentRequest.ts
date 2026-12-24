@@ -101,7 +101,7 @@ export class InvokeAgentRequestForwardedProps extends $dara.Model {
 export class InvokeAgentRequestMessagesToolCallsFunction extends $dara.Model {
   /**
    * @remarks
-   * The JSON string of the tool invocation parameters, not an expanded object.
+   * The JSON string of the tool invoke parameters, not an expanded object.
    * 
    * @example
    * {}
@@ -149,7 +149,7 @@ export class InvokeAgentRequestMessagesToolCalls extends $dara.Model {
   encryptedValue?: string;
   /**
    * @remarks
-   * The function information of the historical tool invocation, including the name and arguments in JSON string format. The actual return values should be preserved in subsequent turns.
+   * The function information of the historical tool invoke, including the name and arguments in JSON string format. The actual return values should be preserved in subsequent turns.
    * 
    * @example
    * {"name": "xxx", "arguments": "xxx"}
@@ -173,7 +173,7 @@ export class InvokeAgentRequestMessagesToolCalls extends $dara.Model {
   metadata?: { [key: string]: any };
   /**
    * @remarks
-   * The tool invocation type. The value is fixed to function.
+   * The tool invoke type. Fixed to function.
    * 
    * @example
    * function
@@ -217,7 +217,7 @@ export class InvokeAgentRequestMessagesToolCalls extends $dara.Model {
 export class InvokeAgentRequestMessages extends $dara.Model {
   /**
    * @remarks
-   * The plain text content. This parameter can be omitted when the assistant only calls tools. Currently, only the text of the last user message is consumed.
+   * The plain text content. This parameter can be omitted when an assistant message only calls tools. Currently, only the text of the last user message is consumed.
    * 
    * @example
    * hello
@@ -225,7 +225,7 @@ export class InvokeAgentRequestMessages extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The encrypted content of the tool invocation. The example is only a placeholder value.
+   * The encrypted content used to invoke a tool. The example is only a placeholder value.
    * 
    * @example
    * ""
@@ -265,7 +265,7 @@ export class InvokeAgentRequestMessages extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * The sub-agent invocation ID.
+   * The sub-agent call ID.
    * 
    * @example
    * 64ea4d94937a4c5c84e2b3b814d14696
@@ -281,7 +281,7 @@ export class InvokeAgentRequestMessages extends $dara.Model {
   toolCallId?: string;
   /**
    * @remarks
-   * A structured tool invocation in the historical assistant message. The id, type, and function returned by the server are preserved.
+   * A structured tool invoke in a historical assistant message. The id, type, and function returned by the server are preserved.
    */
   toolCalls?: InvokeAgentRequestMessagesToolCalls[];
   static names(): { [key: string]: string } {
@@ -338,7 +338,7 @@ export class InvokeAgentRequestResume extends $dara.Model {
   interruptId?: string;
   /**
    * @remarks
-   * The arbitrary JSON response payload. Tool approval uses an object with decision=yes/no, and ask_human uses a string.
+   * The arbitrary JSON response. Tool approval uses an object with decision=yes/no, and ask_human uses a string.
    * 
    * @example
    * {"decision":"yes"}
@@ -346,7 +346,7 @@ export class InvokeAgentRequestResume extends $dara.Model {
   payload?: any;
   /**
    * @remarks
-   * The response status. Valid values: resolved and cancelled. Both approval and rejection use resolved, which are distinguished by payload.decision.
+   * The response status. Valid values: resolved and cancelled. Both approval and rejection use resolved, which is distinguished by payload.decision.
    * 
    * @example
    * resolved
@@ -408,7 +408,7 @@ export class InvokeAgentRequestTools extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The optional JSON Schema for tool parameters. This parameter cannot be null. The internal structure is defined by the tool.
+   * The optional JSON Schema for tool parameters. Cannot be null. The internal structure is defined by the tool.
    * 
    * @example
    * {\"region\": \"cn-shanghai\", \"vpcId\": \"vpc-uf6bnhlxne8enjurxxjv4\", \"functionName\": \"filemgr-cn-shanghai-334a349cd2\", \"mountPointsServerAddr\": \"334a349cd2-umc45.cn-shanghai.nas.aliyuncs.com\"}
@@ -447,7 +447,7 @@ export class InvokeAgentRequestTools extends $dara.Model {
 export class InvokeAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * The AG-UI native context array. Each item contains description and value strings. Undeclared extension keys are still passed through. Currently, the downstream service only logs a warning and ignores them. The ACK resource context is carried by forwardedProps.ackContext. If omitted, it is processed as an empty array. Null values are not accepted.
+   * The AG-UI native context array. Each item contains description and value strings. Undeclared extension keys are still passed through. The current downstream service only logs a warning and ignores it. The ACK resource context is carried by forwardedProps.ackContext. If omitted, it is processed as an empty array. Null values are not accepted.
    * 
    * @example
    * [{"description":"cluster","value":"c-1"}]
@@ -471,7 +471,7 @@ export class InvokeAgentRequest extends $dara.Model {
   messages?: InvokeAgentRequestMessages[];
   /**
    * @remarks
-   * The parent run identifier. This parameter is optional and currently not used by the downstream service.
+   * The parent run ID. This parameter is optional and is not used by the current downstream service.
    * 
    * @example
    * r-0
@@ -479,7 +479,7 @@ export class InvokeAgentRequest extends $dara.Model {
   parentRunId?: string;
   /**
    * @remarks
-   * The AG-UI interrupt resume response list. This list is independent of the private protocol approval parameters. A single request must answer the current complete approval batch.
+   * The AG-UI interrupt resume response list. Independent of the private protocol approval parameters. A single request must answer the current complete approval batch.
    * 
    * @example
    * [{"interruptId":"i-1","status":"resolved","payload":{"decision":"yes"}}]
@@ -487,7 +487,7 @@ export class InvokeAgentRequest extends $dara.Model {
   resume?: InvokeAgentRequestResume[];
   /**
    * @remarks
-   * The AG-UI identifier for the current run. A string must be explicitly provided. An empty string is allowed and generated by the downstream service. Missing or null values are rejected.
+   * The AG-UI run ID for the current run. Must be explicitly provided as a string. Empty strings are allowed and the downstream service generates the ID. Missing or null values are rejected.
    * 
    * @example
    * run-1
@@ -495,7 +495,7 @@ export class InvokeAgentRequest extends $dara.Model {
   runId?: string;
   /**
    * @remarks
-   * The AG-UI native state. Accepts any JSON value, including null. This parameter is currently not used by the downstream service.
+   * The AG-UI native state. Accepts any JSON value, including null. This parameter is not used by the current downstream service.
    * 
    * @example
    * {}
@@ -503,7 +503,7 @@ export class InvokeAgentRequest extends $dara.Model {
   state?: any;
   /**
    * @remarks
-   * The AG-UI session identifier. A string must be explicitly provided. If not empty, only 32 lowercase hexadecimal characters [0-9a-f]{32} are accepted. A regular run can be created or resumed by using this ID. If an empty string is provided, the server generates a session ID. A resume operation must use an existing session ID. Missing or null values are rejected. This API only accepts native requests and does not require a stream parameter.
+   * The AG-UI thread ID. Must be explicitly provided as a string. If not empty, only 32 lowercase hexadecimal characters [0-9a-f]{32} are accepted. A regular run can be created or resumed by using this ID. If an empty string is provided, the server generates a thread ID. A resume operation must use an existing thread ID. Missing or null values are rejected. This endpoint only accepts native requests and does not require the stream parameter.
    * 
    * @example
    * abcdef0123456789abcdef0123456789
@@ -511,7 +511,7 @@ export class InvokeAgentRequest extends $dara.Model {
   threadId?: string;
   /**
    * @remarks
-   * The AG-UI native tool definitions. The name and description are strings, and parameters is an opaque JSON Schema. The definitions are accepted and passed through. Currently, the downstream service only logs a warning and ignores them. Frontend tool injection is not supported. If omitted, it is processed as an empty array. Null values are not accepted.
+   * The AG-UI native tool definitions. The name and description are strings, and parameters is an opaque JSON Schema. Accepted and passed through. The current downstream service only logs a warning and ignores it. Frontend tool injection is not supported. If omitted, it is processed as an empty array. Null values are not accepted.
    * 
    * @example
    * []

@@ -40,7 +40,7 @@ export class ListNodePoolComponentInstanceNodesResponseBodyNodeListComponent ext
   config?: ListNodePoolComponentInstanceNodesResponseBodyNodeListComponentConfig;
   /**
    * @remarks
-   * The custom configuration revision of the component on the node.
+   * The custom configuration version number of the component on the node.
    * 
    * @example
    * 1
@@ -95,7 +95,7 @@ export class ListNodePoolComponentInstanceNodesResponseBodyNodeListComponent ext
 export class ListNodePoolComponentInstanceNodesResponseBodyNodeList extends $dara.Model {
   /**
    * @remarks
-   * The detailed information about the component on the node.
+   * The details object of the component on the node.
    */
   component?: ListNodePoolComponentInstanceNodesResponseBodyNodeListComponent;
   /**
@@ -145,7 +145,7 @@ export class ListNodePoolComponentInstanceNodesResponseBodyNodeList extends $dar
 export class ListNodePoolComponentInstanceNodesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records returned in a single response for pagination.
+   * The maximum number of records to return in a single response for pagination.
    * 
    * @example
    * 20
@@ -161,7 +161,7 @@ export class ListNodePoolComponentInstanceNodesResponseBody extends $dara.Model 
   nextToken?: string;
   /**
    * @remarks
-   * The list of nodes.
+   * The node list.
    */
   nodeList?: ListNodePoolComponentInstanceNodesResponseBodyNodeList[];
   /**

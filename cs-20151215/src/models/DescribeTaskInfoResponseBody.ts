@@ -125,7 +125,7 @@ export class DescribeTaskInfoResponseBodyEvents extends $dara.Model {
 export class DescribeTaskInfoResponseBodyStages extends $dara.Model {
   /**
    * @remarks
-   * The end time of the task stage. The format is YYYY-MM-DD HH:mm:ss.
+   * The end time of the task stage. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-12-15 23:00:00
@@ -142,11 +142,14 @@ export class DescribeTaskInfoResponseBodyStages extends $dara.Model {
   /**
    * @remarks
    * The output of the task stage.
+   * 
+   * @example
+   * {"i-example":"success to bootstrap machines i-example"}
    */
   outputs?: { [key: string]: any };
   /**
    * @remarks
-   * The start time of the task stage. The format is YYYY-MM-DD HH:mm:ss.
+   * The start time of the task stage. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-12-15 23:00:00
@@ -195,7 +198,7 @@ export class DescribeTaskInfoResponseBodyStages extends $dara.Model {
 export class DescribeTaskInfoResponseBodyTarget extends $dara.Model {
   /**
    * @remarks
-   * The ID of the task execution target.
+   * The ID of the execution object.
    * 
    * @example
    * c78592bfe92244365b3c3ad47f1de****
@@ -203,7 +206,7 @@ export class DescribeTaskInfoResponseBodyTarget extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The object type of the execute target of the node.
+   * The object type of the node to execute.
    * 
    * @example
    * cluster
@@ -235,7 +238,7 @@ export class DescribeTaskInfoResponseBodyTarget extends $dara.Model {
 export class DescribeTaskInfoResponseBodyTaskResult extends $dara.Model {
   /**
    * @remarks
-   * The resource operated by the task. For example, if the operated resource during scale-out is an instance, this value is the instance ID.
+   * The resource operated by the task. For example, if the task is a scale-out task and the operated resource is an instance, this value is the instance ID.
    * 
    * @example
    * i-xxx
@@ -302,7 +305,7 @@ export class DescribeTaskInfoResponseBody extends $dara.Model {
   currentStage?: string;
   /**
    * @remarks
-   * The error message of the node fault.
+   * The error message of the task.
    */
   error?: DescribeTaskInfoResponseBodyError;
   /**
@@ -313,11 +316,17 @@ export class DescribeTaskInfoResponseBody extends $dara.Model {
   /**
    * @remarks
    * The output of the task.
+   * 
+   * @example
+   * {"i-example":"success to bootstrap machines i-example"}
    */
   outputs?: { [key: string]: any };
   /**
    * @remarks
    * The task parameters.
+   * 
+   * @example
+   * {"instances":["i-example"],"keep_instance_name":true}
    */
   parameters?: { [key: string]: any };
   /**
@@ -338,7 +347,7 @@ export class DescribeTaskInfoResponseBody extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The execution target of the task.
+   * The execution object of the task.
    */
   target?: DescribeTaskInfoResponseBodyTarget;
   /**
@@ -356,7 +365,7 @@ export class DescribeTaskInfoResponseBody extends $dara.Model {
   taskResult?: DescribeTaskInfoResponseBodyTaskResult[];
   /**
    * @remarks
-   * The task type. The type of a scale-out task is `cluster_scaleout`.
+   * The task type. For a scale-out task, the value is `cluster_scaleout`.
    * 
    * @example
    * cluster_scaleout

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRegionsRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters the returned results by language, such as Chinese or English.
+   * Filters the returned results by Chinese or English.
    * 
    * @example
    * zh-CN

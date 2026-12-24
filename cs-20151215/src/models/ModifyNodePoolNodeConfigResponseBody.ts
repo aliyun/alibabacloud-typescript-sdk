@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyNodePoolNodeConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The node pool ID.
+   * The ID of the node pool.
    * 
    * @example
    * np737c3ac1ac684703b9e10673aa2c****
@@ -13,7 +13,7 @@ export class ModifyNodePoolNodeConfigResponseBody extends $dara.Model {
   nodepoolId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * D7631D83-6E98-1949-B665-766A62****
@@ -21,7 +21,7 @@ export class ModifyNodePoolNodeConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * T-5fd211e924e1d00787****

@@ -13,7 +13,7 @@ export class DescribeClusterResourcesResponseBodyDependencies extends $dara.Mode
   clusterId?: string;
   /**
    * @remarks
-   * The type of the dependent resource.
+   * The dependent resource type.
    * 
    * @example
    * ALIYUN::VPC::NatGateway
@@ -21,7 +21,7 @@ export class DescribeClusterResourcesResponseBodyDependencies extends $dara.Mode
   resourceType?: string;
   /**
    * @remarks
-   * The instance ID of the dependent resource.
+   * The dependent resource instance ID.
    * 
    * @example
    * ngw-wz9sphwk42sdtjixo****
@@ -105,7 +105,7 @@ export class DescribeClusterResourcesResponseBodyAssociatedObject extends $dara.
 export class DescribeClusterResourcesResponseBodyDeleteBehavior extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the resource is deleted by default when the cluster is deleted.
+   * Specifies whether the resource is deleted by default when the cluster is deleted. Valid values:
    * 
    * - true: The resource is deleted by default.
    * 
@@ -117,11 +117,11 @@ export class DescribeClusterResourcesResponseBodyDeleteBehavior extends $dara.Mo
   deleteByDefault?: boolean;
   /**
    * @remarks
-   * Specifies whether the default behavior returned in `delete_by_default` can be changed.
+   * Specifies whether the default behavior returned in `delete_by_default` can be changed. Valid values:
    * 
-   * - true: The default behavior can be changed.
+   * - true: The behavior can be changed.
    * 
-   * - false: The default behavior cannot be changed.
+   * - false: The behavior cannot be changed.
    * 
    * @example
    * false
@@ -161,7 +161,7 @@ export class DescribeClusterResourcesResponseBody extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The time when the resource was created.
+   * The resource creation time.
    * 
    * @example
    * 2023-08-15T14:34:42+08:00
@@ -177,7 +177,7 @@ export class DescribeClusterResourcesResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The resource metadata. For more information about the source information of resources, see [ListStackResources](https://help.aliyun.com/document_detail/133836.html).
+   * The resource information. For more information about the source information of resources, see [ListStackResources](https://help.aliyun.com/document_detail/133836.html).
    * 
    * @example
    * {\"Id\":\"KubernetesWorkerRole\",\"Name\":\"KubernetesWorkerRole\",\"Type\":\"ALIYUN::RAM::Role\",\"Status\":\"CREATE_COMPLETE\",\"StatusReason\":\"state changed\",\"Updated\":\"2025-04-10T06:21:17\",\"PhysicalId\":\"KubernetesWorkerRole-7e611193-225f-40f6-bc3c-ea8633******\"}
@@ -196,11 +196,11 @@ export class DescribeClusterResourcesResponseBody extends $dara.Model {
    * The resource state. Valid values:
    * 
    * - `CREATE_COMPLETE`: The resource is created.
-   * - `CREATE_FAILED`: The resource failed to be created.
+   * - `CREATE_FAILED`: Resource creation failed.
    * - `CREATE_IN_PROGRESS`: The resource is being created.
-   * - `DELETE_FAILED`: The resource failed to be deleted.
+   * - `DELETE_FAILED`: Resource deletion failed.
    * - `DELETE_IN_PROGRESS`: The resource is being deleted.
-   * - `ROLLBACK_COMPLETE`: The rollback is successful.
+   * - `ROLLBACK_COMPLETE`: The rollback succeeded.
    * - `ROLLBACK_FAILED`: The rollback failed.
    * - `ROLLBACK_IN_PROGRESS`: The rollback is in progress.
    * 
@@ -210,7 +210,7 @@ export class DescribeClusterResourcesResponseBody extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * Specifies whether the resource is created by ACK:
+   * Specifies whether the resource is created by ACK. Valid values:
    * 
    * - 1: The resource is created by ACK.
    * - 0: The resource is an existing resource.

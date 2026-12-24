@@ -125,7 +125,7 @@ export class CreateAutoRepairPolicyRequestRulesRepairProcedureInterventionInquir
 export class CreateAutoRepairPolicyRequestRulesRepairProcedureIntervention extends $dara.Model {
   /**
    * @remarks
-   * The label configuration for authorization confirmation. Adding the following labels to the node indicates that you authorize ACK to execute the operations in this stage. After completing the operations in this stage, ACK automatically removes the authorization inquiry and confirmation labels for this stage. If you do not add the following labels in time to grant authorization, ACK will not execute the actions in this stage and subsequent stages, and the node may remain in an impaired state.
+   * The label configuration for authorization confirmation. Adding the following labels to the node indicates that you authorize ACK to execute the operations for this stage. After completing the operations for this stage, ACK automatically removes the inquiry and confirmation labels for this stage. If you do not add the following labels to grant authorization in time, ACK will not execute the operations for this stage and subsequent stages, and the node may remain in a damaged state.
    */
   approvedLabel?: CreateAutoRepairPolicyRequestRulesRepairProcedureInterventionApprovedLabel;
   /**
@@ -138,7 +138,7 @@ export class CreateAutoRepairPolicyRequestRulesRepairProcedureIntervention exten
   enable?: boolean;
   /**
    * @remarks
-   * The label configuration for authorization inquiry. When this stage is reached, ACK adds the following labels to your node and waits for your authorization to execute the actions in this stage.
+   * The label configuration for authorization inquiry. When this stage is reached, ACK adds the following labels to your node and waits for your authorization to execute the actions for this stage.
    */
   inquiringLabel?: CreateAutoRepairPolicyRequestRulesRepairProcedureInterventionInquiringLabel;
   /**
@@ -190,7 +190,7 @@ export class CreateAutoRepairPolicyRequestRulesRepairProcedure extends $dara.Mod
   config?: { [key: string]: any };
   /**
    * @remarks
-   * The manual intervention configuration for the procedure.
+   * The configuration for the manual intervention procedure.
    */
   intervention?: CreateAutoRepairPolicyRequestRulesRepairProcedureIntervention;
   /**
@@ -283,7 +283,7 @@ export class CreateAutoRepairPolicyRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The subtype of resource that the self-healing rule can be associated with.
+   * The resource subtype that can be associated with the self-healing rule.
    * 
    * @example
    * ess
@@ -291,7 +291,7 @@ export class CreateAutoRepairPolicyRequest extends $dara.Model {
   resourceSubType?: string;
   /**
    * @remarks
-   * The type of resource that the self-healing rule can be associated with.
+   * The resource type that can be associated with the self-healing rule.
    * 
    * @example
    * nodepool
@@ -299,10 +299,7 @@ export class CreateAutoRepairPolicyRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The list of self-healing subrules.
-   * 
-   * @example
-   * ["np-xxx"]
+   * The list of self-healing sub-rules.
    */
   rules?: CreateAutoRepairPolicyRequestRules[];
   static names(): { [key: string]: string } {

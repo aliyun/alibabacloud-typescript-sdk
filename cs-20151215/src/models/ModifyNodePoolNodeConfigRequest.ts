@@ -8,7 +8,7 @@ import { Hugepage } from "./Hugepage";
 export class ModifyNodePoolNodeConfigRequestOsConfig extends $dara.Model {
   /**
    * @remarks
-   * The hugepage configurations.
+   * The hugepage configuration.
    */
   hugepage?: Hugepage;
   /**
@@ -56,7 +56,7 @@ export class ModifyNodePoolNodeConfigRequestRollingPolicy extends $dara.Model {
   maxFailedNodes?: number;
   /**
    * @remarks
-   * Nodes in the node pool are updated in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.
+   * Node updates in the node pool are performed in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.
    * 
    * Valid values: 1 to 10.
    * 
@@ -92,7 +92,7 @@ export class ModifyNodePoolNodeConfigRequestRollingPolicy extends $dara.Model {
 export class ModifyNodePoolNodeConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The containerd runtime configurations.
+   * The containerd runtime configuration.
    */
   containerdConfig?: ContainerdConfig;
   /**

@@ -29,7 +29,7 @@ export class DeleteNodePoolComponentInstanceRequest extends $dara.Model {
   maxParallelism?: number;
   /**
    * @remarks
-   * The list of nodes to be rotated. Default value: all nodes.
+   * The list of nodes to rotate. Default value: all nodes.
    * 
    * @example
    * ["cn-hangzhou.10.91.xx.xx"]
@@ -37,7 +37,7 @@ export class DeleteNodePoolComponentInstanceRequest extends $dara.Model {
   nodeNames?: string[];
   /**
    * @remarks
-   * The automatic pause policy during node upgrades. Valid values:
+   * The auto-pause policy during a node upgrade. Valid values:
    * - NotPause
    * - FirstBatch
    * - EveryBatch

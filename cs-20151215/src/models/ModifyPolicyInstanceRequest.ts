@@ -8,7 +8,7 @@ export class ModifyPolicyInstanceRequest extends $dara.Model {
    * The governance action of the rule. Valid values:
    * 
    * - `deny`: Blocks non-compliant deployments.
-   * - `warn`: Generates an alert.
+   * - `warn`: Triggers an alert.
    * 
    * @example
    * deny
@@ -29,10 +29,10 @@ export class ModifyPolicyInstanceRequest extends $dara.Model {
   namespaces?: string[];
   /**
    * @remarks
-   * The configuration parameters of the current rule instance. For more information about the rules for parameter settings, see [Container security policy rule library](https://help.aliyun.com/document_detail/359819.html).
+   * The configuration parameters of the current rule instance. For more information about parameter settings rules, see [Container security policy rule library](https://help.aliyun.com/document_detail/359819.html).
    * 
    * @example
-   * "restrictedNamespaces": [ "test" ]
+   * {"restrictedNamespaces": ["test"]}
    */
   parameters?: { [key: string]: any };
   static names(): { [key: string]: string } {

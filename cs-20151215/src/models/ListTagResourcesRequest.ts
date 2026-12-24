@@ -6,10 +6,10 @@ import { Tag } from "./Tag";
 export class ListTagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The token for the next query.
+   * The token used to start the next query.
    * 
    * @example
-   * ***
+   * 000
    */
   nextToken?: string;
   /**
@@ -24,7 +24,7 @@ export class ListTagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The list of resource IDs to query.
+   * The IDs of the resources to query.
    * 
    * This parameter is required.
    * 
@@ -34,9 +34,7 @@ export class ListTagResourcesRequest extends $dara.Model {
   resourceIds?: string[];
   /**
    * @remarks
-   * The resource type.
-   * 
-   * Valid values:
+   * The resource type. Valid values:
    * - CLUSTER: cluster.
    * 
    * This parameter is required.
@@ -47,10 +45,10 @@ export class ListTagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The list of tags to query. You can specify a maximum of 20 tags.
+   * The tags to query. You can specify up to 20 tags.
    * 
    * @example
-   * [{\"key\":\"env\",\"value\",\"dev\"},{\"key\":\"dev\", \"value\":\"IT\"}]
+   * [{"key": "env", "value": "dev"}, {"key": "dev", "value": "IT"}]
    */
   tags?: Tag[];
   static names(): { [key: string]: string } {

@@ -21,7 +21,7 @@ export class ListTagResourcesResponseBodyTagResourcesTagResource extends $dara.M
   resourceType?: string;
   /**
    * @remarks
-   * The tag key.
+   * The key of the tag.
    * 
    * @example
    * ack.aliyun.com
@@ -29,7 +29,7 @@ export class ListTagResourcesResponseBodyTagResourcesTagResource extends $dara.M
   tagKey?: string;
   /**
    * @remarks
-   * The tag value.
+   * The value of the tag.
    * 
    * @example
    * c71cf3d796c374bf48644482cb0c3****
@@ -65,7 +65,7 @@ export class ListTagResourcesResponseBodyTagResourcesTagResource extends $dara.M
 export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
   /**
    * @remarks
-   * The tagged resource.
+   * The tag resource.
    */
   tagResource?: ListTagResourcesResponseBodyTagResourcesTagResource[];
   static names(): { [key: string]: string } {
@@ -95,7 +95,7 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
 export class ListTagResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token for the next query.
+   * The token used to start the next query.
    * 
    * @example
    * c374bf4864448****
@@ -111,7 +111,7 @@ export class ListTagResourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The collection of tagged resources.
+   * The tag resources.
    */
   tagResources?: ListTagResourcesResponseBodyTagResources;
   static names(): { [key: string]: string } {

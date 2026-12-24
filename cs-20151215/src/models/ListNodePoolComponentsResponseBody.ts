@@ -60,7 +60,7 @@ export class ListNodePoolComponentsResponseBody extends $dara.Model {
   components?: ListNodePoolComponentsResponseBodyComponents[];
   /**
    * @remarks
-   * The maximum number of results per page. Default value: 200.
+   * The maximum number of results to return. Default value: 200.
    * 
    * @example
    * 10

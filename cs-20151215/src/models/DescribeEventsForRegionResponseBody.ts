@@ -92,7 +92,7 @@ export class DescribeEventsForRegionResponseBodyEvents extends $dara.Model {
   subject?: string;
   /**
    * @remarks
-   * The time when the event was generated. The time follows the ISO 8601 standard and includes time zone information.
+   * The time when the event was generated. The time is in ISO 8601 format and includes time zone information.
    * 
    * @example
    * 2025-05-14T10:00:56+08:00
@@ -153,7 +153,7 @@ export class DescribeEventsForRegionResponseBodyPageInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of results to display per page.
+   * The maximum number of results to display on each page.
    * 
    * @example
    * 50

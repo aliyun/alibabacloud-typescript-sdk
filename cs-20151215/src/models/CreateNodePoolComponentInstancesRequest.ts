@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateNodePoolComponentInstancesRequestComponentsConfigEnvs extends $dara.Model {
   /**
    * @remarks
-   * The environment variable name.
+   * The name of the environment variable.
    * 
    * @example
    * LOG_LEVEL
@@ -13,7 +13,7 @@ export class CreateNodePoolComponentInstancesRequestComponentsConfigEnvs extends
   name?: string;
   /**
    * @remarks
-   * The environment variable value.
+   * The value of the environment variable.
    * 
    * @example
    * info
@@ -88,12 +88,12 @@ export class CreateNodePoolComponentInstancesRequestComponentsConfig extends $da
 export class CreateNodePoolComponentInstancesRequestComponents extends $dara.Model {
   /**
    * @remarks
-   * The component configuration.
+   * The configuration of the component.
    */
   config?: CreateNodePoolComponentInstancesRequestComponentsConfig;
   /**
    * @remarks
-   * The component name.
+   * The name of the component.
    * 
    * This parameter is required.
    * 
@@ -103,7 +103,7 @@ export class CreateNodePoolComponentInstancesRequestComponents extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The component version.
+   * The version of the component.
    * 
    * This parameter is required.
    * 
@@ -142,7 +142,7 @@ export class CreateNodePoolComponentInstancesRequestComponents extends $dara.Mod
 export class CreateNodePoolComponentInstancesRequestRollingPolicy extends $dara.Model {
   /**
    * @remarks
-   * The upgrade interval between batches, in seconds. Default value: 0.
+   * The interval between batches in seconds. Default value: 0.
    * 
    * @example
    * 10
@@ -150,7 +150,7 @@ export class CreateNodePoolComponentInstancesRequestRollingPolicy extends $dara.
   batchInterval?: number;
   /**
    * @remarks
-   * The maximum number of nodes allowed to fail during the rolling update. Default value: 0. A value of 0 indicates that the task fails if any node fails. A value greater than 0 indicates that the task fails and stops if the cumulative number of failed nodes exceeds this value.
+   * The maximum number of nodes that can fail during the rolling update. Default value: 0. A value of 0 indicates that the task fails if any node fails. A value greater than 0 indicates that the task fails and stops if the cumulative number of failed nodes exceeds this value.
    * 
    * @example
    * 0
@@ -158,7 +158,7 @@ export class CreateNodePoolComponentInstancesRequestRollingPolicy extends $dara.
   maxFailedNodes?: number;
   /**
    * @remarks
-   * The maximum number of parallel operations per batch. Default value: 1.
+   * The maximum number of parallel updates per batch. Default value: 1.
    * 
    * @example
    * 1
@@ -166,7 +166,7 @@ export class CreateNodePoolComponentInstancesRequestRollingPolicy extends $dara.
   maxParallelism?: number;
   /**
    * @remarks
-   * The automatic pause policy during the node upgrade. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
+   * The auto-pause policy during the node upgrade process. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
    * 
    * @example
    * NotPause
@@ -209,7 +209,7 @@ export class CreateNodePoolComponentInstancesRequest extends $dara.Model {
   components?: CreateNodePoolComponentInstancesRequestComponents[];
   /**
    * @remarks
-   * The list of nodes specified for the rolling update. Default value: all nodes.
+   * The list of nodes specified for the rolling update. By default, all nodes are updated.
    */
   nodeNames?: string[];
   /**

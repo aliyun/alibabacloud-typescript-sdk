@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNodePoolComponentInstanceNodesRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters nodes by the specified configuration revision of the node component.
+   * Filters nodes by the specified configuration version number of the node component.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class ListNodePoolComponentInstanceNodesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * Specifies the list of node names to query.
+   * The list of node names to query.
    * 
    * @example
    * ["cn-hangzhou.10.91.xx.xx"]

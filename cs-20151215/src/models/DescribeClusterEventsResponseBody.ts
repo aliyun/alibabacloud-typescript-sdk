@@ -218,6 +218,9 @@ export class DescribeClusterEventsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The pagination token.
+   * 
+   * @example
+   * 0123456789ab4cde8f0123456789abcd
    */
   nextToken?: string;
   /**

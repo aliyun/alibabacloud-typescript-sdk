@@ -13,7 +13,7 @@ export class DescribeClusterTasksResponseBodyPageInfo extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of items per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -103,12 +103,12 @@ export class DescribeClusterTasksResponseBodyTasks extends $dara.Model {
   created?: string;
   /**
    * @remarks
-   * The node fault message.
+   * The task fault message.
    */
   error?: DescribeClusterTasksResponseBodyTasksError;
   /**
    * @remarks
-   * The task status.
+   * The task state.
    * 
    * @example
    * success
@@ -176,6 +176,9 @@ export class DescribeClusterTasksResponseBody extends $dara.Model {
   /**
    * @remarks
    * The pagination token.
+   * 
+   * @example
+   * 0123456789ab4cde8f0123456789abcd
    */
   nextToken?: string;
   /**
@@ -193,7 +196,7 @@ export class DescribeClusterTasksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The array of tasks.
+   * The task array.
    */
   tasks?: DescribeClusterTasksResponseBodyTasks[];
   static names(): { [key: string]: string } {

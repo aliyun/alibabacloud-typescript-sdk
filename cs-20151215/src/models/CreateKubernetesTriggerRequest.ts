@@ -6,7 +6,8 @@ export class CreateKubernetesTriggerRequest extends $dara.Model {
   /**
    * @remarks
    * The action of the trigger. Valid values:
-   * - `redeploy`: Redeploys the resources defined in `project_id`.
+   * 
+   * `redeploy`: Redeploys the resources defined in `project_id`.
    * 
    * This parameter is required.
    * 
@@ -26,7 +27,7 @@ export class CreateKubernetesTriggerRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The project name of the trigger. It consists of the namespace and the name of the application, in the format of `${namespace}/${name}`. Example: `default/test-app`.
+   * The name of the trigger project. It consists of the namespace and the name of the application in the `${namespace}/${name}` format. Example: `default/test-app`.
    * 
    * This parameter is required.
    * 
@@ -37,8 +38,11 @@ export class CreateKubernetesTriggerRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the trigger. Valid values:
-   * - `deployment`: The trigger for stateless applications.
-   * - `application`: The trigger for applications in Hybrid Cloud Application Center.
+   * 
+   * - `deployment`: the trigger for stateless applications. 
+   * 
+   * - `application`: the trigger for Hybrid Cloud Application Center applications.
+   * 
    * Default value: `deployment`.
    * 
    * @example

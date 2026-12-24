@@ -93,7 +93,7 @@ export class ListNodePoolComponentInstancesResponseBodyComponentInstances extend
   config?: ListNodePoolComponentInstancesResponseBodyComponentInstancesConfig;
   /**
    * @remarks
-   * The version number of the component configuration.
+   * The configuration revision of the component.
    * 
    * @example
    * 1
