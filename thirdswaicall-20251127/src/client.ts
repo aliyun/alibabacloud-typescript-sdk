@@ -75,6 +75,10 @@ export default class Client extends OpenApi {
       body["EncryptCall"] = request.encryptCall;
     }
 
+    if (!$dara.isNull(request.outBizId)) {
+      body["OutBizId"] = request.outBizId;
+    }
+
     if (!$dara.isNull(request.promptVariables)) {
       body["PromptVariables"] = request.promptVariables;
     }

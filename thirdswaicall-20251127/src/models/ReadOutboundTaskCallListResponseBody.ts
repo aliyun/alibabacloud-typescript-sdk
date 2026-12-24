@@ -84,6 +84,10 @@ export class ReadOutboundTaskCallListResponseBodyRecordsStructuredLabelTags exte
 }
 
 export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
+  /**
+   * @example
+   * 10
+   */
   billingDuration?: number;
   /**
    * @example
@@ -155,6 +159,10 @@ export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
    * 2025-09-23 19:34:12
    */
   gmtModified?: string;
+  /**
+   * @example
+   * 用户
+   */
   hangupDirection?: string;
   /**
    * @example
@@ -191,6 +199,16 @@ export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
    * 0
    */
   retryCount?: number;
+  /**
+   * @example
+   * true
+   */
+  robot?: boolean;
+  /**
+   * @example
+   * 语音通话
+   */
+  robotReason?: string;
   /**
    * @example
    * 1
@@ -252,6 +270,8 @@ export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
       recordUrl: 'RecordUrl',
       remark: 'Remark',
       retryCount: 'RetryCount',
+      robot: 'Robot',
+      robotReason: 'RobotReason',
       sceneId: 'SceneId',
       status: 'Status',
       structuredLabelTags: 'StructuredLabelTags',
@@ -288,6 +308,8 @@ export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
       recordUrl: 'string',
       remark: 'string',
       retryCount: 'number',
+      robot: 'boolean',
+      robotReason: 'string',
       sceneId: 'string',
       status: 'string',
       structuredLabelTags: { 'type': 'array', 'itemType': ReadOutboundTaskCallListResponseBodyRecordsStructuredLabelTags },
@@ -318,15 +340,51 @@ export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
 }
 
 export class ReadOutboundTaskCallListResponseBody extends $dara.Model {
+  /**
+   * @example
+   * 200
+   */
   code?: string;
+  /**
+   * @example
+   * 1
+   */
   current?: number;
+  /**
+   * @example
+   * successful
+   */
   message?: string;
   records?: ReadOutboundTaskCallListResponseBodyRecords[];
+  /**
+   * @example
+   * 202BFA44-28D8-571E-B992-BA70F2E92FB0
+   */
   requestId?: string;
+  /**
+   * @example
+   * 10
+   */
   size?: number;
+  /**
+   * @example
+   * True
+   */
   success?: boolean;
+  /**
+   * @example
+   * 1743387963
+   */
   timestamp?: string;
+  /**
+   * @example
+   * 3
+   */
   total?: number;
+  /**
+   * @example
+   * F47D4976-FC5A-5687-A890-B7923D3B429B
+   */
   traceId?: string;
   static names(): { [key: string]: string } {
     return {

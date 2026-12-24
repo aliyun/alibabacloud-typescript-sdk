@@ -45,6 +45,11 @@ export class CreateCallOutboundInstantRequest extends $dara.Model {
   encryptCall?: boolean;
   /**
    * @example
+   * dsadas12312
+   */
+  outBizId?: string;
+  /**
+   * @example
    * {"start":"2220"}
    */
   promptVariables?: string;
@@ -63,6 +68,7 @@ export class CreateCallOutboundInstantRequest extends $dara.Model {
       customerLineCode: 'CustomerLineCode',
       customerName: 'CustomerName',
       encryptCall: 'EncryptCall',
+      outBizId: 'OutBizId',
       promptVariables: 'PromptVariables',
       taskId: 'TaskId',
     };
@@ -78,6 +84,7 @@ export class CreateCallOutboundInstantRequest extends $dara.Model {
       customerLineCode: 'string',
       customerName: 'string',
       encryptCall: 'boolean',
+      outBizId: 'string',
       promptVariables: 'string',
       taskId: 'number',
     };
