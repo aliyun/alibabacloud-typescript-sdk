@@ -999,6 +999,9 @@ class Client extends openapi_core_1.default {
     async createAIStaffConversationWithOptions(request, runtime) {
         request.validate();
         let body = {};
+        if (!$dara.isNull(request.knowledgeBaseId)) {
+            body["KnowledgeBaseId"] = request.knowledgeBaseId;
+        }
         if (!$dara.isNull(request.text)) {
             body["Text"] = request.text;
         }
@@ -1157,6 +1160,9 @@ class Client extends openapi_core_1.default {
             if (!$dara.isNull(request.messages)) {
                 body["Messages"] = request.messages;
             }
+            if (!$dara.isNull(request.metaData)) {
+                body["MetaData"] = request.metaData;
+            }
             if (!$dara.isNull(request.siteId)) {
                 body["SiteId"] = request.siteId;
             }
@@ -1222,6 +1228,9 @@ class Client extends openapi_core_1.default {
         }
         if (!$dara.isNull(request.messages)) {
             body["Messages"] = request.messages;
+        }
+        if (!$dara.isNull(request.metaData)) {
+            body["MetaData"] = request.metaData;
         }
         if (!$dara.isNull(request.siteId)) {
             body["SiteId"] = request.siteId;
@@ -1772,6 +1781,15 @@ class Client extends openapi_core_1.default {
         }
         if (!$dara.isNull(request.channelsShrink)) {
             query["Channels"] = request.channelsShrink;
+        }
+        if (!$dara.isNull(request.clientToken)) {
+            query["ClientToken"] = request.clientToken;
+        }
+        if (!$dara.isNull(request.expectedWebsiteDraftVersion)) {
+            query["ExpectedWebsiteDraftVersion"] = request.expectedWebsiteDraftVersion;
+        }
+        if (!$dara.isNull(request.takeOverWebsite)) {
+            query["TakeOverWebsite"] = request.takeOverWebsite;
         }
         if (!$dara.isNull(request.websiteId)) {
             query["WebsiteId"] = request.websiteId;
@@ -9341,6 +9359,12 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.draftId)) {
             query["DraftId"] = request.draftId;
         }
+        if (!$dara.isNull(request.expectedWebsiteDraftVersion)) {
+            query["ExpectedWebsiteDraftVersion"] = request.expectedWebsiteDraftVersion;
+        }
+        if (!$dara.isNull(request.websiteId)) {
+            query["WebsiteId"] = request.websiteId;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
         });
@@ -9434,8 +9458,14 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.draftId)) {
             query["DraftId"] = request.draftId;
         }
+        if (!$dara.isNull(request.expectedWebsiteDraftVersion)) {
+            query["ExpectedWebsiteDraftVersion"] = request.expectedWebsiteDraftVersion;
+        }
         if (!$dara.isNull(request.userRequirement)) {
             query["UserRequirement"] = request.userRequirement;
+        }
+        if (!$dara.isNull(request.websiteId)) {
+            query["WebsiteId"] = request.websiteId;
         }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
@@ -9817,11 +9847,20 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.channelAccountName)) {
             query["ChannelAccountName"] = request.channelAccountName;
         }
+        if (!$dara.isNull(request.clearCoverImages)) {
+            query["ClearCoverImages"] = request.clearCoverImages;
+        }
         if (!$dara.isNull(request.coverImagesShrink)) {
             query["CoverImages"] = request.coverImagesShrink;
         }
         if (!$dara.isNull(request.draftId)) {
             query["DraftId"] = request.draftId;
+        }
+        if (!$dara.isNull(request.expectedWebsiteDraftVersion)) {
+            query["ExpectedWebsiteDraftVersion"] = request.expectedWebsiteDraftVersion;
+        }
+        if (!$dara.isNull(request.websiteId)) {
+            query["WebsiteId"] = request.websiteId;
         }
         if (!$dara.isNull(request.websiteNavName)) {
             query["WebsiteNavName"] = request.websiteNavName;
@@ -10398,6 +10437,12 @@ class Client extends openapi_core_1.default {
         let query = {};
         if (!$dara.isNull(request.draftId)) {
             query["DraftId"] = request.draftId;
+        }
+        if (!$dara.isNull(request.expectedWebsiteDraftVersion)) {
+            query["ExpectedWebsiteDraftVersion"] = request.expectedWebsiteDraftVersion;
+        }
+        if (!$dara.isNull(request.websiteId)) {
+            query["WebsiteId"] = request.websiteId;
         }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
@@ -11058,7 +11103,7 @@ class Client extends openapi_core_1.default {
      * Updates the intelligent translation configuration for an application.
      *
      * @remarks
-     * Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+     * Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.
      *
      * @param tmpReq - UpdateAppTranslateConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11113,7 +11158,7 @@ class Client extends openapi_core_1.default {
      * Updates the intelligent translation configuration for an application.
      *
      * @remarks
-     * Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+     * Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.
      *
      * @param request - UpdateAppTranslateConfigRequest
      * @returns UpdateAppTranslateConfigResponse

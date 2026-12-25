@@ -31,6 +31,9 @@ class CreateDistributionRequest extends $dara.Model {
         return {
             articleId: 'ArticleId',
             channels: 'Channels',
+            clientToken: 'ClientToken',
+            expectedWebsiteDraftVersion: 'ExpectedWebsiteDraftVersion',
+            takeOverWebsite: 'TakeOverWebsite',
             websiteId: 'WebsiteId',
         };
     }
@@ -38,6 +41,9 @@ class CreateDistributionRequest extends $dara.Model {
         return {
             articleId: 'string',
             channels: { 'type': 'array', 'itemType': 'string' },
+            clientToken: 'string',
+            expectedWebsiteDraftVersion: 'number',
+            takeOverWebsite: 'boolean',
             websiteId: 'string',
         };
     }

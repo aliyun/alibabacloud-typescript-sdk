@@ -4,17 +4,11 @@ import * as $dara from '@darabonba/typescript';
 
 export class BrandKnowledgePageLink extends $dara.Model {
   /**
-   * @remarks
-   * The web page or content title.
-   * 
    * @example
-   * About Sample Technology
+   * 关于示例科技
    */
   title?: string;
   /**
-   * @remarks
-   * The original web address.
-   * 
    * @example
    * https://example.com/about
    */

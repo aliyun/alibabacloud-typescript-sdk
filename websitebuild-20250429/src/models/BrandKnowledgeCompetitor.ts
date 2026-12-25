@@ -3,23 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class BrandKnowledgeCompetitor extends $dara.Model {
-  /**
-   * @remarks
-   * The competitor aliases.
-   */
   identifierList?: string[];
   /**
-   * @remarks
-   * The competitor name.
-   * 
    * @example
-   * Sample collaboration
+   * 示例协同
    */
   name?: string;
   /**
-   * @remarks
-   * The competitor official website.
-   * 
    * @example
    * https://example.com
    */

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAppTranslateConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denied error.
+   * The access denied details.
    * 
    * @example
    * {}
@@ -21,7 +21,7 @@ export class UpdateAppTranslateConfigResponseBody extends $dara.Model {
   allowRetry?: boolean;
   /**
    * @remarks
-   * The name of the application.
+   * The application name.
    * 
    * @example
    * dewuApp
@@ -37,7 +37,8 @@ export class UpdateAppTranslateConfigResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter. > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
+   * The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
    * 
    * @example
    * SYSTEM_ERROR
@@ -45,7 +46,7 @@ export class UpdateAppTranslateConfigResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The error arguments returned.
+   * The error arguments.
    */
   errorArgs?: any[];
   /**

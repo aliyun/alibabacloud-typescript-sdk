@@ -31,6 +31,9 @@ class CreateDistributionShrinkRequest extends $dara.Model {
         return {
             articleId: 'ArticleId',
             channelsShrink: 'Channels',
+            clientToken: 'ClientToken',
+            expectedWebsiteDraftVersion: 'ExpectedWebsiteDraftVersion',
+            takeOverWebsite: 'TakeOverWebsite',
             websiteId: 'WebsiteId',
         };
     }
@@ -38,6 +41,9 @@ class CreateDistributionShrinkRequest extends $dara.Model {
         return {
             articleId: 'string',
             channelsShrink: 'string',
+            clientToken: 'string',
+            expectedWebsiteDraftVersion: 'number',
+            takeOverWebsite: 'boolean',
             websiteId: 'string',
         };
     }

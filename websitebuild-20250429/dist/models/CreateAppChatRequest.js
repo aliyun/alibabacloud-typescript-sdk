@@ -33,6 +33,7 @@ class CreateAppChatRequest extends $dara.Model {
             chatId: 'ChatId',
             conversationId: 'ConversationId',
             messages: 'Messages',
+            metaData: 'MetaData',
             siteId: 'SiteId',
         };
     }
@@ -42,6 +43,7 @@ class CreateAppChatRequest extends $dara.Model {
             chatId: 'string',
             conversationId: 'string',
             messages: 'string',
+            metaData: 'string',
             siteId: 'string',
         };
     }

@@ -4,49 +4,31 @@ import * as $dara from '@darabonba/typescript';
 
 export class BrandKnowledgeUpload extends $dara.Model {
   /**
-   * @remarks
-   * The knowledge base document ID.
-   * 
    * @example
    * bkd_example001
    */
   documentId?: string;
   /**
-   * @remarks
-   * The expiration time of the temporary URL, in UNIX milliseconds.
-   * 
    * @example
    * 1795659000000
    */
   expiresAt?: number;
   /**
-   * @remarks
-   * The fields to be submitted as-is during form upload.
-   * 
    * @example
    * {"key":"example/document.pdf"}
    */
   formFields?: { [key: string]: string };
   /**
-   * @remarks
-   * The HTTP request headers included in the upload request.
-   * 
    * @example
    * {"Content-Type":"application/pdf"}
    */
   headers?: { [key: string]: string };
   /**
-   * @remarks
-   * The HTTP method used for uploading original documents.
-   * 
    * @example
    * POST
    */
   method?: string;
   /**
-   * @remarks
-   * The temporary destination URL for uploading original documents.
-   * 
    * @example
    * https://example.com/upload
    */

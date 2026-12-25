@@ -5,40 +5,24 @@ import { BrandKnowledgePageLink } from "./BrandKnowledgePageLink";
 
 export class BrandKnowledgeIntakePreview extends $dara.Model {
   /**
-   * @remarks
-   * The extracted or parsed body text.
-   * 
    * @example
-   * Example Technology provides enterprise software services
+   * 示例科技提供企业软件服务。
    */
   content?: string;
   /**
-   * @remarks
-   * The brand or collection target profile.
-   * 
    * @example
-   * Provides software services to enterprises
+   * 面向企业提供软件服务
    */
   description?: string;
-  /**
-   * @remarks
-   * The list of web pages discovered or processed.
-   */
   pages?: BrandKnowledgePageLink[];
   /**
-   * @remarks
-   * The source web address of the data.
-   * 
    * @example
    * https://example.com/about
    */
   sourceUrl?: string;
   /**
-   * @remarks
-   * The web page or content title.
-   * 
    * @example
-   * About Example Technology
+   * 关于示例科技
    */
   title?: string;
   static names(): { [key: string]: string } {

@@ -132,6 +132,14 @@ export class TranslateChannelDraftResponseBodyModule extends $dara.Model {
   draftId?: string;
   /**
    * @remarks
+   * The version of the current website draft. This value is empty or 0 for legacy batches.
+   * 
+   * @example
+   * 1
+   */
+  draftVersion?: number;
+  /**
+   * @remarks
    * The ID returned by the platform.
    * 
    * @example
@@ -190,6 +198,7 @@ export class TranslateChannelDraftResponseBodyModule extends $dara.Model {
       channelType: 'ChannelType',
       coverImages: 'CoverImages',
       draftId: 'DraftId',
+      draftVersion: 'DraftVersion',
       externalId: 'ExternalId',
       externalUrl: 'ExternalUrl',
       failReason: 'FailReason',
@@ -211,6 +220,7 @@ export class TranslateChannelDraftResponseBodyModule extends $dara.Model {
       channelType: 'string',
       coverImages: { 'type': 'array', 'itemType': TranslateChannelDraftResponseBodyModuleCoverImages },
       draftId: 'string',
+      draftVersion: 'number',
       externalId: 'string',
       externalUrl: 'string',
       failReason: 'string',

@@ -29,11 +29,13 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class CreateAIStaffConversationRequest extends $dara.Model {
     static names() {
         return {
+            knowledgeBaseId: 'KnowledgeBaseId',
             text: 'Text',
         };
     }
     static types() {
         return {
+            knowledgeBaseId: 'string',
             text: 'string',
         };
     }

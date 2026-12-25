@@ -30,13 +30,17 @@ class RewriteChannelTitleRequest extends $dara.Model {
     static names() {
         return {
             draftId: 'DraftId',
+            expectedWebsiteDraftVersion: 'ExpectedWebsiteDraftVersion',
             userRequirement: 'UserRequirement',
+            websiteId: 'WebsiteId',
         };
     }
     static types() {
         return {
             draftId: 'string',
+            expectedWebsiteDraftVersion: 'number',
             userRequirement: 'string',
+            websiteId: 'string',
         };
     }
     validate() {

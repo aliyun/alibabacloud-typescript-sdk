@@ -19,6 +19,30 @@ export declare class CreateDistributionShrinkRequest extends $dara.Model {
     channelsShrink?: string;
     /**
      * @remarks
+     * The website selection request token. Keep this value unchanged for retries of the same request. The length must be 1 to 128 characters.
+     *
+     * @example
+     * selection-01-f86b72f5
+     */
+    clientToken?: string;
+    /**
+     * @remarks
+     * The expected website draft version. Set this parameter to 0 for the first request, and use the most recently retrieved value for subsequent requests.
+     *
+     * @example
+     * 1
+     */
+    expectedWebsiteDraftVersion?: number;
+    /**
+     * @remarks
+     * Specifies whether to explicitly take over the automatic delivery of this website, which requires manual submission.
+     *
+     * @example
+     * true
+     */
+    takeOverWebsite?: boolean;
+    /**
+     * @remarks
      * The target website ID for the current official website distribution. This does not change the ownership of the main draft, session, or plan.
      *
      * @example

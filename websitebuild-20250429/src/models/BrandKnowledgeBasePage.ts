@@ -5,38 +5,22 @@ import { BrandKnowledgeBase } from "./BrandKnowledgeBase";
 
 export class BrandKnowledgeBasePage extends $dara.Model {
   /**
-   * @remarks
-   * The current page number, starting from 1.
-   * 
    * @example
    * 1
    */
   currentPageNum?: number;
-  /**
-   * @remarks
-   * The list of records on the current page.
-   */
   data?: BrandKnowledgeBase[];
   /**
-   * @remarks
-   * The maximum number of records returned per page.
-   * 
    * @example
    * 20
    */
   pageSize?: number;
   /**
-   * @remarks
-   * The total count of matching records.
-   * 
    * @example
    * 28
    */
   totalItemNum?: number;
   /**
-   * @remarks
-   * The total number of pages for matching records.
-   * 
    * @example
    * 2
    */

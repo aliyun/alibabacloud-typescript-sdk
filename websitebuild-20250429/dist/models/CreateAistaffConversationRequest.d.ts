@@ -2,6 +2,14 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateAIStaffConversationRequest extends $dara.Model {
     /**
      * @remarks
+     * Optional. If you specify an independent brand knowledge base ID, an empty article session is created after ownership verification, and no site is created. If omitted, the original process applies.
+     *
+     * @example
+     * bkb_0123456789abcdef0123456789abcdef
+     */
+    knowledgeBaseId?: string;
+    /**
+     * @remarks
      * The text of the user question. The first 100 characters are truncated and used as the session title.
      *
      * @example

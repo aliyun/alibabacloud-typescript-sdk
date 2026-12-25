@@ -32,8 +32,11 @@ class SaveChannelDraftShrinkRequest extends $dara.Model {
             adaptedContent: 'AdaptedContent',
             adaptedTitle: 'AdaptedTitle',
             channelAccountName: 'ChannelAccountName',
+            clearCoverImages: 'ClearCoverImages',
             coverImagesShrink: 'CoverImages',
             draftId: 'DraftId',
+            expectedWebsiteDraftVersion: 'ExpectedWebsiteDraftVersion',
+            websiteId: 'WebsiteId',
             websiteNavName: 'WebsiteNavName',
         };
     }
@@ -42,8 +45,11 @@ class SaveChannelDraftShrinkRequest extends $dara.Model {
             adaptedContent: 'string',
             adaptedTitle: 'string',
             channelAccountName: 'string',
+            clearCoverImages: 'boolean',
             coverImagesShrink: 'string',
             draftId: 'string',
+            expectedWebsiteDraftVersion: 'number',
+            websiteId: 'string',
             websiteNavName: 'string',
         };
     }

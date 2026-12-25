@@ -4,22 +4,11 @@ import { BrandKnowledgeClaim } from "./BrandKnowledgeClaim";
 
 
 export class BrandKnowledgeConflict extends $dara.Model {
-  /**
-   * @remarks
-   * The statement in the first material.
-   */
   a?: BrandKnowledgeClaim;
-  /**
-   * @remarks
-   * The statement in the second material.
-   */
   b?: BrandKnowledgeClaim;
   /**
-   * @remarks
-   * The conflicting item.
-   * 
    * @example
-   * Starting monthly price for the Standard Edition service
+   * 标准版服务的每月起价
    */
   topic?: string;
   static names(): { [key: string]: string } {

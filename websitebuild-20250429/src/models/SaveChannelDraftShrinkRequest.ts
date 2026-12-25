@@ -29,7 +29,15 @@ export class SaveChannelDraftShrinkRequest extends $dara.Model {
   channelAccountName?: string;
   /**
    * @remarks
-   * The collection of channel cover images (full overwrite).
+   * Specifies whether to clear all channel cover images. If you set this parameter to true, you cannot specify a non-empty cover image list at the same time.
+   * 
+   * @example
+   * true
+   */
+  clearCoverImages?: boolean;
+  /**
+   * @remarks
+   * The collection of channel cover images. This parameter fully overwrites the existing cover images.
    */
   coverImagesShrink?: string;
   /**
@@ -44,6 +52,22 @@ export class SaveChannelDraftShrinkRequest extends $dara.Model {
   draftId?: string;
   /**
    * @remarks
+   * The expected version of the website draft. Set this parameter to 0 for the initial request, and use the most recently retrieved value for subsequent requests.
+   * 
+   * @example
+   * 1
+   */
+  expectedWebsiteDraftVersion?: number;
+  /**
+   * @remarks
+   * The ID of the target website corresponding to the current website draft.
+   * 
+   * @example
+   * WS20261126000000000001
+   */
+  websiteId?: string;
+  /**
+   * @remarks
    * The name of the article column in Wanxiaozhi 1.0. This parameter is required only when the article column is not enabled for the website.
    * 
    * @example
@@ -55,8 +79,11 @@ export class SaveChannelDraftShrinkRequest extends $dara.Model {
       adaptedContent: 'AdaptedContent',
       adaptedTitle: 'AdaptedTitle',
       channelAccountName: 'ChannelAccountName',
+      clearCoverImages: 'ClearCoverImages',
       coverImagesShrink: 'CoverImages',
       draftId: 'DraftId',
+      expectedWebsiteDraftVersion: 'ExpectedWebsiteDraftVersion',
+      websiteId: 'WebsiteId',
       websiteNavName: 'WebsiteNavName',
     };
   }
@@ -66,8 +93,11 @@ export class SaveChannelDraftShrinkRequest extends $dara.Model {
       adaptedContent: 'string',
       adaptedTitle: 'string',
       channelAccountName: 'string',
+      clearCoverImages: 'boolean',
       coverImagesShrink: 'string',
       draftId: 'string',
+      expectedWebsiteDraftVersion: 'number',
+      websiteId: 'string',
       websiteNavName: 'string',
     };
   }

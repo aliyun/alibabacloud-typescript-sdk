@@ -4,35 +4,23 @@ import * as $dara from '@darabonba/typescript';
 
 export class BrandKnowledgeClaim extends $dara.Model {
   /**
-   * @remarks
-   * The claim in the material.
-   * 
    * @example
-   * Standard Edition service starts at 2,000 CNY per month
+   * 标准版服务每月 2,000 元起。
    */
   claim?: string;
   /**
-   * @remarks
-   * The source text excerpt.
-   * 
    * @example
-   * Standard Edition service starts at 2,000 CNY per month, including basic implementation support
+   * 标准版服务每月 2,000 元起，含基础实施支持。
    */
   excerpt?: string;
   /**
-   * @remarks
-   * The source material ID.
-   * 
    * @example
    * bkd_example001
    */
   sourceId?: string;
   /**
-   * @remarks
-   * The source material name.
-   * 
    * @example
-   * Standard Edition service manual
+   * 标准版服务手册
    */
   sourceTitle?: string;
   static names(): { [key: string]: string } {

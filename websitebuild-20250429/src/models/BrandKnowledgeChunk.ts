@@ -4,33 +4,21 @@ import * as $dara from '@darabonba/typescript';
 
 export class BrandKnowledgeChunk extends $dara.Model {
   /**
-   * @remarks
-   * The knowledge base chunk ID.
-   * 
    * @example
    * chunk_example001
    */
   chunkId?: string;
   /**
-   * @remarks
-   * The extracted or parsed content.
-   * 
    * @example
-   * Sample Technology provides enterprise software services
+   * 示例科技提供企业软件服务。
    */
   content?: string;
   /**
-   * @remarks
-   * The hierarchical title of the chunk in the original document.
-   * 
    * @example
-   * Products and services
+   * 产品与服务
    */
   hierarchicalTitle?: string;
   /**
-   * @remarks
-   * The page number of the chunk in the source document.
-   * 
    * @example
    * 2
    */

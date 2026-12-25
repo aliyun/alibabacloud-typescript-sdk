@@ -115,6 +115,14 @@ export declare class CreateDistributionResponseBodyModuleDrafts extends $dara.Mo
     draftId?: string;
     /**
      * @remarks
+     * The current website draft version. This value is empty or 0 for old batches.
+     *
+     * @example
+     * 1
+     */
+    draftVersion?: number;
+    /**
+     * @remarks
      * The ID returned by the platform.
      *
      * @example

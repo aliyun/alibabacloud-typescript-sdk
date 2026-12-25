@@ -21,7 +21,7 @@ export class GetAppTranslateConfigResponseBodyModuleBilling extends $dara.Model 
   mode?: string;
   /**
    * @remarks
-   * Specifies whether actual fees are charged for newly enabled and unlocked languages in the current request.
+   * Specifies whether actual charges apply to newly enabled and unlocked languages in this request.
    * 
    * @example
    * false
@@ -78,7 +78,7 @@ export class GetAppTranslateConfigResponseBodyModuleLanguages extends $dara.Mode
   code?: string;
   /**
    * @remarks
-   * The English name.
+   * The English name of the language.
    * 
    * @example
    * English
@@ -94,7 +94,7 @@ export class GetAppTranslateConfigResponseBodyModuleLanguages extends $dara.Mode
   isCommon?: boolean;
   /**
    * @remarks
-   * The native name.
+   * The native name of the language.
    * 
    * @example
    * English
@@ -102,7 +102,7 @@ export class GetAppTranslateConfigResponseBodyModuleLanguages extends $dara.Mode
   nativeName?: string;
   /**
    * @remarks
-   * The Chinese name.
+   * The Chinese name of the language.
    * 
    * @example
    * 英语
@@ -261,7 +261,7 @@ export class GetAppTranslateConfigResponseBody extends $dara.Model {
   allowRetry?: boolean;
   /**
    * @remarks
-   * The app name.
+   * The application name.
    * 
    * @example
    * dewuApp
@@ -277,8 +277,8 @@ export class GetAppTranslateConfigResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace `%s` in the **ErrMessage** error message.
-   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the request parameter **DtsJobId** is invalid.
+   * The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
    * 
    * @example
    * SYSTEM_ERROR
@@ -286,7 +286,7 @@ export class GetAppTranslateConfigResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The returned error parameters.
+   * The error arguments returned.
    */
   errorArgs?: any[];
   /**

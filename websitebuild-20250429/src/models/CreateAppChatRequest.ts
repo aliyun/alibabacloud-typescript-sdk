@@ -37,6 +37,14 @@ export class CreateAppChatRequest extends $dara.Model {
   messages?: string;
   /**
    * @remarks
+   * The JSON object string for the article writing source. Only Wxz3Article supports knowledgeBaseId, projectId, and siteId, which must be consistent with the source in the user message.
+   * 
+   * @example
+   * {"knowledgeBaseId":"bkb_0123456789abcdef0123456789abcdef"}
+   */
+  metaData?: string;
+  /**
+   * @remarks
    * The site ID.
    * 
    * @example
@@ -49,6 +57,7 @@ export class CreateAppChatRequest extends $dara.Model {
       chatId: 'ChatId',
       conversationId: 'ConversationId',
       messages: 'Messages',
+      metaData: 'MetaData',
       siteId: 'SiteId',
     };
   }
@@ -59,6 +68,7 @@ export class CreateAppChatRequest extends $dara.Model {
       chatId: 'string',
       conversationId: 'string',
       messages: 'string',
+      metaData: 'string',
       siteId: 'string',
     };
   }

@@ -5,15 +5,7 @@ import { BrandKnowledgeMissing } from "./BrandKnowledgeMissing";
 
 
 export class BrandKnowledgeGaps extends $dara.Model {
-  /**
-   * @remarks
-   * The material conflicts.
-   */
   conflicts?: BrandKnowledgeConflict[];
-  /**
-   * @remarks
-   * The missing materials.
-   */
   missing?: BrandKnowledgeMissing[];
   static names(): { [key: string]: string } {
     return {

@@ -30,11 +30,15 @@ class RetryChannelPublishRequest extends $dara.Model {
     static names() {
         return {
             draftId: 'DraftId',
+            expectedWebsiteDraftVersion: 'ExpectedWebsiteDraftVersion',
+            websiteId: 'WebsiteId',
         };
     }
     static types() {
         return {
             draftId: 'string',
+            expectedWebsiteDraftVersion: 'number',
+            websiteId: 'string',
         };
     }
     validate() {

@@ -7,100 +7,53 @@ import { BrandKnowledgeGaps } from "./BrandKnowledgeGaps";
 
 export class BrandKnowledgeProfile extends $dara.Model {
   /**
-   * @remarks
-   * The differentiated advantages of the brand.
-   * 
    * @example
-   * Provides implementation support based on business processes
+   * 按业务流程提供实施支持
    */
   advantages?: string;
-  /**
-   * @remarks
-   * The confirmed competitors.
-   */
   competitors?: BrandKnowledgeCompetitor[];
   /**
-   * @remarks
-   * The target customer description.
-   * 
    * @example
-   * Primarily serves operations teams of small and medium-sized enterprises that require cross-departmental collaboration
+   * 主要服务需要跨部门协作的中小企业运营团队。
    */
   customers?: string;
-  /**
-   * @remarks
-   * The list of brand FAQs with answers.
-   */
   faqs?: BrandKnowledgeFaq[];
-  /**
-   * @remarks
-   * The profile gaps and obvious conflicts.
-   */
   gaps?: BrandKnowledgeGaps;
-  /**
-   * @remarks
-   * The confirmed brand aliases.
-   */
   identifierList?: string[];
   /**
-   * @remarks
-   * The brand identity description.
-   * 
    * @example
-   * Example Technology is a collaborative software service provider for small and medium-sized enterprises
+   * 示例科技是一家面向中小企业的协同软件服务商。
    */
   identity?: string;
-  /**
-   * @remarks
-   * The list of core brand keywords.
-   */
   keywords?: string[];
   /**
-   * @remarks
-   * The products and services description.
-   * 
    * @example
-   * Provides task collaboration, project progress tracking, and online approval features
+   * 提供任务协作、项目进度跟踪和线上审批功能。
    */
   offerings?: string;
   /**
-   * @remarks
-   * The brand perception based on the profile.
-   * 
    * @example
-   * Values ease of use and emphasizes team collaboration and operational efficiency
+   * 重视易用性，强调团队协作和操作效率。
    */
   perception?: string;
   /**
-   * @remarks
-   * The one-sentence brand positioning.
-   * 
    * @example
-   * Software service provider for small and medium-sized enterprises
+   * 面向中小企业的软件服务商
    */
   positioning?: string;
   /**
-   * @remarks
-   * The main brand products and services.
-   * 
    * @example
-   * Enterprise collaboration software and implementation services
+   * 企业协同软件及实施服务
    */
   products?: string;
   /**
-   * @remarks
-   * The target audience of the brand.
-   * 
    * @example
-   * Operations teams of small and medium-sized enterprises
+   * 中小企业运营团队
    */
   targetAudience?: string;
   /**
-   * @remarks
-   * The writing tone for content creation.
-   * 
    * @example
-   * Pragmatic and clear
+   * 务实、清晰
    */
   writingTone?: string;
   static names(): { [key: string]: string } {

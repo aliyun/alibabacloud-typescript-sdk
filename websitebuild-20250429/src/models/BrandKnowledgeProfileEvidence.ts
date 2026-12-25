@@ -4,33 +4,21 @@ import * as $dara from '@darabonba/typescript';
 
 export class BrandKnowledgeProfileEvidence extends $dara.Model {
   /**
-   * @remarks
-   * The excerpt from the original text used to support brand analysis.
-   * 
    * @example
-   * Provides enterprise collaboration software and implementation services
+   * 提供企业协同软件与实施服务。
    */
   excerpt?: string;
   /**
-   * @remarks
-   * The brand profile field corresponding to the evidence.
-   * 
    * @example
    * positioning
    */
   field?: string;
   /**
-   * @remarks
-   * The ID of the web page in the collection batch.
-   * 
    * @example
    * bwp_example001
    */
   pageId?: string;
   /**
-   * @remarks
-   * The original web address.
-   * 
    * @example
    * https://example.com/about
    */

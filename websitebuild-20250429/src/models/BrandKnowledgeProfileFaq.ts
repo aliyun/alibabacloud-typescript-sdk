@@ -4,19 +4,13 @@ import * as $dara from '@darabonba/typescript';
 
 export class BrandKnowledgeProfileFaq extends $dara.Model {
   /**
-   * @remarks
-   * The answer to the FAQ question.
-   * 
    * @example
-   * Implementation services can be provided within the agreed scope
+   * 可按约定范围提供实施服务。
    */
   answer?: string;
   /**
-   * @remarks
-   * The text of the FAQ question.
-   * 
    * @example
-   * Are implementation services provided?
+   * 是否提供实施服务？
    */
   question?: string;
   static names(): { [key: string]: string } {

@@ -115,6 +115,14 @@ export declare class TranslateChannelDraftResponseBodyModule extends $dara.Model
     draftId?: string;
     /**
      * @remarks
+     * The version of the current website draft. This value is empty or 0 for legacy batches.
+     *
+     * @example
+     * 1
+     */
+    draftVersion?: number;
+    /**
+     * @remarks
      * The ID returned by the platform.
      *
      * @example

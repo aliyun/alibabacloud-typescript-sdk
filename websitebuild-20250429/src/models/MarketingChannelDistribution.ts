@@ -4,17 +4,11 @@ import * as $dara from '@darabonba/typescript';
 
 export class MarketingChannelDistribution extends $dara.Model {
   /**
-   * @remarks
-   * The number of articles in the channel.
-   * 
    * @example
    * 5
    */
   articleCount?: number;
   /**
-   * @remarks
-   * The content distribution channel.
-   * 
    * @example
    * WEBSITE
    */

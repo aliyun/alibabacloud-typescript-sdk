@@ -23,7 +23,7 @@ export class UpdateAppTranslateConfigShrinkRequest extends $dara.Model {
   displayMode?: string;
   /**
    * @remarks
-   * Specifies whether to enable the translation feature.
+   * Specifies whether the translation feature is enabled.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class UpdateAppTranslateConfigShrinkRequest extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to skip real-time translation when a crawler user agent is matched. Default value: false.
+   * Specifies whether to skip real-time translation when a crawler user agent is detected. Default value: false.
    * 
    * @example
    * false
@@ -54,7 +54,7 @@ export class UpdateAppTranslateConfigShrinkRequest extends $dara.Model {
   targetLanguagesShrink?: string;
   /**
    * @remarks
-   * The target DOM CSS selector when DisplayMode is set to selector.
+   * The target DOM CSS selector when displayMode is set to selector.
    * 
    * @example
    * #lang-switch

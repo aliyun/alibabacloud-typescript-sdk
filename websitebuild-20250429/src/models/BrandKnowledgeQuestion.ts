@@ -4,35 +4,23 @@ import * as $dara from '@darabonba/typescript';
 
 export class BrandKnowledgeQuestion extends $dara.Model {
   /**
-   * @remarks
-   * The full question used for monitoring.
-   * 
    * @example
-   * How to select enterprise software?
+   * 企业软件如何选型？
    */
   prompt?: string;
   /**
-   * @remarks
-   * The purpose of the monitoring issue.
-   * 
    * @example
    * NORMAL
    */
   purpose?: string;
   /**
-   * @remarks
-   * The optional GEO question type. This field is empty if it is not recorded in history.
-   * 
    * @example
    * product_comparison
    */
   questionType?: string;
   /**
-   * @remarks
-   * The topic of the monitoring issue.
-   * 
    * @example
-   * Product selection
+   * 产品选择
    */
   topic?: string;
   static names(): { [key: string]: string } {

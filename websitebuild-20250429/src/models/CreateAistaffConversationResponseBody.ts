@@ -37,7 +37,7 @@ export class CreateAIStaffConversationResponseBodyModule extends $dara.Model {
   sectionId?: string;
   /**
    * @remarks
-   * The site ID. You can obtain this ID by calling the [ListSites](~~ListSites~~) operation.
+   * The site ID.
    * 
    * @example
    * 865181640657408
