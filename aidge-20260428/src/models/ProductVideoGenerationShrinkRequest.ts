@@ -10,9 +10,19 @@ export class ProductVideoGenerationShrinkRequest extends $dara.Model {
   aspectRatio?: string;
   /**
    * @example
+   * auto
+   */
+  audioMode?: string;
+  /**
+   * @example
    * 15
    */
   duration?: number;
+  /**
+   * @example
+   * standard
+   */
+  model?: string;
   /**
    * @remarks
    * This parameter is required.
@@ -39,7 +49,9 @@ export class ProductVideoGenerationShrinkRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       aspectRatio: 'aspect_ratio',
+      audioMode: 'audio_mode',
       duration: 'duration',
+      model: 'model',
       productImagesShrink: 'product_images',
       productTitle: 'product_title',
       resolution: 'resolution',
@@ -50,7 +62,9 @@ export class ProductVideoGenerationShrinkRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       aspectRatio: 'string',
+      audioMode: 'string',
       duration: 'number',
+      model: 'string',
       productImagesShrink: 'string',
       productTitle: 'string',
       resolution: 'string',

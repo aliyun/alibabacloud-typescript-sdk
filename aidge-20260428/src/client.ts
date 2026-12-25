@@ -5282,8 +5282,16 @@ export default class Client extends OpenApi {
       query["aspect_ratio"] = request.aspectRatio;
     }
 
+    if (!$dara.isNull(request.audioMode)) {
+      query["audio_mode"] = request.audioMode;
+    }
+
     if (!$dara.isNull(request.duration)) {
       query["duration"] = request.duration;
+    }
+
+    if (!$dara.isNull(request.model)) {
+      query["model"] = request.model;
     }
 
     if (!$dara.isNull(request.productImagesShrink)) {
