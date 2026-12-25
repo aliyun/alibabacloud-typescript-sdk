@@ -527,6 +527,122 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Asynchronously detects an OSS object by using a specified detection template, or queries the task status, rule hits, and sensitive data samples by using a result ID.
+   * 
+   * @remarks
+   * ### Submit a detection task
+   * Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+   * The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.
+   * ```text
+   * BucketRegionId=cn-zhangjiakou
+   * BucketName=example-bucket
+   * ObjectKey=examples/devices.csv
+   * TemplateId=10
+   * ```
+   * ### Query detection results
+   * Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+   * The following is an example of query parameters. Replace ResultId with the value returned during submission.
+   * ```text
+   * BucketRegionId=cn-zhangjiakou
+   * BucketName=example-bucket
+   * ObjectKey=examples/devices.csv
+   * ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+   * ```
+   * - PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.
+   * - SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.
+   * - FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+   * The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.
+   * ### Interpret matched results
+   * For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+   * Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.
+   * 
+   * @param request - DetectOssObjectRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DetectOssObjectResponse
+   */
+  async detectOssObjectWithOptions(request: $_model.DetectOssObjectRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DetectOssObjectResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bucketName)) {
+      query["BucketName"] = request.bucketName;
+    }
+
+    if (!$dara.isNull(request.bucketRegionId)) {
+      query["BucketRegionId"] = request.bucketRegionId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.objectKey)) {
+      query["ObjectKey"] = request.objectKey;
+    }
+
+    if (!$dara.isNull(request.resultId)) {
+      query["ResultId"] = request.resultId;
+    }
+
+    if (!$dara.isNull(request.templateId)) {
+      query["TemplateId"] = request.templateId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DetectOssObject",
+      version: "2026-01-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DetectOssObjectResponse>(await this.callApi(params, req, runtime), new $_model.DetectOssObjectResponse({}));
+  }
+
+  /**
+   * Asynchronously detects an OSS object by using a specified detection template, or queries the task status, rule hits, and sensitive data samples by using a result ID.
+   * 
+   * @remarks
+   * ### Submit a detection task
+   * Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+   * The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.
+   * ```text
+   * BucketRegionId=cn-zhangjiakou
+   * BucketName=example-bucket
+   * ObjectKey=examples/devices.csv
+   * TemplateId=10
+   * ```
+   * ### Query detection results
+   * Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+   * The following is an example of query parameters. Replace ResultId with the value returned during submission.
+   * ```text
+   * BucketRegionId=cn-zhangjiakou
+   * BucketName=example-bucket
+   * ObjectKey=examples/devices.csv
+   * ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+   * ```
+   * - PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.
+   * - SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.
+   * - FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+   * The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.
+   * ### Interpret matched results
+   * For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+   * Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.
+   * 
+   * @param request - DetectOssObjectRequest
+   * @returns DetectOssObjectResponse
+   */
+  async detectOssObject(request: $_model.DetectOssObjectRequest): Promise<$_model.DetectOssObjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.detectOssObjectWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the statistics on account permissions for column encryption.
    * 
    * @remarks

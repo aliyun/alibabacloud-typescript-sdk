@@ -3,6 +3,8 @@ export { CreateDataMaskingRuleRequestSubRuleList } from './CreateDataMaskingRule
 export { CreateDataMaskingRuleRequestUserList } from './CreateDataMaskingRuleRequest';
 export { CreateRevisionsRequestRevisionList } from './CreateRevisionsRequest';
 export { DeleteDataMaskingRuleRequestSubRuleList } from './DeleteDataMaskingRuleRequest';
+export { DetectOssObjectResponseBodyResultSensitiveData } from './DetectOssObjectResponseBody';
+export { DetectOssObjectResponseBodyResult } from './DetectOssObjectResponseBody';
 export { GetDataMaskingAccountCountResponseBodyAccountCount } from './GetDataMaskingAccountCountResponseBody';
 export { GetDataMaskingColumnCountResponseBodyColumnCount } from './GetDataMaskingColumnCountResponseBody';
 export { ListAuditRiskRulesResponseBodyItems } from './ListAuditRiskRulesResponseBody';
@@ -47,6 +49,9 @@ export { DeleteDataMaskingRuleRequest } from './DeleteDataMaskingRuleRequest';
 export { DeleteDataMaskingRuleShrinkRequest } from './DeleteDataMaskingRuleShrinkRequest';
 export { DeleteDataMaskingRuleResponseBody } from './DeleteDataMaskingRuleResponseBody';
 export { DeleteDataMaskingRuleResponse } from './DeleteDataMaskingRuleResponse';
+export { DetectOssObjectRequest } from './DetectOssObjectRequest';
+export { DetectOssObjectResponseBody } from './DetectOssObjectResponseBody';
+export { DetectOssObjectResponse } from './DetectOssObjectResponse';
 export { GetDataMaskingAccountCountRequest } from './GetDataMaskingAccountCountRequest';
 export { GetDataMaskingAccountCountResponseBody } from './GetDataMaskingAccountCountResponseBody';
 export { GetDataMaskingAccountCountResponse } from './GetDataMaskingAccountCountResponse';
