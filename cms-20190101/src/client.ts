@@ -1557,6 +1557,72 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 用户在云监控注册其他云的AK信息
+   * 
+   * @param request - CreateUserCloudAccessRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateUserCloudAccessResponse
+   */
+  async createUserCloudAccessWithOptions(request: $_model.CreateUserCloudAccessRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateUserCloudAccessResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.cloudAccessDesc)) {
+      query["CloudAccessDesc"] = request.cloudAccessDesc;
+    }
+
+    if (!$dara.isNull(request.cloudAccessKey)) {
+      query["CloudAccessKey"] = request.cloudAccessKey;
+    }
+
+    if (!$dara.isNull(request.cloudAccessSecret)) {
+      query["CloudAccessSecret"] = request.cloudAccessSecret;
+    }
+
+    if (!$dara.isNull(request.cloudType)) {
+      query["CloudType"] = request.cloudType;
+    }
+
+    if (!$dara.isNull(request.cloudUserId)) {
+      query["CloudUserId"] = request.cloudUserId;
+    }
+
+    if (!$dara.isNull(request.kmsKeyRegion)) {
+      query["KmsKeyRegion"] = request.kmsKeyRegion;
+    }
+
+    if (!$dara.isNull(request.kmsMainKeyId)) {
+      query["KmsMainKeyId"] = request.kmsMainKeyId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateUserCloudAccess",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateUserCloudAccessResponse>(await this.callApi(params, req, runtime), new $_model.CreateUserCloudAccessResponse({}));
+  }
+
+  /**
+   * 用户在云监控注册其他云的AK信息
+   * 
+   * @param request - CreateUserCloudAccessRequest
+   * @returns CreateUserCloudAccessResponse
+   */
+  async createUserCloudAccess(request: $_model.CreateUserCloudAccessRequest): Promise<$_model.CreateUserCloudAccessResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createUserCloudAccessWithOptions(request, runtime);
+  }
+
+  /**
    * Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.
    * 
    * @remarks
@@ -1960,7 +2026,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes the DeleteExporterRule API operation to delete export rules.
+   * Invokes the DeleteExporterRule operation to delete data export rules.
    * 
    * @deprecated OpenAPI DeleteExporterRule is deprecated
    * 
@@ -1993,7 +2059,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes the DeleteExporterRule API operation to delete export rules.
+   * Invokes the DeleteExporterRule operation to delete data export rules.
    * 
    * @deprecated OpenAPI DeleteExporterRule is deprecated
    * 
@@ -2773,6 +2839,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+   * 
+   * @param request - DeleteResourceReportTaskRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteResourceReportTaskResponse
+   */
+  async deleteResourceReportTaskWithOptions(request: $_model.DeleteResourceReportTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteResourceReportTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.reportTaskUuid)) {
+      query["ReportTaskUuid"] = request.reportTaskUuid;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteResourceReportTask",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteResourceReportTaskResponse>(await this.callApi(params, req, runtime), new $_model.DeleteResourceReportTaskResponse({}));
+  }
+
+  /**
+   * Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+   * 
+   * @param request - DeleteResourceReportTaskRequest
+   * @returns DeleteResourceReportTaskResponse
+   */
+  async deleteResourceReportTask(request: $_model.DeleteResourceReportTaskRequest): Promise<$_model.DeleteResourceReportTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteResourceReportTaskWithOptions(request, runtime);
+  }
+
+  /**
    * Deletes site monitoring tasks.
    * 
    * @remarks
@@ -2822,6 +2930,48 @@ export default class Client extends OpenApi {
   async deleteSiteMonitors(request: $_model.DeleteSiteMonitorsRequest): Promise<$_model.DeleteSiteMonitorsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteSiteMonitorsWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.
+   * 
+   * @param request - DeleteUserCloudAccessRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteUserCloudAccessResponse
+   */
+  async deleteUserCloudAccessWithOptions(request: $_model.DeleteUserCloudAccessRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteUserCloudAccessResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.cloudAccessId)) {
+      query["CloudAccessId"] = request.cloudAccessId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteUserCloudAccess",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteUserCloudAccessResponse>(await this.callApi(params, req, runtime), new $_model.DeleteUserCloudAccessResponse({}));
+  }
+
+  /**
+   * Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.
+   * 
+   * @param request - DeleteUserCloudAccessRequest
+   * @returns DeleteUserCloudAccessResponse
+   */
+  async deleteUserCloudAccess(request: $_model.DeleteUserCloudAccessRequest): Promise<$_model.DeleteUserCloudAccessResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteUserCloudAccessWithOptions(request, runtime);
   }
 
   /**
@@ -6431,6 +6581,64 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the packet capture data generated during the execution of a site monitoring task.
+   * 
+   * @param request - DescribeSiteMonitorExecutionPackageRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSiteMonitorExecutionPackageResponse
+   */
+  async describeSiteMonitorExecutionPackageWithOptions(request: $_model.DescribeSiteMonitorExecutionPackageRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSiteMonitorExecutionPackageResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.endTime)) {
+      query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.probeIp)) {
+      query["ProbeIp"] = request.probeIp;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.taskId)) {
+      query["TaskId"] = request.taskId;
+    }
+
+    if (!$dara.isNull(request.transactionId)) {
+      query["TransactionId"] = request.transactionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeSiteMonitorExecutionPackage",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeSiteMonitorExecutionPackageResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSiteMonitorExecutionPackageResponse({}));
+  }
+
+  /**
+   * Retrieves the packet capture data generated during the execution of a site monitoring task.
+   * 
+   * @param request - DescribeSiteMonitorExecutionPackageRequest
+   * @returns DescribeSiteMonitorExecutionPackageResponse
+   */
+  async describeSiteMonitorExecutionPackage(request: $_model.DescribeSiteMonitorExecutionPackageRequest): Promise<$_model.DescribeSiteMonitorExecutionPackageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeSiteMonitorExecutionPackageWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the details of all carrier detection points by calling the DescribeSiteMonitorISPCityList operation.
    * 
    * @remarks
@@ -7749,6 +7957,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 获取拨测使用的文件的上传URL
+   * 
+   * @param request - GetSyntheticFileUploadURLRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSyntheticFileUploadURLResponse
+   */
+  async getSyntheticFileUploadURLWithOptions(request: $_model.GetSyntheticFileUploadURLRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetSyntheticFileUploadURLResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.fileName)) {
+      query["FileName"] = request.fileName;
+    }
+
+    if (!$dara.isNull(request.fileType)) {
+      query["FileType"] = request.fileType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSyntheticFileUploadURL",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSyntheticFileUploadURLResponse>(await this.callApi(params, req, runtime), new $_model.GetSyntheticFileUploadURLResponse({}));
+  }
+
+  /**
+   * 获取拨测使用的文件的上传URL
+   * 
+   * @param request - GetSyntheticFileUploadURLRequest
+   * @returns GetSyntheticFileUploadURLResponse
+   */
+  async getSyntheticFileUploadURL(request: $_model.GetSyntheticFileUploadURLRequest): Promise<$_model.GetSyntheticFileUploadURLResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getSyntheticFileUploadURLWithOptions(request, runtime);
+  }
+
+  /**
    * Installs the CloudMonitor agent on a specified Alibaba Cloud host.
    * 
    * @remarks
@@ -8517,6 +8771,46 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.
+   * 
+   * @deprecated OpenAPI OpenCmsService is deprecated
+   * 
+   * @param request - OpenCmsServiceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OpenCmsServiceResponse
+   */
+  async openCmsServiceWithOptions(request: $_model.OpenCmsServiceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OpenCmsServiceResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({ });
+    let params = new $OpenApiUtil.Params({
+      action: "OpenCmsService",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OpenCmsServiceResponse>(await this.callApi(params, req, runtime), new $_model.OpenCmsServiceResponse({}));
+  }
+
+  /**
+   * Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.
+   * 
+   * @deprecated OpenAPI OpenCmsService is deprecated
+   * 
+   * @param request - OpenCmsServiceRequest
+   * @returns OpenCmsServiceResponse
+   */
+  // Deprecated
+  async openCmsService(request: $_model.OpenCmsServiceRequest): Promise<$_model.OpenCmsServiceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.openCmsServiceWithOptions(request, runtime);
+  }
+
+  /**
    * Creates or modifies an alert contact.
    * 
    * @param request - PutContactRequest
@@ -9062,7 +9356,7 @@ export default class Client extends OpenApi {
    * Creates or modifies a monitoring data export configuration.
    * 
    * @remarks
-   * > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
+   * > Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.
    * 
    * @deprecated OpenAPI PutExporterOutput is deprecated
    * 
@@ -9110,7 +9404,7 @@ export default class Client extends OpenApi {
    * Creates or modifies a monitoring data export configuration.
    * 
    * @remarks
-   * > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
+   * > Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.
    * 
    * @deprecated OpenAPI PutExporterOutput is deprecated
    * 
@@ -9894,6 +10188,52 @@ export default class Client extends OpenApi {
   async removeTags(request: $_model.RemoveTagsRequest): Promise<$_model.RemoveTagsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.removeTagsWithOptions(request, runtime);
+  }
+
+  /**
+   * Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+   * 
+   * @param request - ReportSyntheticFileUploadedRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ReportSyntheticFileUploadedResponse
+   */
+  async reportSyntheticFileUploadedWithOptions(request: $_model.ReportSyntheticFileUploadedRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ReportSyntheticFileUploadedResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.fileName)) {
+      query["FileName"] = request.fileName;
+    }
+
+    if (!$dara.isNull(request.fileType)) {
+      query["FileType"] = request.fileType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ReportSyntheticFileUploaded",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ReportSyntheticFileUploadedResponse>(await this.callApi(params, req, runtime), new $_model.ReportSyntheticFileUploadedResponse({}));
+  }
+
+  /**
+   * Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+   * 
+   * @param request - ReportSyntheticFileUploadedRequest
+   * @returns ReportSyntheticFileUploadedResponse
+   */
+  async reportSyntheticFileUploaded(request: $_model.ReportSyntheticFileUploadedRequest): Promise<$_model.ReportSyntheticFileUploadedResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.reportSyntheticFileUploadedWithOptions(request, runtime);
   }
 
   /**
