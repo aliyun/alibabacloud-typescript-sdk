@@ -6,7 +6,7 @@ import { RecipeResourceView } from "./RecipeResourceView";
 export class RecipeEvalDetailView extends $dara.Model {
   /**
    * @remarks
-   * The startup command for evaluation.
+   * 评测启动命令
    * 
    * @example
    * python -m verl.trainer.main_ppo val_only=true
@@ -14,7 +14,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   command?: string;
   /**
    * @remarks
-   * The ID of the evaluation child table row, which always represents a specifically parsed row.
+   * 评测子表行 ID，恒为具体解析出的行
    * 
    * @example
    * 3001
@@ -22,7 +22,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   detailId?: number;
   /**
    * @remarks
-   * The template environment variables of the evaluation child table. The data type is map<string,string>. The values are fully returned without masking. Therefore, do not store credentials in the template. Jobs with Mode=Eval use the values from this child table, which are independent of the training child table.
+   * 评测子表的模板环境变量，map<string,string>，含值全量回显（不脱敏）；因此模板内不得存放凭据。Mode=Eval 的作业取本子表的值，与训练子表各自独立
    * 
    * @example
    * {"PYTHONPATH":"/opt/eval/verl"}
@@ -30,7 +30,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   envs?: { [key: string]: string };
   /**
    * @remarks
-   * The evaluation image with a fixed digest.
+   * 评测镜像，digest 固定
    * 
    * @example
    * registry.example.com/rls/verl@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
@@ -38,7 +38,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   image?: string;
   /**
    * @remarks
-   * Specifies whether the child table is explicitly published by the platform as a shared default evaluation child table. The parsing process first queries the default of the current workspace, and then falls back to the public default officially preset and published. A value of false indicates a private detail. Details in other empty workspaces are not automatically used as the public default. Inheritance still requires Resource Access Management (RAM) permissions for the current workspace.
+   * 是否由平台显式发布为共享默认评测子表。解析先查当前工作空间默认，再回退官方预置发布的公共默认。false 为私有明细；其他空空间明细不会自动作为公共默认。继承仍需当前操作工作空间 RAM 权限。
    * 
    * @example
    * false
@@ -46,7 +46,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   isDefaultDetail?: boolean;
   /**
    * @remarks
-   * The name of the model to which the child table belongs.
+   * 子表所属模型名
    * 
    * @example
    * qwen
@@ -54,7 +54,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   model?: string;
   /**
    * @remarks
-   * The default parameter layer of the framework, which returns the original JSON object.
+   * 框架默认参数层，原始 JSON 对象回显
    * 
    * @example
    * {"data.val_files":["/mnt/input/gsm8k/test.parquet"]}
@@ -62,7 +62,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   paramsJson?: { [key: string]: any };
   /**
    * @remarks
-   * The configuration renderer. Valid value: hydra.
+   * 配置渲染器，取值：hydra
    * 
    * @example
    * hydra
@@ -70,12 +70,12 @@ export class RecipeEvalDetailView extends $dara.Model {
   renderer?: string;
   /**
    * @remarks
-   * The parsed evaluation resource pool.
+   * 已解析的评测资源池
    */
   resource?: RecipeResourceView;
   /**
    * @remarks
-   * The estimated runtime in minutes. A value of 0 indicates that the template does not specify a limit, and no upper limit is set for the job runtime.
+   * 预计运行时长（分钟）；0 表示模板不表态，作业不设运行时长上限
    * 
    * @example
    * 30

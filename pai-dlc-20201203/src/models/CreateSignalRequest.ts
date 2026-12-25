@@ -14,7 +14,7 @@ export class CreateSignalRequest extends $dara.Model {
   signal?: string;
   /**
    * @remarks
-   * The target scope for sending the signal.
+   * The signal delivery scope.
    */
   target?: SignalTarget;
   static names(): { [key: string]: string } {

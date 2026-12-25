@@ -385,8 +385,8 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This API operation sends a specific signal to one or more pods of a specified job.
-   * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is handled by background workers.
-   * - You can query the status of the signal by calling the `GetSignal` or `ListSignals` API operation.
+   * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+   * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
    * 
    * @param request - CreateSignalRequest
    * @param headers - map
@@ -428,8 +428,8 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This API operation sends a specific signal to one or more pods of a specified job.
-   * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is handled by background workers.
-   * - You can query the status of the signal by calling the `GetSignal` or `ListSignals` API operation.
+   * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+   * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
    * 
    * @param request - CreateSignalRequest
    * @returns CreateSignalResponse
@@ -597,7 +597,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes unused task templates. A template cannot be deleted if it is already used by a task.
+   * Deletes an unused task template. You cannot delete a template that is already used by a task.
    * 
    * @param request - DeleteJobTemplateRequest
    * @param headers - map
@@ -624,7 +624,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes unused task templates. A template cannot be deleted if it is already used by a task.
+   * Deletes an unused task template. You cannot delete a template that is already used by a task.
    * 
    * @param request - DeleteJobTemplateRequest
    * @returns DeleteJobTemplateResponse
@@ -639,8 +639,8 @@ export default class Client extends OpenApi {
    * Deletes a Ray History Server.
    * 
    * @remarks
-   * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-   * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
+   * >Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
    * 
    * @param request - DeleteRayHistoryServerRequest
    * @param headers - map
@@ -670,8 +670,8 @@ export default class Client extends OpenApi {
    * Deletes a Ray History Server.
    * 
    * @remarks
-   * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-   * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
+   * >Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
    * 
    * @param request - DeleteRayHistoryServerRequest
    * @returns DeleteRayHistoryServerResponse
@@ -683,7 +683,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a stopped TensorBoard.
+   * Deletes a stopped Tensorboard.
    * 
    * @param request - DeleteTensorboardRequest
    * @param headers - map
@@ -716,7 +716,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a stopped TensorBoard.
+   * Deletes a stopped Tensorboard.
    * 
    * @param request - DeleteTensorboardRequest
    * @returns DeleteTensorboardResponse
@@ -2104,7 +2104,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API allows you to retrieve the details of a signal corresponding to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the `Status`, `Reason`, and `Message` fields.
+   * You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.
    * 
    * @param request - GetSignalRequest
    * @param headers - map
@@ -2141,7 +2141,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API allows you to retrieve the details of a signal corresponding to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the `Status`, `Reason`, and `Message` fields.
+   * You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.
    * 
    * @param request - GetSignalRequest
    * @returns GetSignalResponse
@@ -3358,11 +3358,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops the Ray History Server.
+   * Stops a Ray History Server.
    * 
    * @remarks
-   * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-   * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+   * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
    * 
    * @param request - StopRayHistoryServerRequest
    * @param headers - map
@@ -3389,11 +3389,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops the Ray History Server.
+   * Stops a Ray History Server.
    * 
    * @remarks
-   * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-   * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+   * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
    * 
    * @param request - StopRayHistoryServerRequest
    * @returns StopRayHistoryServerResponse
@@ -3513,7 +3513,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes tags from the specified resources.
+   * Disassociates tags from the specified resources.
    * 
    * @param tmpReq - UntagResourcesRequest
    * @param headers - map
@@ -3568,7 +3568,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes tags from the specified resources.
+   * Disassociates tags from the specified resources.
    * 
    * @param request - UntagResourcesRequest
    * @returns UntagResourcesResponse

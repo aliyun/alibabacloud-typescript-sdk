@@ -501,6 +501,14 @@ export class JobItem extends $dara.Model {
   retryCount?: number;
   /**
    * @remarks
+   * 按作业状态历史累计运行（Running）和扩缩容（Scaling）时长，单位为秒，可包含小数。排队和环境准备时间不计入。0 表示累计时长为零，-1 表示无法计算或已关闭计算。
+   * 
+   * @example
+   * 473.5
+   */
+  runningDuration?: number;
+  /**
+   * @remarks
    * The scheduling strategy for the job.
    * 
    * @example
@@ -713,6 +721,7 @@ export class JobItem extends $dara.Model {
       resourceType: 'ResourceType',
       restartTimes: 'RestartTimes',
       retryCount: 'RetryCount',
+      runningDuration: 'RunningDuration',
       schedulingStrategy: 'SchedulingStrategy',
       settings: 'Settings',
       status: 'Status',
@@ -781,6 +790,7 @@ export class JobItem extends $dara.Model {
       resourceType: 'string',
       restartTimes: 'string',
       retryCount: 'number',
+      runningDuration: 'number',
       schedulingStrategy: 'string',
       settings: JobSettings,
       status: 'string',

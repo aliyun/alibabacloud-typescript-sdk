@@ -8,7 +8,23 @@ import { PaiDashboardPodResources } from "./PaiDashboardPodResources";
 export class PaiDashboard extends $dara.Model {
   /**
    * @remarks
-   * The ID of the managed Dashboard instance.
+   * 实例创建时间，采用 RFC 3339 格式
+   * 
+   * @example
+   * 2026-12-01T00:00:00Z
+   */
+  creationTime?: string;
+  /**
+   * @remarks
+   * 实例创建人的用户 ID
+   * 
+   * @example
+   * 123456789
+   */
+  creatorId?: string;
+  /**
+   * @remarks
+   * 托管 Dashboard 实例 ID
    * 
    * @example
    * pdb0123456789abc
@@ -16,7 +32,7 @@ export class PaiDashboard extends $dara.Model {
   dashboardId?: string;
   /**
    * @remarks
-   * The user-specified name of the instance.
+   * 用户指定的实例名称
    * 
    * @example
    * training-dashboard
@@ -24,7 +40,7 @@ export class PaiDashboard extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.
+   * 是否申请开启公网写入；不等同于公网入口已就绪
    * 
    * @example
    * false
@@ -32,7 +48,7 @@ export class PaiDashboard extends $dara.Model {
   enablePublicIngest?: boolean;
   /**
    * @remarks
-   * The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.
+   * 实例操作或资源准备失败的原因，有失败时返回
    * 
    * @example
    * Insufficient quota
@@ -40,33 +56,30 @@ export class PaiDashboard extends $dara.Model {
   failureReason?: string;
   /**
    * @remarks
-   * The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.
+   * 仅 GetPaiDashboard 返回白名单明细。空数组关闭路径导入。
    * 
    * @example
    * ["/mnt/imports/a1b2c3d4e5f6/experiments/2026"]
    */
   importAllowlist?: string[];
   /**
-   * @remarks
-   * The reason why the import configuration is incomplete or rolled back.
-   * 
    * @example
    * The imported dataset version is not published yet.
    */
   importFailureReason?: string;
   /**
    * @remarks
-   * The import mount summary, including the count, storage type, and publish status.
+   * 包含数量、存储类型和发布状态。
    */
   importMountSummary?: PaiDashboardImportMountSummary;
   /**
    * @remarks
-   * The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.
+   * 仅 GetPaiDashboard 返回挂载明细。
    */
   importMounts?: PaiDashboardImportMount[];
   /**
    * @remarks
-   * The import configuration status. A value of Published indicates that the configuration has been published to the workload.
+   * Published 表示配置已向工作负载发布。
    * 
    * @example
    * Published
@@ -74,7 +87,15 @@ export class PaiDashboard extends $dara.Model {
   importStatus?: string;
   /**
    * @remarks
-   * The ID of the NAS data source used for persistence in the workspace.
+   * 列表中的实例记录更新时间，采用 RFC 3339 格式
+   * 
+   * @example
+   * 2026-12-21T00:00:00Z
+   */
+  modifiedTime?: string;
+  /**
+   * @remarks
+   * 工作空间内用于持久化的 NAS 数据源 ID
    * 
    * @example
    * d-nasexample
@@ -82,7 +103,7 @@ export class PaiDashboard extends $dara.Model {
   nasDataSourceId?: string;
   /**
    * @remarks
-   * The absolute subdirectory in NAS dedicated to the instance.
+   * NAS 内专供该实例使用的绝对子目录
    * 
    * @example
    * /dashboards/training-dashboard
@@ -90,7 +111,7 @@ export class PaiDashboard extends $dara.Model {
   nasPath?: string;
   /**
    * @remarks
-   * The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.
+   * 主目录使用 URI 直挂时，由 GetPaiDashboard 返回。
    * 
    * @example
    * nas://0b7974854d.cn-hangzhou/training/
@@ -98,7 +119,7 @@ export class PaiDashboard extends $dara.Model {
   nasUri?: string;
   /**
    * @remarks
-   * The resource configuration for a single pod.
+   * 单个 Pod 的资源配置
    * 
    * @example
    * {"Cpu":2,"MemoryGiB":4,"Gpu":0}
@@ -106,7 +127,7 @@ export class PaiDashboard extends $dara.Model {
   podResources?: PaiDashboardPodResources;
   /**
    * @remarks
-   * The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.
+   * Dashboard 的 Quota 队列优先级，取值 1–9。未设置的实例使用 9。
    * 
    * @example
    * 9
@@ -114,7 +135,7 @@ export class PaiDashboard extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.
+   * 当前实例用户 VPC 网卡 IP，可随 Pod 重建变化
    * 
    * @example
    * 192.0.2.10
@@ -122,7 +143,7 @@ export class PaiDashboard extends $dara.Model {
   privateIp?: string;
   /**
    * @remarks
-   * The ID of the elastic IP address (EIP) in NAT mode.
+   * NAT 模式下的弹性公网 IP ID
    * 
    * @example
    * eip-bp1example
@@ -130,7 +151,7 @@ export class PaiDashboard extends $dara.Model {
   publicEipId?: string;
   /**
    * @remarks
-   * The ID of the configured NAT gateway or public NLB.
+   * 配置的 NAT 网关或公网 NLB ID
    * 
    * @example
    * ngw-bp1example
@@ -138,7 +159,7 @@ export class PaiDashboard extends $dara.Model {
   publicGatewayId?: string;
   /**
    * @remarks
-   * The public network access method, which can be NAT or NLB. Default value: NLB.
+   * 公网接入方式 NAT 或 NLB，未配置时默认为 NLB
    * 
    * @example
    * NAT
@@ -146,7 +167,7 @@ export class PaiDashboard extends $dara.Model {
   publicGatewayType?: string;
   /**
    * @remarks
-   * The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.
+   * 已验证的公网转发地址：NAT 公网 IP 或 NLB 域名，供排查使用
    * 
    * @example
    * sdk.example.com
@@ -154,7 +175,7 @@ export class PaiDashboard extends $dara.Model {
   publicIngestEndpoint?: string;
   /**
    * @remarks
-   * The effective public network access port, including the automatically allocated port.
+   * 已生效的实际公网访问端口，包含自动分配结果
    * 
    * @example
    * 32097
@@ -162,7 +183,7 @@ export class PaiDashboard extends $dara.Model {
   publicIngestPort?: number;
   /**
    * @remarks
-   * The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.
+   * 公网写入状态的补充说明，可用于定位未就绪原因
    * 
    * @example
    * Listener is being prepared
@@ -170,7 +191,7 @@ export class PaiDashboard extends $dara.Model {
   publicIngestReason?: string;
   /**
    * @remarks
-   * The public network write status. Valid values: Disabled, Pending, Invalid, and Ready.
+   * 公网写入状态：Disabled、Pending、Invalid 或 Ready
    * 
    * @example
    * Ready
@@ -178,7 +199,7 @@ export class PaiDashboard extends $dara.Model {
   publicIngestStatus?: string;
   /**
    * @remarks
-   * The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.
+   * 仅当公网监听、证书、来源限制和路由均就绪时返回完整 HTTPS 地址
    * 
    * @example
    * https://sdk.example.com:32097/
@@ -186,7 +207,7 @@ export class PaiDashboard extends $dara.Model {
   publicIngestUrl?: string;
   /**
    * @remarks
-   * The requested public port in the configuration. A value of 0 indicates automatic allocation.
+   * 配置中要求的公网端口，0 表示自动分配
    * 
    * @example
    * 32097
@@ -194,7 +215,7 @@ export class PaiDashboard extends $dara.Model {
   publicPort?: number;
   /**
    * @remarks
-   * The ID of the quota used by the instance.
+   * 实例使用的 quota ID
    * 
    * @example
    * quota-example01
@@ -202,7 +223,7 @@ export class PaiDashboard extends $dara.Model {
   quotaId?: string;
   /**
    * @remarks
-   * The configuration version of the instance. Obtain the latest value from the details before writing.
+   * 实例配置版本，写入前从详情获取最新值
    * 
    * @example
    * 3
@@ -210,7 +231,7 @@ export class PaiDashboard extends $dara.Model {
   revision?: number;
   /**
    * @remarks
-   * The listening port of the Dashboard SDK container. Default value: 8197.
+   * Dashboard SDK 容器监听端口，默认 8197
    * 
    * @example
    * 8197
@@ -218,7 +239,7 @@ export class PaiDashboard extends $dara.Model {
   sdkPort?: number;
   /**
    * @remarks
-   * The SDK service name. Default value: Dashboard SDK.
+   * SDK 服务名称，默认 Dashboard SDK
    * 
    * @example
    * Dashboard SDK
@@ -226,7 +247,7 @@ export class PaiDashboard extends $dara.Model {
   sdkServiceName?: string;
   /**
    * @remarks
-   * The ID of the security group used by the instance.
+   * 实例使用的安全组 ID
    * 
    * @example
    * sg-bp1example
@@ -234,7 +255,7 @@ export class PaiDashboard extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * The current lifecycle status of the instance.
+   * 实例当前的生命周期状态
    * 
    * @example
    * Running
@@ -242,7 +263,7 @@ export class PaiDashboard extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the vSwitch used by the instance.
+   * 实例使用的交换机 ID
    * 
    * @example
    * vsw-bp1example
@@ -250,7 +271,7 @@ export class PaiDashboard extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
+   * 实例运行且私网 DNS 就绪时返回，供用户 VPC 内的 SDK 写入数据。
    * 
    * @example
    * http://pdb0123456789abc-sdk.pai.internal:8197
@@ -258,7 +279,7 @@ export class PaiDashboard extends $dara.Model {
   vpcDomainIngestUrl?: string;
   /**
    * @remarks
-   * The ID of the virtual private cloud (VPC) to which the instance belongs.
+   * 实例所属专有网络 ID
    * 
    * @example
    * vpc-bp1example
@@ -266,7 +287,7 @@ export class PaiDashboard extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The full HTTPS URL for VPC SDK write access.
+   * VPC SDK 写入的完整 HTTPS 地址
    * 
    * @example
    * https://sdk-internal.example.com/
@@ -274,7 +295,7 @@ export class PaiDashboard extends $dara.Model {
   vpcIngestUrl?: string;
   /**
    * @remarks
-   * The backend port of the PAI web proxy, which is not exposed to training clients.
+   * PAI 网页代理的后端端口，不对训练客户端暴露
    * 
    * @example
    * 8196
@@ -282,7 +303,7 @@ export class PaiDashboard extends $dara.Model {
   webPort?: number;
   /**
    * @remarks
-   * The web URL that requires PAI logon and workspace authorization.
+   * 需要 PAI 登录和工作空间授权的网页地址
    * 
    * @example
    * https://dashboard.example.com/
@@ -290,7 +311,7 @@ export class PaiDashboard extends $dara.Model {
   webUrl?: string;
   /**
    * @remarks
-   * The ID of the workspace to which the instance belongs.
+   * 实例所属工作空间 ID
    * 
    * @example
    * 123456
@@ -298,6 +319,8 @@ export class PaiDashboard extends $dara.Model {
   workspaceId?: string;
   static names(): { [key: string]: string } {
     return {
+      creationTime: 'CreationTime',
+      creatorId: 'CreatorId',
       dashboardId: 'DashboardId',
       displayName: 'DisplayName',
       enablePublicIngest: 'EnablePublicIngest',
@@ -307,6 +330,7 @@ export class PaiDashboard extends $dara.Model {
       importMountSummary: 'ImportMountSummary',
       importMounts: 'ImportMounts',
       importStatus: 'ImportStatus',
+      modifiedTime: 'ModifiedTime',
       nasDataSourceId: 'NasDataSourceId',
       nasPath: 'NasPath',
       nasUri: 'NasUri',
@@ -340,6 +364,8 @@ export class PaiDashboard extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      creationTime: 'string',
+      creatorId: 'string',
       dashboardId: 'string',
       displayName: 'string',
       enablePublicIngest: 'boolean',
@@ -349,6 +375,7 @@ export class PaiDashboard extends $dara.Model {
       importMountSummary: PaiDashboardImportMountSummary,
       importMounts: { 'type': 'array', 'itemType': PaiDashboardImportMount },
       importStatus: 'string',
+      modifiedTime: 'string',
       nasDataSourceId: 'string',
       nasPath: 'string',
       nasUri: 'string',

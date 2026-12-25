@@ -7,7 +7,7 @@ import { RLJobSettings } from "./RljobSettings";
 export class RLJobItem extends $dara.Model {
   /**
    * @remarks
-   * The algorithm.
+   * 算法
    * 
    * @example
    * grpo
@@ -15,7 +15,7 @@ export class RLJobItem extends $dara.Model {
   algorithm?: string;
   /**
    * @remarks
-   * The display name.
+   * 显示名
    * 
    * @example
    * swebench-lite-grpo-qwen27b
@@ -23,7 +23,7 @@ export class RLJobItem extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The creation time in UTC RFC 3339 format.
+   * 创建时间（UTC RFC 3339）
    * 
    * @example
    * 2026-09-08T07:00:00Z
@@ -31,7 +31,7 @@ export class RLJobItem extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The completion time in UTC RFC 3339 format. Consistent with DLC GetJob, the job end time is used first. If missing, the stop time is used. If both are missing, this field is not returned. The same value rule is used for sorting.
+   * 结束时间（UTC RFC 3339）。与 DLC GetJob 一致：优先使用作业结束时间，缺失时使用停止时间；两者均缺失时不返回。排序使用同一取值规则。
    * 
    * @example
    * 2026-09-08T09:30:00Z
@@ -39,7 +39,7 @@ export class RLJobItem extends $dara.Model {
   gmtFinishTime?: string;
   /**
    * @remarks
-   * The execution start time in UTC RFC 3339 format.
+   * 开始运行时间（UTC RFC 3339）
    * 
    * @example
    * 2026-09-08T07:05:00Z
@@ -47,7 +47,7 @@ export class RLJobItem extends $dara.Model {
   gmtRunningTime?: string;
   /**
    * @remarks
-   * The RLJob ID. This field is required and always returned.
+   * RLJob ID（必填，恒返回）
    * 
    * @example
    * dlc5yfk7eyg95lac
@@ -55,7 +55,7 @@ export class RLJobItem extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The job type. Valid value: Train.
+   * 作业类型：Train
    * 
    * @example
    * Train
@@ -63,12 +63,12 @@ export class RLJobItem extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * The model names and container paths associated with the job.
+   * 作业关联的模型名称与容器内路径。
    */
   models?: RLJobModelConfig[];
   /**
    * @remarks
-   * The reason code. This is an independent field and must not be parsed from the ReasonMessage text.
+   * 原因码；独立字段，不得从 ReasonMessage 文本解析
    * 
    * @example
    * JobStoppedByUser
@@ -76,7 +76,7 @@ export class RLJobItem extends $dara.Model {
   reasonCode?: string;
   /**
    * @remarks
-   * The reason description.
+   * 原因描述
    * 
    * @example
    * Job is stopped by user.
@@ -84,7 +84,7 @@ export class RLJobItem extends $dara.Model {
   reasonMessage?: string;
   /**
    * @remarks
-   * The job-level resource group or quota ID persisted in the current job record. This is consistent with DLC GetJob and GetRLJob, and is not the original request value. It is returned from the job record even if the execution snapshot is unreadable.
+   * 当前作业记录中持久化的作业级资源组/配额 ID，与 DLC GetJob 和 GetRLJob 一致，不是原始请求值。即使执行快照不可读，也从作业记录返回。
    * 
    * @example
    * dlc-quota
@@ -92,7 +92,7 @@ export class RLJobItem extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The job configuration summary. Uses a supported subset of DLC JobSettings fields. The list returns only the current job tags in Settings.Tags. For the complete configuration, call GetRLJob.
+   * 采用已支持的 DLC JobSettings 字段子集。列表仅返回 Settings.Tags 中的当前作业标签；完整配置请使用 GetRLJob。
    * 
    * @example
    * {"Tags":{"rls.scene":"code-rl"}}
@@ -100,7 +100,7 @@ export class RLJobItem extends $dara.Model {
   settings?: RLJobSettings;
   /**
    * @remarks
-   * The job status. Uses the same vocabulary as DLC ValidJobStatus: Creating, Queuing, Running, Stopping, Succeeded, Failed, or Stopped.
+   * 作业状态；与 DLC ValidJobStatus 同词表：Creating / Queuing / Running / Stopping / Succeeded / Failed / Stopped
    * 
    * @example
    * Running
@@ -108,7 +108,7 @@ export class RLJobItem extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The substatus. Valid values include Evaluating, WritingResults, EarlyStopped, Validating, Deleting, and Archived.
+   * 子状态，例如 Evaluating / WritingResults / EarlyStopped / Validating / Deleting / Archived
    * 
    * @example
    * Evaluating
@@ -116,7 +116,7 @@ export class RLJobItem extends $dara.Model {
   subStatus?: string;
   /**
    * @remarks
-   * The training and sampling execution mode that takes effect for the job. Valid values: ColocateSync and DisaggregateAsync.
+   * 作业生效的训练与采样执行模式，ColocateSync 或 DisaggregateAsync。
    * 
    * @example
    * ColocateSync
@@ -124,7 +124,7 @@ export class RLJobItem extends $dara.Model {
   trainerMode?: string;
   /**
    * @remarks
-   * The ID of the user who submitted the job. This is consistent with the UserId in DLC.
+   * 提交作业的用户 ID，与 DLC 的 UserId 含义一致。
    * 
    * @example
    * 123456789
@@ -132,7 +132,7 @@ export class RLJobItem extends $dara.Model {
   userId?: string;
   /**
    * @remarks
-   * The workspace ID.
+   * 工作空间 ID
    * 
    * @example
    * ws-20210126170216-mtl37ge7gkvdz

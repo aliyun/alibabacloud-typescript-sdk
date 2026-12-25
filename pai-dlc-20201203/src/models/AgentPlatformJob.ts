@@ -5,33 +5,21 @@ import { AgentSandboxInfo } from "./AgentSandboxInfo";
 
 export class AgentPlatformJob extends $dara.Model {
   /**
-   * @remarks
-   * The AP task ID.
-   * 
    * @example
    * agent-job-example
    */
   agentJobId?: string;
   /**
-   * @remarks
-   * The current task attempt number.
-   * 
    * @example
    * 0
    */
   attempt?: number;
   /**
-   * @remarks
-   * The creation time in UTC RFC3339 format.
-   * 
    * @example
    * 2026-10-30T06:00:00Z
    */
   createdAt?: string;
   /**
-   * @remarks
-   * The execution duration of the current attempt in milliseconds. This value is returned only when the task is in a terminal state and both the completion time and duration are valid. Otherwise, the value is null.
-   * 
    * @example
    * 1250
    * 
@@ -40,9 +28,6 @@ export class AgentPlatformJob extends $dara.Model {
    */
   durationMs?: number;
   /**
-   * @remarks
-   * The completion time in UTC RFC3339 format. Null if the task is not in a terminal state or the completion time is invalid.
-   * 
    * @example
    * 2026-10-30T06:00:01.250Z
    * 
@@ -51,25 +36,16 @@ export class AgentPlatformJob extends $dara.Model {
    */
   finishedAt?: string;
   /**
-   * @remarks
-   * The AP task instance ID.
-   * 
    * @example
    * sample-001
    */
   instanceId?: string;
   /**
-   * @remarks
-   * The ID of the DLC job to which the task belongs.
-   * 
    * @example
    * dlc5yfk7eyg95lac
    */
   jobId?: string;
   /**
-   * @remarks
-   * The sandbox ID of the current attempt. Null if no matching information is available.
-   * 
    * @example
    * sandbox-example
    * 
@@ -78,33 +54,21 @@ export class AgentPlatformJob extends $dara.Model {
    */
   sandboxId?: string;
   /**
-   * @remarks
-   * The sandbox resource summary of the current attempt. Null if no matching information is available.
-   * 
    * **if can be null:**
    * true
    */
   sandboxInfo?: AgentSandboxInfo;
   /**
-   * @remarks
-   * The AP task status.
-   * 
    * @example
    * Succeeded
    */
   status?: string;
   /**
-   * @remarks
-   * The AP task labels, returned in their original content and order. If missing, null, or an empty array, an empty array [] is returned.
-   * 
    * @example
    * ["scenario:swe"]
    */
   tags?: string[];
   /**
-   * @remarks
-   * The AP template name.
-   * 
    * @example
    * swe-bench
    */

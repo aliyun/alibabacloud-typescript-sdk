@@ -6,7 +6,7 @@ import { RecipeSpec } from "./RecipeSpec";
 export class RecipeResourceView extends $dara.Model {
   /**
    * @remarks
-   * The resource pool row ID.
+   * 资源池行 ID
    * 
    * @example
    * 1001
@@ -14,7 +14,7 @@ export class RecipeResourceView extends $dara.Model {
   resourceId?: number;
   /**
    * @remarks
-   * The resource pool type. Valid values: train and eval.
+   * 资源池类型，取值：train / eval
    * 
    * @example
    * train
@@ -22,7 +22,7 @@ export class RecipeResourceView extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The list of resource specifications. It uses the CustomJob resource shape (isomorphic to the open_struct_RecipeSpec input parameter) and returns the stored values.
+   * 资源规格列表，采用 CustomJob 资源形状（与入参 open_struct_RecipeSpec 同构），回显存储值
    * 
    * @example
    * [{"PodCount":1,"CPU":"4","Memory":"8Gi","GPU":"1","GPUType":"A100","QuotaId":"quotag2uo09dyp40"}]

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RLJobAgentServiceEnvVar extends $dara.Model {
   /**
    * @remarks
-   * The name of the environment variable, which must be non-empty and unique within the list.
+   * 环境变量名，非空且在列表内唯一
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class RLJobAgentServiceEnvVar extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The value of the environment variable.
+   * 环境变量值
    * 
    * @example
    * example.com

@@ -4,25 +4,16 @@ import * as $dara from '@darabonba/typescript';
 
 export class PaiDashboardImportMountSummary extends $dara.Model {
   /**
-   * @remarks
-   * The read-only mount count.
-   * 
    * @example
    * 2
    */
   count?: number;
   /**
-   * @remarks
-   * The publish status of the import configuration.
-   * 
    * @example
    * Published
    */
   status?: string;
   /**
-   * @remarks
-   * The mounted storage types.
-   * 
    * @example
    * ["nas"]
    */

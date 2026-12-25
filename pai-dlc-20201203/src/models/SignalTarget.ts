@@ -16,9 +16,6 @@ export class SignalTarget extends $dara.Model {
   /**
    * @remarks
    * The send scope.
-   * 
-   * @example
-   * pods
    */
   scope?: string;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RecipeSummary extends $dara.Model {
   /**
    * @remarks
-   * The list of algorithm labels.
+   * 算法标签列表
    * 
    * @example
    * ["grpo"]
@@ -13,7 +13,7 @@ export class RecipeSummary extends $dara.Model {
   algorithmLabel?: string[];
   /**
    * @remarks
-   * The ID of the creator. This ID is used for auditing and Owner=mine filtering, and is not used as a basis for permissions.
+   * 创建者用户 ID，用于审计及 Owner=mine 过滤，不作为权限依据。
    * 
    * @example
    * 123456789
@@ -21,7 +21,7 @@ export class RecipeSummary extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The recipe description.
+   * Recipe 描述
    * 
    * @example
    * GRPO training recipe for Qwen2.5-7B-Instruct
@@ -29,7 +29,7 @@ export class RecipeSummary extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The creation time in UTC RFC 3339 format.
+   * 创建时间（UTC RFC 3339）
    * 
    * @example
    * 2026-09-08T07:00:00Z
@@ -37,7 +37,7 @@ export class RecipeSummary extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The update time in UTC RFC 3339 format.
+   * 修改时间（UTC RFC 3339）
    * 
    * @example
    * 2026-09-08T09:30:00Z
@@ -45,7 +45,7 @@ export class RecipeSummary extends $dara.Model {
   gmtModifyTime?: string;
   /**
    * @remarks
-   * The default recipe indicator. The list can return both the default recipe for the current workspace and the public official default recipe. Job parsing prioritizes the default recipe of the current workspace and falls back to the public official default if no match is found. All read operations still require RAM authentication in the current workspace. Other empty workspace records are not made public due to the default flag.
+   * 模型默认标记；列表可同时返回当前工作空间默认和公共官方默认。作业解析先使用当前工作空间默认，无匹配项再回退公共官方默认；所有读取仍须通过当前操作空间的 RAM 鉴权，其他空空间记录不因默认标记而公开。
    * 
    * @example
    * false
@@ -53,7 +53,7 @@ export class RecipeSummary extends $dara.Model {
   isDefaultRecipe?: boolean;
   /**
    * @remarks
-   * The name of the associated model.
+   * 所属模型名
    * 
    * @example
    * qwen
@@ -61,7 +61,7 @@ export class RecipeSummary extends $dara.Model {
   model?: string;
   /**
    * @remarks
-   * The recipe name.
+   * Recipe 名称
    * 
    * @example
    * qwen-grpo
@@ -69,7 +69,7 @@ export class RecipeSummary extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The owner type derived from the source. Valid values: platform and user. A recipe is considered a public official preset only when Source is preset, OwnerType is platform, and the persistent WorkspaceId is empty. The presence of OwnerType or an empty workspace alone is not sufficient to make the record public.
+   * 由 Source 推导（preset→platform，custom→user）。只有 Source=preset、OwnerType=platform 且持久化 WorkspaceId 为空共同满足时才是公共官方预置；OwnerType 或空空间单独出现都不足以公开记录。
    * 
    * @example
    * user
@@ -77,7 +77,7 @@ export class RecipeSummary extends $dara.Model {
   ownerType?: string;
   /**
    * @remarks
-   * The recipe ID. This field is always returned.
+   * Recipe ID（恒返回）
    * 
    * @example
    * recipe-20260908-qwen-grpo
@@ -85,7 +85,7 @@ export class RecipeSummary extends $dara.Model {
   recipeId?: string;
   /**
    * @remarks
-   * The list of recipe types. Valid values: train and eval. ["train"] indicates training, ["eval"] indicates independent evaluation, and ["train","eval"] indicates both.
+   * Recipe 类型元素列表，取值 train / eval；["train"] 训练、["eval"] 独立评测、["train","eval"] 两者兼具
    * 
    * @example
    * ["train"]
@@ -93,7 +93,7 @@ export class RecipeSummary extends $dara.Model {
   recipeType?: string[];
   /**
    * @remarks
-   * The source. Valid values: preset (platform preset) and custom (user-created).
+   * 来源，取值：preset（平台预置）/ custom（用户创建）
    * 
    * @example
    * custom
@@ -101,7 +101,7 @@ export class RecipeSummary extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The persistent workspace. For custom recipes, the actual workspace ID is returned. For public official preset recipes, an empty string is returned. Public official preset recipes must meet the following conditions simultaneously: Source is preset, OwnerType is platform, and WorkspaceId is empty. Other empty workspace records are not made public. When accessing official items, the RAM permissions of the current request workspace are used.
+   * 持久化归属空间：custom 返回实际工作空间，公共官方预置返回空字符串。公共官方预置须同时满足 Source=preset、OwnerType=platform、WorkspaceId 为空；其他空空间记录不会公开。访问官方项时使用当前请求空间的 RAM 权限。
    * 
    * @example
    * ws-20210126170216-mtl37ge7gkvdz
