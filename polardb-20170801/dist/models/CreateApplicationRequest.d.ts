@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateApplicationRequestAgenticDBBranchSpec extends $dara.Model {
     /**
      * @remarks
-     * The AgenticDB branch ID.
+     * The ID of the AgenticDB branch.
      *
      * @example
      * br-9054b3b7649e4c0d977bd0df37
@@ -10,7 +10,7 @@ export declare class CreateApplicationRequestAgenticDBBranchSpec extends $dara.M
     branchId?: string;
     /**
      * @remarks
-     * The AgenticDB cluster ID.
+     * The ID of the AgenticDB cluster.
      *
      * @example
      * pagc-2zea920mcvd5o87
@@ -18,7 +18,7 @@ export declare class CreateApplicationRequestAgenticDBBranchSpec extends $dara.M
     DBClusterId?: string;
     /**
      * @remarks
-     * The source application ID.
+     * The ID of the source application.
      *
      * @example
      * pa-source
@@ -34,7 +34,7 @@ export declare class CreateApplicationRequestAgenticDBBranchSpec extends $dara.M
     forkFromBranch?: boolean;
     /**
      * @remarks
-     * The AgenticDB project ID.
+     * The ID of the AgenticDB project.
      *
      * @example
      * proj-d7849d0050664c758af795d468
@@ -42,7 +42,7 @@ export declare class CreateApplicationRequestAgenticDBBranchSpec extends $dara.M
     projectId?: string;
     /**
      * @remarks
-     * The AgenticDB tenant ID.
+     * The ID of the AgenticDB tenant.
      *
      * @example
      * t-cfc2d7df0e59439681f0087f51
@@ -70,9 +70,8 @@ export declare class CreateApplicationRequestComponents extends $dara.Model {
     componentClass?: string;
     /**
      * @remarks
-     * The maximum number of application subcomponents of the same specifications. Default value: the value of ComponentReplica.
-     *
-     * This parameter is supported only for raycluster.
+     * The maximum number of replicas for the application subcomponent of the same specifications. Default value: the value of ComponentReplica.
+     * - This parameter is supported only for raycluster.
      *
      * @example
      * 1
@@ -89,14 +88,10 @@ export declare class CreateApplicationRequestComponents extends $dara.Model {
     /**
      * @remarks
      * The type of the application subcomponent.
-     *
      * Valid values for supabase:
-     *
      * - gateway
      * - backend
-     *
      * Valid values for raycluster:
-     *
      * - head
      * - worker
      * - gpuworker
@@ -107,7 +102,7 @@ export declare class CreateApplicationRequestComponents extends $dara.Model {
     componentType?: string;
     /**
      * @remarks
-     * The maximum number of instances for component scaling.
+     * The upper limit for component scaling.
      *
      * @example
      * 16
@@ -115,7 +110,7 @@ export declare class CreateApplicationRequestComponents extends $dara.Model {
     scaleMax?: string;
     /**
      * @remarks
-     * The minimum number of instances for component scaling.
+     * The lower limit for component scaling.
      *
      * @example
      * 1
@@ -123,7 +118,7 @@ export declare class CreateApplicationRequestComponents extends $dara.Model {
     scaleMin?: string;
     /**
      * @remarks
-     * The security groups of the application subcomponent. Separate multiple security group IDs with commas (,).
+     * The security groups for the application subcomponent. Separate multiple security group IDs with commas (,).
      *
      * @example
      * sg-********************
@@ -139,7 +134,7 @@ export declare class CreateApplicationRequestComponents extends $dara.Model {
     securityIPArrayName?: string;
     /**
      * @remarks
-     * The IP addresses in the whitelist of the application subcomponent. Separate multiple IP addresses with commas (,).
+     * The IP addresses in the whitelist for the application subcomponent. Separate multiple IP addresses with commas (,).
      *
      * @example
      * 127.0.0.1
@@ -147,7 +142,7 @@ export declare class CreateApplicationRequestComponents extends $dara.Model {
     securityIPList?: string;
     /**
      * @remarks
-     * The type of the IP addresses in the whitelist of the application subcomponent. Default value: ipv4.
+     * The type of the IP addresses in the whitelist for the application subcomponent. Default value: ipv4.
      *
      * @example
      * ipv4
@@ -167,7 +162,7 @@ export declare class CreateApplicationRequestComponents extends $dara.Model {
 export declare class CreateApplicationRequestDnatEntries extends $dara.Model {
     /**
      * @remarks
-     * The frontend port. This parameter is optional. By default, the system automatically assigns a port and avoids ports already occupied by the gateway. You can query the assigned port by calling the DescribeApplicationAttribute operation.
+     * The frontend port. This parameter is optional. By default, the control plane automatically assigns a port, avoiding ports already occupied by the gateway. You can query the assignment result by calling the DescribeApplicationAttribute operation.
      *
      * @example
      * 10001
@@ -203,7 +198,7 @@ export declare class CreateApplicationRequestEndpoints extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The service endpoint type. Set the value to Primary.
+     * The type of the service endpoint. Set the value to Primary.
      *
      * @example
      * Primary
@@ -223,7 +218,7 @@ export declare class CreateApplicationRequestEndpoints extends $dara.Model {
 export declare class CreateApplicationRequestKnowledgeApplicationSpec extends $dara.Model {
     /**
      * @remarks
-     * The password for the dashboard.
+     * The dashboard password.
      *
      * @example
      * test-dashboard-password
@@ -239,7 +234,7 @@ export declare class CreateApplicationRequestKnowledgeApplicationSpec extends $d
     dbPassword?: string;
     /**
      * @remarks
-     * The name of the LLM model, such as qwen3-max. This parameter is required for knowledge applications.
+     * The name of the large language model (LLM), such as qwen3-max. This parameter is required for knowledge applications.
      *
      * @example
      * qwen3-max
@@ -291,7 +286,7 @@ export declare class CreateApplicationRequestKnowledgeApplicationSpec extends $d
 export declare class CreateApplicationRequestMemApplicationSpec extends $dara.Model {
     /**
      * @remarks
-     * The name of the database.
+     * The database name.
      *
      * @example
      * test-database-name
@@ -339,7 +334,7 @@ export declare class CreateApplicationRequestMemApplicationSpec extends $dara.Mo
     graphLlmModel?: string;
     /**
      * @remarks
-     * The name of the LLM model, such as qwen3-max. This parameter is required for mem0 applications.
+     * The name of the large language model (LLM), such as qwen3-max. This parameter is required for mem0 applications.
      *
      * @example
      * qwen3-max
@@ -387,7 +382,7 @@ export declare class CreateApplicationRequestMemApplicationSpec extends $dara.Mo
     polarAIRerankerInstanceId?: string;
     /**
      * @remarks
-     * The name of the project, which corresponds to the schema used to store project data in the database.
+     * The project name, which corresponds to the database schema that stores project data.
      *
      * @example
      * test-project-name
@@ -403,7 +398,7 @@ export declare class CreateApplicationRequestMemApplicationSpec extends $dara.Mo
     rerankerModel?: string;
     /**
      * @remarks
-     * The number of table shards.
+     * The number of shards.
      *
      * @example
      * 1
@@ -419,7 +414,7 @@ export declare class CreateApplicationRequestMemApplicationSpec extends $dara.Mo
     visualEmbedderModel?: string;
     /**
      * @remarks
-     * The vector dimensions of the visual embedder model.
+     * The vector dimensions of the visual embedder.
      *
      * @example
      * 2560
@@ -427,7 +422,7 @@ export declare class CreateApplicationRequestMemApplicationSpec extends $dara.Mo
     visualEmbedderModelDimension?: number;
     /**
      * @remarks
-     * The list of visual LLM modalities, such as image.
+     * The list of modalities supported by the visual LLM, such as image.
      */
     visualLlmModalities?: string[];
     /**
@@ -452,7 +447,7 @@ export declare class CreateApplicationRequestMemApplicationSpec extends $dara.Mo
 export declare class CreateApplicationRequestParameters extends $dara.Model {
     /**
      * @remarks
-     * The parameter name.
+     * The name of the parameter.
      *
      * @example
      * secret.gateway.auth.token
@@ -460,7 +455,7 @@ export declare class CreateApplicationRequestParameters extends $dara.Model {
     parameterName?: string;
     /**
      * @remarks
-     * The parameter value.
+     * The value of the parameter.
      *
      * @example
      * TK***
@@ -480,7 +475,7 @@ export declare class CreateApplicationRequestParameters extends $dara.Model {
 export declare class CreateApplicationRequestStorages extends $dara.Model {
     /**
      * @remarks
-     * The mount path in the container.
+     * The mount path inside the container.
      *
      * @example
      * /data/container
@@ -488,7 +483,7 @@ export declare class CreateApplicationRequestStorages extends $dara.Model {
     containerMountPath?: string;
     /**
      * @remarks
-     * The storage endpoint ID.
+     * The ID of the storage endpoint.
      *
      * @example
      * pe-xxxx
@@ -496,7 +491,7 @@ export declare class CreateApplicationRequestStorages extends $dara.Model {
     endpointId?: string;
     /**
      * @remarks
-     * The storage mount path.
+     * The mount path of the storage.
      *
      * @example
      * /data/source
@@ -512,7 +507,7 @@ export declare class CreateApplicationRequestStorages extends $dara.Model {
     storageCapacity?: string;
     /**
      * @remarks
-     * The storage access endpoint.
+     * The access endpoint of the storage.
      *
      * @example
      * polarfs.example.com
@@ -520,7 +515,7 @@ export declare class CreateApplicationRequestStorages extends $dara.Model {
     storageEndpoint?: string;
     /**
      * @remarks
-     * The storage instance ID.
+     * The ID of the storage instance.
      *
      * @example
      * pfs-xxxx
@@ -536,7 +531,7 @@ export declare class CreateApplicationRequestStorages extends $dara.Model {
     storagePerformanceLevel?: string;
     /**
      * @remarks
-     * The storage type.
+     * The type of the storage.
      *
      * @example
      * oss
@@ -592,7 +587,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     AIDBClusterId?: string;
     /**
      * @remarks
-     * The AgenticDB branch specifications.
+     * The specifications of the AgenticDB branch.
      *
      * @example
      * {"DBClusterId":"pagc-2zea920mcvd5o87","TenantId":"t-cfc2d7df0e59439681f0087f51","ProjectId":"proj-d7849d0050664c758af795d468","BranchId":"br-9054b3b7649e4c0d977bd0df37","ForkFromBranch":true,"ForkFromApplicationId":"pa-source"}
@@ -600,7 +595,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     agenticDBBranchSpec?: CreateApplicationRequestAgenticDBBranchSpec;
     /**
      * @remarks
-     * The AgenticDB cluster ID.
+     * The ID of the AgenticDB cluster.
      *
      * @example
      * pagc-xxx
@@ -608,12 +603,11 @@ export declare class CreateApplicationRequest extends $dara.Model {
     agenticDBClusterId?: string;
     /**
      * @remarks
-     * The application type. Valid values:
-     *
-     * - supabase: Create a managed Supabase application.
-     * - raycluster: Create a managed Ray Cluster application.
-     * - polarclaw: Create a managed PolarClaw application.
-     * - mem0: Create a memory service application. The ApplicationId of this type of application can be used for CreateApplicationPrompt. When creating the application, you must also configure the VPC, security group, and model or instance parameters as required.
+     * The type of the application. Valid values:
+     * - supabase: Specify this value to create a managed Supabase application.
+     * - raycluster: Specify this value to create a managed Ray Cluster application.
+     * - polarclaw: Specify this value to create a managed PolarClaw application.
+     * - mem0: Creates a memory service application. The ApplicationId of this application type can be used in CreateApplicationPrompt. When you create this application, you must also configure the VPC, security group, and model or instance parameters as required.
      *
      * This parameter is required.
      *
@@ -624,7 +618,6 @@ export declare class CreateApplicationRequest extends $dara.Model {
     /**
      * @remarks
      * The CPU architecture. Valid values:
-     *
      * - x86
      *
      * This parameter is required.
@@ -651,14 +644,14 @@ export declare class CreateApplicationRequest extends $dara.Model {
     authProviderConfig?: string;
     /**
      * @remarks
-     * Specifies whether an EIP is automatically created and attached.
+     * Specifies whether an elastic IP address (EIP) is automatically created and attached.
      */
     autoAllocatePublicEip?: boolean;
     /**
      * @remarks
-     * Specifies whether to automatically create a PolarLakebase cold storage instance. Valid values:
-     * * false (default): Do not automatically create.
-     * * true: Automatically create.
+     * Specifies whether to enable automatic creation of a Polarlakebase Cold Storage Edition instance. Valid values:
+     * * false: The instance is not automatically created. This is the default value.
+     * * true: The instance is automatically created.
      *
      * @example
      * false
@@ -674,9 +667,9 @@ export declare class CreateApplicationRequest extends $dara.Model {
     autoRenew?: boolean;
     /**
      * @remarks
-     * Specifies whether to automatically use a coupon. Valid values:
-     * - true (default): Use a coupon.
-     * - false: Do not use a coupon.
+     * Specifies whether to automatically use coupons. Valid values:
+     * - true: Uses coupons. This is the default value.
+     * - false: Does not use coupons.
      *
      * @example
      * true
@@ -689,7 +682,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     components?: CreateApplicationRequestComponents[];
     /**
      * @remarks
-     * The ID of the PolarDB instance that the application depends on.
+     * The ID of the PolarDB instance on which the application depends.
      *
      * @example
      * pc-**************
@@ -705,12 +698,12 @@ export declare class CreateApplicationRequest extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The expected list of DNAT entries for NAT mapping. Specify this parameter together with VpcNatGatewayId. This parameter can be left empty, which indicates that no DNAT entries are created.
+     * The expected list of DNAT entries for NAT mapping. This parameter must be specified together with VpcNatGatewayId. It can be left empty, which indicates that no DNAT entries are created.
      */
     dnatEntries?: CreateApplicationRequestDnatEntries[];
     /**
      * @remarks
-     * The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. Specify this parameter together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.
+     * The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. This parameter must be specified together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.
      *
      * @example
      * 10.64.0.10
@@ -718,7 +711,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     dnatIpAddress?: string;
     /**
      * @remarks
-     * Specifies whether to perform a dry run. Default value: `false`. If you set this parameter to `true`, only parameter and resource validation is performed, and no resources are actually created.
+     * Specifies whether to perform a dry run. Default value: `false`. If you set this parameter to `true`, the system only checks the parameters and resources without actually creating the resources.
      *
      * @example
      * false
@@ -731,17 +724,17 @@ export declare class CreateApplicationRequest extends $dara.Model {
     endpoints?: CreateApplicationRequestEndpoints[];
     /**
      * @remarks
-     * The required parameters for the knowledge application.
+     * The specification for knowledge applications. This parameter is required.
      */
     knowledgeApplicationSpec?: CreateApplicationRequestKnowledgeApplicationSpec;
     /**
      * @remarks
-     * The required parameters for the mem0 application.
+     * The specification for mem0 applications. This parameter is required.
      */
     memApplicationSpec?: CreateApplicationRequestMemApplicationSpec;
     /**
      * @remarks
-     * The API of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+     * The model API. This parameter takes effect only when ApplicationType is set to polarclaw.
      *
      * @example
      * openai-completions
@@ -749,7 +742,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     modelApi?: string;
     /**
      * @remarks
-     * The API key of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+     * The model API key. This parameter takes effect only when ApplicationType is set to polarclaw.
      *
      * @example
      * sk-xxxxxx
@@ -757,7 +750,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     modelApiKey?: string;
     /**
      * @remarks
-     * The base URL of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+     * The model endpoint. This parameter takes effect only when ApplicationType is set to polarclaw.
      *
      * @example
      * https://dashscope.aliyuncs.com/compatible-mode/v1
@@ -765,10 +758,10 @@ export declare class CreateApplicationRequest extends $dara.Model {
     modelBaseUrl?: string;
     /**
      * @remarks
-     * The source of the model. Valid values:
-     * - bailian: Model Studio models.
-     * - custom: Custom models.
-     * - maas: PolarDB model operator.
+     * The model source. Valid values:
+     * * bailian: Model Studio models.
+     * * custom: Custom models.
+     * * maas: PolarDB model operators.
      *
      * @example
      * bailian
@@ -776,7 +769,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     modelFrom?: string;
     /**
      * @remarks
-     * The name of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+     * The model name. This parameter takes effect only when ApplicationType is set to polarclaw.
      *
      * @example
      * qwen3-max
@@ -805,9 +798,9 @@ export declare class CreateApplicationRequest extends $dara.Model {
     period?: string;
     /**
      * @remarks
-     * The instance ID of the PolarLakebase cold storage or high-performance instance. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.
+     * The instance ID of the Polarlakebase Cold Storage Edition or High-performance Edition. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.
      *
-     * This parameter is supported only for the following applications:
+     * Currently, this parameter is supported only for the following applications:
      * - supabase
      * - raycluster
      *
@@ -833,7 +826,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The resource group ID.
+     * The ID of the resource group.
      *
      * @example
      * rg-********************
@@ -841,7 +834,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     resourceGroupId?: string;
     /**
      * @remarks
-     * The ID of the security group.
+     * The security group ID.
      *
      * @example
      * sg-********************
@@ -873,7 +866,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     securityIPType?: string;
     /**
      * @remarks
-     * Specifies whether to apply for the use of model space. This parameter takes effect only for Mem0 applications. The final admission is determined by the server.
+     * Specifies whether to apply for access to the model space. This parameter currently takes effect only for Mem0. The final admission is determined by the server.
      *
      * @example
      * true
@@ -881,7 +874,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     shouldUseModelSpace?: boolean;
     /**
      * @remarks
-     * The skill template ID.
+     * The ID of the skill template.
      *
      * @example
      * pst-123456
@@ -889,7 +882,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     skillTemplateId?: string;
     /**
      * @remarks
-     * The list of application storages.
+     * The list of storage resources for the application.
      *
      * @example
      * [{"StorageType":"oss","StorageInstanceId":"pfs-xxxx","EndpointId":"pe-xxxx"}]
@@ -910,7 +903,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     targetVersion?: string;
     /**
      * @remarks
-     * The subscription period.
+     * The subscription duration.
      *
      * @example
      * 1
@@ -918,7 +911,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     usedTime?: string;
     /**
      * @remarks
-     * The vSwitch ID. Default value: the vSwitch in the primary zone of the instance.
+     * The vSwitch ID. Default value: the current vSwitch in the primary zone of the instance.
      *
      * @example
      * vsw-*********************
@@ -926,7 +919,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     vSwitchId?: string;
     /**
      * @remarks
-     * The VPC ID.
+     * The ID of the virtual private cloud (VPC).
      *
      * @example
      * vpc-********************
@@ -934,7 +927,7 @@ export declare class CreateApplicationRequest extends $dara.Model {
     vpcId?: string;
     /**
      * @remarks
-     * The NAT gateway ID of the customer-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, use the private network type (intranet), and be in the active state.
+     * The VPC NAT gateway ID of the customer-managed NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The gateway must be in the same VPC as the application, use the private network type, and be active.
      *
      * @example
      * ngw-xxx

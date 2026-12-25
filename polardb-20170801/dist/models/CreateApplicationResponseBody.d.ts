@@ -43,6 +43,14 @@ export declare class CreateApplicationResponseBody extends $dara.Model {
     description?: string;
     /**
      * @remarks
+     * The name of the model space. This parameter is returned when the model space is formally created and used.
+     *
+     * @example
+     * pms-app01a2b3c4d5e6f7
+     */
+    modelSpaceName?: string;
+    /**
+     * @remarks
      * The generated order ID.
      *
      * @example
@@ -59,7 +67,7 @@ export declare class CreateApplicationResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the resources are sufficient. This parameter is returned only when `DryRun` is set to `true`.
+     * Indicates whether the resources are sufficient. This parameter is returned only when DryRun is set to true.
      *
      * @example
      * true
@@ -67,7 +75,7 @@ export declare class CreateApplicationResponseBody extends $dara.Model {
     resourceAvailable?: boolean;
     /**
      * @remarks
-     * The resource group ID.
+     * The ID of the resource group.
      *
      * @example
      * rg-********************
@@ -75,7 +83,7 @@ export declare class CreateApplicationResponseBody extends $dara.Model {
     resourceGroupId?: string;
     /**
      * @remarks
-     * Indicates whether the model space is used. This parameter is returned when DryRun is set to true.
+     * Indicates whether the model space is used. This parameter is returned during a dry run.
      *
      * @example
      * true

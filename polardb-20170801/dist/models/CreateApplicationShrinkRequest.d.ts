@@ -38,7 +38,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     AIDBClusterId?: string;
     /**
      * @remarks
-     * The AgenticDB branch specifications.
+     * The specifications of the AgenticDB branch.
      *
      * @example
      * {"DBClusterId":"pagc-2zea920mcvd5o87","TenantId":"t-cfc2d7df0e59439681f0087f51","ProjectId":"proj-d7849d0050664c758af795d468","BranchId":"br-9054b3b7649e4c0d977bd0df37","ForkFromBranch":true,"ForkFromApplicationId":"pa-source"}
@@ -46,7 +46,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     agenticDBBranchSpecShrink?: string;
     /**
      * @remarks
-     * The AgenticDB cluster ID.
+     * The ID of the AgenticDB cluster.
      *
      * @example
      * pagc-xxx
@@ -54,12 +54,11 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     agenticDBClusterId?: string;
     /**
      * @remarks
-     * The application type. Valid values:
-     *
-     * - supabase: Create a managed Supabase application.
-     * - raycluster: Create a managed Ray Cluster application.
-     * - polarclaw: Create a managed PolarClaw application.
-     * - mem0: Create a memory service application. The ApplicationId of this type of application can be used for CreateApplicationPrompt. When creating the application, you must also configure the VPC, security group, and model or instance parameters as required.
+     * The type of the application. Valid values:
+     * - supabase: Specify this value to create a managed Supabase application.
+     * - raycluster: Specify this value to create a managed Ray Cluster application.
+     * - polarclaw: Specify this value to create a managed PolarClaw application.
+     * - mem0: Creates a memory service application. The ApplicationId of this application type can be used in CreateApplicationPrompt. When you create this application, you must also configure the VPC, security group, and model or instance parameters as required.
      *
      * This parameter is required.
      *
@@ -70,7 +69,6 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     /**
      * @remarks
      * The CPU architecture. Valid values:
-     *
      * - x86
      *
      * This parameter is required.
@@ -97,14 +95,14 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     authProviderConfig?: string;
     /**
      * @remarks
-     * Specifies whether an EIP is automatically created and attached.
+     * Specifies whether an elastic IP address (EIP) is automatically created and attached.
      */
     autoAllocatePublicEip?: boolean;
     /**
      * @remarks
-     * Specifies whether to automatically create a PolarLakebase cold storage instance. Valid values:
-     * * false (default): Do not automatically create.
-     * * true: Automatically create.
+     * Specifies whether to enable automatic creation of a Polarlakebase Cold Storage Edition instance. Valid values:
+     * * false: The instance is not automatically created. This is the default value.
+     * * true: The instance is automatically created.
      *
      * @example
      * false
@@ -120,9 +118,9 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     autoRenew?: boolean;
     /**
      * @remarks
-     * Specifies whether to automatically use a coupon. Valid values:
-     * - true (default): Use a coupon.
-     * - false: Do not use a coupon.
+     * Specifies whether to automatically use coupons. Valid values:
+     * - true: Uses coupons. This is the default value.
+     * - false: Does not use coupons.
      *
      * @example
      * true
@@ -135,7 +133,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     componentsShrink?: string;
     /**
      * @remarks
-     * The ID of the PolarDB instance that the application depends on.
+     * The ID of the PolarDB instance on which the application depends.
      *
      * @example
      * pc-**************
@@ -151,12 +149,12 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The expected list of DNAT entries for NAT mapping. Specify this parameter together with VpcNatGatewayId. This parameter can be left empty, which indicates that no DNAT entries are created.
+     * The expected list of DNAT entries for NAT mapping. This parameter must be specified together with VpcNatGatewayId. It can be left empty, which indicates that no DNAT entries are created.
      */
     dnatEntriesShrink?: string;
     /**
      * @remarks
-     * The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. Specify this parameter together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.
+     * The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. This parameter must be specified together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.
      *
      * @example
      * 10.64.0.10
@@ -164,7 +162,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     dnatIpAddress?: string;
     /**
      * @remarks
-     * Specifies whether to perform a dry run. Default value: `false`. If you set this parameter to `true`, only parameter and resource validation is performed, and no resources are actually created.
+     * Specifies whether to perform a dry run. Default value: `false`. If you set this parameter to `true`, the system only checks the parameters and resources without actually creating the resources.
      *
      * @example
      * false
@@ -177,17 +175,17 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     endpointsShrink?: string;
     /**
      * @remarks
-     * The required parameters for the knowledge application.
+     * The specification for knowledge applications. This parameter is required.
      */
     knowledgeApplicationSpecShrink?: string;
     /**
      * @remarks
-     * The required parameters for the mem0 application.
+     * The specification for mem0 applications. This parameter is required.
      */
     memApplicationSpecShrink?: string;
     /**
      * @remarks
-     * The API of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+     * The model API. This parameter takes effect only when ApplicationType is set to polarclaw.
      *
      * @example
      * openai-completions
@@ -195,7 +193,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     modelApi?: string;
     /**
      * @remarks
-     * The API key of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+     * The model API key. This parameter takes effect only when ApplicationType is set to polarclaw.
      *
      * @example
      * sk-xxxxxx
@@ -203,7 +201,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     modelApiKey?: string;
     /**
      * @remarks
-     * The base URL of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+     * The model endpoint. This parameter takes effect only when ApplicationType is set to polarclaw.
      *
      * @example
      * https://dashscope.aliyuncs.com/compatible-mode/v1
@@ -211,10 +209,10 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     modelBaseUrl?: string;
     /**
      * @remarks
-     * The source of the model. Valid values:
-     * - bailian: Model Studio models.
-     * - custom: Custom models.
-     * - maas: PolarDB model operator.
+     * The model source. Valid values:
+     * * bailian: Model Studio models.
+     * * custom: Custom models.
+     * * maas: PolarDB model operators.
      *
      * @example
      * bailian
@@ -222,7 +220,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     modelFrom?: string;
     /**
      * @remarks
-     * The name of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+     * The model name. This parameter takes effect only when ApplicationType is set to polarclaw.
      *
      * @example
      * qwen3-max
@@ -251,9 +249,9 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     period?: string;
     /**
      * @remarks
-     * The instance ID of the PolarLakebase cold storage or high-performance instance. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.
+     * The instance ID of the Polarlakebase Cold Storage Edition or High-performance Edition. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.
      *
-     * This parameter is supported only for the following applications:
+     * Currently, this parameter is supported only for the following applications:
      * - supabase
      * - raycluster
      *
@@ -279,7 +277,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The resource group ID.
+     * The ID of the resource group.
      *
      * @example
      * rg-********************
@@ -287,7 +285,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     resourceGroupId?: string;
     /**
      * @remarks
-     * The ID of the security group.
+     * The security group ID.
      *
      * @example
      * sg-********************
@@ -319,7 +317,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     securityIPType?: string;
     /**
      * @remarks
-     * Specifies whether to apply for the use of model space. This parameter takes effect only for Mem0 applications. The final admission is determined by the server.
+     * Specifies whether to apply for access to the model space. This parameter currently takes effect only for Mem0. The final admission is determined by the server.
      *
      * @example
      * true
@@ -327,7 +325,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     shouldUseModelSpace?: boolean;
     /**
      * @remarks
-     * The skill template ID.
+     * The ID of the skill template.
      *
      * @example
      * pst-123456
@@ -335,7 +333,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     skillTemplateId?: string;
     /**
      * @remarks
-     * The list of application storages.
+     * The list of storage resources for the application.
      *
      * @example
      * [{"StorageType":"oss","StorageInstanceId":"pfs-xxxx","EndpointId":"pe-xxxx"}]
@@ -356,7 +354,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     targetVersion?: string;
     /**
      * @remarks
-     * The subscription period.
+     * The subscription duration.
      *
      * @example
      * 1
@@ -364,7 +362,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     usedTime?: string;
     /**
      * @remarks
-     * The vSwitch ID. Default value: the vSwitch in the primary zone of the instance.
+     * The vSwitch ID. Default value: the current vSwitch in the primary zone of the instance.
      *
      * @example
      * vsw-*********************
@@ -372,7 +370,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     vSwitchId?: string;
     /**
      * @remarks
-     * The VPC ID.
+     * The ID of the virtual private cloud (VPC).
      *
      * @example
      * vpc-********************
@@ -380,7 +378,7 @@ export declare class CreateApplicationShrinkRequest extends $dara.Model {
     vpcId?: string;
     /**
      * @remarks
-     * The NAT gateway ID of the customer-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, use the private network type (intranet), and be in the active state.
+     * The VPC NAT gateway ID of the customer-managed NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The gateway must be in the same VPC as the application, use the private network type, and be active.
      *
      * @example
      * ngw-xxx
