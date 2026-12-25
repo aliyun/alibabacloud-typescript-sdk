@@ -34,6 +34,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Adds user accounts to the endpoint whitelist of a pool.
+   * 
+   * @param request - AddPoolEndpointServiceWhitelistUidsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AddPoolEndpointServiceWhitelistUidsResponse
+   */
+  async addPoolEndpointServiceWhitelistUidsWithOptions(request: $_model.AddPoolEndpointServiceWhitelistUidsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AddPoolEndpointServiceWhitelistUidsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.endpointServiceWhitelistUids)) {
+      query["EndpointServiceWhitelistUids"] = request.endpointServiceWhitelistUids;
+    }
+
+    if (!$dara.isNull(request.poolId)) {
+      query["PoolId"] = request.poolId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AddPoolEndpointServiceWhitelistUids",
+      version: "2026-06-17",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AddPoolEndpointServiceWhitelistUidsResponse>(await this.callApi(params, req, runtime), new $_model.AddPoolEndpointServiceWhitelistUidsResponse({}));
+  }
+
+  /**
+   * Adds user accounts to the endpoint whitelist of a pool.
+   * 
+   * @param request - AddPoolEndpointServiceWhitelistUidsRequest
+   * @returns AddPoolEndpointServiceWhitelistUidsResponse
+   */
+  async addPoolEndpointServiceWhitelistUids(request: $_model.AddPoolEndpointServiceWhitelistUidsRequest): Promise<$_model.AddPoolEndpointServiceWhitelistUidsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.addPoolEndpointServiceWhitelistUidsWithOptions(request, runtime);
+  }
+
+  /**
    * Mounts multiple KVCache instances to the virtualization side in batches.
    * 
    * @remarks
@@ -97,6 +147,72 @@ export default class Client extends OpenApi {
   async attachKVCacheStore(request: $_model.AttachKVCacheStoreRequest): Promise<$_model.AttachKVCacheStoreResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.attachKVCacheStoreWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a G3 pool access point.
+   * 
+   * @param request - CreateEndpointRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateEndpointResponse
+   */
+  async createEndpointWithOptions(request: $_model.CreateEndpointRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateEndpointResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.arns)) {
+      query["Arns"] = request.arns;
+    }
+
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.poolId)) {
+      query["PoolId"] = request.poolId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.securityGroupIds)) {
+      query["SecurityGroupIds"] = request.securityGroupIds;
+    }
+
+    if (!$dara.isNull(request.vSwitchId)) {
+      query["VSwitchId"] = request.vSwitchId;
+    }
+
+    if (!$dara.isNull(request.vpcId)) {
+      query["VpcId"] = request.vpcId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateEndpoint",
+      version: "2026-06-17",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateEndpointResponse>(await this.callApi(params, req, runtime), new $_model.CreateEndpointResponse({}));
+  }
+
+  /**
+   * Creates a G3 pool access point.
+   * 
+   * @param request - CreateEndpointRequest
+   * @returns CreateEndpointResponse
+   */
+  async createEndpoint(request: $_model.CreateEndpointRequest): Promise<$_model.CreateEndpointResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createEndpointWithOptions(request, runtime);
   }
 
   /**
@@ -188,6 +304,126 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a G3 distributed cache pool.
+   * 
+   * @param request - CreatePoolRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreatePoolResponse
+   */
+  async createPoolWithOptions(request: $_model.CreatePoolRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreatePoolResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.endpointServiceWhitelistUids)) {
+      query["EndpointServiceWhitelistUids"] = request.endpointServiceWhitelistUids;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceGroupId)) {
+      query["ResourceGroupId"] = request.resourceGroupId;
+    }
+
+    if (!$dara.isNull(request.tag)) {
+      query["Tag"] = request.tag;
+    }
+
+    if (!$dara.isNull(request.zoneId)) {
+      query["ZoneId"] = request.zoneId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreatePool",
+      version: "2026-06-17",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreatePoolResponse>(await this.callApi(params, req, runtime), new $_model.CreatePoolResponse({}));
+  }
+
+  /**
+   * Creates a G3 distributed cache pool.
+   * 
+   * @param request - CreatePoolRequest
+   * @returns CreatePoolResponse
+   */
+  async createPool(request: $_model.CreatePoolRequest): Promise<$_model.CreatePoolResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createPoolWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a G3 pool endpoint.
+   * 
+   * @param request - DeleteEndpointRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteEndpointResponse
+   */
+  async deleteEndpointWithOptions(request: $_model.DeleteEndpointRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteEndpointResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.poolId)) {
+      query["PoolId"] = request.poolId;
+    }
+
+    if (!$dara.isNull(request.privatelinkEndpointId)) {
+      query["PrivatelinkEndpointId"] = request.privatelinkEndpointId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteEndpoint",
+      version: "2026-06-17",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteEndpointResponse>(await this.callApi(params, req, runtime), new $_model.DeleteEndpointResponse({}));
+  }
+
+  /**
+   * Deletes a G3 pool endpoint.
+   * 
+   * @param request - DeleteEndpointRequest
+   * @returns DeleteEndpointResponse
+   */
+  async deleteEndpoint(request: $_model.DeleteEndpointRequest): Promise<$_model.DeleteEndpointResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteEndpointWithOptions(request, runtime);
+  }
+
+  /**
    * Deletes a KVCacheInstance instance.
    * 
    * @remarks
@@ -243,6 +479,52 @@ export default class Client extends OpenApi {
   async deleteKVCacheStore(request: $_model.DeleteKVCacheStoreRequest): Promise<$_model.DeleteKVCacheStoreResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteKVCacheStoreWithOptions(request, runtime);
+  }
+
+  /**
+   * Delete G3 Pool.
+   * 
+   * @param request - DeletePoolRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeletePoolResponse
+   */
+  async deletePoolWithOptions(request: $_model.DeletePoolRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeletePoolResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.poolId)) {
+      query["PoolId"] = request.poolId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeletePool",
+      version: "2026-06-17",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeletePoolResponse>(await this.callApi(params, req, runtime), new $_model.DeletePoolResponse({}));
+  }
+
+  /**
+   * Delete G3 Pool.
+   * 
+   * @param request - DeletePoolRequest
+   * @returns DeletePoolResponse
+   */
+  async deletePool(request: $_model.DeletePoolRequest): Promise<$_model.DeletePoolResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deletePoolWithOptions(request, runtime);
   }
 
   /**
@@ -437,6 +719,98 @@ export default class Client extends OpenApi {
   async getKVCacheStore(request: $_model.GetKVCacheStoreRequest): Promise<$_model.GetKVCacheStoreResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getKVCacheStoreWithOptions(request, runtime);
+  }
+
+  /**
+   * 查询用户的可观测配置
+   * 
+   * @param request - GetObservabilityConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetObservabilityConfigResponse
+   */
+  async getObservabilityConfigWithOptions(request: $_model.GetObservabilityConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetObservabilityConfigResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetObservabilityConfig",
+      version: "2026-06-17",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetObservabilityConfigResponse>(await this.callApi(params, req, runtime), new $_model.GetObservabilityConfigResponse({}));
+  }
+
+  /**
+   * 查询用户的可观测配置
+   * 
+   * @param request - GetObservabilityConfigRequest
+   * @returns GetObservabilityConfigResponse
+   */
+  async getObservabilityConfig(request: $_model.GetObservabilityConfigRequest): Promise<$_model.GetObservabilityConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getObservabilityConfigWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the details of a G3 pool.
+   * 
+   * @param request - GetPoolRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetPoolResponse
+   */
+  async getPoolWithOptions(request: $_model.GetPoolRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetPoolResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.poolId)) {
+      query["PoolId"] = request.poolId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetPool",
+      version: "2026-06-17",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetPoolResponse>(await this.callApi(params, req, runtime), new $_model.GetPoolResponse({}));
+  }
+
+  /**
+   * Queries the details of a G3 pool.
+   * 
+   * @param request - GetPoolRequest
+   * @returns GetPoolResponse
+   */
+  async getPool(request: $_model.GetPoolRequest): Promise<$_model.GetPoolResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getPoolWithOptions(request, runtime);
   }
 
   /**
@@ -712,6 +1086,72 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the list of G3 pools.
+   * 
+   * @param request - ListPoolsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListPoolsResponse
+   */
+  async listPoolsWithOptions(request: $_model.ListPoolsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListPoolsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListPools",
+      version: "2026-06-17",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListPoolsResponse>(await this.callApi(params, req, runtime), new $_model.ListPoolsResponse({}));
+  }
+
+  /**
+   * Queries the list of G3 pools.
+   * 
+   * @param request - ListPoolsRequest
+   * @returns ListPoolsResponse
+   */
+  async listPools(request: $_model.ListPoolsRequest): Promise<$_model.ListPoolsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listPoolsWithOptions(request, runtime);
+  }
+
+  /**
    * Modifies the attributes of a KVCacheStore.
    * 
    * @remarks
@@ -783,6 +1223,60 @@ export default class Client extends OpenApi {
   async updateKVCacheStore(request: $_model.UpdateKVCacheStoreRequest): Promise<$_model.UpdateKVCacheStoreResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateKVCacheStoreWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the attributes of a G3 pool.
+   * 
+   * @param request - UpdatePoolRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdatePoolResponse
+   */
+  async updatePoolWithOptions(request: $_model.UpdatePoolRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdatePoolResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.poolId)) {
+      query["PoolId"] = request.poolId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdatePool",
+      version: "2026-06-17",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdatePoolResponse>(await this.callApi(params, req, runtime), new $_model.UpdatePoolResponse({}));
+  }
+
+  /**
+   * Modifies the attributes of a G3 pool.
+   * 
+   * @param request - UpdatePoolRequest
+   * @returns UpdatePoolResponse
+   */
+  async updatePool(request: $_model.UpdatePoolRequest): Promise<$_model.UpdatePoolResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updatePoolWithOptions(request, runtime);
   }
 
 }
