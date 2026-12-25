@@ -5,7 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class BindAxbRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ASR model. On the [Automatic Speech Recognition (ASR) Model Management](https://dyplsnext.console.aliyun.com/?spm=5176.12818093.categories-n-products.ddypls.22e616d0a0tEFC#/asr) page, you can view the ID of the ASR model.
+   * The ID of the ASR model. Valid values:
+   * 
+   * - 7ee372834d2f4cc7ac0d0ab2d0ae1aac: General-Telephone-Mandarin Chinese model ID.
+   * 
+   * - 9b4afe3d224e4fa3bf963697113e2f77: General-Telephone-Cantonese model ID.
+   * 
+   * - 3655a6cb94764145a1f9a38a3c3b3b4b: General-Telephone-Regional Accent model ID.
    * 
    * @example
    * 7ee372834d2f4cc7ac0d0ab2d0ae1aac
@@ -13,10 +19,12 @@ export class BindAxbRequest extends $dara.Model {
   ASRModelId?: string;
   /**
    * @remarks
-   * Specifies whether to enable automatic speech recognition (ASR). Valid values:
+   * Specifies whether to enable the Automatic Speech Recognition (ASR) feature. Valid values:
    * 
-   * *   **false** (default): disables ASR.
-   * *   **true**: enables ASR.
+   * - **false**: Disables the ASR feature. This is the default value.
+   * - **true**: Enables the ASR feature.
+   * 
+   * > After you enable this feature, speech in a call can be converted to text. You can obtain the text content along with the recording file. You can download the speech-to-text results in the call records. The text results are billed at CNY 0.060 per minute.
    * 
    * @example
    * false
@@ -24,9 +32,9 @@ export class BindAxbRequest extends $dara.Model {
   ASRStatus?: boolean;
   /**
    * @remarks
-   * Re-sets the phone number display logic in the AXB binding. Fixed value: **1**, indicating that phone number X is displayed on both the calling phone and the called phone.
+   * The number display logic in the binding relationship. Set the value to **1**, which indicates that both the caller and the callee see the intermediate Number X.
    * 
-   * >  Due to the regulatory restrictions imposed by carriers, the setting to display real phone numbers during calls does not take effect.
+   * > Due to carrier regulatory restrictions, the setting to display the real number during a call does not take effect.
    * 
    * @example
    * 1
@@ -34,10 +42,10 @@ export class BindAxbRequest extends $dara.Model {
   callDisplayType?: number;
   /**
    * @remarks
-   * The status of the one-way call restriction. Valid values:
+   * The status of the single call restriction. Valid values:
    * 
-   * *   **CONTROL_AX_DISABLE**: Phone number A cannot be used to call phone number X.
-   * *   **CONTROL_BX_DISABLE**: Phone number B cannot be used to call phone number X.
+   * - **CONTROL_AX_DISABLE**: Number A cannot call Number X.
+   * - **CONTROL_BX_DISABLE**: Number B cannot call Number X.
    * 
    * @example
    * CONTROL_AX_DISABLE
@@ -45,23 +53,22 @@ export class BindAxbRequest extends $dara.Model {
   callRestrict?: string;
   /**
    * @remarks
-   * The maximum ringing duration for each number in sequential ringing. Unit: seconds. The value ranges from 5 to 20.
+   * The ringback duration. Unit: seconds. Valid values: 5 to 20.
    * 
    * @example
-   * 10秒
+   * 15
    */
   callTimeout?: number;
   /**
    * @remarks
-   * Specifies the dual tone multiple frequency (DTMF) key configuration in the AXB binding. The following content can be configured:
-   * 
-   * *   endCallIvrPhoneNo: for whom the audio is played, user A or user B.
-   * *   waitingDtmfTime: the maximum waiting time after the first audio is played. The maximum waiting time is 30 seconds.
-   * *   maxLoop: the maximum number of loop playback times of the first audio if the DTMF key is not matched. The maximum number of loop playback times is 5.
-   * *   step1File: the name of the first audio.
-   * *   step2File: the name of the second audio.
-   * *   validKey: the valid key values, such as 1,2. Only two valid key values can be set, and the key values are separated by a comma (,).
-   * *   waitingEndCall: The waiting duration to hang up a call. The waiting duration is allowed by a carrier. The maximum waiting duration is 10 seconds.
+   * The Dual-Tone Multi-Frequency (DTMF) key configuration. This parameter is used when binding an AXB intermediate number. You can configure the following items:
+   * - endCallIvrPhoneNo: The playback target, Number A or Number B.
+   * - waitingDtmfTime: The maximum waiting duration after the first audio file is played. The maximum duration is 30 seconds.
+   * - maxLoop  dtmf: The maximum number of times the first audio file is looped when the key press does not match. The maximum number of loops is 5.
+   * - step1File: The name of the first audio file.
+   * - step2File: The name of the second audio file.
+   * - validKey: The valid key values. For example, 1,2 allows only two valid key values, separated by a comma (,).
+   * - waitingEndCall: The carrier hang-up waiting duration. The maximum waiting duration is 10 seconds.
    * 
    * @example
    * {
@@ -77,20 +84,22 @@ export class BindAxbRequest extends $dara.Model {
   dtmfConfig?: string;
   /**
    * @remarks
-   * Specifies the city to which phone number X to be selected belongs.
+   * The specified city for selecting Number X.
    * 
-   * *   If no phone number for the specified city is available in the current phone number pool or this parameter is not specified, a phone number that belongs to another city is randomly selected from the current phone number pool and assigned as phone number X.
-   * *   If**Number X Assignment Mode** is set to **Strict Matching Mode** and no phone number meets the requirement, the system displays an allocation error.
+   * > - If the specified number pool does not have a Number X in the specified city, or if the **ExpectCity** parameter is not specified, the system randomly assigns a number from another city in the specified number pool as Number X.
+   * > - If the Number X allocation mode is set to **strict match mode**, the system assigns a number from the city to which Number A belongs by default. If no number is available in that city, the binding fails. For more information about the number allocation mode, see [Configure a number pool](https://www.alibabacloud.com/help/en/pnp/user-guide/manage-phone-number-pools#section-st9-xl1-l3c).
    * 
    * @example
-   * 北京
+   * Beijing
    */
   expectCity?: string;
   /**
    * @remarks
-   * The expiration time of the AXB binding.
+   * The expiration time of the number binding.
    * 
-   * >  The expiration time must be more than 1 minute later than the time when you call this API operation.
+   * > - The expiration time must be at least 1 minute later than the current binding time, accurate to seconds.
+   * >- You can manually unbind the numbers at any time before the binding expires.
+   * >- If you unbind the numbers during an active call, the current call is not affected.
    * 
    * This parameter is required.
    * 
@@ -100,10 +109,12 @@ export class BindAxbRequest extends $dara.Model {
   expiration?: string;
   /**
    * @remarks
-   * Specifies whether to record all calls made by the bound phone numbers. Valid values:
+   * Specifies whether to enable the call recording feature. Valid values:
    * 
-   * *   **true**
-   * *   **false** (default)
+   * - **true**: Enables call recording.
+   * - **false**: Disables call recording. This is the default value.
+   * 
+   * > After you enable the call recording feature, you can play and download voice files in the call records. Recording files are billed at CNY 0.010 per minute.
    * 
    * @example
    * false
@@ -111,7 +122,7 @@ export class BindAxbRequest extends $dara.Model {
   isRecordingEnabled?: boolean;
   /**
    * @remarks
-   * The extension field for the external business. This parameter is returned in a call record receipt.
+   * The external business extension field. This parameter is returned in the receipt message of the call record.
    * 
    * @example
    * abcdef
@@ -119,7 +130,7 @@ export class BindAxbRequest extends $dara.Model {
   outId?: string;
   /**
    * @remarks
-   * The ID of the external business.
+   * The external business ID.
    * 
    * @example
    * 34553330****
@@ -128,9 +139,10 @@ export class BindAxbRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * Phone number A in the AXB binding.
+   * Number A of the AXB intermediate number.
    * 
-   * Phone number A can be set to a mobile phone number or a landline phone number. The landline phone number must be added with an area code, and no hyphen is required between the area code and the landline phone number.
+   * >- Number A can be a **mobile phone number** or a **landline number**. For a landline number, include the area code without a hyphen between the area code and the landline number.
+   * >- If your business requires modifying a bound number, you can call the [UpdateSubscription](https://help.aliyun.com/document_detail/110253.html) operation. You can bind or unbind numbers in the console, but modifying bound numbers is not supported in the console.
    * 
    * This parameter is required.
    * 
@@ -140,9 +152,10 @@ export class BindAxbRequest extends $dara.Model {
   phoneNoA?: string;
   /**
    * @remarks
-   * Phone number B in the AXB binding. If phone number A is used to call phone number X, the call is forwarded to phone number B. Phone number B can be set to a mobile phone number or a landline phone number. The landline phone number must be added with an area code, and no hyphen is required between the area code and the landline phone number.
+   * Number B of the AXB intermediate number.
    * 
-   * >  If you need to update phone number B, call the [UpdateSubscription](https://help.aliyun.com/document_detail/110253.html) operation.
+   * >- Number B can be a **mobile phone number** or a **landline number**. For a landline number, include the area code without a hyphen between the area code and the landline number.
+   * > - If your business requires modifying a bound number, you can call the [UpdateSubscription](https://help.aliyun.com/document_detail/110253.html) operation. You can bind or unbind numbers in the console, but modifying bound numbers is not supported in the console.
    * 
    * @example
    * 136****0000
@@ -150,11 +163,13 @@ export class BindAxbRequest extends $dara.Model {
   phoneNoB?: string;
   /**
    * @remarks
-   * Phone number X in the AXB binding.
+   * Number X of the AXB intermediate number.
    * 
-   * Phone number X is the phone number that you purchased in the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account) or by using the [BuySecretNo](https://help.aliyun.com/document_detail/110266.html) operation before you bind a phone number. Phone number X is used to forward calls.
+   * Number X is a [private number that you have purchased](https://dyplsnext.console.aliyun.com/numberbuy) in the console.
    * 
-   * If you do not specify this parameter, a random phone number is selected from the phone number pool based on the value of the ExpectCity parameter and is used as phone number X.
+   * > - If you do not specify Number X, the system randomly selects a number from the specified number pool based on the **ExpectCity** parameter value as Number X.
+   * > - If the specified number pool does not have a Number X in the specified city, or if the **ExpectCity** parameter is not specified, the system randomly assigns a number from another city in the specified number pool as Number X.
+   * > - If the Number X allocation mode is set to **strict match mode**, the system assigns a number from the city to which Number A belongs by default. If no number is available in that city, the binding fails. For more information about the number allocation mode, see [Configure a number pool](https://www.alibabacloud.com/help/en/pnp/user-guide/manage-phone-number-pools#section-st9-xl1-l3c).
    * 
    * @example
    * 171****1893
@@ -162,9 +177,9 @@ export class BindAxbRequest extends $dara.Model {
   phoneNoX?: string;
   /**
    * @remarks
-   * The key of the phone number pool.
+   * The key of the number pool.
    * 
-   * Log on to the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account) and view the key of the phone number pool on the **Number Pool Management** page.
+   * > You can obtain the **number pool key** on the [Number Pool Management](https://dyplsnext.console.aliyun.com/number-pool) page in the Phone Number privacy protection console.
    * 
    * @example
    * FC10000016848****
@@ -174,14 +189,19 @@ export class BindAxbRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * Sets the ringtone code for enterprise Color Ring Back Tone (CRBT) in the AXB binding.
+   * The color ringtone configuration. After the AXB intermediate number is attached, this parameter specifies the enterprise color ringtone played when Number X is called. You must specify the **ringtone field** and the **color ringtone encoding** for this parameter.
    * 
-   * *   Ringtone setting when phone number A is used to call phone number X in the AXB binding: AXBRing_A
-   * *   Ringtone setting when phone number B is used to call phone number X in the AXB binding: AXBRing_B
+   * **Ringtone fields**:
+   * - AXBRing_A: The ringtone Settings before Number A calls Number X and the call is connected.
+   * - AXBRing_B: The ringtone Settings before Number B calls Number X and the call is connected.
+   * - AXBRing_A_PICKUP: The ringtone Settings after Number A calls Number X and the call is connected.
+   * - AXBRing_B_PICKUP: The ringtone Settings after Number B calls Number X and the call is connected.
    * 
-   * Enterprise CRBT codes: Enterprise CRBT codes can be queried in the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account). You can choose **Number Pool Management** > **Enterprise CRBT Management** to view enterprise CRBT codes. You can also upload, delete, or perform other operations on enterprise CRBT codes.
+   * **Color ringtone encoding**: You can obtain the enterprise color ringtone encoding on the [Enterprise Color Ringtone Management](https://dyplsnext.console.aliyun.com/number-pool/ringtone?resType=1) page in the Phone Number privacy protection console.
    * 
-   * >  The bound enterprise CRBTs are preferentially used. If no enterprise CRBT is set or the setting does not take effect, the enterprise CRBTs at the phone number pool level are used.
+   * **Example**: To set the ringtone before Number B calls Number X and the call is connected, enter "AXBRing_B": "1000****1".
+   * 
+   * > The enterprise color ringtone configured at the attachment level takes precedence. If it is not configured or does not take effect, the color ringtone configured at the number pool level is used.
    * 
    * @example
    * {

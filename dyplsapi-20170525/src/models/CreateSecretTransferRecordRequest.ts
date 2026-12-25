@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSecretTransferRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * 迁移后的新号码池key
+   * The key of the new number pool after migration.
    * 
    * @example
    * FC111111
@@ -13,7 +13,7 @@ export class CreateSecretTransferRecordRequest extends $dara.Model {
   lastPartnerKey?: string;
   /**
    * @remarks
-   * 指定号码（单一、批量）迁移;一次最多可迁移500个号码，号码间请换行隔开.
+   * The numbers to migrate. You can specify a single number or multiple numbers. A maximum of 500 numbers can be migrated at a time. Separate multiple numbers with line breaks.
    * 
    * @example
    * 198xxxxxxxx
@@ -22,7 +22,7 @@ export class CreateSecretTransferRecordRequest extends $dara.Model {
   numberList?: string;
   /**
    * @remarks
-   * 要迁移的原号码池key
+   * The key of the original number pool to be migrated.
    * 
    * @example
    * FC123456

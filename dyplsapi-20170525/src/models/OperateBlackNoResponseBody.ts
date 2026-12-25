@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class OperateBlackNoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The status code of the request.
    * 
-   * *   The value OK indicates that the request was successful.
-   * *   Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+   * - A value of OK indicates that the request is successful.
+   * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
    * 
    * @example
    * OK
@@ -16,7 +16,7 @@ export class OperateBlackNoResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
    * OK

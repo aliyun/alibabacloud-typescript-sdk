@@ -15,7 +15,7 @@ export class BindAxnResponseBodySecretBindDTO extends $dara.Model {
   extension?: string;
   /**
    * @remarks
-   * The privacy number, which is Number X.
+   * The private number, which is Number X.
    * 
    * @example
    * 139****1111
@@ -57,9 +57,9 @@ export class BindAxnResponseBodySecretBindDTO extends $dara.Model {
 export class BindAxnResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the request.
-   * * A value of OK indicates that the request is successful.
-   * * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+   * The request status code. Valid values:
+   * * OK: The request is successful.
+   * * Other error codes: For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
    * 
    * @example
    * OK

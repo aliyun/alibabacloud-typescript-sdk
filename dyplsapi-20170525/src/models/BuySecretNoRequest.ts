@@ -5,25 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class BuySecretNoRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the home location of the phone number.
+   * The location of the phone number.
    * 
-   * > 
-   * 
-   * *   The home location can be set only to a location in the Chinese mainland.
-   * 
-   * *   A phone number that starts with 95 does not have a home location. If you purchase a phone number that starts with 95, set this parameter to **Nationwide**.
+   * > - Currently, only locations in the Chinese mainland are supported.
+   * > - 95 numbers are not region-specific. If you purchase a 95 number, set this parameter to **Nationwide**.
    * 
    * This parameter is required.
    * 
    * @example
-   * 杭州
+   * Hangzhou
    */
   city?: string;
   /**
    * @remarks
-   * Specifies whether to add the phone number to the pool of numbers that will be displayed during calls.
+   * Specifies whether to place the phone number in the display number pool.
    * 
-   * >  This parameter takes effect only for customers who have enabled the number display feature.
+   * > This parameter takes effect only for customers who have enabled the number display feature.
    * 
    * @example
    * true
@@ -32,7 +29,7 @@ export class BuySecretNoRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The key of the phone number pool. Log on to the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account) and view the key of the phone number pool on the **Number Pool Management** page.
+   * The key of the number pool. Logon to the [Phone Number Privacy Protection console](https://dypls.console.aliyun.com/dypls.htm#/account) and view the number pool key in the **Number Pool Management** section.
    * 
    * This parameter is required.
    * 
@@ -44,9 +41,9 @@ export class BuySecretNoRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The prefix of the phone number. If you specify the value of **SecretNo** when you purchase a phone number, a phone number starting with the specified prefix is selected.
+   * The prefix of the phone number. When you purchase a phone number, if you specify **SecretNo**, the system performs a fuzzy match on phone numbers based on the specified prefix.
    * 
-   * >  You can specify up to 18 digits of the phone number prefix.
+   * > You can specify a prefix of up to 18 digits.
    * 
    * @example
    * 130
@@ -55,10 +52,9 @@ export class BuySecretNoRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the phone number. Valid values:
-   * 
-   * *   **1**: a phone number assigned by a virtual network operator, that is, a phone number that belongs to the 170 or 171 number segment.
-   * *   **2**: a phone number provided by a carrier.
-   * *   **3**: a phone number that starts with 95.
+   * - **1**: virtual operator number, such as 170 or 171.
+   * - **2**: carrier number.
+   * - **3**: 95 number.
    * 
    * This parameter is required.
    * 

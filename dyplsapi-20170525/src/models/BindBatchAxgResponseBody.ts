@@ -98,10 +98,6 @@ export class BindBatchAxgResponseBody extends $dara.Model {
    * 5DCCA8CD-6C0A-50B4-A496-B1D2AB48A1C3
    */
   requestId?: string;
-  /**
-   * @remarks
-   * The returned data.
-   */
   secretBindList?: BindBatchAxgResponseBodySecretBindList;
   static names(): { [key: string]: string } {
     return {

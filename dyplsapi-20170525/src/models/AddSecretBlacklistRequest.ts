@@ -10,7 +10,7 @@ export class AddSecretBlacklistRequest extends $dara.Model {
    * - **Point-to-point blacklist**: A pair of numbers (A and B numbers) separated by a colon (:).
    * - **Number pool blacklist**: A single number.
    * 
-   * >(\\*) is not a wildcard.
+   * >(\*) is not a wildcard.
    * 
    * This parameter is required.
    * 

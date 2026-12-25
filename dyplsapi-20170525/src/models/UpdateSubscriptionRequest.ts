@@ -46,6 +46,7 @@ export class UpdateSubscriptionRequest extends $dara.Model {
    * CONTROL_BX_DISABLE
    */
   callRestrict?: string;
+  callTimeout?: number;
   /**
    * @remarks
    * Re-sets the expiration time of the phone number binding.
@@ -60,6 +61,7 @@ export class UpdateSubscriptionRequest extends $dara.Model {
    * 2019-09-05 12:00:00
    */
   expiration?: string;
+  extend?: string;
   /**
    * @remarks
    * The ID of number group G in the phone number binding.
@@ -218,7 +220,9 @@ export class UpdateSubscriptionRequest extends $dara.Model {
       ASRStatus: 'ASRStatus',
       callDisplayType: 'CallDisplayType',
       callRestrict: 'CallRestrict',
+      callTimeout: 'CallTimeout',
       expiration: 'Expiration',
+      extend: 'Extend',
       groupId: 'GroupId',
       isRecordingEnabled: 'IsRecordingEnabled',
       operateType: 'OperateType',
@@ -242,7 +246,9 @@ export class UpdateSubscriptionRequest extends $dara.Model {
       ASRStatus: 'boolean',
       callDisplayType: 'number',
       callRestrict: 'string',
+      callTimeout: 'number',
       expiration: 'string',
+      extend: 'string',
       groupId: 'string',
       isRecordingEnabled: 'boolean',
       operateType: 'string',

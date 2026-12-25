@@ -5,9 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class GetTotalPublicUrlRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the call record.
+   * The ID of the call record, which is used to identify a call record.
    * 
-   * Log on to the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account) and view **Call Record ID** on the **Call Record Query** page.
+   * You can obtain the ID by using one of the following methods:
+   * - Go to the [Call Record Query](https://dyplsnext.console.aliyun.com/call) page in the console to query and obtain the **call record ID**.
+   * - View the **call_id** field in the **recording status report** receipt message.
    * 
    * This parameter is required.
    * 
@@ -17,9 +19,14 @@ export class GetTotalPublicUrlRequest extends $dara.Model {
   callId?: string;
   /**
    * @remarks
-   * The call initiation time in the call record.
+   * The time when the call was initiated in the call record.
    * 
-   * Log on to the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account). View **Call Initiated At** on the **Call Record Query** page, or view the call_time field in the Call Detail Record (CDR) receipt.
+   * You can obtain the time by using one of the following methods:
+   * 
+   * - Go to the [Call Record Query](https://dyplsnext.console.aliyun.com/call) page in the console to query and obtain the **call initiation** time in the **Call Time** column.
+   * - View the **call_time** field in the **recording status report** receipt message.
+   * 
+   * > **CallTime** does not support parameters in the timestamp format.
    * 
    * This parameter is required.
    * 
@@ -29,7 +36,11 @@ export class GetTotalPublicUrlRequest extends $dara.Model {
   callTime?: string;
   /**
    * @remarks
-   * Specifies whether the verification on the binding ID is required.
+   * Specifies whether to verify the binding relationship. Valid values:
+   * 
+   * **true**: The binding relationship is verified.
+   * 
+   * **false**: The binding relationship is not verified.
    * 
    * This parameter is required.
    * 
@@ -40,7 +51,9 @@ export class GetTotalPublicUrlRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The key of the phone number pool. Log on to the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account) and view the key of the phone number pool on the **Number Pool Management** page.
+   * The key of the number pool.
+   * 
+   * You can obtain the **number pool key** on the [Number Pool Management](https://dyplsnext.console.aliyun.com/number-pool) page in the Phone Number Privacy Protection console.
    * 
    * This parameter is required.
    * 

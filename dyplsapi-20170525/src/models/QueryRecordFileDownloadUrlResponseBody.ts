@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class QueryRecordFileDownloadUrlResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
-   * 
-   * *   The value OK indicates that the request was successful.
-   * *   Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+   * The request status code.
+   * * A value of OK indicates that the request is successful.
+   * * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
    * 
    * @example
    * OK
@@ -16,7 +15,7 @@ export class QueryRecordFileDownloadUrlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The download URL of the recording file. The download URL is valid for 2 hours.
+   * The download URL of the recording file. The URL is valid for 2 hours.
    * 
    * @example
    * http://secret-axb-reco****cn-shanghai.aliyuncs.com/1000000820******_66647243838006067251************.mp3?Expires=1551******&OSSAccessKeyId=yourAccessKeyID&Signature=tK6Yq9KusU4n********7lg4/WmEA%3D
@@ -24,7 +23,7 @@ export class QueryRecordFileDownloadUrlResponseBody extends $dara.Model {
   downloadUrl?: string;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
    * OK

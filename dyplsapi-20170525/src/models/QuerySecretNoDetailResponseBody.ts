@@ -19,7 +19,7 @@ export class QuerySecretNoDetailResponseBodySecretNoInfoDTO extends $dara.Model 
    * The city.
    * 
    * @example
-   * Xi\\"an
+   * Xi\"an
    */
   city?: string;
   /**

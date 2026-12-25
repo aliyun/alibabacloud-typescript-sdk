@@ -16,7 +16,7 @@ export class CreatePickUpWaybillPreQueryRequestConsigneeInfoAddressInfo extends 
    * The district where the recipient is located.
    * 
    * @example
-   * Chang\\"an District
+   * Chang\"an District
    */
   areaName?: string;
   /**
@@ -24,7 +24,7 @@ export class CreatePickUpWaybillPreQueryRequestConsigneeInfoAddressInfo extends 
    * The city where the recipient is located.
    * 
    * @example
-   * Xi\\"an
+   * Xi\"an
    */
   cityName?: string;
   /**
@@ -278,7 +278,7 @@ export class CreatePickUpWaybillPreQueryRequest extends $dara.Model {
   orderChannels?: string;
   /**
    * @remarks
-   * The order number in the caller\\"s system.
+   * The order number in the caller\"s system.
    * 
    * @example
    * 787DFHHDS989****

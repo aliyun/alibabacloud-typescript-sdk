@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSecretAsrDetailResponseBodyDataSentences extends $dara.Model {
   /**
    * @remarks
-   * The start time offset of the sentence. Unit: milliseconds.
+   * The start time offset of the sentence, in milliseconds.
    * 
    * @example
    * 1020
@@ -21,7 +21,7 @@ export class GetSecretAsrDetailResponseBodyDataSentences extends $dara.Model {
   channelId?: number;
   /**
    * @remarks
-   * The emotion value. Value range: 1 to 10. The higher the value, the stronger the emotion.
+   * The emotion energy value. Valid values: **1 to 10**. A larger value indicates a stronger emotion.
    * 
    * @example
    * 5.7
@@ -29,7 +29,7 @@ export class GetSecretAsrDetailResponseBodyDataSentences extends $dara.Model {
   emotionValue?: string;
   /**
    * @remarks
-   * The end time offset of the sentence. Unit: milliseconds.
+   * The end time offset of the sentence, in milliseconds.
    * 
    * @example
    * 1770
@@ -37,7 +37,7 @@ export class GetSecretAsrDetailResponseBodyDataSentences extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The silence duration between the current sentence and the previous sentence. Unit: seconds.
+   * The silence duration between the current sentence and the previous sentence, in seconds.
    * 
    * @example
    * 0
@@ -45,7 +45,7 @@ export class GetSecretAsrDetailResponseBodyDataSentences extends $dara.Model {
   silenceDuration?: number;
   /**
    * @remarks
-   * The average speech rate of the sentence. Unit: number of words per minute.
+   * The average speech rate of the sentence, in words per minute.
    * 
    * @example
    * 80
@@ -53,10 +53,10 @@ export class GetSecretAsrDetailResponseBodyDataSentences extends $dara.Model {
   speechRate?: number;
   /**
    * @remarks
-   * The recognition result of the sentence.
+   * The recognized text of the sentence.
    * 
    * @example
-   * 您好
+   * Hello
    */
   text?: string;
   static names(): { [key: string]: string } {
@@ -95,7 +95,7 @@ export class GetSecretAsrDetailResponseBodyDataSentences extends $dara.Model {
 export class GetSecretAsrDetailResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The total duration of the audio file that was recognized. Unit: milliseconds.
+   * The total duration of the recognized audio file, in milliseconds.
    * 
    * @example
    * 10944
@@ -103,7 +103,7 @@ export class GetSecretAsrDetailResponseBodyData extends $dara.Model {
   bizDuration?: number;
   /**
    * @remarks
-   * The ID of the business process.
+   * The ID of the business flow.
    * 
    * @example
    * 435ee78c7a******@!FC100000074******@!2020061522****
@@ -119,7 +119,7 @@ export class GetSecretAsrDetailResponseBodyData extends $dara.Model {
   businessKey?: string;
   /**
    * @remarks
-   * The status code. The status code 21050000 indicates that the request was successful.
+   * The status code. A value of 21050000 indicates that the request is successful.
    * 
    * @example
    * 21050000
@@ -143,7 +143,7 @@ export class GetSecretAsrDetailResponseBodyData extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ASR result.
+   * The ASR recognition results.
    */
   sentences?: GetSecretAsrDetailResponseBodyDataSentences[];
   /**
@@ -195,7 +195,7 @@ export class GetSecretAsrDetailResponseBodyData extends $dara.Model {
 export class GetSecretAsrDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The error code.
    * 
    * @example
    * OK
@@ -206,12 +206,12 @@ export class GetSecretAsrDetailResponseBody extends $dara.Model {
    * The ASR details.
    * 
    * @example
-   * {"bizDuration":10944,"businessId":"435ee78c7a019650@!FC100000074672458@!20200615225802","businessKey":"JCGTncltuNaolegJ","code":"21050000","msg":"SUCCESS","requestId":"8d2329d407a83447a83be441681f4872ac74nE","sentences":[{"beginTime":1020,"channelId":0,"emotionValue":"5.7","endTime":1770,"silenceDuration":"0","speechRate":"80","text":"喂"}],"success":true,"type":"asrResult"}
+   * {"bizDuration":10944,"businessId":"435ee78c7a019650@!FC100000074672458@!20200615225802","businessKey":"JCGTncltuNaolegJ","code":"21050000","msg":"SUCCESS","requestId":"8d2329d407a83447a83be441681f4872ac74nE","sentences":[{"beginTime":1020,"channelId":0,"emotionValue":"5.7","endTime":1770,"silenceDuration":"0","speechRate":"80","text":"Hello"}],"success":true,"type":"asrResult"}
    */
   data?: GetSecretAsrDetailResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The description of the error code.
    * 
    * @example
    * OK

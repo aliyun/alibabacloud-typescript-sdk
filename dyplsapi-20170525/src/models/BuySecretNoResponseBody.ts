@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BuySecretNoResponseBodySecretBuyInfoDTO extends $dara.Model {
   /**
    * @remarks
-   * The private number, that is, phone number X.
+   * The private number, which is the X number.
    * 
    * @example
    * 1390000****
@@ -35,10 +35,9 @@ export class BuySecretNoResponseBodySecretBuyInfoDTO extends $dara.Model {
 export class BuySecretNoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
-   * 
-   * *   The value OK indicates that the request was successful.
-   * *   Other values indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+   * The status code of the request.
+   * * A value of OK indicates that the request is successful.
+   * * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
    * 
    * @example
    * OK
@@ -46,7 +45,7 @@ export class BuySecretNoResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -54,7 +53,7 @@ export class BuySecretNoResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 2D1AEB96-96D0-454E-B0DC-AE2A8DF08020
@@ -62,7 +61,7 @@ export class BuySecretNoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information returned after the operation was called.
+   * The struct returned after the operation is successfully called.
    */
   secretBuyInfoDTO?: BuySecretNoResponseBodySecretBuyInfoDTO;
   static names(): { [key: string]: string } {

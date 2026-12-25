@@ -158,7 +158,7 @@ export class CreatePickUpWaybillRequestSendAddress extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Xi\\"an
+   * Xi\"an
    */
   cityName?: string;
   /**

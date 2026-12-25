@@ -8,7 +8,7 @@ export class CancelPickUpWaybillResponseBodyData extends $dara.Model {
    * The error code.
    * 
    * @example
-   * 无
+   * None
    */
   errorCode?: string;
   /**
@@ -16,7 +16,7 @@ export class CancelPickUpWaybillResponseBodyData extends $dara.Model {
    * The error message.
    * 
    * @example
-   * 无
+   * None
    */
   errorMsg?: string;
   /**
@@ -24,7 +24,7 @@ export class CancelPickUpWaybillResponseBodyData extends $dara.Model {
    * The cancellation result.
    * 
    * @example
-   * 取消成功
+   * Cancellation succeeded
    */
   message?: string;
   /**
@@ -65,10 +65,10 @@ export class CancelPickUpWaybillResponseBodyData extends $dara.Model {
 export class CancelPickUpWaybillResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The status code.
    * 
-   * *   The value OK indicates that the request was successful.
-   * *   Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+   * - A value of OK indicates that the request succeeded.
+   * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
    * 
    * @example
    * OK
@@ -76,15 +76,15 @@ export class CancelPickUpWaybillResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: CancelPickUpWaybillResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The status code description.
    * 
    * @example
-   * 请求成功
+   * Request succeeded
    */
   message?: string;
   /**

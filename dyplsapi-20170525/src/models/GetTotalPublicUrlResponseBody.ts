@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class GetTotalPublicUrlResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The download URL of the recorded call.
+   * The download URL of the call recording.
    * 
-   * >  The download URL of the recorded call is valid for 30 days.
+   * > The URL is valid for 30 days.
    * 
    * @example
    * http://secret-ab-reco****cn-shanghai.aliyuncs.com/10000008********_66647243838006067***************.mp3?Expires=1551******&OSSAccessKeyId=yourAccessKeyID&Signature=tK6Yq9KusU4n***************EA%3D
@@ -15,9 +15,9 @@ export class GetTotalPublicUrlResponseBodyData extends $dara.Model {
   phonePublicUrl?: string;
   /**
    * @remarks
-   * The download URL of the recorded ringing tone.
+   * The download URL of the ringback tone recording.
    * 
-   * >  The download URL of the recorded ringing tone is valid for 30 days.
+   * > The URL is valid for 30 days.
    * 
    * @example
    * http://secret-ab-reco****cn-shanghai.aliyuncs.com/10000008********_66647243838006067***************.mp3?Expires=1551******&OSSAccessKeyId=yourAccessKeyID&Signature=tK6Yq9KusU4n***************EA%3D
@@ -49,10 +49,10 @@ export class GetTotalPublicUrlResponseBodyData extends $dara.Model {
 export class GetTotalPublicUrlResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The status code of the request.
    * 
-   * *   The value OK indicates that the request was successful.
-   * *   Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+   * - A value of OK indicates that the request is successful.
+   * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
    * 
    * @example
    * OK
@@ -60,12 +60,12 @@ export class GetTotalPublicUrlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The download URLs of the recording files.
+   * The download URL of the recording file.
    */
   data?: GetTotalPublicUrlResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -73,7 +73,7 @@ export class GetTotalPublicUrlResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 1AB3CEF7-DCBE-488C-9C33-D180982CE031

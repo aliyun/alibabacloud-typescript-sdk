@@ -41,7 +41,7 @@ export class QuerySecretAPhoneNoToCustResponseBodyData extends $dara.Model {
   phoneNoA?: string;
   /**
    * @remarks
-   * Remarks (user\\"s own business notes).
+   * Remarks (user\"s own business notes).
    * 
    * @example
    * ***报备

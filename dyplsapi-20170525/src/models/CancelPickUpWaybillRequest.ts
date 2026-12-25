@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class CancelPickUpWaybillRequest extends $dara.Model {
   /**
    * @remarks
-   * The cancellation reason.
+   * The reason for cancellation.
    * 
    * This parameter is required.
    * 
    * @example
-   * 不想退货了
+   * I no longer want to return the item
    */
   cancelDesc?: string;
   /**
    * @remarks
-   * The ID of the external order.
+   * The external order ID.
    * 
    * This parameter is required.
    * 

@@ -30,7 +30,7 @@ export class CreatePickUpWaybillPreQueryShrinkRequest extends $dara.Model {
   orderChannels?: string;
   /**
    * @remarks
-   * The order number in the caller\\"s system.
+   * The order number in the caller\"s system.
    * 
    * @example
    * 787DFHHDS989****

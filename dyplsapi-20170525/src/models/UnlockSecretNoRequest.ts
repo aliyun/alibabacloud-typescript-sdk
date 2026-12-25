@@ -6,9 +6,9 @@ export class UnlockSecretNoRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The key of the phone number pool.
+   * The number pool key.
    * 
-   * Log on to the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account) and view the key of the phone number pool on the **Number Pool Management** page.
+   * You can obtain the **number pool key** on the [Number Pool Management](https://dyplsnext.console.aliyun.com/number-pool) page in the Phone Number Privacy Protection console.
    * 
    * This parameter is required.
    * 
@@ -20,7 +20,7 @@ export class UnlockSecretNoRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The private number that you want to unlock. You must enter a complete mobile phone number.
+   * The private number that you want to unlock. Specify a complete mobile phone number.
    * 
    * This parameter is required.
    * 

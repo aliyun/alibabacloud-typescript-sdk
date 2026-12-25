@@ -4,18 +4,24 @@ import * as $dara from '@darabonba/typescript';
 
 export class QuerySecretTransferDetailsRequest extends $dara.Model {
   /**
+   * @remarks
+   * The current page number.
+   * 
    * @example
    * 1
    */
   pageNo?: number;
   /**
+   * @remarks
+   * The number of entries per page.
+   * 
    * @example
    * 10
    */
   pageSize?: number;
   /**
    * @remarks
-   * 迁移记录的id
+   * The ID of the migration record.
    * 
    * This parameter is required.
    * 

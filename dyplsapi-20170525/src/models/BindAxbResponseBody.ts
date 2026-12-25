@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BindAxbResponseBodySecretBindDTO extends $dara.Model {
   /**
    * @remarks
-   * The extension of the phone number.
-   * 
-   * >  The BindAxb operation does not involve an extension. Ignore this parameter.
+   * This parameter is not applicable to the BindAxb operation. Ignore this response parameter.
    * 
    * @example
    * 130
@@ -15,7 +13,7 @@ export class BindAxbResponseBodySecretBindDTO extends $dara.Model {
   extension?: string;
   /**
    * @remarks
-   * The private number, that is, phone number X.
+   * The purchased private number, which is Number X.
    * 
    * @example
    * 171****1893
@@ -23,7 +21,9 @@ export class BindAxbResponseBodySecretBindDTO extends $dara.Model {
   secretNo?: string;
   /**
    * @remarks
-   * The binding ID.
+   * The number binding ID.
+   * 
+   * > You can use the returned **number binding ID** to call the [QuerySubscriptionDetail](https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-querysubscriptiondetail) operation to query the details of the number binding.
    * 
    * @example
    * 100017838816****
@@ -57,10 +57,10 @@ export class BindAxbResponseBodySecretBindDTO extends $dara.Model {
 export class BindAxbResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The request status code.
    * 
-   * *   The value OK indicates that the request was successful.
-   * *   Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+   * - A value of OK indicates that the request is successful.
+   * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
    * 
    * @example
    * OK
@@ -68,7 +68,7 @@ export class BindAxbResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -84,7 +84,7 @@ export class BindAxbResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information returned after the phone numbers were bound.
+   * The struct returned after the number is successfully bound.
    */
   secretBindDTO?: BindAxbResponseBodySecretBindDTO;
   static names(): { [key: string]: string } {
