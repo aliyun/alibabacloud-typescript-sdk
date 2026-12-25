@@ -3,29 +3,8 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class InstanceOperateResponse extends $dara.Model {
-  /**
-   * @remarks
-   * code
-   * 
-   * @example
-   * 0
-   */
   code?: number;
-  /**
-   * @remarks
-   * instance id
-   * 
-   * @example
-   * i-5p67acfmxazb4p****
-   */
   instanceId?: string;
-  /**
-   * @remarks
-   * message
-   * 
-   * @example
-   * Description of the instance operation result
-   */
   message?: string;
   static names(): { [key: string]: string } {
     return {

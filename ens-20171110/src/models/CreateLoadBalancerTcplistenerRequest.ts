@@ -5,7 +5,31 @@ import * as $dara from '@darabonba/typescript';
 export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   /**
    * @remarks
-   * The port used by backend servers. Valid values: **1** to **65535**.
+   * The IDs of the access control policy groups to be associated. This parameter is required when `AclStatus` is set to `on`. You must specify 1 to 3 different policy group IDs.
+   * 
+   * @example
+   * ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+   */
+  aclIds?: string[];
+  /**
+   * @remarks
+   * Specifies whether to enable access control. `on`: enables access control. You must also specify `AclType` and `AclIds`. `off`: disables access control. This is the default value.
+   * 
+   * @example
+   * on
+   */
+  aclStatus?: string;
+  /**
+   * @remarks
+   * The access control type. `white`: whitelist. Only requests from sources that match the policy group entries are allowed. `black`: blacklist. Requests from sources that match the policy group entries are denied. This parameter is required when `AclStatus` is set to `on`.
+   * 
+   * @example
+   * white
+   */
+  aclType?: string;
+  /**
+   * @remarks
+   * The port used by the backend servers of the load balancing instance. Valid values: **1** to **65535**.
    * 
    * @example
    * 8080
@@ -13,9 +37,8 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   backendServerPort?: number;
   /**
    * @remarks
-   * The description of the listener. The description must be **1** to **80** characters in length.
-   * 
-   * > The description cannot start with `http://` or `https://`.
+   * The name of the listener. The name must be **1** to **80** characters in length.
+   * > It cannot start with `http://` or `https://`.
    * 
    * @example
    * example
@@ -23,11 +46,9 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to enable EIP passthrough. Valid values:
-   * 
-   * - **on**: Enables EIP passthrough.
-   * 
-   * - **off** (default): Disables EIP passthrough.
+   * Specifies whether to enable EIP pass-through. Valid values:
+   * - **on**: enables EIP pass-through.
+   * - **off** (default): disables EIP pass-through.
    * 
    * @example
    * on
@@ -35,7 +56,7 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   eipTransmit?: string;
   /**
    * @remarks
-   * The timeout period for established connections, in seconds. Valid values: **10** to **900**. Default value: **900**.
+   * The connection timeout period. Valid values: **10** to **900**. Default value: **900**. Unit: seconds.
    * 
    * @example
    * 500
@@ -43,7 +64,7 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   establishedTimeout?: number;
   /**
    * @remarks
-   * The port used for health checks. Valid values: **1** to **65535**. If you do not specify this parameter, the port specified by `BackendServerPort` is used by default.
+   * The port used for health checks. Valid values: **1** to **65535**. If Settings for this parameter are not specified, the backend service port (BackendServerPort) is used.
    * 
    * @example
    * 8080
@@ -51,15 +72,12 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   healthCheckConnectPort?: number;
   /**
    * @remarks
-   * The maximum time to wait for a health check response. If a backend ENS instance does not respond within this timeout period, the health check fails.
-   * 
+   * The maximum timeout period for a health check response. If a backend ENS instance does not respond within the specified time, the health check fails.
    * - Default value: 5.
-   * 
    * - Valid values: **1** to **300**.
-   * 
    * - Unit: seconds.
    * 
-   * > If the value of this parameter is less than the value of `HealthCheckInterval`, this parameter is ignored and the value of `HealthCheckInterval` is used as the timeout period.
+   * > If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout becomes invalid and the timeout period equals the value of HealthCheckInterval.
    * 
    * @example
    * 100
@@ -77,13 +95,10 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
    * @remarks
    * The HTTP status codes that indicate a successful health check. Valid values:
    * 
-   * - **http_2xx** (default)
-   * 
-   * - **http_3xx**
-   * 
-   * - **http_4xx**
-   * 
-   * - **http_5xx**
+   * - **http_2xx** (default).
+   * - **http_3xx**.
+   * - **http_4xx**.
+   * - **http_5xx**.
    * 
    * @example
    * http_2xx
@@ -91,7 +106,7 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   healthCheckHttpCode?: string;
   /**
    * @remarks
-   * The interval between health checks, in seconds. Valid values: **1** to **50**. Default value: **2**.
+   * The interval between two consecutive health checks. Valid values: **1** to **50**. Default value: **2**. Unit: seconds.
    * 
    * @example
    * 3
@@ -100,10 +115,8 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   /**
    * @remarks
    * The health check type. Valid values:
-   * 
-   * - **tcp** (default)
-   * 
-   * - **http**
+   * - **tcp** (default).
+   * - **http**.
    * 
    * @example
    * tcp
@@ -111,9 +124,8 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   healthCheckType?: string;
   /**
    * @remarks
-   * The URI for health checks. The URI must be **1** to **80** characters in length.
-   * 
-   * > The URI must start with a forward slash (/) but cannot be only a forward slash (/).
+   * The URI used for health checks. The URI must be **1** to **80** characters in length.
+   * > The URI must start with a forward slash (`/`) but cannot be only a forward slash (`/`).
    * 
    * @example
    * /checkpreload.htm
@@ -121,7 +133,7 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   healthCheckURI?: string;
   /**
    * @remarks
-   * The number of consecutive successful health checks required for a backend server to be considered healthy (from a `fail` to `success` state). Valid values: **2** to **10**. Default value: **3**.
+   * The number of consecutive successful health checks required to change the health status of a backend server from fail (unreachable) to success (reachable). Valid values: **2** to **10**. Default value: **3**.
    * 
    * @example
    * 4
@@ -129,7 +141,7 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   healthyThreshold?: number;
   /**
    * @remarks
-   * The listener port that receives and forwards requests to backend servers. Valid values: **1** to **65535**.
+   * The frontend port used by the load balancing instance to accept requests and forward them to backend servers. Valid values: **1** to **65535**.
    * 
    * This parameter is required.
    * 
@@ -139,7 +151,7 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   listenerPort?: number;
   /**
    * @remarks
-   * The ID of the load balancer instance.
+   * The ID of the load balancing instance.
    * 
    * This parameter is required.
    * 
@@ -151,10 +163,8 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
    * @remarks
    * The timeout period for session persistence.
    * 
-   * - Default value: **0**, which indicates that session persistence is disabled.
-   * 
+   * - Default value: 0, which indicates that session persistence is disabled.
    * - Valid values: **0** to **3600**.
-   * 
    * - Unit: seconds.
    * 
    * @example
@@ -164,16 +174,11 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   /**
    * @remarks
    * The scheduling algorithm. Valid values:
-   * 
-   * - **wrr** (default): Weighted Round Robin. Requests are distributed to backend servers based on their weights. Backend servers with higher weights receive more requests.
-   * 
-   * - **wlc**: Weighted Least Connections. Requests are distributed to backend servers based on both their weights and the number of connections. If multiple backend servers have the same weight, the one with the fewest connections receives more requests.
-   * 
-   * - **rr**: Round Robin. Requests are distributed to backend servers in sequential order.
-   * 
-   * - **sch**: Source IP Hash. Requests are routed based on a consistent hash of the source IP address, ensuring that requests from the same source IP address are sent to the same backend server.
-   * 
-   * - **tch**: Four-tuple Hash. Requests are routed based on a consistent hash of a four-tuple (source IP address, destination IP address, source port, and destination port), ensuring that requests from the same flow are sent to the same backend server.
+   * - **wrr** (default): Backend servers with higher weights receive more requests.
+   * - **wlc**: Requests are distributed based on the weights and actual loads (number of connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.
+   * - **rr**: Requests are distributed to backend servers in sequence.
+   * - **sch**: Consistent hashing based on source IP addresses. Requests from the same source IP address are scheduled to the same backend server.
+   * - **tch**: Consistent hashing based on 4-tuples (source IP address + destination IP address + source port + destination port). Requests from the same flow are scheduled to the same backend server.
    * 
    * @example
    * wrr
@@ -181,7 +186,7 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   scheduler?: string;
   /**
    * @remarks
-   * The number of consecutive failed health checks required for a backend server to be considered unhealthy (from a `success` to `fail` state). Valid values: **2** to **10**. Default value: **3**.
+   * The number of consecutive failed health checks required to change the health status of a backend server from success (reachable) to fail (unreachable). Valid values: **2** to **10**. Default value: **3**.
    * 
    * @example
    * 4
@@ -189,6 +194,9 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   unhealthyThreshold?: number;
   static names(): { [key: string]: string } {
     return {
+      aclIds: 'AclIds',
+      aclStatus: 'AclStatus',
+      aclType: 'AclType',
       backendServerPort: 'BackendServerPort',
       description: 'Description',
       eipTransmit: 'EipTransmit',
@@ -211,6 +219,9 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      aclIds: { 'type': 'array', 'itemType': 'string' },
+      aclStatus: 'string',
+      aclType: 'string',
       backendServerPort: 'number',
       description: 'string',
       eipTransmit: 'string',
@@ -232,6 +243,9 @@ export class CreateLoadBalancerTCPListenerRequest extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.aclIds)) {
+      $dara.Model.validateArray(this.aclIds);
+    }
     super.validate();
   }
 

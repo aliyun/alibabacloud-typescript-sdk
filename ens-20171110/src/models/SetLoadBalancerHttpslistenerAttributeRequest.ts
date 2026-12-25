@@ -5,6 +5,30 @@ import * as $dara from '@darabonba/typescript';
 export class SetLoadBalancerHTTPSListenerAttributeRequest extends $dara.Model {
   /**
    * @remarks
+   * The complete list of access control policy group IDs to associate. Specify this parameter only when `AclStatus` is set to `on`. You must specify 1 to 3 different policy group IDs. This list completely replaces the original associations rather than appending to them.
+   * 
+   * @example
+   * ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+   */
+  aclIds?: string[];
+  /**
+   * @remarks
+   * The access control switch. Valid values: `on`: enables or updates access control. You must also specify `AclType` and `AclIds`. `off`: disables access control and dissociates all policy groups. Do not specify `AclType` or `AclIds`. If none of the three parameters are specified, the original access control configuration remains unchanged.
+   * 
+   * @example
+   * on
+   */
+  aclStatus?: string;
+  /**
+   * @remarks
+   * The access control type. Valid values: `white`: whitelist. Only access from sources that match the policy group entries is allowed. `black`: blacklist. Access from sources that match the policy group entries is denied. This parameter is required and can only be specified when `AclStatus` is set to `on`.
+   * 
+   * @example
+   * white
+   */
+  aclType?: string;
+  /**
+   * @remarks
    * The name of the listener. The name must be **1** to **80** characters in length.
    * 
    * > It cannot start with `http://` or `https://`.
@@ -183,6 +207,9 @@ export class SetLoadBalancerHTTPSListenerAttributeRequest extends $dara.Model {
   unhealthyThreshold?: number;
   static names(): { [key: string]: string } {
     return {
+      aclIds: 'AclIds',
+      aclStatus: 'AclStatus',
+      aclType: 'AclType',
       description: 'Description',
       healthCheck: 'HealthCheck',
       healthCheckConnectPort: 'HealthCheckConnectPort',
@@ -205,6 +232,9 @@ export class SetLoadBalancerHTTPSListenerAttributeRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      aclIds: { 'type': 'array', 'itemType': 'string' },
+      aclStatus: 'string',
+      aclType: 'string',
       description: 'string',
       healthCheck: 'string',
       healthCheckConnectPort: 'number',
@@ -226,6 +256,9 @@ export class SetLoadBalancerHTTPSListenerAttributeRequest extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.aclIds)) {
+      $dara.Model.validateArray(this.aclIds);
+    }
     super.validate();
   }
 

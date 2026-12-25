@@ -2,7 +2,53 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds extends $dara.Model {
+  aclId?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      aclId: 'AclId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      aclId: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.aclId)) {
+      $dara.Model.validateArray(this.aclId);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeLoadBalancerListenersResponseBodyListenersListener extends $dara.Model {
+  /**
+   * @example
+   * ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+   */
+  aclIds?: DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds;
+  /**
+   * @example
+   * success
+   */
+  aclOpStatus?: string;
+  /**
+   * @example
+   * on
+   */
+  aclStatus?: string;
+  /**
+   * @example
+   * white
+   */
+  aclType?: string;
   backendServerPort?: number;
   createTime?: string;
   description?: string;
@@ -14,6 +60,10 @@ export class DescribeLoadBalancerListenersResponseBodyListenersListener extends 
   status?: string;
   static names(): { [key: string]: string } {
     return {
+      aclIds: 'AclIds',
+      aclOpStatus: 'AclOpStatus',
+      aclStatus: 'AclStatus',
+      aclType: 'AclType',
       backendServerPort: 'BackendServerPort',
       createTime: 'CreateTime',
       description: 'Description',
@@ -28,6 +78,10 @@ export class DescribeLoadBalancerListenersResponseBodyListenersListener extends 
 
   static types(): { [key: string]: any } {
     return {
+      aclIds: DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds,
+      aclOpStatus: 'string',
+      aclStatus: 'string',
+      aclType: 'string',
       backendServerPort: 'number',
       createTime: 'string',
       description: 'string',
@@ -41,6 +95,9 @@ export class DescribeLoadBalancerListenersResponseBodyListenersListener extends 
   }
 
   validate() {
+    if(this.aclIds && typeof (this.aclIds as any).validate === 'function') {
+      (this.aclIds as any).validate();
+    }
     super.validate();
   }
 

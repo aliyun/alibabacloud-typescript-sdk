@@ -15,7 +15,7 @@ export class DescribeLoadBalancerUDPListenerAttributeRequest extends $dara.Model
   listenerPort?: number;
   /**
    * @remarks
-   * The ID of the load balancer.
+   * The ID of the load balancing instance.
    * 
    * This parameter is required.
    * 

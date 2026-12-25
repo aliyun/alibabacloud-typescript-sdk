@@ -2682,16 +2682,34 @@ export default class Client extends OpenApi {
    * Creates an HTTP listener.
    * 
    * @remarks
-   * - up to 100 times per second per account.
-   * - up to 10 times per second per user.
+   * - API call rate: 100 calls per second.
+   * - API call rate per user: 10 calls per second.
    * 
-   * @param request - CreateLoadBalancerHTTPListenerRequest
+   * @param tmpReq - CreateLoadBalancerHTTPListenerRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateLoadBalancerHTTPListenerResponse
    */
-  async createLoadBalancerHTTPListenerWithOptions(request: $_model.CreateLoadBalancerHTTPListenerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLoadBalancerHTTPListenerResponse> {
-    request.validate();
+  async createLoadBalancerHTTPListenerWithOptions(tmpReq: $_model.CreateLoadBalancerHTTPListenerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLoadBalancerHTTPListenerResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateLoadBalancerHTTPListenerShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.aclIds)) {
+      request.aclIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+    }
+
     let query = { };
+    if (!$dara.isNull(request.aclIdsShrink)) {
+      query["AclIds"] = request.aclIdsShrink;
+    }
+
+    if (!$dara.isNull(request.aclStatus)) {
+      query["AclStatus"] = request.aclStatus;
+    }
+
+    if (!$dara.isNull(request.aclType)) {
+      query["AclType"] = request.aclType;
+    }
+
     if (!$dara.isNull(request.backendServerPort)) {
       query["BackendServerPort"] = request.backendServerPort;
     }
@@ -2793,8 +2811,8 @@ export default class Client extends OpenApi {
    * Creates an HTTP listener.
    * 
    * @remarks
-   * - up to 100 times per second per account.
-   * - up to 10 times per second per user.
+   * - API call rate: 100 calls per second.
+   * - API call rate per user: 10 calls per second.
    * 
    * @param request - CreateLoadBalancerHTTPListenerRequest
    * @returns CreateLoadBalancerHTTPListenerResponse
@@ -2808,16 +2826,34 @@ export default class Client extends OpenApi {
    * Creates an HTTPS listener.
    * 
    * @remarks
-   * - up to 100 times per second per account.
-   * - up to 10 times per second per user.
+   * - API call frequency: 100 calls per second.
+   * - Call frequency per user: 10 calls per second.
    * 
-   * @param request - CreateLoadBalancerHTTPSListenerRequest
+   * @param tmpReq - CreateLoadBalancerHTTPSListenerRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateLoadBalancerHTTPSListenerResponse
    */
-  async createLoadBalancerHTTPSListenerWithOptions(request: $_model.CreateLoadBalancerHTTPSListenerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLoadBalancerHTTPSListenerResponse> {
-    request.validate();
+  async createLoadBalancerHTTPSListenerWithOptions(tmpReq: $_model.CreateLoadBalancerHTTPSListenerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLoadBalancerHTTPSListenerResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateLoadBalancerHTTPSListenerShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.aclIds)) {
+      request.aclIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+    }
+
     let query = { };
+    if (!$dara.isNull(request.aclIdsShrink)) {
+      query["AclIds"] = request.aclIdsShrink;
+    }
+
+    if (!$dara.isNull(request.aclStatus)) {
+      query["AclStatus"] = request.aclStatus;
+    }
+
+    if (!$dara.isNull(request.aclType)) {
+      query["AclType"] = request.aclType;
+    }
+
     if (!$dara.isNull(request.backendServerPort)) {
       query["BackendServerPort"] = request.backendServerPort;
     }
@@ -2931,8 +2967,8 @@ export default class Client extends OpenApi {
    * Creates an HTTPS listener.
    * 
    * @remarks
-   * - up to 100 times per second per account.
-   * - up to 10 times per second per user.
+   * - API call frequency: 100 calls per second.
+   * - Call frequency per user: 10 calls per second.
    * 
    * @param request - CreateLoadBalancerHTTPSListenerRequest
    * @returns CreateLoadBalancerHTTPSListenerResponse
@@ -2943,19 +2979,37 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * To create a TCP listener, call `CreateLoadBalancerTCPListener`.
+   * Creates a TCP listener.
    * 
    * @remarks
-   * - API call rate: 100 requests per second.
-   * - Per-user call rate: 10 requests per second.
+   * - API call rate: 100 calls per second.
+   * - Call rate per user: 10 calls per second.
    * 
-   * @param request - CreateLoadBalancerTCPListenerRequest
+   * @param tmpReq - CreateLoadBalancerTCPListenerRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateLoadBalancerTCPListenerResponse
    */
-  async createLoadBalancerTCPListenerWithOptions(request: $_model.CreateLoadBalancerTCPListenerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLoadBalancerTCPListenerResponse> {
-    request.validate();
+  async createLoadBalancerTCPListenerWithOptions(tmpReq: $_model.CreateLoadBalancerTCPListenerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLoadBalancerTCPListenerResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateLoadBalancerTCPListenerShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.aclIds)) {
+      request.aclIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+    }
+
     let query = { };
+    if (!$dara.isNull(request.aclIdsShrink)) {
+      query["AclIds"] = request.aclIdsShrink;
+    }
+
+    if (!$dara.isNull(request.aclStatus)) {
+      query["AclStatus"] = request.aclStatus;
+    }
+
+    if (!$dara.isNull(request.aclType)) {
+      query["AclType"] = request.aclType;
+    }
+
     if (!$dara.isNull(request.backendServerPort)) {
       query["BackendServerPort"] = request.backendServerPort;
     }
@@ -3042,11 +3096,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * To create a TCP listener, call `CreateLoadBalancerTCPListener`.
+   * Creates a TCP listener.
    * 
    * @remarks
-   * - API call rate: 100 requests per second.
-   * - Per-user call rate: 10 requests per second.
+   * - API call rate: 100 calls per second.
+   * - Call rate per user: 10 calls per second.
    * 
    * @param request - CreateLoadBalancerTCPListenerRequest
    * @returns CreateLoadBalancerTCPListenerResponse
@@ -3063,13 +3117,31 @@ export default class Client extends OpenApi {
    * - API call rate: 100 calls per second.
    * - Per-user call rate: 10 calls per second.
    * 
-   * @param request - CreateLoadBalancerUDPListenerRequest
+   * @param tmpReq - CreateLoadBalancerUDPListenerRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateLoadBalancerUDPListenerResponse
    */
-  async createLoadBalancerUDPListenerWithOptions(request: $_model.CreateLoadBalancerUDPListenerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLoadBalancerUDPListenerResponse> {
-    request.validate();
+  async createLoadBalancerUDPListenerWithOptions(tmpReq: $_model.CreateLoadBalancerUDPListenerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLoadBalancerUDPListenerResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateLoadBalancerUDPListenerShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.aclIds)) {
+      request.aclIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+    }
+
     let query = { };
+    if (!$dara.isNull(request.aclIdsShrink)) {
+      query["AclIds"] = request.aclIdsShrink;
+    }
+
+    if (!$dara.isNull(request.aclStatus)) {
+      query["AclStatus"] = request.aclStatus;
+    }
+
+    if (!$dara.isNull(request.aclType)) {
+      query["AclType"] = request.aclType;
+    }
+
     if (!$dara.isNull(request.backendServerPort)) {
       query["BackendServerPort"] = request.backendServerPort;
     }
@@ -9774,11 +9846,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Call `DescribeLoadBalancerUDPListenerAttribute` to get a UDP listener\\"s configuration.
+   * Queries the configuration of a UDP listener.
    * 
    * @remarks
-   * - API rate limit: 100 requests per second (RPS).
-   * - Per-user rate limit: 10 RPS.
+   * - API call rate limit: 100 calls per second.
+   * - Rate limit per user: 10 calls per second.
    * 
    * @param request - DescribeLoadBalancerUDPListenerAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9813,11 +9885,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Call `DescribeLoadBalancerUDPListenerAttribute` to get a UDP listener\\"s configuration.
+   * Queries the configuration of a UDP listener.
    * 
    * @remarks
-   * - API rate limit: 100 requests per second (RPS).
-   * - Per-user rate limit: 10 RPS.
+   * - API call rate limit: 100 calls per second.
+   * - Rate limit per user: 10 calls per second.
    * 
    * @param request - DescribeLoadBalancerUDPListenerAttributeRequest
    * @returns DescribeLoadBalancerUDPListenerAttributeResponse
@@ -17493,13 +17565,31 @@ export default class Client extends OpenApi {
    * - API call frequency: 100 calls per second.
    * - Per-user call frequency: 10 calls per second.
    * 
-   * @param request - SetLoadBalancerHTTPListenerAttributeRequest
+   * @param tmpReq - SetLoadBalancerHTTPListenerAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns SetLoadBalancerHTTPListenerAttributeResponse
    */
-  async setLoadBalancerHTTPListenerAttributeWithOptions(request: $_model.SetLoadBalancerHTTPListenerAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetLoadBalancerHTTPListenerAttributeResponse> {
-    request.validate();
+  async setLoadBalancerHTTPListenerAttributeWithOptions(tmpReq: $_model.SetLoadBalancerHTTPListenerAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetLoadBalancerHTTPListenerAttributeResponse> {
+    tmpReq.validate();
+    let request = new $_model.SetLoadBalancerHTTPListenerAttributeShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.aclIds)) {
+      request.aclIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+    }
+
     let query = { };
+    if (!$dara.isNull(request.aclIdsShrink)) {
+      query["AclIds"] = request.aclIdsShrink;
+    }
+
+    if (!$dara.isNull(request.aclStatus)) {
+      query["AclStatus"] = request.aclStatus;
+    }
+
+    if (!$dara.isNull(request.aclType)) {
+      query["AclType"] = request.aclType;
+    }
+
     if (!$dara.isNull(request.description)) {
       query["Description"] = request.description;
     }
@@ -17607,13 +17697,31 @@ export default class Client extends OpenApi {
    * - API rate limit: 100 calls per second.
    * - Rate limit per user: 10 calls per second.
    * 
-   * @param request - SetLoadBalancerHTTPSListenerAttributeRequest
+   * @param tmpReq - SetLoadBalancerHTTPSListenerAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns SetLoadBalancerHTTPSListenerAttributeResponse
    */
-  async setLoadBalancerHTTPSListenerAttributeWithOptions(request: $_model.SetLoadBalancerHTTPSListenerAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetLoadBalancerHTTPSListenerAttributeResponse> {
-    request.validate();
+  async setLoadBalancerHTTPSListenerAttributeWithOptions(tmpReq: $_model.SetLoadBalancerHTTPSListenerAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetLoadBalancerHTTPSListenerAttributeResponse> {
+    tmpReq.validate();
+    let request = new $_model.SetLoadBalancerHTTPSListenerAttributeShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.aclIds)) {
+      request.aclIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+    }
+
     let query = { };
+    if (!$dara.isNull(request.aclIdsShrink)) {
+      query["AclIds"] = request.aclIdsShrink;
+    }
+
+    if (!$dara.isNull(request.aclStatus)) {
+      query["AclStatus"] = request.aclStatus;
+    }
+
+    if (!$dara.isNull(request.aclType)) {
+      query["AclType"] = request.aclType;
+    }
+
     if (!$dara.isNull(request.description)) {
       query["Description"] = request.description;
     }
@@ -17775,13 +17883,31 @@ export default class Client extends OpenApi {
    * - API rate limit: 100 calls per second.
    * - Rate limit per user: 10 calls per second.
    * 
-   * @param request - SetLoadBalancerTCPListenerAttributeRequest
+   * @param tmpReq - SetLoadBalancerTCPListenerAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns SetLoadBalancerTCPListenerAttributeResponse
    */
-  async setLoadBalancerTCPListenerAttributeWithOptions(request: $_model.SetLoadBalancerTCPListenerAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetLoadBalancerTCPListenerAttributeResponse> {
-    request.validate();
+  async setLoadBalancerTCPListenerAttributeWithOptions(tmpReq: $_model.SetLoadBalancerTCPListenerAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetLoadBalancerTCPListenerAttributeResponse> {
+    tmpReq.validate();
+    let request = new $_model.SetLoadBalancerTCPListenerAttributeShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.aclIds)) {
+      request.aclIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+    }
+
     let query = { };
+    if (!$dara.isNull(request.aclIdsShrink)) {
+      query["AclIds"] = request.aclIdsShrink;
+    }
+
+    if (!$dara.isNull(request.aclStatus)) {
+      query["AclStatus"] = request.aclStatus;
+    }
+
+    if (!$dara.isNull(request.aclType)) {
+      query["AclType"] = request.aclType;
+    }
+
     if (!$dara.isNull(request.backendServerPort)) {
       query["BackendServerPort"] = request.backendServerPort;
     }
@@ -17889,13 +18015,31 @@ export default class Client extends OpenApi {
    * - API call rate: 100 calls per second.
    * - Call rate per user: 10 calls per second.
    * 
-   * @param request - SetLoadBalancerUDPListenerAttributeRequest
+   * @param tmpReq - SetLoadBalancerUDPListenerAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns SetLoadBalancerUDPListenerAttributeResponse
    */
-  async setLoadBalancerUDPListenerAttributeWithOptions(request: $_model.SetLoadBalancerUDPListenerAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetLoadBalancerUDPListenerAttributeResponse> {
-    request.validate();
+  async setLoadBalancerUDPListenerAttributeWithOptions(tmpReq: $_model.SetLoadBalancerUDPListenerAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetLoadBalancerUDPListenerAttributeResponse> {
+    tmpReq.validate();
+    let request = new $_model.SetLoadBalancerUDPListenerAttributeShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.aclIds)) {
+      request.aclIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+    }
+
     let query = { };
+    if (!$dara.isNull(request.aclIdsShrink)) {
+      query["AclIds"] = request.aclIdsShrink;
+    }
+
+    if (!$dara.isNull(request.aclStatus)) {
+      query["AclStatus"] = request.aclStatus;
+    }
+
+    if (!$dara.isNull(request.aclType)) {
+      query["AclType"] = request.aclType;
+    }
+
     if (!$dara.isNull(request.backendServerPort)) {
       query["BackendServerPort"] = request.backendServerPort;
     }

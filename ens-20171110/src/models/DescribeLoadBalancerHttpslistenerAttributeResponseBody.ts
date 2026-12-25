@@ -5,6 +5,38 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeLoadBalancerHTTPSListenerAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
+   * The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with `lbacl-`.
+   * 
+   * @example
+   * ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+   */
+  aclIds?: string[];
+  /**
+   * @remarks
+   * The synchronization status of the ACL entries associated with the listener. Valid values: `success`: synchronized. `pending`: pending synchronization. `failed`: synchronization failed. This field does not indicate the result of starting or stopping the listener or enabling or disabling access control.
+   * 
+   * @example
+   * success
+   */
+  aclOpStatus?: string;
+  /**
+   * @remarks
+   * Indicates whether access control is enabled for the listener. Valid values: `on`: enabled. `off`: disabled.
+   * 
+   * @example
+   * on
+   */
+  aclStatus?: string;
+  /**
+   * @remarks
+   * The access control type. Valid values: `white`: whitelist. Only access from sources that match the policy group entries is allowed. `black`: blacklist. Access from sources that match the policy group entries is denied. This field is empty if not configured.
+   * 
+   * @example
+   * white
+   */
+  aclType?: string;
+  /**
+   * @remarks
    * The port used by the backend server of the load balancer instance. Valid values: **1** to **65535**.
    * 
    * @example
@@ -226,6 +258,10 @@ export class DescribeLoadBalancerHTTPSListenerAttributeResponseBody extends $dar
   unhealthyThreshold?: number;
   static names(): { [key: string]: string } {
     return {
+      aclIds: 'AclIds',
+      aclOpStatus: 'AclOpStatus',
+      aclStatus: 'AclStatus',
+      aclType: 'AclType',
       backendServerPort: 'BackendServerPort',
       bandwidth: 'Bandwidth',
       description: 'Description',
@@ -253,6 +289,10 @@ export class DescribeLoadBalancerHTTPSListenerAttributeResponseBody extends $dar
 
   static types(): { [key: string]: any } {
     return {
+      aclIds: { 'type': 'array', 'itemType': 'string' },
+      aclOpStatus: 'string',
+      aclStatus: 'string',
+      aclType: 'string',
       backendServerPort: 'number',
       bandwidth: 'number',
       description: 'string',
@@ -279,6 +319,9 @@ export class DescribeLoadBalancerHTTPSListenerAttributeResponseBody extends $dar
   }
 
   validate() {
+    if(Array.isArray(this.aclIds)) {
+      $dara.Model.validateArray(this.aclIds);
+    }
     super.validate();
   }
 

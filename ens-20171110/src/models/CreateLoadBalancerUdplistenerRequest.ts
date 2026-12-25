@@ -4,6 +4,21 @@ import * as $dara from '@darabonba/typescript';
 
 export class CreateLoadBalancerUDPListenerRequest extends $dara.Model {
   /**
+   * @example
+   * ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+   */
+  aclIds?: string[];
+  /**
+   * @example
+   * on
+   */
+  aclStatus?: string;
+  /**
+   * @example
+   * white
+   */
+  aclType?: string;
+  /**
    * @remarks
    * The port used by the backend servers. Valid values: **1** to **65535**.
    * 
@@ -151,6 +166,9 @@ export class CreateLoadBalancerUDPListenerRequest extends $dara.Model {
   unhealthyThreshold?: number;
   static names(): { [key: string]: string } {
     return {
+      aclIds: 'AclIds',
+      aclStatus: 'AclStatus',
+      aclType: 'AclType',
       backendServerPort: 'BackendServerPort',
       description: 'Description',
       eipTransmit: 'EipTransmit',
@@ -170,6 +188,9 @@ export class CreateLoadBalancerUDPListenerRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      aclIds: { 'type': 'array', 'itemType': 'string' },
+      aclStatus: 'string',
+      aclType: 'string',
       backendServerPort: 'number',
       description: 'string',
       eipTransmit: 'string',
@@ -188,6 +209,9 @@ export class CreateLoadBalancerUDPListenerRequest extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.aclIds)) {
+      $dara.Model.validateArray(this.aclIds);
+    }
     super.validate();
   }
 

@@ -5,7 +5,39 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The port used by the backend servers. Valid values: **1** to **65535**.
+   * The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with `lbacl-`.
+   * 
+   * @example
+   * ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+   */
+  aclIds?: string[];
+  /**
+   * @remarks
+   * The synchronization status of the ACL entries associated with the listener. `success`: synchronized. `pending`: pending synchronization. `failed`: synchronization failed. This field does not indicate the result of starting or stopping the listener, or enabling or disabling access control.
+   * 
+   * @example
+   * success
+   */
+  aclOpStatus?: string;
+  /**
+   * @remarks
+   * Specifies whether access control is enabled for the listener. `on`: enabled. `off`: disabled.
+   * 
+   * @example
+   * on
+   */
+  aclStatus?: string;
+  /**
+   * @remarks
+   * The access control type. `white`: whitelist, which allows only access from sources that match the ACL entries. `black`: blacklist, which denies access from sources that match the ACL entries. This parameter is empty if access control is not configured.
+   * 
+   * @example
+   * white
+   */
+  aclType?: string;
+  /**
+   * @remarks
+   * The port used by the backend server of the load balancing instance. Valid values: **1** to **65535**.
    * 
    * @example
    * 8080
@@ -13,7 +45,7 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   backendServerPort?: number;
   /**
    * @remarks
-   * The peak bandwidth of the load balancer. A value of -1 indicates that no rate limit is applied.
+   * The peak bandwidth of the load balancing instance. Default value: -1, which indicates that no bandwidth limit is applied.
    * 
    * @example
    * 5
@@ -21,7 +53,7 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   bandwidth?: number;
   /**
    * @remarks
-   * The listener name.
+   * The name of the listener.
    * 
    * @example
    * example
@@ -29,11 +61,10 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   description?: string;
   /**
    * @remarks
-   * Specifies whether to enable EIP passthrough. Valid values:
+   * Specifies whether to enable EIP pass-through. Valid values:
    * 
-   * - **on**: Enabled.
-   * 
-   * - **off** (default): Disabled.
+   * - **on**: enabled.
+   * - **off** (default): disabled.
    * 
    * @example
    * on
@@ -49,11 +80,10 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   establishedTimeout?: number;
   /**
    * @remarks
-   * Specifies whether to enable health checks. Valid values:
+   * Specifies whether to enable the health check. Valid values:
    * 
-   * - **on**: Enabled.
-   * 
-   * - **off**: Disabled.
+   * - **on**: enabled.
+   * - **off**: disabled.
    * 
    * @example
    * on
@@ -61,7 +91,7 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   healthCheck?: string;
   /**
    * @remarks
-   * The port used for health checks. Valid values: **1** to **65535**. If you do not specify this parameter, the value of `BackendServerPort` is used.
+   * The port used for health checks. Valid values: **1** to **65535**. If this parameter is not specified in Settings, the backend service port (BackendServerPort) is used.
    * 
    * @example
    * 8000
@@ -69,17 +99,12 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   healthCheckConnectPort?: number;
   /**
    * @remarks
-   * The timeout period for a health check response. If a backend ENS instance does not respond within the specified timeout period, the health check fails.
-   * 
+   * The timeout period for a health check response. If a backend server does not respond within the specified timeout period, the health check fails.
    * - Default value: 5.
-   * 
    * - Valid values: **1** to **300**.
-   * 
    * - Unit: seconds.
-   * 
-   * > * This parameter takes effect only when `HealthCheck` is set to `on`.
-   * >
-   * > * If the value of `HealthCheckConnectTimeout` is less than the value of `HealthCheckInterval`, the value of `HealthCheckInterval` is used as the timeout period.
+   * > - This parameter takes effect only when HealthCheck is set to on.
+   * > - If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout is ignored and the timeout period is the value of HealthCheckInterval.
    * 
    * @example
    * 100
@@ -87,7 +112,7 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   healthCheckConnectTimeout?: number;
   /**
    * @remarks
-   * The response string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.
+   * The response string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.
    * 
    * @example
    * ok
@@ -95,9 +120,8 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   healthCheckExp?: string;
   /**
    * @remarks
-   * The interval between health checks. Valid values: **1** to **50**. Unit: seconds.
-   * 
-   * > This parameter takes effect only when `HealthCheck` is set to `on`.
+   * The interval between two consecutive health checks. Valid values: **1** to **50**. Unit: seconds.
+   * > This parameter takes effect only when HealthCheck is set to on.
    * 
    * @example
    * 5
@@ -105,7 +129,7 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   healthCheckInterval?: number;
   /**
    * @remarks
-   * The request string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.
+   * The request string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.
    * 
    * @example
    * hello
@@ -113,9 +137,8 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   healthCheckReq?: string;
   /**
    * @remarks
-   * The number of consecutive successful health checks that must occur before a backend server can be declared healthy. Valid values: **2** to **10**.
-   * 
-   * > This parameter takes effect only when `HealthCheck` is set to `on`.
+   * The number of consecutive successful health checks that must occur before the health check status of a backend server changes from fail to success. Valid values: **2** to **10**.
+   * > This parameter takes effect only when HealthCheck is set to on.
    * 
    * @example
    * 4
@@ -140,20 +163,13 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   /**
    * @remarks
    * The scheduling algorithm. Valid values:
-   * 
-   * - **wrr** (Weighted Round Robin): Backend servers with higher weights receive a larger proportion of requests.
-   * 
-   * - **wlc** (Weighted Least Connections): Requests are distributed based on both the weight and the current connection count of each backend server. If backend servers have the same weight, the server with the fewest connections receives more new requests.
-   * 
-   * - **rr** (Round Robin): Requests are distributed to backend servers sequentially.
-   * 
-   * - **sch** (Source IP Hash): Routes requests from the same source IP address to the same backend server by using a consistent hash of the source IP address.
-   * 
-   * - **tch** (4-tuple Hash): Routes packets from the same flow to the same backend server by using a consistent hash of the 4-tuple (source IP address, destination IP address, source port, and destination port).
-   * 
-   * - **qch** (QUIC Connection ID Hash): Uses a consistent hashing algorithm on the QUIC Connection ID to ensure that requests with the same connection ID are always routed to the same backend server.
-   * 
-   * - **iqch** (iQUIC CID Hash): Uses a consistent hashing algorithm on bytes 2, 3, and 4 of the iQUIC CID. Requests where these three bytes are the same are routed to the same backend server.
+   * - **wrr**: Backend servers with higher weights receive more requests.
+   * - **wlc**: Requests are distributed based on the weights and actual loads (connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.
+   * - **rr**: Requests are evenly and sequentially distributed to backend servers.
+   * - **sch**: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
+   * - **tch**: Consistent hashing based on a 4-tuple (source IP address, destination IP address, source port, and destination port). Requests from the same stream are distributed to the same backend server.
+   * - **qch**: Consistent hashing based on QUIC connection IDs. Requests with the same QUIC connection ID are distributed to the same backend server.
+   * - **iqch**: Consistent hashing based on specific three bytes of the iQUIC connection ID. Requests with the same second to fourth bytes are distributed to the same backend server.
    * 
    * @example
    * wrr
@@ -164,13 +180,9 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
    * The status of the listener. Valid values:
    * 
    * - **Running**: The listener is running.
-   * 
    * - **Stopped**: The listener is stopped.
-   * 
    * - **Starting**: The listener is starting.
-   * 
    * - **Configuring**: The listener is being configured.
-   * 
    * - **Stopping**: The listener is being stopped.
    * 
    * @example
@@ -179,9 +191,8 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   status?: string;
   /**
    * @remarks
-   * The number of consecutive failed health checks that must occur before a backend server can be declared unhealthy. Valid values: **2** to **10**.
-   * 
-   * > This parameter takes effect only when `HealthCheck` is set to `on`.
+   * The number of consecutive failed health checks that must occur before the health check status of a backend server changes from success to fail. Valid values: **2** to **10**.
+   * > This parameter takes effect only when HealthCheck is set to on.
    * 
    * @example
    * 4
@@ -189,6 +200,10 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   unhealthyThreshold?: number;
   static names(): { [key: string]: string } {
     return {
+      aclIds: 'AclIds',
+      aclOpStatus: 'AclOpStatus',
+      aclStatus: 'AclStatus',
+      aclType: 'AclType',
       backendServerPort: 'BackendServerPort',
       bandwidth: 'Bandwidth',
       description: 'Description',
@@ -211,6 +226,10 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
 
   static types(): { [key: string]: any } {
     return {
+      aclIds: { 'type': 'array', 'itemType': 'string' },
+      aclOpStatus: 'string',
+      aclStatus: 'string',
+      aclType: 'string',
       backendServerPort: 'number',
       bandwidth: 'number',
       description: 'string',
@@ -232,6 +251,9 @@ export class DescribeLoadBalancerUDPListenerAttributeResponseBody extends $dara.
   }
 
   validate() {
+    if(Array.isArray(this.aclIds)) {
+      $dara.Model.validateArray(this.aclIds);
+    }
     super.validate();
   }
 
