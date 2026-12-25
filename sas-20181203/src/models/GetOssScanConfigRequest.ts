@@ -19,10 +19,12 @@ export class GetOssScanConfigRequest extends $dara.Model {
    * 1
    */
   id?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       bucketName: 'BucketName',
       id: 'Id',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -30,6 +32,7 @@ export class GetOssScanConfigRequest extends $dara.Model {
     return {
       bucketName: 'string',
       id: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

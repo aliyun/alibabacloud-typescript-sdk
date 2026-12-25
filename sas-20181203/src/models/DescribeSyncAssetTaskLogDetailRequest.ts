@@ -27,6 +27,7 @@ export class DescribeSyncAssetTaskLogDetailRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The ID of the IDC scan task to query. You can call the [DescribeSyncAssetTaskList](https://help.aliyun.com/document_detail/141932.html) operation to obtain the ID of the abnormal task. This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
@@ -56,6 +57,7 @@ export class DescribeSyncAssetTaskLogDetailRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       endTime: 'EndTime',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       rootTaskId: 'RootTaskId',
       startTime: 'StartTime',
       taskName: 'TaskName',
@@ -67,6 +69,7 @@ export class DescribeSyncAssetTaskLogDetailRequest extends $dara.Model {
       currentPage: 'number',
       endTime: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       rootTaskId: 'string',
       startTime: 'number',
       taskName: 'string',

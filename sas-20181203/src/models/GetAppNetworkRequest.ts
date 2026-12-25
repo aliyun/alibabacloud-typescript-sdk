@@ -15,19 +15,20 @@ export class GetAppNetworkRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The timestamp of the end time. Unit: milliseconds.
+   * The end timestamp. Unit: milliseconds.
    * 
-   * > Both **StartTime** and **EndTime** are required. **StartTime** must be earlier than **EndTime**, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+   * > Both **StartTime** and **EndTime** are required, and **StartTime** must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
    * 
    * @example
    * 1650470399999
    */
   endTime?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The timestamp of the start time. Unit: milliseconds.
+   * The start timestamp. Unit: milliseconds.
    * 
-   * > Both **StartTime** and **EndTime** are required. **StartTime** must be earlier than **EndTime**, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+   * > Both **StartTime** and **EndTime** are required, and **StartTime** must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
    * 
    * @example
    * 1649260800000
@@ -37,6 +38,7 @@ export class GetAppNetworkRequest extends $dara.Model {
     return {
       clusterId: 'ClusterId',
       endTime: 'EndTime',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       startTime: 'StartTime',
     };
   }
@@ -45,6 +47,7 @@ export class GetAppNetworkRequest extends $dara.Model {
     return {
       clusterId: 'string',
       endTime: 'number',
+      resourceDirectoryAccountId: 'number',
       startTime: 'number',
     };
   }

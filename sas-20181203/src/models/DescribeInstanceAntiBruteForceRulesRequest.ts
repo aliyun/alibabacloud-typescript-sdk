@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstanceAntiBruteForceRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+   * The page number of the returned page. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,16 +13,17 @@ export class DescribeInstanceAntiBruteForceRulesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of assets to display per page in a paging query. Default value: **10000**, which indicates that up to 10,000 entries of asset information are returned per page.
+   * The Settings for the number of Asset entries to return on each page during a paged query. Default value: **10000**, which means 10,000 pieces of Asset information are displayed per page during paging.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 115.238.XX.XX
@@ -31,13 +32,14 @@ export class DescribeInstanceAntiBruteForceRulesRequest extends $dara.Model {
   /**
    * @remarks
    * The list of server UUIDs to query.
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUIDs of servers.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain server UUIDs.
    */
   uuidList?: string[];
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
       uuidList: 'UuidList',
@@ -48,6 +50,7 @@ export class DescribeInstanceAntiBruteForceRulesRequest extends $dara.Model {
     return {
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
       uuidList: { 'type': 'array', 'itemType': 'string' },

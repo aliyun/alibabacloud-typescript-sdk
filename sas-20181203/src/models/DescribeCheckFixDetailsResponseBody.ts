@@ -151,6 +151,7 @@ export class DescribeCheckFixDetailsResponseBodyCheckFixDetailsRules extends $da
   /**
    * @remarks
    * The description of the rule.
+   * [_single.resp.200.props.CheckFixDetails.items.Rules.items.RuleDesc.example](/etc/system-auth)Force users not to reuse the number of recently used passwords between 5 and 24
    * 
    * @example
    * (/etc/system-auth)Force users not to reuse the number of recently used passwords between 5 and 24

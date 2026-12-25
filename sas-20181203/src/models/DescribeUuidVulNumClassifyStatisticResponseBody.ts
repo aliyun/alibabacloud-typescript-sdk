@@ -6,7 +6,10 @@ import { DataValue } from "./DataValue";
 export class DescribeUuidVulNumClassifyStatisticResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The vulnerability statistics returned based on the unique identifier of the asset. The key of the map is the server UUID or image ID specified in the request.
+   * The vulnerability statistics grouped by asset unique identifier. The key of the map is the server UUID or image ID specified in the request.
+   * 
+   * @example
+   * {"1234567890abcdef1234567890abcdef":{"CveNum":1,"EmgNum":0,"SysNum":0,"CmsNum":0,"AppNum":0,"ScaNum":2,"VulAsapSum":1,"VulLaterSum":1,"VulNntfSum":1,"SysAsapNum":1}}
    */
   data?: { [key: string]: DataValue };
   /**

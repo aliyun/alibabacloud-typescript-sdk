@@ -51,6 +51,7 @@ export class DescribeWhiteListEffectiveAssetsRequest extends $dara.Model {
    * 222.185.XX.XX
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
@@ -76,6 +77,7 @@ export class DescribeWhiteListEffectiveAssetsRequest extends $dara.Model {
       needStatistics: 'NeedStatistics',
       pageSize: 'PageSize',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       strategyId: 'StrategyId',
     };
@@ -88,6 +90,7 @@ export class DescribeWhiteListEffectiveAssetsRequest extends $dara.Model {
       needStatistics: 'number',
       pageSize: 'number',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       strategyId: 'number',
     };

@@ -25,10 +25,12 @@ export class GetCanTrySasRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       fromEcs: 'FromEcs',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -36,6 +38,7 @@ export class GetCanTrySasRequest extends $dara.Model {
     return {
       fromEcs: 'boolean',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

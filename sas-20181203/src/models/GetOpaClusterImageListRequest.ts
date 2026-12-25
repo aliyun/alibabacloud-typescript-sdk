@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetOpaClusterImageListRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster to which the container belongs.
-   * 
-   * >  You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+   * The ID of the container cluster to query.
+   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
    * 
    * @example
    * c4af4fdf38a98496a9b63c2be5dae****
@@ -15,7 +14,7 @@ export class GetOpaClusterImageListRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number. Default value: **1**.
+   * The page number of the current page during paging for a paged query. Default value: **1**.
    * 
    * @example
    * 1
@@ -23,7 +22,7 @@ export class GetOpaClusterImageListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The name of the image.
+   * The image name.
    * 
    * @example
    * testImage
@@ -31,18 +30,28 @@ export class GetOpaClusterImageListRequest extends $dara.Model {
   imageName?: string;
   /**
    * @remarks
-   * The number of entries per page. Default value: **20**.
+   * The maximum number of entries to return on each page during paging for a paged query. Default value: **20**.
    * 
    * @example
    * 1
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts of the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
       currentPage: 'CurrentPage',
       imageName: 'ImageName',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -52,6 +61,7 @@ export class GetOpaClusterImageListRequest extends $dara.Model {
       currentPage: 'number',
       imageName: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -51,7 +51,7 @@ export class DescribeImageListWithBaselineNameRequest extends $dara.Model {
    * The query type for the baseline. Valid values:
    * 
    * - **BaselineNameAlias**: baseline name
-   * - **BaselineClassAlias**: baseline classification
+   * - **BaselineClassAlias**: baseline category
    * 
    * @example
    * BaselineNameAlias
@@ -102,7 +102,7 @@ export class DescribeImageListWithBaselineNameRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page during paging.
+   * The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page for paging.
    * 
    * @example
    * 10
@@ -140,9 +140,10 @@ export class DescribeImageListWithBaselineNameRequest extends $dara.Model {
    * libssh2
    */
   repoNamespace?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The collection of scan ranges.
+   * The scan scopes.
    */
   scanRange?: string[];
   static names(): { [key: string]: string } {
@@ -163,6 +164,7 @@ export class DescribeImageListWithBaselineNameRequest extends $dara.Model {
       repoInstanceId: 'RepoInstanceId',
       repoName: 'RepoName',
       repoNamespace: 'RepoNamespace',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanRange: 'ScanRange',
     };
   }
@@ -185,6 +187,7 @@ export class DescribeImageListWithBaselineNameRequest extends $dara.Model {
       repoInstanceId: 'string',
       repoName: 'string',
       repoNamespace: 'string',
+      resourceDirectoryAccountId: 'number',
       scanRange: { 'type': 'array', 'itemType': 'string' },
     };
   }

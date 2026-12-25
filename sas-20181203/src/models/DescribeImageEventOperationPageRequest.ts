@@ -63,6 +63,7 @@ export class DescribeImageEventOperationPageRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source of the alert handling rule. Valid values:
@@ -82,6 +83,7 @@ export class DescribeImageEventOperationPageRequest extends $dara.Model {
       id: 'Id',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
     };
   }
@@ -95,6 +97,7 @@ export class DescribeImageEventOperationPageRequest extends $dara.Model {
       id: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
     };
   }

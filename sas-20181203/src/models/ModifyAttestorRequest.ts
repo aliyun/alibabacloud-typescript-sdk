@@ -13,7 +13,7 @@ export class ModifyAttestorRequest extends $dara.Model {
   keyId?: string;
   /**
    * @remarks
-   * The region ID of the Key Management Service (KMS) key.
+   * The region ID of the KMS key.
    * 
    * @example
    * cn-hangzhou
@@ -21,7 +21,7 @@ export class ModifyAttestorRequest extends $dara.Model {
   keyRegionId?: string;
   /**
    * @remarks
-   * The version ID of the KMS key.
+   * The ID of the KMS key version.
    * 
    * @example
    * key-****
@@ -29,7 +29,8 @@ export class ModifyAttestorRequest extends $dara.Model {
   keyVersionId?: string;
   /**
    * @remarks
-   * The name of the witness.
+   * The name of the attester.
+   * > Note: This parameter is required. If it is not provided, the API returns an InvalidParam error (HTTP 400) with the error message "The parameter Name should not be empty".
    * 
    * @example
    * attestor-auto-ad5316
@@ -37,16 +38,17 @@ export class ModifyAttestorRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The description.
+   * The remark.
    * 
    * @example
    * remark
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 1.2.XX.XX
@@ -59,6 +61,7 @@ export class ModifyAttestorRequest extends $dara.Model {
       keyVersionId: 'KeyVersionId',
       name: 'Name',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
     };
@@ -71,6 +74,7 @@ export class ModifyAttestorRequest extends $dara.Model {
       keyVersionId: 'string',
       name: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
     };

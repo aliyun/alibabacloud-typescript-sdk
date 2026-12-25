@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMultiUserInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of rows per page for paging. The maximum value is 100. Valid values: 10 to 100. Default value: 10.
+   * The number of entries to return per page. Maximum value: 100. Valid values: 10 to 100. Default value: 10.
    * 
    * @example
    * 50
@@ -13,16 +13,18 @@ export class ListMultiUserInstancesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Used for paging. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.
+   * The token for paged queries. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.
    * 
    * @example
    * CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAB4SwmEAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM0NzY3YTZjNjI3NjZmNmU3MjcxNjk3NDY5MzY3MjY4****
    */
   nextToken?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       maxResults: 'MaxResults',
       nextToken: 'NextToken',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -30,6 +32,7 @@ export class ListMultiUserInstancesRequest extends $dara.Model {
     return {
       maxResults: 'number',
       nextToken: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

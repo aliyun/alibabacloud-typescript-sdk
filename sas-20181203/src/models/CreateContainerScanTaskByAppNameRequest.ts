@@ -13,7 +13,7 @@ export class CreateContainerScanTaskByAppNameRequest extends $dara.Model {
   appNames?: string;
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
    * cfb7a55a81f7246b5ac18845ea79a****
@@ -29,6 +29,14 @@ export class CreateContainerScanTaskByAppNameRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

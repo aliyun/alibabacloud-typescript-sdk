@@ -119,6 +119,7 @@ export class IgnoreCheckItemsRequest extends $dara.Model {
    * already config in another way
    */
   reason?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The data source. Valid values:
@@ -156,6 +157,7 @@ export class IgnoreCheckItemsRequest extends $dara.Model {
       containerItems: 'ContainerItems',
       lang: 'Lang',
       reason: 'Reason',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       type: 'Type',
       uuidList: 'UuidList',
@@ -169,6 +171,7 @@ export class IgnoreCheckItemsRequest extends $dara.Model {
       containerItems: { 'type': 'array', 'itemType': IgnoreCheckItemsRequestContainerItems },
       lang: 'string',
       reason: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       type: 'number',
       uuidList: { 'type': 'array', 'itemType': 'string' },

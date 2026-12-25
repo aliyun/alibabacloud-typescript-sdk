@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUniBackupPoliciesResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of anti-ransomware policies for databases on the current page.
+   * The number of database anti-ransomware policies returned on the current page.
    * 
    * @example
    * 20
@@ -13,7 +13,7 @@ export class DescribeUniBackupPoliciesResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page displayed during paging in a paged query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeUniBackupPoliciesResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of anti-ransomware policies for databases per page in a paging query.
+   * The number of database anti-ransomware policy items displayed on each page during paging in a paged query.
    * 
    * @example
    * 20
@@ -29,7 +29,7 @@ export class DescribeUniBackupPoliciesResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of anti-ransomware policies for databases.
+   * The total number of database anti-ransomware policies returned.
    * 
    * @example
    * 100
@@ -74,10 +74,10 @@ export class DescribeUniBackupPoliciesResponseBodyUniBackupPolicies extends $dar
   /**
    * @remarks
    * The status of the database client agent. Valid values:
-   * - **UNKNOWN**: Unknown.
-   * - **INSTALLED**: Installed.
-   * - **INSTALL_FAILED**: Installation failed.
-   * - **UNINSTALL_FAILED**: Uninstallation failed.
+   * - **UNKNOWN**: unknown
+   * - **INSTALLED**: installed
+   * - **INSTALL_FAILED**: installation failed
+   * - **UNINSTALL_FAILED**: uninstallation failed
    * 
    * @example
    * INSTALLED
@@ -105,7 +105,7 @@ export class DescribeUniBackupPoliciesResponseBodyUniBackupPolicies extends $dar
   databaseType?: string;
   /**
    * @remarks
-   * The error code returned when the backup plan execution fails.
+   * The error code returned when the execution of the backup plan fails.
    * 
    * @example
    * EXPIRED
@@ -137,10 +137,10 @@ export class DescribeUniBackupPoliciesResponseBodyUniBackupPolicies extends $dar
   instanceName?: string;
   /**
    * @remarks
-   * The instance status of the ECS instance. Valid values:
+   * The ECS instance status. Valid values:
    * 
-   * - **Stopped**: Stopped.
-   * - **Running**: Running.
+   * - **Stopped**: stopped
+   * - **Running**: running
    * 
    * @example
    * Running
@@ -148,7 +148,7 @@ export class DescribeUniBackupPoliciesResponseBodyUniBackupPolicies extends $dar
   instanceStatus?: string;
   /**
    * @remarks
-   * The unique identifier of the database backup client on the server.
+   * The UUID of the database backup client on the server.
    * 
    * @example
    * cf1bcad4063f11ed800000163e0e****
@@ -156,7 +156,7 @@ export class DescribeUniBackupPoliciesResponseBodyUniBackupPolicies extends $dar
   instanceUuid?: string;
   /**
    * @remarks
-   * The result of the latest backup plan execution.
+   * The execution result of the latest backup plan.
    * 
    * @example
    * completed
@@ -164,7 +164,7 @@ export class DescribeUniBackupPoliciesResponseBodyUniBackupPolicies extends $dar
   latestBackResult?: string;
   /**
    * @remarks
-   * The time when the latest backup plan was executed. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The execution time of the latest backup plan. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-01-01 00:00:11
@@ -174,12 +174,12 @@ export class DescribeUniBackupPoliciesResponseBodyUniBackupPolicies extends $dar
    * @remarks
    * The status of the backup plan. Valid values:
    * 
-   * - **init**: Initializing.
-   * - **running**: Running.
-   * - **completed**: Completed.
-   * - **restoring**: Restoring.
-   * - **creating**: Being created.
-   * - **created**: Created.
+   * - **init**: initializing
+   * - **running**: running
+   * - **completed**: completed
+   * - **restoring**: restoring
+   * - **creating**: creating
+   * - **created**: created
    * 
    * @example
    * creating
@@ -187,7 +187,7 @@ export class DescribeUniBackupPoliciesResponseBodyUniBackupPolicies extends $dar
   planStatus?: string;
   /**
    * @remarks
-   * The ID of the anti-ransomware backup policy for databases.
+   * The ID of the database anti-ransomware backup policy.
    * 
    * @example
    * 123
@@ -195,7 +195,7 @@ export class DescribeUniBackupPoliciesResponseBodyUniBackupPolicies extends $dar
   policyId?: number;
   /**
    * @remarks
-   * The name of the anti-ransomware backup policy for databases.
+   * The name of the database anti-ransomware backup policy.
    * 
    * @example
    * auto_oracle_37f
@@ -203,14 +203,14 @@ export class DescribeUniBackupPoliciesResponseBodyUniBackupPolicies extends $dar
   policyName?: string;
   /**
    * @remarks
-   * The status of the anti-ransomware backup policy for databases. Valid values:
+   * The status of the database anti-ransomware backup policy. Valid values:
    * 
-   * - **initiating**: Initializing.
-   * - **opening**: Being enabled.
-   * - **closing**: Being disabled.
-   * - **deleting**: Being deleted.
-   * - **enabled**: Enabled.
-   * - **disabled**: Disabled.
+   * - **initiating**: initializing
+   * - **opening**: enabling
+   * - **closing**: disabling
+   * - **deleting**: deleting
+   * - **enabled**: enabled
+   * - **disabled**: disabled
    * 
    * @example
    * opening
@@ -285,7 +285,7 @@ export class DescribeUniBackupPoliciesResponseBody extends $dara.Model {
   pageInfo?: DescribeUniBackupPoliciesResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The request ID. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * ACF97412-FD09-4D1F-994F-34DF12BR****
@@ -293,7 +293,7 @@ export class DescribeUniBackupPoliciesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The anti-ransomware backup policies for databases.
+   * The database anti-ransomware backup policies.
    */
   uniBackupPolicies?: DescribeUniBackupPoliciesResponseBodyUniBackupPolicies[];
   static names(): { [key: string]: string } {

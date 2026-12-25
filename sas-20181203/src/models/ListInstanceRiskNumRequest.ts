@@ -48,15 +48,22 @@ export class ListInstanceRiskNumRequest extends $dara.Model {
    * The instance list.
    */
   instanceList?: ListInstanceRiskNumRequestInstanceList[];
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       instanceList: 'InstanceList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       instanceList: { 'type': 'array', 'itemType': ListInstanceRiskNumRequestInstanceList },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

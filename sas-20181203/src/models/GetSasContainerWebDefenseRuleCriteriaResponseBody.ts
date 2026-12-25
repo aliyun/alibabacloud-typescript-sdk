@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSasContainerWebDefenseRuleCriteriaResponseBodyCriteriaList extends $dara.Model {
   /**
    * @remarks
-   * The name of the query criterion.
+   * The name of the query condition.
    * 
    * @example
    * name
@@ -13,9 +13,9 @@ export class GetSasContainerWebDefenseRuleCriteriaResponseBodyCriteriaList exten
   name?: string;
   /**
    * @remarks
-   * The type of the query criterion. Valid values:
-   * - **input**: Input type. You must manually enter the query content when using this query criterion.
-   * - **select**: Selection type. You must select a value from the options list (the **Values** field) when using this query criterion.
+   * The type of the query condition. Valid values:
+   * - **input**: Input type. Indicates that you must manually enter the query content when using this query condition.
+   * - **select**: Selection type. Indicates that you must select an option from the list of options (the **Values** parameter) when using this query condition.
    * 
    * @example
    * select
@@ -23,8 +23,8 @@ export class GetSasContainerWebDefenseRuleCriteriaResponseBodyCriteriaList exten
   type?: string;
   /**
    * @remarks
-   * The available options when **Type** (the type of the query criterion) is set to **select** (selection type).
-   * > When **Type** (the type of the query criterion) is set to **input** (input type), this parameter returns an empty value.
+   * The values of the options when **Type** is set to **select**.
+   * > If **Type** is set to **input**, this parameter is empty.
    * 
    * @example
    * athor_bid
@@ -63,7 +63,7 @@ export class GetSasContainerWebDefenseRuleCriteriaResponseBody extends $dara.Mod
   criteriaList?: GetSasContainerWebDefenseRuleCriteriaResponseBodyCriteriaList[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * F8B6F758-BCD4-597A-8A2C-DA5A552C****

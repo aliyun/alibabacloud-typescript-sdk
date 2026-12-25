@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSimilarSecurityEventsResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries on the current page during a paged query.
    * 
    * @example
    * 5
@@ -13,7 +13,7 @@ export class DescribeSimilarSecurityEventsResponseBodyPageInfo extends $dara.Mod
   count?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number during a paged query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeSimilarSecurityEventsResponseBodyPageInfo extends $dara.Mod
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page. Default value: **20**.
+   * The number of alert events to return on each page during a paged query. Default value: **20**.
    * 
    * @example
    * 20
@@ -29,7 +29,7 @@ export class DescribeSimilarSecurityEventsResponseBodyPageInfo extends $dara.Mod
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of alert events returned.
    * 
    * @example
    * 5
@@ -73,30 +73,56 @@ export class DescribeSimilarSecurityEventsResponseBodySecurityEventsResponse ext
   eventName?: string;
   /**
    * @remarks
-   * The type of the alert event. Valid values:
+   * The alert type. Valid values:
+   * <props="china">
+   * - Suspicious process
+   * - Web shell
+   * - Unusual logon
+   * - Suspicious event
+   * - Sensitive file tampering
+   * - Malicious process (cloud scan)
+   * - Suspicious network connection
+   * - Other
+   * - Suspicious account
+   * - Application intrusion event
+   * - Cloud service threat detection
+   * - Precision defense
+   * - Application whitelist
+   * - Persistence
+   * - Web application threat detection
+   * - Malicious script
+   * - Threat intelligence
+   * - Malicious network activity
+   * - Container cluster anomaly
+   * - Web shell (local scan)
+   * - Vulnerability exploits
+   * - Malicious process (local scan)
+   * - Trusted exception
    * 
-   * *   Suspicious Process
-   * *   Webshell
-   * *   Unusual Logon
-   * *   Malicious Software
-   * *   Sensitive File Tampering
-   * *   Unusual Network Connection
-   * *   Other
-   * *   Suspicious Account
-   * *   Cloud threat detection
-   * *   Precision defense
-   * *   Application Whitelist
-   * *   Persistence
-   * *   Web Application Threat Detection
-   * *   Malicious scripts
-   * *   Malicious Network Activity
-   * *   K8s Abnormal Behavior
-   * *   Website backdoor (local engine)
-   * *   Exploit
-   * *   Image Scan
-   * *   Trusted exception
+   * <props="intl">
+   * - Suspicious Process
+   * - Webshell
+   * - Unusual Logon
+   * - Malicious Software
+   * - Sensitive File Tampering
+   * - Suspicious Network Connection
+   * - Other
+   * - Suspicious Account
+   * - Cloud threat detection
+   * - Precision defense
+   * - Application Whitelist
+   * - Persistence
+   * - Web Application Threat Detection
+   * - Malicious scripts
+   * - Malicious Network Activity
+   * - K8s Abnormal Behavior
+   * - Website backdoor (local engine)
+   * - Vulnerability exploits
+   * - Image Scan
+   * - Trusted exception
    * 
-   * For more information about alert types, see [Overview](https://help.aliyun.com/document_detail/68388.html).
+   * 
+   * For more information about alert types, see [Security alert check items](https://help.aliyun.com/document_detail/68388.html).
    * 
    * @example
    * Malicious Software
@@ -104,7 +130,7 @@ export class DescribeSimilarSecurityEventsResponseBodySecurityEventsResponse ext
   eventType?: string;
   /**
    * @remarks
-   * The timestamp generated when the alert event was last detected. Unit: milliseconds.
+   * The timestamp when the alert was last triggered. Unit: milliseconds.
    * 
    * @example
    * 1648544361480
@@ -112,7 +138,7 @@ export class DescribeSimilarSecurityEventsResponseBodySecurityEventsResponse ext
   lastTime?: number;
   /**
    * @remarks
-   * The timestamp generated when the alert event was first detected. Unit: milliseconds.
+   * The timestamp when the alert event was first triggered. Unit: milliseconds.
    * 
    * @example
    * 1648457961000
@@ -128,7 +154,7 @@ export class DescribeSimilarSecurityEventsResponseBodySecurityEventsResponse ext
   securityEventId?: number;
   /**
    * @remarks
-   * The UUID of the server that was affected by the alert event.
+   * The UUID of the server affected by the alert event.
    * 
    * @example
    * qweeqq-13232-daweq-w****
@@ -173,7 +199,7 @@ export class DescribeSimilarSecurityEventsResponseBody extends $dara.Model {
   pageInfo?: DescribeSimilarSecurityEventsResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 9F4217C8-763F-51EF-84D4-5535E072B2D8
@@ -181,7 +207,7 @@ export class DescribeSimilarSecurityEventsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information about the alert events that are triggered by the same rule or of the same alert type.
+   * The list of similar alert events.
    */
   securityEventsResponse?: DescribeSimilarSecurityEventsResponseBodySecurityEventsResponse[];
   static names(): { [key: string]: string } {

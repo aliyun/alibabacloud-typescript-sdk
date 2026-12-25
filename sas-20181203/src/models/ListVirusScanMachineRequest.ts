@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVirusScanMachineRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The current page number for a paging query.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListVirusScanMachineRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries to return on each page in a paging query.
+   * The number of entries per page for a paging query.
    * 
    * This parameter is required.
    * 
@@ -25,12 +25,17 @@ export class ListVirusScanMachineRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The asset information to query. You can set this parameter to an asset name or IP address.
+   * The asset information to query, such as the asset name or IP address.
    * 
    * @example
    * 192.168.1****
    */
   remark?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The UUID of the asset instance.
@@ -44,6 +49,7 @@ export class ListVirusScanMachineRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuid: 'Uuid',
     };
   }
@@ -53,6 +59,7 @@ export class ListVirusScanMachineRequest extends $dara.Model {
       currentPage: 'number',
       pageSize: 'number',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       uuid: 'string',
     };
   }

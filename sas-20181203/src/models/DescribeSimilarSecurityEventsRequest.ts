@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSimilarSecurityEventsRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * Specifies the page number of the returned page to query. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,10 +13,10 @@ export class DescribeSimilarSecurityEventsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -24,16 +24,17 @@ export class DescribeSimilarSecurityEventsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: **20**.
+   * The number of alert events to return on each page during a paged query. Default value: **20**.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 1.2.XX.XX
@@ -41,7 +42,7 @@ export class DescribeSimilarSecurityEventsRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The task ID. You can call the [CreateSimilarSecurityEventsQueryTask](~~CreateSimilarSecurityEventsQueryTask~~) operation to obtain the task ID.
+   * The ID of the query task. You can call the [CreateSimilarSecurityEventsQueryTask](~~CreateSimilarSecurityEventsQueryTask~~) operation to obtain the task ID.
    * 
    * This parameter is required.
    * 
@@ -54,6 +55,7 @@ export class DescribeSimilarSecurityEventsRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
       taskId: 'TaskId',
@@ -65,6 +67,7 @@ export class DescribeSimilarSecurityEventsRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
       taskId: 'number',

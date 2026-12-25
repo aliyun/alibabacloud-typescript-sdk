@@ -21,7 +21,7 @@ export class ListHoneypotProbeUuidResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The list of resources associated with the probe.
+   * The list of resources corresponding to the probes.
    */
   data?: string[];
   /**
@@ -34,7 +34,7 @@ export class ListHoneypotProbeUuidResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned in the response.
+   * The message returned for the request.
    * 
    * @example
    * successful
@@ -51,8 +51,8 @@ export class ListHoneypotProbeUuidResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * - **true**: successful
+   * - **false**: failed
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListBackupRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the backup. The value is a UNIX timestamp in milliseconds.
+   * The end time of the backup. The time is a timestamp in milliseconds.
    * 
    * @example
    * 1699600611000
@@ -13,7 +13,7 @@ export class ListBackupRecordRequest extends $dara.Model {
   backupEndTime?: number;
   /**
    * @remarks
-   * The start time of the backup. The value is a UNIX timestamp in milliseconds.
+   * The start time of the backup. The time is a timestamp in milliseconds.
    * 
    * @example
    * 1699514211000
@@ -21,7 +21,7 @@ export class ListBackupRecordRequest extends $dara.Model {
   backupStartTime?: number;
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**.
+   * The page number of the returned page. Default value: **1**.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class ListBackupRecordRequest extends $dara.Model {
   machineRemark?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is empty, 20 entries are returned by default.
+   * The maximum number of entries to return on each page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
    * > Do not leave the PageSize parameter empty.
    * 
    * @example
@@ -46,10 +46,19 @@ export class ListBackupRecordRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The list of backup task statuses. Valid values:
-   * - **BACKUP_COMPLETE**: The backup is successful.
-   * - **BACKUP_FAILED**: The backup fails.
-   * - **PARTIAL_COMPLETE**: The backup is partially successful.
+   * - **BACKUP_COMPLETE**: Backup succeeded.
+   * - **BACKUP_FAILED**: Backup failed.
+   * - **PARTIAL_COMPLETE**: Backup partially succeeded.
    */
   statusList?: string[];
   static names(): { [key: string]: string } {
@@ -59,6 +68,7 @@ export class ListBackupRecordRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       machineRemark: 'MachineRemark',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       statusList: 'StatusList',
     };
   }
@@ -70,6 +80,7 @@ export class ListBackupRecordRequest extends $dara.Model {
       currentPage: 'number',
       machineRemark: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       statusList: { 'type': 'array', 'itemType': 'string' },
     };
   }

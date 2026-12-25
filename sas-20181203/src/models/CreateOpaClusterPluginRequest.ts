@@ -5,13 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOpaClusterPluginRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the container clusters.
+   * The list of container cluster IDs.
    * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this value.
    * 
    * This parameter is required.
    */
   clusterIds?: string[];
   /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

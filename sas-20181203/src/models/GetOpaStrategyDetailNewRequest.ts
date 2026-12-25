@@ -3,6 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetOpaStrategyDetailNewRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The policy ID.
@@ -15,12 +16,14 @@ export class GetOpaStrategyDetailNewRequest extends $dara.Model {
   strategyId?: number;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       strategyId: 'StrategyId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       strategyId: 'number',
     };
   }

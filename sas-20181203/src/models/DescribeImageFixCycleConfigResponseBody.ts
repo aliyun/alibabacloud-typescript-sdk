@@ -14,6 +14,7 @@ export class DescribeImageFixCycleConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The switch for scheduled image repair. Valid values:
+   * 
    * - **on**: Enabled.
    * - **off**: Disabled.
    * 
@@ -25,8 +26,8 @@ export class DescribeImageFixCycleConfigResponseBodyData extends $dara.Model {
    * @remarks
    * The scope of scheduled image repair. This parameter is in JSON format and contains the following fields:
    * 
-   * - **type**: The target type, which is fixed to repo.
-   * - **target**: The target content, in the format of namespace/image repository.
+   * - **type**: The target type, fixed to repo.
+   * - **target**: The target content. Format: namespace/image repository.
    * 
    * @example
    * {\"type\":\"repo\",\"target\":[\"qa-dac/yyuan9\",\"cdp-uat/zentao\",\"cafdms-qa/xxl-job-admin\",\"cafdms-qa/utils/jdk\",\"cafmfbi/ui\",\"cdp-uat/tradingdesk-webapp\"]}
@@ -70,7 +71,7 @@ export class DescribeImageFixCycleConfigResponseBodyData extends $dara.Model {
 export class DescribeImageFixCycleConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: DescribeImageFixCycleConfigResponseBodyData;
   /**

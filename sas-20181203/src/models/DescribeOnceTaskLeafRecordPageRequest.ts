@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The number of the current page when paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query. Default value: 20.
+   * Specifies the maximum number of entries to return on each page when paging in a paged query. Default value: 20.
    * 
    * This parameter is required.
    * 
@@ -41,9 +41,10 @@ export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
    * true
    */
   relateInfo?: boolean;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The request source.
+   * The source of the request.
    * 
    * @example
    * console_batch
@@ -59,12 +60,12 @@ export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The status list.
+   * The list of statuses.
    */
   statusList?: string[];
   /**
    * @remarks
-   * The ID of the task to retrieve.
+   * The ID of the task to query.
    * 
    * @example
    * 1471d8ebb96795b41ede090b9758****
@@ -73,8 +74,8 @@ export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
   /**
    * @remarks
    * The task type. Valid values:
-   * - **IMAGE_SCAN**: image scanning.
-   * - **IMAGE_REGISTRY_PULL**: image asset synchronization.
+   * - **IMAGE_SCAN**: Image scanning.
+   * - **IMAGE_REGISTRY_PULL**: Image asset synchronization.
    * 
    * This parameter is required.
    * 
@@ -88,6 +89,7 @@ export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
       endTime: 'EndTime',
       pageSize: 'PageSize',
       relateInfo: 'RelateInfo',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       startTime: 'StartTime',
       statusList: 'StatusList',
@@ -102,6 +104,7 @@ export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
       endTime: 'number',
       pageSize: 'number',
       relateInfo: 'boolean',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       startTime: 'number',
       statusList: { 'type': 'array', 'itemType': 'string' },

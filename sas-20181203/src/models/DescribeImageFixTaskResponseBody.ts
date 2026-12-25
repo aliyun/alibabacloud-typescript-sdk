@@ -13,7 +13,7 @@ export class DescribeImageFixTaskResponseBodyBuildTasks extends $dara.Model {
   buildTaskId?: string;
   /**
    * @remarks
-   * The timestamp when the repair task started. Unit: milliseconds.
+   * The start timestamp of the repair task, in milliseconds.
    * 
    * @example
    * 2021-10-14 20:34:07
@@ -21,7 +21,7 @@ export class DescribeImageFixTaskResponseBodyBuildTasks extends $dara.Model {
   finishTime?: string;
   /**
    * @remarks
-   * The timestamp when the repair task ended. Unit: milliseconds.
+   * The end timestamp of the repair task, in milliseconds.
    * 
    * @example
    * 2021-10-14 20:32:05
@@ -87,9 +87,9 @@ export class DescribeImageFixTaskResponseBodyBuildTasks extends $dara.Model {
    * @remarks
    * The status of the image repair task. Valid values:
    * 
-   * - **1**: Repairing
-   * - **2**: Repaired
-   * - **3**: Repair failed
+   * - **1**: Repairing.
+   * - **2**: Succeeded.
+   * - **3**: Failed.
    * 
    * @example
    * 2
@@ -105,7 +105,7 @@ export class DescribeImageFixTaskResponseBodyBuildTasks extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The name of the vulnerability that was repaired.
+   * The name of the repaired vulnerability.
    * 
    * @example
    * CVE-2007-5686:rpath_linux Information Disclosure
@@ -167,7 +167,7 @@ export class DescribeImageFixTaskResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the results returned. Default value: **1**, which indicates that the results start from page 1.
+   * The page number of the returned results. Default value: **1**.
    * 
    * @example
    * 1
@@ -175,7 +175,7 @@ export class DescribeImageFixTaskResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page in a paginated query. Default value: **20**, which indicates that up to 20 entries are returned per page.
+   * The number of repair nodes returned on each page in a paged query. Default value: **20**, which indicates that 20 repair nodes are displayed on each page during paging.
    * 
    * @example
    * 20
@@ -229,7 +229,7 @@ export class DescribeImageFixTaskResponseBody extends $dara.Model {
   pageInfo?: DescribeImageFixTaskResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier that Alibaba Cloud generates for the request. You can use the ID to troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 8AC52BBA-85D3-5F64-9B48-D08437CAF916

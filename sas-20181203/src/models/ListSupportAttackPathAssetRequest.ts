@@ -32,6 +32,7 @@ export class ListSupportAttackPathAssetRequest extends $dara.Model {
    * role_escalation
    */
   pathType?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The support type. Valid values:
@@ -50,6 +51,7 @@ export class ListSupportAttackPathAssetRequest extends $dara.Model {
       nodeType: 'NodeType',
       pathName: 'PathName',
       pathType: 'PathType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       supportType: 'SupportType',
     };
   }
@@ -59,6 +61,7 @@ export class ListSupportAttackPathAssetRequest extends $dara.Model {
       nodeType: 'string',
       pathName: 'string',
       pathType: 'string',
+      resourceDirectoryAccountId: 'number',
       supportType: 'string',
     };
   }

@@ -113,6 +113,7 @@ export class ListObjectScanEventRequest extends $dara.Model {
    * 1
    */
   parentEventId?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The risk level. Valid values:
@@ -181,6 +182,7 @@ export class ListObjectScanEventRequest extends $dara.Model {
       ossKey: 'OssKey',
       pageSize: 'PageSize',
       parentEventId: 'ParentEventId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevel: 'RiskLevel',
       source: 'Source',
       status: 'Status',
@@ -203,6 +205,7 @@ export class ListObjectScanEventRequest extends $dara.Model {
       ossKey: 'string',
       pageSize: 'number',
       parentEventId: 'number',
+      resourceDirectoryAccountId: 'number',
       riskLevel: 'string',
       source: 'string',
       status: 'number',

@@ -3,6 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeImageInfoListRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The UUIDs of the servers. Separate multiple UUIDs with commas (,).
@@ -17,12 +18,14 @@ export class DescribeImageInfoListRequest extends $dara.Model {
   uuids?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuids: 'Uuids',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       uuids: 'string',
     };
   }

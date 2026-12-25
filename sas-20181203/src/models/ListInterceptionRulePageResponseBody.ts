@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInterceptionRulePageResponseBodyInterceptionRuleListDstTarget extends $dara.Model {
   /**
    * @remarks
-   * The application name.
+   * The name of the application.
    * 
    * @example
    * console
@@ -31,10 +31,10 @@ export class ListInterceptionRulePageResponseBodyInterceptionRuleListDstTarget e
   ports?: string[];
   /**
    * @remarks
-   * The rule type. Valid values:
-   * - **suggest**: intelligent recommendation
-   * - **customize**: user-defined
-   * - **system**: system
+   * The type of the rule. Valid values:
+   * - **suggest**: Intelligent recommendation.
+   * - **customize**: Custom.
+   * - **system**: System.
    * 
    * @example
    * customize
@@ -118,7 +118,7 @@ export class ListInterceptionRulePageResponseBodyInterceptionRuleListDstTarget e
 export class ListInterceptionRulePageResponseBodyInterceptionRuleListSrcTarget extends $dara.Model {
   /**
    * @remarks
-   * The application name.
+   * The name of the application.
    * 
    * @example
    * ack-jenkins-lawr****
@@ -126,7 +126,7 @@ export class ListInterceptionRulePageResponseBodyInterceptionRuleListSrcTarget e
   appName?: string;
   /**
    * @remarks
-   * The list of associated images.
+   * The list of corresponding images.
    */
   imageList?: string[];
   /**
@@ -139,10 +139,10 @@ export class ListInterceptionRulePageResponseBodyInterceptionRuleListSrcTarget e
   namespace?: string;
   /**
    * @remarks
-   * The rule type. Valid values:
-   * - **suggest**: intelligent recommendation
-   * - **customize**: user-defined
-   * - **system**: system
+   * The type of the rule. Valid values:
+   * - **suggest**: Intelligent recommendation.
+   * - **customize**: Custom.
+   * - **system**: System.
    * 
    * @example
    * customize
@@ -171,7 +171,7 @@ export class ListInterceptionRulePageResponseBodyInterceptionRuleListSrcTarget e
   targetName?: string;
   /**
    * @remarks
-   * The type of the affected asset.
+   * The affected Asset Type.
    * 
    * @example
    * containerId
@@ -227,10 +227,10 @@ export class ListInterceptionRulePageResponseBodyInterceptionRuleList extends $d
   /**
    * @remarks
    * The interception mode. Valid values:
-   * - **0**: monitor mode
-   * - **1**: Block Mode
-   * - **2**: alert mode
-   * - **3**: allow mode
+   * - **0**: Monitor mode.
+   * - **1**: Block mode.
+   * - **2**: Alert mode.
+   * - **3**: Allow mode.
    * 
    * @example
    * 1
@@ -246,7 +246,7 @@ export class ListInterceptionRulePageResponseBodyInterceptionRuleList extends $d
   orderIndex?: number;
   /**
    * @remarks
-   * The rule ID.
+   * The ID of the rule.
    * 
    * @example
    * 30****
@@ -254,7 +254,7 @@ export class ListInterceptionRulePageResponseBodyInterceptionRuleList extends $d
   ruleId?: number;
   /**
    * @remarks
-   * The rule name.
+   * The name of the rule.
    * 
    * @example
    * test
@@ -262,7 +262,7 @@ export class ListInterceptionRulePageResponseBodyInterceptionRuleList extends $d
   ruleName?: string;
   /**
    * @remarks
-   * The switch status of the scheduling rule. Valid values:
+   * The enabled status of the rule. Valid values:
    * 
    * - **1**: Enabled.
    * - **0**: Disabled.
@@ -273,7 +273,7 @@ export class ListInterceptionRulePageResponseBodyInterceptionRuleList extends $d
   ruleSwitch?: number;
   /**
    * @remarks
-   * The rule type.
+   * The type of the rule.
    * 
    * @example
    * customize
@@ -328,7 +328,7 @@ export class ListInterceptionRulePageResponseBodyInterceptionRuleList extends $d
 export class ListInterceptionRulePageResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries on the current page when using paging.
+   * The number of entries returned on the current page for paging in a paged query.
    * 
    * @example
    * 20
@@ -336,7 +336,7 @@ export class ListInterceptionRulePageResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page when using paging.
+   * The number of the current page for paging in a paged query.
    * 
    * @example
    * 19
@@ -344,7 +344,7 @@ export class ListInterceptionRulePageResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page when using paging.
+   * The maximum number of entries returned per page for paging in a paged query.
    * 
    * @example
    * 20
@@ -352,7 +352,7 @@ export class ListInterceptionRulePageResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records in the query result.
+   * The total number of entries returned.
    * 
    * @example
    * 2
@@ -388,7 +388,7 @@ export class ListInterceptionRulePageResponseBodyPageInfo extends $dara.Model {
 export class ListInterceptionRulePageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of queried rules.
+   * The information about the queried rules.
    */
   interceptionRuleList?: ListInterceptionRulePageResponseBodyInterceptionRuleList[];
   /**
@@ -398,7 +398,7 @@ export class ListInterceptionRulePageResponseBody extends $dara.Model {
   pageInfo?: ListInterceptionRulePageResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for this request. You can use it to troubleshoot issues.
+   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.
    * 
    * @example
    * ACF97412-FD09-4D1F-994F-34DF12BR****

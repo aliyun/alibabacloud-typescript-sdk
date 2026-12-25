@@ -19,10 +19,12 @@ export class DescribeQuaraFileDownloadInfoRequest extends $dara.Model {
    * 123
    */
   quaraFileId?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       from: 'From',
       quaraFileId: 'QuaraFileId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -30,6 +32,7 @@ export class DescribeQuaraFileDownloadInfoRequest extends $dara.Model {
     return {
       from: 'string',
       quaraFileId: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -11,6 +11,10 @@ export class CreateBatchUploadUrlRequest extends $dara.Model {
    */
   md5List?: string[];
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -19,7 +23,7 @@ export class CreateBatchUploadUrlRequest extends $dara.Model {
    * @remarks
    * The file type. Valid values:
    * 
-   * - **0**: Unknown file type.
+   * - **0**: unknown file type
    * 
    * This parameter is required.
    * 

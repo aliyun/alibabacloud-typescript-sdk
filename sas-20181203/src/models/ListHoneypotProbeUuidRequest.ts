@@ -6,7 +6,7 @@ export class ListHoneypotProbeUuidRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the management node.
-   * > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to retrieve this value.
+   * > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
    * 
    * @example
    * a882e590-b87b-45a6-87b9-d0a3e5a0****
@@ -16,8 +16,8 @@ export class ListHoneypotProbeUuidRequest extends $dara.Model {
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -27,19 +27,27 @@ export class ListHoneypotProbeUuidRequest extends $dara.Model {
    * @remarks
    * The probe type. Valid values:
    * 
-   * - **host_probe**: host probe.
+   * - **host_probe**: host probe
    * 
-   * - **vpc_black_hole_probe**: VPC blackhole probe.
+   * - **vpc_black_hole_probe**: VPC blackhole probe
+   * 
+   * This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400).
    * 
    * @example
    * host_probe
    */
   probeType?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       controlNodeId: 'ControlNodeId',
       lang: 'Lang',
       probeType: 'ProbeType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -48,6 +56,7 @@ export class ListHoneypotProbeUuidRequest extends $dara.Model {
       controlNodeId: 'string',
       lang: 'string',
       probeType: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

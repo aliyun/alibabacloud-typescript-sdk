@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckTrialFixCountRequest extends $dara.Model {
   /**
    * @remarks
-   * The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:
+   * The information about the vulnerability to be handled. This parameter is in JSON format and includes the following fields:
    * 
    * - **name**: The name of the vulnerability.
    * - **uuid**: The UUID of the server where the vulnerability exists.
@@ -21,6 +21,10 @@ export class CheckTrialFixCountRequest extends $dara.Model {
    */
   info?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -46,7 +50,7 @@ export class CheckTrialFixCountRequest extends $dara.Model {
   uuids?: string[];
   /**
    * @remarks
-   * The list of vulnerability names.
+   * The collection of vulnerability names.
    */
   vulNames?: string[];
   static names(): { [key: string]: string } {

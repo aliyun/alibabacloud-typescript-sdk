@@ -30,6 +30,7 @@ export class DescribePropertyCronItemRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The path to the scheduled task.
@@ -43,6 +44,7 @@ export class DescribePropertyCronItemRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       forceFlush: 'ForceFlush',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
     };
   }
@@ -52,6 +54,7 @@ export class DescribePropertyCronItemRequest extends $dara.Model {
       currentPage: 'number',
       forceFlush: 'boolean',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
     };
   }

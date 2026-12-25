@@ -19,6 +19,7 @@ export class DescribeSuspEventUserSettingRequest extends $dara.Model {
    * 123
    */
   id?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The IP address of the request. You do not need to specify this parameter.
@@ -31,6 +32,7 @@ export class DescribeSuspEventUserSettingRequest extends $dara.Model {
     return {
       from: 'From',
       id: 'Id',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -39,6 +41,7 @@ export class DescribeSuspEventUserSettingRequest extends $dara.Model {
     return {
       from: 'string',
       id: 'number',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

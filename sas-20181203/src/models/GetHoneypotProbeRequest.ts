@@ -25,10 +25,12 @@ export class GetHoneypotProbeRequest extends $dara.Model {
    * d6c1ebc9-a90d-4c9e-9490-328814d1ca00
    */
   probeId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
       probeId: 'ProbeId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -36,6 +38,7 @@ export class GetHoneypotProbeRequest extends $dara.Model {
     return {
       lang: 'string',
       probeId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

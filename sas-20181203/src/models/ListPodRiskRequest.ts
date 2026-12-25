@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPodRiskRequest extends $dara.Model {
   /**
    * @remarks
-   * The application name.
+   * The name of the application.
    * 
    * @example
    * nginx1
@@ -22,7 +22,7 @@ export class ListPodRiskRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number of the current page when paging is used.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -30,7 +30,7 @@ export class ListPodRiskRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The Kubernetes cluster namespace.
+   * The namespace of the Kubernetes cluster.
    * 
    * @example
    * taas
@@ -38,7 +38,7 @@ export class ListPodRiskRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The number of entries per page when paging is used. Default value: 20.
+   * The number of entries per page in a paging query. Default value: 20.
    * 
    * @example
    * 20
@@ -46,12 +46,17 @@ export class ListPodRiskRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The pod name.
+   * The name of the pod.
    * 
    * @example
    * abcd-84898334227-p****
    */
   podName?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       appName: 'AppName',
@@ -60,6 +65,7 @@ export class ListPodRiskRequest extends $dara.Model {
       namespace: 'Namespace',
       pageSize: 'PageSize',
       podName: 'PodName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -71,6 +77,7 @@ export class ListPodRiskRequest extends $dara.Model {
       namespace: 'string',
       pageSize: 'number',
       podName: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

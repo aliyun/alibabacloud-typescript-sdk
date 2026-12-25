@@ -11,6 +11,7 @@ export class DescribeImageCriteriaRequest extends $dara.Model {
    * IMAGE_ASSET
    */
   criteriaScene?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The fuzzy match value entered when querying images.
@@ -24,6 +25,7 @@ export class DescribeImageCriteriaRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       criteriaScene: 'CriteriaScene',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       value: 'Value',
     };
   }
@@ -31,6 +33,7 @@ export class DescribeImageCriteriaRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       criteriaScene: 'string',
+      resourceDirectoryAccountId: 'number',
       value: 'string',
     };
   }

@@ -16,15 +16,18 @@ export class DescribeUniBackupPolicyDetailRequest extends $dara.Model {
    * 123
    */
   policyId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       policyId: 'PolicyId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       policyId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

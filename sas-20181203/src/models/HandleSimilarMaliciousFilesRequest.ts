@@ -15,7 +15,7 @@ export class HandleSimilarMaliciousFilesRequest extends $dara.Model {
   eventId?: number;
   /**
    * @remarks
-   * The language of the request and response. Valid values:
+   * The language of the request and response messages. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -26,10 +26,10 @@ export class HandleSimilarMaliciousFilesRequest extends $dara.Model {
   /**
    * @remarks
    * The handling action. Valid values:
-   * - addWhitelist: Adds the alert to the whitelist.
-   * - offWhitelist: Removes the alert from the whitelist.
-   * - offline_handled: Marks the alert as handled offline.
-   * - mark_mis_info: Submits the alert as a false positive.
+   * - addWhitelist: Adds to the whitelist.
+   * - offWhitelist: Removes from the whitelist.
+   * - offline_handled: Handled offline.
+   * - mark_mis_info: Submits as a false positive.
    * - ignore: Ignores the alert.
    * 
    * This parameter is required.
@@ -38,9 +38,10 @@ export class HandleSimilarMaliciousFilesRequest extends $dara.Model {
    * ignore
    */
   operation?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The file source. Valid values:
+   * The source of the file. Valid values:
    * - agentless: Host detection.
    * - ecs_snapshot: User snapshot detection.
    * - ecs_image: Custom image detection.
@@ -52,8 +53,8 @@ export class HandleSimilarMaliciousFilesRequest extends $dara.Model {
   /**
    * @remarks
    * The scenario for batch processing. Valid values:
-   * - same_file_md5: The same file MD5.
-   * - default: The same alerting type. This is the default value.
+   * - same_file_md5: Same file MD5.
+   * - default: Same alerting type. This is the default value.
    * 
    * @example
    * same_file_md5
@@ -64,6 +65,7 @@ export class HandleSimilarMaliciousFilesRequest extends $dara.Model {
       eventId: 'EventId',
       lang: 'Lang',
       operation: 'Operation',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanRange: 'ScanRange',
       scenario: 'Scenario',
     };
@@ -74,6 +76,7 @@ export class HandleSimilarMaliciousFilesRequest extends $dara.Model {
       eventId: 'number',
       lang: 'string',
       operation: 'string',
+      resourceDirectoryAccountId: 'number',
       scanRange: 'string',
       scenario: 'string',
     };

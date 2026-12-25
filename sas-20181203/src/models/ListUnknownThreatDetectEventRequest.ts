@@ -71,6 +71,7 @@ export class ListUnknownThreatDetectEventRequest extends $dara.Model {
    * 10.167.XX.XX
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The status of the event. Valid values:
@@ -101,6 +102,7 @@ export class ListUnknownThreatDetectEventRequest extends $dara.Model {
       parentProcessPath: 'ParentProcessPath',
       processPath: 'ProcessPath',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
       uuid: 'Uuid',
     };
@@ -116,6 +118,7 @@ export class ListUnknownThreatDetectEventRequest extends $dara.Model {
       parentProcessPath: 'string',
       processPath: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       status: 'number',
       uuid: 'string',
     };

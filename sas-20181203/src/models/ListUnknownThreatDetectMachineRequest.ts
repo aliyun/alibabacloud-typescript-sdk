@@ -43,6 +43,7 @@ export class ListUnknownThreatDetectMachineRequest extends $dara.Model {
    * test-ecs
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The running status of the server. Valid values:
@@ -97,6 +98,7 @@ export class ListUnknownThreatDetectMachineRequest extends $dara.Model {
       eventStatus: 'EventStatus',
       pageSize: 'PageSize',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
       studyMode: 'StudyMode',
       studyTimeEnd: 'StudyTimeEnd',
@@ -111,6 +113,7 @@ export class ListUnknownThreatDetectMachineRequest extends $dara.Model {
       eventStatus: 'number',
       pageSize: 'number',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       status: 'string',
       studyMode: 'string',
       studyTimeEnd: 'number',

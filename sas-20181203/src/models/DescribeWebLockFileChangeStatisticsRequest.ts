@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWebLockFileChangeStatisticsRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page for a paging query.
    * 
    * @example
    * 1
@@ -13,16 +13,18 @@ export class DescribeWebLockFileChangeStatisticsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
+   * Specifies the maximum number of entries to return per page for a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -30,6 +32,7 @@ export class DescribeWebLockFileChangeStatisticsRequest extends $dara.Model {
     return {
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

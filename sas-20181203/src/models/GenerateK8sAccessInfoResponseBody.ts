@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateK8sAccessInfoResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud user ID.
+   * The AliUid of the user.
    * 
    * @example
    * 1766185894104***
@@ -13,7 +13,7 @@ export class GenerateK8sAccessInfoResponseBodyData extends $dara.Model {
   aliUid?: number;
   /**
    * @remarks
-   * The SLS Logstore for the audit log.
+   * The Simple Log Service Logstore for audit logs.
    * 
    * @example
    * audit-cf6baf6afa106eca665296fdf68b65bf
@@ -21,7 +21,7 @@ export class GenerateK8sAccessInfoResponseBodyData extends $dara.Model {
   auditLogStore?: string;
   /**
    * @remarks
-   * The SLS project for the audit log.
+   * The Simple Log Service project for audit logs.
    * 
    * @example
    * k8s-log-custom-your-project-sd89ehaaa
@@ -29,7 +29,7 @@ export class GenerateK8sAccessInfoResponseBodyData extends $dara.Model {
   auditProject?: string;
   /**
    * @remarks
-   * The ID of the region where the server is located.
+   * The region ID of the server.
    * 
    * @example
    * cn-hangzhou
@@ -53,8 +53,9 @@ export class GenerateK8sAccessInfoResponseBodyData extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:
+   * The CPU architecture, which can be ARM or x86 architecture. Examples:
    * - arm64
+   * 
    * - x86
    * 
    * @example
@@ -97,7 +98,7 @@ export class GenerateK8sAccessInfoResponseBodyData extends $dara.Model {
   groupPolicy?: string;
   /**
    * @remarks
-   * The key used for server installation.
+   * The installation key for the server.
    * 
    * @example
    * BC66185***
@@ -105,7 +106,7 @@ export class GenerateK8sAccessInfoResponseBodyData extends $dara.Model {
   installKey?: string;
   /**
    * @remarks
-   * The installation policy version. If omitted, historical records retain the v1 semantics.
+   * The version of the installation policy. If this parameter is omitted, historical records maintain the v1 semantics.
    * 
    * @example
    * cloud-k8s-install-v2
@@ -113,7 +114,7 @@ export class GenerateK8sAccessInfoResponseBodyData extends $dara.Model {
   installPolicyVersion?: string;
   /**
    * @remarks
-   * The independent multi-cloud installation record ID. This ID does not replace the ClusterId.
+   * The ID of the independent multi-cloud installation record. This ID does not replace the ClusterId.
    * 
    * @example
    * 1

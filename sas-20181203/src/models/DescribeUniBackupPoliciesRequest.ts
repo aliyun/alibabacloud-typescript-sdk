@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUniBackupPoliciesRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+   * The number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,8 +13,8 @@ export class DescribeUniBackupPoliciesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-   * > Set PageSize to a non-empty value.
+   * The maximum number of entries to return on each page during paging. In a paged query, the default value is 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Specify a value for this parameter.
    * 
    * @example
    * 20
@@ -22,17 +22,27 @@ export class DescribeUniBackupPoliciesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The name of the anti-ransomware backup policy for databases.
+   * The name of the database anti-ransomware backup policy.
    * 
    * @example
    * auto_oracle_Hpm
    */
   policyName?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
       policyName: 'PolicyName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -41,6 +51,7 @@ export class DescribeUniBackupPoliciesRequest extends $dara.Model {
       currentPage: 'number',
       pageSize: 'number',
       policyName: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

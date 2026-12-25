@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ListClusterInterceptionConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The container firewall status of the cluster. Valid values:
+   * The status of the container firewall for the cluster. Valid values:
    * - **-1**: unknown
    * - **0**: abnormal
    * - **1**: normal
-   * - **2**: normal pending confirmation
+   * - **2**: normal and pending confirmation
    * 
    * @example
    * 1
@@ -18,7 +18,7 @@ export class ListClusterInterceptionConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the container cluster.
-   * >You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to obtain this parameter.
+   * > You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to query the value of this parameter.
    * 
    * @example
    * c22143730ab6e40b09ec7c1c51d4d****
@@ -26,7 +26,7 @@ export class ListClusterInterceptionConfigRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * sas
@@ -34,7 +34,7 @@ export class ListClusterInterceptionConfigRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The page number of the page to return. Default value: 1, which indicates the first page.
+   * The number of the page to return. Default value: 1.
    * 
    * @example
    * 1
@@ -42,17 +42,18 @@ export class ListClusterInterceptionConfigRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The list of excluded cluster types.
+   * The cluster types to exclude.
    */
   excludeClusterTypes?: string[];
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query. Default value: 20.
+   * The maximum number of entries to return per page during paging in a paged query. Default value: 20.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterCNNFStatus: 'ClusterCNNFStatus',
@@ -61,6 +62,7 @@ export class ListClusterInterceptionConfigRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       excludeClusterTypes: 'ExcludeClusterTypes',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -72,6 +74,7 @@ export class ListClusterInterceptionConfigRequest extends $dara.Model {
       currentPage: 'number',
       excludeClusterTypes: { 'type': 'array', 'itemType': 'string' },
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

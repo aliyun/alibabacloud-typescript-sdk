@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHoneypotAttackStatisticsRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return. Pages start from page **1**. Default value: **1**.
+   * The page number of the returned page. Pages start from page **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class GetHoneypotAttackStatisticsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end time in the timestamp format.
+   * The end time. The value is a UNIX timestamp.
    * 
    * @example
    * 1675058931215
@@ -21,10 +21,10 @@ export class GetHoneypotAttackStatisticsRequest extends $dara.Model {
   endTimeStamp?: number;
   /**
    * @remarks
-   * The language of the request and response messages. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -32,7 +32,7 @@ export class GetHoneypotAttackStatisticsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave the paging parameter empty.
+   * The maximum number of entries to return on each page during paging. In a paged query, the default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default. We recommend that you specify a value for the PageSize parameter.
    * 
    * @example
    * 20
@@ -40,12 +40,21 @@ export class GetHoneypotAttackStatisticsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The list of risk levels.
    */
   riskLevelList?: string[];
   /**
    * @remarks
-   * The IP address of the attack source.
+   * The source IP address of the attack.
    * 
    * This parameter is required.
    * 
@@ -55,7 +64,7 @@ export class GetHoneypotAttackStatisticsRequest extends $dara.Model {
   srcIp?: string;
   /**
    * @remarks
-   * The start time in the timestamp format.
+   * The start time. The value is a UNIX timestamp.
    * 
    * @example
    * 1681624877761
@@ -65,8 +74,8 @@ export class GetHoneypotAttackStatisticsRequest extends $dara.Model {
    * @remarks
    * The type of statistics information for the attack source. Valid values:
    * 
-   * - **TOP_ATTACKED_AGENT**: The top 5 most attacked probes.
-   * - **TOP_ATTACKED_IP**: The top 5 most attacked IP addresses.
+   * - **TOP_ATTACKED_AGENT**: The top 5 probes by number of attacks.
+   * - **TOP_ATTACKED_IP**: The top 5 IP addresses by number of attacks.
    * - **ATTACK_EVENT_TYPE**: The intrusion event type.
    * - **ATTACK_HONEYPOT_TYPE**: The type of the compromised honeypot.
    * 
@@ -82,6 +91,7 @@ export class GetHoneypotAttackStatisticsRequest extends $dara.Model {
       endTimeStamp: 'EndTimeStamp',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevelList: 'RiskLevelList',
       srcIp: 'SrcIp',
       startTimeStamp: 'StartTimeStamp',
@@ -95,6 +105,7 @@ export class GetHoneypotAttackStatisticsRequest extends $dara.Model {
       endTimeStamp: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       riskLevelList: { 'type': 'array', 'itemType': 'string' },
       srcIp: 'string',
       startTimeStamp: 'number',

@@ -29,6 +29,7 @@ export class DescribeRestorePlansRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The status of the restoration task. Valid values:
@@ -49,6 +50,7 @@ export class DescribeRestorePlansRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       instanceName: 'InstanceName',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
     };
   }
@@ -58,6 +60,7 @@ export class DescribeRestorePlansRequest extends $dara.Model {
       currentPage: 'number',
       instanceName: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       status: 'string',
     };
   }

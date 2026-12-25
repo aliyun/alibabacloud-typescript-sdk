@@ -68,7 +68,7 @@ export class DescribeImageRepoListResponseBodyImageRepoList extends $dara.Model 
 export class DescribeImageRepoListResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page in a paging query.
+   * The number of entries returned on the current page during paging in a paged query.
    * 
    * @example
    * 2
@@ -76,7 +76,7 @@ export class DescribeImageRepoListResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -84,7 +84,7 @@ export class DescribeImageRepoListResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of statistics entries returned on each page in a paging query.
+   * The number of statistics information entries returned on each page during paging in a paged query.
    * 
    * @example
    * 20
@@ -128,7 +128,7 @@ export class DescribeImageRepoListResponseBodyPageInfo extends $dara.Model {
 export class DescribeImageRepoListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of added image repositories.
+   * The number of onboarded image repositories.
    * 
    * @example
    * 20

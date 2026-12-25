@@ -5,15 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyClusterCnnfStatusUserConfirmRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster IDs.
+   * The list of cluster IDs.
    */
   clusterIds?: string[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * Specifies whether to fix the blocking status of the cluster. Valid values:
+   * Specifies whether to fix the cluster interception status. Valid values:
    * 
-   * *   true: yes
-   * *   false: no
+   * - true: Fix the cluster interception status.
+   * 
+   * - false: Do not fix the cluster interception status.
    * 
    * @example
    * true
@@ -22,6 +24,7 @@ export class ModifyClusterCnnfStatusUserConfirmRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clusterIds: 'ClusterIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       userConfirm: 'UserConfirm',
     };
   }
@@ -29,6 +32,7 @@ export class ModifyClusterCnnfStatusUserConfirmRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clusterIds: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       userConfirm: 'boolean',
     };
   }

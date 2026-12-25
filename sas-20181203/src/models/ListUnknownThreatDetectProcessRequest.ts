@@ -78,6 +78,7 @@ export class ListUnknownThreatDetectProcessRequest extends $dara.Model {
    * 172.20.XX.XX
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The SHA-256 hash of the file.
@@ -113,6 +114,7 @@ export class ListUnknownThreatDetectProcessRequest extends $dara.Model {
       path: 'Path',
       processPath: 'ProcessPath',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sha256: 'Sha256',
       tag: 'Tag',
       uuid: 'Uuid',
@@ -130,6 +132,7 @@ export class ListUnknownThreatDetectProcessRequest extends $dara.Model {
       path: 'string',
       processPath: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       sha256: 'string',
       tag: 'string',
       uuid: 'string',

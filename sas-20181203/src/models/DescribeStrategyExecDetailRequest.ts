@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeStrategyExecDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * The number of the page to return. Default value: **1**, which indicates that the first page is returned.
    * 
    * @example
    * 1
@@ -13,17 +13,16 @@ export class DescribeStrategyExecDetailRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: 10. If you leave this parameter empty, 10 entries are returned on each page.
-   * 
-   * >  We recommend that you do not leave this parameter empty.
+   * Specifies the number of baseline check results to return on each page when you configure the Settings for a paged query. Default value: **10**, which indicates that 10 baseline check results are returned on each page.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 1.2.XX.XX
@@ -32,8 +31,7 @@ export class DescribeStrategyExecDetailRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the baseline check policy.
-   * 
-   * >  You can call the [DescribeStrategy](~~DescribeStrategy~~) operation to query the IDs of baseline check policies.
+   * > Call the [DescribeStrategy](~~DescribeStrategy~~) operation to query this parameter.
    * 
    * This parameter is required.
    * 
@@ -45,6 +43,7 @@ export class DescribeStrategyExecDetailRequest extends $dara.Model {
     return {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       strategyId: 'StrategyId',
     };
@@ -54,6 +53,7 @@ export class DescribeStrategyExecDetailRequest extends $dara.Model {
     return {
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       strategyId: 'number',
     };

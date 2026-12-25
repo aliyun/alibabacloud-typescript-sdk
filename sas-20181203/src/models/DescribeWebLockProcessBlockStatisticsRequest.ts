@@ -21,10 +21,12 @@ export class DescribeWebLockProcessBlockStatisticsRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -32,6 +34,7 @@ export class DescribeWebLockProcessBlockStatisticsRequest extends $dara.Model {
     return {
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

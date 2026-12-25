@@ -15,7 +15,7 @@ export class ModifyHybridProxyPolicyRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The policy of the proxy cluster.
+   * Specifies the policy information of the proxy cluster. The value must be a JSON string.
    * 
    * This parameter is required.
    * 
@@ -46,10 +46,20 @@ export class ModifyHybridProxyPolicyRequest extends $dara.Model {
    * ]
    */
   policyInfo?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterName: 'ClusterName',
       policyInfo: 'PolicyInfo',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -57,6 +67,7 @@ export class ModifyHybridProxyPolicyRequest extends $dara.Model {
     return {
       clusterName: 'string',
       policyInfo: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

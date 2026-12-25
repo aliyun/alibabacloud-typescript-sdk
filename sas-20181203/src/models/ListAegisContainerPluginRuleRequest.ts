@@ -14,10 +14,10 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
    *   }
    * ]
    * ```
-   * **- name**: the name of the condition. Valid values:
-   * - **ruleName**: the name of the rule
+   * **- name**: The condition name. Supported conditions:
+   * - **ruleName**: The rule name.
    * 
-   * **- value**: the value of the condition
+   * **- value**: The condition value.
    * 
    * @example
    * [{\"name\": \"name\", \"value\": \"test-1818\"}]
@@ -35,7 +35,7 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
    * - **zh**: Chinese
    * - **en**: English
    * 
@@ -54,10 +54,15 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
    */
   pageSize?: number;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The type of the rule. Valid values:
-   * - **0**: custom rule
-   * - **1**: built-in rule
+   * The rule type. Valid values:
+   * - **0**: custom
+   * - **1**: built-in
    * 
    * @example
    * 0
@@ -69,6 +74,7 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleType: 'RuleType',
     };
   }
@@ -79,6 +85,7 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       ruleType: 'number',
     };
   }

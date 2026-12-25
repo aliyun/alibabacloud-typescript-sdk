@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetOpaClusterNamespaceListRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster that you want to query.
-   * 
-   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+   * The ID of the cluster to query. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this value.
    * 
    * @example
    * ca0faf43e33904ecbb6c695df7906****
@@ -15,7 +13,7 @@ export class GetOpaClusterNamespaceListRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number.
+   * The number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -23,7 +21,7 @@ export class GetOpaClusterNamespaceListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The name of the namespace.
+   * The namespace name.
    * 
    * @example
    * sit
@@ -31,18 +29,20 @@ export class GetOpaClusterNamespaceListRequest extends $dara.Model {
   nameSpaceName?: string;
   /**
    * @remarks
-   * The number of entries per page. Default value: **20**.
+   * The maximum number of entries to return per page in a paging query. Default value: **20**.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
       currentPage: 'CurrentPage',
       nameSpaceName: 'NameSpaceName',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -52,6 +52,7 @@ export class GetOpaClusterNamespaceListRequest extends $dara.Model {
       currentPage: 'number',
       nameSpaceName: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

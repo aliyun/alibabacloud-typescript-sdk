@@ -10,7 +10,7 @@ export class ListFileProtectEventRequest extends $dara.Model {
   alertLevels?: number[];
   /**
    * @remarks
-   * The number of the page to return in a paged query.
+   * The page number of the current page in a paged query.
    * 
    * @example
    * 1
@@ -18,7 +18,7 @@ export class ListFileProtectEventRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The timestamp of the end time.
+   * The end timestamp.
    * 
    * @example
    * 1683257937775
@@ -60,11 +60,11 @@ export class ListFileProtectEventRequest extends $dara.Model {
    * @remarks
    * The type of operation performed on the file. Valid values:
    * 
-   * - **DELETE**: Delete the file.
-   * - **WRITE**: Write to the file.
-   * - **READ**: Read the file.
-   * - **RENAME**: Rename the file.
-   * - **CHOWN**: Change the file owner and associated group.
+   * - **DELETE**: Deletes a file.
+   * - **WRITE**: Writes to a file.
+   * - **READ**: Reads a file.
+   * - **RENAME**: Renames a file.
+   * - **CHOWN**: Changes the owner and group of a file.
    * 
    * @example
    * READ
@@ -78,6 +78,7 @@ export class ListFileProtectEventRequest extends $dara.Model {
    * 20
    */
   pageSize?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The rule name.
@@ -88,7 +89,7 @@ export class ListFileProtectEventRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The timestamp of the start time.
+   * The start timestamp.
    * 
    * @example
    * 1656038740435
@@ -110,7 +111,7 @@ export class ListFileProtectEventRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the server to query.
-   * >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * @example
    * 4fe8e1cd-3c37-4851-b9de-124da32c****
@@ -127,6 +128,7 @@ export class ListFileProtectEventRequest extends $dara.Model {
       intranetIp: 'IntranetIp',
       operation: 'Operation',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleName: 'RuleName',
       startTime: 'StartTime',
       status: 'Status',
@@ -145,6 +147,7 @@ export class ListFileProtectEventRequest extends $dara.Model {
       intranetIp: 'string',
       operation: 'string',
       pageSize: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleName: 'string',
       startTime: 'number',
       status: 'string',

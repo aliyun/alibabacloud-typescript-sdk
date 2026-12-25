@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyCloudVendorTrialConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the audit log configuration to be modified.
-   * > The ID can be queried via [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~).
+   * The ID of the ActionTrail configuration to be modified.
+   * > You can query the ID by calling [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~).
    * 
    * This parameter is required.
    * 
@@ -16,9 +16,9 @@ export class ModifyCloudVendorTrialConfigRequest extends $dara.Model {
   authId?: number;
   /**
    * @remarks
-   * Enter the multi-cloud configuration information:
-   * - AWS: parameters sqsQueueName, sqsRegion
-   * - Tencent: parameters kafkaUserName, kafkaBootstrapServers, kafkaTopic
+   * The multi-cloud configuration information. Specify the following parameters based on the vendor:
+   * - AWS: sqsQueueName and sqsRegion
+   * - Tencent: kafkaUserName, kafkaBootstrapServers, and kafkaTopic
    * 
    * @example
    * {\"sqsRegion\":\"us-west-2\",\"sqsQueueName\":\"****\"}
@@ -26,9 +26,9 @@ export class ModifyCloudVendorTrialConfigRequest extends $dara.Model {
   authInfo?: string;
   /**
    * @remarks
-   * Whether to delete this audit log configuration:
-   * - true: Delete
-   * - false: Do not delete
+   * Specifies whether to delete the ActionTrail configuration. Valid values:
+   * - true: Deletes the configuration.
+   * - false: Does not delete the configuration.
    * 
    * @example
    * true
@@ -36,7 +36,16 @@ export class ModifyCloudVendorTrialConfigRequest extends $dara.Model {
   deleteTrail?: boolean;
   /**
    * @remarks
-   * Cloud asset vendor. Values:
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The cloud asset vendor. Valid values:
    * 
    * - **Tencent**: Tencent Cloud
    * - **AWS**: AWS
@@ -52,6 +61,7 @@ export class ModifyCloudVendorTrialConfigRequest extends $dara.Model {
       authId: 'AuthId',
       authInfo: 'AuthInfo',
       deleteTrail: 'DeleteTrail',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       vendor: 'Vendor',
     };
   }
@@ -61,6 +71,7 @@ export class ModifyCloudVendorTrialConfigRequest extends $dara.Model {
       authId: 'number',
       authInfo: 'string',
       deleteTrail: 'boolean',
+      resourceDirectoryAccountId: 'number',
       vendor: 'string',
     };
   }

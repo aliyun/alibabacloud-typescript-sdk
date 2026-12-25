@@ -6,7 +6,7 @@ export class DeleteBackupPolicyMachineRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the anti-ransomware backup policy.
-   * > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+   * > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -19,7 +19,7 @@ export class DeleteBackupPolicyMachineRequest extends $dara.Model {
    * The version of the policy. Valid values:
    * - **1.0.0**
    * - **2.0.0**
-   * > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+   * > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -28,6 +28,10 @@ export class DeleteBackupPolicyMachineRequest extends $dara.Model {
    */
   policyVersion?: string;
   /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -36,7 +40,7 @@ export class DeleteBackupPolicyMachineRequest extends $dara.Model {
    * @remarks
    * The UUID of the server protected by the anti-ransomware backup policy.
    * 
-   * > Either UuidList or UUID must be specified.
+   * > `UuidList` and `UUID` cannot both be empty.
    * 
    * @example
    * 083036e9-8411-4a9d-83af-9acbd****
@@ -44,9 +48,9 @@ export class DeleteBackupPolicyMachineRequest extends $dara.Model {
   uuid?: string;
   /**
    * @remarks
-   * The list of UUIDs of the servers protected by the anti-ransomware backup policy.
+   * The UUIDs of the servers protected by the anti-ransomware backup policy.
    * 
-   * > Either UuidList or UUID must be specified.
+   * > `UuidList` and `UUID` cannot both be empty.
    */
   uuidList?: string[];
   static names(): { [key: string]: string } {

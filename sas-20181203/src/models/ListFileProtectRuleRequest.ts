@@ -29,7 +29,7 @@ export class ListFileProtectRuleRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query.
+   * Specifies the maximum number of entries to return per page in a paging query.
    * 
    * @example
    * 10
@@ -46,13 +46,14 @@ export class ListFileProtectRuleRequest extends $dara.Model {
    * linux
    */
   platform?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The action of the rule on the client. Valid values:
+   * The action that the rule takes on the client. Valid values:
    * 
-   * - pass: allow
+   * - pass: Allow.
    * 
-   * - alert: alert
+   * - alert: Alert.
    * 
    * @example
    * pass
@@ -72,6 +73,7 @@ export class ListFileProtectRuleRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
       platform: 'Platform',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       ruleName: 'RuleName',
     };
@@ -83,6 +85,7 @@ export class ListFileProtectRuleRequest extends $dara.Model {
       currentPage: 'number',
       pageSize: 'number',
       platform: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'string',
       ruleName: 'string',
     };

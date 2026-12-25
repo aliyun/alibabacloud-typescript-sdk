@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListContainerDefenseRuleRequestConditions extends $dara.Model {
   /**
    * @remarks
-   * The condition type. The following types are supported:
+   * The condition type. Valid values:
    * 
-   * - **ruleName**: rule name
+   * - **ruleName**: The rule name.
    * 
    * @example
    * ruleName
@@ -52,7 +52,7 @@ export class ListContainerDefenseRuleRequest extends $dara.Model {
   conditions?: ListContainerDefenseRuleRequestConditions[];
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**.
+   * Specifies the page number of the returned results. Default value: **1**.
    * 
    * @example
    * 1
@@ -60,7 +60,7 @@ export class ListContainerDefenseRuleRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies whether the rule is a default system rule. >Notice: This parameter is deprecated.
+   * Specifies whether the rule is a default system rule. <notice>**[Deprecated]**</notice>
    * 
    * @example
    * 1
@@ -71,8 +71,8 @@ export class ListContainerDefenseRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -80,7 +80,8 @@ export class ListContainerDefenseRuleRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.
+   * Specifies the maximum number of entries to return on each page during a paged query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default for paging.
+   * > Specify a value for PageSize.
    * 
    * @example
    * 20
@@ -88,9 +89,18 @@ export class ListContainerDefenseRuleRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The rule type. Valid values:
-   * - 1: system rule
-   * - 2: user rule
+   * - 1: System rule.
+   * - 2: User rule.
    * 
    * @example
    * 1
@@ -103,6 +113,7 @@ export class ListContainerDefenseRuleRequest extends $dara.Model {
       isDefaultRule: 'IsDefaultRule',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleType: 'RuleType',
     };
   }
@@ -114,6 +125,7 @@ export class ListContainerDefenseRuleRequest extends $dara.Model {
       isDefaultRule: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       ruleType: 'number',
     };
   }

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotAttackerPortraitRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number. Default value: **1**. Pages start from page 1.
+   * Specifies the page number of the page on which to display the returned results. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListHoneypotAttackerPortraitRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end of the time range to query. The value is a UNIX timestamp.
+   * The end time in timestamp format.
    * 
    * @example
    * 1672285044000
@@ -21,10 +21,8 @@ export class ListHoneypotAttackerPortraitRequest extends $dara.Model {
   endTimeStamp?: number;
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
-   * 
+   * The language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * 
    * - **en**: English
    * 
    * @example
@@ -33,14 +31,22 @@ export class ListHoneypotAttackerPortraitRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of entries per page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page.
-   * 
-   * > We recommend that you do not leave this parameter empty.
+   * Specifies the maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Specify a value for this parameter.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the attack.
@@ -51,7 +57,7 @@ export class ListHoneypotAttackerPortraitRequest extends $dara.Model {
   srcIp?: string;
   /**
    * @remarks
-   * The beginning of the time range to query. The value is a UNIX timestamp.
+   * The start time in timestamp format.
    * 
    * @example
    * 1672249044000
@@ -63,6 +69,7 @@ export class ListHoneypotAttackerPortraitRequest extends $dara.Model {
       endTimeStamp: 'EndTimeStamp',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       srcIp: 'SrcIp',
       startTimeStamp: 'StartTimeStamp',
     };
@@ -74,6 +81,7 @@ export class ListHoneypotAttackerPortraitRequest extends $dara.Model {
       endTimeStamp: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       srcIp: 'string',
       startTimeStamp: 'number',
     };

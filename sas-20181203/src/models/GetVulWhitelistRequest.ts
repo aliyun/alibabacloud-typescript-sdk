@@ -3,6 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetVulWhitelistRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The ID of the vulnerability whitelist.
@@ -14,12 +15,14 @@ export class GetVulWhitelistRequest extends $dara.Model {
   vulWhitelistId?: number;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       vulWhitelistId: 'VulWhitelistId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       vulWhitelistId: 'number',
     };
   }

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAttackPathWhitelistRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number Settings for the current page during paging in a paged query. Default value: **1**.
+   * The Settings of the page number for the current page during paging in a paged query. Default value: **1**.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class ListAttackPathWhitelistRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries per page during paging in a paged query. Default value: 20.
+   * The maximum number of entries displayed per page during paging in a paged query. Default value: 20.
    * 
    * @example
    * 20
@@ -31,7 +31,7 @@ export class ListAttackPathWhitelistRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The description of the path name. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path name descriptions.
+   * The path name description. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name description.
    * 
    * @example
    * ECS Instance Can Obtain Long-term Access Credential by Enabling Console Logon for RAM User
@@ -39,7 +39,7 @@ export class ListAttackPathWhitelistRequest extends $dara.Model {
   pathNameDesc?: string;
   /**
    * @remarks
-   * The path type. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
+   * The path type. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
    * 
    * @example
    * role_escalation
@@ -47,7 +47,15 @@ export class ListAttackPathWhitelistRequest extends $dara.Model {
   pathType?: string;
   /**
    * @remarks
-   * The name of the whitelist.
+   * The member accounts ID in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The whitelist name.
    * 
    * @example
    * test
@@ -60,6 +68,7 @@ export class ListAttackPathWhitelistRequest extends $dara.Model {
       pageSize: 'PageSize',
       pathNameDesc: 'PathNameDesc',
       pathType: 'PathType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       whitelistName: 'WhitelistName',
     };
   }
@@ -71,6 +80,7 @@ export class ListAttackPathWhitelistRequest extends $dara.Model {
       pageSize: 'number',
       pathNameDesc: 'string',
       pathType: 'string',
+      resourceDirectoryAccountId: 'number',
       whitelistName: 'string',
     };
   }

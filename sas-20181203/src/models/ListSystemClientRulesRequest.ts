@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListSystemClientRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the aggregation types for rules.
+   * The rule aggregation ID.
    */
   aggregationIds?: number[];
   /**
    * @remarks
-   * The number of the page to return.
+   * The page number of the current page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -21,10 +21,8 @@ export class ListSystemClientRulesRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to query only container images. Valid values:
-   * 
-   * - **0**: no
-   * 
-   * - **1**: yes
+   * - **0**: No.
+   * - **1**: Yes.
    * 
    * @example
    * 1
@@ -32,11 +30,10 @@ export class ListSystemClientRulesRequest extends $dara.Model {
   isContainer?: number;
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
-   * 
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -44,7 +41,7 @@ export class ListSystemClientRulesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The maximum number of entries per page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -52,28 +49,27 @@ export class ListSystemClientRulesRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The name of the system defense rule.
+   * The name of the system rule.
    * 
    * @example
-   * 规则****
+   * Rule****
    */
   ruleName?: string;
   /**
    * @remarks
-   * The types of the system defense rules.
+   * The type of the system rule.
    */
   ruleTypes?: number[];
   /**
    * @remarks
-   * The type of the OS. Valid values:
+   * The type of the operating system. Valid values:
    * 
-   * - **2**: Windows
-   * 
-   * - **1**: Linux
-   * 
-   * - **0**: all types
+   * - **2**: Windows.
+   * - **1**: Linux.
+   * - **0**: All.
    * 
    * @example
    * 0
@@ -86,6 +82,7 @@ export class ListSystemClientRulesRequest extends $dara.Model {
       isContainer: 'IsContainer',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleName: 'RuleName',
       ruleTypes: 'RuleTypes',
       systemType: 'SystemType',
@@ -99,6 +96,7 @@ export class ListSystemClientRulesRequest extends $dara.Model {
       isContainer: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       ruleName: 'string',
       ruleTypes: { 'type': 'array', 'itemType': 'number' },
       systemType: 'number',

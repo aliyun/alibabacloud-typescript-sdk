@@ -11,15 +11,18 @@ export class ListAvailableHoneypotRequest extends $dara.Model {
    * 4341018b-8e01-43f6-b1d2-af29a2a4****
    */
   nodeId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       nodeId: 'NodeId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       nodeId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

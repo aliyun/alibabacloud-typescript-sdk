@@ -13,7 +13,7 @@ export class DescribeImageVulWhiteListRequest extends $dara.Model {
   aliasName?: string;
   /**
    * @remarks
-   * The page number of the current page in a paged query. Paging is used to display results.
+   * The page number of the current page returned when paging in a paged query.
    * 
    * @example
    * 1
@@ -21,8 +21,8 @@ export class DescribeImageVulWhiteListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The language type for the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
    * - **en**: English.
    * 
    * @example
@@ -31,7 +31,7 @@ export class DescribeImageVulWhiteListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query. Paging is used to display results. Default value: 20.
+   * The maximum number of entries to return on each page when paging in a paged query. Default value: 20.
    * 
    * @example
    * 20
@@ -39,9 +39,18 @@ export class DescribeImageVulWhiteListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The source of the whitelist. Valid values:
-   * - **image**: image
-   * - **agentless**: agentless.
+   * - **image**: Image.
+   * - **agentless**: Agentless.
    * 
    * @example
    * image
@@ -53,6 +62,7 @@ export class DescribeImageVulWhiteListRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
     };
   }
@@ -63,6 +73,7 @@ export class DescribeImageVulWhiteListRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
     };
   }

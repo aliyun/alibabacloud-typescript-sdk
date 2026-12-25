@@ -54,6 +54,7 @@ export class ListFileProtectClientRuleRequest extends $dara.Model {
    * linux
    */
   platform?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The rule action. Valid values:
@@ -83,6 +84,7 @@ export class ListFileProtectClientRuleRequest extends $dara.Model {
       fileName: 'FileName',
       pageSize: 'PageSize',
       platform: 'Platform',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       ruleName: 'RuleName',
     };
@@ -95,6 +97,7 @@ export class ListFileProtectClientRuleRequest extends $dara.Model {
       fileName: 'string',
       pageSize: 'number',
       platform: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'string',
       ruleName: 'string',
     };

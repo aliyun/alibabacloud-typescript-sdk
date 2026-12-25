@@ -51,6 +51,7 @@ export class GetFileDetectReportRequest extends $dara.Model {
    * en
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The type of the data source. Valid values:
@@ -67,6 +68,7 @@ export class GetFileDetectReportRequest extends $dara.Model {
       field: 'Field',
       fileHash: 'FileHash',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceType: 'SourceType',
     };
   }
@@ -77,6 +79,7 @@ export class GetFileDetectReportRequest extends $dara.Model {
       field: 'string',
       fileHash: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceType: 'string',
     };
   }

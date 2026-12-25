@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo extends $dara.Model {
   /**
    * @remarks
-   * The application name.
+   * The name of the application.
    * 
    * @example
    * ack-jenkins-****
@@ -13,7 +13,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   appName?: string;
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
    * a765ba1435e7f9446065370e9a41****
@@ -21,7 +21,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * ACK-test-****
@@ -29,17 +29,17 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   clusterName?: string;
   /**
    * @remarks
-   * The time consumption statistics in JSON format, showing the end time of each item. Valid values:
-   * - **vul**: system vulnerability.
-   * - **scaVul**: application vulnerability.
-   * - **baseline**: baseline.
-   * - **binary**: binary.
-   * - **forbiddenPackageInfo**: forbidden installation.
-   * - **identificationInfo**: identity authentication.
-   * - **script**: malicious script.
-   * - **sensitiveFile**: sensitive file.
+   * The time consumption statistics in JSON format, which displays the end time of each item. The keys are:
+   * - **vul**: System vulnerability.
+   * - **scaVul**: Application vulnerability.
+   * - **baseline**: Baseline.
+   * - **binary**: Binary.
+   * - **forbiddenPackageInfo**: Forbidden installation.
+   * - **identificationInfo**: Identity authentication.
+   * - **script**: Malicious script.
+   * - **sensitiveFile**: Sensitive file.
    * - **sensitiveInfo**: AccessKey detection.
-   * - **webshell**: web shell.
+   * - **webshell**: Web shell.
    * 
    * @example
    * {"scaVul":"2023-09-04 09:37:21","identificationInfo":"2023-09-04 09:37:30","forbiddenPackageInfo":"2023-09-04 09:37:16","binary":"2023-09-04 09:37:25","baseline":"2023-09-04 09:37:19","sensitiveFile":"2023-09-04 09:38:34","vul":"2023-09-04 09:37:31","webshell":"2023-09-04 09:38:27","sensitiveInfo":"2023-09-04 09:37:16","script":"2023-09-04 09:39:44"}
@@ -47,7 +47,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   costTimeInfo?: string;
   /**
    * @remarks
-   * The image digest.
+   * The digest of the image.
    * 
    * @example
    * 9e0dc29d872d2e386cc5c0c92b529a84e3acfade16f5cb1d054a2ee3c99****
@@ -63,7 +63,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   image?: string;
   /**
    * @remarks
-   * The node instance ID.
+   * The instance ID of the node.
    * 
    * @example
    * i-0xi5mxvtmfw9****
@@ -71,7 +71,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   nodeInstanceId?: string;
   /**
    * @remarks
-   * The node IP address.
+   * The IP address of the node.
    * 
    * @example
    * 172.18.XXX.XXX
@@ -79,7 +79,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   nodeIp?: string;
   /**
    * @remarks
-   * The node name.
+   * The name of the node.
    * 
    * @example
    * pztest****
@@ -87,7 +87,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   nodeName?: string;
   /**
    * @remarks
-   * The image pod information.
+   * The pod information of the image.
    * 
    * @example
    * expoit-law-****
@@ -95,7 +95,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   pod?: string;
   /**
    * @remarks
-   * The region where the server image is located.
+   * The region where the server image resides.
    * 
    * @example
    * cn-hangzhou
@@ -104,10 +104,10 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   /**
    * @remarks
    * The type of the image repository. Valid values:
-   * - **acr**: acr.
-   * - **harbor**: harbor.
-   * - **quay**: quay.
-   * - **CI/CD**: CI/CD repository type.
+   * - **acr**: ACR.
+   * - **harbor**: Harbor.
+   * - **quay**: Quay.
+   * - **CI/CD**: CI/CD repository.
    * 
    * @example
    * acr
@@ -115,7 +115,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   registryType?: string;
   /**
    * @remarks
-   * The image repository ID.
+   * The ID of the image repository.
    * 
    * @example
    * crr-r88w2vryp8m****
@@ -123,7 +123,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   repoId?: string;
   /**
    * @remarks
-   * The image repository name.
+   * The name of the image repository.
    * 
    * @example
    * testyyy
@@ -131,7 +131,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   repoName?: string;
   /**
    * @remarks
-   * The image namespace.
+   * The namespace of the image.
    * 
    * @example
    * bitn***
@@ -147,7 +147,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   repoRegionId?: string;
   /**
    * @remarks
-   * The image tag.
+   * The tag of the image.
    * 
    * @example
    * v1.20-002-a2*****
@@ -209,7 +209,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
 export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.Model {
   /**
    * @remarks
-   * The end time. The value is a UNIX timestamp. Unit: milliseconds.
+   * The end time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1670307567000
@@ -235,7 +235,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   finishCount?: string;
   /**
    * @remarks
-   * The export progress percentage (%).
+   * The export progress in percentage.
    * 
    * @example
    * 75
@@ -243,7 +243,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   progress?: number;
   /**
    * @remarks
-   * The task execution time. The value is a UNIX timestamp. Unit: milliseconds.
+   * The execution time of the task. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1670307567000
@@ -259,7 +259,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   resultInfo?: string;
   /**
    * @remarks
-   * The start execution time. The value is a UNIX timestamp. Unit: milliseconds.
+   * The start time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1640102400000
@@ -287,7 +287,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   statusText?: string;
   /**
    * @remarks
-   * The task target.
+   * The target of the task.
    * 
    * @example
    * 238cf050a7270dd6940602e70f1e5a11eeaf4e02035f445b7f613ff5e064****
@@ -295,7 +295,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   target?: string;
   /**
    * @remarks
-   * The scan object type. Valid values:
+   * The scanned object type. Valid values:
    * - **IMAGE_REPO**: Image repository.
    * - **IMAGE**: Image.
    * 
@@ -305,7 +305,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   targetType?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * 9fb50f2af8bb67c9fdb684194c83****
@@ -313,12 +313,12 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   taskId?: string;
   /**
    * @remarks
-   * The image scan-related information.
+   * The information related to image scanning.
    */
   taskImageInfo?: DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo;
   /**
    * @remarks
-   * The task name.
+   * The name of the task.
    * 
    * @example
    * IMAGE_SCAN
@@ -326,7 +326,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   taskName?: string;
   /**
    * @remarks
-   * The task type.
+   * The type of the task.
    * 
    * @example
    * IMAGE_SCAN
@@ -334,7 +334,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   taskType?: string;
   /**
    * @remarks
-   * The total number of records. This parameter takes effect in a paged query.
+   * The total number of entries. This parameter takes effect when paging in a paged query.
    * 
    * @example
    * 30
@@ -397,7 +397,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
 export class DescribeOnceTaskLeafRecordPageResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of records on the current page in a paged query.
+   * The number of records returned on the current page when paging in a paged query.
    * 
    * @example
    * 6
@@ -405,7 +405,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyPageInfo extends $dara.Mo
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page when paging in a paged query.
    * 
    * @example
    * 1
@@ -413,7 +413,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyPageInfo extends $dara.Mo
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query.
+   * The maximum number of entries returned per page when paging in a paged query.
    * 
    * @example
    * 20
@@ -421,7 +421,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyPageInfo extends $dara.Mo
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records in the query result.
+   * The total number of entries returned.
    * 
    * @example
    * 16
@@ -467,7 +467,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBody extends $dara.Model {
   pageInfo?: DescribeOnceTaskLeafRecordPageResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
+   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * A4EB8B1C-1DEC-5E18-BCD0-D1BBB393****

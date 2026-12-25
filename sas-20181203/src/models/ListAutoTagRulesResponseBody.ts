@@ -69,7 +69,7 @@ export class ListAutoTagRulesResponseBodyAutoTagRuleList extends $dara.Model {
   tagContext?: string;
   /**
    * @remarks
-   * The type of the tag. Valid values:
+   * The tag type. Valid values:
    * - **group**: Group.
    * - **tag**: Tag.
    * 
@@ -117,7 +117,7 @@ export class ListAutoTagRulesResponseBodyAutoTagRuleList extends $dara.Model {
 export class ListAutoTagRulesResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page during paging.
+   * The number of entries returned on the current page during paging in a paged query.
    * 
    * @example
    * 2
@@ -125,7 +125,7 @@ export class ListAutoTagRulesResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The current page number during paging.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -133,7 +133,7 @@ export class ListAutoTagRulesResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned per page during paging.
+   * The maximum number of entries returned per page during paging in a paged query.
    * 
    * @example
    * 20
@@ -187,7 +187,7 @@ export class ListAutoTagRulesResponseBody extends $dara.Model {
   pageInfo?: ListAutoTagRulesResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 1383B0DB-D5D6-4B0C-9E6B-75939C8E67FE

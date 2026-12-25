@@ -6,10 +6,10 @@ export class DescribeUniBackupDatabaseResponseBodyDatabaseList extends $dara.Mod
   /**
    * @remarks
    * The status of the database client agent. Valid values:
-   * - **UNKNOWN**: unknown.
-   * - **INSTALLED**: installed.
-   * - **INSTALL_FAILED**: installation failed.
-   * - **UNINSTALL_FAILED**: uninstallation failed.
+   * - **UNKNOWN**: unknown
+   * - **INSTALLED**: installed
+   * - **INSTALL_FAILED**: installation failed
+   * - **UNINSTALL_FAILED**: uninstallation failed
    * 
    * @example
    * INSTALLED
@@ -17,9 +17,9 @@ export class DescribeUniBackupDatabaseResponseBodyDatabaseList extends $dara.Mod
   agentStatus?: string;
   /**
    * @remarks
-   * The method used to create the database. Valid values:
-   * - **HBR**: Cloud Backup.
-   * - **AEGIS**: Security Center.
+   * The product that created the database. Valid values:
+   * - **HBR**: Cloud Backup
+   * - **AEGIS**: Security Center
    * 
    * @example
    * AEGIS
@@ -27,7 +27,7 @@ export class DescribeUniBackupDatabaseResponseBodyDatabaseList extends $dara.Mod
   createdByProduct?: string;
   /**
    * @remarks
-   * The name of the database.
+   * The database name.
    * 
    * @example
    * apns_tt180
@@ -35,11 +35,11 @@ export class DescribeUniBackupDatabaseResponseBodyDatabaseList extends $dara.Mod
   databaseName?: string;
   /**
    * @remarks
-   * The type of the database. Valid values:
+   * The database type. Valid values:
    * 
    * - **MYSQL**
    * - **MSSQL**
-   * - **Oracle**.
+   * - **Oracle**
    * 
    * @example
    * MYSQL
@@ -47,7 +47,7 @@ export class DescribeUniBackupDatabaseResponseBodyDatabaseList extends $dara.Mod
   databaseType?: string;
   /**
    * @remarks
-   * The version of the database.
+   * The database version.
    * 
    * @example
    * 12.0.4100.1
@@ -71,7 +71,7 @@ export class DescribeUniBackupDatabaseResponseBodyDatabaseList extends $dara.Mod
   instanceName?: string;
   /**
    * @remarks
-   * The unique identifier of the database backup client on the server.
+   * The UUID of the database backup client on the server.
    * 
    * @example
    * 85878b284df911ec800000163e19****
@@ -87,10 +87,10 @@ export class DescribeUniBackupDatabaseResponseBodyDatabaseList extends $dara.Mod
   policyId?: number;
   /**
    * @remarks
-   * The instance status of the ECS instance. Valid values:
+   * The ECS instance status. Valid values:
    * 
-   * - **Stopped**: stopped.
-   * - **Running**: running.
+   * - **Stopped**: stopped
+   * - **Running**: running
    * 
    * @example
    * Running
@@ -138,7 +138,7 @@ export class DescribeUniBackupDatabaseResponseBodyDatabaseList extends $dara.Mod
 export class DescribeUniBackupDatabaseResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of databases on the current page.
+   * The number of databases returned on the current page.
    * 
    * @example
    * 20
@@ -146,7 +146,7 @@ export class DescribeUniBackupDatabaseResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The current page number in a paging query.
    * 
    * @example
    * 1
@@ -154,7 +154,7 @@ export class DescribeUniBackupDatabaseResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of databases per page in a paging query.
+   * The number of databases returned per page in a paging query.
    * 
    * @example
    * 20
@@ -162,7 +162,7 @@ export class DescribeUniBackupDatabaseResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of databases.
+   * The total number of databases returned.
    * 
    * @example
    * 25
@@ -198,7 +198,7 @@ export class DescribeUniBackupDatabaseResponseBodyPageInfo extends $dara.Model {
 export class DescribeUniBackupDatabaseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of database details.
+   * The list of databases.
    */
   databaseList?: DescribeUniBackupDatabaseResponseBodyDatabaseList[];
   /**
@@ -208,7 +208,7 @@ export class DescribeUniBackupDatabaseResponseBody extends $dara.Model {
   pageInfo?: DescribeUniBackupDatabaseResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 09969D2C-4FAD-429E-BFBF-9A60DEF8****

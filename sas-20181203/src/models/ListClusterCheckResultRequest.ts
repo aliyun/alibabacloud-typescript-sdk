@@ -23,7 +23,7 @@ export class ListClusterCheckResultRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Specifies the page number of the current page during paging in a paged query. Default value: **1**.
+   * Specifies the current page number for paging in a paged query. Default value: **1**.
    * 
    * @example
    * 1
@@ -43,12 +43,20 @@ export class ListClusterCheckResultRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The Settings for paging specify the number of records to return on each page in a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
+   * The Settings for paging. Specifies the record count to return on each page in a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of risk levels.
@@ -77,6 +85,7 @@ export class ListClusterCheckResultRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevels: 'RiskLevels',
       sortType: 'SortType',
       statuses: 'Statuses',
@@ -90,6 +99,7 @@ export class ListClusterCheckResultRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       riskLevels: { 'type': 'array', 'itemType': 'string' },
       sortType: 'string',
       statuses: { 'type': 'array', 'itemType': 'string' },

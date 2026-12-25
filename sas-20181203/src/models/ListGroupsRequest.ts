@@ -24,7 +24,7 @@ export class ListGroupsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The pagination token for the next query. If this parameter is empty, no subsequent queries are available. If a value is returned, it is used as the token to start the next query.
+   * The token for the next query. If NextToken is empty, no more results are available. If NextToken is returned, the value is the token for the next query.
    * 
    * @example
    * 1426C575705AE8545E8360A6EFA3B***
@@ -32,12 +32,13 @@ export class ListGroupsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page for paging in a paged query. Default value: 20. Maximum value: 2000.
+   * The maximum number of entries to return on each page during paging for a paged query. Default value: 20. Maximum value: 2000.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * Specifies whether to use the NextToken method to retrieve the vulnerability list. If this parameter is used, TotalCount is not returned. Valid values:
@@ -55,6 +56,7 @@ export class ListGroupsRequest extends $dara.Model {
       lang: 'Lang',
       nextToken: 'NextToken',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       useNextToken: 'UseNextToken',
     };
   }
@@ -65,6 +67,7 @@ export class ListGroupsRequest extends $dara.Model {
       lang: 'string',
       nextToken: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       useNextToken: 'boolean',
     };
   }

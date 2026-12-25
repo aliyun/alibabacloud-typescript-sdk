@@ -21,10 +21,12 @@ export class GetAttackEventDetailRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       id: 'Id',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -32,6 +34,7 @@ export class GetAttackEventDetailRequest extends $dara.Model {
     return {
       id: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

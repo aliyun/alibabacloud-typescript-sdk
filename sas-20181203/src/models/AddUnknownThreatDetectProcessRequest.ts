@@ -78,17 +78,21 @@ export class AddUnknownThreatDetectProcessRequest extends $dara.Model {
   handleRemark?: string;
   /**
    * @remarks
-   * The list of processes.
+   * The process list.
    */
   processList?: AddUnknownThreatDetectProcessRequestProcessList[];
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The list of asset UUIDs to which the processes are to be added.
+   * The list of UUIDs of the assets to which the process is to be added.
    */
   uuidList?: string[];
   static names(): { [key: string]: string } {

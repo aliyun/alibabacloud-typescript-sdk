@@ -33,7 +33,7 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   defensePath?: string;
   /**
    * @remarks
-   * The excluded files.
+   * The excluded file.
    * 
    * @example
    * /usr/test/aa
@@ -57,7 +57,7 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   excludeFileType?: string;
   /**
    * @remarks
-   * Defense mode. Valid values:
+   * The Defense mode. Valid values:
    * - **0**: Basic pattern (whitelist).
    * - **1**: Complex pattern (blacklist).
    * 
@@ -69,7 +69,7 @@ export class AddSasContainerWebDefenseRuleRequestPathConfDTOList extends $dara.M
   guardType?: number;
   /**
    * @remarks
-   * The included files.
+   * The included file.
    * 
    * @example
    * /usr/test/t1
@@ -139,6 +139,10 @@ export class AddSasContainerWebDefenseRuleRequest extends $dara.Model {
    */
   pathConfDTOList?: AddSasContainerWebDefenseRuleRequestPathConfDTOList[];
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

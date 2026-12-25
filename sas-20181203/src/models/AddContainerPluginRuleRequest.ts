@@ -25,10 +25,18 @@ export class AddContainerPluginRuleRequest extends $dara.Model {
    * 1
    */
   mode?: number;
+  /**
+   * @remarks
+   * The ID of the member account (Alibaba Cloud account) in the resource folder.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The name of the rule. The name must be 1 to 80 characters in length and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_). Note: The rule name must be unique within the same account.
+   * The name of the rule. The name must be 1 to 80 characters in length and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_). The rule name must be unique for each user.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListOpaClusterStrategyNewRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number during paging in a paged query.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class ListOpaClusterStrategyNewRequest extends $dara.Model {
   label?: string[];
   /**
    * @remarks
-   * The number of entries per page in a paged query.
+   * The number of entries to display on the current page during paging in a paged query.
    * 
    * @example
    * 20
@@ -31,7 +31,16 @@ export class ListOpaClusterStrategyNewRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The policy name.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The Policy Name.
    */
   strategyName?: string[];
   static names(): { [key: string]: string } {
@@ -40,6 +49,7 @@ export class ListOpaClusterStrategyNewRequest extends $dara.Model {
       imageName: 'ImageName',
       label: 'Label',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       strategyName: 'StrategyName',
     };
   }
@@ -50,6 +60,7 @@ export class ListOpaClusterStrategyNewRequest extends $dara.Model {
       imageName: { 'type': 'array', 'itemType': 'string' },
       label: { 'type': 'array', 'itemType': 'string' },
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       strategyName: { 'type': 'array', 'itemType': 'string' },
     };
   }

@@ -3,6 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeNeedAsyncQueryRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The type of the query. Valid values:
@@ -17,12 +18,14 @@ export class DescribeNeedAsyncQueryRequest extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

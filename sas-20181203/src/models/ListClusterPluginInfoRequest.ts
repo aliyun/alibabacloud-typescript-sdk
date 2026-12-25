@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListClusterPluginInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster IDs.
+   * The list of cluster IDs.
    * 
    * This parameter is required.
    */
@@ -13,8 +13,8 @@ export class ListClusterPluginInfoRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -28,11 +28,21 @@ export class ListClusterPluginInfoRequest extends $dara.Model {
    * alihips
    */
   pluginName?: string;
+  /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterIds: 'ClusterIds',
       lang: 'Lang',
       pluginName: 'PluginName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -41,6 +51,7 @@ export class ListClusterPluginInfoRequest extends $dara.Model {
       clusterIds: { 'type': 'array', 'itemType': 'string' },
       lang: 'string',
       pluginName: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

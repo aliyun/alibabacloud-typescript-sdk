@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyContainerPluginRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type for requests and responses. Default value: **zh**. Valid values:
+   * The language type of the request and response messages. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -16,17 +16,18 @@ export class ModifyContainerPluginRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The action mode of the rule. Valid values:
-   * - **1**: Alert.
-   * - **2**: Block.
+   * - **1**: alert
+   * - **2**: block
    * 
    * @example
    * 1
    */
   mode?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The rule ID.
-   * > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to obtain this parameter.
+   * > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to query the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -45,8 +46,8 @@ export class ModifyContainerPluginRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The rule type. Valid values:
-   * - **0**: User-defined.
-   * - **1**: System built-in.
+   * - **0**: custom
+   * - **1**: built-in
    * 
    * @example
    * 0
@@ -66,6 +67,7 @@ export class ModifyContainerPluginRuleRequest extends $dara.Model {
     return {
       lang: 'Lang',
       mode: 'Mode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleId: 'RuleId',
       ruleName: 'RuleName',
       ruleType: 'RuleType',
@@ -78,6 +80,7 @@ export class ModifyContainerPluginRuleRequest extends $dara.Model {
     return {
       lang: 'string',
       mode: 'number',
+      resourceDirectoryAccountId: 'number',
       ruleId: 'number',
       ruleName: 'string',
       ruleType: 'number',

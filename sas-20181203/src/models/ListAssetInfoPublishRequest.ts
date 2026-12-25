@@ -5,15 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class ListAssetInfoPublishRequest extends $dara.Model {
   /**
    * @remarks
-   * An extension field. This parameter is currently not used.
+   * The extended field. This field is currently unused.
    * 
    * @example
    * test
    */
   name?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The list of server UUIDs to query.
+   * The UUIDs of the servers to query.
    * 
    * This parameter is required.
    */
@@ -21,6 +22,7 @@ export class ListAssetInfoPublishRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       name: 'Name',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuidList: 'UuidList',
     };
   }
@@ -28,6 +30,7 @@ export class ListAssetInfoPublishRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       name: 'string',
+      resourceDirectoryAccountId: 'number',
       uuidList: { 'type': 'array', 'itemType': 'string' },
     };
   }

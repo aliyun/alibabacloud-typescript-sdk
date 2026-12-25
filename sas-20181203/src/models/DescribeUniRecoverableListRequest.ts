@@ -21,7 +21,7 @@ export class DescribeUniRecoverableListRequest extends $dara.Model {
   database?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paged query. The default value for paging is 20. If this parameter is left empty, 20 entries are returned.
+   * The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging.
    * > Specify a value for PageSize.
    * 
    * @example
@@ -31,7 +31,7 @@ export class DescribeUniRecoverableListRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the anti-ransomware backup policy for the database.
-   * >You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
+   * > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to query the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -39,12 +39,14 @@ export class DescribeUniRecoverableListRequest extends $dara.Model {
    * 123
    */
   policyId?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
       database: 'Database',
       pageSize: 'PageSize',
       policyId: 'PolicyId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -54,6 +56,7 @@ export class DescribeUniRecoverableListRequest extends $dara.Model {
       database: 'string',
       pageSize: 'number',
       policyId: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

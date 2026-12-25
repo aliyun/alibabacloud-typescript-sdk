@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListSasContainerWebDefenseRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The conditions for searching assets. This parameter is in JSON format and contains the following fields:
-   * - **name**: The search item.
-   * - **value**: The value of the search item.
-   * - **logicalExp**: The logical relationship among multiple search item values. Valid values:
-   *     - **OR**: The search item values are evaluated by using the OR operator.
-   *     - **AND**: The search item values are evaluated by using the AND operator.
+   * Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:
+   * - **name**: The search field.
+   * - **value**: The value of the search field.
+   * - **logicalExp**: The logical relationship between multiple values of the search field. Valid values:
+   *     - **OR**: The values have an **OR** relationship.
+   *     - **AND**: The values have an **AND** relationship.
    * 
    * @example
    * [{\"name\":\"ruleName\",\"value\":\"test-1818\",\"logicalExp\":\"AND\"}]
@@ -18,7 +18,7 @@ export class ListSasContainerWebDefenseRuleRequest extends $dara.Model {
   criteria?: string;
   /**
    * @remarks
-   * The page number of the current page in a paged query. Minimum value: 1. Default value: 1.
+   * The page number of the current page during paging in a paged query. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -26,10 +26,10 @@ export class ListSasContainerWebDefenseRuleRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The logical relationship among multiple search conditions. Valid values:
+   * Sets the logical relationship between multiple search conditions. Valid values:
    * 
-   * - **OR**: The search conditions are evaluated by using the OR operator.
-   * - **AND**: The search conditions are evaluated by using the AND operator.
+   * - **OR**: The search conditions have an **OR** relationship.
+   * - **AND**: The search conditions have an **AND** relationship.
    * 
    * @example
    * OR
@@ -37,18 +37,24 @@ export class ListSasContainerWebDefenseRuleRequest extends $dara.Model {
   logicalExp?: string;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Default value: **20**, which indicates that 20 entries are displayed per page.
+   * Settings for paging in a paged query. The number of assets displayed on each page. Default value: **20**, which indicates that 20 assets are displayed on each page.
    * 
    * @example
    * 50
    */
   pageSize?: number;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       criteria: 'Criteria',
       currentPage: 'CurrentPage',
       logicalExp: 'LogicalExp',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -58,6 +64,7 @@ export class ListSasContainerWebDefenseRuleRequest extends $dara.Model {
       currentPage: 'number',
       logicalExp: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

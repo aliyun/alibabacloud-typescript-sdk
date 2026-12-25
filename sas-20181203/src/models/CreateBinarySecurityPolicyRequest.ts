@@ -23,7 +23,7 @@ export class CreateBinarySecurityPolicyRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The policy content in JSON format. Valid keys:
+   * The content of the policy. The value is in JSON format. Valid keys:
    * - **policyMode**: the policy type. Default value: requireAttestor.
    * - **requiredAttestors**: the required attestors.
    * 
@@ -35,7 +35,7 @@ export class CreateBinarySecurityPolicyRequest extends $dara.Model {
   policy?: string;
   /**
    * @remarks
-   * The remark.
+   * The remarks.
    * > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.
    * 
    * @example
@@ -43,6 +43,10 @@ export class CreateBinarySecurityPolicyRequest extends $dara.Model {
    */
   remark?: string;
   /**
+   * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -58,9 +62,9 @@ export class CreateBinarySecurityPolicyRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The policy status. Valid values:
-   * - **enabled**: Enables the policy.
-   * - **disabled**: Disables the policy.
+   * The status of the policy. Valid values:
+   * - **enabled**: enables the policy.
+   * - **disabled**: disables the policy.
    * 
    * @example
    * enabled

@@ -13,19 +13,20 @@ export class GetImageEventOperationRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The language of the content within the request and response. Valid values:
-   * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * The language of the request and response. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       id: 'Id',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -33,6 +34,7 @@ export class GetImageEventOperationRequest extends $dara.Model {
     return {
       id: 'number',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

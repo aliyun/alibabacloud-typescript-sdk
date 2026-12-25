@@ -25,6 +25,11 @@ export class DescribeReportRecipientStatusRequest extends $dara.Model {
    */
   recipients?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The IP address of the access source.
    * 
@@ -36,6 +41,7 @@ export class DescribeReportRecipientStatusRequest extends $dara.Model {
     return {
       lang: 'Lang',
       recipients: 'Recipients',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -44,6 +50,7 @@ export class DescribeReportRecipientStatusRequest extends $dara.Model {
     return {
       lang: 'string',
       recipients: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

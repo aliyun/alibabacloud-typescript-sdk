@@ -13,7 +13,7 @@ export class CreateOssScanConfigRequest extends $dara.Model {
   allKeyPrefix?: boolean;
   /**
    * @remarks
-   * Specifies whether to add new OSS buckets to this policy by default. Valid values:
+   * Specifies whether to add OSS buckets to this policy by default. Valid values:
    * - **true**: yes.
    * - **false**: no.
    * 
@@ -36,7 +36,7 @@ export class CreateOssScanConfigRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds this value, decompression stops, but the scan of already decompressed files is not affected.
+   * The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression operation stops immediately. The scanning of already decompressed files is not affected.
    * 
    * @example
    * 100
@@ -44,7 +44,7 @@ export class CreateOssScanConfigRequest extends $dara.Model {
   decompressMaxFileCount?: number;
   /**
    * @remarks
-   * The maximum number of decompression layers for nested archives. Minimum value: 1. Maximum value: 5. If the nesting depth exceeds this value, decompression stops, but the scan of already decompressed files is not affected.
+   * The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression operation stops immediately. The scanning of already decompressed files is not affected.
    * 
    * @example
    * 1
@@ -58,16 +58,16 @@ export class CreateOssScanConfigRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to perform a dry run. Valid values:
-   * - **true**: performs a dry run without executing the actual operation.
-   * - **false**: executes the actual operation.
+   * - **true**: performs a dry run only. The request is checked but no actual operation is performed.
+   * - **false**: performs the actual operation.
    * Default value: false.
    */
   dryRun?: boolean;
   /**
    * @remarks
    * Specifies whether to enable the policy. Valid values:
-   * - **1**: enabled.
-   * - **0**: disabled.
+   * - **1**: Enabled.
+   * - **0**: Disabled.
    * 
    * @example
    * 1
@@ -75,7 +75,7 @@ export class CreateOssScanConfigRequest extends $dara.Model {
   enable?: number;
   /**
    * @remarks
-   * The end time of the scan, in the HH:mm:ss format.
+   * The end time of the scan. The time is in the HH:mm:ss format.
    * 
    * @example
    * 01:01:00
@@ -88,12 +88,12 @@ export class CreateOssScanConfigRequest extends $dara.Model {
   keyPrefixList?: string[];
   /**
    * @remarks
-   * The list of file name extensions to scan.
+   * The list of file name extensions to be scanned.
    */
   keySuffixList?: string[];
   /**
    * @remarks
-   * The timestamp after which the files to be scanned were last modified. Unit: milliseconds.
+   * The start timestamp for the last modification time of the files to be scanned. Only files modified after the specified timestamp are scanned. Unit: milliseconds.
    * 
    * @example
    * 1724301769834
@@ -116,18 +116,22 @@ export class CreateOssScanConfigRequest extends $dara.Model {
    */
   realTimeIncr?: boolean;
   /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource directory.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The days of the week when the scan is performed, represented by numbers.
+   * The scan days of the week. The numbers represent the days of the week.
    */
   scanDayList?: number[];
   /**
    * @remarks
-   * The source service. Valid values:
+   * The business source. Valid values:
    * - **OSS**: OSS.
    * - **NAS**: NAS.
    * 
@@ -137,7 +141,7 @@ export class CreateOssScanConfigRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The start time of the scan, in the HH:mm:ss format.
+   * The start time of the scan. The time is in the HH:mm:ss format.
    * 
    * @example
    * 00:00:00

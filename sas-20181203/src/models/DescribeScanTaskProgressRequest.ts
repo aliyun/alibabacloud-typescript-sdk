@@ -4,9 +4,14 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribeScanTaskProgressRequest extends $dara.Model {
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The ID of the virus scan task that you want to query.
-   * > You can call the [StartVirusScanTask](~~StartVirusScanTask~~) operation to obtain this parameter.
+   * The ID of the virus scan task to query.
+   * > You can call the [StartVirusScanTask](~~StartVirusScanTask~~) operation to retrieve this parameter.
    * 
    * This parameter is required.
    * 
@@ -16,12 +21,14 @@ export class DescribeScanTaskProgressRequest extends $dara.Model {
   taskId?: number;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       taskId: 'TaskId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       taskId: 'number',
     };
   }

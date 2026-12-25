@@ -19,15 +19,18 @@ export class ListPrivateRegistryListRequest extends $dara.Model {
    * harbor
    */
   registryType?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       registryType: 'RegistryType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       registryType: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

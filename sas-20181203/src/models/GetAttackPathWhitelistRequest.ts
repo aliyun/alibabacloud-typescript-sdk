@@ -14,15 +14,26 @@ export class GetAttackPathWhitelistRequest extends $dara.Model {
    * apwl-b33dec0acf9b42aabde032d656c0****
    */
   attackPathWhitelistId?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >To obtain this parameter, invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       attackPathWhitelistId: 'AttackPathWhitelistId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       attackPathWhitelistId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

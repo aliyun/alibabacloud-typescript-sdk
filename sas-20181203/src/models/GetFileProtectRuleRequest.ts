@@ -5,21 +5,24 @@ import * as $dara from '@darabonba/typescript';
 export class GetFileProtectRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the rule.
+   * The rule ID.
    * 
    * @example
    * 245
    */
   id?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       id: 'Id',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       id: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

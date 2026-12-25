@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePropertyScaItemResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of middleware Asset Fingerprints entries returned on the current page.
    * 
    * @example
    * 20
@@ -13,7 +13,7 @@ export class DescribePropertyScaItemResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number during paging in a paged query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribePropertyScaItemResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.
    * 
    * @example
    * 20
@@ -29,7 +29,7 @@ export class DescribePropertyScaItemResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of middleware Asset Fingerprints entries returned.
    * 
    * @example
    * 27
@@ -65,15 +65,14 @@ export class DescribePropertyScaItemResponseBodyPageInfo extends $dara.Model {
 export class DescribePropertyScaItemResponseBodyPropertyItems extends $dara.Model {
   /**
    * @remarks
-   * The type of the middleware, database, or web service. Valid values:
-   * 
-   * *   **system_service**: system service
-   * *   **software_library**: software library
-   * *   **docker_component**: container component
-   * *   **database**: database
-   * *   **web_container**: web container
-   * *   **jar**: JAR package
-   * *   **web_framework**: web framework
+   * The type of the middleware, database, or web service. Valid values:  
+   * - **system_service**: system service
+   * - **software_library**: software library
+   * - **docker_component**: container component
+   * - **database**: database
+   * - **web_container**: web container
+   * - **jar**: JAR package
+   * - **web_framework**: web framework
    * 
    * @example
    * docker_component
@@ -81,7 +80,7 @@ export class DescribePropertyScaItemResponseBodyPropertyItems extends $dara.Mode
   bizType?: string;
   /**
    * @remarks
-   * The number of servers on which the middleware is run.
+   * The number of servers associated with the middleware.
    * 
    * @example
    * 23
@@ -138,12 +137,12 @@ export class DescribePropertyScaItemResponseBody extends $dara.Model {
   pageInfo?: DescribePropertyScaItemResponseBodyPageInfo;
   /**
    * @remarks
-   * An array that consists of the information about middleware fingerprints.
+   * The middleware Asset Fingerprints entries.
    */
   propertyItems?: DescribePropertyScaItemResponseBodyPropertyItems[];
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 3F4236AB-7070-538D-85EB-98EBFE6C****

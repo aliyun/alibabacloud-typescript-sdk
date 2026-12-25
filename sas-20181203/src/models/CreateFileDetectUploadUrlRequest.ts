@@ -13,7 +13,7 @@ export class CreateFileDetectUploadUrlRequestHashKeyContextList extends $dara.Mo
   fileSize?: number;
   /**
    * @remarks
-   * The file hash value.
+   * The file hash.
    * 
    * @example
    * 30319dd5cee8f894766e479cac170da0
@@ -56,6 +56,10 @@ export class CreateFileDetectUploadUrlRequest extends $dara.Model {
    */
   hashKeyList?: string[];
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

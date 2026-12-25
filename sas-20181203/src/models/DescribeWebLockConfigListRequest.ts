@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWebLockConfigListRequest extends $dara.Model {
   /**
    * @remarks
-   * The configuration ID of the protected directory.
+   * The ID of the protected directory configuration.
    * 
    * @example
    * 1404656
@@ -13,28 +13,27 @@ export class DescribeWebLockConfigListRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The language of the content within the request and response. Valid values:
-   * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * The language of the request and response. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The IP address of the access source.
    * 
    * @example
-   * 1.2.3.4
+   * 123.24.XX.XX
    */
   sourceIp?: string;
   /**
    * @remarks
-   * The UUID of the server.
-   * 
-   * >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUID.
+   * The UUID of the server whose protection settings you want to query.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -46,6 +45,7 @@ export class DescribeWebLockConfigListRequest extends $dara.Model {
     return {
       id: 'Id',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       uuid: 'Uuid',
     };
@@ -55,6 +55,7 @@ export class DescribeWebLockConfigListRequest extends $dara.Model {
     return {
       id: 'number',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       uuid: 'string',
     };

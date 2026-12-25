@@ -27,6 +27,7 @@ export class ListOssScanConfigRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The business source. Valid values:
@@ -42,6 +43,7 @@ export class ListOssScanConfigRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       name: 'Name',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
     };
   }
@@ -51,6 +53,7 @@ export class ListOssScanConfigRequest extends $dara.Model {
       currentPage: 'number',
       name: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
     };
   }

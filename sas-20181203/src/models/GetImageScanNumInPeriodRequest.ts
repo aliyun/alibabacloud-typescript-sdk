@@ -13,15 +13,18 @@ export class GetImageScanNumInPeriodRequest extends $dara.Model {
    * 7
    */
   pastDay?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       pastDay: 'PastDay',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       pastDay: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

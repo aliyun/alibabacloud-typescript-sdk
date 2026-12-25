@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class HandleMaliciousFilesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to determine the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
    * 
    * @example
    * 200

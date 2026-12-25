@@ -3,44 +3,18 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribePropertyPortItemRequest extends $dara.Model {
-  /**
-   * @remarks
-   * The page number of the current page to display in a paged query.
-   * 
-   * @example
-   * 1
-   */
   currentPage?: number;
-  /**
-   * @remarks
-   * Specifies whether to forcibly refresh the data to be queried.
-   * 
-   * @example
-   * true
-   */
   forceFlush?: boolean;
-  /**
-   * @remarks
-   * The maximum number of entries to display on each page in a paged query.
-   * 
-   * @example
-   * 5
-   */
   pageSize?: number;
-  /**
-   * @remarks
-   * The port number.
-   * 
-   * @example
-   * 22
-   */
   port?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
       forceFlush: 'ForceFlush',
       pageSize: 'PageSize',
       port: 'Port',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -50,6 +24,7 @@ export class DescribePropertyPortItemRequest extends $dara.Model {
       forceFlush: 'boolean',
       pageSize: 'number',
       port: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

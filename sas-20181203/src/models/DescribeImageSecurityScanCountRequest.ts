@@ -15,7 +15,7 @@ export class DescribeImageSecurityScanCountRequest extends $dara.Model {
    * @remarks
    * Specifies whether the event is handled. Valid values:
    * - **Y**: Handled. 
-   * - **N**: Not handled. 
+   * - **N**: Unhandled. 
    * - **A**: All.
    * 
    * @example
@@ -24,7 +24,7 @@ export class DescribeImageSecurityScanCountRequest extends $dara.Model {
   dealed?: string;
   /**
    * @remarks
-   * The SHA256 value of the image digest.
+   * The SHA-256 value of the image digest.
    * 
    * @example
    * a7978d51f5eddf7612ab15ae46bd4b4257bf59da77c2aafc9d9d8ab41bb3****
@@ -56,7 +56,7 @@ export class DescribeImageSecurityScanCountRequest extends $dara.Model {
   repoId?: string;
   /**
    * @remarks
-   * The instance ID of the container image.
+   * The container image instance ID.
    * 
    * > Invoke the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
    * 
@@ -74,7 +74,16 @@ export class DescribeImageSecurityScanCountRequest extends $dara.Model {
   repoRegionId?: string;
   /**
    * @remarks
-   * The scan scope.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The scan range.
    */
   scanRange?: string[];
   /**
@@ -92,6 +101,7 @@ export class DescribeImageSecurityScanCountRequest extends $dara.Model {
       repoId: 'RepoId',
       repoInstanceId: 'RepoInstanceId',
       repoRegionId: 'RepoRegionId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanRange: 'ScanRange',
       uuids: 'Uuids',
     };
@@ -107,6 +117,7 @@ export class DescribeImageSecurityScanCountRequest extends $dara.Model {
       repoId: 'string',
       repoInstanceId: 'string',
       repoRegionId: 'string',
+      resourceDirectoryAccountId: 'number',
       scanRange: { 'type': 'array', 'itemType': 'string' },
       uuids: { 'type': 'array', 'itemType': 'string' },
     };

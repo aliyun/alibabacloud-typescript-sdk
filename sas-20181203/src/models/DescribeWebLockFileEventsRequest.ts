@@ -48,6 +48,7 @@ export class DescribeWebLockFileEventsRequest extends $dara.Model {
    * test-ecs
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The beginning of the time range to query. The value is a UNIX timestamp.
@@ -71,6 +72,7 @@ export class DescribeWebLockFileEventsRequest extends $dara.Model {
       pageSize: 'PageSize',
       processName: 'ProcessName',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       tsBegin: 'TsBegin',
       tsEnd: 'TsEnd',
     };
@@ -83,6 +85,7 @@ export class DescribeWebLockFileEventsRequest extends $dara.Model {
       pageSize: 'number',
       processName: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       tsBegin: 'number',
       tsEnd: 'number',
     };

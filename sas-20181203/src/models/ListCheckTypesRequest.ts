@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCheckTypesRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number. Default value: **1**.
+   * The number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,10 +13,10 @@ export class ListCheckTypesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * en
@@ -24,19 +24,19 @@ export class ListCheckTypesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of entries per page. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-   * 
-   * >  We recommend that you do not leave this parameter empty.
+   * The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned per page during paging.
+   * > Specify a value for this parameter.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The ID of the baseline.
    * 
-   * >  You can call the [DescribeCheckWarningSummary](https://help.aliyun.com/document_detail/116179.html) operation to query the IDs of baselines.
+   * > You can call the [DescribeCheckWarningSummary](https://help.aliyun.com/document_detail/116179.html) operation to obtain the baseline ID.
    * 
    * @example
    * 34
@@ -44,21 +44,20 @@ export class ListCheckTypesRequest extends $dara.Model {
   riskId?: number;
   /**
    * @remarks
-   * Whether to query the check item list. The default value is false. Valid values:
+   * Specifies whether to query the list of check items. Default value: false. Valid values:
    * 
-   * - **false**: Not Query
-   * - **true**: Query
+   * - **false**: no
+   * - **true**: yes
    * 
    * @example
-   * false
+   * true
    */
   showChecks?: boolean;
   /**
    * @remarks
-   * The data source. Default value: **default**. Valid values:
-   * 
-   * *   **agentless**: The check items of baselines for agentless detection.
-   * *   **default**: The check items of baselines for hosts.
+   * The source of the data. Valid values:
+   * - **default**: host baseline
+   * - **agentless**: agentless baseline
    * 
    * @example
    * agentless
@@ -67,8 +66,7 @@ export class ListCheckTypesRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the server.
-   * 
-   * >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID.
    * 
    * @example
    * 293b07cb-db2d-4f39-941f-b2e4abb8****
@@ -79,6 +77,7 @@ export class ListCheckTypesRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskId: 'RiskId',
       showChecks: 'ShowChecks',
       source: 'Source',
@@ -91,6 +90,7 @@ export class ListCheckTypesRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       riskId: 'number',
       showChecks: 'boolean',
       source: 'string',

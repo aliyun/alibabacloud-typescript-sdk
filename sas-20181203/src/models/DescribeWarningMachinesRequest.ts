@@ -93,6 +93,7 @@ export class DescribeWarningMachinesRequest extends $dara.Model {
    * 10
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The ID of the risk item.
@@ -151,6 +152,7 @@ export class DescribeWarningMachinesRequest extends $dara.Model {
       lang: 'Lang',
       machineName: 'MachineName',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskId: 'RiskId',
       sourceIp: 'SourceIp',
       strategyId: 'StrategyId',
@@ -170,6 +172,7 @@ export class DescribeWarningMachinesRequest extends $dara.Model {
       lang: 'string',
       machineName: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       riskId: 'number',
       sourceIp: 'string',
       strategyId: 'number',

@@ -10,15 +10,22 @@ export class GetModuleConfigStatusShrinkRequest extends $dara.Model {
    * This parameter is required.
    */
   moduleNamesShrink?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       moduleNamesShrink: 'ModuleNames',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       moduleNamesShrink: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

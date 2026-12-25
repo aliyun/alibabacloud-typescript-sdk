@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeLogstoreStorageRequest extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the request source. Set this parameter to **sas**.
+   * The source identifier of the request. The value is fixed to **sas**.
    * 
    * This parameter is required.
    * 
@@ -15,18 +15,28 @@ export class DescribeLogstoreStorageRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The language type of the request and response messages. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       from: 'From',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -34,6 +44,7 @@ export class DescribeLogstoreStorageRequest extends $dara.Model {
     return {
       from: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentlessAssetRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page during paging in a paged query.
+   * The page number of the current page during paging for a paged query.
    * 
    * @example
    * 1
@@ -46,7 +46,7 @@ export class ListAgentlessAssetRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page during paging in a paged query.
+   * The maximum number of entries to return per page during paging for a paged query.
    * 
    * @example
    * 10
@@ -61,6 +61,11 @@ export class ListAgentlessAssetRequest extends $dara.Model {
    */
   platform?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The region ID.
    * 
@@ -70,11 +75,13 @@ export class ListAgentlessAssetRequest extends $dara.Model {
   scanRegionId?: string;
   /**
    * @remarks
-   * The object type of the detection. Valid values:
+   * The object type. Valid values:
    * 
    * - **3**: user snapshot
    * 
    * - **4**: custom image
+   * 
+   * This parameter is required. If this parameter is not specified, the service returns InvalidTargetTypeParam (HTTP 400).
    * 
    * @example
    * 1
@@ -89,6 +96,7 @@ export class ListAgentlessAssetRequest extends $dara.Model {
       instanceName: 'InstanceName',
       pageSize: 'PageSize',
       platform: 'Platform',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanRegionId: 'ScanRegionId',
       targetType: 'TargetType',
     };
@@ -103,6 +111,7 @@ export class ListAgentlessAssetRequest extends $dara.Model {
       instanceName: 'string',
       pageSize: 'number',
       platform: 'string',
+      resourceDirectoryAccountId: 'number',
       scanRegionId: 'string',
       targetType: 'number',
     };

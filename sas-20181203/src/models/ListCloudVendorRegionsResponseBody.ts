@@ -5,41 +5,43 @@ import * as $dara from '@darabonba/typescript';
 export class ListCloudVendorRegionsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The area to which the region belongs. The valid values vary based on the value of the Vendor parameter.
+   * The area to which the region belongs. The value varies based on the Vendor type. Valid values:
+   * - If **Vendor** is set to Tencent:
+   *   - **cn**: China
+   *   - **southeast_asia**: Southeast Asia
+   *   - **northeast_asia**: Northeast Asia
+   *   - **southern_asia**: South Asia
+   *   - **north_America**: North America
+   *   - **south_America**: South America
+   *   - **western_America**: Western US
+   *   - **eastern_America**: Eastern US
+   *   - **european**: Europe
    * 
-   * *   Valid values if **Vendor** is set to Tencent:
-   * *   **cn**: China
-   * *   **southeast_asia**: Southeast Asia Pacific
-   * *   **northeast_asia**: Northeast Asia Pacific
-   * *   **southern_asia**: South Asia Pacific
-   * *   **north_America**: North America
-   * *   **south_America**: South America
-   * *   **western_America**: Western United States
-   * *   **eastern_America**: Eastern United States
-   * *   **european**: Europe
-   * *   Valid values if **Vendor** is set to HUAWEICLOUD:
-   * *   **cn**: China
-   * *   **africa**: Africa
-   * *   **latin_america**: Latin America
-   * *   **asia**: Asia Pacific
-   * *   Valid values if **Vendor** is set to Azure:
-   * *   **middle_east**: Middle East
-   * *   **south_america**: South America
-   * *   **canada**: Canada
-   * *   **asia-pacific**: Asia Pacific
-   * *   **europe**: Europe
-   * *   **africa**: Africa
-   * *   **us**: United States
-   * *   **other**: other regions
-   * *   Valid values if **Vendor** is set to AWS:
-   * *   **cn**: China
-   * *   **us**: United States
-   * *   **eu**: Europe
-   * *   **asia**: Asia Pacific
-   * *   **south_america**: South America
-   * *   **me**: Middle East
-   * *   **ca**: Canada
-   * *   **af**: Africa
+   * - If **Vendor** is set to HUAWEICLOUD:
+   *   - **cn**: China
+   *   - **africa**: Africa
+   *   - **latin_america**: Latin America
+   *   - **asia**: Asia-Pacific
+   * 
+   * - If **Vendor** is set to Azure:
+   *   - **middle_east**: Middle East
+   *   - **south_america**: South America
+   *   - **canada**: Canada
+   *   - **asia_pacific**: Asia-Pacific
+   *   - **europe**: Europe
+   *   - **africa**: Africa
+   *   - **us**: United States
+   *   - **other**: Other
+   * 
+   * - If **Vendor** is set to AWS:
+   *   - **cn**: China
+   *   - **us**: United States
+   *   - **eu**: Europe
+   *   - **asia**: Asia-Pacific region
+   *   - **south_america**: South America
+   *   - **me**: Middle East
+   *   - **ca**: Canada
+   *   - **af**: Africa
    * 
    * @example
    * cn
@@ -47,10 +49,9 @@ export class ListCloudVendorRegionsResponseBodyData extends $dara.Model {
   area?: string;
   /**
    * @remarks
-   * Indicates whether the region is configured as a synchronization region on another site. Valid values:
-   * 
-   * *   **0**: The region is not configured as a synchronization region on another site.
-   * *   **1**: The region is configured as a synchronization region on another site.
+   * Indicates whether the region is configured as a synchronization site by other sites. Valid values:
+   * - **0**: Not configured by other sites.
+   * - **1**: Configured by other sites.
    * 
    * @example
    * 1
@@ -66,10 +67,9 @@ export class ListCloudVendorRegionsResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Indicates whether the region is configured as a synchronization region on this site. Valid values:
-   * 
-   * *   **0**: The region is not configured as a synchronization region on this site.
-   * *   **1**: The region is configured as a synchronization region on this site.
+   * Indicates whether the region is configured as a synchronization region by the current site. Valid values:
+   * - **0**: Not configured.
+   * - **1**: Configured.
    * 
    * @example
    * 0
@@ -105,7 +105,7 @@ export class ListCloudVendorRegionsResponseBodyData extends $dara.Model {
 export class ListCloudVendorRegionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code.
+   * The response code.
    * 
    * @example
    * 200
@@ -113,7 +113,7 @@ export class ListCloudVendorRegionsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The total number of returned entries.
+   * The total number of entries.
    * 
    * @example
    * 2
@@ -121,12 +121,12 @@ export class ListCloudVendorRegionsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The regions that the service provider supports.
+   * The list of region information supported by the cloud provider.
    */
   data?: ListCloudVendorRegionsResponseBodyData[];
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -134,7 +134,7 @@ export class ListCloudVendorRegionsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message returned.
+   * The detailed information about the error code.
    * 
    * @example
    * successful
@@ -142,7 +142,7 @@ export class ListCloudVendorRegionsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The unique identifier generated by Alibaba Cloud for the request.
    * 
    * @example
    * C87EC6AD-4590-5546-9DF6-B8956579D***
@@ -150,10 +150,10 @@ export class ListCloudVendorRegionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * The call status. Valid values:
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The operation is successful.
+   * - **false**: The operation fails.
    * 
    * @example
    * true

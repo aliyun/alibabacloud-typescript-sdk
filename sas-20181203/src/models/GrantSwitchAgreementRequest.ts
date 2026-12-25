@@ -5,10 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GrantSwitchAgreementRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether you agree to the data migration from the Hong Kong (China) region to the Singapore data center. Valid values:
-   * 
+   * Specifies whether to agree to the data migration from the Hong Kong (China) region to the Singapore data center. Valid values:
    * - **true**: Agree.
-   * 
    * - **false**: Disagree.
    * 
    * @example
@@ -17,19 +15,16 @@ export class GrantSwitchAgreementRequest extends $dara.Model {
   isAgree?: boolean;
   /**
    * @remarks
-   * Specifies whether the user confirms that the data migration from the Hong Kong (China) region to the Singapore data center has been completed.
-   * 
-   * - **true**: Confirmed. The user has confirmed that the data migration from the Hong Kong (China) region to the Singapore data center has been completed, and the notification pop-up window no longer needs to be displayed.
-   * - **false**: Not confirmed. The user has not confirmed that the data migration from the Hong Kong (China) region to the Singapore data center has been completed, and the notification pop-up window still needs to be displayed.
+   * Specifies whether the user has confirmed the data migration from the Hong Kong (China) region to the Singapore data center. Valid values:
+   * - **true**: Confirmed. The user has confirmed the data migration from the Hong Kong (China) region to the Singapore data center, and no notification pop-up is displayed subsequently.
+   * - **false**: Not confirmed. The user has not confirmed the data migration from the Hong Kong (China) region to the Singapore data center, and the notification pop-up is still displayed subsequently.
    */
   isConfirmed?: boolean;
   /**
    * @remarks
-   * Specifies whether to schedule data migration of data from the Hong Kong (China) region to the Singapore data center within 24 hours. Valid values:
-   * 
-   * - **true**: Schedule the switch within 24 hours.
-   * 
-   * - **false**: Do not schedule. For users who have cloud services in the Hong Kong (China) region, data migration will be automatically completed on March 5, 2026. For users who do not have cloud services in the Hong Kong (China) region, data migration will be automatically completed on November 17, 2025.
+   * Specifies whether to schedule the data migration from the Hong Kong (China) region to the Singapore data center within 24 hours. Valid values:
+   * - **true**: Schedules the switchover within 24 hours.
+   * - **false**: Does not schedule the switchover. For users who have cloud services in the Hong Kong (China) region, data migration is automatically completed on March 5, 2026. For users who do not have cloud services in the Hong Kong (China) region, data migration is automatically completed on November 17, 2025.
    * 
    * @example
    * true
@@ -37,20 +32,19 @@ export class GrantSwitchAgreementRequest extends $dara.Model {
   isImmediate?: boolean;
   /**
    * @remarks
-   * The language type for the request and response messages. Default value: **zh**. Valid values:
-   * 
-   * - **zh**: Chinese
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
    * - **en**: English.
    * 
    * @example
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The switch type. Valid values:
-   * 
-   * - **sg_switch**: data migration from the Hong Kong (China) region to the Singapore data center.
+   * The switchover type. Valid values:
+   * - **sg_switch**: Performs data migration from the Hong Kong (China) region to the Singapore data center.
    * 
    * @example
    * sg_switch
@@ -62,6 +56,7 @@ export class GrantSwitchAgreementRequest extends $dara.Model {
       isConfirmed: 'IsConfirmed',
       isImmediate: 'IsImmediate',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -72,6 +67,7 @@ export class GrantSwitchAgreementRequest extends $dara.Model {
       isConfirmed: 'boolean',
       isImmediate: 'boolean',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

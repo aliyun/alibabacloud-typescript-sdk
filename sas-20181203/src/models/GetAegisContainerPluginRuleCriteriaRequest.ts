@@ -13,6 +13,7 @@ export class GetAegisContainerPluginRuleCriteriaRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The matching condition value of the plugin.
@@ -24,6 +25,7 @@ export class GetAegisContainerPluginRuleCriteriaRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       value: 'Value',
     };
   }
@@ -31,6 +33,7 @@ export class GetAegisContainerPluginRuleCriteriaRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       value: 'string',
     };
   }

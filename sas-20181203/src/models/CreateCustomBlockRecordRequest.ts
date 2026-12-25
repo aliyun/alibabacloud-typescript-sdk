@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCustomBlockRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The IP address to block. Traffic from this IP address to the server is blocked.
+   * The single IP address to block. Traffic from this IP address to the server is blocked.
    * 
    * This parameter is required.
    * 
@@ -15,11 +15,9 @@ export class CreateCustomBlockRecordRequest extends $dara.Model {
   blockIp?: string;
   /**
    * @remarks
-   * The direction of traffic to block between the custom IP address and the server.
-   * 
-   * Valid values:
-   * - **in**: inbound
-   * - **out**: outbound
+   * The direction of traffic to block between the custom IP address and the server. Valid values:
+   * - **in**: inbound traffic.
+   * - **out**: outbound traffic.
    * 
    * This parameter is required.
    * 
@@ -29,7 +27,7 @@ export class CreateCustomBlockRecordRequest extends $dara.Model {
   bound?: string;
   /**
    * @remarks
-   * The expiration time of the policy. This value is a UNIX timestamp in milliseconds.
+   * The expiration time of the policy. The value is a UNIX timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -38,6 +36,10 @@ export class CreateCustomBlockRecordRequest extends $dara.Model {
    */
   expireTime?: number;
   /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -45,7 +47,7 @@ export class CreateCustomBlockRecordRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The UUIDs of the asset instances. Separate multiple UUIDs with commas (,). You can call DescribeCloudCenterInstances to obtain the UUIDs of asset instances.
+   * The list of UUIDs of the asset instances. Separate multiple UUIDs with commas (,). You can call the DescribeCloudCenterInstances operation to obtain the UUIDs of the asset instances.
    * 
    * This parameter is required.
    * 

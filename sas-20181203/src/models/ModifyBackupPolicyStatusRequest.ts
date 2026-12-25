@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyBackupPolicyStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the anti-ransomware policy that you want to enable or shutdown.
+   * The ID of the protection policy to start or shutdown.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ModifyBackupPolicyStatusRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The version of the policy that you want to enable or disable. Set the value to **2.0.0**.
+   * The version of the policy to enable or disable. Set the value to **2.0.0**, which indicates that the version of the policy to enable or disable is 2.0.0.
    * 
    * @example
    * 2.0.0
@@ -24,13 +24,18 @@ export class ModifyBackupPolicyStatusRequest extends $dara.Model {
    */
   policyVersion?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * Specifies whether to enable or disable the anti-ransomware policy. Valid values:
+   * Specifies whether to enable or disable the protection policy. Valid values:
    * 
-   * - **enabled**: Enables the anti-ransomware policy. After the policy is enabled, anti-ransomware can protect your server data by backing up data on specified servers based on your anti-ransomware policy.
-   * - **disabled**: Disables the anti-ransomware policy. After the policy is disabled, running backup tasks are stopped.
+   * - **enabled**: enables the protection policy. After the policy is enabled, the anti-ransomware feature protects your server data by backing up data on specified servers based on the protection policy.
+   * - **disabled**: disables the protection policy. After the policy is disabled, running backup nodes are stopped.
    * 
-   * > Backup tasks consume network bandwidth. Enable the policy during off-peak hours to execute data backup tasks.
+   * > Backup nodes consume network bandwidth when you execute them. We recommend that you enable the policy and execute data backup nodes during off-peak hours.
    * 
    * This parameter is required.
    * 
@@ -42,6 +47,7 @@ export class ModifyBackupPolicyStatusRequest extends $dara.Model {
     return {
       id: 'Id',
       policyVersion: 'PolicyVersion',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
     };
   }
@@ -50,6 +56,7 @@ export class ModifyBackupPolicyStatusRequest extends $dara.Model {
     return {
       id: 'number',
       policyVersion: 'string',
+      resourceDirectoryAccountId: 'number',
       status: 'string',
     };
   }

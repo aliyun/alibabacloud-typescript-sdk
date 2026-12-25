@@ -62,6 +62,7 @@ export class ListHoneypotPresetRequest extends $dara.Model {
    * mx-rouyi
    */
   presetName?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
@@ -71,6 +72,7 @@ export class ListHoneypotPresetRequest extends $dara.Model {
       nodeName: 'NodeName',
       pageSize: 'PageSize',
       presetName: 'PresetName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -83,6 +85,7 @@ export class ListHoneypotPresetRequest extends $dara.Model {
       nodeName: 'string',
       pageSize: 'number',
       presetName: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

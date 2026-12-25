@@ -13,7 +13,7 @@ export class ListInterceptionTargetPageRequest extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * Specifies the page number from which to display the query results. Default value: **1**.
    * 
    * @example
    * 1
@@ -21,12 +21,12 @@ export class ListInterceptionTargetPageRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The list of images included in the network object.
+   * The list of images contained in the network object.
    */
   imageList?: string[];
   /**
    * @remarks
-   * The namespace to which the network object belongs.
+   * The namespace of the network object.
    * 
    * @example
    * default
@@ -34,16 +34,17 @@ export class ListInterceptionTargetPageRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+   * Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
    * > Do not leave this parameter empty.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The list of tags included in the network object.
+   * The list of tags contained in the network object.
    */
   tagList?: string[];
   /**
@@ -70,6 +71,7 @@ export class ListInterceptionTargetPageRequest extends $dara.Model {
       imageList: 'ImageList',
       namespace: 'Namespace',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       tagList: 'TagList',
       targetName: 'TargetName',
       targetType: 'TargetType',
@@ -83,6 +85,7 @@ export class ListInterceptionTargetPageRequest extends $dara.Model {
       imageList: { 'type': 'array', 'itemType': 'string' },
       namespace: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       tagList: { 'type': 'array', 'itemType': 'string' },
       targetName: 'string',
       targetType: 'string',

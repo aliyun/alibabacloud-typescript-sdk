@@ -33,10 +33,12 @@ export class DescribePluginSummaryRequest extends $dara.Model {
    * alihips
    */
   pluginName?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
       pluginName: 'PluginName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -44,6 +46,7 @@ export class DescribePluginSummaryRequest extends $dara.Model {
     return {
       lang: 'string',
       pluginName: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

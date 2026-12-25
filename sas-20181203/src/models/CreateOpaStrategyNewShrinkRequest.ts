@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the policy in the cluster.
+   * The policy instance ID in the cluster.
    * 
-   * >Notice: This parameter is not required when creating a policy.</notice>
+   * >Notice: This parameter is not required when you create a policy.</notice>
    * 
    * @example
    * ack-p-1
@@ -17,8 +17,8 @@ export class CreateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
    * @remarks
    * Specifies whether all namespaces are included. Valid values:
    * 
-   * - **1**: Yes.
-   * - **0**: No.
+   * - **1**: yes
+   * - **0**: no
    * 
    * @example
    * 1
@@ -26,7 +26,8 @@ export class CreateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
   allNamespace?: number;
   /**
    * @remarks
-   * The ID of the cluster included in the policy. You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
+   * The ID of the cluster included in the policy.
+   * > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
    * 
    * @example
    * cc50d***015d2
@@ -36,7 +37,7 @@ export class CreateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
    * @remarks
    * The list of namespaces.
    * 
-   * >Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
+   * >Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
    */
   namespaceList?: string[];
   static names(): { [key: string]: string } {
@@ -118,7 +119,7 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
   label?: string[];
   /**
    * @remarks
-   * Specifies whether the policy applies to malicious images from the Internet. Valid values:
+   * Specifies whether the policy supports malicious images from the Internet. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -129,10 +130,14 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
   maliciousImage?: boolean;
   /**
    * @remarks
-   * The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
+   * The list of sources included in the check. If left empty, all sources are included. Limits the ACR image sources to which the rule applies. If omitted, no filtering by source is performed.
    */
   registryScopeShrink?: string;
   /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -141,9 +146,9 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
    * @remarks
    * The action to perform when the policy is matched. Valid values:
    * 
-   * - **1**: Alert.
-   * - **2**: Block.
-   * - **3**: Allow.
+   * - **1**: alert
+   * - **2**: block
+   * - **3**: allow
    * 
    * @example
    * 1
@@ -156,9 +161,10 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
   scopes?: CreateOpaStrategyNewShrinkRequestScopes[];
   /**
    * @remarks
-   * The policy ID. You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+   * The policy ID.
+   * > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
    * 
-   * <notice>This parameter is ignored when creating a policy.</notice>
+   * >Notice: This parameter is invalid when you create a policy.</notice>
    * 
    * @example
    * 16
@@ -174,7 +180,8 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
   strategyName?: string;
   /**
    * @remarks
-   * The policy template ID. You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+   * The policy template ID.
+   * > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
    * 
    * @example
    * 109
@@ -182,7 +189,7 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
   strategyTemplateId?: number;
   /**
    * @remarks
-   * Specifies whether the policy applies to unscanned images. Valid values:
+   * Specifies whether the policy supports unscanned images. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.

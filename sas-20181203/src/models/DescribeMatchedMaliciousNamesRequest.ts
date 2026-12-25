@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMatchedMaliciousNamesRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type for the request and response messages. Default value: **zh**. Valid values:
-   * 
-   * - **zh**: Chinese
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
    * - **en**: English.
    * 
    * @example
@@ -16,19 +15,29 @@ export class DescribeMatchedMaliciousNamesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The risk levels of the malicious samples in images to query. You can specify multiple values. Separate multiple values with commas (,). Valid values:
-   * - **serious**: urgent
-   * - **suspicious**: suspicious
-   * - **remind**: reminder.
+   * The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:
+   * - **serious**: Urgent.
+   * - **suspicious**: Suspicious.
+   * - **remind**: Reminder.
    * 
    * @example
    * serious
    */
   levels?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
       levels: 'Levels',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -36,6 +45,7 @@ export class DescribeMatchedMaliciousNamesRequest extends $dara.Model {
     return {
       lang: 'string',
       levels: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

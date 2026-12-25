@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotAttackerSourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page for paging in a paged query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListHoneypotAttackerSourceRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end time. The value is a UNIX timestamp.
+   * The end time in timestamp format.
    * 
    * @example
    * 1676945366221
@@ -32,12 +32,21 @@ export class ListHoneypotAttackerSourceRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paging query.
+   * The maximum number of entries to return on each page for paging in a paged query.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of risk levels.
@@ -53,7 +62,7 @@ export class ListHoneypotAttackerSourceRequest extends $dara.Model {
   srcIp?: string;
   /**
    * @remarks
-   * The start time. The value is a UNIX timestamp.
+   * The start time in timestamp format.
    * 
    * @example
    * 1674007632124
@@ -65,6 +74,7 @@ export class ListHoneypotAttackerSourceRequest extends $dara.Model {
       endTimeStamp: 'EndTimeStamp',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevelList: 'RiskLevelList',
       srcIp: 'SrcIp',
       startTimeStamp: 'StartTimeStamp',
@@ -77,6 +87,7 @@ export class ListHoneypotAttackerSourceRequest extends $dara.Model {
       endTimeStamp: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       riskLevelList: { 'type': 'array', 'itemType': 'string' },
       srcIp: 'string',
       startTimeStamp: 'number',

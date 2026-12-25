@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID of the server for which you want to query exception events.
+   * The ID of the cluster to which the server whose abnormal events you want to query belongs.
    * 
    * @example
    * c556c8133b5ad4378b7fc533ddbda****
@@ -13,7 +13,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The number of the page to return. Pages start from page **1**. Default value: **1**.
+   * The page number of the page to return. Pages start from page **1**. Default value: **1**.
    * 
    * This parameter is required.
    * 
@@ -32,7 +32,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   fuzzyMaliciousName?: string;
   /**
    * @remarks
-   * The image digest.
+   * The digest of the image.
    * 
    * @example
    * 6a5e103187b31a94592a47a5858617f7****
@@ -40,7 +40,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   imageDigest?: string;
   /**
    * @remarks
-   * The image layer.
+   * The layer of the image.
    * 
    * @example
    * 27213ad375b53628dd152a5ca****
@@ -48,7 +48,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   imageLayer?: string;
   /**
    * @remarks
-   * The image tag.
+   * The tag of the image.
    * 
    * @example
    * 0.2
@@ -66,7 +66,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:
+   * The severity levels of the malicious samples in images to query. You can specify multiple values separated by commas (,). Valid values:
    * - **serious**: Urgent
    * - **suspicious**: Suspicious
    * - **remind**: Reminder
@@ -77,7 +77,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   levels?: string;
   /**
    * @remarks
-   * The MD5 hash value of the malicious file.
+   * The MD5 hash of the malicious file.
    * 
    * @example
    * d836968041f7683b5459****
@@ -85,7 +85,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   maliciousMd5?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paging query. Default value: **20**.
+   * The maximum number of entries to return on each page during paging in a paged query. Default value: **20**.
    * 
    * This parameter is required.
    * 
@@ -104,7 +104,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   repoId?: string;
   /**
    * @remarks
-   * The instance ID of the container image.
+   * The ID of the Container Registry instance.
    * > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the instance ID from the **InstanceId** response parameter.
    * 
    * @example
@@ -122,7 +122,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   repoName?: string;
   /**
    * @remarks
-   * The namespace of the image repository.
+   * The name of the namespace to which the image repository belongs.
    * > Fuzzy search is supported.
    * 
    * @example
@@ -152,7 +152,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The scan ranges.
+   * The scan scopes.
    */
   scanRange?: string[];
   static names(): { [key: string]: string } {

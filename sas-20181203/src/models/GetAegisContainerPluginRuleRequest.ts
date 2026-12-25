@@ -15,7 +15,6 @@ export class GetAegisContainerPluginRuleRequest extends $dara.Model {
    * @remarks
    * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
-   * 
    * - **zh**: Chinese
    * - **en**: English
    * 
@@ -23,6 +22,7 @@ export class GetAegisContainerPluginRuleRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The rule type. Valid values:
@@ -37,6 +37,7 @@ export class GetAegisContainerPluginRuleRequest extends $dara.Model {
     return {
       id: 'Id',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleType: 'RuleType',
     };
   }
@@ -45,6 +46,7 @@ export class GetAegisContainerPluginRuleRequest extends $dara.Model {
     return {
       id: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleType: 'number',
     };
   }

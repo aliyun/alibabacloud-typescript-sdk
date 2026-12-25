@@ -39,6 +39,7 @@ export class ListUnknownThreatDetectStrategyRequest extends $dara.Model {
    * 20
    */
   pageSize?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The whitelist mode. Valid values:
@@ -56,6 +57,7 @@ export class ListUnknownThreatDetectStrategyRequest extends $dara.Model {
       id: 'Id',
       name: 'Name',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       studyMode: 'StudyMode',
     };
   }
@@ -66,6 +68,7 @@ export class ListUnknownThreatDetectStrategyRequest extends $dara.Model {
       id: 'string',
       name: 'string',
       pageSize: 'string',
+      resourceDirectoryAccountId: 'number',
       studyMode: 'string',
     };
   }

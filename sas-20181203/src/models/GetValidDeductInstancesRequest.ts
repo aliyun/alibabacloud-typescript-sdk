@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetValidDeductInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * Instance ID of the resource plan instance. You can call [QueryResourcePackageInstances]() to query instance ID.
+   * Instance ID of the resource plan instance. You can call the [QueryResourcePackageInstances](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2017-12-14-queryresourcepackageinstances) operation to query instance ID.
    * 
    * @example
    * sas_cspm_dp_cn-***80001
@@ -13,28 +13,30 @@ export class GetValidDeductInstancesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The code of the resource plan. Valid values:
+   * The code of the resource plan name. Valid values:
    * 
-   * - Vulnerability resource plan: **sas_vul_dp_cn**
-   * - CSPM resource plan: **sas_cspm_dp_cn**
-   * - Anti-virus Edition resource plan: **sas_viruspackage_dp_cn**
+   * - **sas_vul_dp_cn**: vulnerability resource plan
+   * - **sas_cspm_dp_cn**: CSPM resource plan
+   * - **sas_viruspackage_dp_cn**: Anti-virus Edition resource plan
    * 
    * @example
    * sas_vul_dp_cn
    */
   modules?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The status of the resource plan. Default value: valid. This parameter does not support modification.
+   * The status of the resource plan. Default value: valid. This parameter cannot be modified.
    * 
    * @example
-   * Available
+   * 1
    */
   status?: number;
   static names(): { [key: string]: string } {
     return {
       instanceId: 'InstanceId',
       modules: 'Modules',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
     };
   }
@@ -43,6 +45,7 @@ export class GetValidDeductInstancesRequest extends $dara.Model {
     return {
       instanceId: 'string',
       modules: 'string',
+      resourceDirectoryAccountId: 'number',
       status: 'number',
     };
   }

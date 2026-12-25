@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetInterceptionSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.
+   * Specifies the ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.
    * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
    * 
    * @example
@@ -14,13 +14,19 @@ export class GetInterceptionSummaryRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The list of cluster types to exclude.
+   * The list of excluded cluster types.
    */
   excludeClusterTypes?: string[];
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
       excludeClusterTypes: 'ExcludeClusterTypes',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -28,6 +34,7 @@ export class GetInterceptionSummaryRequest extends $dara.Model {
     return {
       clusterId: 'string',
       excludeClusterTypes: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

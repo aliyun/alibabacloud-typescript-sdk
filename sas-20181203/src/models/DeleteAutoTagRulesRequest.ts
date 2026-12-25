@@ -3,11 +3,15 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DeleteAutoTagRulesRequest extends $dara.Model {
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The IDs of the rules. Separate multiple IDs with commas (,).
-   * > Call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain this parameter.
+   * The rule IDs. Separate multiple IDs with commas (,).
+   * > You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 

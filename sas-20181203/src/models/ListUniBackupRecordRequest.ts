@@ -15,7 +15,7 @@ export class ListUniBackupRecordRequest extends $dara.Model {
   backupRegionId?: string;
   /**
    * @remarks
-   * The Settings of the paging page number for the paged query. Default value: **1**.
+   * The Settings for the page number of the current page during paging in a paged query. Default value: **1**.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class ListUniBackupRecordRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.
+   * The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.
    * 
    * @example
    * 1.1.XX.XX
@@ -31,12 +31,13 @@ export class ListUniBackupRecordRequest extends $dara.Model {
   machineRemark?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page for the paged query. This paging parameter defines the page size.
+   * The maximum number of entries to return per page during paging in a paged query.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The backup status. Valid values:
@@ -54,6 +55,7 @@ export class ListUniBackupRecordRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       machineRemark: 'MachineRemark',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       state: 'State',
     };
   }
@@ -64,6 +66,7 @@ export class ListUniBackupRecordRequest extends $dara.Model {
       currentPage: 'number',
       machineRemark: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       state: 'string',
     };
   }

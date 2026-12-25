@@ -16,6 +16,8 @@ export class ListAgentlessRelateMaliciousRequest extends $dara.Model {
   /**
    * @remarks
    * The event ID.
+   * > Note: This parameter is actually required. If it is not provided, the API returns HTTP 400, Code -101, and Message: aliUid or eventId is null.
+   * > You can call the [ListAgentlessMaliciousFiles](~~ListAgentlessMaliciousFiles~~) operation to obtain this parameter from the List[].Id field in the response.
    * 
    * @example
    * 80****
@@ -33,7 +35,7 @@ export class ListAgentlessRelateMaliciousRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query.
+   * The maximum number of entries to return per page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -41,11 +43,12 @@ export class ListAgentlessRelateMaliciousRequest extends $dara.Model {
    * 20
    */
   pageSize?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The scenario for batch processing. Valid values:
-   * - same_file_md5: same file MD5.
-   * - default (default value): same alerting type.
+   * - same_file_md5: Same file MD5.
+   * - default: Same alerting type. This is the default value.
    * 
    * @example
    * default
@@ -57,6 +60,7 @@ export class ListAgentlessRelateMaliciousRequest extends $dara.Model {
       eventId: 'EventId',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scenario: 'Scenario',
     };
   }
@@ -67,6 +71,7 @@ export class ListAgentlessRelateMaliciousRequest extends $dara.Model {
       eventId: 'number',
       lang: 'string',
       pageSize: 'string',
+      resourceDirectoryAccountId: 'number',
       scenario: 'string',
     };
   }

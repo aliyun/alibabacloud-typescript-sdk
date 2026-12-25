@@ -6,6 +6,7 @@ export class DescribeClusterVulStatisticsRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the container cluster.
+   * > Note: This parameter is actually required. If it is not provided, the API returns error code -101 (HTTP 400) with the error message "illegal parameter, param is clusterId".
    * 
    * @example
    * c471f0f61b9c04f8380556e922cf1****

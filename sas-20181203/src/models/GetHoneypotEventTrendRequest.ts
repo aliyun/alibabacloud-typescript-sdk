@@ -21,6 +21,7 @@ export class GetHoneypotEventTrendRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of risk levels.
@@ -48,6 +49,7 @@ export class GetHoneypotEventTrendRequest extends $dara.Model {
     return {
       endTimeStamp: 'EndTimeStamp',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevelList: 'RiskLevelList',
       srcIp: 'SrcIp',
       startTimeStamp: 'StartTimeStamp',
@@ -58,6 +60,7 @@ export class GetHoneypotEventTrendRequest extends $dara.Model {
     return {
       endTimeStamp: 'number',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       riskLevelList: { 'type': 'array', 'itemType': 'string' },
       srcIp: 'string',
       startTimeStamp: 'number',

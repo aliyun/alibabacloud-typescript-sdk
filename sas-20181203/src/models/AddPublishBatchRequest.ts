@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddPublishBatchRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the release batch.
+   * The name of the rollout batch.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AddPublishBatchRequest extends $dara.Model {
   batchName?: string;
   /**
    * @remarks
-   * The interval between release batches.
+   * The interval between rollout batches.
    * 
    * This parameter is required.
    * 
@@ -25,9 +25,9 @@ export class AddPublishBatchRequest extends $dara.Model {
   interval?: number;
   /**
    * @remarks
-   * The asset selection dimension. Valid values:
+   * The dimension for asset selection. Valid values:
    * 
-   * - **0**: server instance
+   * - **0**: instance
    * - **1**: server group
    * - **2**: VPC-connected instance ID
    * 
@@ -35,10 +35,18 @@ export class AddPublishBatchRequest extends $dara.Model {
    * 0
    */
   operationBase?: number;
+  /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * Specifies the target upgrade version.
+   * The target version to upgrade to.
    * 
    * This parameter is required.
    * 

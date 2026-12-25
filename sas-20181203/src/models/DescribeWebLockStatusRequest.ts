@@ -22,6 +22,7 @@ export class DescribeWebLockStatusRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address.
@@ -34,6 +35,7 @@ export class DescribeWebLockStatusRequest extends $dara.Model {
     return {
       from: 'From',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -42,6 +44,7 @@ export class DescribeWebLockStatusRequest extends $dara.Model {
     return {
       from: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

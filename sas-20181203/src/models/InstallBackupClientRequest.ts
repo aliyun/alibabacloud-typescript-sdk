@@ -7,8 +7,8 @@ export class InstallBackupClientRequest extends $dara.Model {
    * @remarks
    * The version of the mitigation policies. Valid values:
    * 
-   * - **1.0.0**: The version of the mitigation policies is 1.0.0.
-   * - **2.0.0**: The version of the mitigation policies is 2.0.0.
+   * - **1.0.0**: Version 1.0.0.
+   * - **2.0.0**: Version 2.0.0.
    * 
    * This parameter is required.
    * 
@@ -17,8 +17,13 @@ export class InstallBackupClientRequest extends $dara.Model {
    */
   policyVersion?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The UUID of the server on which you want to install the anti-ransomware client.
+   * The UUID of the server on which to install the anti-ransomware client.
    * 
    * > > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this value. UuidList and Uuid cannot both be empty.
    * 
@@ -28,8 +33,8 @@ export class InstallBackupClientRequest extends $dara.Model {
   uuid?: string;
   /**
    * @remarks
-   * The list of UUIDs of the servers that you want to protect.
-   * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+   * The UUIDs of the servers to be protected.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * @example
    * ["3bb30859-b3b5-4f28-868f-b0892c98****", "3bb30859-b3b5-4f28-868f-b0892c98****"]
@@ -38,6 +43,7 @@ export class InstallBackupClientRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       policyVersion: 'PolicyVersion',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuid: 'Uuid',
       uuidList: 'UuidList',
     };
@@ -46,6 +52,7 @@ export class InstallBackupClientRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       policyVersion: 'string',
+      resourceDirectoryAccountId: 'number',
       uuid: 'string',
       uuidList: { 'type': 'array', 'itemType': 'string' },
     };

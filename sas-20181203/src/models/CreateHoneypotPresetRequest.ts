@@ -25,10 +25,10 @@ export class CreateHoneypotPresetRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:
-   * - **portrait_option**: social tracing
-   * - **burp**: Burp countermeasure
-   * - **trojan_git**: Git countermeasure
+   * The custom parameters of the honeypot template, formatted as a JSON string. The string includes the following fields:
+   * - **portrait_option**: Social tracing
+   * - **burp**: Burp countermeasures
+   * - **trojan_git**: Git countermeasures
    * 
    * This parameter is required.
    * 
@@ -58,6 +58,10 @@ export class CreateHoneypotPresetRequest extends $dara.Model {
    */
   presetName?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

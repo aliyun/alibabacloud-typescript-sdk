@@ -3,11 +3,12 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeSimilarEventScenariosRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
    * The ID of the alert event.
-   * >You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain this parameter.
+   * > You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -25,6 +26,7 @@ export class DescribeSimilarEventScenariosRequest extends $dara.Model {
   sourceIp?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       securityEventId: 'SecurityEventId',
       sourceIp: 'SourceIp',
@@ -33,6 +35,7 @@ export class DescribeSimilarEventScenariosRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       securityEventId: 'number',
       sourceIp: 'string',

@@ -5,11 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetFileDetectResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of file identifiers. A maximum of 200 elements can be specified.
+   * The list of file identifiers. You can specify up to 200 elements.
    * 
    * This parameter is required.
    */
   hashKeyList?: string[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request.
@@ -20,9 +21,9 @@ export class GetFileDetectResultRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The type of file to detect. Valid values:
+   * The type of file to be detected. Valid values:
    * 
-   * -  **0**: malicious file detection
+   * - **0**: Malicious file detection.
    * 
    * This parameter is required.
    * 
@@ -33,6 +34,7 @@ export class GetFileDetectResultRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       hashKeyList: 'HashKeyList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       type: 'Type',
     };
@@ -41,6 +43,7 @@ export class GetFileDetectResultRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       hashKeyList: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       type: 'number',
     };

@@ -3,15 +3,16 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeInstanceVulStatisticsRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The vulnerability types for serverless assets. Valid values:
+   * The vulnerability types of serverless assets. Valid values:
    * 
    * - **sca**: middleware vulnerabilities
    * 
    * - **app**: scanner vulnerabilities
    * 
-   * >Serverless assets currently support only application vulnerability scanning.
+   * > Serverless assets support only application vulnerability scanning.
    * 
    * @example
    * sca,app
@@ -19,8 +20,8 @@ export class DescribeInstanceVulStatisticsRequest extends $dara.Model {
   types?: string;
   /**
    * @remarks
-   * The UUID of the asset instance to query.
-   * >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+   * The UUID of the asset instance that you want to query.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -30,6 +31,7 @@ export class DescribeInstanceVulStatisticsRequest extends $dara.Model {
   uuid?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       types: 'Types',
       uuid: 'Uuid',
     };
@@ -37,6 +39,7 @@ export class DescribeInstanceVulStatisticsRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       types: 'string',
       uuid: 'string',
     };

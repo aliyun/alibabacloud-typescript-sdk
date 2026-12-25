@@ -3,9 +3,10 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetSasContainerWebDefenseRuleCriteriaRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The value of the query criterion. Fuzzy match is supported.
+   * Specifies the value of the query condition. Fuzzy matching is supported.
    * 
    * @example
    * 525
@@ -13,12 +14,14 @@ export class GetSasContainerWebDefenseRuleCriteriaRequest extends $dara.Model {
   value?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       value: 'Value',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       value: 'string',
     };
   }

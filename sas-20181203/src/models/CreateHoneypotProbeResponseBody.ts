@@ -35,7 +35,7 @@ export class CreateHoneypotProbeResponseBodyHoneypotProbe extends $dara.Model {
 export class CreateHoneypotProbeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -72,7 +72,7 @@ export class CreateHoneypotProbeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * - **true**: successful
    * - **false**: failed
    * 

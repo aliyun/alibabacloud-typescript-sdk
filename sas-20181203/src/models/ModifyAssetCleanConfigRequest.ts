@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyAssetCleanConfigRequestAssetCleanConfigs extends $dara.Model {
   /**
    * @remarks
-   * The number of offline days after which non-Alibaba Cloud hosts are automatically cleaned up. Valid values: integers from 1 to 30.
+   * The number of offline days after which servers outside Alibaba Cloud are automatically cleaned up. Valid values: integers from 1 to 30.
    * 
    * @example
    * 7
@@ -13,10 +13,10 @@ export class ModifyAssetCleanConfigRequestAssetCleanConfigs extends $dara.Model 
   cleanDays?: number;
   /**
    * @remarks
-   * Specifies whether to enable automatic cleanup of offline non-Alibaba Cloud hosts. Valid values:
+   * Specifies whether to enable automatic cleanup of offline servers outside Alibaba Cloud. Valid values:
    * 
-   * - **0**: Disabled.
-   * - **1**: Enabled.
+   * - **0**: no
+   * - **1**: yes
    * 
    * @example
    * 1
@@ -24,9 +24,9 @@ export class ModifyAssetCleanConfigRequestAssetCleanConfigs extends $dara.Model 
   status?: number;
   /**
    * @remarks
-   * The type of host to clean up. Valid values:
+   * The type of server to clean up. Valid values:
    * 
-   * - **1**: non-Alibaba Cloud host.
+   * · **1**: servers outside Alibaba Cloud
    * 
    * @example
    * 1
@@ -63,15 +63,26 @@ export class ModifyAssetCleanConfigRequest extends $dara.Model {
    * The list of asset cleanup configurations.
    */
   assetCleanConfigs?: ModifyAssetCleanConfigRequestAssetCleanConfigs[];
+  /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       assetCleanConfigs: 'AssetCleanConfigs',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       assetCleanConfigs: { 'type': 'array', 'itemType': ModifyAssetCleanConfigRequestAssetCleanConfigs },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

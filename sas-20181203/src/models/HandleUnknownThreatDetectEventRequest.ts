@@ -16,6 +16,7 @@ export class HandleUnknownThreatDetectEventRequest extends $dara.Model {
    * Confirmed and handled
    */
   handleRemark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The event handling status. Valid values:
@@ -32,6 +33,7 @@ export class HandleUnknownThreatDetectEventRequest extends $dara.Model {
     return {
       eventIdList: 'EventIdList',
       handleRemark: 'HandleRemark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
     };
   }
@@ -40,6 +42,7 @@ export class HandleUnknownThreatDetectEventRequest extends $dara.Model {
     return {
       eventIdList: { 'type': 'array', 'itemType': 'string' },
       handleRemark: 'string',
+      resourceDirectoryAccountId: 'number',
       status: 'number',
     };
   }

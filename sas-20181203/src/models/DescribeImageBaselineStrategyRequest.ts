@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageBaselineStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the request and response. Valid values:
+   * The language of the request and response.
    * - **zh**: Chinese
    * - **en**: English
    * 
@@ -15,9 +15,18 @@ export class DescribeImageBaselineStrategyRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The data source. If this parameter is left empty, the image baseline policy is queried by default. Valid values:
-   * - **default**: Image
-   * - **agentless**: Agentless
+   * - **default**: image
+   * - **agentless**: agentless
    * 
    * @example
    * agentless
@@ -34,6 +43,7 @@ export class DescribeImageBaselineStrategyRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       strategyId: 'StrategyId',
     };
@@ -42,6 +52,7 @@ export class DescribeImageBaselineStrategyRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       strategyId: 'number',
     };

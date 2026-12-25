@@ -3,6 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class FinishGuidTaskRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The name of the task type.
@@ -15,12 +16,14 @@ export class FinishGuidTaskRequest extends $dara.Model {
   taskTypeName?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       taskTypeName: 'TaskTypeName',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       taskTypeName: 'string',
     };
   }

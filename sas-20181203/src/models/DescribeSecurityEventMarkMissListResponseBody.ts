@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSecurityEventMarkMissListResponseBodyList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the user.
+   * The user ID.
    * 
    * @example
    * 176618589410****
@@ -29,7 +29,7 @@ export class DescribeSecurityEventMarkMissListResponseBodyList extends $dara.Mod
   eventNameOriginal?: string;
   /**
    * @remarks
-   * The alerting event type (child class).
+   * The alert event type (subtype).
    * 
    * @example
    * Unusual Logon
@@ -37,7 +37,7 @@ export class DescribeSecurityEventMarkMissListResponseBodyList extends $dara.Mod
   eventType?: string;
   /**
    * @remarks
-   * The alerting event type (parent type).
+   * The alert event type (parent type).
    * 
    * @example
    * login_common_location
@@ -111,8 +111,8 @@ export class DescribeSecurityEventMarkMissListResponseBodyList extends $dara.Mod
    * @remarks
    * The operator. Valid values:
    * 
-   * - **contains**: includes
-   * - **notContains**: does not include
+   * - **contains**: contains
+   * - **notContains**: does not contain
    * - **strEqual**: equals
    * - **strNotEqual**: does not equal
    * - **regex**: regular expression
@@ -181,7 +181,7 @@ export class DescribeSecurityEventMarkMissListResponseBodyList extends $dara.Mod
 export class DescribeSecurityEventMarkMissListResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of whitelist rules on the current page.
+   * The number of whitelist rules returned on the current page.
    * 
    * @example
    * 9
@@ -189,7 +189,7 @@ export class DescribeSecurityEventMarkMissListResponseBodyPageInfo extends $dara
   count?: number;
   /**
    * @remarks
-   * The page number of the current page during paging.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -197,7 +197,7 @@ export class DescribeSecurityEventMarkMissListResponseBodyPageInfo extends $dara
   currentPage?: number;
   /**
    * @remarks
-   * The number of whitelist rules to return on each page during paging. Default value: **20**, which indicates that 20 whitelist rules are returned on each page.
+   * The number of whitelist rules to return on each page in a paging query. Default value: **20**.
    * 
    * @example
    * 20
@@ -205,7 +205,7 @@ export class DescribeSecurityEventMarkMissListResponseBodyPageInfo extends $dara
   pageSize?: number;
   /**
    * @remarks
-   * The total number of whitelist rules returned.
+   * The total number of returned whitelist rules.
    * 
    * @example
    * 200

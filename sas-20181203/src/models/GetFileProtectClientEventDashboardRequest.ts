@@ -27,6 +27,7 @@ export class GetFileProtectClientEventDashboardRequest extends $dara.Model {
    * 20
    */
   pageSize?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The start timestamp of the query.
@@ -40,6 +41,7 @@ export class GetFileProtectClientEventDashboardRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       endTime: 'EndTime',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       startTime: 'StartTime',
     };
   }
@@ -49,6 +51,7 @@ export class GetFileProtectClientEventDashboardRequest extends $dara.Model {
       currentPage: 'string',
       endTime: 'number',
       pageSize: 'string',
+      resourceDirectoryAccountId: 'number',
       startTime: 'number',
     };
   }

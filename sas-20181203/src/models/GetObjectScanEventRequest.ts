@@ -22,10 +22,12 @@ export class GetObjectScanEventRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       eventId: 'EventId',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -33,6 +35,7 @@ export class GetObjectScanEventRequest extends $dara.Model {
     return {
       eventId: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

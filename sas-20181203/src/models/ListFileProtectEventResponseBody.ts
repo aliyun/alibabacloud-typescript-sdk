@@ -29,7 +29,7 @@ export class ListFileProtectEventResponseBodyEventList extends $dara.Model {
   cmdLine?: string;
   /**
    * @remarks
-   * The file path on which the process operated.
+   * The path of the file on which the process performed the operation.
    * 
    * @example
    * /etc/pam.d/su
@@ -37,7 +37,7 @@ export class ListFileProtectEventResponseBodyEventList extends $dara.Model {
   filePath?: string;
   /**
    * @remarks
-   * The time when the event was handled. This value is a UNIX timestamp in milliseconds.
+   * The time when the event was handled. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1694576692000
@@ -69,7 +69,7 @@ export class ListFileProtectEventResponseBodyEventList extends $dara.Model {
   internetIp?: string;
   /**
    * @remarks
-   * The private IP address of the asset.
+   * The private IP address of the current asset.
    * 
    * @example
    * 172.22.XX.XX
@@ -77,7 +77,7 @@ export class ListFileProtectEventResponseBodyEventList extends $dara.Model {
   intranetIp?: string;
   /**
    * @remarks
-   * The most recent time when the event occurred. This value is a UNIX timestamp in milliseconds.
+   * The time when the event last occurred. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1694576692000
@@ -112,7 +112,7 @@ export class ListFileProtectEventResponseBodyEventList extends $dara.Model {
   procPath?: string;
   /**
    * @remarks
-   * The process permission.
+   * The process permissions.
    * 
    * @example
    * rwxr-xr-x
@@ -128,7 +128,7 @@ export class ListFileProtectEventResponseBodyEventList extends $dara.Model {
   processId?: string;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * test
@@ -221,7 +221,7 @@ export class ListFileProtectEventResponseBodyEventList extends $dara.Model {
 export class ListFileProtectEventResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return in a paged query.
+   * The page number of the current page in a paged query.
    * 
    * @example
    * 1
@@ -229,7 +229,7 @@ export class ListFileProtectEventResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned per page in a paged query.
+   * The maximum number of entries returned on each page in a paged query.
    * 
    * @example
    * 20
@@ -276,12 +276,12 @@ export class ListFileProtectEventResponseBody extends $dara.Model {
   eventList?: ListFileProtectEventResponseBodyEventList[];
   /**
    * @remarks
-   * The pagination information of the query result.
+   * The pagination information of the query results.
    */
   pageInfo?: ListFileProtectEventResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 23AD0BD2-8771-5647-819E-6BA51E212F80

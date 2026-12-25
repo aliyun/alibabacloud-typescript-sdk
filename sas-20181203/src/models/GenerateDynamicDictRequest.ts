@@ -27,6 +27,7 @@ export class GenerateDynamicDictRequest extends $dara.Model {
    * Alibaba
    */
   names?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request.
@@ -40,6 +41,7 @@ export class GenerateDynamicDictRequest extends $dara.Model {
       argKeywords: 'ArgKeywords',
       domains: 'Domains',
       names: 'Names',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -49,6 +51,7 @@ export class GenerateDynamicDictRequest extends $dara.Model {
       argKeywords: 'string',
       domains: 'string',
       names: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

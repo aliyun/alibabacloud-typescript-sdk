@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara.Model {
   /**
    * @remarks
-   * The hardening suggestions for the baseline check risk items.
+   * The hardening suggestions for the baseline check risk item.
    * 
    * @example
    * Delete the leaked AccessKey information
@@ -24,7 +24,7 @@ export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara
    * The alias of the baseline sub-item.
    * 
    * @example
-   * AccessKey leak
+   * AccessKey leakage
    */
   baselineItemAlias?: string;
   /**
@@ -40,7 +40,7 @@ export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara
    * The alias of the baseline main item name.
    * 
    * @example
-   * AccessKey leak
+   * AccessKey leakage
    */
   baselineNameAlias?: string;
   /**
@@ -48,7 +48,7 @@ export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara
    * The description of the baseline risk item.
    * 
    * @example
-   * An AccessKey leak may result in the unauthorized use of the AccessKey
+   * AccessKey leakage may lead to the risk of AccessKey misuse
    */
   description?: string;
   /**

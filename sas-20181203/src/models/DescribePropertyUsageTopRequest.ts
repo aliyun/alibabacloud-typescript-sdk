@@ -4,6 +4,11 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribePropertyUsageTopRequest extends $dara.Model {
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The Asset Fingerprints type. Valid values:
    * 
@@ -11,7 +16,7 @@ export class DescribePropertyUsageTopRequest extends $dara.Model {
    * - **process**: process
    * - **software**: software
    * - **user**: account
-   * - **sca**: middleware.
+   * - **sca**: middleware
    * 
    * This parameter is required.
    * 
@@ -21,12 +26,14 @@ export class DescribePropertyUsageTopRequest extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

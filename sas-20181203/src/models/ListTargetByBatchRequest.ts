@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTargetByBatchRequest extends $dara.Model {
   /**
    * @remarks
-   * The publish batch ID.
+   * The ID of the release batch. This parameter is required. If this parameter is not specified, the service returns a 503 ServiceUnavailable error.
    * 
    * @example
    * 1371
@@ -13,7 +13,7 @@ export class ListTargetByBatchRequest extends $dara.Model {
   batchId?: number;
   /**
    * @remarks
-   * The page number of the current page to display in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -25,9 +25,9 @@ export class ListTargetByBatchRequest extends $dara.Model {
    * @remarks
    * The asset selection dimension. Valid values:
    * 
-   * - **0**: machine instance
-   * - **1**: machine group
-   * - **2**: VPC-connected instance ID
+   * - **0**: Machine instance.
+   * - **1**: Machine group.
+   * - **2**: VPC-connected instance ID.
    * 
    * @example
    * 0
@@ -35,7 +35,7 @@ export class ListTargetByBatchRequest extends $dara.Model {
   operationBase?: number;
   /**
    * @remarks
-   * The maximum number of entries to display per page in a paged query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -43,12 +43,18 @@ export class ListTargetByBatchRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       batchId: 'BatchId',
       currentPage: 'CurrentPage',
       operationBase: 'OperationBase',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -58,6 +64,7 @@ export class ListTargetByBatchRequest extends $dara.Model {
       currentPage: 'number',
       operationBase: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

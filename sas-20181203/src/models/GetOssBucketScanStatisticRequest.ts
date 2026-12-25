@@ -8,6 +8,7 @@ export class GetOssBucketScanStatisticRequest extends $dara.Model {
    * The list of bucket names.
    */
   bucketNameList?: string[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The data source. Valid values:
@@ -21,6 +22,7 @@ export class GetOssBucketScanStatisticRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       bucketNameList: 'BucketNameList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
     };
   }
@@ -28,6 +30,7 @@ export class GetOssBucketScanStatisticRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       bucketNameList: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       source: 'string',
     };
   }

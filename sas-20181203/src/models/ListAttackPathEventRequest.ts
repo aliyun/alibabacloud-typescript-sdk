@@ -128,6 +128,7 @@ export class ListAttackPathEventRequest extends $dara.Model {
    * role_escalation
    */
   pathType?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of risk levels.
@@ -150,6 +151,7 @@ export class ListAttackPathEventRequest extends $dara.Model {
       pageSize: 'PageSize',
       pathNameDesc: 'PathNameDesc',
       pathType: 'PathType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevelList: 'RiskLevelList',
       startTime: 'StartTime',
     };
@@ -164,6 +166,7 @@ export class ListAttackPathEventRequest extends $dara.Model {
       pageSize: 'number',
       pathNameDesc: 'string',
       pathType: 'string',
+      resourceDirectoryAccountId: 'number',
       riskLevelList: { 'type': 'array', 'itemType': 'string' },
       startTime: 'number',
     };

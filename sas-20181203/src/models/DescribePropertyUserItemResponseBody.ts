@@ -3,37 +3,9 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribePropertyUserItemResponseBodyPageInfo extends $dara.Model {
-  /**
-   * @remarks
-   * The number of entries returned on the current page for a paging query.
-   * 
-   * @example
-   * 2
-   */
   count?: number;
-  /**
-   * @remarks
-   * The page number of the current page returned for a paging query.
-   * 
-   * @example
-   * 1
-   */
   currentPage?: number;
-  /**
-   * @remarks
-   * The maximum number of entries returned per page for a paging query.
-   * 
-   * @example
-   * 2
-   */
   pageSize?: number;
-  /**
-   * @remarks
-   * The total number of entries.
-   * 
-   * @example
-   * 114
-   */
   totalCount?: number;
   static names(): { [key: string]: string } {
     return {
@@ -63,21 +35,7 @@ export class DescribePropertyUserItemResponseBodyPageInfo extends $dara.Model {
 }
 
 export class DescribePropertyUserItemResponseBodyPropertyItems extends $dara.Model {
-  /**
-   * @remarks
-   * The number of servers associated with the account.
-   * 
-   * @example
-   * 384
-   */
   count?: number;
-  /**
-   * @remarks
-   * The name of the account.
-   * 
-   * @example
-   * adm
-   */
   user?: string;
   static names(): { [key: string]: string } {
     return {
@@ -103,23 +61,8 @@ export class DescribePropertyUserItemResponseBodyPropertyItems extends $dara.Mod
 }
 
 export class DescribePropertyUserItemResponseBody extends $dara.Model {
-  /**
-   * @remarks
-   * The pagination information.
-   */
   pageInfo?: DescribePropertyUserItemResponseBodyPageInfo;
-  /**
-   * @remarks
-   * The account information.
-   */
   propertyItems?: DescribePropertyUserItemResponseBodyPropertyItems[];
-  /**
-   * @remarks
-   * The ID of the request.
-   * 
-   * @example
-   * 76068BE2-F9C4-4EDD-967B-F503B8CCDD3D
-   */
   requestId?: string;
   static names(): { [key: string]: string } {
     return {

@@ -15,15 +15,18 @@ export class ListRuleTargetAllRequest extends $dara.Model {
    * cfa7e2fb8c221483ba59e098c34c6****
    */
   clusterId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       clusterId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

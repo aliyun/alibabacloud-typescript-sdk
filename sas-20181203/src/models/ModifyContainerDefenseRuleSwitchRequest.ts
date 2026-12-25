@@ -5,15 +5,24 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyContainerDefenseRuleSwitchRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the rules that you want to modify.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The list of IDs of the rules to be modified.
    */
   ruleIds?: number[];
   /**
    * @remarks
    * The switch status of the rule. Valid values:
    * 
-   * - **1**: enabled.
-   * - **0**: disabled.
+   * - **1**: Enabled.
+   * - **0**: Disabled.
    * 
    * @example
    * 0
@@ -21,6 +30,7 @@ export class ModifyContainerDefenseRuleSwitchRequest extends $dara.Model {
   ruleSwitch?: number;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleIds: 'RuleIds',
       ruleSwitch: 'RuleSwitch',
     };
@@ -28,6 +38,7 @@ export class ModifyContainerDefenseRuleSwitchRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       ruleIds: { 'type': 'array', 'itemType': 'number' },
       ruleSwitch: 'number',
     };

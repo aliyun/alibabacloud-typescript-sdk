@@ -10,7 +10,7 @@ export class ListSystemAggregationRulesRequest extends $dara.Model {
   aggregationIds?: number[];
   /**
    * @remarks
-   * The page number of the current page for a paged query. This parameter is used for paging.
+   * The page number of the current page for a paging query.
    * 
    * This parameter is required.
    * 
@@ -20,9 +20,9 @@ export class ListSystemAggregationRulesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -30,7 +30,7 @@ export class ListSystemAggregationRulesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page for a paged query. This parameter is used for paging.
+   * The maximum number of entries returned per page for a paging query.
    * 
    * This parameter is required.
    * 
@@ -38,9 +38,10 @@ export class ListSystemAggregationRulesRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The name of the rule.
+   * The rule name.
    * 
    * @example
    * Rule****
@@ -69,6 +70,7 @@ export class ListSystemAggregationRulesRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleName: 'RuleName',
       ruleTypes: 'RuleTypes',
       systemType: 'SystemType',
@@ -81,6 +83,7 @@ export class ListSystemAggregationRulesRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       ruleName: 'string',
       ruleTypes: { 'type': 'array', 'itemType': 'number' },
       systemType: 'number',

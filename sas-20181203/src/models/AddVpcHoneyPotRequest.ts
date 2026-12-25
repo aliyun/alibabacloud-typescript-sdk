@@ -4,13 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class AddVpcHoneyPotRequest extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The ID of the VPC where the cloud honeypot is created.
+   * The ID of the VPC where you want to create the cloud honeypot.
    * > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID from the InstanceId response parameter.
    * 
    * This parameter is required.

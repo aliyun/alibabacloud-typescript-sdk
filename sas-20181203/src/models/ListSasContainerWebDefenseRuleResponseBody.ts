@@ -13,7 +13,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
   backupPath?: string;
   /**
    * @remarks
-   * The action to take. Valid values:
+   * The action to perform. Valid values:
    * - **block**: Block.
    * - **audit**: Alert.
    * 
@@ -31,7 +31,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
   defensePath?: string;
   /**
    * @remarks
-   * The excluded file.
+   * The excluded files.
    * 
    * @example
    * php
@@ -39,7 +39,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
   excludeFile?: string;
   /**
    * @remarks
-   * The excluded file path.
+   * The paths of the excluded files.
    * 
    * @example
    * /usr/tt
@@ -47,7 +47,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
   excludeFilePath?: string;
   /**
    * @remarks
-   * The excluded file type.
+   * The types of the excluded files.
    * 
    * @example
    * jsp
@@ -55,9 +55,9 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
   excludeFileType?: string;
   /**
    * @remarks
-   * The defense mode. Valid values:
-   * - **0**: Basic pattern (whitelist).
-   * - **1**: Advanced pattern (blacklist).
+   * The Defense mode. Valid values:
+   * - **0**: Basic pattern (whitelist). 
+   * - **1**: Complex pattern (blacklist).
    * 
    * @example
    * 0
@@ -65,7 +65,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
   guardType?: number;
   /**
    * @remarks
-   * The included file.
+   * The included files.
    * 
    * @example
    * /usr/test
@@ -73,7 +73,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
   includeFile?: string;
   /**
    * @remarks
-   * The type of the included file.
+   * The types of the included files.
    * 
    * @example
    * php
@@ -161,7 +161,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
   gmtModified?: number;
   /**
    * @remarks
-   * The rule ID.
+   * The ID of the rule.
    * 
    * @example
    * 420336648
@@ -169,12 +169,12 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
   id?: number;
   /**
    * @remarks
-   * The list of rule defense paths.
+   * The list of defense paths for the rule.
    */
   pathConfDTOList?: ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleListPathConfDTOList[];
   /**
    * @remarks
-   * The rule name.
+   * The name of the rule.
    * 
    * @example
    * test2
@@ -182,7 +182,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
   ruleName?: string;
   /**
    * @remarks
-   * The rule status. Valid values:
+   * The status of the rule. Valid values:
    * 
    * - **1**: Enabled.
    * - **0**: Disabled.
@@ -232,7 +232,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
 export class ListSasContainerWebDefenseRuleResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries on the current page in a paged query.
+   * The number of entries returned on the current page during paging in a paged query.
    * 
    * @example
    * 4
@@ -240,7 +240,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyPageInfo extends $dara.Mo
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -248,7 +248,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyPageInfo extends $dara.Mo
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query.
+   * The maximum number of entries returned per page during paging in a paged query.
    * 
    * @example
    * 20
@@ -297,12 +297,12 @@ export class ListSasContainerWebDefenseRuleResponseBody extends $dara.Model {
   containerWebDefenseRuleList?: ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleList[];
   /**
    * @remarks
-   * The pagination information of the query result.
+   * The pagination information of the query results.
    */
   pageInfo?: ListSasContainerWebDefenseRuleResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID. It is used to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 8C376***AE74FB4

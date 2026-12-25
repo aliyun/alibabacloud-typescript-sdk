@@ -21,7 +21,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.
+   * The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2022-10-16 18:17:16
@@ -29,7 +29,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+   * The update time. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2022-11-21 10:40:01
@@ -46,7 +46,6 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The network type. Valid values:
-   * 
    * - **1**: Internet.
    * - **2**: VPC.
    * 
@@ -64,7 +63,7 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   password?: string;
   /**
    * @remarks
-   * The retention period of the asset in days.
+   * The retention period of the asset, in days.
    * 
    * @example
    * 30
@@ -73,7 +72,6 @@ export class CreateJenkinsImageRegistryResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The protocol type. Valid values:
-   * 
    * - **1**: HTTP.
    * - **2**: HTTPS.
    * 
@@ -234,7 +232,7 @@ export class CreateJenkinsImageRegistryResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The time taken to create the repository, in seconds.
+   * The time consumed by the creation, in seconds.
    * 
    * @example
    * 1

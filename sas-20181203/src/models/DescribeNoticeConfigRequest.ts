@@ -5,9 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNoticeConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * Notification configuration type, with values:
-   * - **Default (not provided)**: SMS/Email/Site Message 
-   * - **cms**: Cloud Monitor Push
+   * The notification configuration type. Valid values:
+   * 
+   * - **Default (not specified)**: text message, email, and internal message.
+   * - **cms**: CloudMonitor push notifications.
    * 
    * @example
    * cms
@@ -15,7 +16,16 @@ export class DescribeNoticeConfigRequest extends $dara.Model {
   bizType?: string;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The source IP address.
    * 
    * @example
    * 60.191.XX.XX
@@ -24,6 +34,7 @@ export class DescribeNoticeConfigRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       bizType: 'BizType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -31,6 +42,7 @@ export class DescribeNoticeConfigRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       bizType: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

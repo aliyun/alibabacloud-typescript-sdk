@@ -44,6 +44,7 @@ export class DescribeImageRepoDetailListRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.
@@ -66,6 +67,7 @@ export class DescribeImageRepoDetailListRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       logicalExp: 'LogicalExp',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sortField: 'SortField',
       sortOrder: 'SortOrder',
     };
@@ -77,6 +79,7 @@ export class DescribeImageRepoDetailListRequest extends $dara.Model {
       currentPage: 'number',
       logicalExp: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       sortField: 'string',
       sortOrder: 'string',
     };

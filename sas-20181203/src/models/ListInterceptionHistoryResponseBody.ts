@@ -78,7 +78,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   interceptionName?: number;
   /**
    * @remarks
-   * The action type. Valid values:
+   * The processing type. Valid values:
    * 
    * - **0**: Monitor
    * - **1**: Block
@@ -91,7 +91,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   interceptionType?: number;
   /**
    * @remarks
-   * The timestamp of the last occurrence on the current day.
+   * The timestamp of the latest occurrence on the current day.
    * 
    * @example
    * 1639731078000
@@ -131,7 +131,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   realDstPodName?: string;
   /**
    * @remarks
-   * The actual action type that is triggered. Valid values:
+   * The actual processing type that is matched. Valid values:
    * 
    * - **0**: Monitor
    * - **1**: Block
@@ -327,7 +327,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
 export class ListInterceptionHistoryResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page in a paging query.
+   * The number of entries returned on the current page during paging in a paged query.
    * 
    * @example
    * 10
@@ -335,7 +335,7 @@ export class ListInterceptionHistoryResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -343,7 +343,7 @@ export class ListInterceptionHistoryResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paging query.
+   * The maximum number of entries to return per page during paging in a paged query.
    * 
    * @example
    * 20

@@ -21,7 +21,7 @@ export class DescribeImageBuildRiskListResponseBodyDataList extends $dara.Model 
   firstScanTime?: number;
   /**
    * @remarks
-   * The timestamp of the most recent scan. Unit: milliseconds.
+   * The timestamp of the latest scan. Unit: milliseconds.
    * 
    * @example
    * 1723710827999
@@ -37,7 +37,7 @@ export class DescribeImageBuildRiskListResponseBodyDataList extends $dara.Model 
   riskClass?: string;
   /**
    * @remarks
-   * The category name of the build risk rule.
+   * The name of the build risk rule category.
    * 
    * @example
    * other
@@ -45,7 +45,7 @@ export class DescribeImageBuildRiskListResponseBodyDataList extends $dara.Model 
   riskClassName?: string;
   /**
    * @remarks
-   * The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the value of **RiskKey**.
+   * The key of the build risk rule. You can obtain the **RiskKey** by calling the [DescribeImageBuildRiskList](~~~~) operation.
    * 
    * @example
    * no_user
@@ -62,12 +62,9 @@ export class DescribeImageBuildRiskListResponseBodyDataList extends $dara.Model 
   /**
    * @remarks
    * The risk level. Valid values:
-   * 
-   * - **high**: High.
-   * 
-   * - **medium**: Medium.
-   * 
-   * - **low**: Low.
+   * - **high**: High risk.
+   * - **medium**: Medium risk.
+   * - **low**: Low risk.
    * 
    * @example
    * medium
@@ -121,7 +118,7 @@ export class DescribeImageBuildRiskListResponseBodyDataList extends $dara.Model 
 export class DescribeImageBuildRiskListResponseBodyDataPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page when paging is used. Default value: **1**.
+   * The page number of the current page in paging. Default value: **1**.
    * 
    * @example
    * 1
@@ -129,8 +126,8 @@ export class DescribeImageBuildRiskListResponseBodyDataPageInfo extends $dara.Mo
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page when paging is used. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-   * > Do not leave PageSize empty.
+   * The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Specify a value for PageSize.
    * 
    * @example
    * 20
@@ -138,7 +135,7 @@ export class DescribeImageBuildRiskListResponseBodyDataPageInfo extends $dara.Mo
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 109
@@ -177,7 +174,7 @@ export class DescribeImageBuildRiskListResponseBodyData extends $dara.Model {
   list?: DescribeImageBuildRiskListResponseBodyDataList[];
   /**
    * @remarks
-   * The paging parameters.
+   * The paged query parameters.
    */
   pageInfo?: DescribeImageBuildRiskListResponseBodyDataPageInfo;
   static names(): { [key: string]: string } {
@@ -212,7 +209,7 @@ export class DescribeImageBuildRiskListResponseBodyData extends $dara.Model {
 export class DescribeImageBuildRiskListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
+   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -225,7 +222,7 @@ export class DescribeImageBuildRiskListResponseBody extends $dara.Model {
   data?: DescribeImageBuildRiskListResponseBodyData;
   /**
    * @remarks
-   * The detailed information about the error code.
+   * The error message.
    * 
    * @example
    * successful
@@ -241,9 +238,9 @@ export class DescribeImageBuildRiskListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

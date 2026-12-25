@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListImageRiskRequest extends $dara.Model {
   /**
    * @remarks
-   * The application name.
+   * The name of the application.
    * 
    * @example
    * e****
@@ -13,8 +13,7 @@ export class ListImageRiskRequest extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The ID of the container cluster to query.
-   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+   * The ID of the container cluster to query. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
    * 
    * @example
    * c80f79959fd724a888e1187779b13****
@@ -30,7 +29,7 @@ export class ListImageRiskRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The image name.
+   * The name of the image.
    * 
    * @example
    * container-***:****
@@ -38,7 +37,7 @@ export class ListImageRiskRequest extends $dara.Model {
   imageName?: string;
   /**
    * @remarks
-   * The image namespace.
+   * The namespace of the image.
    * 
    * @example
    * kube-sy****
@@ -46,12 +45,17 @@ export class ListImageRiskRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query. Default value: 20.
+   * The maximum number of entries to return on each page in a paging query. Default value: 20.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       appName: 'AppName',
@@ -60,6 +64,7 @@ export class ListImageRiskRequest extends $dara.Model {
       imageName: 'ImageName',
       namespace: 'Namespace',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -71,6 +76,7 @@ export class ListImageRiskRequest extends $dara.Model {
       imageName: 'string',
       namespace: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

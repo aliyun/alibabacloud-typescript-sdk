@@ -13,7 +13,7 @@ export class DescribeImageBuildRiskByKeyResponseBodyDataList extends $dara.Model
   advice?: string;
   /**
    * @remarks
-   * The description of the build risk remediation suggestion.
+   * The description of the remediation suggestion for the build risk.
    * 
    * @example
    * the root user has excessive permissions
@@ -45,7 +45,7 @@ export class DescribeImageBuildRiskByKeyResponseBodyDataList extends $dara.Model
   promt?: string;
   /**
    * @remarks
-   * The category key of the build risk rule.
+   * The key of the build risk rule category.
    * 
    * @example
    * other
@@ -53,7 +53,7 @@ export class DescribeImageBuildRiskByKeyResponseBodyDataList extends $dara.Model
   riskClass?: string;
   /**
    * @remarks
-   * The category name of the build risk rule.
+   * The name of the build risk rule category.
    * 
    * @example
    * other
@@ -78,9 +78,9 @@ export class DescribeImageBuildRiskByKeyResponseBodyDataList extends $dara.Model
   /**
    * @remarks
    * The risk level. Valid values:
-   * - **high**: high.
-   * - **medium**: medium.
-   * - **low**: low.
+   * - **high**: High.
+   * - **medium**: Medium.
+   * - **low**: Low.
    * 
    * @example
    * medium
@@ -128,7 +128,7 @@ export class DescribeImageBuildRiskByKeyResponseBodyDataList extends $dara.Model
 export class DescribeImageBuildRiskByKeyResponseBodyDataPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query. Default value: **1**.
+   * The page number of the current page in a paging query. Default value: **1**.
    * 
    * @example
    * 1
@@ -136,8 +136,8 @@ export class DescribeImageBuildRiskByKeyResponseBodyDataPageInfo extends $dara.M
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-   * > Do not leave PageSize empty.
+   * The maximum number of entries to return per page in a paging query. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.
+   * > Specify a value for this parameter.
    * 
    * @example
    * 20
@@ -145,7 +145,7 @@ export class DescribeImageBuildRiskByKeyResponseBodyDataPageInfo extends $dara.M
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned entries.
    * 
    * @example
    * 109
@@ -184,7 +184,7 @@ export class DescribeImageBuildRiskByKeyResponseBodyData extends $dara.Model {
   list?: DescribeImageBuildRiskByKeyResponseBodyDataList[];
   /**
    * @remarks
-   * The paging query parameters.
+   * The parameters for the paging query.
    */
   pageInfo?: DescribeImageBuildRiskByKeyResponseBodyDataPageInfo;
   static names(): { [key: string]: string } {
@@ -219,7 +219,7 @@ export class DescribeImageBuildRiskByKeyResponseBodyData extends $dara.Model {
 export class DescribeImageBuildRiskByKeyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the API call.
+   * The status code.
    * 
    * @example
    * 200
@@ -232,7 +232,7 @@ export class DescribeImageBuildRiskByKeyResponseBody extends $dara.Model {
   data?: DescribeImageBuildRiskByKeyResponseBodyData;
   /**
    * @remarks
-   * The detailed information about the error code.
+   * The error message.
    * 
    * @example
    * successful
@@ -248,9 +248,9 @@ export class DescribeImageBuildRiskByKeyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * Indicates whether the API call is successful. Valid values:
+   * - **true**: The API call is successful.
+   * - **false**: The API call fails.
    * 
    * @example
    * true

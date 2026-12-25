@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSyncAssetTaskListRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the page to return. Default value: 1, which indicates that the first page is returned.
+   * Specifies the page number of the page to return. Default value: 1.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeSyncAssetTaskListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end timestamp of the IDC scan task to query. Unit: milliseconds.
+   * The end timestamp of the IDC scan task to query, in milliseconds.
    * 
    * @example
    * 1662430077000
@@ -21,16 +21,20 @@ export class DescribeSyncAssetTaskListRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default.
-   * > Do not leave PageSize empty.
+   * Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.
    * 
    * @example
    * 20
    */
   pageSize?: number;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The start timestamp of the IDC scan task to query. Unit: milliseconds.
+   * The start timestamp of the IDC scan task to query, in milliseconds.
    * 
    * @example
    * 1652063828796
@@ -38,7 +42,7 @@ export class DescribeSyncAssetTaskListRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The task name.
+   * The name of the task.
    * 
    * @example
    * IDC_PROBE_SCAN***
@@ -49,6 +53,7 @@ export class DescribeSyncAssetTaskListRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       endTime: 'EndTime',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       startTime: 'StartTime',
       taskName: 'TaskName',
     };
@@ -59,6 +64,7 @@ export class DescribeSyncAssetTaskListRequest extends $dara.Model {
       currentPage: 'number',
       endTime: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       startTime: 'number',
       taskName: 'string',
     };

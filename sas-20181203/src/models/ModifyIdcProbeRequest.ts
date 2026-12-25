@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyIdcProbeRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the data center.
+   * The name of the IDC data center.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class ModifyIdcProbeRequest extends $dara.Model {
   idcName?: string;
   /**
    * @remarks
-   * The region ID of the data center.
+   * The region.
    * 
    * @example
    * Hangzhou
@@ -29,7 +29,7 @@ export class ModifyIdcProbeRequest extends $dara.Model {
   intervalPeriod?: number;
   /**
    * @remarks
-   * The settings of the CIDR block.
+   * The CIDR block settings.
    * 
    * @example
    * 192.168.XX.XX/24
@@ -46,21 +46,23 @@ export class ModifyIdcProbeRequest extends $dara.Model {
   /**
    * @remarks
    * The unit of the scan interval. Valid values:
-   * 
-   * - **day**
-   * 
-   * - **hour**
+   * - **day**: days.
+   * - **hour**: hours.
    * 
    * @example
    * day
    */
   periodUnit?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The usage status. Valid values:
    * 
    * - **0**: enabled.
-   * 
    * - **1**: disabled.
    * 
    * @example
@@ -69,9 +71,8 @@ export class ModifyIdcProbeRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The UUID of the server. Separate multiple UUIDs with commas (,).
-   * 
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUID.
+   * The UUIDs of the servers. Separate multiple UUIDs with commas.
+   * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -95,6 +96,7 @@ export class ModifyIdcProbeRequest extends $dara.Model {
       ipSegments: 'IpSegments',
       linuxPort: 'LinuxPort',
       periodUnit: 'PeriodUnit',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
       uuids: 'Uuids',
       winPort: 'WinPort',
@@ -109,6 +111,7 @@ export class ModifyIdcProbeRequest extends $dara.Model {
       ipSegments: 'string',
       linuxPort: 'string',
       periodUnit: 'string',
+      resourceDirectoryAccountId: 'number',
       status: 'number',
       uuids: 'string',
       winPort: 'string',

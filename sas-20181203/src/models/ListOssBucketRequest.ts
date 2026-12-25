@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListOssBucketRequest extends $dara.Model {
   /**
    * @remarks
-   * The bucket name.
+   * The name of the bucket.
    * 
    * @example
    * iboxpublic****
@@ -13,20 +13,25 @@ export class ListOssBucketRequest extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The language type for requests and responses. Default value: **zh**. Valid values:
+   * Specifies the language type for requests and response messages. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * en
    */
   lang?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The business source. Valid values:
-   * - **OSS**: OSS
-   * - **NAS**: NAS
+   * - **OSS**: OSS.
+   * - **NAS**: NAS.
    * 
    * @example
    * OSS
@@ -36,6 +41,7 @@ export class ListOssBucketRequest extends $dara.Model {
     return {
       bucketName: 'BucketName',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
     };
   }
@@ -44,6 +50,7 @@ export class ListOssBucketRequest extends $dara.Model {
     return {
       bucketName: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
     };
   }

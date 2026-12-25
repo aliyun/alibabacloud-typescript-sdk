@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageRepoListRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the number of the page to return. Default value: **1**, which indicates the first page.
+   * Specifies the page number of the returned results. Default value: **1**, which indicates the first page.
    * 
    * @example
    * 1
@@ -46,8 +46,8 @@ export class DescribeImageRepoListRequest extends $dara.Model {
   operateType?: string;
   /**
    * @remarks
-   * Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-   * > Do not leave this parameter empty.
+   * Specifies the maximum number of entries to return on each page during paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Do not leave PageSize empty.
    * 
    * @example
    * 20
@@ -69,11 +69,12 @@ export class DescribeImageRepoListRequest extends $dara.Model {
    * libssh2
    */
   repoNamespace?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * Specifies whether the item is selected. Valid values:
-   * - **0**: no.
-   * - **1**: yes.
+   * - **0**: not selected.
+   * - **1**: selected.
    * 
    * @example
    * 1
@@ -110,6 +111,7 @@ export class DescribeImageRepoListRequest extends $dara.Model {
       pageSize: 'PageSize',
       repoName: 'RepoName',
       repoNamespace: 'RepoNamespace',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       selected: 'Selected',
       targetType: 'TargetType',
       type: 'Type',
@@ -125,6 +127,7 @@ export class DescribeImageRepoListRequest extends $dara.Model {
       pageSize: 'number',
       repoName: 'string',
       repoNamespace: 'string',
+      resourceDirectoryAccountId: 'number',
       selected: 'number',
       targetType: 'string',
       type: 'string',

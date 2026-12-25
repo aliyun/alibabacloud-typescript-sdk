@@ -15,6 +15,7 @@ export class GetInterceptionRuleDetailRequest extends $dara.Model {
    * c7f60fdabc84xxx
    */
   clusterId?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The ID of the rule.
@@ -30,6 +31,7 @@ export class GetInterceptionRuleDetailRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleId: 'RuleId',
     };
   }
@@ -37,6 +39,7 @@ export class GetInterceptionRuleDetailRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clusterId: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleId: 'string',
     };
   }

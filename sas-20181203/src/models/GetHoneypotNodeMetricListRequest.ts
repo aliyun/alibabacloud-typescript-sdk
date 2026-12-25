@@ -16,8 +16,8 @@ export class GetHoneypotNodeMetricListRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The expression used to perform real-time calculations on the queried results.
-   * > Currently, only groupby (similar to the GROUP BY clause in databases) is supported.
+   * The expression used to perform real-time computation on the queried results.
+   * > Currently, only groupby (similar to the GROUP BY statement in databases) is supported.
    * 
    * @example
    * {"groupby":["userId","instanceId"]}
@@ -25,7 +25,7 @@ export class GetHoneypotNodeMetricListRequest extends $dara.Model {
   express?: string;
   /**
    * @remarks
-   * The number of records to return on each page for paged queries.
+   * The number of records to return on each page for paging in a paged query.
    * 
    * > The maximum value of Length for a single request is 1440.
    * 
@@ -43,7 +43,7 @@ export class GetHoneypotNodeMetricListRequest extends $dara.Model {
   metricName?: string;
   /**
    * @remarks
-   * The data namespace of the cloud service. Naming convention: acs_ServiceName.
+   * The data namespace of the cloud service. Naming format: acs_<service_name>.
    * 
    * @example
    * acs_ecs_dashboard
@@ -52,6 +52,7 @@ export class GetHoneypotNodeMetricListRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the management node.
+   * > Call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to query the honeypot node list, and use the returned **NodeId** as the value of this parameter.
    * 
    * This parameter is required. If you do not specify this parameter, the API returns an IllegalParam error (HTTP 400).
    * 
@@ -67,6 +68,15 @@ export class GetHoneypotNodeMetricListRequest extends $dara.Model {
    * 60
    */
   period?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The start time. Supported formats:
@@ -87,6 +97,7 @@ export class GetHoneypotNodeMetricListRequest extends $dara.Model {
       namespace: 'Namespace',
       nodeId: 'NodeId',
       period: 'Period',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       startTime: 'StartTime',
     };
   }
@@ -100,6 +111,7 @@ export class GetHoneypotNodeMetricListRequest extends $dara.Model {
       namespace: 'string',
       nodeId: 'string',
       period: 'string',
+      resourceDirectoryAccountId: 'number',
       startTime: 'string',
     };
   }

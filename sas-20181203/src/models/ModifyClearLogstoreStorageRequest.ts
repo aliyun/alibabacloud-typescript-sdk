@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyClearLogstoreStorageRequest extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the request source. Set the value to **sas**.
+   * The request source identifier. Set the value to **sas**.
    * 
    * @example
    * sas
@@ -13,7 +13,7 @@ export class ModifyClearLogstoreStorageRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * Specifies the language for the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -22,6 +22,7 @@ export class ModifyClearLogstoreStorageRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The name of the Logstore for user log storage.
@@ -42,6 +43,7 @@ export class ModifyClearLogstoreStorageRequest extends $dara.Model {
     return {
       from: 'From',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       userLogStore: 'UserLogStore',
       userProject: 'UserProject',
     };
@@ -51,6 +53,7 @@ export class ModifyClearLogstoreStorageRequest extends $dara.Model {
     return {
       from: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       userLogStore: 'string',
       userProject: 'string',
     };

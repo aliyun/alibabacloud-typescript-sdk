@@ -5,18 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWhiteListStrategyListRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
    * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+   * The source IP address of the request. You do not need to specify this parameter. The system automatically obtains it.
    * 
    * @example
    * 116.88.XX.XX
@@ -24,7 +25,7 @@ export class DescribeWhiteListStrategyListRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The ID of the policy. Separate multiple IDs with commas (,).
+   * The policy IDs. Separate multiple policy IDs with commas (,).
    * 
    * @example
    * 1,2
@@ -33,6 +34,7 @@ export class DescribeWhiteListStrategyListRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       strategyIds: 'StrategyIds',
     };
@@ -41,6 +43,7 @@ export class DescribeWhiteListStrategyListRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       strategyIds: 'string',
     };

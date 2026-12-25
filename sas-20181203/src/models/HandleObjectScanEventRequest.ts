@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class HandleObjectScanEventRequestRuleConditionList extends $dara.Model {
   /**
    * @remarks
-   * The whitelisting field. Valid values:
+   * The whitelist field. Valid values:
    * 
-   * - **ossKey**: file path.
-   * - **bucketName**: bucket name.
-   * - **md5**: file MD5.
-   * - **sha256**: file SHA-256.
+   * - **ossKey**: File path.
+   * - **bucketName**: Bucket name.
+   * - **md5**: File MD5.
+   * - **sha256**: File SHA-256.
    * 
    * @example
    * ossKey
@@ -20,11 +20,11 @@ export class HandleObjectScanEventRequestRuleConditionList extends $dara.Model {
    * @remarks
    * The operator. Valid values:
    * 
-   * - **contains**: contains.
-   * - **not_contains**: does not contain.
-   * - **str_equal**: equals.
-   * - **str_not_equal**: does not equal.
-   * - **regex**: regular expression.
+   * - **contains**: Contains.
+   * - **not_contains**: Does not contain.
+   * - **str_equal**: Equals.
+   * - **str_not_equal**: Does not equal.
+   * - **regex**: Regular expression.
    * 
    * @example
    * contains
@@ -66,10 +66,10 @@ export class HandleObjectScanEventRequestRuleConditionList extends $dara.Model {
 export class HandleObjectScanEventRequest extends $dara.Model {
   /**
    * @remarks
-   * The type for batch handling of similar alerts. Valid values:
+   * The batch processing type for similar alerts. Valid values:
    * 
-   * - **sha256**: by file content.
-   * - **eventName**: by alert name.
+   * - **sha256**: By file content.
+   * - **eventName**: By alert name.
    * 
    * @example
    * sha256
@@ -77,7 +77,7 @@ export class HandleObjectScanEventRequest extends $dara.Model {
   batchType?: string;
   /**
    * @remarks
-   * The event ID. You must specify at least one of EventId and EventIdList to identify the target scan events to handle.
+   * The event ID. You must specify at least one of the EventId and EventIdList parameters to identify the target scan event to process.
    * 
    * @example
    * 81****
@@ -85,12 +85,13 @@ export class HandleObjectScanEventRequest extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The list of event IDs. You must specify at least one of EventId and EventIdList to identify the target scan events to handle.
+   * The list of event IDs. You must specify at least one of the EventId and EventIdList parameters to identify the target scan event to process.
    */
   eventIdList?: number[];
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * 
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -100,23 +101,24 @@ export class HandleObjectScanEventRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * test
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The list of whitelisting rules. This parameter takes effect only when the alert is whitelisted.
+   * The list of whitelist rules. This parameter is valid only when the alert is whitelisted.
    */
   ruleConditionList?: HandleObjectScanEventRequestRuleConditionList[];
   /**
    * @remarks
    * The target status. Valid values:
    * 
-   * - **0**: Unhandled.
-   * - **1**: Manually handled.
+   * - **0**: Unprocessed.
+   * - **1**: Manually processed.
    * - **2**: Whitelisted.
    * - **3**: Ignored.
    * - **4**: Access denied.
@@ -132,6 +134,7 @@ export class HandleObjectScanEventRequest extends $dara.Model {
       eventIdList: 'EventIdList',
       lang: 'Lang',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleConditionList: 'RuleConditionList',
       status: 'Status',
     };
@@ -144,6 +147,7 @@ export class HandleObjectScanEventRequest extends $dara.Model {
       eventIdList: { 'type': 'array', 'itemType': 'number' },
       lang: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleConditionList: { 'type': 'array', 'itemType': HandleObjectScanEventRequestRuleConditionList },
       status: 'number',
     };

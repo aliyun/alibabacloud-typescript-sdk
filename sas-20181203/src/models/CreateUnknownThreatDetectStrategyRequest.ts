@@ -13,7 +13,7 @@ export class CreateUnknownThreatDetectStrategyRequest extends $dara.Model {
   assetSelectionType?: string;
   /**
    * @remarks
-   * The number of days to learn after the model is initially created.
+   * The number of days to continue learning after the model is initially created.
    * 
    * @example
    * 1
@@ -29,13 +29,17 @@ export class CreateUnknownThreatDetectStrategyRequest extends $dara.Model {
   durationDaysAfterStop?: number;
   /**
    * @remarks
-   * The policy name.
+   * The Policy Name.
    * 
    * @example
    * strategy****
    */
   name?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

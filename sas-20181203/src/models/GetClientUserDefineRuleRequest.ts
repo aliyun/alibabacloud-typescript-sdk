@@ -13,15 +13,18 @@ export class GetClientUserDefineRuleRequest extends $dara.Model {
    * 200****
    */
   id?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       id: 'Id',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       id: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

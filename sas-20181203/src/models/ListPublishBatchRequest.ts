@@ -23,7 +23,7 @@ export class ListPublishBatchRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paging query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -31,6 +31,7 @@ export class ListPublishBatchRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The target version to upgrade to.
@@ -46,6 +47,7 @@ export class ListPublishBatchRequest extends $dara.Model {
       batchName: 'BatchName',
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       upgradeVersion: 'UpgradeVersion',
     };
   }
@@ -55,6 +57,7 @@ export class ListPublishBatchRequest extends $dara.Model {
       batchName: 'string',
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       upgradeVersion: 'string',
     };
   }

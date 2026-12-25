@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeOfflineMachinesRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * Specifies the page number from which to start displaying the query results. Default value: **1**, which indicates that the results are displayed starting from the first page.
    * 
    * @example
    * 4
@@ -13,9 +13,8 @@ export class DescribeOfflineMachinesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The operating system of the server.
-   * 
-   * >  The value of this parameter is the value of the Values parameter that is returned by calling the [DescribeCriteria](~~DescribeCriteria~~) operation. If the value of the **Name** parameter in the response is **osType**, the value of the **Values** parameter indicates an operating system.
+   * The operating system.
+   * > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and obtain the supported operating systems from the **Values** of the item whose **Name** is **osType**.
    * 
    * @example
    * linux
@@ -23,7 +22,7 @@ export class DescribeOfflineMachinesRequest extends $dara.Model {
   os?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: **5**.
+   * Specifies the number of backup files to display on each page in a paged query. Default value: **5**, which indicates that 5 backup files are displayed on each page.
    * 
    * @example
    * 5
@@ -31,9 +30,9 @@ export class DescribeOfflineMachinesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region in which the server resides.
+   * The region where the server is located.
    * 
-   * >  The value of this parameter is the value of the Values parameter that is returned by calling the [DescribeCriteria](~~DescribeCriteria~~) operation. If the value of the **Name** parameter in the response is **regionId**, the value of the **Values** parameter indicates a region ID.
+   * > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and obtain the supported regions from the **Values** of the item whose **Name** is **regionId**.
    * 
    * @example
    * cn-hangzhou
@@ -41,9 +40,9 @@ export class DescribeOfflineMachinesRequest extends $dara.Model {
   regionIdStr?: string;
   /**
    * @remarks
-   * The region in which the server resides.
+   * The region where the server is located.
    * 
-   * >  The value of this parameter is the value of the Values parameter that is returned by calling the [DescribeCriteria](~~DescribeCriteria~~) operation. If the value of the **Name** parameter in the response is **regionId**, the value of the **Values** parameter indicates a region ID.
+   * > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and obtain the supported regions from the **Values** of the item whose **Name** is **regionId**.
    * 
    * @example
    * cn-hangzhou
@@ -51,15 +50,16 @@ export class DescribeOfflineMachinesRequest extends $dara.Model {
   regionNo?: string;
   /**
    * @remarks
-   * The information about the server that you want to query. The value can be the name or the public IP address of the server.
+   * The asset information to query. You can set this parameter to the asset name or public IP address.
    * 
    * @example
    * 172.20.XX.XX
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The IP address of the access source.
    * 
    * @example
    * 180.113.XX.XX
@@ -67,13 +67,13 @@ export class DescribeOfflineMachinesRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The source of the server. Valid values:
+   * The server vendor. Valid values:
    * 
-   * *   **0**: an asset provided by Alibaba Cloud.
-   * *   **1**: a third-party cloud server
-   * *   **2**: a server in a data center
-   * *   **3**, **4**, **5**, and **7**: other cloud asset
-   * *   **8**: a lightweight asset
+   * - **0**: Alibaba Cloud asset
+   * - **1**: asset outside Alibaba Cloud
+   * - **2**: IDC asset
+   * - **3**, **4**, **5**, and **7**: assets on other clouds
+   * - **8**: lightweight asset
    * 
    * @example
    * 0
@@ -87,6 +87,7 @@ export class DescribeOfflineMachinesRequest extends $dara.Model {
       regionIdStr: 'RegionIdStr',
       regionNo: 'RegionNo',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       vendor: 'Vendor',
     };
@@ -100,6 +101,7 @@ export class DescribeOfflineMachinesRequest extends $dara.Model {
       regionIdStr: 'string',
       regionNo: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       vendor: 'number',
     };

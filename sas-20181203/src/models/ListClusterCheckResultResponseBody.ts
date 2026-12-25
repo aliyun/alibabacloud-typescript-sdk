@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListClusterCheckResultResponseBodyChecksCheckPolicies extends $dara.Model {
   /**
    * @remarks
-   * The regulation ID of the check item.
+   * The requirement ID of the check item.
    * 
    * @example
    * 2
@@ -13,7 +13,7 @@ export class ListClusterCheckResultResponseBodyChecksCheckPolicies extends $dara
   requirementId?: number;
   /**
    * @remarks
-   * The display name of the regulation for the check item.
+   * The display name of the requirement for the check item.
    * 
    * @example
    * Alibaba cloud OSS best security practices
@@ -109,7 +109,7 @@ export class ListClusterCheckResultResponseBodyChecks extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The standard, regulation, and section information associated with the check result.
+   * The standards, requirements, and sections associated with the check result.
    */
   checkPolicies?: ListClusterCheckResultResponseBodyChecksCheckPolicies[];
   /**
@@ -123,7 +123,7 @@ export class ListClusterCheckResultResponseBodyChecks extends $dara.Model {
   /**
    * @remarks
    * The source type of the Threat Detection Service check item. Valid values:
-   *  - **CUSTOM**: Custom.
+   *  - **CUSTOM**: User-defined.
    *  - **SYSTEM**: Predefined by the Threat Detection Service platform.
    * 
    * @example
@@ -165,7 +165,7 @@ export class ListClusterCheckResultResponseBodyChecks extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The timestamp of the last check. Unit: milliseconds.
+   * The timestamp of the latest check. Unit: milliseconds.
    * 
    * @example
    * 1657793398000
@@ -207,9 +207,9 @@ export class ListClusterCheckResultResponseBodyChecks extends $dara.Model {
   trialPermission?: boolean;
   /**
    * @remarks
-   * Specifies whether the check item requires enabling data delivery for ActionTrail for more than 30 days to build a behavior baseline. Valid values:
-   * - **1**: Yes.
-   * - **0**: No.
+   * Specifies whether the check item requires ActionTrail data delivery to be enabled for more than 30 days to build a behavior baseline. Valid values:
+   * - **1**: Required.
+   * - **0**: Not required.
    * 
    * @example
    * 1
@@ -219,11 +219,11 @@ export class ListClusterCheckResultResponseBodyChecks extends $dara.Model {
    * @remarks
    * The vendor of the asset. Valid values:
    * 
-   * 0: Alibaba Cloud
-   * 3: Third-party cloud
-   * 4: Third-party cloud
-   * 5: Third-party cloud
-   * 7: Third-party cloud
+   * 0: Alibaba Cloud.
+   * 3: Other cloud provider.
+   * 4: Other cloud provider.
+   * 5: Other cloud provider.
+   * 7: Other cloud provider.
    * 
    * @example
    * 0
@@ -282,7 +282,7 @@ export class ListClusterCheckResultResponseBodyChecks extends $dara.Model {
 export class ListClusterCheckResultResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of data entries returned on the current page during paging in a paged query.
+   * The number of data entries returned on the current page for paging in a paged query.
    * 
    * @example
    * 20
@@ -290,7 +290,7 @@ export class ListClusterCheckResultResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page during paging in a paged query.
+   * The page number of the current page for paging in a paged query.
    * 
    * @example
    * 1
@@ -298,7 +298,7 @@ export class ListClusterCheckResultResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of alerting events to return on each page during paging in a paged query. Default value: **20**, which indicates that 20 alerting events are displayed on each page.
+   * The number of alerting events to return on each page for paging in a paged query. Default value: **20**, which indicates that 20 alerting events are displayed on each page.
    * 
    * @example
    * 20

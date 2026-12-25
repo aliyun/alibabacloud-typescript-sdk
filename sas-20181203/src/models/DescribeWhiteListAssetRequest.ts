@@ -32,6 +32,7 @@ export class DescribeWhiteListAssetRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
@@ -68,6 +69,7 @@ export class DescribeWhiteListAssetRequest extends $dara.Model {
       lang: 'Lang',
       lastMaxId: 'LastMaxId',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       strategyId: 'StrategyId',
       type: 'Type',
@@ -79,6 +81,7 @@ export class DescribeWhiteListAssetRequest extends $dara.Model {
       lang: 'string',
       lastMaxId: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       strategyId: 'number',
       type: 'number',

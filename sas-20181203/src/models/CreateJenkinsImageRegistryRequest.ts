@@ -13,10 +13,10 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The additional parameters for the image repository. Parameters include:
+   * The additional parameters for the image repository. Parameters:
    * 
    * - **namespace**: The namespace.
-   * - **authToken**: The authorization token.
+   * - **authToken**: The authentication token.
    * 
    * @example
    * [{\"namespace\":\"aa\",\"authToken\":\"aa\"}]
@@ -25,7 +25,6 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   /**
    * @remarks
    * The network type. Valid values:
-   * 
    * - **1**: Internet.
    * - **2**: VPC.
    * 
@@ -43,7 +42,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   password?: string;
   /**
    * @remarks
-   * The validity period of the asset in days.
+   * The validity period of the asset, in days.
    * 
    * @example
    * 30
@@ -52,7 +51,6 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   /**
    * @remarks
    * The protocol type. Valid values:
-   * 
    * - **1**: HTTP.
    * - **2**: HTTPS.
    * 
@@ -96,7 +94,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
   registryType?: string;
   /**
    * @remarks
-   * The version of the image repository. Default value: **-**. Valid values:
+   * The version of the image repository. Default value: -. Valid values:
    * 
    * - **-**: Default.
    * - **V1**: Version 1.0.
@@ -107,6 +105,10 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
    */
   registryVersion?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

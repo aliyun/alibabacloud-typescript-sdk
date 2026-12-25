@@ -76,6 +76,7 @@ export class ListHoneypotEventsRequest extends $dara.Model {
    * 2F9CE167-58D5-5DA6-AA3B-923EED02****
    */
   requestId?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of risk levels.
@@ -100,6 +101,7 @@ export class ListHoneypotEventsRequest extends $dara.Model {
       pageSize: 'PageSize',
       portraitId: 'PortraitId',
       requestId: 'RequestId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevelList: 'RiskLevelList',
       srcIp: 'SrcIp',
     };
@@ -116,6 +118,7 @@ export class ListHoneypotEventsRequest extends $dara.Model {
       pageSize: 'number',
       portraitId: 'string',
       requestId: 'string',
+      resourceDirectoryAccountId: 'number',
       riskLevelList: { 'type': 'array', 'itemType': 'string' },
       srcIp: 'string',
     };

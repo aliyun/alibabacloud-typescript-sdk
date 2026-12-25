@@ -13,15 +13,18 @@ export class ListUserVpcRequest extends $dara.Model {
    * cn-hangzhou
    */
   k8sRegionId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       k8sRegionId: 'K8sRegionId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       k8sRegionId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

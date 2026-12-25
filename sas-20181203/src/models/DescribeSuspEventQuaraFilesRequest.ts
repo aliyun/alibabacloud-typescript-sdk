@@ -39,7 +39,7 @@ export class DescribeSuspEventQuaraFilesRequest extends $dara.Model {
   groupingId?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page during paging in a paged query.
+   * The maximum number of entries to return on each page during paging.
    * 
    * @example
    * 20
@@ -54,8 +54,13 @@ export class DescribeSuspEventQuaraFilesRequest extends $dara.Model {
    */
   quaraTag?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The source IP address.
+   * The IP address of the access source.
    * 
    * @example
    * 59.82.XX.XX
@@ -63,7 +68,7 @@ export class DescribeSuspEventQuaraFilesRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The status of the quarantined files that you want to query. Valid values:  
+   * The status of the quarantined files to query. Valid values:  
    * - **quaraFailed**: Quarantine failed.
    * - **quaraDone**: Quarantine succeeded.
    * - **quaraing**: Quarantining.
@@ -83,6 +88,7 @@ export class DescribeSuspEventQuaraFilesRequest extends $dara.Model {
       groupingId: 'GroupingId',
       pageSize: 'PageSize',
       quaraTag: 'QuaraTag',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       status: 'Status',
     };
@@ -96,6 +102,7 @@ export class DescribeSuspEventQuaraFilesRequest extends $dara.Model {
       groupingId: 'number',
       pageSize: 'string',
       quaraTag: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       status: 'string',
     };

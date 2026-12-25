@@ -5,16 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteContainerPluginRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
+   * The language type of the request and response messages. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
    */
   lang?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

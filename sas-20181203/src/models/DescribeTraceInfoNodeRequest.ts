@@ -41,6 +41,7 @@ export class DescribeTraceInfoNodeRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
@@ -88,6 +89,7 @@ export class DescribeTraceInfoNodeRequest extends $dara.Model {
       from: 'From',
       incidentTime: 'IncidentTime',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       type: 'Type',
       uuid: 'Uuid',
@@ -101,6 +103,7 @@ export class DescribeTraceInfoNodeRequest extends $dara.Model {
       from: 'string',
       incidentTime: 'number',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       type: 'string',
       uuid: 'string',

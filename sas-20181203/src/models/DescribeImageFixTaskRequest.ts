@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageFixTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the results to return. Default value: **1**, which indicates that the results start from page 1.
+   * The page number of the returned results. Default value: **1**.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeImageFixTaskRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end timestamp of the repair task that you want to query. Unit: milliseconds.
+   * The end timestamp of the repair tasks to query, in milliseconds.
    * 
    * @example
    * 1635575219000
@@ -23,7 +23,7 @@ export class DescribeImageFixTaskRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The number of entries per page in a paginated query. Default value: **20**, which indicates that up to 20 entries are returned per page.
+   * The page size Settings in a paged query specify the number of repair nodes to return on each page during paging. Default value: **20**, which indicates that 20 repair nodes are displayed on each page.
    * 
    * This parameter is required.
    * 
@@ -31,9 +31,10 @@ export class DescribeImageFixTaskRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The start timestamp of the repair task that you want to query. Unit: milliseconds.
+   * The start timestamp of the repair tasks to query, in milliseconds.
    * 
    * @example
    * 1634725571000
@@ -41,11 +42,11 @@ export class DescribeImageFixTaskRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The status of the image repair task that you want to query. Valid values:
+   * The status of the image repair tasks to query. Valid values:
    * 
-   * - **1**: Repairing
-   * - **2**: Repaired
-   * - **3**: Repair failed
+   * - **1**: Repairing.
+   * - **2**: Succeeded.
+   * - **3**: Failed.
    * 
    * @example
    * 1
@@ -56,6 +57,7 @@ export class DescribeImageFixTaskRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       endTime: 'EndTime',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       startTime: 'StartTime',
       status: 'Status',
     };
@@ -66,6 +68,7 @@ export class DescribeImageFixTaskRequest extends $dara.Model {
       currentPage: 'number',
       endTime: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       startTime: 'number',
       status: 'string',
     };

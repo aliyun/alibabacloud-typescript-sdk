@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMaliciousFileWhitelistConfigsRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page to return. Minimum value: 1. Default value: 1.
+   * The page number of the returned page. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -13,8 +13,8 @@ export class ListMaliciousFileWhitelistConfigsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The alerting name. Valid values:
-   * - ALL: all Alarm Metric values.
+   * The alert name. Valid values:
+   * - ALL: all alert types
    * 
    * @example
    * ALL
@@ -22,9 +22,9 @@ export class ListMaliciousFileWhitelistConfigsRequest extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The event ID.
+   * The event IDs.
    * 
-   * >Notice: This field is deprecated..
+   * >Notice: **[Deprecated]**</notice>
    * 
    * @example
    * 123
@@ -36,7 +36,7 @@ export class ListMaliciousFileWhitelistConfigsRequest extends $dara.Model {
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -44,12 +44,17 @@ export class ListMaliciousFileWhitelistConfigsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paging query. Default value: 20.
+   * The maximum number of entries to return on each page in a paging query. Default value: 20.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The business source. This parameter can be left empty. Default value: agentless.
@@ -65,6 +70,7 @@ export class ListMaliciousFileWhitelistConfigsRequest extends $dara.Model {
       idList: 'IdList',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
     };
   }
@@ -76,6 +82,7 @@ export class ListMaliciousFileWhitelistConfigsRequest extends $dara.Model {
       idList: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
     };
   }

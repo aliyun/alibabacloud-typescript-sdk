@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMachineCanRebootResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the server can be restarted. Valid values:
+   * Indicates whether the machine can be restarted. Valid values:
    * 
-   * - **true**: The server can be restarted.
-   * - **false**: The server cannot be restarted.
+   * - **true**: The machine can be restarted.
+   * - **false**: The machine cannot be restarted.
    * 
    * @example
    * true
@@ -16,7 +16,7 @@ export class DescribeMachineCanRebootResponseBody extends $dara.Model {
   canReboot?: boolean;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 79CFF74D-E967-5407-8A78-EE03B925FDAA

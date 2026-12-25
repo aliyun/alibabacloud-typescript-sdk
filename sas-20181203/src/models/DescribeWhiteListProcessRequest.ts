@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWhiteListProcessRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number. Default value: **1**. Pages start from page 1.
+   * The page number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,10 +13,9 @@ export class DescribeWhiteListProcessRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The sort order. Default value: descending order. Valid values:
-   * 
-   * *   **1**: ascending order
-   * *   **2**: descending order
+   * The sorting order. Default value: descending order. Valid values:
+   * - **1**: ascending order
+   * - **2**: descending order
    * 
    * @example
    * 2
@@ -24,10 +23,10 @@ export class DescribeWhiteListProcessRequest extends $dara.Model {
   desc?: number;
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -35,10 +34,9 @@ export class DescribeWhiteListProcessRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The item based on which you want to sort the returned results. Default value: **process type**. Valid values:
-   * 
-   * *   **1**: process type
-   * *   **2**: degree of trustability
+   * The sorting method of the returned results. By default, the results are sorted by **process type**. Valid values:
+   * - **1**: process type
+   * - **2**: trust level
    * 
    * @example
    * 1
@@ -46,9 +44,8 @@ export class DescribeWhiteListProcessRequest extends $dara.Model {
   orderBy?: number;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 data entries are returned per page.
-   * 
-   * >  We recommend that you do not leave this parameter empty.
+   * The maximum number of entries to return on each page in a paging query. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
+   * > Specify a value for the PageSize parameter.
    * 
    * @example
    * 20
@@ -65,18 +62,18 @@ export class DescribeWhiteListProcessRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the process. Valid values:
-   * 
-   * *   **1**: trusted
-   * *   **2**: suspicious
-   * *   **3**: malicious
+   * - **1**: trusted
+   * - **2**: suspicious
+   * - **3**: malicious
    * 
    * @example
    * 1
    */
   processType?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+   * The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
    * 
    * @example
    * 27.223.XX.XX
@@ -85,8 +82,7 @@ export class DescribeWhiteListProcessRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the policy.
-   * 
-   * >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the ID.
+   * > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -103,6 +99,7 @@ export class DescribeWhiteListProcessRequest extends $dara.Model {
       pageSize: 'PageSize',
       processName: 'ProcessName',
       processType: 'ProcessType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       strategyId: 'StrategyId',
     };
@@ -117,6 +114,7 @@ export class DescribeWhiteListProcessRequest extends $dara.Model {
       pageSize: 'number',
       processName: 'string',
       processType: 'number',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       strategyId: 'number',
     };

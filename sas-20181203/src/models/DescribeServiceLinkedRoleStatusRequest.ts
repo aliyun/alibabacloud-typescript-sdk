@@ -3,12 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeServiceLinkedRoleStatusRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The service-linked role. Default value: **AliyunServiceRoleForSas**. Valid values:
    * 
-   * *   **AliyunServiceRoleForSas**: the service-linked role of Security Center. Security Center assumes this role to access the resources of other cloud services within your account.
-   * *   **AliyunServiceRoleForSasCspm**: the service-linked role of Security Center-CSPM. Security Center-CSPM assumes this role to access the resources of other cloud services within your account.
+   * - **AliyunServiceRoleForSas**: the service-linked role for Security Center. Security Center uses this role to access your resources in other Alibaba Cloud services.
+   * - **AliyunServiceRoleForSasCspm**: the service-linked role for Cloud Security Posture Management (CSPM). CSPM uses this role to access your resources in other Alibaba Cloud services.
    * 
    * @example
    * AliyunServiceRoleForSas
@@ -16,12 +17,14 @@ export class DescribeServiceLinkedRoleStatusRequest extends $dara.Model {
   serviceLinkedRole?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       serviceLinkedRole: 'ServiceLinkedRole',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       serviceLinkedRole: 'string',
     };
   }

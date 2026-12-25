@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUniBackupDatabaseRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**, which indicates the first page.
+   * The page number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,11 +13,11 @@ export class DescribeUniBackupDatabaseRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The type of the database. Valid values:
+   * The database type. Valid values:
    * 
    * - **MYSQL**
    * - **MSSQL**
-   * - **Oracle**.
+   * - **Oracle**
    * 
    * @example
    * MYSQL
@@ -33,8 +33,8 @@ export class DescribeUniBackupDatabaseRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page by default.
-   * > Do not leave PageSize empty.
+   * The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Specify a value for this parameter.
    * 
    * @example
    * 20
@@ -42,15 +42,16 @@ export class DescribeUniBackupDatabaseRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The query type for the database. Valid values:
+   * The database query type. Valid values:
    * 
-   * - **create**: create
-   * - **restore**: restore.
+   * - **create**: creation
+   * - **restore**: restoration
    * 
    * @example
    * create
    */
   queryType?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The region ID of the database server.
@@ -66,6 +67,7 @@ export class DescribeUniBackupDatabaseRequest extends $dara.Model {
       instanceName: 'InstanceName',
       pageSize: 'PageSize',
       queryType: 'QueryType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uniRegionId: 'UniRegionId',
     };
   }
@@ -77,6 +79,7 @@ export class DescribeUniBackupDatabaseRequest extends $dara.Model {
       instanceName: 'string',
       pageSize: 'number',
       queryType: 'string',
+      resourceDirectoryAccountId: 'number',
       uniRegionId: 'string',
     };
   }

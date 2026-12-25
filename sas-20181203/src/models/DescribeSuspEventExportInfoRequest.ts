@@ -14,15 +14,18 @@ export class DescribeSuspEventExportInfoRequest extends $dara.Model {
    * 123
    */
   exportId?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       exportId: 'ExportId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       exportId: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

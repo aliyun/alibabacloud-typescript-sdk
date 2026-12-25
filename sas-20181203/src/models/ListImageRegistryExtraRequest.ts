@@ -14,15 +14,18 @@ export class ListImageRegistryExtraRequest extends $dara.Model {
    * 25363
    */
   registryId?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       registryId: 'RegistryId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       registryId: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

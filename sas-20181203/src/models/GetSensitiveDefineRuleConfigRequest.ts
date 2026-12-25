@@ -14,6 +14,7 @@ export class GetSensitiveDefineRuleConfigRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source of the sensitive file check items. Valid values:
@@ -29,6 +30,7 @@ export class GetSensitiveDefineRuleConfigRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
     };
   }
@@ -36,6 +38,7 @@ export class GetSensitiveDefineRuleConfigRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
     };
   }

@@ -31,6 +31,7 @@ export class GetServerlessAppAuthDetailRequest extends $dara.Model {
    * RunD
    */
   machineType?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The cloud service to which the application belongs. Valid values:
@@ -47,6 +48,7 @@ export class GetServerlessAppAuthDetailRequest extends $dara.Model {
       appId: 'AppId',
       appRegionId: 'AppRegionId',
       machineType: 'MachineType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       vendorType: 'VendorType',
     };
   }
@@ -56,6 +58,7 @@ export class GetServerlessAppAuthDetailRequest extends $dara.Model {
       appId: 'string',
       appRegionId: 'string',
       machineType: 'string',
+      resourceDirectoryAccountId: 'number',
       vendorType: 'string',
     };
   }

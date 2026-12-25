@@ -3,10 +3,11 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetStrategyTemplateDetailRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The rule template ID.
-   * >Call the [GetOpaStrategyTemplateSummary](~~GetOpaStrategyTemplateSummary~~) operation to obtain this parameter.
+   * The ID of the rule template.
+   * > You can call the [GetOpaStrategyTemplateSummary](~~GetOpaStrategyTemplateSummary~~) operation to obtain this parameter.
    * 
    * @example
    * 2
@@ -14,12 +15,14 @@ export class GetStrategyTemplateDetailRequest extends $dara.Model {
   strategyId?: number;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       strategyId: 'StrategyId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       strategyId: 'number',
     };
   }

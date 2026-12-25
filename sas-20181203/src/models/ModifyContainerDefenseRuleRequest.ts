@@ -121,6 +121,7 @@ export class ModifyContainerDefenseRuleRequest extends $dara.Model {
    * 防御规则。
    */
   description?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The action specified in the rule. Valid values:
@@ -188,6 +189,7 @@ export class ModifyContainerDefenseRuleRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       description: 'Description',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       ruleId: 'RuleId',
       ruleName: 'RuleName',
@@ -201,6 +203,7 @@ export class ModifyContainerDefenseRuleRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       description: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'number',
       ruleId: 'number',
       ruleName: 'string',

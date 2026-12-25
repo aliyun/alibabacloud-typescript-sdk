@@ -26,7 +26,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
   cmdline?: string;
   /**
    * @remarks
-   * The traffic direction for common IP rules (Type 9). in indicates the inbound direction, and out indicates the outbound direction.
+   * The traffic direction for common IP rules (Type 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.
    * 
    * @example
    * out
@@ -60,7 +60,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
    * @remarks
    * The ID of the custom rule.
    * 
-   * > You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to retrieve the value of this parameter.
+   * >You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -79,7 +79,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The rule name.
-   * > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message "The name of the custom rule is too long."
+   * > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) and the error message The user-defined rule name is too long.
    * 
    * @example
    * Rule****
@@ -123,7 +123,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * **[Deprecated]** The port number.
+   * The port number. **[Deprecated]**
    * 
    * @example
    * 22
@@ -168,17 +168,26 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
   registryKey?: string;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The rule type. Valid values:
    * 
-   * - **1**: Process hash.
-   * - **2**: Command line.
-   * - **3**: Process network.
-   * - **4**: File read and write.
-   * - **5**: Registry operation.
-   * - **6**: Dynamic-link library loading.
-   * - **7**: File renaming.
+   * - **1**: process hash
+   * - **2**: command line
+   * - **3**: process network
+   * - **4**: file read and write
+   * - **5**: registry operation
+   * - **6**: dynamic-link library loading
+   * - **7**: file renaming
    * 
-   * This parameter is required. If you do not specify this parameter, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message Invalid Type value.
+   * This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) and the error message Invalid Type value.
    * 
    * @example
    * 2
@@ -204,6 +213,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
       procPath: 'ProcPath',
       registryContent: 'RegistryContent',
       registryKey: 'RegistryKey',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -228,6 +238,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
       procPath: 'string',
       registryContent: 'string',
       registryKey: 'string',
+      resourceDirectoryAccountId: 'number',
       type: 'number',
     };
   }

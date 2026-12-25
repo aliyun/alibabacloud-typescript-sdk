@@ -92,7 +92,7 @@ export class DescribeImageBaselineStrategyResponseBodyStrategy extends $dara.Mod
   strategyId?: number;
   /**
    * @remarks
-   * The policy name.
+   * The Policy Name.
    * 
    * @example
    * default
@@ -110,9 +110,9 @@ export class DescribeImageBaselineStrategyResponseBodyStrategy extends $dara.Mod
    * @remarks
    * The type of the baseline check policy. Valid values:
    * 
-   * - **default**: Default policy
-   * - **full**: Full baseline item policy
-   * - **normal**: Standard baseline item policy
+   * - **default**: default policy
+   * - **full**: full baseline item policy
+   * - **normal**: standard baseline item policy
    * 
    * @example
    * default

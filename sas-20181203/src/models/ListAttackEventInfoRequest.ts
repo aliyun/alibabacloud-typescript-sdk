@@ -78,6 +78,7 @@ export class ListAttackEventInfoRequest extends $dara.Model {
    * 10
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The attack source IP addresses.
@@ -103,6 +104,7 @@ export class ListAttackEventInfoRequest extends $dara.Model {
       endTime: 'EndTime',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       srcIp: 'SrcIp',
       startTime: 'StartTime',
     };
@@ -117,6 +119,7 @@ export class ListAttackEventInfoRequest extends $dara.Model {
       endTime: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       srcIp: 'string',
       startTime: 'number',
     };

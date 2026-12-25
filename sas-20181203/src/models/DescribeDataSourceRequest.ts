@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDataSourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of data source to retrieve. This parameter is currently fixed to DingTalk.
+   * The type of the data source. Set the value to DingTalk.
    * 
    * @example
    * DingTalk
@@ -13,10 +13,10 @@ export class DescribeDataSourceRequest extends $dara.Model {
   configType?: string;
   /**
    * @remarks
-   * The language type for the request and response messages. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -25,7 +25,7 @@ export class DescribeDataSourceRequest extends $dara.Model {
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 39.155.*.*

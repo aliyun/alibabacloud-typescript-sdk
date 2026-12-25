@@ -40,6 +40,7 @@ export class EnableBruteForceRecordRequest extends $dara.Model {
    * 22/22
    */
   port?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -57,6 +58,7 @@ export class EnableBruteForceRecordRequest extends $dara.Model {
       bound: 'Bound',
       id: 'Id',
       port: 'Port',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       uuid: 'Uuid',
     };
@@ -68,6 +70,7 @@ export class EnableBruteForceRecordRequest extends $dara.Model {
       bound: 'string',
       id: 'number',
       port: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       uuid: 'string',
     };

@@ -207,6 +207,10 @@ export class CreateHoneypotProbeRequest extends $dara.Model {
    */
   proxyIp?: string;
   /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

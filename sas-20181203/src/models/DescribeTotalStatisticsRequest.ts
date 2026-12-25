@@ -30,11 +30,13 @@ export class DescribeTotalStatisticsRequest extends $dara.Model {
    * 222.185.XX.XX
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       from: 'From',
       groupId: 'GroupId',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -43,6 +45,7 @@ export class DescribeTotalStatisticsRequest extends $dara.Model {
       from: 'string',
       groupId: 'number',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

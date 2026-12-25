@@ -3,37 +3,9 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribePropertyPortItemResponseBodyPageInfo extends $dara.Model {
-  /**
-   * @remarks
-   * The number of entries on the current page in a paged query.
-   * 
-   * @example
-   * 5
-   */
   count?: number;
-  /**
-   * @remarks
-   * The page number of the current page to display in a paged query.
-   * 
-   * @example
-   * 1
-   */
   currentPage?: number;
-  /**
-   * @remarks
-   * The maximum number of entries to display on each page in a paged query.
-   * 
-   * @example
-   * 5
-   */
   pageSize?: number;
-  /**
-   * @remarks
-   * The total number of entries.
-   * 
-   * @example
-   * 163
-   */
   totalCount?: number;
   static names(): { [key: string]: string } {
     return {
@@ -63,29 +35,8 @@ export class DescribePropertyPortItemResponseBodyPageInfo extends $dara.Model {
 }
 
 export class DescribePropertyPortItemResponseBodyPropertyItems extends $dara.Model {
-  /**
-   * @remarks
-   * The number of servers associated with the port.
-   * 
-   * @example
-   * 495
-   */
   count?: number;
-  /**
-   * @remarks
-   * The listening port number.
-   * 
-   * @example
-   * 22
-   */
   port?: string;
-  /**
-   * @remarks
-   * The network protocol associated with the port.
-   * 
-   * @example
-   * tcp
-   */
   proto?: string;
   static names(): { [key: string]: string } {
     return {
@@ -113,23 +64,8 @@ export class DescribePropertyPortItemResponseBodyPropertyItems extends $dara.Mod
 }
 
 export class DescribePropertyPortItemResponseBody extends $dara.Model {
-  /**
-   * @remarks
-   * The pagination information.
-   */
   pageInfo?: DescribePropertyPortItemResponseBodyPageInfo;
-  /**
-   * @remarks
-   * The port information.
-   */
   propertyItems?: DescribePropertyPortItemResponseBodyPropertyItems[];
-  /**
-   * @remarks
-   * The request ID.
-   * 
-   * @example
-   * 7E0618A9-D5EF-4220-9471-C42B5E92719F
-   */
   requestId?: string;
   static names(): { [key: string]: string } {
     return {

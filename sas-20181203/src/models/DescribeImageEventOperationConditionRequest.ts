@@ -15,17 +15,27 @@ export class DescribeImageEventOperationConditionRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory, which is an Alibaba Cloud account ID.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       eventType: 'EventType',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -33,6 +43,7 @@ export class DescribeImageEventOperationConditionRequest extends $dara.Model {
     return {
       eventType: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

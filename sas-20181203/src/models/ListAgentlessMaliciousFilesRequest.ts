@@ -109,6 +109,7 @@ export class ListAgentlessMaliciousFilesRequest extends $dara.Model {
    * 192.168.XX.XX
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source of the file.
@@ -134,6 +135,7 @@ export class ListAgentlessMaliciousFilesRequest extends $dara.Model {
       maliciousType: 'MaliciousType',
       pageSize: 'PageSize',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanRange: 'ScanRange',
       uuid: 'Uuid',
     };
@@ -151,6 +153,7 @@ export class ListAgentlessMaliciousFilesRequest extends $dara.Model {
       maliciousType: 'string',
       pageSize: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       scanRange: { 'type': 'array', 'itemType': 'string' },
       uuid: 'string',
     };

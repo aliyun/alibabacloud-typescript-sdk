@@ -67,6 +67,7 @@ export class ListHoneypotProbeRequest extends $dara.Model {
    * host_probe
    */
   probeType?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
@@ -75,6 +76,7 @@ export class ListHoneypotProbeRequest extends $dara.Model {
       pageSize: 'PageSize',
       probeStatus: 'ProbeStatus',
       probeType: 'ProbeType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -86,6 +88,7 @@ export class ListHoneypotProbeRequest extends $dara.Model {
       pageSize: 'number',
       probeStatus: 'string',
       probeType: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

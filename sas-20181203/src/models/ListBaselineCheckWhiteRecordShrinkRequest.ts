@@ -10,7 +10,7 @@ export class ListBaselineCheckWhiteRecordShrinkRequest extends $dara.Model {
   checkIdsShrink?: string;
   /**
    * @remarks
-   * The check item name for fuzzy match.
+   * The keyword for fuzzy matching the check item name.
    * 
    * @example
    * redis
@@ -18,7 +18,7 @@ export class ListBaselineCheckWhiteRecordShrinkRequest extends $dara.Model {
   checkItemFuzzy?: string;
   /**
    * @remarks
-   * The page number of the current page when using paging. The value starts from 1. Default value: 1.
+   * The page number of the current page returned for a paged query. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -26,9 +26,9 @@ export class ListBaselineCheckWhiteRecordShrinkRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The language type for requests and responses. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -36,7 +36,7 @@ export class ListBaselineCheckWhiteRecordShrinkRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of entries per page when using paging.
+   * The number of entries to return on each page for a paged query.
    * 
    * @example
    * 20
@@ -47,11 +47,12 @@ export class ListBaselineCheckWhiteRecordShrinkRequest extends $dara.Model {
    * The list of whitelist record IDs.
    */
   recordIdsShrink?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The data source. If this parameter is left empty, host data is queried by default. Valid values:
-   * - **default**: host
-   * - **agentless**: agentless.
+   * The data source. If this parameter is left empty, servers are queried by default. Valid values:
+   * - **default**: server
+   * - **agentless**: agentless
    * 
    * @example
    * agentless
@@ -65,6 +66,7 @@ export class ListBaselineCheckWhiteRecordShrinkRequest extends $dara.Model {
       lang: 'Lang',
       pageSize: 'PageSize',
       recordIdsShrink: 'RecordIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
     };
   }
@@ -77,6 +79,7 @@ export class ListBaselineCheckWhiteRecordShrinkRequest extends $dara.Model {
       lang: 'string',
       pageSize: 'number',
       recordIdsShrink: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
     };
   }

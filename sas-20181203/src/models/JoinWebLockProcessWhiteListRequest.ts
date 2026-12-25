@@ -12,6 +12,7 @@ export class JoinWebLockProcessWhiteListRequest extends $dara.Model {
    * Note: The required flag in the schema is set to false, which does not match the actual behavior. You must provide this parameter when you call the operation.
    */
   processPaths?: string[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of server UUIDs to be added to the tamper-proofing process whitelist. Separate multiple UUIDs with commas (,).
@@ -27,6 +28,7 @@ export class JoinWebLockProcessWhiteListRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       processPaths: 'ProcessPaths',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuids: 'Uuids',
     };
   }
@@ -34,6 +36,7 @@ export class JoinWebLockProcessWhiteListRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       processPaths: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       uuids: 'string',
     };
   }

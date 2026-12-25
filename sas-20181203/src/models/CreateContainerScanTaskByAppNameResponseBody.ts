@@ -50,10 +50,10 @@ export class CreateContainerScanTaskByAppNameResponseBodyData extends $dara.Mode
    * @remarks
    * The execution result of the scan task. Valid values:
    * 
-   * - **SUCCESS**: The scan task is executed successfully.
+   * - **SUCCESS**: The scan task is successful.
    * - **TASK_NOT_SUPPORT_REGION**: The image is in a region that does not support scanning.
    * 
-   * > For the regions supported by image security scanning, refer to the table of regions supported by image security scanning after the response parameter table in this topic.
+   * > For more information about the regions supported by image security scanning, see the "Regions supported by image security scanning" table after the response parameters table in this topic.
    * 
    * @example
    * SUCCESS
@@ -63,10 +63,10 @@ export class CreateContainerScanTaskByAppNameResponseBodyData extends $dara.Mode
    * @remarks
    * The status of the scan task. Valid values:
    * 
-   * - **INIT**: Initializing
-   * - **PRE_ANALYZER**: Pre-analyzing
-   * - **SUCCESS**: Succeeded
-   * - **FAIL**: Failed
+   * - **INIT**: Initializing.
+   * - **PRE_ANALYZER**: Pre-analyzing.
+   * - **SUCCESS**: Successful.
+   * - **FAIL**: Failed.
    * 
    * @example
    * SUCCESS
@@ -141,7 +141,7 @@ export class CreateContainerScanTaskByAppNameResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 1EE7B150-D67E-53FD-A52D-3E8E669A****

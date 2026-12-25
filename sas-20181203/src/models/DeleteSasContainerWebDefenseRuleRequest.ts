@@ -3,6 +3,14 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DeleteSasContainerWebDefenseRuleRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * >Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

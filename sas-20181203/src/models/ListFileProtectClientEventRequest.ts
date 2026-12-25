@@ -94,6 +94,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
    * c:/windows/system32/i****
    */
   procPath?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The name of the configured rule.
@@ -143,6 +144,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
       operation: 'Operation',
       pageSize: 'PageSize',
       procPath: 'ProcPath',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleName: 'RuleName',
       startTime: 'StartTime',
       status: 'Status',
@@ -163,6 +165,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
       operation: 'string',
       pageSize: 'number',
       procPath: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleName: 'string',
       startTime: 'number',
       status: 'string',

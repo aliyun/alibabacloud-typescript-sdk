@@ -23,10 +23,12 @@ export class GetHoneypotNodeRequest extends $dara.Model {
    * d3dd3864-4e02-4abd-8b6a-8f5f6fec4715
    */
   nodeId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
       nodeId: 'NodeId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -34,6 +36,7 @@ export class GetHoneypotNodeRequest extends $dara.Model {
     return {
       lang: 'string',
       nodeId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

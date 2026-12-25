@@ -21,6 +21,14 @@ export class DeleteLoginBaseConfigRequest extends $dara.Model {
    * {"startTime":"06:00:00","endTime":"16:00:00"}
    */
   config?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >To retrieve this parameter, invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

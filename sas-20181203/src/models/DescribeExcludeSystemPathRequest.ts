@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeExcludeSystemPathRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the page to return. Default value: 1, which indicates that the first page is returned.
+   * Specifies the number of the page to return. Default value: 1.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeExcludeSystemPathRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page when paging is used for a paged query.
+   * Specifies the maximum number of entries to return on each page during paging for a paged query.
    * 
    * This parameter is required.
    * 
@@ -23,6 +23,13 @@ export class DescribeExcludeSystemPathRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

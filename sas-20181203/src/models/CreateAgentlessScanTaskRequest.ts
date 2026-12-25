@@ -37,7 +37,7 @@ export class CreateAgentlessScanTaskRequestTargets extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The list of vulnerability identifiers to be remediated in this task. You must specify at least one vulnerability identifier. The identifiers cannot be empty or duplicate.
+   * The list of vulnerability identifiers to be remediated in this task. You must specify at least one vulnerability identifier, and the identifiers cannot be empty or duplicate.
    */
   vulnerabilityIds?: string[];
   static names(): { [key: string]: string } {
@@ -99,7 +99,7 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The source of the API call. This parameter is used to collect statistics on the number of scan tasks and the amount of scanned data by source. If this parameter is not specified, it is left empty.
+   * The source of the API call, which is used to collect statistics on the number of scan tasks and the amount of scanned data by source. If this parameter is not specified, it is left empty.
    * 
    * @example
    * image-console
@@ -117,21 +117,25 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable the cost-saving mode. Valid values:
    * 
-   * - **true**: Enable.
-   * - **false**: Disable.
+   * - **true**: Enables the cost-saving mode.
+   * - **false**: Disables the cost-saving mode.
    * 
    * @example
    * true
    */
   releaseAfterScan?: boolean;
   /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The region ID of the resource to be detected, such as cn-hangzhou.
+   * The region ID of the resource to be scanned, such as cn-hangzhou.
    * 
    * @example
    * cn-hangzhou
@@ -139,10 +143,10 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
   resourceRegionId?: string;
   /**
    * @remarks
-   * Specifies whether to detect data cloud disks. Valid values:
+   * Specifies whether to scan data cloud disks. Valid values:
    * 
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: Scans data cloud disks.
+   * - **false**: Does not scan data cloud disks.
    * 
    * @example
    * true
@@ -170,7 +174,7 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
   targets?: CreateAgentlessScanTaskRequestTargets[];
   /**
    * @remarks
-   * The UUIDs of the assets to be detected.
+   * Specifies the UUIDs of the assets to be scanned.
    * 
    * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
    */

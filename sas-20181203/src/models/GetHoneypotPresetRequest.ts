@@ -6,7 +6,7 @@ export class GetHoneypotPresetRequest extends $dara.Model {
   /**
    * @remarks
    * The unique ID of the honeypot template.
-   * > You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to query the value of this parameter.
+   * You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class GetHoneypotPresetRequest extends $dara.Model {
   honeypotPresetId?: string;
   /**
    * @remarks
-   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response messages. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -25,10 +25,16 @@ export class GetHoneypotPresetRequest extends $dara.Model {
    * en
    */
   lang?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       honeypotPresetId: 'HoneypotPresetId',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -36,6 +42,7 @@ export class GetHoneypotPresetRequest extends $dara.Model {
     return {
       honeypotPresetId: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -5,7 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstanceRebootStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The UUIDs of the servers to query for restart status. Separate multiple UUIDs with commas (,).
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The UUIDs of the servers whose reboot status you want to query. Separate multiple UUIDs with commas (,).
    * 
    * This parameter is required.
    * 
@@ -15,12 +24,14 @@ export class DescribeInstanceRebootStatusRequest extends $dara.Model {
   uuids?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuids: 'Uuids',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       uuids: 'string',
     };
   }

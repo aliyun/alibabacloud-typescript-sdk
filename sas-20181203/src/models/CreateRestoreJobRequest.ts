@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateRestoreJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.
+   * The directories included in the recovered files. These directories are specified when the anti-ransomware protection policy is created and are the directories to be protected.
    * 
    * This parameter is required.
    * 
@@ -14,6 +14,10 @@ export class CreateRestoreJobRequest extends $dara.Model {
    */
   includes?: string;
   /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -21,7 +25,7 @@ export class CreateRestoreJobRequest extends $dara.Model {
   /**
    * @remarks
    * The hash value of the snapshot.
-   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+   * >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -32,7 +36,7 @@ export class CreateRestoreJobRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the snapshot to be restored.
-   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+   * >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -43,7 +47,7 @@ export class CreateRestoreJobRequest extends $dara.Model {
   /**
    * @remarks
    * The restoration version of the server data, which is the backup version.
-   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+   * >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -53,9 +57,9 @@ export class CreateRestoreJobRequest extends $dara.Model {
   snapshotVersion?: string;
   /**
    * @remarks
-   * The data source type. Valid values:
-   * * **ECS_FILE**: Backup snapshots of ECS files.
-   * * **File**: Backup snapshots of on-premises servers.
+   * The type of the data source. Valid values:
+   * * **ECS_FILE**: backup snapshots of ECS files
+   * * **File**: backup snapshots of local servers
    * 
    * @example
    * ECS_FILE
@@ -84,7 +88,7 @@ export class CreateRestoreJobRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the backup vault for the restoration task.
-   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+   * >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

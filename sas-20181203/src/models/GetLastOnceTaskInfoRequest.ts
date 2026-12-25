@@ -4,8 +4,13 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetLastOnceTaskInfoRequest extends $dara.Model {
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The source from which the task was added.
+   * The source from which the task is added.
    * 
    * @example
    * console_batch
@@ -13,17 +18,17 @@ export class GetLastOnceTaskInfoRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The task name. Valid values:
-   * - **CLIENT_PROBLEM_CHECK**: client problem troubleshooting task
-   * - **CLIENT_DEV_OPS**: cloud O&M task
-   * - **ASSET_SECURITY_CHECK**: asset collection task
-   * - **ASSETS_COLLECTION**: Asset Fingerprints collection task
-   * - **IMAGE_SCAN**: container image scan task
-   * - **AI_SECURITY_CHECK**: AI asset synchronization task
-   * - **IDC_PROBE_SCAN**: IDC probe scan task
-   * - **ATTACK_SURFACE_SCAN**: attack surface boundary asset scan task
-   * - **ASSET_EXPOSURE_SCAN**: asset exposure scan task
-   * - **VUL_CHECK_TASK**: vulnerability scanning task
+   * The node name. Valid values:
+   * - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
+   * - **CLIENT_DEV_OPS**: cloud O&M node
+   * - **ASSET_SECURITY_CHECK**: asset collection node
+   * - **ASSETS_COLLECTION**: Asset Fingerprints collection node
+   * - **IMAGE_SCAN**: container image scan node
+   * - **AI_SECURITY_CHECK**: AI asset synchronization node
+   * - **IDC_PROBE_SCAN**: IDC probe scan node
+   * - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
+   * - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
+   * - **VUL_CHECK_TASK**: vulnerability scanning node
    * 
    * This parameter is required.
    * 
@@ -33,17 +38,17 @@ export class GetLastOnceTaskInfoRequest extends $dara.Model {
   taskName?: string;
   /**
    * @remarks
-   * The task type. Valid values:
-   * - **CLIENT_PROBLEM_CHECK**: client problem troubleshooting task
-   * - **CLIENT_DEV_OPS**: cloud O&M task
-   * - **ASSET_SECURITY_CHECK**: asset collection task
-   * - **ASSETS_COLLECTION**: Asset Fingerprints collection task
-   * - **IMAGE_SCAN**: container image scan task
-   * - **AI_SECURITY_CHECK**: AI asset synchronization task
-   * - **IDC_PROBE_SCAN**: IDC probe scan task
-   * - **ATTACK_SURFACE_SCAN**: attack surface boundary asset scan task
-   * - **ASSET_EXPOSURE_SCAN**: asset exposure scan task
-   * - **VUL_CHECK_TASK**: vulnerability scanning task
+   * The node type. Valid values:
+   * - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
+   * - **CLIENT_DEV_OPS**: cloud O&M node
+   * - **ASSET_SECURITY_CHECK**: asset collection node
+   * - **ASSETS_COLLECTION**: Asset Fingerprints collection node
+   * - **IMAGE_SCAN**: container image scan node
+   * - **AI_SECURITY_CHECK**: AI asset synchronization node
+   * - **IDC_PROBE_SCAN**: IDC probe scan node
+   * - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
+   * - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
+   * - **VUL_CHECK_TASK**: vulnerability scanning node
    * 
    * This parameter is required.
    * 
@@ -53,6 +58,7 @@ export class GetLastOnceTaskInfoRequest extends $dara.Model {
   taskType?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       taskName: 'TaskName',
       taskType: 'TaskType',
@@ -61,6 +67,7 @@ export class GetLastOnceTaskInfoRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       taskName: 'string',
       taskType: 'string',

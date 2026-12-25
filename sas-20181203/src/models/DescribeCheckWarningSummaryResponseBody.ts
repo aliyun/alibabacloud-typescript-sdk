@@ -52,7 +52,7 @@ export class DescribeCheckWarningSummaryResponseBodyWarningSummarys extends $dar
   highWarningCount?: number;
   /**
    * @remarks
-   * The time when the last baseline check was performed. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The time when the last baseline check was performed. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2019-01-01 12:23:00

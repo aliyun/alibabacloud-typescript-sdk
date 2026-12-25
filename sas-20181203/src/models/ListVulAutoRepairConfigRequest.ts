@@ -13,7 +13,7 @@ export class ListVulAutoRepairConfigRequest extends $dara.Model {
   aliasName?: string;
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+   * The page number of the returned page. Default value: **1**.
    * 
    * @example
    * 1
@@ -22,7 +22,7 @@ export class ListVulAutoRepairConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
+   * - **zh**: Chinese.
    * - **en**: English.
    * 
    * @example
@@ -31,17 +31,22 @@ export class ListVulAutoRepairConfigRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Default value: **10**, which indicates that 10 auto-fix vulnerability configurations are displayed per page.
+   * The settings for the number of automatically fixable vulnerability configurations to return on each page in a paged query. Default value: **10**, which indicates that 10 automatically fixable vulnerability configurations are displayed on each page.
    * 
    * @example
    * 10
    */
   pageSize?: number;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The type of the vulnerability. Valid values:
+   * The vulnerability type. Valid values:
    * 
-   * - **cve**: Linux software vulnerability
+   * - **cve**: Linux software vulnerability.
    * - **sys**: Windows system vulnerability.
    * 
    * @example
@@ -54,6 +59,7 @@ export class ListVulAutoRepairConfigRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -64,6 +70,7 @@ export class ListVulAutoRepairConfigRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

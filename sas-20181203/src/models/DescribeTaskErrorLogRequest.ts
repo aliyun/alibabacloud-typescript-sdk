@@ -15,15 +15,18 @@ export class DescribeTaskErrorLogRequest extends $dara.Model {
    * ivf-6e520160-205d-4801-b8e9-9e7e****
    */
   buildTaskId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       buildTaskId: 'BuildTaskId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       buildTaskId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

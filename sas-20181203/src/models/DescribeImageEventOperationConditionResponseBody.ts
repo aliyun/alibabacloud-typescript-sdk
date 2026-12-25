@@ -23,7 +23,7 @@ export class DescribeImageEventOperationConditionResponseBodyDataOperationsCondi
   conditionName?: string;
   /**
    * @remarks
-   * The match type.
+   * The match types.
    */
   supportedMisType?: string[];
   static names(): { [key: string]: string } {
@@ -122,7 +122,7 @@ export class DescribeImageEventOperationConditionResponseBodyData extends $dara.
   operations?: DescribeImageEventOperationConditionResponseBodyDataOperations[];
   /**
    * @remarks
-   * The rule scope.
+   * The rule scopes.
    */
   scenarios?: string[];
   static names(): { [key: string]: string } {
@@ -172,7 +172,7 @@ export class DescribeImageEventOperationConditionResponseBody extends $dara.Mode
   data?: DescribeImageEventOperationConditionResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The message returned by the request.
    * 
    * @example
    * successful
@@ -188,9 +188,9 @@ export class DescribeImageEventOperationConditionResponseBody extends $dara.Mode
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. Valid values:
-   * - **true**: The call is successful.
-   * - **false**: The call fails.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

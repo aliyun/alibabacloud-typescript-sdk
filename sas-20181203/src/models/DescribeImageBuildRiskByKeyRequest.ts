@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageBuildRiskByKeyRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query. Default value: **1**.
+   * The page number of the current page in a paging query. Default value: **1**.
    * 
    * @example
    * 1
@@ -21,8 +21,8 @@ export class DescribeImageBuildRiskByKeyRequest extends $dara.Model {
   imageUuid?: string;
   /**
    * @remarks
-   * The language of the content in the request and response. Valid values:
-   * - **zh**: Chinese
+   * The language of the request and response. Valid values:
+   * - **zh**: Chinese.
    * - **en**: English.
    * 
    * @example
@@ -31,8 +31,8 @@ export class DescribeImageBuildRiskByKeyRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-   * > Do not leave PageSize empty.
+   * The maximum number of entries to return per page in a paging query. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.
+   * > Specify a value for this parameter.
    * 
    * @example
    * 20
@@ -40,8 +40,17 @@ export class DescribeImageBuildRiskByKeyRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The key of the build risk rule.
-   * >You can call the [DescribeImageBuildRiskList](~~DescribeImageBuildRiskList~~) operation to obtain this parameter.
+   * > You can obtain this parameter by calling the [DescribeImageBuildRiskList](~~DescribeImageBuildRiskList~~) operation.
    * 
    * @example
    * no_user
@@ -49,10 +58,10 @@ export class DescribeImageBuildRiskByKeyRequest extends $dara.Model {
   riskKey?: string;
   /**
    * @remarks
-   * The status of the alert event to query. Valid values:
-   * - **0**: unhandled.
-   * - **1**: ignored.
-   * - **2**: false positive.
+   * The status of the alert events to query. Valid values:
+   * - **0**: Unhandled.
+   * - **1**: Ignored.
+   * - **2**: False positive.
    * 
    * @example
    * 1
@@ -64,6 +73,7 @@ export class DescribeImageBuildRiskByKeyRequest extends $dara.Model {
       imageUuid: 'ImageUuid',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskKey: 'RiskKey',
       status: 'Status',
     };
@@ -75,6 +85,7 @@ export class DescribeImageBuildRiskByKeyRequest extends $dara.Model {
       imageUuid: 'string',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       riskKey: 'string',
       status: 'number',
     };

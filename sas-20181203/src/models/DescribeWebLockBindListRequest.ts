@@ -37,6 +37,7 @@ export class DescribeWebLockBindListRequest extends $dara.Model {
    * 192.168.XX.XX
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address.
@@ -70,6 +71,7 @@ export class DescribeWebLockBindListRequest extends $dara.Model {
       lang: 'Lang',
       pageSize: 'PageSize',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       status: 'Status',
       uuid: 'Uuid',
@@ -82,6 +84,7 @@ export class DescribeWebLockBindListRequest extends $dara.Model {
       lang: 'string',
       pageSize: 'number',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       status: 'string',
       uuid: 'string',

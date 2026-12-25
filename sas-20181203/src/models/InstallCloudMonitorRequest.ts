@@ -37,6 +37,7 @@ export class InstallCloudMonitorRequest extends $dara.Model {
    * The list of instance IDs of the servers on which you want to install the CloudMonitor agent. Separate multiple IDs with commas (,).
    */
   instanceIdList?: string[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of UUIDs of the servers on which you want to install the CloudMonitor agent. Separate multiple UUIDs with commas (,).
@@ -48,6 +49,7 @@ export class InstallCloudMonitorRequest extends $dara.Model {
       agentSecretKey: 'AgentSecretKey',
       argusVersion: 'ArgusVersion',
       instanceIdList: 'InstanceIdList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuidList: 'UuidList',
     };
   }
@@ -58,6 +60,7 @@ export class InstallCloudMonitorRequest extends $dara.Model {
       agentSecretKey: 'string',
       argusVersion: 'string',
       instanceIdList: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       uuidList: { 'type': 'array', 'itemType': 'string' },
     };
   }

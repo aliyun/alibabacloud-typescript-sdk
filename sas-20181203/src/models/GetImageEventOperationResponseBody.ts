@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GetImageEventOperationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The rule conditions. The value is in the JSON format. Valid values of keys:
-   * 
-   * *   **condition**: the matching condition.
-   * *   **type**: the matching type.
-   * *   **value**: the matching value.
+   * The rule conditions in JSON format. Valid keys:
+   * - **condition**: The matching condition.
+   * - **type**: The matching type.
+   * - **value**: The matching value.
    * 
    * @example
    * [{\"condition\": \"MD5\", \"type\": \"equals\", \"value\": \"0083a31cc0083a31ccf7c10367a6e783e\"}]
@@ -17,7 +16,7 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
   conditions?: string;
   /**
    * @remarks
-   * The keyword of the alert item.
+   * The keyword of the alert metric.
    * 
    * @example
    * PEM
@@ -25,7 +24,7 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
   eventKey?: string;
   /**
    * @remarks
-   * The name of the alert item.
+   * The name of the alert metric.
    * 
    * @example
    * PEM
@@ -33,9 +32,8 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The alert type. Valid values:
-   * 
-   * *   **sensitiveFile**
+   * The alerting type. Valid values:
+   * - **sensitiveFile**: Sensitive file.
    * 
    * @example
    * sensitiveFile
@@ -60,8 +58,7 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The operation code. Valid values:
-   * 
-   * *   **whitelist**: added to the whitelist.
+   * - **whitelist**: Whitelist.
    * 
    * @example
    * whitelist
@@ -69,10 +66,9 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
   operationCode?: string;
   /**
    * @remarks
-   * The application scope of the rule. The value is in the JSON format. Valid values of keys:
-   * 
-   * *   **type**
-   * *   **value**
+   * The rule scope in JSON format. Valid keys:
+   * - **type**: The scope type.
+   * - **value**: The scope value.
    * 
    * @example
    * {\"type\": \"repo\", \"value\": \"test-aaa/shenzhen-repo-01\"}
@@ -80,10 +76,9 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
   scenarios?: string;
   /**
    * @remarks
-   * The source of the whitelist. Valid values:
-   * 
-   * *   **default**: image
-   * *   **agentless**: agentless detection
+   * The source of the alert handling rule. Valid values:
+   * - **default**: Image.
+   * - **agentless**: Agentless detection.
    * 
    * @example
    * agentless
@@ -129,7 +124,7 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
 export class GetImageEventOperationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code returned by the API request.
    * 
    * @example
    * 200
@@ -142,7 +137,7 @@ export class GetImageEventOperationResponseBody extends $dara.Model {
   data?: GetImageEventOperationResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The message returned by the API request.
    * 
    * @example
    * successful
@@ -150,7 +145,7 @@ export class GetImageEventOperationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 5861EE3E-F0B3-48B8-A5DC-A5080BFB****
@@ -158,10 +153,9 @@ export class GetImageEventOperationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * The status of the query result. Valid values:
+   * - **true**: Success.
+   * - **false**: Failure.
    * 
    * @example
    * true

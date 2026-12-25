@@ -147,6 +147,7 @@ export class ListKspmInstancesRequest extends $dara.Model {
    * cn-hangzhou
    */
   regionId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       cloudAssetTypes: 'CloudAssetTypes',
@@ -155,6 +156,7 @@ export class ListKspmInstancesRequest extends $dara.Model {
       logicalExp: 'LogicalExp',
       pageSize: 'PageSize',
       regionId: 'RegionId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -166,6 +168,7 @@ export class ListKspmInstancesRequest extends $dara.Model {
       logicalExp: 'string',
       pageSize: 'number',
       regionId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

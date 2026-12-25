@@ -3,28 +3,14 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeUserBaselineAuthorizationRequest extends $dara.Model {
-  /**
-   * @remarks
-   * The language type for requests and responses. Valid values:
-   * - **zh**: Chinese.
-   * - **en**: English.
-   * 
-   * @example
-   * zh
-   */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
-  /**
-   * @remarks
-   * The IP address of the access source.
-   * 
-   * @example
-   * 1.2.3.4
-   */
   sourceIp?: string;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
     };
@@ -33,6 +19,7 @@ export class DescribeUserBaselineAuthorizationRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
     };

@@ -37,7 +37,7 @@ export class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles extends $dara.Mod
   instanceId?: string;
   /**
    * @remarks
-   * The name of the server where the quarantined file is located.
+   * The name of the server where the quarantined file resides.
    * 
    * @example
    * iZwz98dkiw3vbrtqrt5v****
@@ -45,7 +45,7 @@ export class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles extends $dara.Mod
   instanceName?: string;
   /**
    * @remarks
-   * The public IP address of the server where the quarantined file is located.
+   * The public IP address of the server where the quarantined file resides.
    * 
    * @example
    * 47.XX.XX.131
@@ -53,7 +53,7 @@ export class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles extends $dara.Mod
   internetIp?: string;
   /**
    * @remarks
-   * The private IP address of the server where the quarantined file is located.
+   * The private IP address of the server where the quarantined file resides.
    * 
    * @example
    * 192.168.XX.XX
@@ -61,7 +61,7 @@ export class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles extends $dara.Mod
   intranetIp?: string;
   /**
    * @remarks
-   * The public IP address of the server where the quarantined file is located.
+   * The public IP address of the server where the quarantined file resides.
    * 
    * @example
    * 47.XX.XX.131
@@ -189,7 +189,7 @@ export class DescribeSuspEventQuaraFilesResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the returned file list.
+   * The current page number of the returned file list.
    * 
    * @example
    * 1
@@ -197,7 +197,7 @@ export class DescribeSuspEventQuaraFilesResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of quarantined files returned on each page.
+   * The maximum number of quarantined files returned per page.
    * 
    * @example
    * 20

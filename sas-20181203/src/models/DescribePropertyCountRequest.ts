@@ -3,21 +3,22 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribePropertyCountRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The type of the asset fingerprints. Separate multiple types with commas (,). Valid values:
+   * The fingerprint type. Separate multiple values with commas. Valid values:
    * 
-   * *   **port**: port
-   * *   **process**: process
-   * *   **software**: software
-   * *   **user**: account
-   * *   **cron**: scheduled task
-   * *   **sca**: middleware
-   * *   **web**: website
-   * *   **database**: database
-   * *   **lkm**: kernel module
-   * *   **autorun**: startup item
-   * *   **web_server**: web service
+   * - **port**: Port.
+   * - **process**: Process.
+   * - **software**: Software.
+   * - **user**: Account.
+   * - **cron**: Scheduled task.
+   * - **sca**: Middleware.
+   * - **web**: Website.
+   * - **database**: Database.
+   * - **lkm**: Kernel module.
+   * - **autorun**: Startup item.
+   * - **web_server**: Web service.
    * 
    * @example
    * port,process
@@ -25,7 +26,7 @@ export class DescribePropertyCountRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The UUIDs of the assets. Separate multiple UUIDs with commas (,).
+   * The UUIDs of the assets to query. Separate multiple UUIDs with commas.
    * 
    * @example
    * 9658314a-7609-4426-afc4-2c924072****,
@@ -34,6 +35,7 @@ export class DescribePropertyCountRequest extends $dara.Model {
   uuidList?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
       uuidList: 'UuidList',
     };
@@ -41,6 +43,7 @@ export class DescribePropertyCountRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       type: 'string',
       uuidList: 'string',
     };

@@ -19,6 +19,7 @@ export class DescribeWebPathRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The alert configuration type. Valid values:
@@ -33,6 +34,7 @@ export class DescribeWebPathRequest extends $dara.Model {
     return {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -41,6 +43,7 @@ export class DescribeWebPathRequest extends $dara.Model {
     return {
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

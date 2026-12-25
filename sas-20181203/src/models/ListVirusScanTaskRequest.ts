@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVirusScanTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**.
+   * Specifies the number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end time of the queried task. The value is a UNIX timestamp in milliseconds.
+   * The end time of the task to query. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1680919232999
@@ -29,7 +29,7 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   internetIp?: string;
   /**
    * @remarks
-   * The private IP address.
+   * The internal IP address.
    * 
    * @example
    * 172.26.XX.XX
@@ -37,7 +37,8 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   intranetIp?: string;
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**.
+   * Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -56,15 +57,20 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   machineName?: string;
   /**
    * @remarks
-   * The paging Settings for the number of nodes per page in a paged query. Default value: **20**, which indicates 20 nodes per page.
+   * The Settings for paging in a paged query. Specifies the number of nodes to return on each page. Default value: **20**, which indicates that each page contains 20 nodes.
    * 
    * @example
    * 20
    */
   pageSize?: number;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * Specifies whether the queried task is the main virus scan task.
+   * Specifies whether the task to query is the main virus scan task.
    * 
    * @example
    * true
@@ -73,7 +79,7 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the root task.
-   * > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain the value of this parameter.
+   * > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
    * 
    * @example
    * 89f5d7813bd59dd237580a8664b3xxxx
@@ -81,9 +87,10 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   rootTaskId?: string;
   /**
    * @remarks
-   * The scan type of the virus scan task to query. Valid values:
+   * Specifies the scan type of the virus scan task to query.
+   * Valid values:
    * 
-   * - **system**: automatic scan
+   * - **system**: automatic system scan
    * - **user**: custom scan
    * 
    * @example
@@ -92,7 +99,7 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   scanType?: string;
   /**
    * @remarks
-   * The start time of the queried task. The value is a UNIX timestamp in milliseconds.
+   * The start time of the task to query. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1680919232000
@@ -100,7 +107,8 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The execution status of the virus scan task. Valid values:
+   * The execution status of the virus scan task.
+   * Valid values:
    * - **1**: scanning
    * - **2**: completed
    * - **3**: failed
@@ -112,13 +120,13 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The list of statuses used to filter the query results.
+   * The list of statuses used for filtering.
    */
   statusList?: number[];
   /**
    * @remarks
-   * The ID of the virus scan task to query.
-   * > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain the value of this parameter.
+   * Specifies the ID of the virus scan task to query.
+   * > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
    * 
    * @example
    * 1471d8ebb96795b41ede090b9758****
@@ -133,6 +141,7 @@ export class ListVirusScanTaskRequest extends $dara.Model {
       lang: 'Lang',
       machineName: 'MachineName',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       rootTask: 'RootTask',
       rootTaskId: 'RootTaskId',
       scanType: 'ScanType',
@@ -152,6 +161,7 @@ export class ListVirusScanTaskRequest extends $dara.Model {
       lang: 'string',
       machineName: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       rootTask: 'boolean',
       rootTaskId: 'string',
       scanType: 'string',

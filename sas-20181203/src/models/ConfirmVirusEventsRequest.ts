@@ -17,12 +17,12 @@ export class ConfirmVirusEventsRequest extends $dara.Model {
   operationAll?: number;
   /**
    * @remarks
-   * The method to handle the alert event. Valid values:
+   * The handling method for the alert event. Valid values:
    * 
-   * - **default**: deep scan and removal
-   * - **ignore**: ignore
-   * - **advance_mark_mis_info**: add to whitelist
-   * - **manual_handled**: manually handled
+   * - **default**: Deep scan and removal.
+   * - **ignore**: Ignore.
+   * - **advance_mark_mis_info**: Add to the whitelist.
+   * - **manual_handled**: Manually handled.
    * 
    * This parameter is required.
    * 
@@ -32,12 +32,20 @@ export class ConfirmVirusEventsRequest extends $dara.Model {
   operationCode?: string;
   /**
    * @remarks
-   * The scope of the trojan scan alert handling. This parameter is required when OperationAll is set to 0. This parameter is ignored when OperationAll is set to 1.
+   * The handling scope of virus defense alerts. This parameter is required when OperationAll is set to 0 and ignored when OperationAll is set to 1.
    * 
    * @example
    * [{\"type\":\"machine\",\"list\":[\"3aedba3d-bd4d-4dfb-bb0d-xxxxxxxxxxxx\"]}]
    */
   operationRange?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

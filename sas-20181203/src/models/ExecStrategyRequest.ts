@@ -7,8 +7,8 @@ export class ExecStrategyRequest extends $dara.Model {
    * @remarks
    * Specifies the action for this execution. Default value: **exec**. Valid values:
    * 
-   * - **exec**: Execute.
-   * - **terminate**: Stop.
+   * - **exec**: execute
+   * - **terminate**: stop
    * 
    * @example
    * terminate
@@ -25,10 +25,11 @@ export class ExecStrategyRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The ID of the baseline check policy.
-   * >You can call the [DescribeStrategy](~~DescribeStrategy~~) operation to obtain the policy ID.
+   * >You can call the [DescribeStrategy](~~DescribeStrategy~~) operation to query the ID.
    * 
    * @example
    * 215421
@@ -38,6 +39,7 @@ export class ExecStrategyRequest extends $dara.Model {
     return {
       execAction: 'ExecAction',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       strategyId: 'StrategyId',
     };
   }
@@ -46,6 +48,7 @@ export class ExecStrategyRequest extends $dara.Model {
     return {
       execAction: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       strategyId: 'number',
     };
   }

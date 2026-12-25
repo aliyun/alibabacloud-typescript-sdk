@@ -5,20 +5,21 @@ import * as $dara from '@darabonba/typescript';
 export class GetSwitchRegionDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type for the request and response messages. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * Specifies the language for requests and responses. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * en
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The service switchover type. Valid values:
    * 
-   * - **sg_switch**: The server connection is migrated from China to Singapore.
-   * - **sls_meta_version_switch_stage_1**: The log analysis delivery field upgrade switchover.
+   * - **sg_switch**: Migrates server connections from China to Singapore.
+   * - **sls_meta_version_switch_stage_1**: Upgrades and switches the delivery fields for log analysis.
    * 
    * @example
    * sg_switch
@@ -27,6 +28,7 @@ export class GetSwitchRegionDetailRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -34,6 +36,7 @@ export class GetSwitchRegionDetailRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

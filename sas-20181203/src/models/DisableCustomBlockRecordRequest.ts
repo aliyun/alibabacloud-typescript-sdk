@@ -28,11 +28,13 @@ export class DisableCustomBlockRecordRequest extends $dara.Model {
    * in
    */
   bound?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   static names(): { [key: string]: string } {
     return {
       blockIp: 'BlockIp',
       bound: 'Bound',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
     };
   }
@@ -41,6 +43,7 @@ export class DisableCustomBlockRecordRequest extends $dara.Model {
     return {
       blockIp: 'string',
       bound: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
     };
   }

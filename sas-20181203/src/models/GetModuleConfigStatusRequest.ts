@@ -10,15 +10,22 @@ export class GetModuleConfigStatusRequest extends $dara.Model {
    * This parameter is required.
    */
   moduleNames?: string[];
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       moduleNames: 'ModuleNames',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       moduleNames: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

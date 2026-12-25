@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOpaStrategyNewRequestAlarmDetailBaselineItem extends $dara.Model {
   /**
    * @remarks
-   * The ID of the baseline check item. You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (ItemKey).
+   * The ID of the baseline check item.
+   * > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (ItemKey).
    * 
    * @example
    * hc.image.checklist.identify.hc_exploit_couchdb_linux.item
@@ -13,7 +14,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailBaselineItem extends $dara.Mo
   id?: string;
   /**
    * @remarks
-   * The name of the baseline check item. You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (Alias).
+   * The name of the baseline check item.
+   * > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (Alias).
    * 
    * @example
    * Unauthorized access to CouchDB configuration risk
@@ -85,7 +87,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailBaseline extends $dara.Model 
 export class CreateOpaStrategyNewRequestAlarmDetailBuildRiskItem extends $dara.Model {
   /**
    * @remarks
-   * The ID of the risky image build command type. You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+   * The ID of the risky image build command type.
+   * > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
    * 
    * @example
    * key
@@ -93,7 +96,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailBuildRiskItem extends $dara.M
   id?: string;
   /**
    * @remarks
-   * The name of the risky image build command type. You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+   * The name of the risky image build command type.
+   * > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
    * 
    * @example
    * name
@@ -165,7 +169,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailBuildRisk extends $dara.Model
 export class CreateOpaStrategyNewRequestAlarmDetailMaliciousFileItem extends $dara.Model {
   /**
    * @remarks
-   * The ID of the malicious sample. You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
+   * The ID of the malicious sample.
+   * > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
    * 
    * @example
    * 3685699
@@ -173,7 +178,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailMaliciousFileItem extends $da
   id?: string;
   /**
    * @remarks
-   * The name of the malicious sample. You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
+   * The name of the malicious sample.
+   * > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
    * 
    * @example
    * abnormal binary file
@@ -245,7 +251,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailMaliciousFile extends $dara.M
 export class CreateOpaStrategyNewRequestAlarmDetailSensitiveFileItem extends $dara.Model {
   /**
    * @remarks
-   * The ID of the sensitive file type. You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+   * The ID of the sensitive file type.
+   * > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
    * 
    * @example
    * key
@@ -253,7 +260,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailSensitiveFileItem extends $da
   id?: string;
   /**
    * @remarks
-   * The name of the sensitive file type. You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+   * The name of the sensitive file type.
+   * > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
    * 
    * @example
    * name
@@ -325,7 +333,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailSensitiveFile extends $dara.M
 export class CreateOpaStrategyNewRequestAlarmDetailVulItem extends $dara.Model {
   /**
    * @remarks
-   * The vulnerability ID. You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
+   * The vulnerability ID.
+   * > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
    * 
    * @example
    * CVE-2023-36034
@@ -333,7 +342,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailVulItem extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The vulnerability name. You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
+   * The vulnerability name.
+   * > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
    * 
    * @example
    * Microsoft Edge vul
@@ -366,8 +376,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailVulRiskClass extends $dara.Mo
   /**
    * @remarks
    * The ID of the vulnerability type. Valid values:
-   * - **cve**: System vulnerability.
-   * - **app**: Application vulnerability.
+   * - **cve**: system vulnerability
+   * - **app**: application vulnerability
    * 
    * @example
    * cve
@@ -479,7 +489,7 @@ export class CreateOpaStrategyNewRequestAlarmDetail extends $dara.Model {
   sensitiveFile?: CreateOpaStrategyNewRequestAlarmDetailSensitiveFile;
   /**
    * @remarks
-   * The vulnerability information.
+   * The vulnerability item information.
    */
   vul?: CreateOpaStrategyNewRequestAlarmDetailVul;
   static names(): { [key: string]: string } {
@@ -537,7 +547,7 @@ export class CreateOpaStrategyNewRequestRegistryScopeExclude extends $dara.Model
   namespace?: string;
   /**
    * @remarks
-   * The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.
+   * The repository domain name in the image pull address, which can include a port. Use the domain name used when the image is actually pulled.
    * 
    * @example
    * registry.cn-hangzhou.aliyuncs.com
@@ -587,7 +597,7 @@ export class CreateOpaStrategyNewRequestRegistryScopeInclude extends $dara.Model
   namespace?: string;
   /**
    * @remarks
-   * The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.
+   * The repository domain name in the image pull address, which can include a port. Use the domain name used when the image is actually pulled.
    * 
    * @example
    * registry.cn-hangzhou.aliyuncs.com
@@ -629,12 +639,12 @@ export class CreateOpaStrategyNewRequestRegistryScopeInclude extends $dara.Model
 export class CreateOpaStrategyNewRequestRegistryScope extends $dara.Model {
   /**
    * @remarks
-   * The list of excluded sources. If an image matches both an included source and an excluded source, the exclusion takes precedence.
+   * The list of excluded sources. If an image matches both an included item and an excluded item, the exclusion takes precedence.
    */
   exclude?: CreateOpaStrategyNewRequestRegistryScopeExclude[];
   /**
    * @remarks
-   * The list of sources included in the check. If this parameter is left empty, all sources are included.
+   * The list of sources included in the check. If left empty, all sources are included.
    */
   include?: CreateOpaStrategyNewRequestRegistryScopeInclude[];
   static names(): { [key: string]: string } {
@@ -669,9 +679,9 @@ export class CreateOpaStrategyNewRequestRegistryScope extends $dara.Model {
 export class CreateOpaStrategyNewRequestScopes extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the policy in the cluster.
+   * The policy instance ID in the cluster.
    * 
-   * >Notice: This parameter is not required when creating a policy.</notice>
+   * >Notice: This parameter is not required when you create a policy.</notice>
    * 
    * @example
    * ack-p-1
@@ -681,8 +691,8 @@ export class CreateOpaStrategyNewRequestScopes extends $dara.Model {
    * @remarks
    * Specifies whether all namespaces are included. Valid values:
    * 
-   * - **1**: Yes.
-   * - **0**: No.
+   * - **1**: yes
+   * - **0**: no
    * 
    * @example
    * 1
@@ -690,7 +700,8 @@ export class CreateOpaStrategyNewRequestScopes extends $dara.Model {
   allNamespace?: number;
   /**
    * @remarks
-   * The ID of the cluster included in the policy. You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
+   * The ID of the cluster included in the policy.
+   * > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
    * 
    * @example
    * cc50d***015d2
@@ -700,7 +711,7 @@ export class CreateOpaStrategyNewRequestScopes extends $dara.Model {
    * @remarks
    * The list of namespaces.
    * 
-   * >Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
+   * >Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
    */
   namespaceList?: string[];
   static names(): { [key: string]: string } {
@@ -782,7 +793,7 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
   label?: string[];
   /**
    * @remarks
-   * Specifies whether the policy applies to malicious images from the Internet. Valid values:
+   * Specifies whether the policy supports malicious images from the Internet. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -793,10 +804,14 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
   maliciousImage?: boolean;
   /**
    * @remarks
-   * The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
+   * The list of sources included in the check. If left empty, all sources are included. Limits the ACR image sources to which the rule applies. If omitted, no filtering by source is performed.
    */
   registryScope?: CreateOpaStrategyNewRequestRegistryScope;
   /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -805,9 +820,9 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
    * @remarks
    * The action to perform when the policy is matched. Valid values:
    * 
-   * - **1**: Alert.
-   * - **2**: Block.
-   * - **3**: Allow.
+   * - **1**: alert
+   * - **2**: block
+   * - **3**: allow
    * 
    * @example
    * 1
@@ -820,9 +835,10 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
   scopes?: CreateOpaStrategyNewRequestScopes[];
   /**
    * @remarks
-   * The policy ID. You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+   * The policy ID.
+   * > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
    * 
-   * <notice>This parameter is ignored when creating a policy.</notice>
+   * >Notice: This parameter is invalid when you create a policy.</notice>
    * 
    * @example
    * 16
@@ -838,7 +854,8 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
   strategyName?: string;
   /**
    * @remarks
-   * The policy template ID. You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+   * The policy template ID.
+   * > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
    * 
    * @example
    * 109
@@ -846,7 +863,7 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
   strategyTemplateId?: number;
   /**
    * @remarks
-   * Specifies whether the policy applies to unscanned images. Valid values:
+   * Specifies whether the policy supports unscanned images. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.

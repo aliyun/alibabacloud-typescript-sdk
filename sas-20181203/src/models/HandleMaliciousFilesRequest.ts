@@ -13,17 +13,19 @@ export class HandleMaliciousFilesRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the operation. Valid values:
-   * - addWhitelist: Adds the security alerts to the whitelist.
-   * - offWhitelist: Removes the security alerts from the whitelist.
+   * - addWhitelist: Adds the alerts to the whitelist.
+   * - offWhitelist: Removes the alerts from the whitelist.
    * 
    * @example
    * addWhitelist
    */
   operation?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       fileIdList: 'FileIdList',
       operation: 'Operation',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -31,6 +33,7 @@ export class HandleMaliciousFilesRequest extends $dara.Model {
     return {
       fileIdList: { 'type': 'array', 'itemType': 'number' },
       operation: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

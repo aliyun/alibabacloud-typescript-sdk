@@ -4,18 +4,23 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetPropertyScheduleConfigRequest extends $dara.Model {
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The type of Asset Fingerprints for which the automatic collection frequency is configured. Valid values:
    * 
-   * - **scheduler_port_period**: listening port
-   * - **scheduler_process_period**: running process
-   * - **scheduler_account_period**: account asset
-   * - **scheduler_software_period**: software asset
-   * - **scheduler_cron_period**: scheduled node
+   * - **scheduler_port_period**: listening ports
+   * - **scheduler_process_period**: running processes
+   * - **scheduler_account_period**: account assets
+   * - **scheduler_software_period**: software assets
+   * - **scheduler_cron_period**: scheduled nodes
    * - **scheduler_sca_period**: middleware
-   * - **scheduler_autorun_period**: startup item
-   * - **scheduler_lkm_period**: kernel module
-   * - **scheduler_sca_proxy_period**: website
+   * - **scheduler_autorun_period**: startup items
+   * - **scheduler_lkm_period**: kernel modules
+   * - **scheduler_sca_proxy_period**: web sites
    * 
    * @example
    * scheduler_sca_period
@@ -24,7 +29,7 @@ export class GetPropertyScheduleConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the server to query.
-   * >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * @example
    * 50d213b4-3a35-427a-b8a5-04b0c7e1****
@@ -32,6 +37,7 @@ export class GetPropertyScheduleConfigRequest extends $dara.Model {
   uuid?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
       uuid: 'Uuid',
     };
@@ -39,6 +45,7 @@ export class GetPropertyScheduleConfigRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       type: 'string',
       uuid: 'string',
     };

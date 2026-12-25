@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentlessTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page returned for a paging query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListAgentlessTaskRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The timestamp of the end time.
+   * The end timestamp.
    * 
    * @example
    * 1635575219000
@@ -56,18 +56,19 @@ export class ListAgentlessTaskRequest extends $dara.Model {
   machineName?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paging query.
+   * The maximum number of entries per page returned for a paging query.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * Specifies whether to query the root task list. Valid values:
    * 
-   * - **true**: Queries root tasks.
-   * - **false**: Queries subtasks.
+   * - **true**: root task
+   * - **false**: subtask
    * 
    * @example
    * false
@@ -83,7 +84,7 @@ export class ListAgentlessTaskRequest extends $dara.Model {
   rootTaskId?: string;
   /**
    * @remarks
-   * The timestamp of the start time.
+   * The start timestamp.
    * 
    * @example
    * 1651290987000
@@ -91,9 +92,9 @@ export class ListAgentlessTaskRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The status of the detection task. Valid values:
+   * The scan status. Valid values:
    * 
-   * - **1**: running
+   * - **1**: scanning
    * - **2**: completed
    * - **3**: failed
    * - **4**: timed out
@@ -112,7 +113,7 @@ export class ListAgentlessTaskRequest extends $dara.Model {
   targetName?: string;
   /**
    * @remarks
-   * The object type of the scan. Valid values:
+   * The object type of the scan target. Valid values:
    * 
    * - **1**: snapshot 
    * - **2**: image
@@ -123,7 +124,7 @@ export class ListAgentlessTaskRequest extends $dara.Model {
   targetType?: number;
   /**
    * @remarks
-   * The ID of the root task. Specify this parameter when you query the list of subtasks under a root task.
+   * The ID of the root task. Specify this parameter to query the subtasks of a root task.
    * 
    * @example
    * d7b2acf8d362742123e4a84e1bf8****
@@ -131,7 +132,7 @@ export class ListAgentlessTaskRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask and cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.
+   * The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask, and you cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.
    */
   taskIdList?: string[];
   /**
@@ -151,6 +152,7 @@ export class ListAgentlessTaskRequest extends $dara.Model {
       lang: 'Lang',
       machineName: 'MachineName',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       rootTask: 'RootTask',
       rootTaskId: 'RootTaskId',
       startTime: 'StartTime',
@@ -172,6 +174,7 @@ export class ListAgentlessTaskRequest extends $dara.Model {
       lang: 'string',
       machineName: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       rootTask: 'boolean',
       rootTaskId: 'string',
       startTime: 'number',

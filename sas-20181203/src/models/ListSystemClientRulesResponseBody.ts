@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSystemClientRulesResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListSystemClientRulesResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The maximum number of entries returned per page in a paging query.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class ListSystemClientRulesResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 17
@@ -55,7 +55,7 @@ export class ListSystemClientRulesResponseBodyPageInfo extends $dara.Model {
 export class ListSystemClientRulesResponseBodyRuleListPolicies extends $dara.Model {
   /**
    * @remarks
-   * The policy key.
+   * The key of the policy.
    * 
    * @example
    * system_auto_****
@@ -66,7 +66,7 @@ export class ListSystemClientRulesResponseBodyRuleListPolicies extends $dara.Mod
    * The name of the policy.
    * 
    * @example
-   * 系统自启动任务****
+   * System auto-start task****
    */
   policyName?: string;
   static names(): { [key: string]: string } {
@@ -95,29 +95,27 @@ export class ListSystemClientRulesResponseBodyRuleListPolicies extends $dara.Mod
 export class ListSystemClientRulesResponseBodyRuleList extends $dara.Model {
   /**
    * @remarks
-   * The name of the aggregation type for the system defense rule.
+   * The name of the rule aggregation.
    * 
    * @example
-   * 初始入口
+   * Initial entry
    */
   aggregationName?: string;
   /**
    * @remarks
-   * The description of the system defense rule.
+   * The description of the rule.
    * 
    * @example
-   * 支持告警或拦截存在高危漏洞的镜像在集****
+   * Supports alerting or blocking images with high-risk vulnerabilities in the cluster****
    */
   description?: string;
   /**
    * @remarks
-   * The type of the OS. Valid values:
+   * The type of the operating system. Valid values:
    * 
-   * - **windows**: Windows
-   * 
-   * - **linux**: Linux
-   * 
-   * - **all**: all types
+   * - **windows**: Windows.
+   * - **linux**: Linux.
+   * - **all**: All.
    * 
    * @example
    * linux
@@ -125,12 +123,12 @@ export class ListSystemClientRulesResponseBodyRuleList extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * An array that consists of policies.
+   * The list of policies.
    */
   policies?: ListSystemClientRulesResponseBodyRuleListPolicies[];
   /**
    * @remarks
-   * The ID of the system defense rule.
+   * The ID of the rule.
    * 
    * @example
    * 30****
@@ -138,19 +136,18 @@ export class ListSystemClientRulesResponseBodyRuleList extends $dara.Model {
   ruleId?: number;
   /**
    * @remarks
-   * The name of the system defense rule.
+   * The name of the rule.
    * 
    * @example
-   * 规则****
+   * Rule****
    */
   ruleName?: string;
   /**
    * @remarks
-   * The type of the system defense rule. Valid values:
+   * The type of the rule. Valid values:
    * 
-   * - **1**: alihips, process-specific defense
-   * 
-   * - **2**: alinet, network-specific defense
+   * - **1**: alihips, process defense.
+   * - **2**: alinet, network defense.
    * 
    * @example
    * 1
@@ -158,11 +155,10 @@ export class ListSystemClientRulesResponseBodyRuleList extends $dara.Model {
   ruleType?: number;
   /**
    * @remarks
-   * The status of the system defense rule. Valid values:
+   * The status of the rule. Valid values:
    * 
-   * - **online**: enabled
-   * 
-   * - **offline**: disabled
+   * - **online**: Active.
+   * - **offline**: Inactive.
    * 
    * @example
    * 0
@@ -170,11 +166,9 @@ export class ListSystemClientRulesResponseBodyRuleList extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * Whether the current rule switch takes effect. Valid values:
-   * 
-   * - **true**: enabled
-   * 
-   * - **false**: disabled
+   * Specifies whether the switch for the current rule is enabled. Valid values:
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -182,7 +176,7 @@ export class ListSystemClientRulesResponseBodyRuleList extends $dara.Model {
   switchEnable?: boolean;
   /**
    * @remarks
-   * The switch ID of the system defense rule.
+   * The ID of the switch for the rule.
    * 
    * @example
    * USER-ENABLE-SWITCH-TYPE_****
@@ -233,12 +227,12 @@ export class ListSystemClientRulesResponseBodyRuleList extends $dara.Model {
 export class ListSystemClientRulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination information.
+   * The pagination information of the query results.
    */
   pageInfo?: ListSystemClientRulesResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * C43CA30F-EF67-51BB-8C95-F31B8303****
@@ -246,7 +240,7 @@ export class ListSystemClientRulesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * An array that consists of the system defense rules.
+   * The list of rules.
    */
   ruleList?: ListSystemClientRulesResponseBodyRuleList[];
   static names(): { [key: string]: string } {

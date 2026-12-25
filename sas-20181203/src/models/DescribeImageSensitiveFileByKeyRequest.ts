@@ -40,6 +40,7 @@ export class DescribeImageSensitiveFileByKeyRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The scan scope. Valid values:
@@ -173,6 +174,7 @@ export class DescribeImageSensitiveFileByKeyRequest extends $dara.Model {
       imageUuid: 'ImageUuid',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanRange: 'ScanRange',
       sensitiveFileKey: 'SensitiveFileKey',
     };
@@ -184,6 +186,7 @@ export class DescribeImageSensitiveFileByKeyRequest extends $dara.Model {
       imageUuid: 'string',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       scanRange: { 'type': 'array', 'itemType': 'string' },
       sensitiveFileKey: 'string',
     };

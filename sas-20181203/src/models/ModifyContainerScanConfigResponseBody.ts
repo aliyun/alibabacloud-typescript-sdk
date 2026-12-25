@@ -7,8 +7,8 @@ export class ModifyContainerScanConfigResponseBody extends $dara.Model {
    * @remarks
    * The processing result.
    * 
-   * - **true**: Succeeded.
-   * - **false**: Failed.
+   * - **true**: The processing succeeded.
+   * - **false**: The processing failed.
    * 
    * @example
    * true

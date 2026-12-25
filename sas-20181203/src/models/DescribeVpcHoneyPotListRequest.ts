@@ -30,6 +30,7 @@ export class DescribeVpcHoneyPotListRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The ID of the VPC where the honeypot instance resides.
@@ -62,6 +63,7 @@ export class DescribeVpcHoneyPotListRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       honeyPotExistence: 'HoneyPotExistence',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       vpcId: 'VpcId',
       vpcName: 'VpcName',
       vpcRegionId: 'VpcRegionId',
@@ -73,6 +75,7 @@ export class DescribeVpcHoneyPotListRequest extends $dara.Model {
       currentPage: 'number',
       honeyPotExistence: 'boolean',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       vpcId: 'string',
       vpcName: 'string',
       vpcRegionId: 'string',

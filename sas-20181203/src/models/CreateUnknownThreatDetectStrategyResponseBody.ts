@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateUnknownThreatDetectStrategyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The policy ID.
+   * The ID of the policy.
    * 
    * @example
    * 1

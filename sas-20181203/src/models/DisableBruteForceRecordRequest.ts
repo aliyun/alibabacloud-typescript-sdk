@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DisableBruteForceRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The IP address that you want to specify in the policy.
+   * The IP address blocked against brute-force attacks.
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,9 @@ export class DisableBruteForceRecordRequest extends $dara.Model {
   blockIp?: string;
   /**
    * @remarks
-   * The traffic direction that you want to specify in the policy. Valid values:
-   * 
-   * *   **in**: inbound
-   * *   **out**: outbound
+   * The direction of the IP address blocked by the brute-force attacks blocking policy of the server. Valid values:
+   * - **in**: inbound
+   * - **out**: outbound
    * 
    * @example
    * in
@@ -26,9 +25,8 @@ export class DisableBruteForceRecordRequest extends $dara.Model {
   bound?: string;
   /**
    * @remarks
-   * The ID of the IP address blocking policy.
-   * 
-   * > You can call the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to query the policy ID.
+   * The ID of the IP blocking record against brute-force attacks.
+   * > You can invoke the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to obtain this parameter.
    * 
    * @example
    * 114166XX
@@ -39,6 +37,7 @@ export class DisableBruteForceRecordRequest extends $dara.Model {
    * The port number.
    */
   port?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -56,6 +55,7 @@ export class DisableBruteForceRecordRequest extends $dara.Model {
       bound: 'Bound',
       id: 'Id',
       port: 'Port',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       uuid: 'Uuid',
     };
@@ -67,6 +67,7 @@ export class DisableBruteForceRecordRequest extends $dara.Model {
       bound: 'string',
       id: 'number',
       port: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       uuid: 'string',
     };

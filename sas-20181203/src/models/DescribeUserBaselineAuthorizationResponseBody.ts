@@ -3,15 +3,6 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeUserBaselineAuthorizationResponseBodyUserBaselineAuthorization extends $dara.Model {
-  /**
-   * @remarks
-   * The authorization status of the cloud platform configuration check. Valid values:
-   * - **0**: Authorization is disabled. If authorization is disabled, you cannot use the cloud platform configuration check feature.
-   * - **1**: Authorization is enabled. If authorization is enabled, you can use the cloud platform configuration check feature.
-   * 
-   * @example
-   * 1
-   */
   status?: number;
   static names(): { [key: string]: string } {
     return {
@@ -35,18 +26,7 @@ export class DescribeUserBaselineAuthorizationResponseBodyUserBaselineAuthorizat
 }
 
 export class DescribeUserBaselineAuthorizationResponseBody extends $dara.Model {
-  /**
-   * @remarks
-   * The request ID.
-   * 
-   * @example
-   * 0AF20EB0-EBBC-4B94-9B84-F3BAFAC53EDE
-   */
   requestId?: string;
-  /**
-   * @remarks
-   * The authorization information for cloud baseline configuration check.
-   */
   userBaselineAuthorization?: DescribeUserBaselineAuthorizationResponseBodyUserBaselineAuthorization;
   static names(): { [key: string]: string } {
     return {

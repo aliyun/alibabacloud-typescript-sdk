@@ -55,6 +55,7 @@ export class DescribeImageBaselineItemListRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The scan scope collection.
@@ -85,6 +86,7 @@ export class DescribeImageBaselineItemListRequest extends $dara.Model {
       imageUuid: 'ImageUuid',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanRange: 'ScanRange',
       status: 'Status',
       uuids: 'Uuids',
@@ -99,6 +101,7 @@ export class DescribeImageBaselineItemListRequest extends $dara.Model {
       imageUuid: 'string',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       scanRange: { 'type': 'array', 'itemType': 'string' },
       status: 'string',
       uuids: { 'type': 'array', 'itemType': 'string' },

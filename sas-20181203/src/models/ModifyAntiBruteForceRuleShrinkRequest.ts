@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyAntiBruteForceRuleShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the defense rule against brute-force attacks is set as the default policy in Settings. Valid values:
+   * Specifies whether the added defense rule against brute-force attacks is set as the default policy Settings. Valid values:
    * 
-   * - **true**: The rule is set as the default policy.
+   * - **true**: Sets the rule as the default policy.
    * 
-   * - **false**: The rule is not set as the default policy.
+   * - **false**: Does not set the rule as the default policy.
    * 
    * @example
    * true
@@ -17,16 +17,16 @@ export class ModifyAntiBruteForceRuleShrinkRequest extends $dara.Model {
   defaultRule?: boolean;
   /**
    * @remarks
-   * The threshold for the number of logon failures. Valid values:
+   * The threshold for the number of account logon failures. Valid values:
    * 
-   * - **2**: 2 times
-   * - **3**: 3 times
-   * - **4**: 4 times
-   * - **5**: 5 times
-   * - **10**: 10 times
-   * - **50**: 50 times
-   * - **80**: 80 times
-   * - **100**: 100 times.
+   * - **2**: 2
+   * - **3**: 3
+   * - **4**: 4
+   * - **5**: 5
+   * - **10**: 10
+   * - **50**: 50
+   * - **80**: 80
+   * - **100**: 100
    * 
    * @example
    * 10
@@ -34,7 +34,7 @@ export class ModifyAntiBruteForceRuleShrinkRequest extends $dara.Model {
   failCount?: number;
   /**
    * @remarks
-   * The duration for which logon is prohibited, in minutes. Valid values:
+   * The duration for which account logon is prohibited, in minutes. Valid values:
    * 
    * - **5**: 5 minutes
    * - **15**: 15 minutes
@@ -45,7 +45,7 @@ export class ModifyAntiBruteForceRuleShrinkRequest extends $dara.Model {
    * - **720**: 12 hours
    * - **1440**: 24 hours
    * - **10080**: 7 days
-   * - **52560000**: permanent (100 years).
+   * - **52560000**: Permanent (100 years)
    * 
    * @example
    * 5
@@ -71,13 +71,14 @@ export class ModifyAntiBruteForceRuleShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The protocol types that the defense rule against brute-force attacks supports for interception.
+   * The protocol types supported for interception by the defense rule against brute-force attacks.
    */
   protocolTypeShrink?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 1.2.XX.XX
@@ -85,13 +86,13 @@ export class ModifyAntiBruteForceRuleShrinkRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The threshold for the period of time during which logon failures are counted, in minutes. Valid values:
+   * The time threshold for account logon failures, in minutes. Valid values:
    * 
    * - **1**: 1 minute
    * - **2**: 2 minutes
    * - **5**: 5 minutes
    * - **10**: 10 minutes
-   * - **15**: 15 minutes.
+   * - **15**: 15 minutes
    * 
    * @example
    * 1
@@ -100,9 +101,6 @@ export class ModifyAntiBruteForceRuleShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The list of servers to which the defense rule against brute-force attacks applies.
-   * 
-   * @example
-   * uuid-13213-dasda
    */
   uuidList?: string[];
   static names(): { [key: string]: string } {
@@ -113,6 +111,7 @@ export class ModifyAntiBruteForceRuleShrinkRequest extends $dara.Model {
       id: 'Id',
       name: 'Name',
       protocolTypeShrink: 'ProtocolType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
       span: 'Span',
@@ -128,6 +127,7 @@ export class ModifyAntiBruteForceRuleShrinkRequest extends $dara.Model {
       id: 'number',
       name: 'string',
       protocolTypeShrink: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
       span: 'number',

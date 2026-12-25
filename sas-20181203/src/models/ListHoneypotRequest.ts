@@ -48,6 +48,7 @@ export class ListHoneypotRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
@@ -56,6 +57,7 @@ export class ListHoneypotRequest extends $dara.Model {
       nodeId: 'NodeId',
       nodeName: 'NodeName',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -67,6 +69,7 @@ export class ListHoneypotRequest extends $dara.Model {
       nodeId: 'string',
       nodeName: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

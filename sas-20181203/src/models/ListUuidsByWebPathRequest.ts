@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUuidsByWebPathRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page to display in a paging query.
+   * The page number of the current page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListUuidsByWebPathRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to display on each page in a paging query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -24,11 +24,16 @@ export class ListUuidsByWebPathRequest extends $dara.Model {
    */
   pageSize?: number;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The type of the web path. Valid values:
    * 
-   * - **def**: automatically identified by the system
-   * - **customize**: manually added.
+   * - **def**: Automatically identified by the system.
+   * - **customize**: Manually added.
    * 
    * @example
    * def
@@ -46,6 +51,7 @@ export class ListUuidsByWebPathRequest extends $dara.Model {
     return {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
       webPath: 'WebPath',
     };
@@ -55,6 +61,7 @@ export class ListUuidsByWebPathRequest extends $dara.Model {
     return {
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
       webPath: 'string',
     };

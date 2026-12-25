@@ -51,6 +51,7 @@ export class ListK8sAccessInfoRequest extends $dara.Model {
    * en
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       aliyunYundunGatewayApiName: 'AliyunYundunGatewayApiName',
@@ -58,6 +59,7 @@ export class ListK8sAccessInfoRequest extends $dara.Model {
       aliyunYundunGatewayProjectName: 'AliyunYundunGatewayProjectName',
       clusterId: 'ClusterId',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -68,6 +70,7 @@ export class ListK8sAccessInfoRequest extends $dara.Model {
       aliyunYundunGatewayProjectName: 'string',
       clusterId: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

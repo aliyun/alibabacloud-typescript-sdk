@@ -170,6 +170,7 @@ export class DescribeImageSensitiveFileListShrinkRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The risk level. Valid values:
@@ -205,6 +206,7 @@ export class DescribeImageSensitiveFileListShrinkRequest extends $dara.Model {
       imageUuid: 'ImageUuid',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevel: 'RiskLevel',
       scanRangeShrink: 'ScanRange',
       sensitiveKeyList: 'SensitiveKeyList',
@@ -219,6 +221,7 @@ export class DescribeImageSensitiveFileListShrinkRequest extends $dara.Model {
       imageUuid: 'string',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       riskLevel: 'string',
       scanRangeShrink: 'string',
       sensitiveKeyList: { 'type': 'array', 'itemType': 'string' },

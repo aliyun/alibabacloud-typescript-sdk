@@ -66,6 +66,7 @@ export class DescribeNsasSuspEventTypeRequest extends $dara.Model {
    * testECS
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The IP address of the access source.
@@ -97,6 +98,7 @@ export class DescribeNsasSuspEventTypeRequest extends $dara.Model {
       multiAccountActionType: 'MultiAccountActionType',
       name: 'Name',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       supportOperateCodeList: 'SupportOperateCodeList',
       uuids: 'Uuids',
@@ -112,6 +114,7 @@ export class DescribeNsasSuspEventTypeRequest extends $dara.Model {
       multiAccountActionType: 'number',
       name: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       supportOperateCodeList: { 'type': 'array', 'itemType': 'string' },
       uuids: 'string',

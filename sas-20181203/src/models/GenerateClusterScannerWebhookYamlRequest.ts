@@ -15,6 +15,7 @@ export class GenerateClusterScannerWebhookYamlRequest extends $dara.Model {
    * c3aaf6c8085f84791882eef200cd2****
    */
   clusterId?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * Specifies whether incremental scanning is enabled. Valid values:
@@ -28,6 +29,7 @@ export class GenerateClusterScannerWebhookYamlRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       webhookOpen: 'WebhookOpen',
     };
   }
@@ -35,6 +37,7 @@ export class GenerateClusterScannerWebhookYamlRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clusterId: 'string',
+      resourceDirectoryAccountId: 'number',
       webhookOpen: 'number',
     };
   }

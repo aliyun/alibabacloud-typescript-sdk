@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class IgnoreIdcProbeScanResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The action to perform. Valid values:
-   * - **1**: whitelist
-   * - **2**: ignore.
+   * Specifies the operation to perform. Valid values:
+   * - **1**: Whitelist.
+   * - **2**: Ignore.
    * 
    * This parameter is required.
    * 
@@ -16,8 +16,13 @@ export class IgnoreIdcProbeScanResultRequest extends $dara.Model {
    */
   ignoreAction?: number;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * The IDs of scan results. Separate multiple IDs with commas (,).
+   * The IDs of the scan results. Separate multiple IDs with commas (,).
    * 
    * > Call the [DescribeIdcProbeScanResultList](~~DescribeIdcProbeScanResultList~~) operation to obtain this parameter.
    * 
@@ -30,6 +35,7 @@ export class IgnoreIdcProbeScanResultRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       ignoreAction: 'IgnoreAction',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanResultIds: 'ScanResultIds',
     };
   }
@@ -37,6 +43,7 @@ export class IgnoreIdcProbeScanResultRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       ignoreAction: 'number',
+      resourceDirectoryAccountId: 'number',
       scanResultIds: 'string',
     };
   }

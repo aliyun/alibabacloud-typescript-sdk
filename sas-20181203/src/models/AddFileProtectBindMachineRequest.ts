@@ -19,6 +19,10 @@ export class AddFileProtectBindMachineRequest extends $dara.Model {
    */
   noneUuids?: string[];
   /**
+   * @remarks
+   * The ID of member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+   * 
    * @example
    * 127608589417****
    */

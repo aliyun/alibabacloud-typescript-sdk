@@ -56,8 +56,8 @@ export class AddIdcProbeRequest extends $dara.Model {
   /**
    * @remarks
    * The unit of the scan interval. Valid values:
-   * - **day**: Day.
-   * - **hour**: Hour.
+   * - **day**: days
+   * - **hour**: hours
    * 
    * This parameter is required.
    * 
@@ -65,11 +65,19 @@ export class AddIdcProbeRequest extends $dara.Model {
    * day
    */
   periodUnit?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The UUIDs of the servers. Separate multiple UUIDs with commas (,).
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs.
    * 
    * This parameter is required.
    * 

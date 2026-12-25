@@ -13,7 +13,7 @@ export class ListOssBucketScanInfoRequest extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ListOssBucketScanInfoRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The bucket name for fuzzy match.
+   * The bucket name for fuzzy matching.
    * 
    * @example
    * test
@@ -31,7 +31,7 @@ export class ListOssBucketScanInfoRequest extends $dara.Model {
   fuzzBucketName?: string;
   /**
    * @remarks
-   * The NAS file system name for fuzzy match.
+   * The NAS file system name for fuzzy matching.
    * 
    * @example
    * test
@@ -42,7 +42,7 @@ export class ListOssBucketScanInfoRequest extends $dara.Model {
    * Specifies whether risky files are detected. Valid values:
    * 
    * - **0**: No risks detected.
-   * - **1**: Risky files exist.
+   * - **1**: Risky files detected.
    * 
    * @example
    * 1
@@ -50,7 +50,7 @@ export class ListOssBucketScanInfoRequest extends $dara.Model {
   hasRisk?: number;
   /**
    * @remarks
-   * The language type of the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
    * - **en**: English
    * 
@@ -60,7 +60,7 @@ export class ListOssBucketScanInfoRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query.
+   * The maximum number of entries to return per page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -68,6 +68,7 @@ export class ListOssBucketScanInfoRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The business source. Valid values:
@@ -100,6 +101,7 @@ export class ListOssBucketScanInfoRequest extends $dara.Model {
       hasRisk: 'HasRisk',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       status: 'Status',
     };
@@ -114,6 +116,7 @@ export class ListOssBucketScanInfoRequest extends $dara.Model {
       hasRisk: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       status: 'number',
     };

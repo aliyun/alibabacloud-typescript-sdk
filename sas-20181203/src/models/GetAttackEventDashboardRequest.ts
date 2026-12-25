@@ -24,6 +24,15 @@ export class GetAttackEventDashboardRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The timestamp of the start time.
    * 
    * @example
@@ -34,6 +43,7 @@ export class GetAttackEventDashboardRequest extends $dara.Model {
     return {
       endTime: 'EndTime',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       startTime: 'StartTime',
     };
   }
@@ -42,6 +52,7 @@ export class GetAttackEventDashboardRequest extends $dara.Model {
     return {
       endTime: 'number',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       startTime: 'number',
     };
   }

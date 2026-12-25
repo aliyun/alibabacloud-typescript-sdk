@@ -15,15 +15,18 @@ export class DescribeScanTaskStatisticsRequest extends $dara.Model {
    * serious,suspicious,remind
    */
   levels?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       levels: 'Levels',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       levels: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

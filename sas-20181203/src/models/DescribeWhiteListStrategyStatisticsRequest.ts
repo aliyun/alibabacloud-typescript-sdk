@@ -32,6 +32,7 @@ export class DescribeWhiteListStrategyStatisticsRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
@@ -54,6 +55,7 @@ export class DescribeWhiteListStrategyStatisticsRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       strategyIds: 'StrategyIds',
     };
@@ -64,6 +66,7 @@ export class DescribeWhiteListStrategyStatisticsRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       strategyIds: 'string',
     };

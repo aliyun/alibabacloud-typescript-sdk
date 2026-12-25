@@ -4,6 +4,11 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribeVulDefendCountStatisticsRequest extends $dara.Model {
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The type of vulnerability to query. Valid values:
    * 
@@ -16,12 +21,14 @@ export class DescribeVulDefendCountStatisticsRequest extends $dara.Model {
   vulType?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       vulType: 'VulType',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       vulType: 'string',
     };
   }

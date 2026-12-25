@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePropertyProcItemResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries returned on the current page for a paging query.
    * 
    * @example
    * 5
@@ -13,7 +13,7 @@ export class DescribePropertyProcItemResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number for a paging query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribePropertyProcItemResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The maximum number of entries to return per page for a paging query.
    * 
    * @example
    * 5
@@ -29,7 +29,7 @@ export class DescribePropertyProcItemResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 372
@@ -65,7 +65,7 @@ export class DescribePropertyProcItemResponseBodyPageInfo extends $dara.Model {
 export class DescribePropertyProcItemResponseBodyPropertyItems extends $dara.Model {
   /**
    * @remarks
-   * The number of servers on which the process runs.
+   * The number of servers that run the process.
    * 
    * @example
    * 8888
@@ -73,7 +73,7 @@ export class DescribePropertyProcItemResponseBodyPropertyItems extends $dara.Mod
   count?: number;
   /**
    * @remarks
-   * The name of the process.
+   * The process name.
    * 
    * @example
    * .ss
@@ -110,7 +110,7 @@ export class DescribePropertyProcItemResponseBody extends $dara.Model {
   pageInfo?: DescribePropertyProcItemResponseBodyPageInfo;
   /**
    * @remarks
-   * An array that consists of the processes returned.
+   * The process information.
    */
   propertyItems?: DescribePropertyProcItemResponseBodyPropertyItems[];
   /**

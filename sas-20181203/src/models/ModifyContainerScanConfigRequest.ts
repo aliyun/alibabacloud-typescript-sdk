@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyContainerScanConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the container application.
+   * The names of the container applications.
+   * > Note: This parameter is actually required. If it is not provided, the operation returns error code -101 (HTTP 400) and the error message "illegal parameter, param is appNames".
    * 
    * @example
    * [\"logtail-ds\",\"alicloud-monitor-controller\",\"storage-snapshot-manager\"]
@@ -14,7 +15,8 @@ export class ModifyContainerScanConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the container cluster.
-   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the value of this parameter.
+   * > Note: This parameter is actually required. If it is not provided, the operation returns error code -101 (HTTP 400) and the error message "illegal parameter, param is clusterId".
    * 
    * @example
    * cfb7a55a81f7246b5ac18845ea79a****
@@ -22,20 +24,22 @@ export class ModifyContainerScanConfigRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * Sets the language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       appNames: 'AppNames',
       clusterId: 'ClusterId',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -44,6 +48,7 @@ export class ModifyContainerScanConfigRequest extends $dara.Model {
       appNames: 'string',
       clusterId: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

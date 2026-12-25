@@ -23,6 +23,7 @@ export class EnableCustomInstanceBlockRecordRequest extends $dara.Model {
    * in
    */
   bound?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -38,6 +39,7 @@ export class EnableCustomInstanceBlockRecordRequest extends $dara.Model {
     return {
       blockIp: 'BlockIp',
       bound: 'Bound',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       uuid: 'Uuid',
     };
@@ -47,6 +49,7 @@ export class EnableCustomInstanceBlockRecordRequest extends $dara.Model {
     return {
       blockIp: 'string',
       bound: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       uuid: 'string',
     };

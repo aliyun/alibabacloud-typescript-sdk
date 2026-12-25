@@ -5,6 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class AddCloudVendorTrialConfigRequest extends $dara.Model {
   /**
    * @remarks
+   * The unique ID of the AccessKey.
+   * > You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the AuthId.
+   * > -
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +17,10 @@ export class AddCloudVendorTrialConfigRequest extends $dara.Model {
   authId?: number;
   /**
    * @remarks
+   * The multi-cloud configuration information:
+   * - *AWS*: Specify the sqsQueueName and sqsRegion parameters.
+   * - *Tencent Cloud*: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -20,12 +28,28 @@ export class AddCloudVendorTrialConfigRequest extends $dara.Model {
    */
   authInfo?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
+   * The cloud asset vendor. Valid values:
+   * 
+   * - **Tencent**: Tencent Cloud
+   * - **HUAWEICLOUD**: HUAWEI CLOUD
+   * - **Azure**: Azure
+   * - **AWS**: AWS
+   * - **VOLCENGINE**: Volcengine
+   * - **google**: Google Cloud
+   * - **CHAITIN**: Chaitin Tech
+   * - **FORTINET**: Fortinet
+   * - **THREATBOOK**: ThreatBook
+   * 
    * This parameter is required.
    * 
    * @example

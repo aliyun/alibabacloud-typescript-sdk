@@ -21,7 +21,7 @@ export class ListAttackPathWhitelistResponseBodyAttackPathWhitelistList extends 
   lastModifiedTimestamp?: number;
   /**
    * @remarks
-   * The name of the path.
+   * The path name.
    * 
    * @example
    * ecs_get_credential_by_create_login_profile
@@ -29,7 +29,7 @@ export class ListAttackPathWhitelistResponseBodyAttackPathWhitelistList extends 
   pathName?: string;
   /**
    * @remarks
-   * The type of the path.
+   * The path type.
    * 
    * @example
    * role_escalation
@@ -45,7 +45,7 @@ export class ListAttackPathWhitelistResponseBodyAttackPathWhitelistList extends 
   remark?: string;
   /**
    * @remarks
-   * The name of the whitelist.
+   * The whitelist name.
    * 
    * @example
    * test
@@ -53,7 +53,7 @@ export class ListAttackPathWhitelistResponseBodyAttackPathWhitelistList extends 
   whitelistName?: string;
   /**
    * @remarks
-   * The type of the whitelist.
+   * The whitelist type.
    * 
    * @example
    * PART_ASSET
@@ -103,7 +103,7 @@ export class ListAttackPathWhitelistResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The current page number during paging in a paged query.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -111,7 +111,7 @@ export class ListAttackPathWhitelistResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries returned per page.
    * 
    * @example
    * 20
@@ -155,7 +155,7 @@ export class ListAttackPathWhitelistResponseBodyPageInfo extends $dara.Model {
 export class ListAttackPathWhitelistResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of attack path whitelists.
+   * The attack path whitelists.
    */
   attackPathWhitelistList?: ListAttackPathWhitelistResponseBodyAttackPathWhitelistList[];
   /**

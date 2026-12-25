@@ -5,19 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSecurityEventOperationsRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the alert event that you want to handle.
+   * The ID of the security alert event to be handled.
    * 
    * This parameter is required.
    * 
@@ -27,7 +28,7 @@ export class DescribeSecurityEventOperationsRequest extends $dara.Model {
   securityEventId?: number;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 192.168.XX.XX
@@ -36,6 +37,7 @@ export class DescribeSecurityEventOperationsRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       securityEventId: 'SecurityEventId',
       sourceIp: 'SourceIp',
@@ -45,6 +47,7 @@ export class DescribeSecurityEventOperationsRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       securityEventId: 'number',
       sourceIp: 'string',

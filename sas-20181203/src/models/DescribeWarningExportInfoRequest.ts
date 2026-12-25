@@ -6,8 +6,7 @@ export class DescribeWarningExportInfoRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the export task.
-   * 
-   * >  You can can call the [ExportWarning](~~ExportWarning~~) operation to query the IDs of export tasks.
+   * > The **ExportWarning** operation is deprecated. Call the [ExportRecord](~~ExportRecord~~) operation, set **ExportType** to **exportHcWarning** (system baseline risk list) to initiate the export, and use the returned **Id** as the value for this parameter.
    * 
    * This parameter is required.
    * 
@@ -15,15 +14,18 @@ export class DescribeWarningExportInfoRequest extends $dara.Model {
    * 14356
    */
   exportId?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       exportId: 'ExportId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       exportId: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

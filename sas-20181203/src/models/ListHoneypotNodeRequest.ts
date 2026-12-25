@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotNodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number for the paging query.
+   * The page number for paging.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListHoneypotNodeRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The ID of the node.
+   * The node ID.
    * 
    * @example
    * 7d110ca6-05ee-4149-8042-13ad1a41fd****
@@ -29,18 +29,27 @@ export class ListHoneypotNodeRequest extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paging query.
+   * The maximum number of entries per page for paging.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account). You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
       nodeId: 'NodeId',
       nodeName: 'NodeName',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -50,6 +59,7 @@ export class ListHoneypotNodeRequest extends $dara.Model {
       nodeId: 'string',
       nodeName: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

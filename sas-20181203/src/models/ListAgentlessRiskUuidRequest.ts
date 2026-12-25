@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentlessRiskUuidRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page for paging in a paged query.
+   * The page number of the current page for paging.
    * 
    * @example
    * 1
@@ -47,8 +47,8 @@ export class ListAgentlessRiskUuidRequest extends $dara.Model {
    * @remarks
    * The language of the report. Valid values:
    * 
-   * - `zh`: Chinese.
-   * - `en`: English.
+   * - `zh`: Chinese
+   * - `en`: English
    * 
    * If this parameter is not specified or is left empty, a Chinese report is returned by default.
    * 
@@ -58,7 +58,7 @@ export class ListAgentlessRiskUuidRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The name of the instance.
+   * The instance name.
    * 
    * @example
    * oracle-win-001****
@@ -66,12 +66,17 @@ export class ListAgentlessRiskUuidRequest extends $dara.Model {
   machineName?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page for paging in a paged query.
+   * The maximum number of entries to return on each page for paging.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * Specifies whether a risk exists. Valid values:
@@ -114,6 +119,7 @@ export class ListAgentlessRiskUuidRequest extends $dara.Model {
       lang: 'Lang',
       machineName: 'MachineName',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       risk: 'Risk',
       targetName: 'TargetName',
       targetType: 'TargetType',
@@ -130,6 +136,7 @@ export class ListAgentlessRiskUuidRequest extends $dara.Model {
       lang: 'string',
       machineName: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       risk: 'boolean',
       targetName: 'string',
       targetType: 'number',

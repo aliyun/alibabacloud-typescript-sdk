@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCompressFileDetectResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paging query. Default value: 1.
+   * The page number of the current page returned for a paging query. Default value: 1.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListCompressFileDetectResultRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The unique identifier of the file. This parameter is required in practice. If this parameter is not specified, the API returns ServerError (500). The value must be the MD5 or SHA-256 hash of the file.
+   * The unique identifier of the file. This parameter is actually required. If it is not provided, the API returns a ServerError (500) error. The value must be the MD5 or SHA-256 hash of the file.
    * 
    * @example
    * 0a212417e65c26ff133cfff28f6c****
@@ -23,7 +23,7 @@ export class ListCompressFileDetectResultRequest extends $dara.Model {
   hashKey?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query. Default value: 20.
+   * The maximum number of entries returned per page for a paging query. Default value: 20.
    * 
    * This parameter is required.
    * 
@@ -31,6 +31,7 @@ export class ListCompressFileDetectResultRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request.
@@ -44,6 +45,7 @@ export class ListCompressFileDetectResultRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       hashKey: 'HashKey',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -53,6 +55,7 @@ export class ListCompressFileDetectResultRequest extends $dara.Model {
       currentPage: 'number',
       hashKey: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

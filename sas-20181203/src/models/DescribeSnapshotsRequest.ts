@@ -73,6 +73,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The status of backup snapshots from which data can be restored. Valid values:
@@ -103,6 +104,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
       machineRemark: 'MachineRemark',
       nextToken: 'NextToken',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       statusList: 'StatusList',
       uuid: 'Uuid',
     };
@@ -117,6 +119,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
       machineRemark: 'string',
       nextToken: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       statusList: 'string',
       uuid: 'string',
     };

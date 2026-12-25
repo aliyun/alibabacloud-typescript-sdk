@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class ListMaliciousFileWhitelistConfigsResponseBodyList extends $dara.Model {
   /**
    * @remarks
-   * The number of assets for which the rule takes effect.
-   * >This field has a value only when targetType is set to SELECTION_KEY.
+   * The number of effective assets.
+   * >Note: This field has a value only when targetType is SELECTION_KEY.
    * 
    * @example
    * ALL
@@ -14,8 +14,8 @@ export class ListMaliciousFileWhitelistConfigsResponseBodyList extends $dara.Mod
   count?: string;
   /**
    * @remarks
-   * The alerting name. Valid values:
-   * - ALL: all Alarm Metric values.
+   * The alert name. Valid values:
+   * - ALL: all alert types
    * 
    * @example
    * ALL
@@ -23,7 +23,7 @@ export class ListMaliciousFileWhitelistConfigsResponseBodyList extends $dara.Mod
   eventName?: string;
   /**
    * @remarks
-   * The field added to the allowlist.
+   * The whitelisted field.
    * 
    * @example
    * fileMd5
@@ -31,7 +31,7 @@ export class ListMaliciousFileWhitelistConfigsResponseBodyList extends $dara.Mod
   field?: string;
   /**
    * @remarks
-   * The value of the field added to the allowlist.
+   * The value of the whitelisted field.
    * 
    * @example
    * b2cf9747ee49d8d9b105cf16e078cc16
@@ -55,7 +55,7 @@ export class ListMaliciousFileWhitelistConfigsResponseBodyList extends $dara.Mod
   gmtModified?: string;
   /**
    * @remarks
-   * The ID of the alert allowlist rule.
+   * The ID of the alert whitelist rule.
    * 
    * @example
    * 1
@@ -63,8 +63,8 @@ export class ListMaliciousFileWhitelistConfigsResponseBodyList extends $dara.Mod
   id?: number;
   /**
    * @remarks
-   * The operator used for rule evaluation. Valid values:
-   * - strEqual: string equals.
+   * The evaluation operator of the rule. Valid values:
+   * - strEqual: string equality
    * 
    * @example
    * strEqual
@@ -72,7 +72,7 @@ export class ListMaliciousFileWhitelistConfigsResponseBodyList extends $dara.Mod
   operator?: string;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * test
@@ -81,7 +81,7 @@ export class ListMaliciousFileWhitelistConfigsResponseBodyList extends $dara.Mod
   /**
    * @remarks
    * The business source. Valid values:
-   * - agentless: agentless detection.
+   * - agentless: agentless detection
    * 
    * @example
    * agentless
@@ -89,9 +89,9 @@ export class ListMaliciousFileWhitelistConfigsResponseBodyList extends $dara.Mod
   source?: string;
   /**
    * @remarks
-   * The target type. Valid values:
+   * The effective target type. Valid values:
    * - ALL: all assets
-   * - SELECTION_KEY: assets selected by the asset selection component.
+   * - SELECTION_KEY: assets selected by the asset selection component
    * 
    * @example
    * ALL
@@ -99,9 +99,9 @@ export class ListMaliciousFileWhitelistConfigsResponseBodyList extends $dara.Mod
   targetType?: string;
   /**
    * @remarks
-   * The target scope. Valid values:
+   * The target effective scope. Valid values:
    * - ALL: all assets
-   * - Other values: the asset scope key selected by the asset selection component.
+   * - Other: the key of the asset scope selected by the asset selection component
    * 
    * @example
    * ALL
@@ -169,7 +169,7 @@ export class ListMaliciousFileWhitelistConfigsResponseBodyPageInfo extends $dara
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query.
+   * The maximum number of entries returned per page in a paging query.
    * 
    * @example
    * 20
@@ -213,7 +213,7 @@ export class ListMaliciousFileWhitelistConfigsResponseBodyPageInfo extends $dara
 export class ListMaliciousFileWhitelistConfigsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -221,7 +221,7 @@ export class ListMaliciousFileWhitelistConfigsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code of the request.
+   * The HTTP status code of the response.
    * 
    * @example
    * 200
@@ -229,7 +229,7 @@ export class ListMaliciousFileWhitelistConfigsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The list of allowlist rules for agentless file detection alerts.
+   * The list of whitelist rules for file alerts in agentless detection.
    */
   list?: ListMaliciousFileWhitelistConfigsResponseBodyList[];
   /**
@@ -247,7 +247,7 @@ export class ListMaliciousFileWhitelistConfigsResponseBody extends $dara.Model {
   pageInfo?: ListMaliciousFileWhitelistConfigsResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * F5CF78A7-30AA-59DB-847F-13EE3AE7****
@@ -255,10 +255,10 @@ export class ListMaliciousFileWhitelistConfigsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
+   * Indicates whether the API call is successful. Valid values:
    * 
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * - **true**: The API call is successful.
+   * - **false**: The API call fails.
    * 
    * @example
    * true

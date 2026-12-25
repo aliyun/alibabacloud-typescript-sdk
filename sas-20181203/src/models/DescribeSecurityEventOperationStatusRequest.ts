@@ -3,12 +3,12 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeSecurityEventOperationStatusRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The IDs of the alert events.
-   * 
-   * >  You must specify at least one of the TaskId and SecurityEventIds parameters.
+   * The list of security alert event IDs.
+   * > Both TaskId and SecurityEventIds.N are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).
    * 
    * This parameter is required.
    * 
@@ -18,7 +18,7 @@ export class DescribeSecurityEventOperationStatusRequest extends $dara.Model {
   securityEventIds?: string[];
   /**
    * @remarks
-   * The source IP address of the request.
+   * The IP address of the access source.
    * 
    * @example
    * 192.168.XX.XX
@@ -26,9 +26,9 @@ export class DescribeSecurityEventOperationStatusRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The ID of the task that handles the alert events.
+   * The ID of the task that handles the security alert event. You can obtain the value by calling the [HandleSecurityEvents](~~HandleSecurityEvents~~) operation. The TaskId returned in the response is the value of this parameter.
    * 
-   * >  You must specify at least one of the TaskId and SecurityEventIds parameters.
+   * > Both TaskId and SecurityEventIds are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).
    * 
    * This parameter is required.
    * 
@@ -38,6 +38,7 @@ export class DescribeSecurityEventOperationStatusRequest extends $dara.Model {
   taskId?: number;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       securityEventIds: 'SecurityEventIds',
       sourceIp: 'SourceIp',
@@ -47,6 +48,7 @@ export class DescribeSecurityEventOperationStatusRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       securityEventIds: { 'type': 'array', 'itemType': 'string' },
       sourceIp: 'string',

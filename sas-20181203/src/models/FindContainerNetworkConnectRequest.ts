@@ -216,6 +216,7 @@ export class FindContainerNetworkConnectRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source node information, which is used to filter source nodes.
@@ -242,6 +243,7 @@ export class FindContainerNetworkConnectRequest extends $dara.Model {
       dstNode: 'DstNode',
       endTime: 'EndTime',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       srcNode: 'SrcNode',
       startTime: 'StartTime',
     };
@@ -254,6 +256,7 @@ export class FindContainerNetworkConnectRequest extends $dara.Model {
       dstNode: FindContainerNetworkConnectRequestDstNode,
       endTime: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       srcNode: FindContainerNetworkConnectRequestSrcNode,
       startTime: 'number',
     };

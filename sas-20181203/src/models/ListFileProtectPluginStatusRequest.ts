@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFileProtectPluginStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The page number of the current page.
    * 
    * @example
    * 1
@@ -13,15 +13,16 @@ export class ListFileProtectPluginStatusRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The ID of the core file monitoring rule.
+   * The ID of the switch associated with the rule.
    * 
    * @example
    * FILE_PROTECT_RULE_SWITCH_TYPE_1693474122927
@@ -31,6 +32,7 @@ export class ListFileProtectPluginStatusRequest extends $dara.Model {
     return {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       switchId: 'SwitchId',
     };
   }
@@ -39,6 +41,7 @@ export class ListFileProtectPluginStatusRequest extends $dara.Model {
     return {
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       switchId: 'string',
     };
   }

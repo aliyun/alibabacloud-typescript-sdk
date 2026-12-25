@@ -149,7 +149,7 @@ export class GetFileProtectClientEventResponseBodyData extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The action of the interception rule.
+   * The action of the blocking rule.
    * 
    * @example
    * block

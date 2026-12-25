@@ -13,7 +13,7 @@ export class ListInterceptionHistoryRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListInterceptionHistoryRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end timestamp of the query.
+   * The end timestamp for the query.
    * 
    * @example
    * 1635575219000
@@ -53,7 +53,7 @@ export class ListInterceptionHistoryRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paging query.
+   * The maximum number of entries to return per page during paging in a paged query.
    * 
    * @example
    * 20
@@ -61,7 +61,16 @@ export class ListInterceptionHistoryRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start timestamp of the query.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The start timestamp for the query.
    * 
    * @example
    * 1651290987000
@@ -76,6 +85,7 @@ export class ListInterceptionHistoryRequest extends $dara.Model {
       interceptionTypes: 'InterceptionTypes',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       startTime: 'StartTime',
     };
   }
@@ -89,6 +99,7 @@ export class ListInterceptionHistoryRequest extends $dara.Model {
       interceptionTypes: { 'type': 'array', 'itemType': 'number' },
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       startTime: 'number',
     };
   }

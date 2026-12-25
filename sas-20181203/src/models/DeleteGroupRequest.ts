@@ -14,6 +14,10 @@ export class DeleteGroupRequest extends $dara.Model {
    * 9454789
    */
   groupId?: number;
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

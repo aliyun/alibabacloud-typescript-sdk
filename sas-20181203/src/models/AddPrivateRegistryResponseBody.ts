@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddPrivateRegistryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The user ID.
+   * The ID of the user.
    * 
    * @example
    * 1766185894104***
@@ -74,8 +74,9 @@ export class AddPrivateRegistryResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The type of the image repository. Valid values:
-   * - **harbor**: harbor environment.
-   * - **quay**: quay environment.
+   * 
+   * - **harbor**: Harbor environment.
+   * - **quay**: Quay environment.
    * 
    * @example
    * harbor
@@ -83,7 +84,8 @@ export class AddPrivateRegistryResponseBodyData extends $dara.Model {
   registryType?: string;
   /**
    * @remarks
-   * The version of the image repository. Default value: **-**. Valid values:
+   * The version of the image repository. Default value: -. Valid values:
+   * 
    * - **\-**: Default.
    * - **V1**: Version 1.0.
    * - **V2**: Version 2.0.

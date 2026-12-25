@@ -7,7 +7,7 @@ export class ListInterceptionRulePageRequest extends $dara.Model {
    * @remarks
    * The ID of the container cluster to query.
    * 
-   * This parameter must be the ID of an ACK cluster that has the container firewall feature enabled. Call DescribeClusterInfoList with Type set to interceptionSwitch, or call ListClusterInterceptionConfig to query available clusters.
+   * This parameter must be the ID of an ACK cluster that has the container firewall feature enabled. You can call the DescribeClusterInfoList operation with Type set to interceptionSwitch, or call the ListClusterInterceptionConfig operation to query available clusters.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class ListInterceptionRulePageRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The query condition.
+   * The search criteria.
    * 
    * @example
    * 80
@@ -40,7 +40,7 @@ export class ListInterceptionRulePageRequest extends $dara.Model {
   criteriaType?: string;
   /**
    * @remarks
-   * The page number of the current page when using paging.
+   * The number of the current page for paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -50,7 +50,7 @@ export class ListInterceptionRulePageRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page when using paging.
+   * The number of entries to return on each page for paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -58,6 +58,7 @@ export class ListInterceptionRulePageRequest extends $dara.Model {
    * 50
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
@@ -65,6 +66,7 @@ export class ListInterceptionRulePageRequest extends $dara.Model {
       criteriaType: 'CriteriaType',
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -75,6 +77,7 @@ export class ListInterceptionRulePageRequest extends $dara.Model {
       criteriaType: 'string',
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetClusterSuspEventStatisticsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the container cluster that you want to query.
+   * The ID of the container cluster to query.
    * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
    * 
    * @example
@@ -14,16 +14,18 @@ export class GetClusterSuspEventStatisticsRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The source of the request. Set this parameter to sas.
+   * The identifier of the request source. The value is fixed to sas.
    * 
    * @example
    * sas
    */
   from?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
       from: 'From',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -31,6 +33,7 @@ export class GetClusterSuspEventStatisticsRequest extends $dara.Model {
     return {
       clusterId: 'string',
       from: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

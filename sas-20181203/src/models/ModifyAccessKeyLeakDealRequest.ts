@@ -25,6 +25,7 @@ export class ModifyAccessKeyLeakDealRequest extends $dara.Model {
    * disabled.
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The method used to process AccessKey leak information. Valid values:
@@ -43,6 +44,7 @@ export class ModifyAccessKeyLeakDealRequest extends $dara.Model {
       id: 'Id',
       idList: 'IdList',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -52,6 +54,7 @@ export class ModifyAccessKeyLeakDealRequest extends $dara.Model {
       id: 'number',
       idList: { 'type': 'array', 'itemType': 'number' },
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

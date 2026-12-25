@@ -5,8 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddInstallCodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The expiration date of the installation verification code. The value is a 13-digit timestamp.
-   * >The installation verification code can only be used within its validity period. An expired installation verification code cannot be used.
+   * The expiration time of the installation verification code. The value is a 13-digit timestamp. The installation verification code can be used only within the validity period. Expired installation verification codes cannot be used.
    * 
    * @example
    * 1680257463853
@@ -14,8 +13,7 @@ export class AddInstallCodeRequest extends $dara.Model {
   expiredDate?: number;
   /**
    * @remarks
-   * The ID of the group to which the asset is to be bound.
-   * >You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the value of this parameter.
+   * The ID of the group to which the asset is to be bound. You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the group ID.
    * 
    * @example
    * 8076980
@@ -25,9 +23,9 @@ export class AddInstallCodeRequest extends $dara.Model {
    * @remarks
    * Specifies whether to create an image. Default value: **false**. Valid values:
    * 
-   * - **false**: No
+   * - **false**: no
    * 
-   * - **true**: Yes
+   * - **true**: yes
    * 
    * @example
    * false
@@ -61,12 +59,17 @@ export class AddInstallCodeRequest extends $dara.Model {
    * proxy_test
    */
   proxyCluster?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member account is an Alibaba Cloud account. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The name of the service provider of the asset. Default value: **ALIYUN**.
-   * 
-   * >You can call the [DescribeVendorList](~~DescribeVendorList~~) operation to query the value of this parameter.
+   * The name of the service provider for the asset. Default value: **ALIYUN**. You can call the [DescribeVendorList](~~DescribeVendorList~~) operation to query the provider name.
    * 
    * @example
    * ALIYUN

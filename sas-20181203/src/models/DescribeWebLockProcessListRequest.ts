@@ -29,6 +29,7 @@ export class DescribeWebLockProcessListRequest extends $dara.Model {
    * cron
    */
   processName?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * Specifies whether the process is added to the process whitelist. Valid values:
@@ -45,6 +46,7 @@ export class DescribeWebLockProcessListRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
       processName: 'ProcessName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
     };
   }
@@ -54,6 +56,7 @@ export class DescribeWebLockProcessListRequest extends $dara.Model {
       currentPage: 'number',
       pageSize: 'number',
       processName: 'string',
+      resourceDirectoryAccountId: 'number',
       status: 'number',
     };
   }

@@ -13,6 +13,7 @@ export class DescribeWhiteListStrategyUuidCountRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request. You do not need to specify this parameter because the system automatically retrieves the value.
@@ -47,6 +48,7 @@ export class DescribeWhiteListStrategyUuidCountRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       strategyId: 'StrategyId',
       type: 'Type',
@@ -56,6 +58,7 @@ export class DescribeWhiteListStrategyUuidCountRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       strategyId: 'number',
       type: 'number',

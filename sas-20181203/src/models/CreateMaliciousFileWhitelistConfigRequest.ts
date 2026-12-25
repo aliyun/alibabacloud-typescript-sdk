@@ -6,7 +6,7 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The alert name. Valid values:
-   * - ALL: All alerts.
+   * - ALL: all alerts.
    * 
    * @example
    * ALL
@@ -30,8 +30,8 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   fieldValue?: string;
   /**
    * @remarks
-   * The operator used for rule evaluation. Valid values:
-   * - strEqual: String equality.
+   * The rule evaluation operator. Valid values:
+   * - strEqual: string equality.
    * 
    * @example
    * strEqual
@@ -46,6 +46,10 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
    */
   remark?: string;
   /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -53,7 +57,7 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The business source. Valid values:
-   * - agentless: Agentless detection.
+   * - agentless: agentless detection.
    * 
    * @example
    * agentless
@@ -61,9 +65,9 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The target type to which the rule applies. Valid values:
-   * - ALL: All assets.
-   * - SELECTION_KEY: Assets selected by using the asset selection component.
+   * The target type for the rule to take effect. Valid values:
+   * - ALL: all assets.
+   * - SELECTION_KEY: assets selected by using the asset selection component.
    * 
    * @example
    * ALL
@@ -72,8 +76,8 @@ export class CreateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The target scope. Valid values:
-   * - ALL: All assets.
-   * - Other values: The key of the asset scope selected by using the asset selection component.
+   * - ALL: all assets.
+   * - Other values: the key of the asset scope selected by using the asset selection component.
    * 
    * @example
    * ALL

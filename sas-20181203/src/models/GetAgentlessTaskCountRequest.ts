@@ -3,9 +3,10 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetAgentlessTaskCountRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The instance ID of the asset.
+   * The target instance.
    * 
    * @example
    * s-m5edddcwq7d57d******
@@ -13,10 +14,10 @@ export class GetAgentlessTaskCountRequest extends $dara.Model {
   target?: string;
   /**
    * @remarks
-   * Specifies the type of the object being inspected. Valid values:
+   * The detection target. Valid values:
    * 
-   * *   **3**: User Snapshot.
-   * *   **4**: User Image.
+   * - **3**: User snapshot detection.
+   * - **4**: Custom image detection.
    * 
    * @example
    * 3
@@ -24,6 +25,7 @@ export class GetAgentlessTaskCountRequest extends $dara.Model {
   targetType?: number;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       target: 'Target',
       targetType: 'TargetType',
     };
@@ -31,6 +33,7 @@ export class GetAgentlessTaskCountRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       target: 'string',
       targetType: 'number',
     };

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteHoneypotPresetRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the honeypot template.
+   * The unique ID of the honeypot preset.
    * >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
    * 
    * This parameter is required.
@@ -25,6 +25,10 @@ export class DeleteHoneypotPresetRequest extends $dara.Model {
    */
   lang?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

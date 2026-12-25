@@ -15,7 +15,7 @@ export class ModifyBinarySecurityPolicyRequest extends $dara.Model {
   clusters?: string;
   /**
    * @remarks
-   * The policy name.
+   * The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
    * 
    * @example
    * test-policy-04-11
@@ -24,8 +24,8 @@ export class ModifyBinarySecurityPolicyRequest extends $dara.Model {
   /**
    * @remarks
    * The policy content in JSON format. Valid keys:
-   * - **policyMode**: The policy type. Default value: requireAttestor.
-   * - **requiredAttestors**: The required attestors.
+   * - **policyMode**: the policy type. Default value: requireAttestor.
+   * - **requiredAttestors**: the required attestors.
    * 
    * This parameter is required.
    * 
@@ -35,16 +35,21 @@ export class ModifyBinarySecurityPolicyRequest extends $dara.Model {
   policy?: string;
   /**
    * @remarks
-   * The remarks.
+   * The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
    * 
    * @example
    * Remark
    */
   remark?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 115.213.XX.XX
@@ -54,8 +59,10 @@ export class ModifyBinarySecurityPolicyRequest extends $dara.Model {
    * @remarks
    * Settings to enable or disable the policy. Valid values:
    * 
-   * - **enabled**: Enables the mitigation policies.
-   * - **disabled**: Disables the mitigation policies.
+   * - **enabled**: enables the mitigation policies.
+   * - **disabled**: disables the mitigation policies.
+   * 
+   * This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
    * 
    * @example
    * enabled
@@ -67,6 +74,7 @@ export class ModifyBinarySecurityPolicyRequest extends $dara.Model {
       name: 'Name',
       policy: 'Policy',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
       status: 'Status',
@@ -79,6 +87,7 @@ export class ModifyBinarySecurityPolicyRequest extends $dara.Model {
       name: 'string',
       policy: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
       status: 'string',

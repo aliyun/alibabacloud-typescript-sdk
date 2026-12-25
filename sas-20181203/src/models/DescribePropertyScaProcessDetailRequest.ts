@@ -57,6 +57,7 @@ export class DescribePropertyScaProcessDetailRequest extends $dara.Model {
    * 10.167.XX.XX
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The UUID of the server.
@@ -75,6 +76,7 @@ export class DescribePropertyScaProcessDetailRequest extends $dara.Model {
       pageSize: 'PageSize',
       pid: 'Pid',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuid: 'Uuid',
     };
   }
@@ -87,6 +89,7 @@ export class DescribePropertyScaProcessDetailRequest extends $dara.Model {
       pageSize: 'number',
       pid: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       uuid: 'string',
     };
   }

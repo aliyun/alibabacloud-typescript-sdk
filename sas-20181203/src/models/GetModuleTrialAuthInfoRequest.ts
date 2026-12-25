@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class GetModuleTrialAuthInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
-   * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -16,19 +15,20 @@ export class GetModuleTrialAuthInfoRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The code of the feature. Valid values:
-   * 
-   * *   **vulFix**: vulnerability fixing.
-   * *   **cloudSiem**: threat analysis and response.
+   * The module code. Valid values:
+   * - **vulFix**: Vulnerability fixing.
+   * - **cloudSiem**: Threat detection and response.
    * 
    * @example
    * vulFix
    */
   moduleCode?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
       moduleCode: 'ModuleCode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -36,6 +36,7 @@ export class GetModuleTrialAuthInfoRequest extends $dara.Model {
     return {
       lang: 'string',
       moduleCode: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

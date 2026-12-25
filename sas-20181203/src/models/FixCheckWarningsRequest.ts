@@ -5,14 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class FixCheckWarningsRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameters of the baseline check items to be fixed. Parameter description:
+   * The parameters of the baseline check items to be fixed. The parameters are described as follows:
    * - **checkId**: The ID of the check item.
-   * - **rules**: The fix rules. This parameter is an array.
+   * - **rules**: The fix rules. Format: array.
    *     - **value**: Specifies whether the fix method is selected. Valid values: **0** (not selected) and **1** (selected).
    *     - **ruleId**: The ID of the fix method.
-   *     - **paramList**: The list of fix methods. This parameter is an array.  
-   *                 • **paramName**: The name of the fix method.  
-   *                 • **value**: The specific value of the fix method.
+   *     - **paramList**: The list of fix methods. Format: array.  
+   *         - **paramName**: The name of the fix method.  
+   *         - **value**: The specific value of the fix method.
    * 
    * This parameter is required.
    * 
@@ -23,13 +23,14 @@ export class FixCheckWarningsRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Valid values:
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The retention period of the snapshot created when the baseline fix operation is performed. Valid values: 1 to 365. Unit: days.
@@ -76,6 +77,7 @@ export class FixCheckWarningsRequest extends $dara.Model {
     return {
       checkParams: 'CheckParams',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       retentionDays: 'RetentionDays',
       riskId: 'RiskId',
       snapshotName: 'SnapshotName',
@@ -88,6 +90,7 @@ export class FixCheckWarningsRequest extends $dara.Model {
     return {
       checkParams: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       retentionDays: 'number',
       riskId: 'number',
       snapshotName: 'string',

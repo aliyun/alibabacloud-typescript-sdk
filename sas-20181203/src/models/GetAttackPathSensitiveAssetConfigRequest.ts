@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAttackPathSensitiveAssetConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the sensitive asset setting for the attack path.
+   * The ID of the sensitive asset configuration for the attack path.
    * 
    * @example
    * apsac-123
@@ -14,7 +14,7 @@ export class GetAttackPathSensitiveAssetConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The configuration type. Valid values:
-   * - asset_instance: Asset.
+   * - asset_instance: asset.
    * 
    * This parameter is required.
    * 
@@ -22,10 +22,20 @@ export class GetAttackPathSensitiveAssetConfigRequest extends $dara.Model {
    * asset_instance
    */
   configType?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       attackPathSensitiveAssetConfigId: 'AttackPathSensitiveAssetConfigId',
       configType: 'ConfigType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -33,6 +43,7 @@ export class GetAttackPathSensitiveAssetConfigRequest extends $dara.Model {
     return {
       attackPathSensitiveAssetConfigId: 'string',
       configType: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -23,7 +23,7 @@ export class DescribeSecurityEventMarkMissListRequest extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The number of whitelist rules to return on each page during paging. Default value: **20**, which indicates that 20 whitelist rules are returned on each page.
+   * The number of whitelist rules to return on each page in a paging query. Default value: **20**.
    * 
    * This parameter is required.
    * 
@@ -33,12 +33,21 @@ export class DescribeSecurityEventMarkMissListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The asset search criterion. You can specify the IP address, public IP address, private IP address, or name of an asset for fuzzy matching.
+   * The asset search criterion. You can enter the IP address, public IP address, internal IP address, or asset name for fuzzy matching.
    * 
    * @example
    * 192.168.XX.XX
    */
   remark?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter value.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
@@ -54,6 +63,7 @@ export class DescribeSecurityEventMarkMissListRequest extends $dara.Model {
       eventName: 'EventName',
       pageSize: 'PageSize',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       resourceOwnerId: 'ResourceOwnerId',
       sourceIp: 'SourceIp',
     };
@@ -65,6 +75,7 @@ export class DescribeSecurityEventMarkMissListRequest extends $dara.Model {
       eventName: 'string',
       pageSize: 'number',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       resourceOwnerId: 'number',
       sourceIp: 'string',
     };

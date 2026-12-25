@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstanceRiskLevelsRequestInstanceList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * i-m5efigezp50l2cmb****
@@ -13,7 +13,7 @@ export class ListInstanceRiskLevelsRequestInstanceList extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The serial number of the instance.
+   * The UUID of the instance. You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain the UUID of the server.
    * 
    * @example
    * f2d6e901-1004-4ca8-9dae-53ec04a9****
@@ -45,18 +45,21 @@ export class ListInstanceRiskLevelsRequestInstanceList extends $dara.Model {
 export class ListInstanceRiskLevelsRequest extends $dara.Model {
   /**
    * @remarks
-   * The instances.
+   * The instance list.
    */
   instanceList?: ListInstanceRiskLevelsRequestInstanceList[];
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       instanceList: 'InstanceList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       instanceList: { 'type': 'array', 'itemType': ListInstanceRiskLevelsRequestInstanceList },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

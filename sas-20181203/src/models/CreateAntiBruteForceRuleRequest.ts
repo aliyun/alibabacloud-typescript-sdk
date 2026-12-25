@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAntiBruteForceRuleRequestProtocolType extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable RDP interception. Enabled by default. Valid values:
+   * Specifies whether to enable the RDP interception method. Default value: on. Valid values:
    *   - **on**: Enabled.
    *   - **off**: Disabled.
    * 
@@ -15,7 +15,7 @@ export class CreateAntiBruteForceRuleRequestProtocolType extends $dara.Model {
   rdp?: string;
   /**
    * @remarks
-   * Specifies whether to enable SQL Server interception. Disabled by default. Valid values:
+   * Specifies whether to enable the SQL Server interception method. Default value: off. Valid values:
    *   - **on**: Enabled.
    *   - **off**: Disabled.
    * 
@@ -25,7 +25,7 @@ export class CreateAntiBruteForceRuleRequestProtocolType extends $dara.Model {
   sqlServer?: string;
   /**
    * @remarks
-   * Specifies whether to enable SSH interception. Enabled by default. Valid values:
+   * Specifies whether to enable the SSH interception method. Default value: on. Valid values:
    *   - **on**: Enabled.
    *   - **off**: Disabled.
    * 
@@ -61,7 +61,7 @@ export class CreateAntiBruteForceRuleRequestProtocolType extends $dara.Model {
 export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the protection rule against brute-force attacks is configured in the Settings as the default rule. Valid values:
+   * Specifies whether the anti-brute-force rule is set as the default rule. Valid values:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -74,7 +74,7 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   defaultRule?: boolean;
   /**
    * @remarks
-   * Specifies the threshold for the number of account logon failures. Unit: attempts. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
+   * Specifies the threshold for the number of account logon failures. Unit: times. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
    * 
    * This parameter is required.
    * 
@@ -84,7 +84,7 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   failCount?: number;
   /**
    * @remarks
-   * Specifies the duration for which an account is blocked from logging on, in minutes. Valid values:
+   * Specifies the duration for which an account is prohibited from logging on, in minutes. Valid values:
    * 
    * - **5**: 5 minutes
    * - **15**: 15 minutes
@@ -105,7 +105,7 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   forbiddenTime?: number;
   /**
    * @remarks
-   * The name of the protection rule against brute-force attacks.
+   * The name of the anti-brute-force rule.
    * 
    * This parameter is required.
    * 
@@ -115,10 +115,14 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The protocol types supported for interception by the protection rule against brute-force attacks.
+   * The protocol types supported for interception by the anti-brute-force rule.
    */
   protocolType?: CreateAntiBruteForceRuleRequestProtocolType;
   /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -134,7 +138,7 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The Settings for the time threshold when account logon failed, in minutes. Valid values:
+   * Specifies the time threshold for failed account logons, in minutes. Valid values:
    * 
    * - **1**: 1 minute
    * - **2**: 2 minutes
@@ -142,7 +146,7 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
    * - **10**: 10 minutes
    * - **15**: 15 minutes
    * 
-   * > The Span, FailCount, and ForbiddenTime parameters form an array that combines into a protection rule against brute-force attacks. This rule specifies that if an account exceeds the allowed number of times when account logon failed within a specified time span, the account is blocked from logging on for a specified duration.
+   * > The Span, FailCount, and ForbiddenTime parameters combine to form an anti-brute-force rule. This rule specifies that if the number of failed account logons exceeds the specified threshold within the specified time span, the account is prohibited from logging on for the specified duration.
    * 
    * This parameter is required.
    * 
@@ -152,7 +156,7 @@ export class CreateAntiBruteForceRuleRequest extends $dara.Model {
   span?: number;
   /**
    * @remarks
-   * The list of UUIDs of the servers to which the protection rule against brute-force attacks applies.
+   * The array of UUIDs of the servers to which the anti-brute-force rule applies.
    * 
    * This parameter is required.
    */
