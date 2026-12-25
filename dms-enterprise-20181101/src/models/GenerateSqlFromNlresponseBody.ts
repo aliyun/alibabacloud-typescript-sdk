@@ -4,16 +4,25 @@ import * as $dara from '@darabonba/typescript';
 
 export class GenerateSqlFromNLResponseBodyDataKnowledgeReferences extends $dara.Model {
   /**
+   * @remarks
+   * The content of the knowledge item.
+   * 
    * @example
-   * {\\"Status\\": \\"OK\\"}
+   * {\"Status\": \"OK\"}
    */
   content?: string;
   /**
+   * @remarks
+   * The status of the knowledge item. Valid values include `to_complete`, `to_review`, `to_verify`, and `verified`.
+   * 
    * @example
    * verified
    */
   level?: string;
   /**
+   * @remarks
+   * The name of the knowledge item.
+   * 
    * @example
    * sample_tbl
    */
@@ -44,17 +53,37 @@ export class GenerateSqlFromNLResponseBodyDataKnowledgeReferences extends $dara.
 }
 
 export class GenerateSqlFromNLResponseBodyDataSimilarSql extends $dara.Model {
+  /**
+   * @remarks
+   * The natural language question.
+   * 
+   * @example
+   * How many visits does instance xxx have?
+   */
   question?: string;
   /**
+   * @remarks
+   * The confidence score for the generated SQL statement, ranging from 0 to 1. A higher score indicates greater confidence.
+   * 
    * @example
    * 0.52
    */
   score?: string;
   /**
+   * @remarks
+   * A similar SQL statement.
+   * 
    * @example
-   * SELECT * WHERE ResourceType = \\"ACS::ECS::Instance\\" AND ResourceGroupId != \\"rg-xxx\\"
+   * SELECT * WHERE ResourceType = \"ACS::ECS::Instance\" AND ResourceGroupId != \"rg-xxx\"
    */
   sql?: string;
+  /**
+   * @remarks
+   * The thought process used to generate the SQL statement.
+   * 
+   * @example
+   * Metric: The user asked about the xx metric. Based on the context, xxx needs to be calculated. Dimension (filter condition): The user\"s question mentions the xx condition. Based on the context, the core dimension is xxx. In conclusion, the xxx table and the xxx columns are required. Among the columns, xxx is selected as the projection, xxx is used as the filter condition, and xxx is used as the grouping condition.
+   */
   thought?: string;
   static names(): { [key: string]: string } {
     return {
@@ -85,6 +114,9 @@ export class GenerateSqlFromNLResponseBodyDataSimilarSql extends $dara.Model {
 
 export class GenerateSqlFromNLResponseBodyDataTables extends $dara.Model {
   /**
+   * @remarks
+   * The name of the table.
+   * 
    * @example
    * ins_1.db1.table1
    */
@@ -111,18 +143,43 @@ export class GenerateSqlFromNLResponseBodyDataTables extends $dara.Model {
 }
 
 export class GenerateSqlFromNLResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * A list of knowledge items referenced during SQL generation.
+   */
   knowledgeReferences?: GenerateSqlFromNLResponseBodyDataKnowledgeReferences[];
+  /**
+   * @remarks
+   * The natural language question provided as input.
+   * 
+   * @example
+   * Query the number of user visits today
+   */
   question?: string;
+  /**
+   * @remarks
+   * A list of similar SQL statements.
+   */
   similarSql?: GenerateSqlFromNLResponseBodyDataSimilarSql[];
   /**
+   * @remarks
+   * The generated SQL statement.
+   * 
    * @example
    * SELECT * FROM table WHERE condition;
    */
   sql?: string;
+  /**
+   * @remarks
+   * A list of tables used to generate the SQL statement.
+   */
   tables?: GenerateSqlFromNLResponseBodyDataTables[];
   /**
+   * @remarks
+   * The thought process used to generate the SQL statement.
+   * 
    * @example
-   * 通过分析用户的问题和提供的知识，生成了相应的SQL语句。
+   * The SQL statement was generated based on the analysis of the user’s question and the provided knowledge.
    */
   thought?: string;
   static names(): { [key: string]: string } {
@@ -166,23 +223,43 @@ export class GenerateSqlFromNLResponseBodyData extends $dara.Model {
 }
 
 export class GenerateSqlFromNLResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The returned data.
+   */
   data?: GenerateSqlFromNLResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * UnknownError
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
    * UnknownError
    */
   errorMessage?: string;
   /**
+   * @remarks
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
+   * 
    * @example
    * 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request was successful.
+   * 
+   * - **true**: The request was successful.
+   * 
+   * - **false**: The request failed.
+   * 
    * @example
    * true
    */

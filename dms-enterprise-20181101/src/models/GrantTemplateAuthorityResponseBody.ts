@@ -13,7 +13,7 @@ export class GrantTemplateAuthorityResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -29,7 +29,7 @@ export class GrantTemplateAuthorityResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the permissions on resources were granted to the users by using the permission template.
+   * Indicates whether the permissions were granted successfully.
    * 
    * @example
    * true
@@ -38,9 +38,8 @@ export class GrantTemplateAuthorityResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   true: The request was successful.
-   * *   false: The request failed.
+   * - true: The request was successful.
+   * - false: The request failed.
    * 
    * @example
    * true

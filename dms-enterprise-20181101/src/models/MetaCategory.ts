@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MetaCategory extends $dara.Model {
   /**
    * @remarks
-   * The category ID.
+   * The ID of the category.
    * 
    * @example
    * 30000181325
@@ -21,31 +21,54 @@ export class MetaCategory extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The level of the category. This parameter is set to 1 for a root category.
+   * The category level. The root category is 1.
    * 
    * @example
    * 1
    */
   depth?: number;
+  /**
+   * @remarks
+   * The description.
+   * 
+   * @example
+   * test
+   */
   description?: string;
   /**
    * @remarks
-   * The name of the category.
+   * The category name.
    * 
    * @example
    * default
    */
   name?: string;
+  /**
+   * @remarks
+   * The user IDs of the owners. Multiple user IDs are separated by commas. You can obtain the UserId value by calling the [GetUser](https://help.aliyun.com/document_detail/147098.html) or [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation.
+   * >The parameter name for the user ID is UserId.
+   */
   ownerIds?: number[];
+  /**
+   * @remarks
+   * The nickname of the owner.
+   */
   ownerNickNames?: string[];
   /**
    * @remarks
-   * The ID of the parent category. This parameter is left empty for a root category.
+   * The parent category ID. This value is empty for the root category.
    * 
    * @example
    * 30000322682
    */
   parentCategoryId?: number;
+  /**
+   * @remarks
+   * The remarks.
+   * 
+   * @example
+   * asdasdasda
+   */
   remark?: string;
   static names(): { [key: string]: string } {
     return {

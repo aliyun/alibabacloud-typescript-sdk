@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StopTaskFlowInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -13,7 +13,7 @@ export class StopTaskFlowInstanceResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class StopTaskFlowInstanceResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request. You can use the ID to query logs and troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 028BF827-3801-5869-8548-F4A039256308
@@ -31,8 +31,8 @@ export class StopTaskFlowInstanceResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request was successful. Valid values:
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

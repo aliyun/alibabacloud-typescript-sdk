@@ -10,7 +10,7 @@ export class CreatePublishGroupTaskRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 12345
+   * 1860****
    */
   dbId?: number;
   /**
@@ -32,7 +32,7 @@ export class CreatePublishGroupTaskRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 142435
+   * 34****
    */
   orderId?: number;
   /**
@@ -40,7 +40,7 @@ export class CreatePublishGroupTaskRequest extends $dara.Model {
    * The time to execute the schema design ticket.
    * 
    * @example
-   * 2019-10-10 00:00:00
+   * 2023-10-09 15:24:11
    */
   planTime?: string;
   /**
@@ -63,7 +63,7 @@ export class CreatePublishGroupTaskRequest extends $dara.Model {
    * > : To view the ID of the tenant, log on to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
-   * -1
+   * 10****
    */
   tid?: number;
   static names(): { [key: string]: string } {

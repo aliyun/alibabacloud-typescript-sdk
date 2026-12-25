@@ -29,7 +29,7 @@ export class CreateSQLReviewOrderRequestParam extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * SQL review for xxx
+   * xxx business SQL review
    */
   projectName?: string;
   static names(): { [key: string]: string } {

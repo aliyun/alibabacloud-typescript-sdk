@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateWorkspaceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID. You can use the request ID to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the request ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 4AC23904-55DE-550B-9676-E8946F07****
@@ -13,10 +13,9 @@ export class CreateWorkspaceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true
@@ -24,7 +23,7 @@ export class CreateWorkspaceResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the workspace.
    * 
    * @example
    * 12****

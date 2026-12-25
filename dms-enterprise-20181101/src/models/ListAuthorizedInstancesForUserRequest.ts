@@ -5,16 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListAuthorizedInstancesForUserRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of databases. Valid values:
-   * 
-   * *   **MySQL**
-   * *   **SQLServer**
-   * *   **PostgreSQL**
-   * *   **Oracle**
-   * *   **DRDS**
-   * *   **OceanBase**
-   * *   **Mongo**
-   * *   **Redis**
+   * The database type. Valid values:
+   * - **MySQL**
+   * - **SQLServer**
+   * - **PostgreSQL**
+   * - **Oracle**
+   * - **DRDS**
+   * - **OceanBase**
+   * - **Mongo**
+   * - **Redis**
    * 
    * @example
    * MySQL
@@ -22,16 +21,15 @@ export class ListAuthorizedInstancesForUserRequest extends $dara.Model {
   dbType?: string;
   /**
    * @remarks
-   * The type of the environment in which the database instance is deployed. Valid values:
-   * 
-   * *   **product**: production environment.
-   * *   **dev**: development environment.
-   * *   **pre**: pre-release environment.
-   * *   **test**: test environment.
-   * *   **sit**: system integration testing (SIT) environment.
-   * *   **uat**: user acceptance testing (UAT) environment.
-   * *   **pet**: stress testing environment.
-   * *   **stag**: staging environment.
+   * The environment type. Valid values:
+   * - **product**: Production environment.
+   * - **dev**: Development environment.
+   * - **pre**: Staging environment.
+   * - **test**: Test environment.
+   * - **sit**: SIT environment.
+   * - **uat**: UAT environment.
+   * - **pet**: Stress testing environment.
+   * - **stag**: STAG environment.
    * 
    * @example
    * product
@@ -47,7 +45,7 @@ export class ListAuthorizedInstancesForUserRequest extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * @example
    * 20
@@ -63,9 +61,8 @@ export class ListAuthorizedInstancesForUserRequest extends $dara.Model {
   searchKey?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***
@@ -73,9 +70,8 @@ export class ListAuthorizedInstancesForUserRequest extends $dara.Model {
   tid?: number;
   /**
    * @remarks
-   * The ID of the user. You can call the [GetUser](https://help.aliyun.com/document_detail/465816.html) operation to query the user ID.
-   * 
-   * > If IdentityType is set to USER, this parameter is required.
+   * The user ID. You can call the [GetUser](https://help.aliyun.com/document_detail/465816.html) operation to obtain the value of this parameter.
+   * > Required when the IdentityType parameter is set to USER.
    * 
    * This parameter is required.
    * 

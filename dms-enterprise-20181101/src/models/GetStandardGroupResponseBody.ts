@@ -14,6 +14,9 @@ export class GetStandardGroupResponseBodyStandardGroup extends $dara.Model {
   /**
    * @remarks
    * The description of the security rule set.
+   * 
+   * @example
+   * Production environment test rule
    */
   description?: string;
   /**

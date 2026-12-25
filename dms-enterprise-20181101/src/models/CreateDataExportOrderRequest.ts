@@ -16,7 +16,7 @@ export class CreateDataExportOrderRequestPluginParamWatermark extends $dara.Mode
    * The information to be embedded as a watermark into data.
    * 
    * @example
-   * test
+   * Test
    */
   dataWatermark?: string;
   /**
@@ -24,7 +24,7 @@ export class CreateDataExportOrderRequestPluginParamWatermark extends $dara.Mode
    * The information to be embedded as a watermark into files.
    * 
    * @example
-   * test
+   * Test
    */
   fileWatermark?: string;
   /**
@@ -90,7 +90,7 @@ export class CreateDataExportOrderRequestPluginParam extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * test
+   * Test
    */
   classify?: string;
   /**
@@ -132,7 +132,7 @@ export class CreateDataExportOrderRequestPluginParam extends $dara.Model {
    * The reason for skipping verification. This parameter is required if you set IgnoreAffectRows to true.
    * 
    * @example
-   * Test only, does not affect the business, and does not require verification.
+   * For testing only. It does not affect the business and does not need to be verified.
    */
   ignoreAffectRowsReason?: string;
   /**
@@ -221,7 +221,7 @@ export class CreateDataExportOrderRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * business_test
+   * Business test.
    */
   comment?: string;
   /**

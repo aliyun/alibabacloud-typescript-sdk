@@ -84,7 +84,7 @@ export class GetAuthorityTemplateResponseBodyAuthorityTemplateView extends $dara
   createTime?: string;
   /**
    * @remarks
-   * The ID of the user who created the permission template.
+   * The ID of the creator of the permission template.
    * 
    * @example
    * 12***
@@ -92,7 +92,7 @@ export class GetAuthorityTemplateResponseBodyAuthorityTemplateView extends $dara
   creatorId?: number;
   /**
    * @remarks
-   * The description of the permission template.
+   * The description of the template.
    * 
    * @example
    * This template is used for business testing.
@@ -103,7 +103,7 @@ export class GetAuthorityTemplateResponseBodyAuthorityTemplateView extends $dara
    * The name of the permission template.
    * 
    * @example
-   * TestTemplate
+   * Test template.
    */
   name?: string;
   /**
@@ -156,7 +156,7 @@ export class GetAuthorityTemplateResponseBody extends $dara.Model {
   authorityTemplateView?: GetAuthorityTemplateResponseBodyAuthorityTemplateView;
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -164,7 +164,7 @@ export class GetAuthorityTemplateResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -181,9 +181,8 @@ export class GetAuthorityTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true
@@ -192,6 +191,7 @@ export class GetAuthorityTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
    * The ID of the tenant.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

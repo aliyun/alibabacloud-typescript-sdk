@@ -40,7 +40,7 @@ export class ListDesensitizationRuleRequest extends $dara.Model {
    * The name of the masking rule.
    * 
    * @example
-   * default desensitization rule test
+   * Data masking rule test
    */
   ruleName?: string;
   /**

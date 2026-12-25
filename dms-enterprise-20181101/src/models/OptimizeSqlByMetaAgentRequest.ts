@@ -26,7 +26,7 @@ export class OptimizeSqlByMetaAgentRequest extends $dara.Model {
    * The remarks.
    * 
    * @example
-   * 是否为慢SQL
+   * Whether it is a slow SQL query
    */
   query?: string;
   /**

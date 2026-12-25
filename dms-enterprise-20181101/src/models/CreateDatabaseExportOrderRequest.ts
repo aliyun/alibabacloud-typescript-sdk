@@ -116,7 +116,7 @@ export class CreateDatabaseExportOrderRequestPluginParam extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * document_test
+   * Document test
    */
   classify?: string;
   /**
@@ -156,7 +156,7 @@ export class CreateDatabaseExportOrderRequestPluginParam extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * true
+   * false
    */
   logic?: boolean;
   /**
@@ -219,7 +219,7 @@ export class CreateDatabaseExportOrderRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * document_test
+   * Document test
    */
   comment?: string;
   /**

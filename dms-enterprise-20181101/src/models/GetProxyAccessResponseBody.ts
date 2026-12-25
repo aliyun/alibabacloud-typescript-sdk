@@ -43,7 +43,7 @@ export class GetProxyAccessResponseBodyProxyAccess extends $dara.Model {
    * *   **Authorization by submitting the ticket ()**:The information in the parentheses () indicates the number of the ticket that the user submits to apply for permissions.
    * 
    * @example
-   * Authorization by the Alibaba Cloud account (29490401597700\\*\\*\\*\\*)
+   * Owner authorization (29490401597700****)
    */
   originInfo?: string;
   /**

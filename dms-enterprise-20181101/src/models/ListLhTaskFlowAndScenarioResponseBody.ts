@@ -280,7 +280,7 @@ export class ListLhTaskFlowAndScenarioResponseBodyScenarioDAGList extends $dara.
 export class ListLhTaskFlowAndScenarioResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request fails.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -288,7 +288,7 @@ export class ListLhTaskFlowAndScenarioResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request fails.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -297,7 +297,7 @@ export class ListLhTaskFlowAndScenarioResponseBody extends $dara.Model {
   rawDAGList?: ListLhTaskFlowAndScenarioResponseBodyRawDAGList;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 48602B78-0DDF-414C-8688-70CAB6070115
@@ -306,10 +306,9 @@ export class ListLhTaskFlowAndScenarioResponseBody extends $dara.Model {
   scenarioDAGList?: ListLhTaskFlowAndScenarioResponseBodyScenarioDAGList;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * 
-   * - **true**: The request is successful.
-   * - **false**: The request fails.
+   * Indicates whether the request was successful. Valid values:
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

@@ -91,7 +91,7 @@ export class ListTableColumnsResponseBody extends $dara.Model {
   columnList?: ListTableColumnsResponseBodyColumnList;
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code returned when an exception occurs.
    * 
    * @example
    * UnknownError
@@ -99,7 +99,7 @@ export class ListTableColumnsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -115,10 +115,9 @@ export class ListTableColumnsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

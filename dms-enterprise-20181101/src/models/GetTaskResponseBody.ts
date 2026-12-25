@@ -16,7 +16,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
    * The position of the node on the Directed Acyclic Graph (DAG).
    * 
    * @example
-   * {"{\\"x\\":0,\\"y\\":0,\\"layoutType\\":\\"Horizontal\\"}",  "id": 51***}
+   * {"{\"x\":0,\"y\":0,\"layoutType\":\"Horizontal\"}",  "id": 51***}
    */
   graphParam?: string;
   /**
@@ -29,7 +29,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
    * The configuration for the node.
    * 
    * @example
-   * {\\"dbList\\":[{\\"instanceId\\":177****}"   }
+   * {\"dbList\":[{\"instanceId\":177****}"   }
    */
   nodeContent?: string;
   /**
@@ -61,7 +61,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
    * The time variables configured for the node.
    * 
    * @example
-   * {\\"variables\\":[{\\"name\\":\\"Today\\",\\"pattern\\":\\"yyyy-MM-dd|+1d\\"}]}
+   * {\"variables\":[{\"name\":\"Today\",\"pattern\":\"yyyy-MM-dd|+1d\"}]}
    */
   timeVariables?: string;
   static names(): { [key: string]: string } {

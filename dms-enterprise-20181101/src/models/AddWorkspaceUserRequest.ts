@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class AddWorkspaceUserRequest extends $dara.Model {
   /**
    * @remarks
+   * The DMS user IDs.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class AddWorkspaceUserRequest extends $dara.Model {
   dmsUserIds?: string;
   /**
    * @remarks
+   * The role ID. You can obtain this information from the SearchWorkspaceRoles operation.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -21,6 +25,8 @@ export class AddWorkspaceUserRequest extends $dara.Model {
   roleId?: string;
   /**
    * @remarks
+   * The role source. You can obtain this information from the SearchWorkspaceRoles operation.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -29,6 +35,8 @@ export class AddWorkspaceUserRequest extends $dara.Model {
   roleSource?: string;
   /**
    * @remarks
+   * The name of the workspace.
+   * 
    * This parameter is required.
    * 
    * @example

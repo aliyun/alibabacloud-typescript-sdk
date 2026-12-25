@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class SearchTableAssetKnowledgeRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -12,27 +14,41 @@ export class SearchTableAssetKnowledgeRequest extends $dara.Model {
    */
   dbId?: number;
   /**
+   * @remarks
+   * The pagination offset. Default value: 0.
+   * 
    * @example
    * 0
    */
   offset?: number;
   /**
+   * @remarks
+   * The search keyword used for fuzzy matching of knowledge content.
+   * 
    * @example
-   * 订单
+   * Order
    */
   searchKey?: string;
   /**
+   * @remarks
+   * The filter for the knowledge display type. Valid values include TABLE, COLUMN, SQL, and SEG. If you leave this parameter empty, all types are queried.
+   * 
    * @example
    * TABLE
    */
   showType?: string;
   /**
+   * @remarks
+   * The number of entries to return on each page. Default value: 20.
+   * 
    * @example
    * 20
    */
   size?: number;
   /**
    * @remarks
+   * The name of the table.
+   * 
    * This parameter is required.
    * 
    * @example

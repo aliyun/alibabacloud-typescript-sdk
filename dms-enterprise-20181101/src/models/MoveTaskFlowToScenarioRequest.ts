@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MoveTaskFlowToScenarioRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+   * The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class MoveTaskFlowToScenarioRequest extends $dara.Model {
   dagId?: number;
   /**
    * @remarks
-   * The ID of the business scenario to which you want to migrate your task flow. If this parameter is set to the default value or a value that is less than or equal to 0, the task flow is migrated to the default business scenario.
+   * The ID of the destination business scenario. If this parameter is left empty or set to a value less than or equal to 0, the task flow is moved to the default business scenario.
    * 
    * @example
    * 1****
@@ -23,9 +23,8 @@ export class MoveTaskFlowToScenarioRequest extends $dara.Model {
   scenarioId?: number;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > : To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+   * The tenant ID.
+   * > You can view the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

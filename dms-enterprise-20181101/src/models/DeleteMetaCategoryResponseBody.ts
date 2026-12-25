@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteMetaCategoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code returned when an exception occurs.
    * 
    * @example
    * UnknownError
@@ -13,7 +13,7 @@ export class DeleteMetaCategoryResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -30,9 +30,8 @@ export class DeleteMetaCategoryResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

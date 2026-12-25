@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class TryRunTaskFlowResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned if the request failed. Value values:
+   * The error code. Valid values:
    * 
-   * *   If the request was successful, the **ErrorCode** parameter is not returned.
-   * *   If the request failed, **ErrorCode** is returned. For more information, see the **Error codes** section in this topic.
+   * - If the request is successful, the **ErrorCode** parameter is not returned.
+   * - If the request fails, the **ErrorCode** parameter is returned. For more information, see the **Error codes** section of this topic.
    * 
    * @example
    * UnknownError
@@ -16,7 +16,7 @@ export class TryRunTaskFlowResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned if the request fails.
    * 
    * @example
    * UnknownError
@@ -24,7 +24,7 @@ export class TryRunTaskFlowResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The instance ID of the order.
+   * The instance ID of the sale order.
    * 
    * @example
    * 169****
@@ -32,7 +32,7 @@ export class TryRunTaskFlowResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 9997630E-1993-5E6D-9DF1-4EFEE755FE31
@@ -40,10 +40,9 @@ export class TryRunTaskFlowResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   true: The request was successful.
-   * *   false: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

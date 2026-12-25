@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetTableKnowledgeDetailsRequest extends $dara.Model {
   /**
    * @remarks
+   * The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the database ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class GetTableKnowledgeDetailsRequest extends $dara.Model {
   dbId?: number;
   /**
    * @remarks
+   * The table name.
+   * 
    * This parameter is required.
    * 
    * @example

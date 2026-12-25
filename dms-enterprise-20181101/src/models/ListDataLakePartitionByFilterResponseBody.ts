@@ -6,7 +6,7 @@ import { DLPartition } from "./Dlpartition";
 export class ListDataLakePartitionByFilterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code returned when a request exception occurs.
    * 
    * @example
    * UnknownError
@@ -14,7 +14,7 @@ export class ListDataLakePartitionByFilterResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -22,7 +22,7 @@ export class ListDataLakePartitionByFilterResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 20
@@ -30,7 +30,7 @@ export class ListDataLakePartitionByFilterResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The information about the token.
+   * The token information.
    * 
    * @example
    * NesLoKLEdIZrKhDT7I2gS****
@@ -38,12 +38,12 @@ export class ListDataLakePartitionByFilterResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The queried partitions.
+   * The list of partitions.
    */
   partitionList?: DLPartition[];
   /**
    * @remarks
-   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 427688B8-ADFB-4C4E-9D45-EF5C1FD6E23D
@@ -51,10 +51,9 @@ export class ListDataLakePartitionByFilterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request succeeded.
-   * *   **false**: The request failed.
+   * Specifies whether the call was successful. Valid values:
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

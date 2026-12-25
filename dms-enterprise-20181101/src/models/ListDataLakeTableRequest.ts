@@ -15,7 +15,7 @@ export class ListDataLakeTableRequest extends $dara.Model {
   catalogName?: string;
   /**
    * @remarks
-   * The region where the data lake resides.
+   * The region of the data lake.
    * 
    * This parameter is required.
    * 
@@ -28,7 +28,7 @@ export class ListDataLakeTableRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * This parameter is required.
    * 
@@ -38,7 +38,7 @@ export class ListDataLakeTableRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The number of records per page. Valid values: 1 to 100.
+   * The number of entries per page. Maximum value: 100.
    * 
    * @example
    * 20
@@ -46,10 +46,9 @@ export class ListDataLakeTableRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-   * 
-   * *   If **NextToken** is empty, there is no next page.
-   * *   If a value of **NextToken** is returned, it indicates the token that is used for the next query.
+   * The token used to retrieve the next page of results. Valid values:
+   * - If **NextToken** is empty, no more results are available.
+   * - If **NextToken** is returned, the value is the token used to start the next query.
    * 
    * @example
    * f056501ada12c1cc
@@ -57,7 +56,7 @@ export class ListDataLakeTableRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The regular expression that is used to match the names of metadata tables.
+   * The name of the metadata table. Regular expression matching is supported.
    * 
    * @example
    * .*
@@ -67,11 +66,15 @@ export class ListDataLakeTableRequest extends $dara.Model {
    * @remarks
    * The type of the data table. Valid values:
    * 
-   * *   MANAGED_TABLE
-   * *   EXTERNAL_TABLE
-   * *   VIRTUAL_VIEW
-   * *   INDEX_TABLE
-   * *   MATERIALIZED_VIEW
+   * - MANAGED_TABLE: internal table.
+   * 
+   * - EXTERNAL_TABLE: external table.
+   * 
+   * - VIRTUAL_VIEW: virtual view.
+   * 
+   * - INDEX_TABLE: index table.
+   * 
+   * - MATERIALIZED_VIEW: materialized view.
    * 
    * @example
    * MANAGED_TABLE
@@ -79,9 +82,8 @@ export class ListDataLakeTableRequest extends $dara.Model {
   tableType?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

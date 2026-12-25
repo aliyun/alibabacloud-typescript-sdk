@@ -1,12 +1,12 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
-import { ChatWithDesensitizeResponseBody } from "./ChatWithDesensitizeResponseBody";
+import { CreateWorkFlowNodeResponseBody } from "./CreateWorkFlowNodeResponseBody";
 
 
-export class ChatWithDesensitizeResponse extends $dara.Model {
+export class CreateWorkFlowNodeResponse extends $dara.Model {
   headers?: { [key: string]: string };
   statusCode?: number;
-  body?: ChatWithDesensitizeResponseBody;
+  body?: CreateWorkFlowNodeResponseBody;
   static names(): { [key: string]: string } {
     return {
       headers: 'headers',
@@ -19,7 +19,7 @@ export class ChatWithDesensitizeResponse extends $dara.Model {
     return {
       headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       statusCode: 'number',
-      body: ChatWithDesensitizeResponseBody,
+      body: CreateWorkFlowNodeResponseBody,
     };
   }
 

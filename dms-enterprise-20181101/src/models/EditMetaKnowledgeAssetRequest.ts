@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EditMetaKnowledgeAssetRequest extends $dara.Model {
   /**
    * @remarks
-   * Business knowledge content edited by users.
+   * The business knowledge content edited by the user.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class EditMetaKnowledgeAssetRequest extends $dara.Model {
   assetDescription?: string;
   /**
    * @remarks
-   * The name of the field. This parameter is used when the edited content is a field.
+   * The column name. This parameter is used when the content to be edited is a column.
    * 
    * @example
    * test_column
@@ -23,7 +23,7 @@ export class EditMetaKnowledgeAssetRequest extends $dara.Model {
   columnName?: string;
   /**
    * @remarks
-   * The ID of the physical database. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID.
+   * The physical database ID. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain this value.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class EditMetaKnowledgeAssetRequest extends $dara.Model {
   dbId?: number;
   /**
    * @remarks
-   * The name of the table.
+   * The table name.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class EditMetaKnowledgeAssetRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The schema name of the table, which is required only for SQL Server instances.
+   * The table schema name. This parameter is passed as the schema name only for SQL Server.
    * 
    * @example
    * dbo

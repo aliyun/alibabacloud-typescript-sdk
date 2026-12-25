@@ -256,12 +256,67 @@ export class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesIns
 }
 
 export class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo extends $dara.Model {
+  /**
+   * @remarks
+   * Field name.
+   * 
+   * @example
+   * xrxs_xid
+   */
   columnName?: string;
+  /**
+   * @remarks
+   * Database ID (DatabaseId). Databases are classified into physical databases and logical databases:  
+   * - Physical database ID: You can invoke the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) API to obtain this value.  
+   * - Logical database ID: You can invoke the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) API to obtain this value.
+   * 
+   * @example
+   * 69256456
+   */
   dbId?: number;
+  /**
+   * @remarks
+   * Indicates whether the database is a logical database. Valid values:  
+   * - **true**: Yes  
+   * - **false**: No
+   * 
+   * @example
+   * false
+   */
   logic?: boolean;
+  /**
+   * @remarks
+   * Matching mode. Valid values and their descriptions are as follows:  
+   * - EQ: exact match  
+   * - LIKE: fuzzy matching
+   * 
+   * @example
+   * EQ
+   */
   matchMode?: string;
+  /**
+   * @remarks
+   * Row control group ID.
+   * 
+   * @example
+   * 123434
+   */
   rowGroupId?: number;
+  /**
+   * @remarks
+   * Database name.
+   * 
+   * @example
+   * testdb003
+   */
   schemaName?: string;
+  /**
+   * @remarks
+   * Table name.
+   * 
+   * @example
+   * ods_qr_dms_vehicleorder_df
+   */
   tableName?: string;
   static names(): { [key: string]: string } {
     return {
@@ -297,6 +352,13 @@ export class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRow
 }
 
 export class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowValueInfo extends $dara.Model {
+  /**
+   * @remarks
+   * Row value.
+   * 
+   * @example
+   * test_value
+   */
   rowValue?: string;
   static names(): { [key: string]: string } {
     return {
@@ -365,7 +427,15 @@ export class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResources ex
    * The information about the instance.
    */
   instanceInfo?: GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesInstanceInfo;
+  /**
+   * @remarks
+   * Row-level permission request, including detailed information about the affected rows.
+   */
   rowInfo?: GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo;
+  /**
+   * @remarks
+   * Row-level permission request; row value information.
+   */
   rowValueInfo?: GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowValueInfo;
   /**
    * @remarks

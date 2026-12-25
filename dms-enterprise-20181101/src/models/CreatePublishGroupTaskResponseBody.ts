@@ -24,7 +24,7 @@ export class CreatePublishGroupTaskResponseBody extends $dara.Model {
    * The ID of the request.
    * 
    * @example
-   * 427688B8-ADFB-4C4E-9D45-EF5C1FD6E23D
+   * 28A1B16E-8CC7-51C3-A298-B8FC79AEB0A0
    */
   requestId?: string;
   /**
@@ -40,7 +40,7 @@ export class CreatePublishGroupTaskResponseBody extends $dara.Model {
    * The ID of the job.
    * 
    * @example
-   * 413452
+   * 522***
    */
   taskId?: number;
   static names(): { [key: string]: string } {

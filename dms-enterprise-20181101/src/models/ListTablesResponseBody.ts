@@ -148,7 +148,7 @@ export class ListTablesResponseBodyTableList extends $dara.Model {
 export class ListTablesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -156,7 +156,7 @@ export class ListTablesResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -164,7 +164,7 @@ export class ListTablesResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * B16FB618-5E96-4FFD-BB0D-490C890A4030
@@ -172,19 +172,24 @@ export class ListTablesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates if the request was successful. Valid values:
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request succeeded.
+   * 
+   * - **false**: The request failed.
    * 
    * @example
    * true
    */
   success?: boolean;
+  /**
+   * @remarks
+   * The details about the tables.
+   */
   tableList?: ListTablesResponseBodyTableList;
   /**
    * @remarks
-   * The total number of tables that meet the query conditions.
+   * The total number of matching tables.
    * 
    * @example
    * 1

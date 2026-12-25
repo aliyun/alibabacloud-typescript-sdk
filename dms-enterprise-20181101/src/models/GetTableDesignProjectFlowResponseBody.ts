@@ -41,6 +41,9 @@ export class GetTableDesignProjectFlowResponseBodyProjectFlowFlowNodeArray exten
   /**
    * @remarks
    * The title of the node.
+   * 
+   * @example
+   * Design phase
    */
   nodeTitle?: string;
   /**
@@ -119,7 +122,7 @@ export class GetTableDesignProjectFlowResponseBodyProjectFlow extends $dara.Mode
    * The description of the security rule set that is applied to the schema design ticket.
    * 
    * @example
-   * mysq_test
+   * MySQL default rule set
    */
   ruleComment?: string;
   /**

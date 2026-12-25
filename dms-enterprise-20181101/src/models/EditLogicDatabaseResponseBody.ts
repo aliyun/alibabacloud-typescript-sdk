@@ -21,7 +21,7 @@ export class EditLogicDatabaseResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * C51420E3-144A-4A94-B473-8662FCF4AD10
@@ -30,9 +30,8 @@ export class EditLogicDatabaseResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * 
-   * - true: The request is successful.
-   * - false: The request fails.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

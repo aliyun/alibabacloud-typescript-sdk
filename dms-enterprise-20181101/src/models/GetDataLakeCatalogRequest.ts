@@ -18,7 +18,7 @@ export class GetDataLakeCatalogRequest extends $dara.Model {
   catalogName?: string;
   /**
    * @remarks
-   * The region where the data lake resides.
+   * The region of the data lake.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class GetDataLakeCatalogRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 3

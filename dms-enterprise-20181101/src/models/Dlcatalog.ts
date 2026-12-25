@@ -4,16 +4,25 @@ import * as $dara from '@darabonba/typescript';
 
 export class DLCatalog extends $dara.Model {
   /**
+   * @remarks
+   * Data catalog description.
+   * 
    * @example
    * init default catalog
    */
   description?: string;
   /**
+   * @remarks
+   * Data catalog storage path.
+   * 
    * @example
    * oss://xxxx
    */
   location?: string;
   /**
+   * @remarks
+   * Data catalog name.
+   * 
    * @example
    * hive
    */

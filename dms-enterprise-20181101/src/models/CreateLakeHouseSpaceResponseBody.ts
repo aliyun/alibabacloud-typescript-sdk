@@ -16,7 +16,7 @@ export class CreateLakeHouseSpaceResponseBody extends $dara.Model {
    * The error message returned if the request fails.
    * 
    * @example
-   * Invalid parameters: space name,mode,prod db id,db type,config.
+   * Invalid parameters: space name、mode、prod db id、db type、config.
    */
   errorMessage?: string;
   /**
@@ -39,8 +39,9 @@ export class CreateLakeHouseSpaceResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request is successful. Valid values:
    * 
-   * *   **true**: The request is successful.
-   * *   **false**: The request fails.
+   * - **true**: The request is successful.
+   * 
+   * - **false**: The request fails.
    * 
    * @example
    * true

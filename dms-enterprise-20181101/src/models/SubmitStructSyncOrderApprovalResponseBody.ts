@@ -21,7 +21,7 @@ export class SubmitStructSyncOrderApprovalResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 4E1D2B4D-3E53-4ABC-999D-1D2520B3471D
@@ -29,7 +29,7 @@ export class SubmitStructSyncOrderApprovalResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class SubmitStructSyncOrderApprovalResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The ID of the approval process.
+   * The approval workflow ID.
    * 
    * @example
    * 432523

@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail extends $dara.Model {
   /**
    * @remarks
-   * The calculating method. Valid values:
-   * 
-   * *   **DIRECT**: No function or expression is used.
-   * *   **EXPR**: A function or expression is used.
+   * The calculation method. Valid values:
+   * - **DIRECT**: No function or expression is used for processing.
+   * - **EXPR**: A function or expression is used for processing.
    * 
    * @example
    * DIRECT
@@ -16,7 +15,7 @@ export class AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail ext
   calWay?: string;
   /**
    * @remarks
-   * The SQL code snippet for field processing.
+   * The SQL snippet for field processing.
    * 
    * @example
    * dmstest.b.id
@@ -48,7 +47,7 @@ export class AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail ext
 export class AnalyzeSQLLineageResponseBodyLineageResultLineages extends $dara.Model {
   /**
    * @remarks
-   * The target.
+   * The destination.
    * 
    * @example
    * dmstest.a.id
@@ -56,14 +55,13 @@ export class AnalyzeSQLLineageResponseBodyLineageResultLineages extends $dara.Mo
   dst?: string;
   /**
    * @remarks
-   * The type of the lineage. Valid values:
-   * 
-   * *   **FIELD_DEPEND_FIELD**: Fields depend on fields.
-   * *   **TABLE_DEPEND_TABLE**: Tables depend on tables.
-   * *   **FIELD_INFLU_TABLE**: Fields influence tables.
-   * *   **FIELD_INFLU_FIELD**: Fields influence fields.
-   * *   **FIELD_INFLU_TABLE**: Tables influence fields.
-   * *   **FIELD_JOIN_FIELD**: Fields are associated with fields.
+   * The type of the lineage relationship. Valid values:
+   * - **FIELD_DEPEND_FIELD**: Field-to-field dependency.
+   * - **TABLE_DEPEND_TABLE**: Table-to-table dependency.
+   * - **FIELD_INFLU_TABLE**: Field-to-table impact.
+   * - **FIELD_INFLU_FIELD**: Field-to-field impact.
+   * - **TABLE_INFLU_FIELD**: Table-to-field impact.
+   * - **FIELD_JOIN_FIELD**: Field-to-field join.
    * 
    * @example
    * FIELD_DEPEND_FIELD
@@ -71,9 +69,9 @@ export class AnalyzeSQLLineageResponseBodyLineageResultLineages extends $dara.Mo
   lineageType?: string;
   /**
    * @remarks
-   * The operation type of the SQL statement in which the data lineage is generated. For example, if the operation type is SELECT, the data lineage is generated from a SELECT statement.
+   * The operation type, which indicates the location where the lineage is generated. For example, if the operation type is SELECT, it indicates that the lineage relationship originates from a SELECT statement.
    * 
-   * >  This field is an extended field which has no practical use.
+   * > This field is an extended field and is not currently used.
    * 
    * @example
    * SELECT
@@ -81,7 +79,7 @@ export class AnalyzeSQLLineageResponseBodyLineageResultLineages extends $dara.Mo
   operType?: string;
   /**
    * @remarks
-   * The handling details. This parameter is returned only when LineageType is FIELD_DEPEND_FIELD.
+   * The processing details. This parameter is available only for field-to-field dependencies (FIELD_DEPEND_FIELD).
    */
   processDetail?: AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail;
   /**
@@ -157,12 +155,12 @@ export class AnalyzeSQLLineageResponseBodyLineageResultObjectMetadataFields exte
 export class AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata extends $dara.Model {
   /**
    * @remarks
-   * The fields in the metatable.
+   * The list of fields.
    */
   fields?: AnalyzeSQLLineageResponseBodyLineageResultObjectMetadataFields[];
   /**
    * @remarks
-   * The object name.
+   * The name of the object.
    * 
    * @example
    * a
@@ -170,10 +168,9 @@ export class AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata extends $d
   name?: string;
   /**
    * @remarks
-   * The source of metadata. Valid values:
-   * 
-   * *   **DDL**: The metadata comes from parsed SQL statements or definition of databases and tables collected by DMS.
-   * *   **LINEAGE**: The metadata comes from lineage analysis results.
+   * The source from which the metadata is obtained. Valid values:
+   * - **DDL**: The metadata definitions of databases and tables parsed from SQL statements or collected by DMS.
+   * - **LINEAGE**: The results parsed from lineage analysis.
    * 
    * @example
    * DDL
@@ -182,10 +179,9 @@ export class AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata extends $d
   /**
    * @remarks
    * The object type. Valid values:
-   * 
-   * *   **TABLE**
-   * *   **VIEW**
-   * *   **TMP_TABLE**
+   * - **TABLE**: Table.
+   * - **VIEW**: View.
+   * - **TMP_TABLE**: Temporary table.
    * 
    * @example
    * TABLE
@@ -224,12 +220,12 @@ export class AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata extends $d
 export class AnalyzeSQLLineageResponseBodyLineageResult extends $dara.Model {
   /**
    * @remarks
-   * The details about the lineage.
+   * The list of lineage relationship details.
    */
   lineages?: AnalyzeSQLLineageResponseBodyLineageResultLineages[];
   /**
    * @remarks
-   * The table and field metadata information.
+   * The metadata information of tables and fields.
    */
   objectMetadata?: AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata[];
   static names(): { [key: string]: string } {
@@ -264,7 +260,7 @@ export class AnalyzeSQLLineageResponseBodyLineageResult extends $dara.Model {
 export class AnalyzeSQLLineageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -272,7 +268,7 @@ export class AnalyzeSQLLineageResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned if the request fails.
    * 
    * @example
    * UnknownError
@@ -280,7 +276,7 @@ export class AnalyzeSQLLineageResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * Returned data set of SQL lineage.
+   * The result set of the SQL lineage relationships.
    */
   lineageResult?: AnalyzeSQLLineageResponseBodyLineageResult;
   /**
@@ -295,8 +291,8 @@ export class AnalyzeSQLLineageResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request was successful. Valid values:
    * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

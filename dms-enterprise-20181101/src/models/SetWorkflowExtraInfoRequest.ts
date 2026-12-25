@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class SetWorkflowExtraInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the Sign button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:
+   * Specifies whether to display the Add Approver button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:
    * 
-   * *   **true** (default): The Sign button is displayed.
-   * *   **false**: The Sign button is not displayed.
+   * - **true** (default): The Add Approver button is displayed in the DMS console.
+   * 
+   * - **false**: The Add Approver button is not displayed in the DMS ticket approval area.
    * 
    * @example
    * false
@@ -16,10 +17,11 @@ export class SetWorkflowExtraInfoRequest extends $dara.Model {
   renderAddApprovalNode?: boolean;
   /**
    * @remarks
-   * Specifies whether the Agree button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:
+   * Specifies whether to display the Approve button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:
    * 
-   * *   **true** (default): The Agree button is displayed.
-   * *   **false**: The Agree button is not displayed.
+   * - **true** (default): The Approve button is displayed in the DMS console.
+   * 
+   * - **false**: The Approve button is not displayed in the DMS ticket approval area.
    * 
    * @example
    * true
@@ -27,10 +29,11 @@ export class SetWorkflowExtraInfoRequest extends $dara.Model {
   renderAgree?: boolean;
   /**
    * @remarks
-   * Specifies whether the Revoke button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:
+   * Specifies whether to display the Cancel button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:
    * 
-   * *   **true** (default): The Revoke button is displayed.
-   * *   **false**: The Revoke button is not displayed.
+   * - **true** (default): The Cancel button is displayed in the DMS ticket approval area.
+   * 
+   * - **false**: The Cancel button is not displayed in the DMS ticket approval area.
    * 
    * @example
    * true
@@ -38,10 +41,11 @@ export class SetWorkflowExtraInfoRequest extends $dara.Model {
   renderCancel?: boolean;
   /**
    * @remarks
-   * Specifies whether the Reject button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:
+   * Specifies whether to display the Reject button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:
    * 
-   * *   **true** (default): The Reject button is displayed.
-   * *   **false**: The Reject button is not displayed.
+   * - **true** (default): The Reject button is displayed in the DMS console.
+   * 
+   * - **false**: The Reject button is not displayed in the DMS ticket approval area.
    * 
    * @example
    * false
@@ -49,10 +53,11 @@ export class SetWorkflowExtraInfoRequest extends $dara.Model {
   renderReject?: boolean;
   /**
    * @remarks
-   * Specifies whether the Forward button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:
+   * Specifies whether to display the Transfer button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:
    * 
-   * *   **true** (default): The Forward button is displayed.
-   * *   **false**: The Forward button is not displayed.
+   * - **true** (default): The Transfer button is displayed in the DMS console.
+   * 
+   * - **false**: The Transfer button is not displayed in the DMS ticket approval area.
    * 
    * @example
    * true
@@ -60,7 +65,7 @@ export class SetWorkflowExtraInfoRequest extends $dara.Model {
   renderTransfer?: boolean;
   /**
    * @remarks
-   * The remarks of approval workflow for third parties.
+   * The comment on the third-party approval flow.
    * 
    * @example
    * test
@@ -68,7 +73,7 @@ export class SetWorkflowExtraInfoRequest extends $dara.Model {
   thirdpartyWorkflowComment?: string;
   /**
    * @remarks
-   * The link of approval workflow for third parties.
+   * The URL of the third-party approval flow.
    * 
    * @example
    * https://xxx
@@ -76,9 +81,8 @@ export class SetWorkflowExtraInfoRequest extends $dara.Model {
   thirdpartyWorkflowUrl?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * >  To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***
@@ -86,7 +90,7 @@ export class SetWorkflowExtraInfoRequest extends $dara.Model {
   tid?: number;
   /**
    * @remarks
-   * The ID of the approval workflow. You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/144642.html) operation to query the ID of the approval workflow.
+   * The ID of the approval flow. You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/144642.html) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 

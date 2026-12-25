@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveWorkspaceUserRequest extends $dara.Model {
   /**
    * @remarks
+   * The IDs of the DMS users.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class RemoveWorkspaceUserRequest extends $dara.Model {
   dmsUserIds?: string;
   /**
    * @remarks
+   * The ID of the workspace.
+   * 
    * This parameter is required.
    * 
    * @example

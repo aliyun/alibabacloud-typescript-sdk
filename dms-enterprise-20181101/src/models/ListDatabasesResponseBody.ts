@@ -158,7 +158,7 @@ export class ListDatabasesResponseBody extends $dara.Model {
   databaseList?: ListDatabasesResponseBodyDatabaseList;
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -166,7 +166,7 @@ export class ListDatabasesResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -174,7 +174,7 @@ export class ListDatabasesResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 5541CDA6-F674-435C-81BD-40C2FB926CE3
@@ -190,7 +190,7 @@ export class ListDatabasesResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The number of databases that belong to an instance.
+   * The total number of databases in the instance.
    * 
    * @example
    * 1

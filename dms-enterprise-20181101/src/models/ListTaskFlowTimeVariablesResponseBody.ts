@@ -57,7 +57,7 @@ export class ListTaskFlowTimeVariablesResponseBodyTimeVariables extends $dara.Mo
 export class ListTaskFlowTimeVariablesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -65,7 +65,7 @@ export class ListTaskFlowTimeVariablesResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned if the request fails.
    * 
    * @example
    * UnknownError
@@ -73,7 +73,7 @@ export class ListTaskFlowTimeVariablesResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * EC12A3BE-149F-5365-AF33-12CC8C963923
@@ -83,13 +83,18 @@ export class ListTaskFlowTimeVariablesResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request was successful. Valid values:
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * 
+   * - **false**: The request failed.
    * 
    * @example
    * true
    */
   success?: boolean;
+  /**
+   * @remarks
+   * The collection of time variables.
+   */
   timeVariables?: ListTaskFlowTimeVariablesResponseBodyTimeVariables;
   static names(): { [key: string]: string } {
     return {

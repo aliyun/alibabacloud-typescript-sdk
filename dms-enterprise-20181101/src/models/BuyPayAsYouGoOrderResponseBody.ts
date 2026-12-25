@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BuyPayAsYouGoOrderResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -13,7 +13,7 @@ export class BuyPayAsYouGoOrderResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class BuyPayAsYouGoOrderResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * If the purchase is successful, the ID of the purchased instance is returned.
+   * The instance ID of the order returned after a successful purchase.
    * 
    * @example
    * dms_pre_public_cn-nif23l****
@@ -29,7 +29,7 @@ export class BuyPayAsYouGoOrderResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * C51420E3-144A-4A94-B473-8662FCF4AD10
@@ -38,9 +38,8 @@ export class BuyPayAsYouGoOrderResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

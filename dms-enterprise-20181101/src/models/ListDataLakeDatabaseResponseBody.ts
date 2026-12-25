@@ -11,7 +11,7 @@ export class ListDataLakeDatabaseResponseBody extends $dara.Model {
   databaseList?: DLDatabase[];
   /**
    * @remarks
-   * The error code returned if the call failed.
+   * The error code.
    * 
    * @example
    * 400
@@ -19,7 +19,7 @@ export class ListDataLakeDatabaseResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -27,7 +27,7 @@ export class ListDataLakeDatabaseResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The maximum number of entries to be returned in a request. You can use this parameter and NextToken to implement paging.
+   * The maximum number of entries to return per page. You can use this parameter together with NextToken to paginate results.
    * 
    * @example
    * 20
@@ -35,7 +35,7 @@ export class ListDataLakeDatabaseResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists. Set this parameter to the value of NextToken obtained from the previous query.
+   * The token for the next query. For the first query or when no next query is available, this parameter is not required. If a next query is available, the value is the NextToken value returned by the previous API call.
    * 
    * @example
    * NesLoKLEdIZrKhDT7I2gSw==
@@ -43,7 +43,7 @@ export class ListDataLakeDatabaseResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID. You can use the ID to locate logs and troubleshoot issues.
+   * The ID of the request, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * 4E1D2B4D-3E53-4ABC-999D-1D2520B3471A
@@ -51,10 +51,10 @@ export class ListDataLakeDatabaseResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **false**: The request fails.
    * 
    * @example
    * true

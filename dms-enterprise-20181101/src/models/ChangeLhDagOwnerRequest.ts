@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeLhDagOwnerRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the task flow. You can call the [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain the task flow ID.
+   * The task flow ID. You can call the [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ChangeLhDagOwnerRequest extends $dara.Model {
   dagId?: number;
   /**
    * @remarks
-   * The ID of the user to be specified as the new owner of the task flow. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain the user ID.
+   * The user ID of the new task flow owner. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ChangeLhDagOwnerRequest extends $dara.Model {
   ownerUserId?: number;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
    * 
    * @example
    * 3***

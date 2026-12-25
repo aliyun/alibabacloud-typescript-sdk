@@ -541,6 +541,9 @@ export class GetDataArchiveOrderDetailResponseBodyDataArchiveOrderDetailPluginEx
   /**
    * @remarks
    * The usernames of the database owners.
+   * 
+   * @example
+   * Jane
    */
   ownerNames?: string[];
   /**
@@ -774,7 +777,7 @@ export class GetDataArchiveOrderDetailResponseBodyDataArchiveOrderDetailPluginEx
    * The context of the current execution of the task flow.
    * 
    * @example
-   * 2023-05-15 16:37:48[GMT+08:00] INFO - Resource Control is active!\\n2023-05-15 16:37:48[GMT+08:00] INFO - Starting job j_4834 at Mon May 15 16:37:48 CST 2023
+   * 2023-05-15 16:37:48[GMT+08:00] INFO - Resource Control is active!\n2023-05-15 16:37:48[GMT+08:00] INFO - Starting job j_4834 at Mon May 15 16:37:48 CST 2023
    */
   msg?: string;
   /**
@@ -1015,7 +1018,7 @@ export class GetDataArchiveOrderDetailResponseBodyDataArchiveOrderDetailPluginPa
    * The filter condition.
    * 
    * @example
-   * id<1000 or gmt_create<\\"2023-05-14 16:00:57\\"
+   * id<1000 or gmt_create<\"2023-05-14 16:00:57\"
    */
   tableWhere?: string;
   static names(): { [key: string]: string } {
@@ -1262,7 +1265,7 @@ export class GetDataArchiveOrderDetailResponseBodyDataArchiveOrderDetail extends
    * The status description of the ticket.
    * 
    * @example
-   * a ticket task is being executed.
+   * Executing ticket task.
    */
   statusDesc?: string;
   /**
@@ -1278,7 +1281,7 @@ export class GetDataArchiveOrderDetailResponseBodyDataArchiveOrderDetail extends
    * The description of the approval process.
    * 
    * @example
-   * approved
+   * Approved
    */
   workflowStatusDesc?: string;
   static names(): { [key: string]: string } {

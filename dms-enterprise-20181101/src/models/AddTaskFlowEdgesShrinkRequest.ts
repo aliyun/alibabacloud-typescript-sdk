@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddTaskFlowEdgesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+   * The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -15,16 +15,15 @@ export class AddTaskFlowEdgesShrinkRequest extends $dara.Model {
   dagId?: number;
   /**
    * @remarks
-   * The list of edges of the task flow.
+   * The list of task flow edges.
    * 
    * This parameter is required.
    */
   edgesShrink?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > : To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+   * The tenant ID.
+   * > You can move the pointer over the profile picture in the upper-right corner of the console and view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

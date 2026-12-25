@@ -30,7 +30,7 @@ export class GetPagedInstanceResponseBodyDataInstance extends $dara.Model {
    * The unique ID of the task flow.
    * 
    * @example
-   * 33753
+   * 33***
    */
   dagId?: number;
   /**
@@ -73,7 +73,7 @@ export class GetPagedInstanceResponseBodyDataInstance extends $dara.Model {
    * The ID of the historical task flow.
    * 
    * @example
-   * 6851
+   * 68***
    */
   historyDagId?: number;
   /**
@@ -81,7 +81,7 @@ export class GetPagedInstanceResponseBodyDataInstance extends $dara.Model {
    * The task flow ID.
    * 
    * @example
-   * 24271
+   * 24****
    */
   id?: number;
   /**
@@ -89,12 +89,15 @@ export class GetPagedInstanceResponseBodyDataInstance extends $dara.Model {
    * The context of the last execution of the task flow.
    * 
    * @example
-   * {”nodes":[11694,11695]"}
+   * {”nodes":[11***,11***]"}
    */
   lastRunningContext?: string;
   /**
    * @remarks
    * The details of the current task execution.
+   * 
+   * @example
+   * ”Archive task log: xxxx“
    */
   msg?: string;
   /**
@@ -128,7 +131,7 @@ export class GetPagedInstanceResponseBodyDataInstance extends $dara.Model {
    * The ID of the tenant.
    * 
    * @example
-   * 3406
+   * 34***
    */
   tenantId?: string;
   /**
@@ -147,7 +150,7 @@ export class GetPagedInstanceResponseBodyDataInstance extends $dara.Model {
    * The version number.
    * 
    * @example
-   * 1
+   * 13***
    */
   version?: string;
   static names(): { [key: string]: string } {

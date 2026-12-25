@@ -38,9 +38,8 @@ export class GetDataTrackJobTableMetaResponseBodyTableMetaListColumns extends $d
   /**
    * @remarks
    * Indicates whether the column is a virtual column. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * - **true**
+   * - **false**
    * 
    * @example
    * false
@@ -78,7 +77,7 @@ export class GetDataTrackJobTableMetaResponseBodyTableMetaListColumns extends $d
 export class GetDataTrackJobTableMetaResponseBodyTableMetaList extends $dara.Model {
   /**
    * @remarks
-   * The information about columns.
+   * The list of columns.
    */
   columns?: GetDataTrackJobTableMetaResponseBodyTableMetaListColumns[];
   /**
@@ -128,7 +127,7 @@ export class GetDataTrackJobTableMetaResponseBodyTableMetaList extends $dara.Mod
 export class GetDataTrackJobTableMetaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -136,7 +135,7 @@ export class GetDataTrackJobTableMetaResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -153,9 +152,8 @@ export class GetDataTrackJobTableMetaResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true
@@ -163,7 +161,7 @@ export class GetDataTrackJobTableMetaResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The metadata of tables.
+   * The list of table metadata.
    */
   tableMetaList?: GetDataTrackJobTableMetaResponseBodyTableMetaList[];
   static names(): { [key: string]: string } {

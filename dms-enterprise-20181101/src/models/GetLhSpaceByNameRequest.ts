@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetLhSpaceByNameRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the workspace.
+   * The name of the project workspace.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetLhSpaceByNameRequest extends $dara.Model {
   spaceName?: string;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
    * 
    * @example
    * 3000

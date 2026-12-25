@@ -30,7 +30,7 @@ export class DLTablebaseInfo extends $dara.Model {
   creatorId?: number;
   /**
    * @remarks
-   * The ID of the database in which the table is stored.
+   * The ID of the database to which the table belongs.
    * 
    * @example
    * 19
@@ -38,7 +38,7 @@ export class DLTablebaseInfo extends $dara.Model {
   dbId?: number;
   /**
    * @remarks
-   * The name of the database in which the table is stored.
+   * The name of the database to which the table belongs.
    * 
    * @example
    * 100g_customer
@@ -46,7 +46,7 @@ export class DLTablebaseInfo extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The comment of the table.
+   * The description of the table.
    * 
    * @example
    * "table"
@@ -70,7 +70,7 @@ export class DLTablebaseInfo extends $dara.Model {
   location?: string;
   /**
    * @remarks
-   * The time when the table was modified.
+   * The ID of the user who modified the table.
    * 
    * @example
    * 1410769
@@ -94,7 +94,7 @@ export class DLTablebaseInfo extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The type of the table owner. Valid values: USER, ROLE, and GROUP.
+   * The type of the owner. Valid values: USER, ROLE, and GROUP.
    * 
    * @example
    * ROLE
@@ -102,20 +102,20 @@ export class DLTablebaseInfo extends $dara.Model {
   ownerType?: string;
   /**
    * @remarks
-   * Additional parameters for the table.
+   * The additional parameters of the table.
    * 
    * @example
-   * "EXTERNAL": "TRUE"
+   * {"EXTERNAL":"TRUE"}
    */
   parameters?: { [key: string]: any };
   /**
    * @remarks
-   * The column attributes of the table.
+   * The list of column properties of the table.
    */
   partitionKeys?: DLColumn[];
   /**
    * @remarks
-   * The retention period of the table. Unit: days.
+   * The retention period of the table in days.
    * 
    * @example
    * 30000
@@ -123,7 +123,7 @@ export class DLTablebaseInfo extends $dara.Model {
   retention?: number;
   /**
    * @remarks
-   * The type of the table. Valid values: MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, and MATERIALIZED_VIEW.
+   * The type of the table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.
    * 
    * @example
    * EXTERNAL_TABLE
@@ -131,7 +131,7 @@ export class DLTablebaseInfo extends $dara.Model {
   tableType?: string;
   /**
    * @remarks
-   * The expanded text of the view if the table type is view.
+   * The expanded text of the view if the table is a view.
    * 
    * @example
    * ""
@@ -139,7 +139,7 @@ export class DLTablebaseInfo extends $dara.Model {
   viewExpandedText?: string;
   /**
    * @remarks
-   * The original text of the view if the table type is view.
+   * The original text of the view if the table is a view.
    * 
    * @example
    * ""

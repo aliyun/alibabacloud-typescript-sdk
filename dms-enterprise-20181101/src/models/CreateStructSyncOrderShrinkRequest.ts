@@ -40,7 +40,7 @@ export class CreateStructSyncOrderShrinkRequest extends $dara.Model {
    * >  To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
-   * 1
+   * 3***
    */
   tid?: number;
   static names(): { [key: string]: string } {

@@ -15,7 +15,7 @@ export class ListDataLakePartitionNameRequest extends $dara.Model {
   catalogName?: string;
   /**
    * @remarks
-   * The region where the data lake resides.
+   * The region where the data lake is located.
    * 
    * This parameter is required.
    * 
@@ -28,7 +28,7 @@ export class ListDataLakePartitionNameRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * This parameter is required.
    * 
@@ -38,7 +38,7 @@ export class ListDataLakePartitionNameRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The number of records per page. Valid values: 1 to 100.
+   * The number of entries per page. Maximum value: 100.
    * 
    * @example
    * 20
@@ -46,10 +46,9 @@ export class ListDataLakePartitionNameRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-   * 
-   * *   If **NextToken** is empty, there is no next page.
-   * *   If a value of **NextToken** is returned, the value indicates the token that is used for the next query.
+   * The token for the next query. Valid values:
+   * - If **NextToken** is empty, no subsequent query is available.
+   * - If **NextToken** returns a value, the value is the token used to start the next query.
    * 
    * @example
    * f056501ada12c1cc
@@ -67,9 +66,8 @@ export class ListDataLakePartitionNameRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

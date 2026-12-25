@@ -3,16 +3,21 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetMetaTableDetailInfoRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The user ID of the API caller.
+   * 
+   * @example
+   * 12345
+   */
   realLoginUserUid?: string;
   /**
    * @remarks
-   * The GUID of the table in Data Management (DMS).
+   * The GUID of the table in DMS.
    * 
-   * > 
-   * 
-   * *   You can call the [ListLogicTables](https://help.aliyun.com/document_detail/141875.html) operation with ReturnGuid set to true to query the GUIDs of logical tables in a specific logical database.
-   * 
-   * *   You can call the [ListTables](https://help.aliyun.com/document_detail/141878.html) operation with ReturnGuid set to true to query the GUIDs of tables in a specific physical database.
+   * > - For a logical database, call the [ListLogicTables](https://help.aliyun.com/document_detail/141875.html) operation and set the ReturnGuid parameter to true.
+   * >
+   * > - For a physical database, call the [ListTables](https://help.aliyun.com/document_detail/141878.html) operation and set the ReturnGuid parameter to true.
    * 
    * This parameter is required.
    * 
@@ -22,9 +27,9 @@ export class GetMetaTableDetailInfoRequest extends $dara.Model {
   tableGuid?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
-   * > To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the Manage DMS tenants topic.
+   * > You can find the tenant ID by hovering over your profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 123

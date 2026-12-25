@@ -54,14 +54,14 @@ export class CreateTaskRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 36
+   * NORMAL_SQL
    */
   nodeType?: string;
   /**
    * @remarks
    * The tenant ID.
    * 
-   * >  To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the "View information about the current tenant" section of the [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html) topic.
+   * > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the "View information about the current tenant" section of the [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html) topic.
    * 
    * @example
    * 3***

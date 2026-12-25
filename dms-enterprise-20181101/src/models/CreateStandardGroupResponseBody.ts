@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateStandardGroupResponseBodyStandardGroup extends $dara.Model {
   /**
    * @remarks
-   * The type of the database engine. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+   * The database engine type of the instance. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
    * 
    * @example
    * mysql
@@ -16,12 +16,12 @@ export class CreateStandardGroupResponseBodyStandardGroup extends $dara.Model {
    * The description of the security rule set.
    * 
    * @example
-   * test_rule
+   * Finance production environment instance rule
    */
   description?: string;
   /**
    * @remarks
-   * The security rule set ID.
+   * The ID of the security rule set.
    * 
    * @example
    * 41****
@@ -30,10 +30,9 @@ export class CreateStandardGroupResponseBodyStandardGroup extends $dara.Model {
   /**
    * @remarks
    * The control mode. Valid values:
-   * 
-   * *   **NONE_CONTROL**: Flexible Management
-   * *   **STABLE**: Stable Change
-   * *   **COMMON**: Security Collaboration
+   * - **NONE_CONTROL**: Free operation.
+   * - **STABLE**: Stable change.
+   * - **COMMON**: Security collaboration.
    * 
    * @example
    * COMMON
@@ -44,12 +43,12 @@ export class CreateStandardGroupResponseBodyStandardGroup extends $dara.Model {
    * The name of the security rule set.
    * 
    * @example
-   * test_group
+   * Finance-production
    */
   groupName?: string;
   /**
    * @remarks
-   * The ID of the user who creates the security rule set.
+   * The ID of the user who last modified the security rule set.
    * 
    * @example
    * 51****
@@ -89,7 +88,7 @@ export class CreateStandardGroupResponseBodyStandardGroup extends $dara.Model {
 export class CreateStandardGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request fails.
+   * The error code.
    * 
    * @example
    * 403
@@ -97,7 +96,7 @@ export class CreateStandardGroupResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request fails.
+   * The error message.
    * 
    * @example
    * xxx
@@ -105,7 +104,7 @@ export class CreateStandardGroupResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 34E01EDD-6A16-4CF0-9541-C644D1BE01AA
@@ -113,15 +112,14 @@ export class CreateStandardGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information about the created security rule set.
+   * The newly created security rule set.
    */
   standardGroup?: CreateStandardGroupResponseBodyStandardGroup;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

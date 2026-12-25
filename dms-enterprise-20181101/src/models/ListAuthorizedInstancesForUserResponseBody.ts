@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAuthorizedInstancesForUserResponseBodyInstancesPermissionDetail extends $dara.Model {
   /**
    * @remarks
-   * The type of object on which the operation is performed.
+   * The object type of the operation.
    * 
    * @example
    * DATABASE
@@ -13,7 +13,7 @@ export class ListAuthorizedInstancesForUserResponseBodyInstancesPermissionDetail
   dsType?: string;
   /**
    * @remarks
-   * The time when the permission expires.
+   * The expiration time of the permission.
    * 
    * @example
    * 2024-12-06 10:00:00
@@ -21,16 +21,18 @@ export class ListAuthorizedInstancesForUserResponseBodyInstancesPermissionDetail
   expireDate?: string;
   /**
    * @remarks
-   * If the permission source is a permission policy, the value of this parameter includes the policy name and the operations that are allowed for the user.
+   * If the permission source is a access policy, this field includes the name of the access policy and the operations that the user is allowed to perform.
+   * 
+   * @example
+   * Access policy approved. Policy name: INSTANCE_OWNER. Allowed operations: instance:InstanceQuery
    */
   message?: string;
   /**
    * @remarks
-   * The type of the permission. Valid values:
-   * 
-   * *   **QUERY**: the query permission
-   * *   **EXPORT**: the data export permission
-   * *   **CORRECT**: the data change permission
+   * The permission type. Valid values:
+   * - **QUERY**: Query.
+   * - **EXPORT**: Export.
+   * - **CORRECT**: Change.
    * 
    * @example
    * CORRECT
@@ -66,7 +68,7 @@ export class ListAuthorizedInstancesForUserResponseBodyInstancesPermissionDetail
 export class ListAuthorizedInstancesForUserResponseBodyInstances extends $dara.Model {
   /**
    * @remarks
-   * The database engine that the instance runs.
+   * The database type.
    * 
    * @example
    * MySQL
@@ -74,7 +76,7 @@ export class ListAuthorizedInstancesForUserResponseBodyInstances extends $dara.M
   dbType?: string;
   /**
    * @remarks
-   * The type of the environment to which the database instance belongs.
+   * The environment type of the instance.
    * 
    * @example
    * product
@@ -82,7 +84,7 @@ export class ListAuthorizedInstancesForUserResponseBodyInstances extends $dara.M
   envType?: string;
   /**
    * @remarks
-   * The endpoint that is used to connect to the instance.
+   * The endpoint of the instance.
    * 
    * @example
    * rm-2zex9lrc0gz0****.mysql.rds.aliyuncs.com
@@ -98,7 +100,7 @@ export class ListAuthorizedInstancesForUserResponseBodyInstances extends $dara.M
   instanceAlias?: string;
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * 21****
@@ -106,12 +108,12 @@ export class ListAuthorizedInstancesForUserResponseBodyInstances extends $dara.M
   instanceId?: string;
   /**
    * @remarks
-   * The details of permissions. The format of the permission details varies with the permission source. For example, if the permission source is a normal permission, the following parameters are returned.
+   * The permission details. The format of the permission details varies based on the permission source. The following example shows the permission details when the permission source is a regular permission.
    */
   permissionDetail?: ListAuthorizedInstancesForUserResponseBodyInstancesPermissionDetail;
   /**
    * @remarks
-   * The port number that is used to connect to the instance.
+   * The connection port of the instance.
    * 
    * @example
    * 3306
@@ -119,7 +121,7 @@ export class ListAuthorizedInstancesForUserResponseBodyInstances extends $dara.M
   port?: string;
   /**
    * @remarks
-   * The user IDs.
+   * The user ID.
    * 
    * @example
    * 51****
@@ -127,7 +129,7 @@ export class ListAuthorizedInstancesForUserResponseBodyInstances extends $dara.M
   userId?: string;
   /**
    * @remarks
-   * The user name.
+   * The username.
    * 
    * @example
    * user_test
@@ -176,12 +178,12 @@ export class ListAuthorizedInstancesForUserResponseBodyInstances extends $dara.M
 export class ListAuthorizedInstancesForUserResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of instances on which the user has permissions.
+   * The list of instances that the user has permissions to access.
    */
   instances?: ListAuthorizedInstancesForUserResponseBodyInstances[];
   /**
    * @remarks
-   * The request ID. You can use the ID to query logs and troubleshoot issues.
+   * The request ID. You can use the request ID to locate logs and troubleshoot issues.
    * 
    * @example
    * B7DB89CC-017D-5503-8953-38FFE241A618

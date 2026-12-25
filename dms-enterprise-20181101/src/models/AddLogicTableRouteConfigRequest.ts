@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddLogicTableRouteConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The routing algorithm expression. For more information about how to configure a routing algorithm expression, see [Configure a routing algorithm](https://www.alibabacloud.com/help/en/data-management-service/latest/configure-a-routing-algorithm).
+   * The expression of the routing algorithm. You can refer to the DMS documentation to configure the routing algorithm expression. For more information, see [Routing algorithm configuration](https://help.aliyun.com/document_detail/107594.html).
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,9 @@ export class AddLogicTableRouteConfigRequest extends $dara.Model {
   routeExpr?: string;
   /**
    * @remarks
-   * The unique key of the routing algorithm. 
-   * 
-   * > - You can create a custom unique key for the routing algorithm. No requirements are imposed on custom unique keys.
-   * > - The unique key of the routing algorithm in the same logical table must be unique.
+   * The unique key of the routing algorithm.
+   * > - You can define a custom route algorithm unique key without any format constraints.
+   * > - The unique keys of routing algorithm configurations under the same logical table must be unique.
    * 
    * This parameter is required.
    * 
@@ -28,7 +27,7 @@ export class AddLogicTableRouteConfigRequest extends $dara.Model {
   routeKey?: string;
   /**
    * @remarks
-   * The ID of the logical table. You can call the [ListLogicTables](https://www.alibabacloud.com/help/en/data-management-service/latest/listlogictables) operation to query the ID of the logical table.
+   * The ID of the table in the logical database. You can call the [ListLogicTables](https://help.aliyun.com/document_detail/141875.html) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -38,7 +37,7 @@ export class AddLogicTableRouteConfigRequest extends $dara.Model {
   tableId?: number;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://www.alibabacloud.com/help/en/data-management-service/latest/getuseractivetenant) operation to query the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 4***

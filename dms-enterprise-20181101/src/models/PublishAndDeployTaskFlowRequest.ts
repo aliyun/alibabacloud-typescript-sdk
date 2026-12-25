@@ -5,19 +5,18 @@ import * as $dara from '@darabonba/typescript';
 export class PublishAndDeployTaskFlowRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+   * The task flow ID. You can obtain this parameter by calling the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation.
    * 
    * This parameter is required.
    * 
    * @example
-   * 7***
+   * 36***
    */
   dagId?: number;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+   * The tenant ID.
+   * > You can move the pointer over the profile picture in the upper-right corner of the console and view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***
@@ -25,7 +24,7 @@ export class PublishAndDeployTaskFlowRequest extends $dara.Model {
   tid?: number;
   /**
    * @remarks
-   * The description of the version.
+   * The description of the task flow version.
    * 
    * @example
    * vc_test

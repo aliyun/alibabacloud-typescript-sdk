@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class BuyPayAsYouGoOrderRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the resource that you want to purchase.
-   * 
-   * *   **VersionType**: DMS that supports control modes
-   * *   **SensitiveDataProtection**: DMS that supports sensitive data protection
+   * The commodity type. Valid values:
+   * - **versionType**: control mode
+   * - **SensitiveDataProtection**: sensitive data protection
    * 
    * This parameter is required.
    * 
@@ -18,9 +17,9 @@ export class BuyPayAsYouGoOrderRequest extends $dara.Model {
   commodityType?: string;
   /**
    * @remarks
-   * The number of database instances that you want to use DMS to manage.
+   * The usage quota for the control mode or sensitive data protection.
    * 
-   * > A quota can be used for only one database instance.
+   * > One quota can be used for only one database instance.
    * 
    * This parameter is required.
    * 
@@ -30,9 +29,9 @@ export class BuyPayAsYouGoOrderRequest extends $dara.Model {
   insNum?: number;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
-   * > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***
@@ -40,10 +39,9 @@ export class BuyPayAsYouGoOrderRequest extends $dara.Model {
   tid?: number;
   /**
    * @remarks
-   * The control mode of DMS. Valid values:
-   * 
-   * *   **stand**: Stable Change
-   * *   **safety**: Security Collaboration
+   * The type of the control mode. This parameter is required when the commodity type is set to control mode. Valid values:
+   * - **stand**: stable change
+   * - **safety**: security collaboration
    * 
    * @example
    * stand

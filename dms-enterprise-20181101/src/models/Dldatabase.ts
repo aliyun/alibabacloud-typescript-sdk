@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DLDatabase extends $dara.Model {
   /**
    * @remarks
-   * The name of the catalog.
+   * The data catalog name.
    * 
    * @example
    * hive
@@ -21,7 +21,7 @@ export class DLDatabase extends $dara.Model {
   dbId?: number;
   /**
    * @remarks
-   * The description of the database.
+   * The database description.
    * 
    * @example
    * Default database for catalog hive
@@ -29,7 +29,7 @@ export class DLDatabase extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The storage path of the database.
+   * The database storage path.
    * 
    * @example
    * oss://xxx
@@ -37,7 +37,7 @@ export class DLDatabase extends $dara.Model {
   location?: string;
   /**
    * @remarks
-   * The name of the database.
+   * The database name.
    * 
    * @example
    * default
@@ -45,10 +45,10 @@ export class DLDatabase extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The parameters related to the database.
+   * The database-related parameters.
    * 
    * @example
-   * key/value
+   * {"EXTERNAL":"TRUE"}
    */
   parameters?: { [key: string]: any };
   static names(): { [key: string]: string } {

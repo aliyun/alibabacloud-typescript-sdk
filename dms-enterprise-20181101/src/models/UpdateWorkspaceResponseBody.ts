@@ -13,7 +13,7 @@ export class UpdateWorkspaceResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The request ID. You can use the request ID to locate logs and troubleshoot issues.
+   * The request ID, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * C51420E3-144A-4A94-B473-8662FCF4****
@@ -21,10 +21,10 @@ export class UpdateWorkspaceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

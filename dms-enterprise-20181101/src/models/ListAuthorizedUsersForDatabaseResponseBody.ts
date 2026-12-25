@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAuthorizedUsersForDatabaseResponseBodyUsers extends $dara.Model {
   /**
    * @remarks
-   * The UID of the user\\"s Alibaba Cloud account.
+   * The UID of the Alibaba Cloud account to which the user belongs.
    * 
    * @example
    * 164882191****
@@ -13,7 +13,7 @@ export class ListAuthorizedUsersForDatabaseResponseBodyUsers extends $dara.Model
   uid?: string;
   /**
    * @remarks
-   * The user IDs.
+   * The ID of the user.
    * 
    * @example
    * 51****
@@ -55,7 +55,7 @@ export class ListAuthorizedUsersForDatabaseResponseBodyUsers extends $dara.Model
 export class ListAuthorizedUsersForDatabaseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID. You can use the ID to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * FE8EE2F1-4880-46BC-A704-5CF63EAF9A04
@@ -63,7 +63,7 @@ export class ListAuthorizedUsersForDatabaseResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of users that have permissions on the specified instance.
+   * The list of users who have permissions.
    */
   users?: ListAuthorizedUsersForDatabaseResponseBodyUsers[];
   static names(): { [key: string]: string } {

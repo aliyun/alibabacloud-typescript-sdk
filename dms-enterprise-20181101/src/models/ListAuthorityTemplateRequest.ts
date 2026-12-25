@@ -26,6 +26,9 @@ export class ListAuthorityTemplateRequest extends $dara.Model {
   /**
    * @remarks
    * The keyword that is used to search for permission templates.
+   * 
+   * @example
+   * Test template
    */
   searchKey?: string;
   /**

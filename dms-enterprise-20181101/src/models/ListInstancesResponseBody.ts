@@ -107,6 +107,11 @@ export class ListInstancesResponseBodyInstanceListInstance extends $dara.Model {
   standardGroup?: ListInstancesResponseBodyInstanceListInstanceStandardGroup;
   state?: string;
   useDsql?: number;
+  /**
+   * **if can be null:**
+   * false
+   */
+  useSsl?: number;
   vpcId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -136,6 +141,7 @@ export class ListInstancesResponseBodyInstanceListInstance extends $dara.Model {
       standardGroup: 'StandardGroup',
       state: 'State',
       useDsql: 'UseDsql',
+      useSsl: 'UseSsl',
       vpcId: 'VpcId',
     };
   }
@@ -168,6 +174,7 @@ export class ListInstancesResponseBodyInstanceListInstance extends $dara.Model {
       standardGroup: ListInstancesResponseBodyInstanceListInstanceStandardGroup,
       state: 'string',
       useDsql: 'number',
+      useSsl: 'number',
       vpcId: 'string',
     };
   }
@@ -219,7 +226,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
 export class ListInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -227,7 +234,7 @@ export class ListInstancesResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -244,10 +251,10 @@ export class ListInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true
@@ -255,7 +262,7 @@ export class ListInstancesResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of database instances that are returned.
+   * The total number of instances that meet the specified conditions.
    * 
    * @example
    * 1

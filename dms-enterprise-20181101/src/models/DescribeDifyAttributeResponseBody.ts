@@ -15,6 +15,11 @@ export class DescribeDifyAttributeResponseBodyRoot extends $dara.Model {
   appUuid?: string;
   /**
    * @example
+   * vsw-abcdefg123
+   */
+  backupVSwitchId?: string;
+  /**
+   * @example
    * ABCD
    */
   billingInstanceId?: string;
@@ -23,6 +28,26 @@ export class DescribeDifyAttributeResponseBodyRoot extends $dara.Model {
    * PREPAY
    */
   chargeType?: string;
+  /**
+   * @example
+   * Host
+   */
+  dbManageType?: string;
+  /**
+   * @example
+   * 3212
+   */
+  dbResourceId?: number;
+  /**
+   * @example
+   * dbAlias
+   */
+  dbResourceName?: string;
+  /**
+   * @example
+   * PostgreSQL
+   */
+  dbResourceSpec?: string;
   /**
    * @example
    * abc1-def2-ghi3-jkl4
@@ -35,9 +60,34 @@ export class DescribeDifyAttributeResponseBodyRoot extends $dara.Model {
   difyInstanceName?: string;
   /**
    * @example
+   * Community
+   */
+  edition?: string;
+  /**
+   * @example
    * 20251201
    */
   expireTime?: number;
+  /**
+   * @example
+   * 3213
+   */
+  kvStoreResourceId?: number;
+  /**
+   * @example
+   * kvAlias
+   */
+  kvStoreResourceName?: string;
+  /**
+   * @example
+   * REDIS
+   */
+  kvStoreResourceSpec?: string;
+  /**
+   * @example
+   * 1.13.x
+   */
+  majorVersion?: string;
   /**
    * @example
    * cn-chengdu
@@ -50,12 +100,12 @@ export class DescribeDifyAttributeResponseBodyRoot extends $dara.Model {
   replicas?: string;
   /**
    * @example
-   * 4CU
+   * 12CU
    */
   resourceQuota?: string;
   /**
    * @example
-   * sg-bp1ik7t5d5f24b****
+   * sg-abcdefg123
    */
   securityGroupId?: string;
   /**
@@ -70,33 +120,58 @@ export class DescribeDifyAttributeResponseBodyRoot extends $dara.Model {
   storageType?: string;
   /**
    * @example
-   * vsw-bp1tzpv5jfsuoqy****
+   * vsw-abcdefg123
    */
   vSwitchId?: string;
   /**
    * @example
-   * vpc-bp1n16nsg8z1kn6****
+   * 3214
+   */
+  vectordbResourceId?: number;
+  /**
+   * @example
+   * vectorAlias
+   */
+  vectordbResourceName?: string;
+  /**
+   * @example
+   * ADB-PG
+   */
+  vectordbResourceSpec?: string;
+  /**
+   * @example
+   * vpc-abcdefg123
    */
   vpcId?: string;
   /**
    * @example
-   * 339170706****
+   * 123456789
    */
   workspaceId?: string;
   /**
    * @example
-   * cn-hangzhou-j
+   * cn-beijing-h
    */
   zoneId?: string;
   static names(): { [key: string]: string } {
     return {
       appType: 'AppType',
       appUuid: 'AppUuid',
+      backupVSwitchId: 'BackupVSwitchId',
       billingInstanceId: 'BillingInstanceId',
       chargeType: 'ChargeType',
+      dbManageType: 'DbManageType',
+      dbResourceId: 'DbResourceId',
+      dbResourceName: 'DbResourceName',
+      dbResourceSpec: 'DbResourceSpec',
       difyInstanceId: 'DifyInstanceId',
       difyInstanceName: 'DifyInstanceName',
+      edition: 'Edition',
       expireTime: 'ExpireTime',
+      kvStoreResourceId: 'KvStoreResourceId',
+      kvStoreResourceName: 'KvStoreResourceName',
+      kvStoreResourceSpec: 'KvStoreResourceSpec',
+      majorVersion: 'MajorVersion',
       regionId: 'RegionId',
       replicas: 'Replicas',
       resourceQuota: 'ResourceQuota',
@@ -104,6 +179,9 @@ export class DescribeDifyAttributeResponseBodyRoot extends $dara.Model {
       status: 'Status',
       storageType: 'StorageType',
       vSwitchId: 'VSwitchId',
+      vectordbResourceId: 'VectordbResourceId',
+      vectordbResourceName: 'VectordbResourceName',
+      vectordbResourceSpec: 'VectordbResourceSpec',
       vpcId: 'VpcId',
       workspaceId: 'WorkspaceId',
       zoneId: 'ZoneId',
@@ -114,11 +192,21 @@ export class DescribeDifyAttributeResponseBodyRoot extends $dara.Model {
     return {
       appType: 'string',
       appUuid: 'string',
+      backupVSwitchId: 'string',
       billingInstanceId: 'string',
       chargeType: 'string',
+      dbManageType: 'string',
+      dbResourceId: 'number',
+      dbResourceName: 'string',
+      dbResourceSpec: 'string',
       difyInstanceId: 'string',
       difyInstanceName: 'string',
+      edition: 'string',
       expireTime: 'number',
+      kvStoreResourceId: 'number',
+      kvStoreResourceName: 'string',
+      kvStoreResourceSpec: 'string',
+      majorVersion: 'string',
       regionId: 'string',
       replicas: 'string',
       resourceQuota: 'string',
@@ -126,6 +214,9 @@ export class DescribeDifyAttributeResponseBodyRoot extends $dara.Model {
       status: 'string',
       storageType: 'string',
       vSwitchId: 'string',
+      vectordbResourceId: 'number',
+      vectordbResourceName: 'string',
+      vectordbResourceSpec: 'string',
       vpcId: 'string',
       workspaceId: 'string',
       zoneId: 'string',

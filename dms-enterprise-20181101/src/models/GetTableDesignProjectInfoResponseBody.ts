@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase extends $dara.Model {
   /**
    * @remarks
-   * The alias of the database instance.
+   * The alias of the instance.
    * 
    * @example
-   * poc_test
+   * Core transaction database
    */
   alias?: string;
   /**
    * @remarks
-   * The database ID.
+   * The ID of the database.
    * 
    * @example
    * 11****
@@ -21,7 +21,7 @@ export class GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase extend
   dbId?: number;
   /**
    * @remarks
-   * The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+   * The type of the database. For more information about the valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
    * 
    * @example
    * POLARDB
@@ -29,16 +29,15 @@ export class GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase extend
   dbType?: string;
   /**
    * @remarks
-   * The type of the environment in which the database instance is deployed. Valid values:
-   * 
-   * *   **product**: production environment.
-   * *   **dev**: development environment.
-   * *   **pre**: pre-release environment.
-   * *   **test**: test environment.
-   * *   **sit**: system integration testing (SIT) environment.
-   * *   **uat**: user acceptance testing (UAT) environment.
-   * *   **pet**: stress testing environment.
-   * *   **stag**: staging environment.
+   * The environment type. Valid values:
+   * - **product**: Production environment.
+   * - **dev**: Development environment.
+   * - **pre**: Staging environment.
+   * - **test**: Testing environment.
+   * - **sit**: SIT environment.
+   * - **uat**: UAT environment.
+   * - **pet**: Stress testing environment.
+   * - **stag**: STAG environment.
    * 
    * @example
    * dev
@@ -47,9 +46,8 @@ export class GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase extend
   /**
    * @remarks
    * Indicates whether the database is a logical database. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -57,7 +55,7 @@ export class GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase extend
   logic?: boolean;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * @example
    * bk_atc020
@@ -65,7 +63,7 @@ export class GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase extend
   schemaName?: string;
   /**
    * @remarks
-   * The name that is used to search for the database.
+   * The search name of the database.
    * 
    * @example
    * schema_name@127.0.XX.XX
@@ -107,12 +105,12 @@ export class GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase extend
 export class GetTableDesignProjectInfoResponseBodyProjectInfo extends $dara.Model {
   /**
    * @remarks
-   * The information about the change base database of the schema design ticket.
+   * The information about the baseline database for changes in the schema design.
    */
   baseDatabase?: GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase;
   /**
    * @remarks
-   * The ID of the user who created the ticket.
+   * The user ID of the ticket creator.
    * 
    * @example
    * 71****
@@ -123,7 +121,7 @@ export class GetTableDesignProjectInfoResponseBodyProjectInfo extends $dara.Mode
    * The description of the schema design project.
    * 
    * @example
-   * test
+   * Test
    */
   description?: string;
   /**
@@ -160,11 +158,10 @@ export class GetTableDesignProjectInfoResponseBodyProjectInfo extends $dara.Mode
   projectId?: number;
   /**
    * @remarks
-   * The state of the schema design project. Valid values:
-   * 
-   * *   **DESIGN**: The schema is being designed.
-   * *   **PUBLISHED**: The schema is published.
-   * *   **CLOSE**: The ticket is closed.
+   * The status of the schema design project. Valid values:
+   * - **DESIGN**: Designing.
+   * - **PUBLISHED**: Published.
+   * - **CLOSE**: Closed.
    * 
    * @example
    * DESIGN
@@ -175,7 +172,7 @@ export class GetTableDesignProjectInfoResponseBodyProjectInfo extends $dara.Mode
    * The name of the schema design project.
    * 
    * @example
-   * test
+   * User growth campaign
    */
   title?: string;
   static names(): { [key: string]: string } {
@@ -221,7 +218,7 @@ export class GetTableDesignProjectInfoResponseBodyProjectInfo extends $dara.Mode
 export class GetTableDesignProjectInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code returned if an exception occurred during the request.
    * 
    * @example
    * UnknownError
@@ -229,7 +226,7 @@ export class GetTableDesignProjectInfoResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned if the call failed.
    * 
    * @example
    * UnknownError
@@ -237,12 +234,12 @@ export class GetTableDesignProjectInfoResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The information about the schema design project.
+   * The schema design project information.
    */
   projectInfo?: GetTableDesignProjectInfoResponseBodyProjectInfo;
   /**
    * @remarks
-   * The request ID. You can use the request ID to query logs and troubleshoot issues.
+   * The request ID, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * 48778434-5796-571A-8455-A59146588401
@@ -251,9 +248,8 @@ export class GetTableDesignProjectInfoResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

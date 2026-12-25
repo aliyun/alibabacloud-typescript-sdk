@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchCreateDataLakePartitionsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The catalog name.
+   * The name of the data catalog.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class BatchCreateDataLakePartitionsShrinkRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The name of the database that you want to query.
+   * The name of the database.
    * 
    * This parameter is required.
    * 
@@ -35,10 +35,11 @@ export class BatchCreateDataLakePartitionsShrinkRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * Specifies whether to ignore this exception if the name of the new partition is the same as that of an existing partition. Valid values:
+   * Specifies whether to ignore the exception if the name of a partition to be added duplicates an existing partition name. Valid values:
    * 
-   * *   true: Ignore the exception.
-   * *   false: Do not ignore the exception.
+   * - true: The exception is ignored.
+   * 
+   * - false: The exception is not ignored.
    * 
    * @example
    * true
@@ -46,7 +47,7 @@ export class BatchCreateDataLakePartitionsShrinkRequest extends $dara.Model {
   ifNotExists?: boolean;
   /**
    * @remarks
-   * Specifies whether to return partition information. If the value is true, Partitions is returned.
+   * Specifies whether to return partition information. If this parameter is set to true, the Partitions field is returned.
    * 
    * @example
    * true
@@ -54,7 +55,7 @@ export class BatchCreateDataLakePartitionsShrinkRequest extends $dara.Model {
   needResult?: boolean;
   /**
    * @remarks
-   * The information about the new partitions.
+   * The information about the partitions to be added.
    * 
    * This parameter is required.
    */
@@ -71,9 +72,8 @@ export class BatchCreateDataLakePartitionsShrinkRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * The tenant ID.
+   * > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

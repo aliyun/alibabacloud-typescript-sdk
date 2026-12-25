@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetAIOrderApprovalCommentSSERequest extends $dara.Model {
   /**
+   * @remarks
+   * The ticket ID.
+   * 
    * @example
    * 420****
    */
   orderId?: number;
   /**
+   * @remarks
+   * The session ID.
+   * 
    * @example
    * 48363552-225c-4c93-aeab-ea9b9d064b96
    */

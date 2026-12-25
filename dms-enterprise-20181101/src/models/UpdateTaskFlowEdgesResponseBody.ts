@@ -13,7 +13,7 @@ export class UpdateTaskFlowEdgesResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned if the call failed.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class UpdateTaskFlowEdgesResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request ID, which can be used to locate logs and troubleshoot issues.
    * 
    * @example
    * 93FC1AE1-EC54-52B1-B146-650180FB82E8
@@ -30,9 +30,8 @@ export class UpdateTaskFlowEdgesResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

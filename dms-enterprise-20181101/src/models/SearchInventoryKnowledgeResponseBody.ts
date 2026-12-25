@@ -4,8 +4,15 @@ import { KnowledgeBaseVO } from "./KnowledgeBaseVo";
 
 
 export class SearchInventoryKnowledgeResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The list of knowledge items.
+   */
   items?: KnowledgeBaseVO[];
   /**
+   * @remarks
+   * The total number of entries.
+   * 
    * @example
    * 100
    */
@@ -37,13 +44,23 @@ export class SearchInventoryKnowledgeResponseBodyData extends $dara.Model {
 }
 
 export class SearchInventoryKnowledgeResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The paginated knowledge results.
+   */
   data?: SearchInventoryKnowledgeResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * UnknownError
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
    * UnknownError
    */
@@ -57,6 +74,11 @@ export class SearchInventoryKnowledgeResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
+   * 
    * @example
    * true
    */

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteLakeHouseSpaceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request fails.
+   * The error code.
    * 
    * @example
    * NoPermission
@@ -13,7 +13,7 @@ export class DeleteLakeHouseSpaceResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request fails.
+   * The error message.
    * 
    * @example
    * You are not authorized to perform this operation.
@@ -21,7 +21,7 @@ export class DeleteLakeHouseSpaceResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * E76DD2E7-EBAC-5724-B163-19AAC233F8F2
@@ -30,9 +30,8 @@ export class DeleteLakeHouseSpaceResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * 
-   * *   true: The request is successful.
-   * *   false: The request fails.
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

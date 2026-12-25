@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDataImportSQLRequest extends $dara.Model {
   /**
    * @remarks
-   * The ticket ID. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the ticket ID.
+   * The ID of the ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetDataImportSQLRequest extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The SQL ID. You can call the ListDataImportSQLPreCheckDetail operation to query the SQL ID.
+   * The SQL ID. You can call the [ListDataImportSQLPreCheckDetail](https://help.aliyun.com/document_detail/2249345.html) operation to query the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class GetDataImportSQLRequest extends $dara.Model {
   sqlId?: number;
   /**
    * @remarks
-   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the value of this parameter.
    * 
    * @example
    * 3***

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTablesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the physical database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID of the physical database.
+   * The ID of the physical database. You can obtain this ID by calling [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html).
    * 
    * This parameter is required.
    * 
@@ -23,19 +23,27 @@ export class ListTablesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the user that calls the API.
+   * 
+   * @example
+   * 1234
+   */
   realLoginUserUid?: string;
   /**
    * @remarks
-   * Specifies whether to return the GUID of a table. Valid values:
+   * Specifies whether to return the globally unique identifier (GUID) of the table. Valid values:
    * 
-   * *   **true**: returns the GUID of a table.
-   * *   **false**: does not return the GUID of a table.
+   * - **true**: Returns the GUID of the table.
+   * 
+   * - **false**: Does not return the GUID of the table.
    * 
    * @example
    * true
@@ -43,7 +51,7 @@ export class ListTablesRequest extends $dara.Model {
   returnGuid?: boolean;
   /**
    * @remarks
-   * The name used to search for tables. Fuzzy search is supported.
+   * The keyword for a fuzzy search on table names.
    * 
    * @example
    * test
@@ -51,7 +59,7 @@ export class ListTablesRequest extends $dara.Model {
   searchName?: string;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+   * The tenant ID. You can obtain this ID by calling [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html).
    * 
    * @example
    * 3***

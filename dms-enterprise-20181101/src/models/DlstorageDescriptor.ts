@@ -9,17 +9,17 @@ import { DLOrder } from "./Dlorder";
 export class DLStorageDescriptor extends $dara.Model {
   /**
    * @remarks
-   * The list of bucket column names, which determines the distribution of stored data based on hashes.
+   * The list of bucket column names that determines the hash distribution of the data.
    */
   bucketCols?: string[];
   /**
    * @remarks
-   * The description of the data columns.
+   * The descriptions of the data columns in the table.
    */
   columns?: DLColumn[];
   /**
    * @remarks
-   * The name of the input format class that is used to read data.
+   * The name of the input format class used to read data.
    * 
    * @example
    * org.apache.hadoop.mapred.SequenceFileInputFormat
@@ -27,7 +27,7 @@ export class DLStorageDescriptor extends $dara.Model {
   inputFormat?: string;
   /**
    * @remarks
-   * Specifies whether the stored data is compressed.
+   * The compression flag that indicates whether the data is stored in a compressed format.
    * 
    * @example
    * false
@@ -35,7 +35,7 @@ export class DLStorageDescriptor extends $dara.Model {
   isCompressed?: boolean;
   /**
    * @remarks
-   * The location where the data is stored.
+   * The specific location of the data storage.
    * 
    * @example
    * oss://xxx
@@ -51,12 +51,12 @@ export class DLStorageDescriptor extends $dara.Model {
   numBuckets?: number;
   /**
    * @remarks
-   * The description of the original column.
+   * The description of the original columns.
    */
   originalColumns?: DLColumn[];
   /**
    * @remarks
-   * The name of the output format class that is used to write data.
+   * The name of the output format class used to write data.
    * 
    * @example
    * org.apache.hadoop.hive.ql.io.HiveSequenceFileOutputFormat
@@ -64,25 +64,25 @@ export class DLStorageDescriptor extends $dara.Model {
   outputFormat?: string;
   /**
    * @remarks
-   * Other parameter mappings of data storage.
+   * The additional parameter mappings for the data storage.
    * 
    * @example
-   * key/value
+   * {"serialization.format":"1"}
    */
   parameters?: { [key: string]: any };
   /**
    * @remarks
-   * The information about how to perform data serialization and deserialization.
+   * The serialization information instance that describes how data is serialized and deserialized.
    */
   serdeInfo?: DLSerdeInfo;
   /**
    * @remarks
-   * The information about the skewed column.
+   * The skewed column information.
    */
   skewedInfo?: DLSkewedInfo;
   /**
    * @remarks
-   * The description of the column based on which you want to sort query results.
+   * The descriptions of the sort columns.
    */
   sortCols?: DLOrder[];
   static names(): { [key: string]: string } {

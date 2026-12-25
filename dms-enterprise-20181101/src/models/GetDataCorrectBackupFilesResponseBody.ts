@@ -48,7 +48,7 @@ export class GetDataCorrectBackupFilesResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 4AFF4109-FEFB-44E8-96A3-923B1FA8C46E

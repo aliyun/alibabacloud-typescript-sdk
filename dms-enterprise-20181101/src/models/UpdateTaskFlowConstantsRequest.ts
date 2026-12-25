@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateTaskFlowConstantsRequestDagConstants extends $dara.Model {
   /**
    * @remarks
-   * The key name of a constant for the task flow.
+   * The key name of the task flow constant.
    * 
    * @example
    * poc_test
@@ -13,7 +13,7 @@ export class UpdateTaskFlowConstantsRequestDagConstants extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The key value of a constant for the task flow.
+   * The key value of the task flow constant.
    * 
    * @example
    * poc_test
@@ -45,12 +45,12 @@ export class UpdateTaskFlowConstantsRequestDagConstants extends $dara.Model {
 export class UpdateTaskFlowConstantsRequest extends $dara.Model {
   /**
    * @remarks
-   * The constants for the task flow.
+   * The constant list of the task flow.
    */
   dagConstants?: UpdateTaskFlowConstantsRequestDagConstants[];
   /**
    * @remarks
-   * The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+   * The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -60,7 +60,7 @@ export class UpdateTaskFlowConstantsRequest extends $dara.Model {
   dagId?: number;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
    * 
    * @example
    * 3***

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetLhSpaceByNameResponseBodyLakehouseSpace extends $dara.Model {
   /**
    * @remarks
-   * The ID of the user who creates the workspace.
+   * The user ID of the project workspace creator.
    * 
    * @example
    * 51***
@@ -13,7 +13,7 @@ export class GetLhSpaceByNameResponseBodyLakehouseSpace extends $dara.Model {
   creatorId?: string;
   /**
    * @remarks
-   * The description of the workspace.
+   * The description of the project workspace.
    * 
    * @example
    * test
@@ -21,7 +21,7 @@ export class GetLhSpaceByNameResponseBodyLakehouseSpace extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the development database.
+   * The database ID of the development database.
    * 
    * @example
    * 2435****
@@ -29,10 +29,9 @@ export class GetLhSpaceByNameResponseBodyLakehouseSpace extends $dara.Model {
   devDbId?: number;
   /**
    * @remarks
-   * The type of the database. Valid values:
-   * 
-   * *   **14**: AnalyticDB for MySQL
-   * *   **18**: AnalyticDB for PostgreSQL
+   * The database type. Currently, only the following types are supported:
+   * - **14**: AnalyticDB for MySQL
+   * - **18**: AnalyticDB for PostgreSQL
    * 
    * @example
    * 14
@@ -40,7 +39,7 @@ export class GetLhSpaceByNameResponseBodyLakehouseSpace extends $dara.Model {
   dwDbType?: string;
   /**
    * @remarks
-   * The ID of the workspace.
+   * The ID of the project workspace.
    * 
    * @example
    * 1
@@ -48,10 +47,9 @@ export class GetLhSpaceByNameResponseBodyLakehouseSpace extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * Indicates whether the workspace is deleted. Valid values:
-   * 
-   * *   **true**: The workspace is deleted.
-   * *   **false**: The workspace is not deleted.
+   * Indicates whether the project workspace is deleted. Valid values:
+   * - **true**: The project workspace is deleted.
+   * - **false**: The project workspace is not deleted.
    * 
    * @example
    * false
@@ -59,10 +57,9 @@ export class GetLhSpaceByNameResponseBodyLakehouseSpace extends $dara.Model {
   isDeleted?: boolean;
   /**
    * @remarks
-   * The mode in which the workspace runs. Valid values:
-   * 
-   * *   **0**: basic mode
-   * *   **1**: standard mode
+   * The mode of the project workspace. Valid values:
+   * - **0**: simple mode
+   * - **1**: standard mode
    * 
    * @example
    * 1
@@ -70,7 +67,7 @@ export class GetLhSpaceByNameResponseBodyLakehouseSpace extends $dara.Model {
   mode?: number;
   /**
    * @remarks
-   * The ID of the production database.
+   * The database ID of the production database.
    * 
    * @example
    * 2442****
@@ -78,18 +75,17 @@ export class GetLhSpaceByNameResponseBodyLakehouseSpace extends $dara.Model {
   prodDbId?: number;
   /**
    * @remarks
-   * The configuration of the workspace. Valid values:
-   * 
-   * *   **skipManualRunCheck**: No security rule check is required in the trial run phase.
-   * *   **skipPublishApprove**: No approval is required for publishing and O\\&M.
+   * The project workspace configuration. The following configuration items are supported:
+   * - **skipManualRunCheck**: Skips security rule checks for trial runs.
+   * - **skipPublishApprove**: Skips approval for publishing and O&M operations.
    * 
    * @example
-   * {\\"skipManualRunCheck\\":true,\\"skipPublishApprove\\":true}
+   * {\"skipManualRunCheck\":true,\"skipPublishApprove\":true}
    */
   spaceConfig?: string;
   /**
    * @remarks
-   * The name of the workspace.
+   * The name of the project workspace.
    * 
    * @example
    * test_space
@@ -97,7 +93,7 @@ export class GetLhSpaceByNameResponseBodyLakehouseSpace extends $dara.Model {
   spaceName?: string;
   /**
    * @remarks
-   * The ID of the tenant to which the workspace belongs.
+   * The tenant ID of the project workspace.
    * 
    * @example
    * 3***
@@ -147,7 +143,7 @@ export class GetLhSpaceByNameResponseBodyLakehouseSpace extends $dara.Model {
 export class GetLhSpaceByNameResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request fails.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -155,7 +151,7 @@ export class GetLhSpaceByNameResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request fails.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -163,12 +159,12 @@ export class GetLhSpaceByNameResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The workspace for data warehouse development.
+   * The data warehouse development project workspace.
    */
   lakehouseSpace?: GetLhSpaceByNameResponseBodyLakehouseSpace;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * FE8CA4A8-AB2D-55B7-BD30-01A4609F40D8
@@ -177,9 +173,8 @@ export class GetLhSpaceByNameResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * 
-   * *   **true**: The request is successful.
-   * *   **false**: The request fails.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

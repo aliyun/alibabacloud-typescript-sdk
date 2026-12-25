@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListOrdersRequest extends $dara.Model {
   /**
    * @remarks
-   * The end of the time range to query.
+   * The end time.
    * 
    * @example
    * 2022-04-09 11:00:00
@@ -13,25 +13,24 @@ export class ListOrdersRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The scope of the tickets that you want to query. Valid values:
-   * 
-   * *   **AS_ADMIN**: all tickets.
-   * *   **AS_COMMITTER**: the tickets that are submitted by the current user.
-   * *   **AS_HANDLER**: the tickets to be processed by the current user.
-   * *   **AS_OWNER**: the tickets that are processed by the current user.
-   * *   **AS_Related**: the tickets that are related to the current user.
+   * The search type. If you do not specify this parameter, the system queries the tickets that you initiated (AS_COMMITTER) by default. Valid values:
+   * - **AS_ADMIN**: The ticket dashboard. This value requires the administrator role.
+   * - **AS_COMMITTER**: the tickets that you initiated
+   * - **AS_HANDLER**: the tickets pending your processing
+   * - **AS_OWNER**: the tickets that you have processed
+   * - **AS_Related**: the tickets related to you
+   * > - Set this parameter to AS_ADMIN.
    * 
    * @example
-   * AS_ADMIN
+   * AS_COMMITTER
    */
   orderResultType?: string;
   /**
    * @remarks
-   * The status of the tickets that you want to query. Valid values:
-   * 
-   * *   **ALL**: queries the tickets of all statuses.
-   * *   **FINISHED**: queries the tickets that are completed.
-   * *   **RUNNING**: queries the tickets that are being processed.
+   * The ticket status. Valid values:
+   * - **ALL**: all statuses
+   * - **FINISHED**: finished
+   * - **RUNNING**: running
    * 
    * @example
    * ALL
@@ -39,7 +38,7 @@ export class ListOrdersRequest extends $dara.Model {
   orderStatus?: string;
   /**
    * @remarks
-   * The number of the page to return.
+   * The starting page number.
    * 
    * @example
    * 1
@@ -47,7 +46,7 @@ export class ListOrdersRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -55,7 +54,7 @@ export class ListOrdersRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The type of the tickets that you want to query. For more information, see [PluginType parameter](https://help.aliyun.com/document_detail/429109.html).
+   * The ticket type. For valid values, see [PluginType parameter description](https://help.aliyun.com/document_detail/429109.html).
    * 
    * @example
    * DC_COMMON
@@ -63,7 +62,7 @@ export class ListOrdersRequest extends $dara.Model {
   pluginType?: string;
   /**
    * @remarks
-   * The keyword that is used to query tickets.
+   * The search content.
    * 
    * @example
    * test
@@ -71,10 +70,9 @@ export class ListOrdersRequest extends $dara.Model {
   searchContent?: string;
   /**
    * @remarks
-   * The time condition based on which you want to query tickets. Valid values:
-   * 
-   * *   **CREATE_TIME**: the time when a ticket was created.
-   * *   **MODIFY_TIME**: the time when a ticket was last modified.
+   * The time search condition. Valid values:
+   * - **CREATE_TIME**: the creation time
+   * - **MODIFY_TIME**: the modification time
    * 
    * @example
    * CREATE_TIME
@@ -82,7 +80,7 @@ export class ListOrdersRequest extends $dara.Model {
   searchDateType?: string;
   /**
    * @remarks
-   * The beginning of the time range to query.
+   * The start time.
    * 
    * @example
    * 2022-04-08 11:00:00
@@ -90,10 +88,10 @@ export class ListOrdersRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
    * 
    * @example
-   * 3000
+   * 3***
    */
   tid?: number;
   static names(): { [key: string]: string } {

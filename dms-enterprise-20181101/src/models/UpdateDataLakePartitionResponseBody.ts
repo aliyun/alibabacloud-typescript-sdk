@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDataLakePartitionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code returned when a request exception occurs.
    * 
    * @example
    * UnknownError
@@ -13,7 +13,7 @@ export class UpdateDataLakePartitionResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class UpdateDataLakePartitionResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The request ID. You can use the ID to query logs and troubleshoot issues.
+   * The request ID. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 427688B8-ADFB-4C4E-9D45-EF5C1FD6E23D
@@ -29,10 +29,10 @@ export class UpdateDataLakePartitionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Specifies whether the request is successful. Valid values:
+   * - **true**: The request is successful.
    * 
-   * *   **true**
-   * *   **false**: The request failed.
+   * - **false**: The request fails.
    * 
    * @example
    * true

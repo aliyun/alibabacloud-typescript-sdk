@@ -25,7 +25,7 @@ export class DeleteDataLakeTableRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * This parameter is required.
    * 
@@ -45,9 +45,8 @@ export class DeleteDataLakeTableRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

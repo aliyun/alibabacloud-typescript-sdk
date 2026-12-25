@@ -122,11 +122,17 @@ export class PreviewWorkflowResponseBodyWorkflowDetail extends $dara.Model {
   /**
    * @remarks
    * The remarks of the approval template.
+   * 
+   * @example
+   * System-defined approval line: the data owner approves first, and then the DBA approves.
    */
   comment?: string;
   /**
    * @remarks
    * The name of the approval template.
+   * 
+   * @example
+   * Owner and DBA
    */
   wfCateName?: string;
   workflowNodeList?: PreviewWorkflowResponseBodyWorkflowDetailWorkflowNodeList;

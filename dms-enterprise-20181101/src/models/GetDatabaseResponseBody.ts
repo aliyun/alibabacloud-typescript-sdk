@@ -57,7 +57,7 @@ export class GetDatabaseResponseBodyDatabaseOwnerNameList extends $dara.Model {
 export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   /**
    * @remarks
-   * The name of the catalog to which the database belongs.
+   * The catalog name of the database.
    * 
    * @example
    * def
@@ -65,7 +65,7 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   catalogName?: string;
   /**
    * @remarks
-   * The ID of the database.
+   * The database ID.
    * 
    * @example
    * 984****
@@ -73,7 +73,7 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   databaseId?: string;
   /**
    * @remarks
-   * The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+   * The database type. For more information about the valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
    * 
    * @example
    * mysql
@@ -81,7 +81,7 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   dbType?: string;
   /**
    * @remarks
-   * The ID of the database administrator (DBA).
+   * The user ID of the DBA of the target database.
    * 
    * @example
    * 27****
@@ -89,7 +89,7 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   dbaId?: string;
   /**
    * @remarks
-   * The nickname of the DBA.
+   * The nickname of the DBA of the target database.
    * 
    * @example
    * dba_name
@@ -97,7 +97,7 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   dbaName?: string;
   /**
    * @remarks
-   * The encoding format of the database.
+   * The encoding of the database.
    * 
    * @example
    * utf8mb4
@@ -105,16 +105,15 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   encoding?: string;
   /**
    * @remarks
-   * The type of the environment to which the database belongs. Valid values:
-   * 
-   * *   **product**: production environment
-   * *   **dev**: development environment
-   * *   **pre**: staging environment
-   * *   **test**: test environment
-   * *   **sit**: SIT environment
-   * *   **uat**: user acceptance testing (UAT) environment
-   * *   **pet**: stress testing environment
-   * *   **stag**: STAG environment
+   * The environment type of the database. Valid values:
+   * - **product**: Production environment.
+   * - **dev**: Development environment.
+   * - **pre**: Staging environment.
+   * - **test**: Testing environment.
+   * - **sit**: SIT environment.
+   * - **uat**: UAT environment.
+   * - **pet**: Stress testing environment.
+   * - **stag**: STAG environment.
    * 
    * @example
    * product
@@ -122,7 +121,7 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The endpoint that is used to connect to the database.
+   * The database endpoint.
    * 
    * @example
    * 192.168.XX.XX
@@ -138,7 +137,7 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   instanceAlias?: string;
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * 149****
@@ -148,7 +147,7 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   ownerNameList?: GetDatabaseResponseBodyDatabaseOwnerNameList;
   /**
    * @remarks
-   * The port that is used to connect to the database.
+   * The database connection port.
    * 
    * @example
    * 3306
@@ -164,7 +163,7 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   schemaName?: string;
   /**
    * @remarks
-   * The keyword that is used to search for the database.
+   * The search name of the database.
    * 
    * @example
    * mysql@192.168.XX.XX:3306
@@ -172,9 +171,7 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   searchName?: string;
   /**
    * @remarks
-   * The SID of the database.
-   * 
-   * >  The value of the parameter is returned only for Oracle databases.
+   * The SID of the database. This parameter is displayed only for Oracle databases.
    * 
    * @example
    * test_sid
@@ -182,12 +179,11 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
   sid?: string;
   /**
    * @remarks
-   * The status of the database. Valid values:
-   * 
-   * *   **NORMAL**: The database is running as expected.
-   * *   **DISABLE**: The database is disabled.
-   * *   **OFFLINE**: The database is unpublished.
-   * *   **NOT_EXIST**: The database does not exist.
+   * The state of the database. Valid values:
+   * - **NORMAL**: Normal.
+   * - **DISABLE**: Disabled.
+   * - **OFFLINE**: Offline.
+   * - **NOT_EXIST**: Does not exist.
    * 
    * @example
    * NORMAL
@@ -255,7 +251,7 @@ export class GetDatabaseResponseBodyDatabase extends $dara.Model {
 export class GetDatabaseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the database.
+   * The database details.
    */
   database?: GetDatabaseResponseBodyDatabase;
   /**
@@ -276,7 +272,7 @@ export class GetDatabaseResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 3CDB8601-AD74-4A47-8114-08E08CD6****
@@ -284,10 +280,9 @@ export class GetDatabaseResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * 
-   * *   **true**: The request is successful.
-   * *   **false**: The request fails.
+   * Indicates whether the request was successful. Valid values:
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

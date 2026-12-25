@@ -6,7 +6,7 @@ import { DLTable } from "./Dltable";
 export class CreateDataLakeTableResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code returned when an exception occurs.
    * 
    * @example
    * UnknownError
@@ -14,7 +14,7 @@ export class CreateDataLakeTableResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -22,7 +22,7 @@ export class CreateDataLakeTableResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request. You can use the request ID to locate logs and troubleshoot issues.
+   * The request ID. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 7FAD400F-7A5C-4193-8F9A-39D86C4F0231
@@ -30,10 +30,10 @@ export class CreateDataLakeTableResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **false**: The request fails.
    * 
    * @example
    * true
@@ -41,7 +41,7 @@ export class CreateDataLakeTableResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The information about the table.
+   * The details of the table.
    */
   table?: DLTable;
   static names(): { [key: string]: string } {

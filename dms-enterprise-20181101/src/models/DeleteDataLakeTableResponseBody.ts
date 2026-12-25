@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDataLakeTableResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned if the request failed.
+   * The error code returned if an exception occurs.
    * 
    * @example
    * UnknownError
@@ -13,7 +13,7 @@ export class DeleteDataLakeTableResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class DeleteDataLakeTableResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The request ID. You can use the request ID to locate logs and troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 8E88933E-E3D4-5BA8-8CBF-0A1CAE666690
@@ -30,9 +30,9 @@ export class DeleteDataLakeTableResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
+   * - **true**: The request was successful.
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **false**: The request failed.
    * 
    * @example
    * true

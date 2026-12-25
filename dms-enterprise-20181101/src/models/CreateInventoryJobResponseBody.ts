@@ -4,16 +4,25 @@ import * as $dara from '@darabonba/typescript';
 
 export class CreateInventoryJobResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the inventory task.
+   * 
    * @example
    * 1001
    */
   data?: number;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * UnknownError
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
    * UnknownError
    */
@@ -27,6 +36,11 @@ export class CreateInventoryJobResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
+   * 
    * @example
    * true
    */

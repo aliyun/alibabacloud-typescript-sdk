@@ -57,7 +57,7 @@ export class GetUserResponseBodyUserRoleNameList extends $dara.Model {
 export class GetUserResponseBodyUser extends $dara.Model {
   /**
    * @remarks
-   * The number of queries that are performed on the current day.
+   * The number of queries on the current day.
    * 
    * @example
    * 3
@@ -65,7 +65,7 @@ export class GetUserResponseBodyUser extends $dara.Model {
   curExecuteCount?: number;
   /**
    * @remarks
-   * The number of rows that are queried on the current day.
+   * The number of queried rows on the current day.
    * 
    * @example
    * 28
@@ -73,13 +73,10 @@ export class GetUserResponseBodyUser extends $dara.Model {
   curResultCount?: number;
   /**
    * @remarks
-   * The DingTalk chatbot URL that is used to receive notifications.
+   * The DingTalk chatbot used to receive message notifications.
    * 
-   * > 
-   * 
-   * *   The system returns this parameter if the user has set a DingTalk chatbot URL in the console. To set a DingTalk chatbot URL in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to **Notice**.
-   * 
-   * *   The system does not return this parameter if the user has not set a DingTalk chatbot URL.
+   * > - If you have configured a DingTalk chatbot in the **Notification** settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.
+   * > - If you have not configured a DingTalk chatbot, this parameter is not returned.
    * 
    * @example
    * https://XXX.dingtalk.com/robot/send?access_token=***
@@ -87,13 +84,10 @@ export class GetUserResponseBodyUser extends $dara.Model {
   dingRobot?: string;
   /**
    * @remarks
-   * The email address that is used to receive notifications.
+   * The email address used to receive message notifications.
    * 
-   * > 
-   * 
-   * *   The system returns this parameter if the user has set an email address in the console. To set an email address in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to **Notice**.
-   * 
-   * *   The system does not return this parameter if the user has not set an email address.
+   * > - If you have configured an email address in the **Notification** settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.
+   * > - If you have not configured an email address, this parameter is not returned.
    * 
    * @example
    * Uesr_email
@@ -101,7 +95,7 @@ export class GetUserResponseBodyUser extends $dara.Model {
   email?: string;
   /**
    * @remarks
-   * The last point in time when the user logged on to the console.
+   * The time when the user last logged on to the console.
    * 
    * @example
    * 2021-11-08 11:26:21
@@ -109,7 +103,7 @@ export class GetUserResponseBodyUser extends $dara.Model {
   lastLoginTime?: string;
   /**
    * @remarks
-   * The maximum number of queries that can be performed on the current day.
+   * The maximum number of queries on the current day.
    * 
    * @example
    * 2000
@@ -117,7 +111,7 @@ export class GetUserResponseBodyUser extends $dara.Model {
   maxExecuteCount?: number;
   /**
    * @remarks
-   * The maximum number of rows that can be queried on the current day.
+   * The maximum number of queried rows on the current day.
    * 
    * @example
    * 10000
@@ -125,13 +119,10 @@ export class GetUserResponseBodyUser extends $dara.Model {
   maxResultCount?: number;
   /**
    * @remarks
-   * The mobile number of the user.
+   * The mobile phone number of the user.
    * 
-   * > 
-   * 
-   * *   The system returns this parameter if the user has set a mobile phone number in the console. To set a mobile phone number in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to **Notice**.
-   * 
-   * *   The system does not return this parameter if the user has not set a mobile phone number.
+   * > - If you have configured a mobile phone number in the **Notification** settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.
+   * > - If you have not configured a mobile phone number, this parameter is not returned.
    * 
    * @example
    * 1389223****
@@ -147,13 +138,13 @@ export class GetUserResponseBodyUser extends $dara.Model {
   nickName?: string;
   /**
    * @remarks
-   * The notification method. The system returns one or more values. Valid values:
+   * The notification methods. Multiple values may be returned. Valid values:
    * 
-   * *   **SMS**: text message
-   * *   **EMAIL**: email.
-   * *   **DINGDING**: DingTalk.
-   * *   **DINGROBOT**: DingTalk chatbot.
-   * *   **WEBHOOK**: webhook.
+   * - **SMS**: text message
+   * - **EMAIL**: email
+   * - **DINGDING**: DingTalk
+   * - **DINGROBOT**: DingTalk chatbot
+   * - **WEBHOOK**: webhook
    * 
    * @example
    * EMAIL
@@ -161,9 +152,8 @@ export class GetUserResponseBodyUser extends $dara.Model {
   notificationMode?: string;
   /**
    * @remarks
-   * The UID of the Alibaba Cloud account of the user.
-   * 
-   * > An Alibaba Cloud account can contain one or more RAM users.
+   * The UID of the Alibaba Cloud account.
+   * > A single Alibaba Cloud account UID can contain multiple RAM user UIDs.
    * 
    * @example
    * 140692647406****
@@ -173,10 +163,9 @@ export class GetUserResponseBodyUser extends $dara.Model {
   roleNameList?: GetUserResponseBodyUserRoleNameList;
   /**
    * @remarks
-   * The signature method that is used to secure connections when a webhook URL is used. Valid values:
-   * 
-   * *   **NONE**: no signature.
-   * *   **HMAC_SHA1**: HMAC_SHA1.
+   * The signature method for the webhook. Valid values:
+   * - **NONE**: no signature
+   * - **HMAC_SHA1**: HMAC_SHA1
    * 
    * @example
    * NONE
@@ -184,11 +173,10 @@ export class GetUserResponseBodyUser extends $dara.Model {
   signatureMethod?: string;
   /**
    * @remarks
-   * The status of the user. Valid values:
-   * 
-   * *   **NORMAL**: The user is normal.
-   * *   **DISABLE**: The user is disabled.
-   * *   **DELETE**: The user is deleted.
+   * The user state. Valid values:
+   * - **NORMAL**: normal
+   * - **DISABLE**: disabled
+   * - **DELETE**: deleted
    * 
    * @example
    * NORMAL
@@ -196,7 +184,7 @@ export class GetUserResponseBodyUser extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The UID of the user.
+   * The UID of the target user.
    * 
    * @example
    * 22275482072787****
@@ -204,7 +192,7 @@ export class GetUserResponseBodyUser extends $dara.Model {
   uid?: string;
   /**
    * @remarks
-   * The ID of the user.
+   * The user ID.
    * 
    * @example
    * 51****
@@ -212,13 +200,10 @@ export class GetUserResponseBodyUser extends $dara.Model {
   userId?: string;
   /**
    * @remarks
-   * The webhook URL that is used to receive notifications.
+   * The webhook used to receive message notifications.
    * 
-   * > 
-   * 
-   * *   If the user has set a webhook URL, DMS sends notifications to the specified URL.
-   * 
-   * *   The system does not return this parameter if the user has not set a webhook URL.
+   * > - If you have configured a webhook, the system sends message notifications to the specified URL when notifications are generated in DMS.
+   * > - If you have not configured a webhook, this parameter is not returned.
    * 
    * @example
    * http://dms-XXX.aliyun.com:8***
@@ -296,7 +281,7 @@ export class GetUserResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * Unknown server error
@@ -304,7 +289,7 @@ export class GetUserResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 804BB128-CAFA-5DD0-BA1E-43DDE488****
@@ -312,10 +297,9 @@ export class GetUserResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request fails.
+   * Specifies whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true
@@ -323,7 +307,7 @@ export class GetUserResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The information about the user.
+   * The user information.
    */
   user?: GetUserResponseBodyUser;
   static names(): { [key: string]: string } {

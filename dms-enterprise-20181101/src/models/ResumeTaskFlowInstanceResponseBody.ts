@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ResumeTaskFlowInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class ResumeTaskFlowInstanceResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 7FF2E325-763F-5E27-9157-C3CFA02F4CBF
@@ -31,8 +31,8 @@ export class ResumeTaskFlowInstanceResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request was successful. Valid values:
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

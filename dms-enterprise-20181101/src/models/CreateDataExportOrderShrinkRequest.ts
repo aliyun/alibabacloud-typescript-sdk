@@ -18,7 +18,7 @@ export class CreateDataExportOrderShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * business_test
+   * Business test.
    */
   comment?: string;
   /**

@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class CheckInventoryJobRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the inventory task.
+   * 
    * This parameter is required.
    * 
    * @example

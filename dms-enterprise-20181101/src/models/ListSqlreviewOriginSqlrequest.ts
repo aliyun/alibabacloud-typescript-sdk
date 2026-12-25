@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSQLReviewOriginSQLRequestOrderActionDetailPage extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The number of the page to return.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListSQLReviewOriginSQLRequestOrderActionDetailPage extends $dara.Mo
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries to return on each page.
    * 
    * @example
    * 20
@@ -45,14 +45,13 @@ export class ListSQLReviewOriginSQLRequestOrderActionDetailPage extends $dara.Mo
 export class ListSQLReviewOriginSQLRequestOrderActionDetail extends $dara.Model {
   /**
    * @remarks
-   * The review status of the SQL statement. Valid values:
-   * 
-   * *   **new**: The SQL statement was waiting to be reviewed.
-   * *   **unknown**: The SQL statement cannot be parsed.
-   * *   **check_not_pass**: The SQL statement failed to pass the review.
-   * *   **check_pass**: The SQL statement passed the review.
-   * *   **force_pass**: The SQL statement passed the manual review.
-   * *   **force_not_pass**: The SQL statement failed to pass the manual review.
+   * The check result. Valid values:
+   * - **new**: waiting for analysis
+   * - **unknown**: parsing exception
+   * - **check_not_pass**: check failed
+   * - **check_pass**: check passed
+   * - **force_pass**: manually approved
+   * - **force_not_pass**: manually rejected
    * 
    * @example
    * check_not_pass
@@ -60,27 +59,26 @@ export class ListSQLReviewOriginSQLRequestOrderActionDetail extends $dara.Model 
   checkStatusResult?: string;
   /**
    * @remarks
-   * The ID of the file that contains the SQL statements to be reviewed.
+   * The ID of the reviewed file.
    * 
    * @example
-   * 123345
+   * 85****
    */
   fileId?: number;
   /**
    * @remarks
-   * The pagination information.
+   * The pagination parameters.
    */
   page?: ListSQLReviewOriginSQLRequestOrderActionDetailPage;
   /**
    * @remarks
-   * The optimization suggestion for the SQL statement. Valid values:
-   * 
-   * *   **MUST_IMPROVE**: The SQL statement must be optimized.
-   * *   **POTENTIAL_ISSUE**: The SQL statement contains potential issues.
-   * *   **SUGGEST_IMPROVE**: We recommend that you optimize the SQL statement.
-   * *   **USE_DMS_TOOLKIT**: We recommend that you change schemas without locking tables.
-   * *   **USE_DMS_DML_UNLOCK**: We recommend that you change data without locking tables.
-   * *   **TABLE_INDEX_SUGGEST**: We recommend that you optimize indexes for the SQL statement.
+   * The SQL review optimization suggestions. Valid values:
+   * - **MUST_IMPROVE**: must be improved
+   * - **POTENTIAL_ISSUE**: potential issue
+   * - **SUGGEST_IMPROVE**: suggested improvement
+   * - **USE_DMS_TOOLKIT**: use lock-free structure change
+   * - **USE_DMS_DML_UNLOCK**: use lock-free data change
+   * - **TABLE_INDEX_SUGGEST**: index recommendation
    * 
    * @example
    * MUST_IMPROVE
@@ -119,25 +117,25 @@ export class ListSQLReviewOriginSQLRequestOrderActionDetail extends $dara.Model 
 export class ListSQLReviewOriginSQLRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameters that are used to filter SQL statements involved in the ticket.
+   * The ticket parameters (filter conditions).
    */
   orderActionDetail?: ListSQLReviewOriginSQLRequestOrderActionDetail;
   /**
    * @remarks
-   * The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to query the ticket ID.
+   * The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
    * @example
-   * 123321
+   * 903****
    */
   orderId?: number;
   /**
    * @remarks
-   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
    * 
    * @example
-   * 1
+   * 233***
    */
   tid?: number;
   static names(): { [key: string]: string } {

@@ -10,15 +10,15 @@ export class DLSkewedInfo extends $dara.Model {
   skewedColNames?: string[];
   /**
    * @remarks
-   * The mappings between skewed values and columns.
+   * The mapping between skewed column values and their locations.
    * 
    * @example
-   * {“col1”:"val1"}
+   * {"col1":"val1"}
    */
   skewedColValueLocationMaps?: { [key: string]: any };
   /**
    * @remarks
-   * The lists of skewed column values. Each list provides a set of associated values.
+   * The list of skewed column values, where each list provides a set of associated values.
    */
   skewedColValues?: string[][];
   static names(): { [key: string]: string } {

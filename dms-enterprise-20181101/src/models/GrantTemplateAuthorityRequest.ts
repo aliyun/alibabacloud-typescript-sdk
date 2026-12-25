@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GrantTemplateAuthorityRequest extends $dara.Model {
   /**
    * @remarks
-   * The reason why you want to grant permissions on resources to the users by using the permission template.
+   * The reason for granting the permission template to the users.
    * 
    * @example
    * Business test.
@@ -13,7 +13,7 @@ export class GrantTemplateAuthorityRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The time when the permission expires. Specify the time in the yyyy-MM-DD HH:mm:ss format.
+   * The expiration time of the permissions. Specify the time in the yyyy-MM-DD HH:mm:ss format.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class GrantTemplateAuthorityRequest extends $dara.Model {
   templateId?: number;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 3***
@@ -41,7 +41,7 @@ export class GrantTemplateAuthorityRequest extends $dara.Model {
   tid?: number;
   /**
    * @remarks
-   * The IDs of users to which you want to grant permissions on resources by using the permission template.
+   * The IDs of the users to whom you want to grant the template permissions.
    * 
    * This parameter is required.
    * 

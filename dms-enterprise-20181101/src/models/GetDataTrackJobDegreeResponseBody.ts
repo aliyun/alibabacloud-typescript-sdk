@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDataTrackJobDegreeResponseBodyJobDegree extends $dara.Model {
   /**
    * @remarks
-   * The progress of binary log download. Valid values: 0 to 1. A value of 1 indicates that binary log download is complete.
+   * The progress of downloading log files. The progress value ranges from 0 to 1. A value of 1 indicates that the log files have been downloaded.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class GetDataTrackJobDegreeResponseBodyJobDegree extends $dara.Model {
   downloadCompletionDegree?: number;
   /**
    * @remarks
-   * The progress of binary log parsing. Valid values: 0 to 1. A value of 1 indicates that binary log parsing is complete.
+   * The progress of parsing log files. The progress value ranges from 0 to 1. A value of 1 indicates that the log files have been parsed.
    * 
    * @example
    * 1
@@ -22,16 +22,15 @@ export class GetDataTrackJobDegreeResponseBodyJobDegree extends $dara.Model {
   /**
    * @remarks
    * The status of the data tracking task. Valid values:
-   * 
-   * *   **INIT**: The task is being initialized.
-   * *   **LISTING**: The binary logs are being obtained.
-   * *   **LIST_SUCCESS**: The binary logs are successfully obtained.
-   * *   **DOWNLOADING**: The binary logs are being downloaded.
-   * *   **DOWNLOAD_FAIL**: The binary logs failed to be downloaded.
-   * *   **DOWNLOAD_SUCCESS**: The binary logs are successfully downloaded.
-   * *   **FILTERING**: The binary logs are being parsed.
-   * *   **FILTER_FAIL**: The binary logs failed to be parsed.
-   * *   **FILTER_SUCCESS**: The binary logs are successfully parsed.
+   * - **INIT**: The task is being initialized.
+   * - **LISTING**: The task is retrieving the binary log list.
+   * - **LIST_SUCCESS**: The binary log list has been retrieved.
+   * - **DOWNLOADING**: The task is downloading binary logs.
+   * - **DOWNLOAD_FAIL**: The binary log download failed.
+   * - **DOWNLOAD_SUCCESS**: The binary log download is complete.
+   * - **FILTERING**: The task is parsing binary logs.
+   * - **FILTER_FAIL**: The binary log parsing failed.
+   * - **FILTER_SUCCESS**: The binary log parsing is complete.
    * 
    * @example
    * FILTER_SUCCESS
@@ -39,7 +38,7 @@ export class GetDataTrackJobDegreeResponseBodyJobDegree extends $dara.Model {
   jobStatus?: string;
   /**
    * @remarks
-   * The progress of binary log obtaining. Valid values: 0 to 1. A value of 1 indicates that binary log obtaining is complete.
+   * The progress of log retrieval. The progress value ranges from 0 to 1. A value of 1 indicates that log processing is complete.
    * 
    * @example
    * 1
@@ -47,7 +46,7 @@ export class GetDataTrackJobDegreeResponseBodyJobDegree extends $dara.Model {
   listCompletionDegree?: number;
   /**
    * @remarks
-   * The description of the task status.
+   * The status description.
    * 
    * @example
    * searching success
@@ -85,7 +84,7 @@ export class GetDataTrackJobDegreeResponseBodyJobDegree extends $dara.Model {
 export class GetDataTrackJobDegreeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -93,7 +92,7 @@ export class GetDataTrackJobDegreeResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -101,7 +100,7 @@ export class GetDataTrackJobDegreeResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The progress details of the data tracking task.
+   * The task progress details.
    */
   jobDegree?: GetDataTrackJobDegreeResponseBodyJobDegree;
   /**
@@ -114,10 +113,9 @@ export class GetDataTrackJobDegreeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * Indicates whether the request succeeded. Valid values:
+   * - **true**: The request succeeded.
+   * - **false**: The request failed.
    * 
    * @example
    * true

@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDataImportOrderResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ticket.
+   * The ticket creation result.
    */
   createOrderResult?: number[];
   /**
    * @remarks
-   * The error code returned if the request fails.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -18,7 +18,7 @@ export class CreateDataImportOrderResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request fails.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -26,7 +26,7 @@ export class CreateDataImportOrderResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
@@ -35,9 +35,8 @@ export class CreateDataImportOrderResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * 
-   * *   **true**: The request is successful.
-   * *   **false**: The request fails.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

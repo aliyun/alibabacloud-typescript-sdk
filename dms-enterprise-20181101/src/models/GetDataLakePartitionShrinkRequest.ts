@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDataLakePartitionShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the data catalog.
+   * Data catalog name.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetDataLakePartitionShrinkRequest extends $dara.Model {
   catalogName?: string;
   /**
    * @remarks
-   * The region where the data lake resides.
+   * Region where the data lake resides.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class GetDataLakePartitionShrinkRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The database name.
+   * Database name.
    * 
    * This parameter is required.
    * 
@@ -35,14 +35,14 @@ export class GetDataLakePartitionShrinkRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The values in a partition key column.
+   * List of partition values.
    * 
    * This parameter is required.
    */
   partitionValuesShrink?: string;
   /**
    * @remarks
-   * The table name.
+   * Table name.
    * 
    * This parameter is required.
    * 
@@ -52,9 +52,9 @@ export class GetDataLakePartitionShrinkRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * Tenant ID.
    * 
-   * > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * > Get the tenant ID from your profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***
@@ -62,7 +62,7 @@ export class GetDataLakePartitionShrinkRequest extends $dara.Model {
   tid?: number;
   /**
    * @remarks
-   * The workspace ID.
+   * Workspace ID.
    * 
    * @example
    * 12****

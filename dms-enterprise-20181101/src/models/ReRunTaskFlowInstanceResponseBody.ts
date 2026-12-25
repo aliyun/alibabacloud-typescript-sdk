@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReRunTaskFlowInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class ReRunTaskFlowInstanceResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request. You can use the ID to query logs and troubleshoot issues.
+   * The request ID. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 8CFF2295-8249-5287-B888-DBD4F0D76CB0
@@ -30,9 +30,8 @@ export class ReRunTaskFlowInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   true: The request was successful.
-   * *   false: The request failed.
+   * - true: The request was successful.
+   * - false: The request failed.
    * 
    * @example
    * true

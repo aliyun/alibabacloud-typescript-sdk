@@ -18,7 +18,7 @@ export class CreateScenarioRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Business scenario - test
+   * Business scenario-test
    */
   scenarioName?: string;
   /**

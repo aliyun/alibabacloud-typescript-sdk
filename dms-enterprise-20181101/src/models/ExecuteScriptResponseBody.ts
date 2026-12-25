@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ExecuteScriptResponseBodyResults extends $dara.Model {
   /**
    * @remarks
-   * The fields that are queried after the SQL statement is executed.
+   * The list of fields in the result set returned when a query script is executed.
    */
   columnNames?: string[];
   /**
    * @remarks
-   * The error message that is returned if the SQL statement fails to be executed. For example, an error message is returned because the SQL statement is invalid.
+   * The error message returned when the execution fails.
    * 
    * @example
    * UnknownError
@@ -18,7 +18,7 @@ export class ExecuteScriptResponseBodyResults extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The total number of entries that are returned.
+   * The number of records returned in the result.
    * 
    * @example
    * 1
@@ -26,12 +26,12 @@ export class ExecuteScriptResponseBodyResults extends $dara.Model {
   rowCount?: number;
   /**
    * @remarks
-   * The rows that are queried after the SQL statement is executed.
+   * The data rows in the result returned when a query script is executed.
    */
   rows?: { [key: string]: any }[];
   /**
    * @remarks
-   * Indicates whether the SQL statement is executed.
+   * Indicates whether the individual script execution was successful.
    * 
    * @example
    * true
@@ -83,7 +83,7 @@ export class ExecuteScriptResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message about the gateway.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -91,7 +91,7 @@ export class ExecuteScriptResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * FE8EE2F1-4880-46BC-A704-5CF63EAF9A04
@@ -99,12 +99,12 @@ export class ExecuteScriptResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The results of the SQL statements that are executed, in the format of an array. Each entry in the array indicates the result of an SQL statement.
+   * The list of script execution results. Each item in the list corresponds to a script execution result.
    */
   results?: ExecuteScriptResponseBodyResults[];
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

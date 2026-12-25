@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteLhMembersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request fails.
+   * The error code.
    * 
    * @example
    * 403
@@ -13,7 +13,7 @@ export class DeleteLhMembersResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request fails.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class DeleteLhMembersResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * F1C78D32-1AFD-58AD-9DD2-C8A0896969DD
@@ -29,10 +29,9 @@ export class DeleteLhMembersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * 
-   * *   **true**: The request is successful.
-   * *   **false**: The request fails.
+   * Indicates whether the request was successful. Valid values:
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

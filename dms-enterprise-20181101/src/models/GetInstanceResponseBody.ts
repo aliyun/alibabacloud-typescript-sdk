@@ -59,9 +59,9 @@ export class GetInstanceResponseBodyInstanceStandardGroup extends $dara.Model {
    * @remarks
    * The type of the control mode. Valid values:
    * 
-   * *   **COMMON**: Security Collaboration
-   * *   **NONE_CONTROL**: Flexible Management
-   * *   **STABLE**: Stable Change
+   * - **COMMON**: Security collaboration mode.
+   * - **NONE_CONTROL**: Free operation mode.
+   * - **STABLE**: Stable change mode.
    * 
    * @example
    * NONE_CONTROL
@@ -69,10 +69,10 @@ export class GetInstanceResponseBodyInstanceStandardGroup extends $dara.Model {
   groupMode?: string;
   /**
    * @remarks
-   * The name of the security rule set corresponding to the control mode.
+   * The name of the security rule corresponding to the control mode.
    * 
    * @example
-   * test group name
+   * Free operation
    */
   groupName?: string;
   static names(): { [key: string]: string } {
@@ -101,7 +101,7 @@ export class GetInstanceResponseBodyInstanceStandardGroup extends $dara.Model {
 export class GetInstanceResponseBodyInstance extends $dara.Model {
   /**
    * @remarks
-   * The name of the database link for the database instance.
+   * The data link name of the instance.
    * 
    * @example
    * test
@@ -109,7 +109,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   dataLinkName?: string;
   /**
    * @remarks
-   * The password that is used to log on to the database.
+   * The password of the database user.
    * 
    * @example
    * ******
@@ -117,7 +117,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   databasePassword?: string;
   /**
    * @remarks
-   * The account that is used to log on to the database instance.
+   * The username used to log on to the instance.
    * 
    * @example
    * dbuser
@@ -125,7 +125,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   databaseUser?: string;
   /**
    * @remarks
-   * The ID of the database administrator (DBA) for the database instance.
+   * The ID of the DBA for the instance.
    * 
    * @example
    * 29****
@@ -133,7 +133,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   dbaId?: string;
   /**
    * @remarks
-   * The nickname of the DBA for the database instance.
+   * The nickname of the DBA for the instance.
    * 
    * @example
    * dbaname
@@ -141,7 +141,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   dbaNickName?: string;
   /**
    * @remarks
-   * Indicates whether the lock-free schema change feature is enabled for the database instance.
+   * The online DDL configuration of the instance.
    * 
    * @example
    * 0
@@ -149,7 +149,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   ddlOnline?: number;
   /**
    * @remarks
-   * The ID of the Elastic Compute Service (ECS) instance on which the database instance is deployed.
+   * The ECS instance ID.
    * 
    * @example
    * i-bp124ldpklqz59y3****
@@ -157,7 +157,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   ecsInstanceId?: string;
   /**
    * @remarks
-   * The ID of the region in which the database instance resides.
+   * The region to which the instance belongs.
    * 
    * @example
    * cn-beijing
@@ -165,16 +165,16 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   ecsRegion?: string;
   /**
    * @remarks
-   * The type of the environment to which the database instance belongs. Valid values:
+   * The environment type of the instance. Valid values:
    * 
-   * *   **product**: production environment
-   * *   **dev**: development environment
-   * *   **pre**: staging environment
-   * *   **test**: test environment
-   * *   **sit**: system integration testing (SIT) environment
-   * *   **uat**: user acceptance testing (UAT) environment
-   * *   **pet**: stress testing environment
-   * *   **stag**: STAG environment
+   * - **product**: Production environment.
+   * - **dev**: Development environment.
+   * - **pre**: Staging environment.
+   * - **test**: Testing environment.
+   * - **sit**: SIT environment.
+   * - **uat**: UAT environment.
+   * - **pet**: Stress testing environment.
+   * - **stag**: STAG environment.
    * 
    * @example
    * test
@@ -182,7 +182,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The timeout period for exporting data from the database instance.
+   * The export timeout period of the instance.
    * 
    * @example
    * 86400
@@ -190,7 +190,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   exportTimeout?: number;
   /**
    * @remarks
-   * The host address that is used to connect to the database instance.
+   * The endpoint of the instance.
    * 
    * @example
    * 192.168.XXX.XXX
@@ -198,15 +198,15 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   host?: string;
   /**
    * @remarks
-   * The alias of the database instance.
+   * The alias of the instance.
    * 
    * @example
-   * test
+   * Test
    */
   instanceAlias?: string;
   /**
    * @remarks
-   * The ID of the database instance.
+   * The instance ID.
    * 
    * @example
    * 188****
@@ -214,7 +214,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The source of the database instance.
+   * The source of the instance.
    * 
    * @example
    * ECS_OWN
@@ -222,7 +222,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   instanceSource?: string;
   /**
    * @remarks
-   * The type of the database instance.
+   * The database type of the instance.
    * 
    * @example
    * postgresql
@@ -232,7 +232,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   ownerNameList?: GetInstanceResponseBodyInstanceOwnerNameList;
   /**
    * @remarks
-   * The port number that is used to connect to the database instance.
+   * The connection port of the instance.
    * 
    * @example
    * 5432
@@ -240,7 +240,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   port?: number;
   /**
    * @remarks
-   * The timeout period for querying data in the database instance.
+   * The query timeout period of the instance.
    * 
    * @example
    * 7200
@@ -248,7 +248,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   queryTimeout?: number;
   /**
    * @remarks
-   * The ID of the security rule set for the database instance.
+   * The ID of the security rule for the instance.
    * 
    * @example
    * 3****
@@ -256,20 +256,31 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   safeRuleId?: string;
   /**
    * @remarks
-   * Whether sensitive data protection is enabled.  Valid values:
+   * Specifies whether sensitive data protection is enabled. Valid values:
    * 
-   * - **true**: Enable.
+   * - **true**: Enabled.
    * 
-   * - **false**: Close.
+   * - **false**: Disabled.
    * 
    * @example
    * false
    */
   sellSitd?: string;
+  /**
+   * @remarks
+   * Specifies whether security hosting is enabled. Valid values:
+   * 
+   * - **true**: Enabled.
+   * 
+   * - **false**: Disabled.
+   * 
+   * @example
+   * true
+   */
   sellTrust?: string;
   /**
    * @remarks
-   * The SID of the database instance.
+   * The SID of the instance.
    * 
    * @example
    * test
@@ -277,15 +288,15 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   sid?: string;
   /**
    * @remarks
-   * The control mode of the database instance.
+   * The control mode information for the instance.
    */
   standardGroup?: GetInstanceResponseBodyInstanceStandardGroup;
   /**
    * @remarks
-   * The status of the database instance. Valid values:
+   * The instance status. Valid values:
    * 
-   * *   **NORMAL**: normal
-   * *   **DISABLE**: disabled
+   * - **NORMAL**: Normal.
+   * - **DISABLE**: Disabled.
    * 
    * @example
    * NORMAL
@@ -293,10 +304,10 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * Indicates whether the cross-database query feature is enabled for the database instance. Valid values:
+   * Specifies whether cross-database query is enabled for the instance. Valid values:
    * 
-   * *   **0**: disabled
-   * *   **1**: enabled
+   * - **0**: Disabled.
+   * - **1**: Enabled.
    * 
    * @example
    * 0
@@ -304,7 +315,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
   useDsql?: number;
   /**
    * @remarks
-   * The ID of the virtual private cloud (VPC) to which the database instance belongs.
+   * The ID of the VPC to which the instance belongs.
    * 
    * @example
    * vpc-o6wrloqsdqc9io3mg****
@@ -395,7 +406,7 @@ export class GetInstanceResponseBodyInstance extends $dara.Model {
 export class GetInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -403,7 +414,7 @@ export class GetInstanceResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -411,12 +422,12 @@ export class GetInstanceResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The details of the database instance.
+   * The instance details.
    */
   instance?: GetInstanceResponseBodyInstance;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * F6C80B69-3203-56AC-8021-18BA72A6F4E1
@@ -424,9 +435,9 @@ export class GetInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: The request was successful.
+   * - **true**: The request is successful.
    * - **false**: The request failed.
    * 
    * @example

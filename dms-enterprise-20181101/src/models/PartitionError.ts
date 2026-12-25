@@ -4,10 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class PartitionError extends $dara.Model {
   /**
+   * @remarks
+   * Error Details.
+   * 
    * @example
    * auth failed
    */
   errorDetail?: string;
+  /**
+   * @remarks
+   * Partition values.
+   */
   values?: string[];
   static names(): { [key: string]: string } {
     return {

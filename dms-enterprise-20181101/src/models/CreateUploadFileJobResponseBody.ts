@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateUploadFileJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned.
+   * The error code.
    * 
    * @example
    * InvalidParameterValid
@@ -13,7 +13,7 @@ export class CreateUploadFileJobResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned.
+   * The error message.
    * 
    * @example
    * Unsupported url scheme : null, scheme must be https or http
@@ -21,9 +21,8 @@ export class CreateUploadFileJobResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The key of the task.
-   * 
-   * >  You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to query the progress and details of the task.
+   * The key of the file upload task.
+   * > You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to query the progress and details of the file upload task.
    * 
    * @example
    * 761f18031635736380812****
@@ -31,7 +30,7 @@ export class CreateUploadFileJobResponseBody extends $dara.Model {
   jobKey?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * E103C5F9-DE47-53F2-BF34-D71DF38F****
@@ -39,10 +38,9 @@ export class CreateUploadFileJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

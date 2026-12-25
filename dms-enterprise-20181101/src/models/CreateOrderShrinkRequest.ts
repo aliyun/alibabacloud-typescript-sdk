@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOrderShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The key of an attachment that is returned after the attachment is uploaded. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to query the key of the attachment.
+   * The key of the attachment returned after the attachment is uploaded. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
    * 
    * @example
    * test_AttachmentKey
@@ -13,7 +13,7 @@ export class CreateOrderShrinkRequest extends $dara.Model {
   attachmentKey?: string;
   /**
    * @remarks
-   * The description of the ticket to be created.
+   * The description of the ticket.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,15 @@ export class CreateOrderShrinkRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The ticket creation parameter. The value is a JSON string. The value of this parameter differs based on the type of the ticket. For more information, see the **PluginParam parameter** section in this topic.
+   * The ID of the associated parent ticket.
+   * 
+   * @example
+   * 12***
+   */
+  parentId?: number;
+  /**
+   * @remarks
+   * The parameters for creating the ticket, in JSON format. The parameter settings vary by ticket type. For more information, see **Supplementary description of PluginParam** below the table.
    * 
    * This parameter is required.
    * 
@@ -33,7 +41,7 @@ export class CreateOrderShrinkRequest extends $dara.Model {
   pluginParamShrink?: string;
   /**
    * @remarks
-   * The type of the ticket. For more information, see [PluginType parameter](https://help.aliyun.com/document_detail/429109.html).
+   * The ticket type. For valid values, see [PluginType parameter description](https://help.aliyun.com/document_detail/429109.html).
    * 
    * This parameter is required.
    * 
@@ -41,10 +49,17 @@ export class CreateOrderShrinkRequest extends $dara.Model {
    * DATA_EXPORT
    */
   pluginType?: string;
+  /**
+   * @remarks
+   * The UID of the Alibaba Cloud account of the user who actually calls the API operation.
+   * 
+   * @example
+   * 21400447956867****
+   */
   realLoginUserUid?: string;
   /**
    * @remarks
-   * The IDs of the stakeholders that are involved in the ticket. Separate multiple IDs with commas (,).
+   * The list of user IDs of the stakeholders for the ticket. Separate multiple user IDs with commas (,).
    * 
    * @example
    * user1,user2
@@ -52,7 +67,7 @@ export class CreateOrderShrinkRequest extends $dara.Model {
   relatedUserList?: string;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 3***
@@ -62,6 +77,7 @@ export class CreateOrderShrinkRequest extends $dara.Model {
     return {
       attachmentKey: 'AttachmentKey',
       comment: 'Comment',
+      parentId: 'ParentId',
       pluginParamShrink: 'PluginParam',
       pluginType: 'PluginType',
       realLoginUserUid: 'RealLoginUserUid',
@@ -74,6 +90,7 @@ export class CreateOrderShrinkRequest extends $dara.Model {
     return {
       attachmentKey: 'string',
       comment: 'string',
+      parentId: 'number',
       pluginParamShrink: 'string',
       pluginType: 'string',
       realLoginUserUid: 'string',

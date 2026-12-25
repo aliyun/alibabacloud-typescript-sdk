@@ -25,7 +25,7 @@ export class GetDataLakeFunctionRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class GetDataLakeFunctionRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The function name.
+   * The name of the function.
    * 
    * This parameter is required.
    * 
@@ -45,9 +45,9 @@ export class GetDataLakeFunctionRequest extends $dara.Model {
   functionName?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
-   * > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * > You can find the tenant ID by hovering over your profile picture in the upper-right corner. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

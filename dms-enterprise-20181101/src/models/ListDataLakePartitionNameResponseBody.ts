@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataLakePartitionNameResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned if the request failed.
+   * The error code returned when an exception occurs.
    * 
    * @example
    * UnknownError
@@ -13,7 +13,7 @@ export class ListDataLakePartitionNameResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class ListDataLakePartitionNameResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 20
@@ -29,7 +29,7 @@ export class ListDataLakePartitionNameResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The information about the token.
+   * The token information.
    * 
    * @example
    * NesLoKLEdIZrKhDT7I2gS****
@@ -37,12 +37,12 @@ export class ListDataLakePartitionNameResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The partition names.
+   * The list of partition names.
    */
   partitionNameList?: string[];
   /**
    * @remarks
-   * The request ID. You can use the request ID to locate logs and troubleshoot issues.
+   * The request ID, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
@@ -50,10 +50,9 @@ export class ListDataLakePartitionNameResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

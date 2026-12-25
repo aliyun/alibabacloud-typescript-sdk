@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataImportSQLTypeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -13,7 +13,7 @@ export class ListDataImportSQLTypeResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class ListDataImportSQLTypeResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The request ID. You can use the ID to locate logs and troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * E5EE2B9E-2F95-57FA-B284-CB441CEE49D6
@@ -29,15 +29,14 @@ export class ListDataImportSQLTypeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The types of SQL statements.
+   * The list of SQL types.
    */
   sqlTypeResult?: string[];
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

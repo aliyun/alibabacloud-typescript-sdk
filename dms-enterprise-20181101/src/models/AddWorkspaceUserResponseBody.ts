@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class AddWorkspaceUserResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The returned data.
+   * 
    * @example
    * true
    */
@@ -17,6 +20,11 @@ export class AddWorkspaceUserResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request failed.
+   * 
    * @example
    * true
    */

@@ -129,7 +129,7 @@ export class ListSensitiveDataAuditLogResponseBodySensitiveDataAuditLogList exte
    * *   Object name (object ID)
    * 
    * @example
-   * Ticket - 1\\*\\*\\*\\*
+   * Ticket-1****
    */
   targetName?: string;
   /**

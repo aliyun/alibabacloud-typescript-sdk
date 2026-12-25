@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTableKnowledgeInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the physical database. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID.
+   * The physical database ID. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain this value.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetTableKnowledgeInfoRequest extends $dara.Model {
   dbId?: number;
   /**
    * @remarks
-   * The name of the table.
+   * The table name.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class GetTableKnowledgeInfoRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The schema name of the table, which is required only for SQL Server instances.
+   * The table schema name. For SQL Server, this parameter specifies the schema name.
    * 
    * @example
    * dbo

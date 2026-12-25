@@ -83,7 +83,7 @@ export class ListIndexesResponseBody extends $dara.Model {
   indexList?: ListIndexesResponseBodyIndexList;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1F4DE2F1-5B47-462A-A973-E02EB7AF386B

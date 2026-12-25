@@ -6,7 +6,7 @@ import { DLPartition } from "./Dlpartition";
 export class GetDataLakePartitionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned if the request failed.
+   * The error code, returned when the request fails.
    * 
    * @example
    * UnknownError
@@ -14,7 +14,7 @@ export class GetDataLakePartitionResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -22,12 +22,12 @@ export class GetDataLakePartitionResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The queried partition.
+   * Lakehouse table partition information.
    */
   partition?: DLPartition;
   /**
    * @remarks
-   * The request ID. You can use the request ID to locate logs and troubleshoot issues.
+   * The request ID, used to locate logs and troubleshoot issues.
    * 
    * @example
    * FE8EE2F1-4880-46BC-A704-5CF63EAF9A04
@@ -35,10 +35,11 @@ export class GetDataLakePartitionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the call succeeded:
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The call succeeded.
+   * 
+   * - **false**: The call failed.
    * 
    * @example
    * true

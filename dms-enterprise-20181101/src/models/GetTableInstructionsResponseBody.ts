@@ -6,6 +6,8 @@ import { TableInstructionsVO } from "./TableInstructionsVo";
 export class GetTableInstructionsResponseBody extends $dara.Model {
   /**
    * @remarks
+   * The returned data.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,11 +15,17 @@ export class GetTableInstructionsResponseBody extends $dara.Model {
    */
   data?: TableInstructionsVO;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * UnknownError
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
    * UnknownError
    */
@@ -31,6 +39,11 @@ export class GetTableInstructionsResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * Specifies whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request failed.
+   * 
    * @example
    * true
    */

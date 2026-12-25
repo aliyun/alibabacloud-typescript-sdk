@@ -32,7 +32,7 @@ export class AddTaskFlowEdgesResponseBody extends $dara.Model {
   edgeIds?: AddTaskFlowEdgesResponseBodyEdgeIds;
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -40,7 +40,7 @@ export class AddTaskFlowEdgesResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned if the call failed.
    * 
    * @example
    * UnknownError
@@ -48,7 +48,7 @@ export class AddTaskFlowEdgesResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request. You can use the ID to query logs and troubleshoot issues.
+   * The request ID. The unique identifier of the request, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * E5EE2B9E-2F95-57FA-B284-CB441CEE49D6
@@ -57,9 +57,8 @@ export class AddTaskFlowEdgesResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

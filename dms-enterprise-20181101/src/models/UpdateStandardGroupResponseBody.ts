@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateStandardGroupResponseBodyStandardGroup extends $dara.Model {
   /**
    * @remarks
-   * The type of the database for which the security rules are used.
+   * The database type of the security rule service.
    * 
    * @example
    * mysql
@@ -16,12 +16,12 @@ export class UpdateStandardGroupResponseBodyStandardGroup extends $dara.Model {
    * The description of the security rule set.
    * 
    * @example
-   * Production Environment test rules
+   * Production environment test rule
    */
   description?: string;
   /**
    * @remarks
-   * The security rule set ID.
+   * The ID of the security rule set.
    * 
    * @example
    * 41****
@@ -30,10 +30,9 @@ export class UpdateStandardGroupResponseBodyStandardGroup extends $dara.Model {
   /**
    * @remarks
    * The control mode. Valid values:
-   * 
-   * *   **NONE_CONTROL**: Flexible Management
-   * *   **STABLE**: Stable Change
-   * *   **COMMON**: Security Collaboration
+   * - **NONE_CONTROL**: flexible management.
+   * - **STABLE**: stable change.
+   * - **COMMON**: security collaboration.
    * 
    * @example
    * COMMON
@@ -89,7 +88,7 @@ export class UpdateStandardGroupResponseBodyStandardGroup extends $dara.Model {
 export class UpdateStandardGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code returned if an exception occurred during the request.
    * 
    * @example
    * UnknownError
@@ -97,7 +96,7 @@ export class UpdateStandardGroupResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned if the call failed.
    * 
    * @example
    * UnknownError
@@ -105,7 +104,7 @@ export class UpdateStandardGroupResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The request ID. You can use the request ID to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 4E1D2B4D-3E53-4ABC-999D-1D2520B3471A
@@ -113,15 +112,14 @@ export class UpdateStandardGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information about the security rule set.
+   * The security rule set.
    */
   standardGroup?: UpdateStandardGroupResponseBodyStandardGroup;
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

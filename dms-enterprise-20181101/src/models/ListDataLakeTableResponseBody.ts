@@ -6,7 +6,7 @@ import { DLTable } from "./Dltable";
 export class ListDataLakeTableResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned if the request failed.
+   * The error code returned when a request exception occurs.
    * 
    * @example
    * UnknownError
@@ -14,7 +14,7 @@ export class ListDataLakeTableResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -22,7 +22,7 @@ export class ListDataLakeTableResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 20
@@ -30,7 +30,7 @@ export class ListDataLakeTableResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The information about the token.
+   * The token information.
    * 
    * @example
    * NesLoKLEdIZrKhDT7I2gS****
@@ -38,7 +38,7 @@ export class ListDataLakeTableResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID. You can use the request ID to locate logs and troubleshoot issues.
+   * The request ID, which is used to locate logs and troubleshoot issues.
    * 
    * @example
    * 3D3FB827-E667-50DB-AD59-C83F8237FECB
@@ -46,10 +46,9 @@ export class ListDataLakeTableResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Indicates whether the call was successful. Valid values:
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true
@@ -57,7 +56,7 @@ export class ListDataLakeTableResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The details of the tables.
+   * The list of table details.
    */
   tableList?: DLTable[];
   static names(): { [key: string]: string } {

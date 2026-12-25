@@ -95,7 +95,7 @@ export class ListOrdersResponseBody extends $dara.Model {
   orders?: ListOrdersResponseBodyOrders;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 427688B8-ADFB-4C4E-9D45-EF5C1FD6E23D
@@ -103,9 +103,8 @@ export class ListOrdersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - **true**: The request was successful.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
    * - **false**: The request failed.
    * 
    * @example
@@ -114,7 +113,7 @@ export class ListOrdersResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries that are returned.
+   * The total number of entries.
    * 
    * @example
    * 1

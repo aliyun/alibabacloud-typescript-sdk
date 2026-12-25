@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SetWorkflowExtraInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the call was successful.
+   * Indicates whether the call is successful.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class SetWorkflowExtraInfoResponseBody extends $dara.Model {
   data?: boolean;
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class SetWorkflowExtraInfoResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * UnknownError
@@ -29,7 +29,7 @@ export class SetWorkflowExtraInfoResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The request ID. You can use the ID to query logs and troubleshoot issues.
+   * The request ID. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 8401893F-4235-55D5-B563-7CF7A7D037DE
@@ -37,10 +37,10 @@ export class SetWorkflowExtraInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

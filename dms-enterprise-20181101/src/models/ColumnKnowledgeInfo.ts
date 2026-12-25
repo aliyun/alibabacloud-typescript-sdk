@@ -5,33 +5,58 @@ import * as $dara from '@darabonba/typescript';
 export class ColumnKnowledgeInfo extends $dara.Model {
   /**
    * @remarks
-   * User-edited business knowledge content, which can be modified via the EditMetaKnowledgeAsset API.
+   * The business knowledge content of the field, which can be edited by calling EditMetaKnowledgeAsset.
+   * 
+   * @example
+   * Uniquely identifies an order
    */
   assetDescription?: string;
   /**
    * @remarks
-   * The last modified time of the field.
+   * The time when the business knowledge was last modified, in the yyyy-MM-dd HH:mm:ss format.
+   * 
+   * @example
+   * 2026-10-22 10:30:00
    */
   assetModifiedGmt?: string;
   /**
    * @remarks
    * The name of the field.
+   * 
+   * @example
+   * order_id
    */
   columnName?: string;
   /**
    * @remarks
-   * The data type of the field.
+   * The data type of the field, including its length or precision.
+   * 
+   * @example
+   * bigint
    */
   columnType?: string;
   /**
    * @remarks
-   * Field description in the CREATE TABLE statement.
+   * The field description in the table creation statement.
+   * 
+   * @example
+   * Order ID
    */
   description?: string;
+  /**
+   * @remarks
+   * The knowledge level, which is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
+   * 
+   * @example
+   * 5
+   */
   level?: number;
   /**
    * @remarks
-   * The field order in the CREATE TABLE statement.
+   * The ordinal position of the field in the table definition.
+   * 
+   * @example
+   * 1
    */
   position?: number;
   static names(): { [key: string]: string } {

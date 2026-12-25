@@ -173,7 +173,7 @@ export class SearchDatabaseResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * E0D21075-CD3E-4D98-8264-FD8AD04A63B6
@@ -183,9 +183,8 @@ export class SearchDatabaseResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * 
-   * *   **true**: The request is successful.
-   * *   **false**: The request fails.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true
@@ -193,7 +192,7 @@ export class SearchDatabaseResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries that meet the specified conditions.
    * 
    * @example
    * 1

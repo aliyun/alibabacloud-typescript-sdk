@@ -6,7 +6,7 @@ import { TableKnowledgeInfo } from "./TableKnowledgeInfo";
 export class GetTableKnowledgeInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -14,7 +14,7 @@ export class GetTableKnowledgeInfoResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -22,7 +22,7 @@ export class GetTableKnowledgeInfoResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The request ID. You can use the request ID to query logs and troubleshoot issues.
+   * The request ID. It is the unique identifier of the request and is used to locate logs and troubleshoot issues.
    * 
    * @example
    * 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
@@ -31,9 +31,8 @@ export class GetTableKnowledgeInfoResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true
@@ -41,7 +40,7 @@ export class GetTableKnowledgeInfoResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The information about the table.
+   * The details of the table.
    * 
    * @example
    * bill_orders

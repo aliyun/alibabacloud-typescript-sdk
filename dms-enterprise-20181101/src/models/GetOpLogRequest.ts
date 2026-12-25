@@ -8,7 +8,7 @@ export class GetOpLogRequest extends $dara.Model {
    * DatabaseName.
    * 
    * @example
-   * dmstest@rm-bp1qb97d4b****.mysql.rds.aliyuncs.com:3306[poc_dev]
+   * dmstest@rm-bp1qb97d4b****.mysql.rds.aliyuncs.com:3306【poc_dev】
    */
   databaseName?: string;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDatabaseRequest extends $dara.Model {
   /**
    * @remarks
-   * The endpoint that is used to connect to the database.
+   * The database endpoint.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetDatabaseRequest extends $dara.Model {
   host?: string;
   /**
    * @remarks
-   * The port that is used to connect to the database.
+   * The database connection port.
    * 
    * This parameter is required.
    * 
@@ -23,6 +23,13 @@ export class GetDatabaseRequest extends $dara.Model {
    * 3306
    */
   port?: number;
+  /**
+   * @remarks
+   * The Alibaba Cloud account UID of the user who calls the API operation.
+   * 
+   * @example
+   * 21400447956867****
+   */
   realLoginUserUid?: string;
   /**
    * @remarks
@@ -36,9 +43,7 @@ export class GetDatabaseRequest extends $dara.Model {
   schemaName?: string;
   /**
    * @remarks
-   * The system identifier (SID) of the database.
-   * 
-   * >  The SID uniquely identifies an Oracle database. After a database is created, a SID is generated for the database.
+   * The SID of the database. The SID is a unique identifier for an Oracle database. When a database is created, the system automatically assigns an initial ID.
    * 
    * @example
    * test_sid
@@ -46,7 +51,7 @@ export class GetDatabaseRequest extends $dara.Model {
   sid?: string;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the ID of the tenant.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain this parameter.
    * 
    * @example
    * -1

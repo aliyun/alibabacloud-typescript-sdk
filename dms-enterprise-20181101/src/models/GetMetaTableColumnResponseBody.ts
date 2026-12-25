@@ -69,7 +69,7 @@ export class GetMetaTableColumnResponseBodyColumnList extends $dara.Model {
    * The description of the column.
    * 
    * @example
-   * Whether discounts are provided
+   * Are there any promotions?
    */
   description?: string;
   /**

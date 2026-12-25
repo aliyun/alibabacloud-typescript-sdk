@@ -163,7 +163,7 @@ export class ListDatabaseUserPermssionsResponseBodyUserPermissions extends $dara
 export class ListDatabaseUserPermssionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -171,7 +171,7 @@ export class ListDatabaseUserPermssionsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -179,7 +179,7 @@ export class ListDatabaseUserPermssionsResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 68075D06-7406-4887-83A7-F558A4D28C13
@@ -195,7 +195,7 @@ export class ListDatabaseUserPermssionsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries that meet the conditions.
    * 
    * @example
    * 1

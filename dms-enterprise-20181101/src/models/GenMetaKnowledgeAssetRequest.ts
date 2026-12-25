@@ -6,9 +6,6 @@ export class GenMetaKnowledgeAssetRequest extends $dara.Model {
   /**
    * @remarks
    * This parameter is required.
-   * 
-   * @example
-   * 1860****
    */
   dbId?: number;
   static names(): { [key: string]: string } {

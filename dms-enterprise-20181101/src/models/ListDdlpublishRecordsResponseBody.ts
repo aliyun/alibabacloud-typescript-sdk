@@ -210,7 +210,7 @@ export class ListDDLPublishRecordsResponseBodyDDLPublishRecordList extends $dara
    * Release remarks.
    * 
    * @example
-   * Release remarks
+   * Publish remarks
    */
   comment?: string;
   /**

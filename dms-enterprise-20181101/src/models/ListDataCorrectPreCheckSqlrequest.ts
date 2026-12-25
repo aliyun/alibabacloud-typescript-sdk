@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataCorrectPreCheckSQLRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the database. The database can be a physical database or a logical database.
-   * 
-   * *   To query the ID of a physical database, call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
-   * *   To query the ID of a logical database, call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
+   * The ID of the database. Databases are classified into physical databases and logical databases:
+   * - Physical database ID: You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to query the ID.
+   * - Logical database ID: You can call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to query the ID.
    * 
    * @example
    * 1930****
@@ -16,7 +15,7 @@ export class ListDataCorrectPreCheckSQLRequest extends $dara.Model {
   dbId?: number;
   /**
    * @remarks
-   * The ID of the data change ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the ID of the data change ticket.
+   * The ID of the data change ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the ID.
    * 
    * This parameter is required.
    * 
@@ -26,7 +25,7 @@ export class ListDataCorrectPreCheckSQLRequest extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The number of the page to return.
+   * The page number.
    * 
    * @example
    * 1
@@ -34,7 +33,7 @@ export class ListDataCorrectPreCheckSQLRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -42,7 +41,7 @@ export class ListDataCorrectPreCheckSQLRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the ID.
    * 
    * @example
    * 3***

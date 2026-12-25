@@ -91,7 +91,7 @@ export class ListEffectiveOrdersResponseBodyOrderSummary extends $dara.Model {
    * *   dms_post_public_cn: DMS that uses the pay-as-you-go billing method
    * 
    * @example
-   * dms_pre_public_cn
+   * Subscription
    */
   commodityCode?: string;
   /**

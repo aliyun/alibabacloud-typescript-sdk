@@ -5,15 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class RegisterInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the database link for cross-database queries.
+   * The name of the datalink for cross-database query.
    * 
-   * > 
-   * 
-   * *   This parameter is required if UseDsql is set to 1.
-   * 
-   * *   The name can contain only lowercase letters and underscores (_).
-   * 
-   * *   The name must be unique within a tenant.
+   * > - This parameter is required if UseDsql is set to 1.
+   * > - The datalink name can only contain lowercase letters and underscores (_).
+   * > - The datalink name must be globally unique within the tenant.
    * 
    * @example
    * dblink_test
@@ -21,17 +17,17 @@ export class RegisterInstanceRequest extends $dara.Model {
   dataLinkName?: string;
   /**
    * @remarks
-   * The password that is used to log on to the database.
+   * The password used to access the database.
    * 
    * This parameter is required.
    * 
    * @example
-   * ******
+   * Example_passw0rd
    */
   databasePassword?: string;
   /**
    * @remarks
-   * The account that is used to log on to the database.
+   * The username used to access the database.
    * 
    * This parameter is required.
    * 
@@ -41,7 +37,7 @@ export class RegisterInstanceRequest extends $dara.Model {
   databaseUser?: string;
   /**
    * @remarks
-   * The ID of the user who assumes the DBA role of the database instance. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to query the user ID.
+   * The UID of the user who assumes the DBA role for the instance. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -51,7 +47,7 @@ export class RegisterInstanceRequest extends $dara.Model {
   dbaUid?: number;
   /**
    * @remarks
-   * The ID of the user who assumes the DBA role of the database instance. If the user ID is a non-numeric value such as a role or an account, you can use this parameter to replace DbaUid.
+   * The string used to replace the DbaUid field. You can enter a non-numeric DBA UID, such as a role account.
    * 
    * @example
    * 22275482072787****
@@ -59,13 +55,12 @@ export class RegisterInstanceRequest extends $dara.Model {
   dbaUidByString?: string;
   /**
    * @remarks
-   * Specifies whether to enable the lock-free schema change feature for the database instance. Valid values:
+   * Specifies whether schema evolution is prioritized. Valid values:
+   * - **0**: not used
+   * - **1**: native lock-free takes priority, falling back to execute in DMS if failed
+   * - **2**: execute via DMS lock-free
    * 
-   * *   **0**: disables the lock-free schema change feature.
-   * *   **1**: uses the online DDL of MySQL first.
-   * *   **2**: uses the lock-free schema change feature of DMS first.
-   * 
-   * > Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL, ApsaraDB MyBase for MySQL, and third-party MySQL databases.
+   * > Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL engine, ApsaraDB MyBase for MySQL, and MySQL databases from other sources.
    * 
    * @example
    * 2
@@ -73,9 +68,9 @@ export class RegisterInstanceRequest extends $dara.Model {
   ddlOnline?: number;
   /**
    * @remarks
-   * The ID of the ECS instance on which the database instance is deployed.
+   * The ECS instance ID.
    * 
-   * > This parameter is required if the InstanceSource parameter is set to ECS_OWN.
+   * > This parameter is required if InstanceSource is set to ECS_OWN.
    * 
    * @example
    * i-2zei9gs1t7h8l7ac****
@@ -83,9 +78,9 @@ export class RegisterInstanceRequest extends $dara.Model {
   ecsInstanceId?: string;
   /**
    * @remarks
-   * The ID of the region in which the database instance resides.
+   * The region where the instance resides.
    * 
-   * > This parameter is required if the InstanceSource parameter is set to RDS, ECS_OWN, or VPC_IDC.
+   * > This parameter is required if InstanceSource is set to RDS, ECS_OWN, or VPC_IDC.
    * 
    * @example
    * cn-hangzhou
@@ -93,8 +88,9 @@ export class RegisterInstanceRequest extends $dara.Model {
   ecsRegion?: string;
   /**
    * @remarks
-   * *   **Y:** enables the sensitive data protection feature
-   * *   **NULL or other:** disables the sensitive data protection feature
+   * Specifies whether to enable sensitive data protection. Valid values:
+   * - **Y**: enables sensitive data protection
+   * - **NULL or other values**: disables sensitive data protection
    * 
    * @example
    * Y
@@ -102,16 +98,15 @@ export class RegisterInstanceRequest extends $dara.Model {
   enableSellSitd?: string;
   /**
    * @remarks
-   * The type of the environment in which the database instance is deployed. Valid values:
-   * 
-   * *   product: production environment
-   * *   dev: development environment
-   * *   pre: pre-release environment
-   * *   test: test environment
-   * *   sit: system integration testing (SIT) environment
-   * *   uat: user acceptance testing (UAT) environment
-   * *   pet: stress testing environment
-   * *   stag: staging environment
+   * The environment type. Valid values:
+   * - product: production environment
+   * - dev: development environment
+   * - pre: staging environment
+   * - test: test environment
+   * - sit: SIT environment
+   * - uat: UAT environment
+   * - pet: stress testing environment
+   * - stag: STAG environment
    * 
    * This parameter is required.
    * 
@@ -121,7 +116,7 @@ export class RegisterInstanceRequest extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The timeout period for exporting data from the database instance. Unit: seconds.
+   * The export timeout period. Unit: seconds.
    * 
    * This parameter is required.
    * 
@@ -131,7 +126,7 @@ export class RegisterInstanceRequest extends $dara.Model {
   exportTimeout?: number;
   /**
    * @remarks
-   * The host address that is used to connect to the database instance.
+   * The host address of the destination database.
    * 
    * This parameter is required.
    * 
@@ -141,22 +136,22 @@ export class RegisterInstanceRequest extends $dara.Model {
   host?: string;
   /**
    * @remarks
-   * The alias of the database instance. Specify an alias that can help you identify the database instance in DMS.
+   * The alias of the instance. This alias helps you quickly identify and locate the instance.
    * 
    * This parameter is required.
    * 
    * @example
-   * Test instance
+   * test_instance
    */
   instanceAlias?: string;
   /**
    * @remarks
    * The source of the database instance. Valid values:
    * 
-   * *   **PUBLIC_OWN:** a self-managed database instance that is deployed on the Internet
-   * *   **RDS:** an ApsaraDB RDS instance
-   * *   **ECS_OWN:** a self-managed database that is deployed on an Elastic Compute Service (ECS) instance
-   * *   **VPC_IDC:** a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC)
+   * - **PUBLIC_OWN**: self-managed instance connected over the Internet
+   * - **RDS**: ApsaraDB RDS instance
+   * - **ECS_OWN**: self-managed instance hosted on an ECS instance
+   * - **VPC_IDC**: self-managed instance in a VPC-connected IDC
    * 
    * This parameter is required.
    * 
@@ -166,7 +161,7 @@ export class RegisterInstanceRequest extends $dara.Model {
   instanceSource?: string;
   /**
    * @remarks
-   * The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+   * The database type. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
    * 
    * This parameter is required.
    * 
@@ -176,10 +171,10 @@ export class RegisterInstanceRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The network type of the database instance. Valid values:
+   * The network type. Valid values:
    * 
-   * *   **CLASSIC:** classic network
-   * *   **VPC:** VPC
+   * - **CLASSIC**: classic network
+   * - **VPC**: VPC
    * 
    * This parameter is required.
    * 
@@ -189,7 +184,7 @@ export class RegisterInstanceRequest extends $dara.Model {
   networkType?: string;
   /**
    * @remarks
-   * The port that is used to connect to the database instance.
+   * The access port of the destination database.
    * 
    * This parameter is required.
    * 
@@ -199,7 +194,7 @@ export class RegisterInstanceRequest extends $dara.Model {
   port?: number;
   /**
    * @remarks
-   * The timeout period for querying data in the database instance. Unit: seconds.
+   * The query timeout period. Unit: seconds.
    * 
    * This parameter is required.
    * 
@@ -207,33 +202,39 @@ export class RegisterInstanceRequest extends $dara.Model {
    * 60
    */
   queryTimeout?: number;
+  /**
+   * @remarks
+   * The name of the resource group to which the instance belongs.
+   * 
+   * @example
+   * group1
+   */
   resourceGroup?: string;
   /**
    * @remarks
-   * The name of the security rule set (GroupName) for the database instance. You can call the [ListStandardGroups](https://help.aliyun.com/document_detail/417891.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to query the name of the security rule set.
+   * The security rule set (GroupName) of the instance. You can call the [ListStandardGroups](https://help.aliyun.com/document_detail/417891.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
    * @example
-   * Test
+   * test_rule
    */
   safeRule?: string;
   /**
    * @remarks
-   * The system ID (SID) of the database.
+   * The SID of the database.
    * 
-   * > This parameter is required if the InstanceType parameter is set to ORACLE.
+   * > This parameter is required if InstanceType is set to ORACLE.
    * 
    * @example
-   * XXX
+   * test_sid
    */
   sid?: string;
   /**
    * @remarks
-   * Specifies whether to skip the connectivity test. Valid values:
-   * 
-   * *   **true:** skips the connectivity test
-   * *   **false:** does not skip the connectivity test
+   * Specifies whether the instance ignores the connectivity test. Valid values:
+   * - **true**: ignored
+   * - **false**: not ignored
    * 
    * @example
    * true
@@ -241,7 +242,7 @@ export class RegisterInstanceRequest extends $dara.Model {
   skipTest?: boolean;
   /**
    * @remarks
-   * The ID of the classification template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/460613.html) operation to query the template ID.
+   * The ID of the classification template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/460613.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 31***
@@ -249,7 +250,7 @@ export class RegisterInstanceRequest extends $dara.Model {
   templateId?: number;
   /**
    * @remarks
-   * The type of the classification template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/460613.html) operation to query the template type.
+   * The classification template type. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/460613.html) operation to obtain the value of this parameter.
    * 
    * @example
    * INNER
@@ -257,7 +258,7 @@ export class RegisterInstanceRequest extends $dara.Model {
   templateType?: string;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 3***
@@ -265,12 +266,11 @@ export class RegisterInstanceRequest extends $dara.Model {
   tid?: number;
   /**
    * @remarks
-   * Specifies whether to enable the cross-database query feature for the database instance. Valid values:
+   * Specifies whether to enable cross-instance query. Valid values:
+   * - **0**: disabled
+   * - **1**: enabled
    * 
-   * *   **0**: disables the cross-database query feature.
-   * *   **1**: enables the cross-database query feature.
-   * 
-   * > Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (compatible with Oracle), and ApsaraDB for Redis.
+   * > Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (Compatible with Oracle), and Redis.
    * 
    * @example
    * 1
@@ -278,9 +278,9 @@ export class RegisterInstanceRequest extends $dara.Model {
   useDsql?: number;
   /**
    * @remarks
-   * The ID of the VPC to which the database instance belongs.
+   * The VPC ID.
    * 
-   * > This parameter is required if the InstanceSource parameter is set to VPC_IDC.
+   * > This parameter is required if InstanceSource is set to VPC_IDC.
    * 
    * @example
    * vpc-xxxxxxxxxxxxxxxxxxxxx

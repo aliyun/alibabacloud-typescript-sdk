@@ -6,12 +6,11 @@ export class QueryDataTrackResultDownloadStatusResponseBodyStatusResult extends 
   /**
    * @remarks
    * The status of the download task. Valid values:
-   * 
-   * *   **INIT**: The download task is being initialized.
-   * *   **LISTING**: The download task is in a transient intermediate state during the initialization.
-   * *   **DOWNLOADING**: The download task is being processed.
-   * *   **DOWNLOAD_SUCCESS**: The download task was successfully processed.
-   * *   **DOWNLOAD_FAIL**: The download task failed.
+   * - **INIT**: The task is initialized.
+   * - **LISTING**: The task is being initialized. This is a transient intermediate state.
+   * - **DOWNLOADING**: The download is in progress.
+   * - **DOWNLOAD_SUCCESS**: The download succeeded.
+   * - **DOWNLOAD_FAIL**: The download failed.
    * 
    * @example
    * DOWNLOAD_SUCCESS
@@ -19,7 +18,7 @@ export class QueryDataTrackResultDownloadStatusResponseBodyStatusResult extends 
   downloadStatus?: string;
   /**
    * @remarks
-   * The URL that is used to download data tracking logs. This parameter is returned only when the value of DownloadStatus is DOWNLOAD_SUCCESS.
+   * The download URL. This parameter is returned only when the status of the download task is DOWNLOAD_SUCCESS.
    * 
    * @example
    * https://idbsaasstore.oss-cn-zhangjiakou.aliyuncs.com/****_REDO_31201_207.zip?Expires=1682239593&OSSAccessKeyId=****&Signature=****
@@ -27,7 +26,7 @@ export class QueryDataTrackResultDownloadStatusResponseBodyStatusResult extends 
   downloadUrl?: string;
   /**
    * @remarks
-   * The description of the state.
+   * The status description.
    * 
    * @example
    * SUCCESS
@@ -35,7 +34,7 @@ export class QueryDataTrackResultDownloadStatusResponseBodyStatusResult extends 
   statusDesc?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records.
    * 
    * @example
    * 69
@@ -71,7 +70,7 @@ export class QueryDataTrackResultDownloadStatusResponseBodyStatusResult extends 
 export class QueryDataTrackResultDownloadStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -79,7 +78,7 @@ export class QueryDataTrackResultDownloadStatusResponseBody extends $dara.Model 
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -87,7 +86,7 @@ export class QueryDataTrackResultDownloadStatusResponseBody extends $dara.Model 
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
@@ -95,15 +94,14 @@ export class QueryDataTrackResultDownloadStatusResponseBody extends $dara.Model 
   requestId?: string;
   /**
    * @remarks
-   * The information about the download progress.
+   * The download progress information.
    */
   statusResult?: QueryDataTrackResultDownloadStatusResponseBodyStatusResult;
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

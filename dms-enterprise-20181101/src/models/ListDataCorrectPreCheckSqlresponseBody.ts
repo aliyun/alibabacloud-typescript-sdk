@@ -29,7 +29,7 @@ export class ListDataCorrectPreCheckSQLResponseBodyPreCheckSQLList extends $dara
   dbId?: number;
   /**
    * @remarks
-   * The key that is used to query the details of optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/265977.html) operation to query the details of optimization suggestions based on the key.
+   * The query key for the details of SQL review and optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/265977.html) operation based on this key to query the details of the SQL review and optimization suggestions.
    * 
    * @example
    * b9e771fc6ec247dea6d06a32c777****
@@ -37,13 +37,12 @@ export class ListDataCorrectPreCheckSQLResponseBodyPreCheckSQLList extends $dara
   SQLReviewQueryKey?: string;
   /**
    * @remarks
-   * The review status of the SQL statement. Valid values:
-   * 
-   * *   **WAITING**: The SQL statement is pending for review.
-   * *   **RUNNING**: The SQL statement is being reviewed.
-   * *   **IGNORE**: The SQL statement review is skipped.
-   * *   **PASS**: The SQL statement passed the review.
-   * *   **BLOCK**: The SQL statement failed the review.
+   * The SQL review status. Valid values:
+   * - **WAITING**: Waiting for review.
+   * - **RUNNING**: Reviewing.
+   * - **IGNORE**: Review ignored.
+   * - **PASS**: Review passed.
+   * - **BLOCK**: Review failed.
    * 
    * @example
    * WAITING
@@ -59,7 +58,7 @@ export class ListDataCorrectPreCheckSQLResponseBodyPreCheckSQLList extends $dara
   sqlType?: string;
   /**
    * @remarks
-   * The name of the table whose data is changed.
+   * The names of the tables involved in the data change.
    * 
    * @example
    * Text_TableNames
@@ -101,7 +100,7 @@ export class ListDataCorrectPreCheckSQLResponseBodyPreCheckSQLList extends $dara
 export class ListDataCorrectPreCheckSQLResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -109,7 +108,7 @@ export class ListDataCorrectPreCheckSQLResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -117,12 +116,12 @@ export class ListDataCorrectPreCheckSQLResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The precheck information about SQL statements.
+   * The list of SQL statements in the precheck phase.
    */
   preCheckSQLList?: ListDataCorrectPreCheckSQLResponseBodyPreCheckSQLList[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 31853A2B-DC9D-5B39-8492-D2AC8BCF550E
@@ -130,10 +129,9 @@ export class ListDataCorrectPreCheckSQLResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * 
-   * *   **true**: The request is successful.
-   * *   **false**: The request fails.
+   * Indicates whether the request was successful. Valid values:
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

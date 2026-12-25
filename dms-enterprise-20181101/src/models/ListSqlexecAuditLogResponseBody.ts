@@ -93,7 +93,7 @@ export class ListSQLExecAuditLogResponseBodySQLExecAuditLogList extends $dara.Mo
 export class ListSQLExecAuditLogResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned.
+   * The error code.
    * 
    * @example
    * MissingStartTime
@@ -101,7 +101,7 @@ export class ListSQLExecAuditLogResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned.
+   * The error message.
    * 
    * @example
    * StartTime is mandatory for this action.
@@ -109,7 +109,7 @@ export class ListSQLExecAuditLogResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 39BC9C86-95AE-58F2-9862-A7C3D896****
@@ -119,9 +119,8 @@ export class ListSQLExecAuditLogResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true
@@ -129,7 +128,7 @@ export class ListSQLExecAuditLogResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The number of entries returned.
+   * The total number of operation records.
    * 
    * @example
    * 1

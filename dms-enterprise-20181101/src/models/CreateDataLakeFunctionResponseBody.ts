@@ -6,7 +6,7 @@ import { DLFunction } from "./Dlfunction";
 export class CreateDataLakeFunctionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -14,7 +14,7 @@ export class CreateDataLakeFunctionResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * UnknownError
@@ -22,12 +22,12 @@ export class CreateDataLakeFunctionResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The details about the function.
+   * The details of the function.
    */
   function?: DLFunction;
   /**
    * @remarks
-   * The request ID. You can use the ID to query logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * EE214ECD-4330-503A-82F0-FFB039757DC8
@@ -35,10 +35,9 @@ export class CreateDataLakeFunctionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

@@ -5,22 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDifyAttributeRequest extends $dara.Model {
   /**
    * @example
-   * 92748163-af62-4ca4-ad85-1****
+   * abc1-def2-ghi3-jkl4
    */
   appUuid?: string;
   /**
    * @example
-   * ETnLKlblzczshOTUbOCzxxxx
+   * abc
    */
   clientToken?: string;
   /**
    * @example
-   * cn-hangzhou
+   * cn-beijing
    */
   dataRegion?: string;
   /**
    * @example
-   * 339170706****
+   * 12345678
    */
   workspaceId?: string;
   static names(): { [key: string]: string } {

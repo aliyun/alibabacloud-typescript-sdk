@@ -10,7 +10,7 @@ export class CreateDataTrackOrderShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * test
+   * Business test.
    */
   comment?: string;
   /**

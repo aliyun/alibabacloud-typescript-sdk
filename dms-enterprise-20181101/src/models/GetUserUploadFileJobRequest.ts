@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetUserUploadFileJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The key of the file upload task. The key is returned when you call the [CreateUploadFileJob](https://help.aliyun.com/document_detail/206059.html) or [CreateUploadOSSFileJob](https://help.aliyun.com/document_detail/206060.html) operation.
+   * The JobKey of the attachment upload task. You can obtain this parameter by calling the [CreateUploadFileJob](https://help.aliyun.com/document_detail/206059.html) or [CreateUploadOSSFileJob](https://help.aliyun.com/document_detail/206060.html) operation.
    * 
    * This parameter is required.
    * 
@@ -16,8 +16,7 @@ export class GetUserUploadFileJobRequest extends $dara.Model {
   /**
    * @remarks
    * The tenant ID.
-   * 
-   * > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the system. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * -1

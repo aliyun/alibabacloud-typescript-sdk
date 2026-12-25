@@ -22,6 +22,9 @@ export class ListAuthorizedDatabasesForUserResponseBodyDatabasesPermissionDetail
   /**
    * @remarks
    * If the permission source is a permission policy, the value of this parameter includes the policy name and the operations that are allowed for the user.
+   * 
+   * @example
+   * The access policy passed the check. Policy name: INSTANCE_OWNER. Allowed operations: instance:InstanceQuery
    */
   message?: string;
   /**

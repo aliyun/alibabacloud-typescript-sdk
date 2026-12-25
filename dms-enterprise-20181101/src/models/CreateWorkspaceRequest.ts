@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateWorkspaceRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request.
+   * Ensures the idempotence of the request and prevents duplicate requests.
    * 
    * @example
    * token-xxx
@@ -23,7 +23,7 @@ export class CreateWorkspaceRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The VPC ID.
+   * The ID of the VPC.
    * 
    * This parameter is required.
    * 
@@ -43,6 +43,8 @@ export class CreateWorkspaceRequest extends $dara.Model {
   workspaceName?: string;
   /**
    * @remarks
+   * region, cn-hangzhou
+   * 
    * This parameter is required.
    * 
    * @example

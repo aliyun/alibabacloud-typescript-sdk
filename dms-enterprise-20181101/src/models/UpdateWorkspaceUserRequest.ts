@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateWorkspaceUserRequest extends $dara.Model {
   /**
    * @remarks
+   * The DMS user ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,9 @@ export class UpdateWorkspaceUserRequest extends $dara.Model {
   dmsUserId?: string;
   /**
    * @remarks
+   * The IDs of multiple workspace roles, separated by commas. If this parameter is specified, it takes precedence.
+   * >Notice: roleId and roleIds cannot both be empty.</notice>
+   * 
    * This parameter is required.
    * 
    * @example
@@ -21,6 +26,8 @@ export class UpdateWorkspaceUserRequest extends $dara.Model {
   roleIds?: string;
   /**
    * @remarks
+   * The workspace ID.
+   * 
    * This parameter is required.
    * 
    * @example

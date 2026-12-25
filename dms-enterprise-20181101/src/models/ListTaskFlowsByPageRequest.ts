@@ -37,7 +37,7 @@ export class ListTaskFlowsByPageRequest extends $dara.Model {
    * The keyword that is used to search for task flow names.
    * 
    * @example
-   * Test node
+   * test node
    */
   searchKey?: string;
   /**

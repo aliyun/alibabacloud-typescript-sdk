@@ -16,7 +16,7 @@ export class ListStandardGroupsResponseBodyStandardGroupList extends $dara.Model
    * The description of the security rule set.
    * 
    * @example
-   * test_rule
+   * Finance production environment instance rule
    */
   description?: string;
   /**
@@ -44,7 +44,7 @@ export class ListStandardGroupsResponseBodyStandardGroupList extends $dara.Model
    * The name of the security rule set.
    * 
    * @example
-   * test_group
+   * Finance-production
    */
   groupName?: string;
   /**

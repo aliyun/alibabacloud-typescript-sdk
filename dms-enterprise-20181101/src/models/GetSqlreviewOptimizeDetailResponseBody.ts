@@ -58,7 +58,7 @@ export class GetSQLReviewOptimizeDetailResponseBodyOptimizeDetailQualityResultRe
    * The comment that is specified when you create the SQL review rule. For more information, see [SQL review optimization](https://help.aliyun.com/document_detail/194114.html).
    * 
    * @example
-   * xxx business rule: the query must have a where condition.
+   * XXX business rules: Queries must include where conditions.
    */
   comments?: string;
   /**

@@ -52,13 +52,12 @@ export class GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResult
 export class GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultSummaryList extends $dara.Model {
   /**
    * @remarks
-   * The type of the comparison. Valid values:
-   * 
-   * *   **CREATE_TABLE**: compares the created tables.
-   * *   **ALTER_TABLE**: compares the modified tables.
-   * *   **EQUAL_TABLE**: compares the identical tables.
-   * *   **PASS_TABLE**: compares the tables that are skipped during schema synchronization.
-   * *   **NOT_COMPARE**: does not compare tables.
+   * The comparison type. Valid values:
+   * - **CREATE_TABLE**: Create a table.
+   * - **ALTER_TABLE**: Modify a table.
+   * - **EQUAL_TABLE**: Identical tables.
+   * - **PASS_TABLE**: Skipped tables.
+   * - **NOT_COMPARE**: Tables to be analyzed.
    * 
    * @example
    * CREATE_TABLE
@@ -98,12 +97,12 @@ export class GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResult
 export class GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResult extends $dara.Model {
   /**
    * @remarks
-   * The details of the analysis results.
+   * The list of analysis result details.
    */
   resultList?: GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultResultList[];
   /**
    * @remarks
-   * The statistics on the analysis results.
+   * The list of summary results.
    */
   summaryList?: GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultSummaryList[];
   static names(): { [key: string]: string } {
@@ -154,7 +153,7 @@ export class GetStructSyncJobAnalyzeResultResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1810E635-A2D7-428B-BAA9-85DAEB9B1A77
@@ -162,7 +161,7 @@ export class GetStructSyncJobAnalyzeResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The analysis result of the schema synchronization task.
+   * The analysis results of the schema synchronization task.
    */
   structSyncJobAnalyzeResult?: GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResult;
   /**

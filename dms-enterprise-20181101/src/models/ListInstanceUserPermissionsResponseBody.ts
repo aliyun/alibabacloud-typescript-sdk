@@ -146,7 +146,7 @@ export class ListInstanceUserPermissionsResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 7D162AAE-6501-5691-BF14-D7018F662895
@@ -155,7 +155,6 @@ export class ListInstanceUserPermissionsResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * 
    * - true: The request is successful.
    * - false: The request fails.
    * 
@@ -165,7 +164,7 @@ export class ListInstanceUserPermissionsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of returned entries.
+   * The total number of entries.
    * 
    * @example
    * 1

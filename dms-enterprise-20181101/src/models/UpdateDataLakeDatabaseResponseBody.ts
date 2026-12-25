@@ -6,12 +6,12 @@ import { DLDatabase } from "./Dldatabase";
 export class UpdateDataLakeDatabaseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The database details.
+   * The details of the database.
    */
   database?: DLDatabase;
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code returned if the call fails.
    * 
    * @example
    * UnknownError
@@ -19,7 +19,7 @@ export class UpdateDataLakeDatabaseResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * UnknownError
@@ -27,7 +27,7 @@ export class UpdateDataLakeDatabaseResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The request ID. You can use the request ID to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to query logs and troubleshoot issues.
    * 
    * @example
    * 4E1D2B4D-3E53-4ABC-999D-1D2520B3471A
@@ -36,9 +36,9 @@ export class UpdateDataLakeDatabaseResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
+   * - **true**: The request was successful.
    * 
-   * *   **true**: The request succeeded.
-   * *   **false**: The request failed.
+   * - **false**: The request failed.
    * 
    * @example
    * true

@@ -5,14 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class ListSQLReviewOriginSQLResponseBodyOriginSQLList extends $dara.Model {
   /**
    * @remarks
-   * The review status of the SQL statement. Valid values:
-   * 
-   * *   **new**: The SQL statement was waiting to be reviewed.
-   * *   **unknown**: The SQL statement cannot be parsed.
-   * *   **check_not_pass**: The SQL statement failed to pass the review.
-   * *   **check_pass**: The SQL statement passed the review.
-   * *   **force_pass**: The SQL statement passed the manual review.
-   * *   **force_not_pass**: The SQL statement failed to pass the manual review.
+   * The check result. Valid values:
+   * - **new**: waiting for analysis
+   * - **unknown**: parsing exception
+   * - **check_not_pass**: check failed
+   * - **check_pass**: check passed
+   * - **force_pass**: manually approved
+   * - **force_not_pass**: manually rejected
    * 
    * @example
    * check_pass
@@ -20,7 +19,7 @@ export class ListSQLReviewOriginSQLResponseBodyOriginSQLList extends $dara.Model
   checkStatus?: string;
   /**
    * @remarks
-   * The time when the SQL statement was reviewed.
+   * The time when the SQL statement was checked.
    * 
    * @example
    * 2021-06-09 21:07:00
@@ -28,10 +27,10 @@ export class ListSQLReviewOriginSQLResponseBodyOriginSQLList extends $dara.Model
   checkedTime?: string;
   /**
    * @remarks
-   * The file ID.
+   * The ID of the file.
    * 
    * @example
-   * 123321
+   * 858***
    */
   fileId?: number;
   /**
@@ -44,25 +43,28 @@ export class ListSQLReviewOriginSQLResponseBodyOriginSQLList extends $dara.Model
   fileName?: string;
   /**
    * @remarks
-   * The statistics on the optimization suggestions for SQL statements. The value is a JSON string. Valid values:
-   * 
-   * *   **MUST_IMPROVE**: The SQL statements must be optimized.
-   * *   **POTENTIAL_ISSUE**: The SQL statements contain potential issues.
-   * *   **SUGGEST_IMPROVE**: We recommend that you optimize the SQL statements.
-   * *   **USEDMSTOOLKIT**: We recommend that you change schemas without locking tables.
-   * *   **USEDMSDML_UNLOCK**: We recommend that you change data without locking tables.
-   * *   **TABLEINDEXSUGGEST**: We recommend that you optimize indexes for the SQL statements.
+   * The statistics on SQL review optimization suggestions (JSON character string). Valid values:
+   * - **MUST_IMPROVE**: must be improved
+   * - **POTENTIAL_ISSUE**: potential issue
+   * - **SUGGEST_IMPROVE**: suggested improvement
+   * - **USEDMSTOOLKIT**: use lock-free structure change
+   * - **USEDMSDML_UNLOCK**: use lock-free data change
+   * - **TABLEINDEXSUGGEST**: index recommendation
    * 
    * @example
-   * {"POTENTIAL_ISSUE":1,"SUGGEST_IMPROVE":1}
+   * {\"SUGGEST_IMPROVE\":2,\"POTENTIAL_ISSUE\":1}
    */
   reviewSummary?: string;
   /**
    * @remarks
-   * The SQL statement in the file.
+   * The SQL content in the file.
    * 
    * @example
-   * select id from table_name
+   * CREATE TABLE `test_sql_review_table` (
+   *   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+   *   `gmt_create` datetime NOT NULL,
+   *   `name` varchar(256) DEFAULT NULL
+   * ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
    */
   SQLContent?: string;
   /**
@@ -83,26 +85,26 @@ export class ListSQLReviewOriginSQLResponseBodyOriginSQLList extends $dara.Model
   SQLName?: string;
   /**
    * @remarks
-   * The key that is used to query the information about optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/465919.html) operation to query the details based on this key.
+   * The key used to query the information about SQL review optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/465919.html) operation based on this key to obtain the details.
    * 
    * @example
-   * a57e54ec5433475ea3082d882fdb89c5
+   * 6e9a4bc6867a4174a96b23c8b48b****
    */
   SQLReviewQueryKey?: string;
   /**
    * @remarks
-   * The MD5 hash value that is obtained after the SQL statement is calculated by using a hash algorithm.
+   * The value obtained by applying the MD5 hash algorithm to the SQL content.
    * 
    * @example
-   * 95adb6e77a0884d9e50232cb8c5c969d
+   * c7992dc1b681c6733894aded7834f423
    */
   sqlHash?: string;
   /**
    * @remarks
-   * The description of the review status.
+   * The description of the check result.
    * 
    * @example
-   * passed the test
+   * Check passed
    */
   statusDesc?: string;
   static names(): { [key: string]: string } {
@@ -149,7 +151,7 @@ export class ListSQLReviewOriginSQLResponseBodyOriginSQLList extends $dara.Model
 export class ListSQLReviewOriginSQLResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -157,7 +159,7 @@ export class ListSQLReviewOriginSQLResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned if the API call fails.
    * 
    * @example
    * UnknownError
@@ -165,23 +167,23 @@ export class ListSQLReviewOriginSQLResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The information about the parsed SQL statements.
+   * The list of parsed SQL statements.
    */
   originSQLList?: ListSQLReviewOriginSQLResponseBodyOriginSQLList[];
   /**
    * @remarks
-   * The request ID.
+   * The request ID, which is used to locate logs and troubleshoot issues.
    * 
    * @example
-   * 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
+   * 0A00863F-6366-5583-9B96-891DC8D8F88A
    */
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values: Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * *   true
-   * *   false
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true
@@ -189,10 +191,10 @@ export class ListSQLReviewOriginSQLResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The number of SQL statements in the file.
+   * The number of SQL statements contained in the file.
    * 
    * @example
-   * 10
+   * 1
    */
   totalCount?: number;
   static names(): { [key: string]: string } {

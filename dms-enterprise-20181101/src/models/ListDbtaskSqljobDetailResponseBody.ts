@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $dara.Model {
   /**
    * @remarks
-   * The number of rows affected by the SQL task.
+   * The number of rows affected by the SQL execution.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $d
   affectRows?: number;
   /**
    * @remarks
-   * The SQL statement that was executed in the SQL task.
+   * The SQL statement that is currently being executed.
    * 
    * @example
    * update a set id = 1 where id  = 1;
@@ -29,7 +29,7 @@ export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $d
   dbId?: number;
   /**
    * @remarks
-   * The point in time when the SQL task ended.
+   * The end time of the SQL execution.
    * 
    * @example
    * 2021-12-16 00:00:01
@@ -37,7 +37,7 @@ export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $d
   endTime?: string;
   /**
    * @remarks
-   * The number of times that the SQL statement was executed.
+   * The number of executions.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $d
   executeCount?: number;
   /**
    * @remarks
-   * The ID of the details of the SQL task.
+   * The ID of the SQL task detail.
    * 
    * @example
    * 24723****
@@ -61,7 +61,7 @@ export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $d
   jobId?: number;
   /**
    * @remarks
-   * The details of the operational log.
+   * The log details.
    * 
    * @example
    * log_info
@@ -70,9 +70,8 @@ export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $d
   /**
    * @remarks
    * Indicates whether the database is a logical database. Valid values:
-   * 
-   * *   **true**: The database is a logical database.
-   * *   **false**: The database is a physical database.
+   * - **true**: The database is a logical database.
+   * - **false**: The database is a physical database.
    * 
    * @example
    * false
@@ -80,15 +79,21 @@ export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $d
   logic?: boolean;
   /**
    * @remarks
-   * Indicates whether the SQL statement was skipped. Valid values:
-   * 
-   * *   **true**: The SQL statement was skipped.
-   * *   **false**: The SQL statement was not skipped.
+   * Indicates whether the execution of the SQL script was skipped. Valid values:
+   * - **true**: The execution was skipped.
+   * - **false**: The execution was not skipped.
    * 
    * @example
    * false
    */
   skip?: boolean;
+  /**
+   * @remarks
+   * The ID of the SQL task detail.
+   * 
+   * @example
+   * 24723****
+   */
   sqlId?: number;
   /**
    * @remarks
@@ -100,7 +105,7 @@ export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $d
   sqlType?: string;
   /**
    * @remarks
-   * The point in time when the SQL task started.
+   * The start time of the SQL execution.
    * 
    * @example
    * 2021-12-16 00:00:00
@@ -108,16 +113,15 @@ export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $d
   startTime?: string;
   /**
    * @remarks
-   * The status of the SQL task. Valid values:
-   * 
-   * *   **INIT**: The SQL task was initialized.
-   * *   **PENDING**: The SQL task waited to be run.
-   * *   **BE_SCHEDULED**: The SQL task waited to be scheduled.
-   * *   **FAIL**: The SQL task failed.
-   * *   **SUCCESS**: The SQL task was successful.
-   * *   **PAUSE**: The SQL task was paused.
-   * *   **DELETE**: The SQL task was deleted.
-   * *   **RUNNING**: The SQL task was being run.
+   * The status of the SQL task detail. Valid values:
+   * - **INIT**: Initialized.
+   * - **PENDING**: Pending capture.
+   * - **BE_SCHEDULED**: Pending scheduling.
+   * - **FAIL**: Execution failed.
+   * - **SUCCESS**: Execution succeeded.
+   * - **PAUSE**: Paused.
+   * - **DELETE**: Deleted.
+   * - **RUNNING**: Executing.
    * 
    * @example
    * SUCCESS
@@ -125,7 +129,7 @@ export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $d
   status?: string;
   /**
    * @remarks
-   * The duration of the SQL task. Unit: milliseconds.
+   * The execution duration of the SQL statement, in milliseconds.
    * 
    * @example
    * 38
@@ -183,12 +187,12 @@ export class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList extends $d
 export class ListDBTaskSQLJobDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of SQL tasks.
+   * The list of SQL task details.
    */
   DBTaskSQLJobDetailList?: ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList[];
   /**
    * @remarks
-   * The error code that is returned.
+   * The error code.
    * 
    * @example
    * MissingJobId
@@ -196,7 +200,7 @@ export class ListDBTaskSQLJobDetailResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned.
+   * The error message.
    * 
    * @example
    * JobId is mandatory for this action.
@@ -212,10 +216,9 @@ export class ListDBTaskSQLJobDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * 
-   * *   **true**: The request is successful.
-   * *   **false**: The request fails.
+   * Indicates whether the request was successful. Valid values:
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

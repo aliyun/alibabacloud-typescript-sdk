@@ -35,7 +35,7 @@ export class GetDataImportSQLResponseBodySQLDetail extends $dara.Model {
 export class GetDataImportSQLResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -43,7 +43,7 @@ export class GetDataImportSQLResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * UnknownError
@@ -51,7 +51,7 @@ export class GetDataImportSQLResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The request ID. You can use the ID to locate logs and troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * B43AD641-49C2-5299-9E06-1B37EC1B****
@@ -59,15 +59,14 @@ export class GetDataImportSQLResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The details of SQL statements.
+   * The SQL details.
    */
   SQLDetail?: GetDataImportSQLResponseBodySQLDetail;
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+   * The database type. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
    * 
    * @example
    * MySQL
@@ -13,16 +13,15 @@ export class ListInstancesRequest extends $dara.Model {
   dbType?: string;
   /**
    * @remarks
-   * The type of the environment to which the database instance belongs. Valid values:
-   * 
-   * *   **product:** production environment
-   * *   **dev**: development environment
-   * *   **pre**: pre-release environment
-   * *   **test**: test environment
-   * *   **sit**: system integration testing (SIT) environment
-   * *   **uat**: user acceptance testing (UAT) environment
-   * *   **pet**: stress testing environment
-   * *   **stag:** staging environment
+   * The environment type. Valid values:
+   * - **product**: production environment
+   * - **dev**: development environment
+   * - **pre**: pre-release environment
+   * - **test**: test environment
+   * - **sit**: SIT environment
+   * - **uat**: UAT environment
+   * - **pet**: stress testing environment
+   * - **stag**: STAG environment
    * 
    * @example
    * product
@@ -30,12 +29,12 @@ export class ListInstancesRequest extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The source of the database instance. Valid values:
+   * The instance source. Valid values:
    * 
-   * *   **PUBLIC_OWN**: a self-managed database instance that is deployed on the Internet
-   * *   **RDS**: an ApsaraDB RDS instance
-   * *   **ECS_OWN**: a self-managed database that is deployed on an Elastic Compute Service (ECS) instance
-   * *   **VPC_IDC**: a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC)
+   * - **PUBLIC_OWN**: self-managed instance on the Internet
+   * - **RDS**: ApsaraDB RDS instance
+   * - **ECS_OWN**: self-managed instance on an ECS instance
+   * - **VPC_IDC**: self-managed instance in a VPC-connected IDC
    * 
    * @example
    * RDS
@@ -43,10 +42,9 @@ export class ListInstancesRequest extends $dara.Model {
   instanceSource?: string;
   /**
    * @remarks
-   * The status of the database instance. Valid values:
-   * 
-   * *   **NORMAL**
-   * *   **DISABLE**
+   * The instance status. Valid values:
+   * - **NORMAL**: normal
+   * - **DISABLE**: disabled
    * 
    * @example
    * NORMAL
@@ -54,10 +52,9 @@ export class ListInstancesRequest extends $dara.Model {
   instanceState?: string;
   /**
    * @remarks
-   * The network type of the database instance. Valid values:
-   * 
-   * *   **CLASSIC:** classic network
-   * *   **VPC:** VPC
+   * The network type of the instance. Valid values:
+   * - **CLASSIC**: classic network
+   * - **VPC**: VPC
    * 
    * @example
    * VPC
@@ -65,7 +62,7 @@ export class ListInstancesRequest extends $dara.Model {
   netType?: string;
   /**
    * @remarks
-   * The number of the page to return.
+   * The page number.
    * 
    * @example
    * 1
@@ -73,17 +70,31 @@ export class ListInstancesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. The number cannot exceed 100.
+   * The number of entries per page. The value cannot exceed 100.
    * 
    * @example
    * 50
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The Alibaba Cloud account UID of the user who calls the API.
+   * 
+   * @example
+   * 21400447956867****
+   */
   realLoginUserUid?: string;
+  /**
+   * @remarks
+   * The region ID of the instance.
+   * 
+   * @example
+   * cn-hangzhou
+   */
   region?: string;
   /**
    * @remarks
-   * The keyword that is used to search for database instances.
+   * The search keyword.
    * 
    * @example
    * test
@@ -91,7 +102,16 @@ export class ListInstancesRequest extends $dara.Model {
   searchKey?: string;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the tenant ID.
+   * Specifies whether to filter instances by security hosting status. Valid values:
+   * 
+   * - **true**: Only instances with security hosting enabled are returned.
+   * - **false**: Only instances with security hosting disabled are returned.
+   * - Not specified: Instances are not filtered by security hosting status.
+   */
+  sellTrust?: boolean;
+  /**
+   * @remarks
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 3***
@@ -109,6 +129,7 @@ export class ListInstancesRequest extends $dara.Model {
       realLoginUserUid: 'RealLoginUserUid',
       region: 'Region',
       searchKey: 'SearchKey',
+      sellTrust: 'SellTrust',
       tid: 'Tid',
     };
   }
@@ -125,6 +146,7 @@ export class ListInstancesRequest extends $dara.Model {
       realLoginUserUid: 'string',
       region: 'string',
       searchKey: 'string',
+      sellTrust: 'boolean',
       tid: 'number',
     };
   }

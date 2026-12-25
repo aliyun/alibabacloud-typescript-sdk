@@ -10,6 +10,16 @@ export class CreateDifyInstanceResponseBodyData extends $dara.Model {
   appUuid?: string;
   /**
    * @example
+   * Host
+   */
+  dbManageType?: string;
+  /**
+   * @example
+   * 8CU
+   */
+  dbResourceQuota?: string;
+  /**
+   * @example
    * abc1-def2-ghi3-jkl4
    */
   difyInstanceId?: string;
@@ -71,6 +81,8 @@ export class CreateDifyInstanceResponseBodyData extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       appUuid: 'AppUuid',
+      dbManageType: 'DbManageType',
+      dbResourceQuota: 'DbResourceQuota',
       difyInstanceId: 'DifyInstanceId',
       difyInstanceName: 'DifyInstanceName',
       instanceId: 'InstanceId',
@@ -89,6 +101,8 @@ export class CreateDifyInstanceResponseBodyData extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       appUuid: 'string',
+      dbManageType: 'string',
+      dbResourceQuota: 'string',
       difyInstanceId: 'string',
       difyInstanceName: 'string',
       instanceId: 'string',

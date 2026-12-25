@@ -2,18 +2,10 @@
 import * as $dara from '@darabonba/typescript';
 
 
-export class ChatWithDesensitizeSSEResponseBody extends $dara.Model {
+export class TagMetaAssetResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
-   * 
-   * @example
-   * true
-   */
-  data?: string;
-  /**
-   * @remarks
-   * The error code.
+   * The error code returned when a request exception occurs.
    * 
    * @example
    * UnknownError
@@ -21,7 +13,7 @@ export class ChatWithDesensitizeSSEResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -29,18 +21,17 @@ export class ChatWithDesensitizeSSEResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
-   * 283C461F-11D8-48AA-B695-DF092DA32AF3
+   * 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
    */
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true
@@ -48,7 +39,6 @@ export class ChatWithDesensitizeSSEResponseBody extends $dara.Model {
   success?: boolean;
   static names(): { [key: string]: string } {
     return {
-      data: 'Data',
       errorCode: 'ErrorCode',
       errorMessage: 'ErrorMessage',
       requestId: 'RequestId',
@@ -58,7 +48,6 @@ export class ChatWithDesensitizeSSEResponseBody extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
-      data: 'string',
       errorCode: 'string',
       errorMessage: 'string',
       requestId: 'string',

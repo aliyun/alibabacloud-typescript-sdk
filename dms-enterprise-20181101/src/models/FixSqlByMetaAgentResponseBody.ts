@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class FixSqlByMetaAgentResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The answer.
+   * The answer content.
    * 
    * @example
-   * SQL修复结果...
+   * SQL fix result..
    */
   content?: string;
   /**
@@ -45,12 +45,12 @@ export class FixSqlByMetaAgentResponseBodyData extends $dara.Model {
 export class FixSqlByMetaAgentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    */
   data?: FixSqlByMetaAgentResponseBodyData;
   /**
    * @remarks
-   * The error code that is returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -58,7 +58,7 @@ export class FixSqlByMetaAgentResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -74,10 +74,9 @@ export class FixSqlByMetaAgentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

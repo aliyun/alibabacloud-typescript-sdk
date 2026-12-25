@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddDesensitizationRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -13,7 +13,7 @@ export class AddDesensitizationRuleResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -29,7 +29,7 @@ export class AddDesensitizationRuleResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID generated for the data masking rule.
+   * The ID of the generated data masking rule.
    * 
    * @example
    * 35***
@@ -37,10 +37,11 @@ export class AddDesensitizationRuleResponseBody extends $dara.Model {
   ruleId?: number;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Specifies whether the request is successful. Valid values:
    * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The request is successful.
+   * 
+   * - **false**: The request fails.
    * 
    * @example
    * true

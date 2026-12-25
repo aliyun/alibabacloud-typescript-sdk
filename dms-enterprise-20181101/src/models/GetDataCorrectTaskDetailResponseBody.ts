@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail extends $dara.Model {
   /**
    * @remarks
-   * The number of rows affected by the SQL statement.
+   * The number of affected rows.
    * 
    * @example
    * 1
@@ -29,16 +29,15 @@ export class GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail extends $
   DBTaskGroupId?: number;
   /**
    * @remarks
-   * The state of the SQL task. Valid values:
-   * 
-   * *   **INIT**: The SQL task was initialized.
-   * *   **PENDING**: The SQL task waited to be run.
-   * *   **BE_SCHEDULED**: The SQL task waited to be scheduled.
-   * *   **FAIL**: The SQL task failed.
-   * *   **SUCCESS**: The SQL task was successful.
-   * *   **PAUSE**: The SQL task was paused.
-   * *   **DELETE**: The SQL task was deleted.
-   * *   **RUNNING**: The SQL task was being run.
+   * The status of the SQL task. Valid values:
+   * - **INIT**: The task is initialized.
+   * - **PENDING**: The task is waiting to be fetched.
+   * - **BE_SCHEDULED**: The task is waiting to be scheduled.
+   * - **FAIL**: The task failed.
+   * - **SUCCESS**: The task succeeded.
+   * - **PAUSE**: The task is paused.
+   * - **DELETE**: The task is deleted.
+   * - **RUNNING**: The task is running.
    * 
    * @example
    * SUCCESS
@@ -74,12 +73,12 @@ export class GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail extends $
 export class GetDataCorrectTaskDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the data change task.
+   * The execution details of the change task.
    */
   dataCorrectTaskDetail?: GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail;
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -87,7 +86,7 @@ export class GetDataCorrectTaskDetailResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -95,7 +94,7 @@ export class GetDataCorrectTaskDetailResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * B5FD0BC8-2D90-4478-B8EC-A0E92E0B1773

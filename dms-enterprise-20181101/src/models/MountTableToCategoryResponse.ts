@@ -1,20 +1,16 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
-import { ChatWithDesensitizeSSEResponseBody } from "./ChatWithDesensitizeSseresponseBody";
+import { MountTableToCategoryResponseBody } from "./MountTableToCategoryResponseBody";
 
 
-export class ChatWithDesensitizeSSEResponse extends $dara.Model {
+export class MountTableToCategoryResponse extends $dara.Model {
   headers?: { [key: string]: string };
   statusCode?: number;
-  id?: string;
-  event?: string;
-  body?: ChatWithDesensitizeSSEResponseBody;
+  body?: MountTableToCategoryResponseBody;
   static names(): { [key: string]: string } {
     return {
       headers: 'headers',
       statusCode: 'statusCode',
-      id: 'id',
-      event: 'event',
       body: 'body',
     };
   }
@@ -23,9 +19,7 @@ export class ChatWithDesensitizeSSEResponse extends $dara.Model {
     return {
       headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       statusCode: 'number',
-      id: 'string',
-      event: 'string',
-      body: ChatWithDesensitizeSSEResponseBody,
+      body: MountTableToCategoryResponseBody,
     };
   }
 

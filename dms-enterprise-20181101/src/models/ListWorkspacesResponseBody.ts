@@ -117,7 +117,7 @@ export class ListWorkspacesResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -125,7 +125,7 @@ export class ListWorkspacesResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The total number of workspaces that meet the condition, which is the same as the TotalCount parameter.
+   * The total number of workspaces that meet the conditions. This parameter is the same as TotalCount.
    * 
    * @example
    * 10
@@ -133,7 +133,7 @@ export class ListWorkspacesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * NextToken does not take effect.
+   * The NextToken parameter is not used at this time.
    * 
    * @example
    * token-xxx
@@ -149,10 +149,10 @@ export class ListWorkspacesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * *   **true**: The request succeeded.
-   * *   **false**: The request failed.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

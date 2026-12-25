@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDatabasesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance. The valid value is returned if you call the ListInstances operation. The instance ID is not the ID of the RDS instance.
+   * The instance ID. You can call the ListInstances operation to obtain the instance ID. Note that this is not the ApsaraDB RDS instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListDatabasesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The number of the page to return.
+   * The page number.
    * 
    * @example
    * 1
@@ -23,18 +23,24 @@ export class ListDatabasesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The keyword used to search for the database name.
+   * 
+   * @example
+   * testdb
+   */
   searchKey?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > : To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+   * The tenant ID.
+   * > To obtain the tenant ID, move the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

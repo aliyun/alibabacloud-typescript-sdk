@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDatabaseUserPermssionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the database.
+   * The database ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ListDatabaseUserPermssionsRequest extends $dara.Model {
   logic?: boolean;
   /**
    * @remarks
-   * The number of the page to return.
+   * The page number.
    * 
    * @example
    * 1
@@ -31,7 +31,7 @@ export class ListDatabaseUserPermssionsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -39,11 +39,10 @@ export class ListDatabaseUserPermssionsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The type of the permission. Valid values:
-   * 
-   * *   DATABASE: permissions on databases
-   * *   TABLE: permissions on tables
-   * *   COLUMN: permissions on fields
+   * The permission type. Valid values:
+   * - DATABASE: database permissions.
+   * - TABLE: table permissions.
+   * - COLUMN: column permissions.
    * 
    * This parameter is required.
    * 
@@ -53,9 +52,8 @@ export class ListDatabaseUserPermssionsRequest extends $dara.Model {
   permType?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > : To view the ID of the tenant, log on to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * -1

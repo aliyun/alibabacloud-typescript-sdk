@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the column is an auto-increment column. Valid values:
+   * Specifies whether the column auto-increments. Valid values:
    * 
-   * *   true: The column is an auto-increment column.
-   * *   false: The column is not an auto-increment column.
+   * - `true`: The column auto-increments.
+   * 
+   * - `false`: The column does not auto-increment.
    * 
    * @example
    * true
@@ -16,7 +17,7 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList extends $dar
   autoIncrement?: boolean;
   /**
    * @remarks
-   * The ID of the column.
+   * The column ID.
    * 
    * @example
    * 191234849
@@ -24,7 +25,7 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList extends $dar
   columnId?: string;
   /**
    * @remarks
-   * The name of the column.
+   * The column name.
    * 
    * @example
    * id
@@ -32,7 +33,7 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList extends $dar
   columnName?: string;
   /**
    * @remarks
-   * The data type of the column. Examples: Bigint, Int, and Varchar.
+   * The data type of the column, such as `Bigint`, `Int`, or `Varchar`.
    * 
    * @example
    * bigint(20) unsigned
@@ -40,7 +41,7 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList extends $dar
   columnType?: string;
   /**
    * @remarks
-   * The length of the field.
+   * The length of the data in the column.
    * 
    * @example
    * 0
@@ -48,7 +49,7 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList extends $dar
   dataLength?: number;
   /**
    * @remarks
-   * The precision of the field.
+   * The precision of the column, which is the total number of digits in a numeric value.
    * 
    * @example
    * 0
@@ -56,7 +57,7 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList extends $dar
   dataPrecision?: number;
   /**
    * @remarks
-   * The scale of the column.
+   * The scale of the column, which is the number of digits to the right of the decimal point.
    * 
    * @example
    * 0
@@ -64,7 +65,7 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList extends $dar
   dataScale?: number;
   /**
    * @remarks
-   * The description of the column.
+   * The column description.
    * 
    * @example
    * test
@@ -72,10 +73,11 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList extends $dar
   description?: string;
   /**
    * @remarks
-   * Indicates whether the column is nullable. Valid values:
+   * Specifies whether the column can contain null values. Valid values:
    * 
-   * *   true: The column is nullable.
-   * *   false: The column is not nullable.
+   * - `true`: The column can contain null values.
+   * 
+   * - `false`: The column cannot contain null values.
    * 
    * @example
    * false
@@ -83,7 +85,7 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList extends $dar
   nullable?: boolean;
   /**
    * @remarks
-   * The position of the field in the table.
+   * The position of the column in the table.
    * 
    * @example
    * 1
@@ -131,12 +133,12 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList extends $dar
 export class GetMetaTableDetailInfoResponseBodyDetailInfoIndexList extends $dara.Model {
   /**
    * @remarks
-   * The index column.
+   * A list of index columns.
    */
   indexColumns?: string[];
   /**
    * @remarks
-   * The ID of the index.
+   * The index ID.
    * 
    * @example
    * 123
@@ -144,7 +146,7 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoIndexList extends $dara
   indexId?: string;
   /**
    * @remarks
-   * The name of the index.
+   * The index name.
    * 
    * @example
    * PRIMARY
@@ -152,7 +154,7 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoIndexList extends $dara
   indexName?: string;
   /**
    * @remarks
-   * The type of the index. Examples: Primary, Unique, and Normal.
+   * The type of index, such as `Primary`, `Unique`, or `Normal`.
    * 
    * @example
    * Primary
@@ -160,10 +162,11 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoIndexList extends $dara
   indexType?: string;
   /**
    * @remarks
-   * Indicates whether the index is unique. Valid values:
+   * Specifies whether the index is unique. Valid values:
    * 
-   * *   true: The index is unique.
-   * *   false: The index is not unique.
+   * - `true`: The index is unique.
+   * 
+   * - `false`: The index is not unique.
    * 
    * @example
    * false
@@ -204,12 +207,12 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfoIndexList extends $dara
 export class GetMetaTableDetailInfoResponseBodyDetailInfo extends $dara.Model {
   /**
    * @remarks
-   * The columns in the table.
+   * The column list.
    */
   columnList?: GetMetaTableDetailInfoResponseBodyDetailInfoColumnList[];
   /**
    * @remarks
-   * The list of indexes.
+   * The index list.
    */
   indexList?: GetMetaTableDetailInfoResponseBodyDetailInfoIndexList[];
   static names(): { [key: string]: string } {
@@ -244,12 +247,12 @@ export class GetMetaTableDetailInfoResponseBodyDetailInfo extends $dara.Model {
 export class GetMetaTableDetailInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the table.
+   * The table details.
    */
   detailInfo?: GetMetaTableDetailInfoResponseBodyDetailInfo;
   /**
    * @remarks
-   * The error code returned.
+   * The error code that is returned when an error occurs.
    * 
    * @example
    * UnknownError
@@ -257,7 +260,7 @@ export class GetMetaTableDetailInfoResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned.
+   * The error message that is returned when an error occurs.
    * 
    * @example
    * UnknownError
@@ -265,7 +268,7 @@ export class GetMetaTableDetailInfoResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * E881CB2F-DE42-42E5-90EB-8B3173DCB9B9
@@ -273,7 +276,7 @@ export class GetMetaTableDetailInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Specifies whether the request was successful.
    * 
    * @example
    * true

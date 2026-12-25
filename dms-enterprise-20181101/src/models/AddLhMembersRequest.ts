@@ -5,18 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class AddLhMembersRequestMembers extends $dara.Model {
   /**
    * @remarks
-   * The role. Valid values:
-   * 
-   * *   **ADMIN**: workspace administrator. You can add a workspace administrator only as a DMS administrator or a DBA.
-   * *   **MEMBER**: workspace member.
-   * *   **DEVELOPER**: task flow developer. Only a workspace member can be added as a task flow developer.
+   * The list of permission roles.
    * 
    * This parameter is required.
    */
   roles?: string[];
   /**
    * @remarks
-   * The ID of the user to be added. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain the user ID.
+   * The user ID of the user to be added. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain this value.
    * 
    * This parameter is required.
    * 
@@ -53,17 +49,17 @@ export class AddLhMembersRequestMembers extends $dara.Model {
 export class AddLhMembersRequest extends $dara.Model {
   /**
    * @remarks
-   * The information about the users to be added.
+   * The list of target user information.
    * 
    * This parameter is required.
    */
   members?: AddLhMembersRequestMembers[];
   /**
    * @remarks
-   * The ID of the object.
+   * The object ID:
    * 
-   * *   If the object is a workspace, you can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to obtain the workspace ID.
-   * *   If the object is a task flow, you can call the [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain the task flow ID.
+   * - Project workspace ID (Id). You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to obtain this value.
+   * - Task flow ID (Id). You can call the [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this value.
    * 
    * This parameter is required.
    * 
@@ -73,10 +69,9 @@ export class AddLhMembersRequest extends $dara.Model {
   objectId?: number;
   /**
    * @remarks
-   * The type of the object. Valid values:
-   * 
-   * *   **0**: workspace
-   * *   **1**: task flow
+   * The object type. Valid values:
+   * - **0**: project workspace
+   * - **1**: task flow
    * 
    * This parameter is required.
    * 
@@ -86,7 +81,7 @@ export class AddLhMembersRequest extends $dara.Model {
   objectType?: number;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this value.
    * 
    * @example
    * 3000

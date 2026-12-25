@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class ConfirmInventoryKnowledgeRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the knowledge entity.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class ConfirmInventoryKnowledgeRequest extends $dara.Model {
   entityId?: number;
   /**
    * @remarks
+   * The ID of the inventory task.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -21,6 +25,8 @@ export class ConfirmInventoryKnowledgeRequest extends $dara.Model {
   jobId?: number;
   /**
    * @remarks
+   * The knowledge type. Valid values: TABLE, COLUMN, DB, DMS_SQL, DMS_SEG, INCLUDE_SQL, ASSET_DOMAIN_TREE, META_LINEAGE, META_TERM, and DATA_STANDARD.
+   * 
    * This parameter is required.
    * 
    * @example

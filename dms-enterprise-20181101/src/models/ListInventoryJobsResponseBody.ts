@@ -4,8 +4,15 @@ import { KnowledgeJobInfoVO } from "./KnowledgeJobInfoVo";
 
 
 export class ListInventoryJobsResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The inventory task list.
+   */
   items?: KnowledgeJobInfoVO[];
   /**
+   * @remarks
+   * The total number of entries.
+   * 
    * @example
    * 10
    */
@@ -37,13 +44,23 @@ export class ListInventoryJobsResponseBodyData extends $dara.Model {
 }
 
 export class ListInventoryJobsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The paginated results of the inventory task list.
+   */
   data?: ListInventoryJobsResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * UnknownError
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
    * UnknownError
    */
@@ -57,6 +74,11 @@ export class ListInventoryJobsResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
+   * 
    * @example
    * true
    */

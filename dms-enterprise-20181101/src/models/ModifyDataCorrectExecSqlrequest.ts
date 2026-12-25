@@ -23,6 +23,13 @@ export class ModifyDataCorrectExecSQLRequest extends $dara.Model {
    * 4328****
    */
   orderId?: number;
+  /**
+   * @remarks
+   * The UID of the Alibaba Cloud account of the user who actually invokes the API. <props="china">For more information, see [Specify an API caller](https://help.aliyun.com/document_detail/2835451.html).
+   * 
+   * @example
+   * 21400447956867****
+   */
   realLoginUserUid?: string;
   /**
    * @remarks

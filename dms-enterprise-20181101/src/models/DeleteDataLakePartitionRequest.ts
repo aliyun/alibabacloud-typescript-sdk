@@ -25,7 +25,7 @@ export class DeleteDataLakePartitionRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The name of the database that you want to query.
+   * The name of the database.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class DeleteDataLakePartitionRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * Specifies whether to ignore the exception if the partition that you want to delete does not exist.
+   * Specifies whether to ignore the exception if the partition to be deleted does not exist.
    * 
    * @example
    * true
@@ -43,14 +43,14 @@ export class DeleteDataLakePartitionRequest extends $dara.Model {
   ifExists?: boolean;
   /**
    * @remarks
-   * The values in a partition key column.
+   * The list of partition values.
    * 
    * This parameter is required.
    */
   partitionValues?: string[];
   /**
    * @remarks
-   * The table name.
+   * The name of the table.
    * 
    * This parameter is required.
    * 
@@ -60,9 +60,8 @@ export class DeleteDataLakePartitionRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

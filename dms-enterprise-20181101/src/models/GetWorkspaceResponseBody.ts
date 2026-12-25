@@ -13,7 +13,7 @@ export class GetWorkspaceResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The owner ID.
+   * The ID of the owner.
    * 
    * @example
    * 12345****
@@ -21,7 +21,7 @@ export class GetWorkspaceResponseBodyData extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * The ID of the region to which the workspace belongs.
+   * The ID of the region where the workspace resides.
    * 
    * @example
    * cn-hangzhou
@@ -38,8 +38,7 @@ export class GetWorkspaceResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The ID of the tenant.
-   * 
-   * > To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3322****
@@ -47,7 +46,7 @@ export class GetWorkspaceResponseBodyData extends $dara.Model {
   tid?: number;
   /**
    * @remarks
-   * The VPC ID.
+   * The ID of the virtual private cloud (VPC).
    * 
    * @example
    * vpc-xxxx
@@ -55,7 +54,7 @@ export class GetWorkspaceResponseBodyData extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the workspace.
    * 
    * @example
    * 863020290155****
@@ -107,12 +106,12 @@ export class GetWorkspaceResponseBodyData extends $dara.Model {
 export class GetWorkspaceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    */
   data?: GetWorkspaceResponseBodyData;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned if the request fails.
    * 
    * @example
    * UnknownError
@@ -120,7 +119,7 @@ export class GetWorkspaceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. You can use the request ID to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * FE8EE2F1-4880-46BC-A704-5CF63EAF****
@@ -128,10 +127,9 @@ export class GetWorkspaceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

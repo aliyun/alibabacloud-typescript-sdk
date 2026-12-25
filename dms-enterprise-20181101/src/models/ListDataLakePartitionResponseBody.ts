@@ -6,7 +6,7 @@ import { DLPartition } from "./Dlpartition";
 export class ListDataLakePartitionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code that is returned if the request failed.
+   * The error code returned when a request exception occurs.
    * 
    * @example
    * UnknownError
@@ -14,7 +14,7 @@ export class ListDataLakePartitionResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -22,7 +22,7 @@ export class ListDataLakePartitionResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 20
@@ -30,7 +30,7 @@ export class ListDataLakePartitionResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The information about the token.
+   * The token information.
    * 
    * @example
    * NesLoKLEdIZrKhDT7I2gS****
@@ -38,12 +38,12 @@ export class ListDataLakePartitionResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The queried partitions.
+   * The list of partitions.
    */
   partitionList?: DLPartition[];
   /**
    * @remarks
-   * The request ID. You can use the ID to query logs and troubleshoot issues.
+   * The request ID. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
@@ -51,10 +51,9 @@ export class ListDataLakePartitionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The call was successful.
-   * *   **false**
+   * Indicates whether the query was successful. Valid values:
+   * - **true**: The query was successful.
+   * - **false**: The query failed.
    * 
    * @example
    * true

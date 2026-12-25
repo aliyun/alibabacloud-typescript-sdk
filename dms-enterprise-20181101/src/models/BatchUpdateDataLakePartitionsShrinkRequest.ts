@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchUpdateDataLakePartitionsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the data directory.
+   * The name of the data catalog.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class BatchUpdateDataLakePartitionsShrinkRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The name of the database that you want to query.
+   * The name of the database.
    * 
    * This parameter is required.
    * 
@@ -35,14 +35,14 @@ export class BatchUpdateDataLakePartitionsShrinkRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The information about the created partition.
+   * The information about the partitions to be added.
    * 
    * This parameter is required.
    */
   partitionInputsShrink?: string;
   /**
    * @remarks
-   * The name of the table
+   * The name of the table.
    * 
    * This parameter is required.
    * 
@@ -52,9 +52,8 @@ export class BatchUpdateDataLakePartitionsShrinkRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

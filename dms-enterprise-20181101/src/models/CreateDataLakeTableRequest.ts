@@ -16,7 +16,7 @@ export class CreateDataLakeTableRequest extends $dara.Model {
   catalogName?: string;
   /**
    * @remarks
-   * The region where the data lake resides.
+   * The region of the data lake.
    * 
    * This parameter is required.
    * 
@@ -26,7 +26,7 @@ export class CreateDataLakeTableRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * This parameter is required.
    * 
@@ -36,16 +36,15 @@ export class CreateDataLakeTableRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The information about the table.
+   * The table information.
    * 
    * This parameter is required.
    */
   tableInput?: OpenStructDLTableInput;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > You can move the pointer over the profile picture in the upper-right corner of the DMS console to obtain the tenant ID.
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the DMS console.
    * 
    * @example
    * 3***

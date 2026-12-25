@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class CreateUploadFileJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the attachment file.
-   * 
-   * >  The file name must end with .txt or .sql. For example, the file name can be test.txt or test.sql.
+   * The file name.
+   * > The file name must end with .txt or .sql, such as test.txt or test.sql.
    * 
    * This parameter is required.
    * 
@@ -17,12 +16,11 @@ export class CreateUploadFileJobRequest extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The purpose of the attachment file. Valid values:
-   * 
-   * *   **datacorrect**: The file is uploaded to change data.
-   * *   **order_info_attachment**: The file is uploaded as an attachment in a ticket.
-   * *   **big-file**: The file is uploaded to import multiple data records at a time.
-   * *   **sqlreview**: The file is uploaded for SQL review.
+   * The purpose of the uploaded attachment. Valid values:
+   * - **datacorrect**: Data change ticket.
+   * - **order_info_attachment**: Ticket attachment.
+   * - **big-file**: Batch data import.
+   * - **sqlreview**: SQL review.
    * 
    * This parameter is required.
    * 
@@ -32,9 +30,8 @@ export class CreateUploadFileJobRequest extends $dara.Model {
   fileSource?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * >  You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+   * The tenant ID.
+   * > You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain this parameter.
    * 
    * @example
    * 3***
@@ -42,9 +39,8 @@ export class CreateUploadFileJobRequest extends $dara.Model {
   tid?: number;
   /**
    * @remarks
-   * The URL of the attachment file. The URL must be an HTTP URL or an HTTPS URL.
-   * 
-   * >  You can upload the attachment file to an Object Storage Service (OSS) bucket and obtain the URL of the file in the OSS console. For more information, see [Share objects](https://help.aliyun.com/document_detail/195674.html).
+   * The URL of the uploaded attachment. Only HTTP and HTTPS URLs are supported.
+   * > You can upload an object to a bucket and obtain the shared URL of the object. For more information, see [Share objects](https://help.aliyun.com/document_detail/195674.html).
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ExecuteDataCorrectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code.
+   * Error code.
    * 
    * @example
    * UnknownError
@@ -13,7 +13,7 @@ export class ExecuteDataCorrectResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message.
+   * Error message.
    * 
    * @example
    * Unknown server error
@@ -21,7 +21,7 @@ export class ExecuteDataCorrectResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * Request ID.
    * 
    * @example
    * EADDA791-2809-58CE-A303-743A77FF****
@@ -29,10 +29,11 @@ export class ExecuteDataCorrectResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the request succeeded. Returns:
    * 
-   * *   **true**: The request is successful.
-   * *   **false**: The request fails.
+   * - **true**: The request succeeded.
+   * 
+   * - **false**: The request failed.
    * 
    * @example
    * true

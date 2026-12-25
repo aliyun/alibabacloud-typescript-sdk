@@ -5,16 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class CheckBatchTableAccessPermissionResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
-   * The productKey is empty.
+   * NoPermission
    */
   errorMessage?: string;
   /**
    * @remarks
-   * *   **true**: Permission granted
-   * *   **false**: Permissions denied
+   * Indicates whether the user has the permission. Valid values:
+   * - **true**: The user has the permission.
+   * - **false**: The user does not have the permission.
    * 
    * @example
    * True
@@ -22,7 +23,7 @@ export class CheckBatchTableAccessPermissionResponseBodyData extends $dara.Model
   success?: string;
   /**
    * @remarks
-   * The name of the table.
+   * The table name.
    * 
    * @example
    * tab_add_teacher_record
@@ -61,7 +62,7 @@ export class CheckBatchTableAccessPermissionResponseBody extends $dara.Model {
   data?: CheckBatchTableAccessPermissionResponseBodyData[];
   /**
    * @remarks
-   * Error code.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -69,7 +70,7 @@ export class CheckBatchTableAccessPermissionResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * ID of the request.
+   * Id of the request
    * 
    * @example
    * B43AD641-49C2-5299-9E06-1B37EC1B****
@@ -77,10 +78,9 @@ export class CheckBatchTableAccessPermissionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class UpdateWorkspaceUserResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The dataset.
+   * 
    * @example
    * true
    */
@@ -17,6 +20,9 @@ export class UpdateWorkspaceUserResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */

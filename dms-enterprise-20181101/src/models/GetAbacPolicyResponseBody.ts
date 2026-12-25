@@ -70,6 +70,9 @@ export class GetAbacPolicyResponseBodyPolicy extends $dara.Model {
   /**
    * @remarks
    * The source of the policy. Valid values:
+   * 
+   * @example
+   * custom
    */
   policySource?: string;
   static names(): { [key: string]: string } {

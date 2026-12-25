@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AnswerSqlSyntaxByMetaAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the ID.
+   * The ID of the database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the database ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AnswerSqlSyntaxByMetaAgentRequest extends $dara.Model {
   dbId?: string;
   /**
    * @remarks
-   * The name of the selected model. You can use only Qwen series models.
+   * The name of the model to use. Only Qwen series models are supported.
    * 
    * @example
    * qwen-plus
@@ -26,7 +26,7 @@ export class AnswerSqlSyntaxByMetaAgentRequest extends $dara.Model {
    * The syntax question.
    * 
    * @example
-   * 怎么获取当前时间的字符串
+   * How to obtain the current time as a string
    */
   query?: string;
   static names(): { [key: string]: string } {

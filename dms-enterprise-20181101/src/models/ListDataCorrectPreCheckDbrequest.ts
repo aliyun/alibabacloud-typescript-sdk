@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataCorrectPreCheckDBRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ticket for the data change.
+   * The ID of the data change ticket.
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,8 @@ export class ListDataCorrectPreCheckDBRequest extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The number of the page to return.
-   * 
-   * Valid values: an integer that is greater than 0.
-   * 
+   * The current page number.
+   * Valid values: integers greater than 0
    * Default value: 1.
    * 
    * @example
@@ -35,7 +33,7 @@ export class ListDataCorrectPreCheckDBRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the ID of the tenant.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 4321****

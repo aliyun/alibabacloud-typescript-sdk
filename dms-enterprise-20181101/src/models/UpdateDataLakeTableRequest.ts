@@ -26,7 +26,7 @@ export class UpdateDataLakeTableRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * This parameter is required.
    * 
@@ -36,14 +36,14 @@ export class UpdateDataLakeTableRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The information about the table.
+   * The information of the table.
    * 
    * This parameter is required.
    */
   tableInput?: OpenStructDLTableInput;
   /**
    * @remarks
-   * The name of the updated table. If you do not need to update the table name, set the TableName and TableInput parameters to the same value.
+   * The name of the table to be updated. If you do not need to update the table name, keep this parameter consistent with the Name parameter in TableInput.
    * 
    * @example
    * 100g_customer
@@ -51,9 +51,8 @@ export class UpdateDataLakeTableRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * >  To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

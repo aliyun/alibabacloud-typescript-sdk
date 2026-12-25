@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddAuthorityTemplateItemsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the resource is added to the permission template.
+   * Indicates whether the resources were successfully added to the permission template.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class AddAuthorityTemplateItemsResponseBody extends $dara.Model {
   data?: boolean;
   /**
    * @remarks
-   * The error code returned if the request failed. The error code that is returned if the request failed.
+   * The error code. This parameter is returned only when the request fails.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class AddAuthorityTemplateItemsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -29,7 +29,7 @@ export class AddAuthorityTemplateItemsResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The request ID. You can use the ID to query logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 3D3FB827-E667-50DB-AD59-C83F8237FECB
@@ -38,9 +38,9 @@ export class AddAuthorityTemplateItemsResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
+   * - **true**: The request was successful.
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **false**: The request failed.
    * 
    * @example
    * true

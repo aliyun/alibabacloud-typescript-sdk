@@ -8,7 +8,7 @@ export class OptimizeSqlByMetaAgentResponseBodyData extends $dara.Model {
    * The answer.
    * 
    * @example
-   * SQL优化结果...
+   * SQL optimization result...
    */
   content?: string;
   /**

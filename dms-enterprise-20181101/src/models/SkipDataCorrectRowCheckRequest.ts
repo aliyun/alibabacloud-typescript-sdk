@@ -13,6 +13,13 @@ export class SkipDataCorrectRowCheckRequest extends $dara.Model {
    * 420****
    */
   orderId?: number;
+  /**
+   * @remarks
+   * The UID of the Alibaba Cloud account of the user who actually invokes the API.<props="china">For more information, see [Specify an API caller](https://help.aliyun.com/document_detail/2835451.html).
+   * 
+   * @example
+   * 21400447956867****
+   */
   realLoginUserUid?: string;
   /**
    * @remarks
@@ -21,7 +28,7 @@ export class SkipDataCorrectRowCheckRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * save test time
+   * Save testing time
    */
   reason?: string;
   /**

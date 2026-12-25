@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class SearchTableKnowledgeResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The answer content.
+   * 
    * @example
-   * SQL修复结果...
+   * SQL repair result..
    */
   content?: string;
   /**
+   * @remarks
+   * The session ID.
+   * 
    * @example
    * f63a6eed-0e3c-4564-8533-b1295db8d6ff
    */
@@ -37,13 +43,23 @@ export class SearchTableKnowledgeResponseBodyData extends $dara.Model {
 }
 
 export class SearchTableKnowledgeResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The returned data information.
+   */
   data?: SearchTableKnowledgeResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * UnknownError
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
    * UnknownError
    */
@@ -57,6 +73,11 @@ export class SearchTableKnowledgeResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
+   * 
    * @example
    * true
    */

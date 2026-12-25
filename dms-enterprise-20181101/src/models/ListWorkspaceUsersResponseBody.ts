@@ -12,11 +12,17 @@ export class ListWorkspaceUsersResponseBodyData extends $dara.Model {
    */
   dmsUserId?: number;
   /**
+   * @remarks
+   * The logon name of the user.
+   * 
    * @example
    * li
    */
   loginName?: string;
   /**
+   * @remarks
+   * The nickname of the user.
+   * 
    * @example
    * dynamic_320514_20250429102514
    */
@@ -47,13 +53,23 @@ export class ListWorkspaceUsersResponseBodyData extends $dara.Model {
 }
 
 export class ListWorkspaceUsersResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * Indicates whether the call is successful.
+   */
   data?: ListWorkspaceUsersResponseBodyData[];
   /**
+   * @remarks
+   * The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.
+   * 
    * @example
    * 20
    */
   maxResults?: number;
   /**
+   * @remarks
+   * The next token. This parameter is currently not used.
+   * 
    * @example
    * NesLoKLEdIZrKhDT7I2gS****
    */
@@ -67,11 +83,17 @@ export class ListWorkspaceUsersResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */
   success?: boolean;
   /**
+   * @remarks
+   * The total number of records.
+   * 
    * @example
    * 1
    */

@@ -98,9 +98,19 @@ export class CreateDifyInstanceRequest extends $dara.Model {
   dbInstancePassword?: string;
   /**
    * @example
+   * Host
+   */
+  dbManageType?: string;
+  /**
+   * @example
    * 2764278
    */
   dbResourceId?: number;
+  /**
+   * @example
+   * 8CU
+   */
+  dbResourceQuota?: string;
   /**
    * @example
    * 60
@@ -372,7 +382,9 @@ export class CreateDifyInstanceRequest extends $dara.Model {
       dbInstanceCategory: 'DbInstanceCategory',
       dbInstanceClass: 'DbInstanceClass',
       dbInstancePassword: 'DbInstancePassword',
+      dbManageType: 'DbManageType',
       dbResourceId: 'DbResourceId',
+      dbResourceQuota: 'DbResourceQuota',
       dbStorageSize: 'DbStorageSize',
       dbStorageType: 'DbStorageType',
       difyInstanceName: 'DifyInstanceName',
@@ -439,7 +451,9 @@ export class CreateDifyInstanceRequest extends $dara.Model {
       dbInstanceCategory: 'string',
       dbInstanceClass: 'string',
       dbInstancePassword: 'string',
+      dbManageType: 'string',
       dbResourceId: 'number',
+      dbResourceQuota: 'string',
       dbStorageSize: 'string',
       dbStorageType: 'string',
       difyInstanceName: 'string',

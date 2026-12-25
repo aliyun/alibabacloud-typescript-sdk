@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAbacPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The content of the policy.
+   * The content of the access policy.
    * 
    * @example
    * {
@@ -29,7 +29,7 @@ export class UpdateAbacPolicyRequest extends $dara.Model {
   abacPolicyContent?: string;
   /**
    * @remarks
-   * The description of the policy.
+   * The description of the access policy.
    * 
    * @example
    * test
@@ -37,7 +37,7 @@ export class UpdateAbacPolicyRequest extends $dara.Model {
   abacPolicyDesc?: string;
   /**
    * @remarks
-   * The ID of the policy.
+   * The ID of the access policy.
    * 
    * This parameter is required.
    * 
@@ -47,7 +47,7 @@ export class UpdateAbacPolicyRequest extends $dara.Model {
   abacPolicyId?: number;
   /**
    * @remarks
-   * The name of the permission policy.
+   * The name of the access policy.
    * 
    * @example
    * policy_test
@@ -56,8 +56,7 @@ export class UpdateAbacPolicyRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the tenant.
-   * 
-   * > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

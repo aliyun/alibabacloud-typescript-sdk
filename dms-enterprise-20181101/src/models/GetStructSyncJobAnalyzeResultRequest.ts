@@ -5,13 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetStructSyncJobAnalyzeResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the comparison. Valid values:
-   * 
-   * *   **CREATE_TABLE**: compares the created tables.
-   * *   **ALTER_TABLE**: compares the modified tables.
-   * *   **EQUAL_TABLE**: compares the identical tables.
-   * *   **PASS_TABLE**: compares the tables that are skipped during schema synchronization.
-   * *   **NOT_COMPARE**: does not compare tables.
+   * The comparison type. Valid values:
+   * - **CREATE_TABLE**: Create a table.
+   * - **ALTER_TABLE**: Modify a table.
+   * - **EQUAL_TABLE**: Identical tables.
+   * - **PASS_TABLE**: Skipped tables.
+   * - **NOT_COMPARE**: Tables to be analyzed.
    * 
    * @example
    * CREATE_TABLE
@@ -19,7 +18,7 @@ export class GetStructSyncJobAnalyzeResultRequest extends $dara.Model {
   compareType?: string;
   /**
    * @remarks
-   * The ID of the ticket.
+   * The ticket ID.
    * 
    * This parameter is required.
    * 
@@ -29,7 +28,7 @@ export class GetStructSyncJobAnalyzeResultRequest extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The number of the page to return.
+   * The page number.
    * 
    * @example
    * 1
@@ -37,7 +36,7 @@ export class GetStructSyncJobAnalyzeResultRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * @example
    * 20
@@ -45,9 +44,8 @@ export class GetStructSyncJobAnalyzeResultRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 1

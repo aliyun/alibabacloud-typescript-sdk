@@ -22,7 +22,7 @@ export class ListWorkspacesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries to return on each page.
    * 
    * @example
    * 10
@@ -30,7 +30,7 @@ export class ListWorkspacesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region in which the bucket is located.
+   * The region.
    * 
    * @example
    * cn-hangzhou
@@ -54,9 +54,9 @@ export class ListWorkspacesRequest extends $dara.Model {
   serviceAccountId?: number;
   /**
    * @remarks
-   * The virtual private cloud (VPC) ID.
+   * The ID of the virtual private cloud (VPC).
    * 
-   * > This parameter cannot be used as a filter.
+   * > This parameter cannot be used for filtering at this time.
    * 
    * @example
    * vpc-bp10wnlcmor****

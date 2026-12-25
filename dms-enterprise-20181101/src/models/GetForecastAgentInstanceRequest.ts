@@ -1,0 +1,34 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class GetForecastAgentInstanceRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The region where the data lake resides.
+   * 
+   * @example
+   * cn-hangzhou
+   */
+  dataRegion?: string;
+  static names(): { [key: string]: string } {
+    return {
+      dataRegion: 'DataRegion',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      dataRegion: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+

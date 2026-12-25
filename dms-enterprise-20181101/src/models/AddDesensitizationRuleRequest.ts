@@ -5,30 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class AddDesensitizationRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameters of the algorithm.
+   * The algorithm parameters.
    */
   functionParams?: { [key: string]: string }[];
   /**
    * @remarks
-   * The type of the masking algorithm.
-   * 
-   * Valid values:
-   * 
-   * *   FIX_POS : masks characters in the specified position.
-   * *   DATE_ROUNDING: rounds the date.
-   * *   PLAINTEXT: does not mask data.
-   * *   SHA1: masks characters by using the secure hash algorithm 1 (SHA-1)
-   * *   HMAC: masks characters by using the hash-based message authentication code (HMAC).
-   * *   STRING_TRANSFORM: shift characters.
-   * *   NUMBER_ROUNDING: rounds numbers.
-   * *   AES: masks characters by using the advanced encryption standard (AES) algorithm.
-   * *   SHA256: masks characters by using SHA-256 algorithm.
-   * *   DES: masks characters by using the data encryption standard (DES) algorithm.
-   * *   MAP_REPLACE: masks the mapped data.
-   * *   FIX_CHAR: masks fixed characters.
-   * *   DEFAULT: masks all characters.
-   * *   RANDOM_REPLACE: randomly replaces characters.
-   * *   MD5: masks characters by using the MD5 algorithm.
+   * The type of the data masking algorithm.
    * 
    * This parameter is required.
    * 
@@ -41,7 +23,7 @@ export class AddDesensitizationRuleRequest extends $dara.Model {
    * The description of the rule.
    * 
    * @example
-   * hash algorithm
+   * Hash algorithm
    */
   ruleDescription?: string;
   /**
@@ -51,62 +33,12 @@ export class AddDesensitizationRuleRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * desensitization algorithm test
+   * Data masking algorithm test
    */
   ruleName?: string;
   /**
    * @remarks
-   * The masking algorithm.
-   * 
-   * Valid values:
-   * 
-   * *   PLAINTEXT
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   TRANSFORM
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   ENCRYPT
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   REPLACE
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   HASH
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   MASK
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
+   * The data masking algorithm.
    * 
    * This parameter is required.
    * 
@@ -117,8 +49,7 @@ export class AddDesensitizationRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The tenant ID.
-   * 
-   * >  To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+   * > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***

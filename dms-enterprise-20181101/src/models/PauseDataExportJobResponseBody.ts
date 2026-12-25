@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PauseDataExportJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code returned if the call fails.
    * 
    * @example
    * UnknownError
@@ -13,7 +13,7 @@ export class PauseDataExportJobResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class PauseDataExportJobResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request. You can use the request ID to locate logs and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 7FAD400F-7A5C-4193-8F9A-39D86C4F0231
@@ -30,9 +30,8 @@ export class PauseDataExportJobResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

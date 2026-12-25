@@ -86,7 +86,7 @@ export class ListTasksInTaskFlowResponseBody extends $dara.Model {
    * The error message returned if the request failed.
    * 
    * @example
-   * UnknownError
+   * The task flow does not exist or you do not have the required permissions.
    */
   errorMessage?: string;
   /**

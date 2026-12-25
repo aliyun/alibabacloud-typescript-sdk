@@ -47,7 +47,7 @@ export class OpenStructDLTableInput extends $dara.Model {
   location?: string;
   /**
    * @remarks
-   * The ID of the user who last modified the table.
+   * The user who last modified the table.
    * 
    * @example
    * 1410769
@@ -55,7 +55,7 @@ export class OpenStructDLTableInput extends $dara.Model {
   modifierId?: number;
   /**
    * @remarks
-   * The table name.
+   * The name of the table.
    * 
    * @example
    * 100g_customer
@@ -79,12 +79,17 @@ export class OpenStructDLTableInput extends $dara.Model {
   ownerType?: string;
   /**
    * @remarks
-   * The key-value pairs.
+   * The key-value pair parameters.
+   * 
+   * @example
+   * {
+   *       "EXTERNAL": "TRUE",
+   *       "delta.minReaderVersion": "1"}
    */
   parameters?: { [key: string]: string };
   /**
    * @remarks
-   * The column attributes of the table.
+   * The list of column properties of the table.
    */
   partitionKeys?: DLColumn[];
   /**
@@ -97,12 +102,12 @@ export class OpenStructDLTableInput extends $dara.Model {
   retention?: number;
   /**
    * @remarks
-   * The description of data storage, including the storage characteristics and format of the table.
+   * The storage descriptor, which contains the storage characteristics and format details of the table.
    */
   storageDescriptor?: DLStorageDescriptor;
   /**
    * @remarks
-   * The type of the metadata table. Valid values: MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, and MATERIALIZED_VIEW.
+   * The type of the metadata table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.
    * 
    * @example
    * EXTERNAL_TABLE
@@ -110,7 +115,7 @@ export class OpenStructDLTableInput extends $dara.Model {
   tableType?: string;
   /**
    * @remarks
-   * The expanded text of the view if the table type is view.
+   * The expanded text of the view if the table is a view.
    * 
    * @example
    * ""
@@ -118,7 +123,7 @@ export class OpenStructDLTableInput extends $dara.Model {
   viewExpandedText?: string;
   /**
    * @remarks
-   * The original text of the view if the table type is view.
+   * The original text of the view if the table is a view.
    * 
    * @example
    * ""

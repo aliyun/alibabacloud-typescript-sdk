@@ -6,12 +6,12 @@ import { MetaCategory } from "./MetaCategory";
 export class UpdateMetaCategoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the category.
+   * The category information.
    */
   category?: MetaCategory;
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code returned when a request exception occurs.
    * 
    * @example
    * UnknownError
@@ -19,7 +19,7 @@ export class UpdateMetaCategoryResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -35,10 +35,10 @@ export class UpdateMetaCategoryResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
    * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **false**: The request fails.
    * 
    * @example
    * true

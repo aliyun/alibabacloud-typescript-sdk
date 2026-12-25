@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateTaskFlowTimeVariablesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node ID.
+   * The task flow ID. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -15,9 +15,8 @@ export class UpdateTaskFlowTimeVariablesRequest extends $dara.Model {
   dagId?: number;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > :To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+   * The tenant ID.
+   * > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***
@@ -25,7 +24,7 @@ export class UpdateTaskFlowTimeVariablesRequest extends $dara.Model {
   tid?: number;
   /**
    * @remarks
-   * The time variables for the task flow.
+   * The time variables of the task flow.
    * 
    * This parameter is required.
    * 

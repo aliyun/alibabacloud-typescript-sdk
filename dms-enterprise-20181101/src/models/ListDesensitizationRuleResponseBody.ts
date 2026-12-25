@@ -40,7 +40,7 @@ export class ListDesensitizationRuleResponseBodyDesensitizationRuleList extends 
    * The name of the user who last modified the masking rule.
    * 
    * @example
-   * test user
+   * Test user
    */
   lastModifierName?: string;
   /**
@@ -56,7 +56,7 @@ export class ListDesensitizationRuleResponseBodyDesensitizationRuleList extends 
    * The description of the rule.
    * 
    * @example
-   * hash desensitization algorithm
+   * Hash desensitization algorithm
    */
   ruleDesc?: string;
   /**
@@ -72,7 +72,7 @@ export class ListDesensitizationRuleResponseBodyDesensitizationRuleList extends 
    * The name of the masking rule.
    * 
    * @example
-   * default desensitization rule test
+   * Data masking rule test
    */
   ruleName?: string;
   /**

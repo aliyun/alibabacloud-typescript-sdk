@@ -14,7 +14,7 @@ export class BatchCreateDataLakePartitionsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request failed.
+   * The error message returned if the call fails.
    * 
    * @example
    * UnknownError
@@ -22,12 +22,12 @@ export class BatchCreateDataLakePartitionsResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The details about the new partitions. This parameter is returned when the NeedResult parameter is set to true.
+   * The list of created partitions. This field is returned when the NeedResult parameter is set to true.
    */
   partitions?: DLPartition[];
   /**
    * @remarks
-   * The request ID. You can use the ID to query logs and troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
@@ -35,10 +35,11 @@ export class BatchCreateDataLakePartitionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * *   **true**: The request succeeded.
-   * *   **false**: The request failed.
+   * - **true**: The request is successful.
+   * 
+   * - **false**: The request fails.
    * 
    * @example
    * true

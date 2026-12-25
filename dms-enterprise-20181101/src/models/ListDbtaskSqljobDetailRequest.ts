@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDBTaskSQLJobDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the SQL task. You can call the [ListDBTaskSQLJob](https://help.aliyun.com/document_detail/207049.html) operation to query the SQL task ID.
+   * The ID of the SQL task. You can call the [ListDBTaskSQLJob](https://help.aliyun.com/document_detail/207049.html) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class ListDBTaskSQLJobDetailRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 3***

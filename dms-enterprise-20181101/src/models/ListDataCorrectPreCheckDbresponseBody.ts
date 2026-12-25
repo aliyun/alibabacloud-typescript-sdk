@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataCorrectPreCheckDBResponseBodyPreCheckDBList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the database.
+   * The database ID.
    * 
    * @example
    * 43***
@@ -13,7 +13,7 @@ export class ListDataCorrectPreCheckDBResponseBodyPreCheckDBList extends $dara.M
   dbId?: number;
   /**
    * @remarks
-   * The name of the database.
+   * The database name.
    * 
    * @example
    * test@localhost:3306
@@ -55,7 +55,7 @@ export class ListDataCorrectPreCheckDBResponseBodyPreCheckDBList extends $dara.M
 export class ListDataCorrectPreCheckDBResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -63,7 +63,7 @@ export class ListDataCorrectPreCheckDBResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned.
+   * The error message.
    * 
    * @example
    * UnknownError
@@ -71,12 +71,12 @@ export class ListDataCorrectPreCheckDBResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The information about the databases that are involved in the precheck.
+   * The list of database information in the precheck phase.
    */
   preCheckDBList?: ListDataCorrectPreCheckDBResponseBodyPreCheckDBList[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 95A972AF-FAED-4768-9360-7C0DF5D594D0

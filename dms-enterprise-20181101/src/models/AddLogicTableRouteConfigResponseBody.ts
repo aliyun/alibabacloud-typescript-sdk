@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddLogicTableRouteConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -13,7 +13,7 @@ export class AddLogicTableRouteConfigResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned.
+   * The error message.
    * 
    * @example
    * can not find table, tableId : 11133
@@ -21,7 +21,7 @@ export class AddLogicTableRouteConfigResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * B43AD641-49C2-5299-9E06-1B37EC1B****
@@ -30,7 +30,6 @@ export class AddLogicTableRouteConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
    * - **true**: The request was successful.
    * - **false**: The request failed.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateProxyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned.
+   * The error code.
    * 
    * @example
    * InvalidParameterValid
@@ -13,10 +13,10 @@ export class CreateProxyResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned.
+   * The error message.
    * 
    * @example
-   * the instance proxy already exists.
+   * Instance proxy already exists.
    */
   errorMessage?: string;
   /**
@@ -29,7 +29,7 @@ export class CreateProxyResponseBody extends $dara.Model {
   proxyId?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 4FFD154E-F57F-5374-B568-D6276F15****
@@ -37,10 +37,9 @@ export class CreateProxyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - **true**: The request was successful.
-   * - **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

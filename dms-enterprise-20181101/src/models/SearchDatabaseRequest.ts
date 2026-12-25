@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SearchDatabaseRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+   * The type of the database. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
    * 
    * @example
    * MYSQL
@@ -13,7 +13,7 @@ export class SearchDatabaseRequest extends $dara.Model {
   dbType?: string;
   /**
    * @remarks
-   * The environment type of the database. For more information, see [Change the environment type of an instance](https://help.aliyun.com/document_detail/163309.html).
+   * The environment type of the database. For more information, see [Instance environments](https://help.aliyun.com/document_detail/163309.html).
    * 
    * @example
    * test
@@ -21,7 +21,7 @@ export class SearchDatabaseRequest extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The number of the page to return.
+   * The page number.
    * 
    * @example
    * 1
@@ -29,16 +29,23 @@ export class SearchDatabaseRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The Alibaba Cloud account UID of the user who actually calls the API operation.
+   * 
+   * @example
+   * 21400447956867****
+   */
   realLoginUserUid?: string;
   /**
    * @remarks
-   * The keyword that is used to search for databases.
+   * The keyword used to search for database names.
    * 
    * @example
    * testdb
@@ -46,12 +53,11 @@ export class SearchDatabaseRequest extends $dara.Model {
   searchKey?: string;
   /**
    * @remarks
-   * The query range based on permissions. Valid values:
-   * 
-   * *   **HAS_PERMSSION**: searches for databases on which the current user has permissions.
-   * *   **OWNER**: searches for databases owned by the current user.
-   * *   **MY_FOCUS**: searches for databases that the current user follows.
-   * *   **UNKNOWN**: searches for all databases.
+   * The permission scope. Valid values:
+   * - **HAS_PERMSSION**: Databases on which you have permissions.
+   * - **OWNER**: Databases that you own.
+   * - **MY_FOCUS**: Databases that you follow.
+   * - **UNKNOWN**: No limit.
    * 
    * @example
    * HAS_PERMSSION
@@ -59,11 +65,10 @@ export class SearchDatabaseRequest extends $dara.Model {
   searchRange?: string;
   /**
    * @remarks
-   * The category of the database. Valid values:
-   * 
-   * *   **DB**: single database or logical database.
-   * *   **SINGLE_DB**: single database.
-   * *   **LOGIC_DB**: logical database.
+   * The search target. Valid values:
+   * - **DB**: No limit. Physical and logical databases are not distinguished.
+   * - **SINGLE_DB**: Physical databases.
+   * - **LOGIC_DB**: Logical databases.
    * 
    * @example
    * SINGLE_DB
@@ -71,7 +76,7 @@ export class SearchDatabaseRequest extends $dara.Model {
   searchTarget?: string;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 3***

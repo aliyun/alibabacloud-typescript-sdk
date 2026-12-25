@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateTaskConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The advanced configuration for the node. The value of this parameter must be a JSON string.
+   * The advanced configuration of the node. The value is in JSON string format.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class UpdateTaskConfigRequest extends $dara.Model {
   nodeConfig?: string;
   /**
    * @remarks
-   * The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node ID.
+   * The node ID. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class UpdateTaskConfigRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
    * 
    * @example
    * 3***

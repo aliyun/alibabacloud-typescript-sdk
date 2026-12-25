@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BackFillResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the execution record of the task flow.
+   * The ID of the task flow execution record. You can obtain this parameter by calling the [ListTaskFlowInstance](https://help.aliyun.com/document_detail/424689.html) operation.
    * 
    * @example
    * 47****
@@ -13,7 +13,7 @@ export class BackFillResponseBody extends $dara.Model {
   dagInstanceId?: number;
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code.
    * 
    * @example
    * UnknownError
@@ -21,7 +21,7 @@ export class BackFillResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned if the call failed.
    * 
    * @example
    * UnknownError
@@ -29,15 +29,15 @@ export class BackFillResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the node.
+   * Same as DagInstanceId.
    * 
    * @example
-   * 43****
+   * 47****
    */
   nodeId?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 7FAD400F-7A5C-4193-8F9A-39D86C4F0231
@@ -46,9 +46,8 @@ export class BackFillResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

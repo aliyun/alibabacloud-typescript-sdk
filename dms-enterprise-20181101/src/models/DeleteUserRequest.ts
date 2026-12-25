@@ -5,22 +5,21 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteUserRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the tenant. 
-   * 
-   * >  To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see the "View information about the current tenant" section of the [Manage DMS tenants](https://www.alibabacloud.com/help/en/data-management-service/latest/manage-dms-tenants) topic.
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
-   * -1
+   * 23****
    */
   tid?: number;
   /**
    * @remarks
-   * The unique ID (UID) of Alibaba Cloud account to delete.
+   * The UID of the Alibaba Cloud account.
    * 
    * This parameter is required.
    * 
    * @example
-   * 12345
+   * 16488219****
    */
   uid?: string;
   static names(): { [key: string]: string } {

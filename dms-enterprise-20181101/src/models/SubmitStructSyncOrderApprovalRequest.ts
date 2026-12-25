@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitStructSyncOrderApprovalRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ticket.
+   * The ticket ID.
    * 
    * This parameter is required.
    * 
@@ -15,9 +15,8 @@ export class SubmitStructSyncOrderApprovalRequest extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+   * The tenant ID.
+   * > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 1

@@ -15,7 +15,7 @@ export class ListDataLakeTablebaseInfoRequest extends $dara.Model {
   catalogName?: string;
   /**
    * @remarks
-   * The region where the data lake resides.
+   * The region of the data lake.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ListDataLakeTablebaseInfoRequest extends $dara.Model {
   dataRegion?: string;
   /**
    * @remarks
-   * The name of the database to which the table belongs.
+   * The name of the database where the table resides.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class ListDataLakeTablebaseInfoRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The page number.
+   * The page number of the list for paging in a paged query.
    * 
    * @example
    * 1
@@ -43,7 +43,7 @@ export class ListDataLakeTablebaseInfoRequest extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of rows per page for paging in a paged query.
    * 
    * @example
    * 10
@@ -51,7 +51,7 @@ export class ListDataLakeTablebaseInfoRequest extends $dara.Model {
   rows?: number;
   /**
    * @remarks
-   * The keyword that is used to search for tables.
+   * The keyword used to search for table names.
    * 
    * @example
    * test
@@ -59,7 +59,7 @@ export class ListDataLakeTablebaseInfoRequest extends $dara.Model {
   searchKey?: string;
   /**
    * @remarks
-   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 3***

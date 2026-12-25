@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateTaskFlowScheduleRequest extends $dara.Model {
   /**
    * @remarks
-   * The start of the time range for scheduling.
+   * The start time of timed scheduling. The task flow is not scheduled before this point in time.
    * 
    * @example
    * CronBeginDate_test
@@ -13,7 +13,7 @@ export class UpdateTaskFlowScheduleRequest extends $dara.Model {
   cronBeginDate?: string;
   /**
    * @remarks
-   * The end of the time range for scheduling.
+   * The end time of timed scheduling. The task flow is not scheduled after this point in time.
    * 
    * @example
    * CronEndDate_test
@@ -29,13 +29,11 @@ export class UpdateTaskFlowScheduleRequest extends $dara.Model {
   cronStr?: string;
   /**
    * @remarks
-   * The type of the scheduling cycle. Valid values:
-   * 
-   * *   **MINUTE**: scheduling by minute
-   * *   **HOUR**: scheduling by hour
-   * *   **DAY**: scheduling by day
-   * *   **WEEK**: scheduling by week
-   * *   **MONTH**: scheduling by month
+   * The scheduling cycle type. Valid values:
+   * - **HOUR**: hourly scheduling
+   * - **DAY**: daily scheduling
+   * - **WEEK**: weekly scheduling
+   * - **MONTH**: monthly scheduling
    * 
    * @example
    * HOUR
@@ -43,7 +41,7 @@ export class UpdateTaskFlowScheduleRequest extends $dara.Model {
   cronType?: string;
   /**
    * @remarks
-   * The ID of the task flow.
+   * The task flow ID, which is the unique identifier of the task flow.
    * 
    * This parameter is required.
    * 
@@ -53,7 +51,7 @@ export class UpdateTaskFlowScheduleRequest extends $dara.Model {
   dagId?: number;
   /**
    * @remarks
-   * The event scheduling configuration. The value of this parameter is a JSON string.
+   * The event scheduling configuration in JSON string format.
    * 
    * This parameter is required.
    * 
@@ -63,22 +61,21 @@ export class UpdateTaskFlowScheduleRequest extends $dara.Model {
   scheduleParam?: string;
   /**
    * @remarks
-   * Specifies whether to enable scheduling. Valid values:
+   * Specifies whether to enable scheduling.
    * 
-   * *   **Enable**
-   * *   **Disable**
+   * - **true**
+   * - **false**
    * 
    * This parameter is required.
    * 
    * @example
-   * Disable
+   * false
    */
   scheduleSwitch?: boolean;
   /**
    * @remarks
-   * The ID of the tenant.
-   * 
-   * > : To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+   * The tenant ID.
+   * > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
    * 
    * @example
    * 3***
@@ -86,7 +83,7 @@ export class UpdateTaskFlowScheduleRequest extends $dara.Model {
   tid?: number;
   /**
    * @remarks
-   * The time zone. The default time zone is UTC+8 (Asia/Shanghai).
+   * The time zone setting. Default value: Asia/Shanghai (UTC+8).
    * 
    * @example
    * Asia/Shanghai
@@ -94,10 +91,9 @@ export class UpdateTaskFlowScheduleRequest extends $dara.Model {
   timeZoneId?: string;
   /**
    * @remarks
-   * The mode in which the task flow is triggered. Valid values:
-   * 
-   * *   **Cron**: The task flow is triggered based on timed scheduling.
-   * *   **Event**: The task flow is triggered by events.
+   * The trigger type. Valid values:
+   * - **Cron**: timed scheduling
+   * - **Event**: event-triggered
    * 
    * This parameter is required.
    * 

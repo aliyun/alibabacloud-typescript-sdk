@@ -222,7 +222,7 @@ export class GetDatabaseExportOrderDetailResponseBodyDatabaseExportOrderDetail e
    * The business background information of the database export ticket.
    * 
    * @example
-   * test
+   * Test
    */
   comment?: string;
   /**
@@ -284,7 +284,7 @@ export class GetDatabaseExportOrderDetailResponseBodyDatabaseExportOrderDetail e
    * The status description of the workflow.
    * 
    * @example
-   * ticket approval
+   * Ticket approval in progress.
    */
   workflowStatusDesc?: string;
   static names(): { [key: string]: string } {

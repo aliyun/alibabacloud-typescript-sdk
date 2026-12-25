@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateStandardGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the database engine. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+   * The database engine type of the instance. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
    * 
    * This parameter is required.
    * 
@@ -20,7 +20,7 @@ export class CreateStandardGroupRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * test_rule
+   * Finance production environment instance rule
    */
   description?: string;
   /**
@@ -30,12 +30,12 @@ export class CreateStandardGroupRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * test_group
+   * Finance-production
    */
   groupName?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * @example
    * 3000

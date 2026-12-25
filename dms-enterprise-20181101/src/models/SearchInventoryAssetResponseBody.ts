@@ -4,8 +4,15 @@ import { TableKnowledgeVO } from "./TableKnowledgeVo";
 
 
 export class SearchInventoryAssetResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The list of table assets.
+   */
   items?: TableKnowledgeVO[];
   /**
+   * @remarks
+   * The total number of entries.
+   * 
    * @example
    * 50
    */
@@ -37,13 +44,23 @@ export class SearchInventoryAssetResponseBodyData extends $dara.Model {
 }
 
 export class SearchInventoryAssetResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The paginated results of table assets.
+   */
   data?: SearchInventoryAssetResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * UnknownError
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
    * UnknownError
    */
@@ -57,6 +74,11 @@ export class SearchInventoryAssetResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
+   * 
    * @example
    * true
    */

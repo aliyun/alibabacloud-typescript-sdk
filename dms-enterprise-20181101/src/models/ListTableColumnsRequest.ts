@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTableColumnsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of a physical database: You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the physical database ID.
+   * The physical database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -16,8 +16,7 @@ export class ListTableColumnsRequest extends $dara.Model {
   /**
    * @remarks
    * The table name.
-   * 
-   * >  You can also call the [ListTables](https://help.aliyun.com/document_detail/141878.html) operation to query the table name.
+   * > You can call the [ListTables](https://help.aliyun.com/document_detail/141878.html) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -27,7 +26,7 @@ export class ListTableColumnsRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The schema name of the table, which is required only for SQL Server instances.
+   * The table schema name. This parameter is required only for SQL Server and must be set to the schema name.
    * 
    * @example
    * dbo
@@ -35,7 +34,7 @@ export class ListTableColumnsRequest extends $dara.Model {
   tableSchemaName?: string;
   /**
    * @remarks
-   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+   * The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 3***
