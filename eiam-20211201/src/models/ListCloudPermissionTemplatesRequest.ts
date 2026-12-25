@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCloudPermissionTemplatesRequest extends $dara.Model {
   /**
    * @remarks
-   * The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+   * The approval exemption status. Valid values: enabled and disabled. If this parameter is not specified, this condition is not applied and is intersected with other conditions.
    * 
    * @example
    * enabled
@@ -23,7 +23,7 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
   cloudAccountId?: string;
   /**
    * @remarks
-   * Filters the results by template name prefix.
+   * The prefix of the template name used for matching.
    * 
    * @example
    * AdminAccess
@@ -31,7 +31,7 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
   cloudPermissionTemplateNamePrefix?: string;
   /**
    * @remarks
-   * Filters the results by permission template sharing mode. Valid values: shared and exclusive. If you do not specify this parameter, no filtering is applied.
+   * The sharing mode of the permission template used for filtering. Valid values: shared and exclusive. If this parameter is not specified, no filtering is applied.
    * 
    * @example
    * shared
@@ -39,7 +39,7 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
   cloudPermissionTemplateSharingMode?: string;
   /**
    * @remarks
-   * Filters the results by permission template usage type. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
+   * The usage type of the permission template used for filtering. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
    * 
    * @example
    * user
@@ -47,7 +47,7 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
   cloudPermissionTemplateUsageType?: string;
   /**
    * @remarks
-   * Filters the results by creator type. Valid values: idaas_admin and idaas_user.
+   * The creator type used for filtering. Valid values: idaas_admin and idaas_user.
    * 
    * @example
    * idaas_user
@@ -65,7 +65,7 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page in paging. Default value: 20. Maximum value: 100.
+   * The maximum number of entries to return on each page in a paged query. This parameter is used for paging. Default value: 20. Maximum value: 100.
    * 
    * @example
    * 20
@@ -73,7 +73,7 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The query token. The value is the NextToken parameter value returned by the previous API call.
+   * The pagination token. Set this parameter to the value of NextToken returned from the previous API call.
    * 
    * @example
    * NTxxxxxexample
@@ -81,7 +81,7 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+   * The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is not specified, this condition is not applied and is intersected with other conditions.
    * 
    * @example
    * initializing

@@ -1889,6 +1889,14 @@ export default class Client extends OpenApi {
       query["InstanceId"] = request.instanceId;
     }
 
+    if (!$dara.isNull(request.roleMaxSessionDurationSeconds)) {
+      query["RoleMaxSessionDurationSeconds"] = request.roleMaxSessionDurationSeconds;
+    }
+
+    if (!$dara.isNull(request.stsTokenDefaultDurationSeconds)) {
+      query["StsTokenDefaultDurationSeconds"] = request.stsTokenDefaultDurationSeconds;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -12337,7 +12345,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of one or more permission templates by using paging.
+   * Queries the information of one or more permission templates by using a paged query. This operation supports paging.
    * 
    * @param request - ListCloudPermissionTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12404,7 +12412,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of one or more permission templates by using paging.
+   * Queries the information of one or more permission templates by using a paged query. This operation supports paging.
    * 
    * @param request - ListCloudPermissionTemplatesRequest
    * @returns ListCloudPermissionTemplatesResponse
@@ -18754,6 +18762,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.roleMaxSessionDurationSeconds)) {
+      query["RoleMaxSessionDurationSeconds"] = request.roleMaxSessionDurationSeconds;
+    }
+
+    if (!$dara.isNull(request.stsTokenDefaultDurationSeconds)) {
+      query["StsTokenDefaultDurationSeconds"] = request.stsTokenDefaultDurationSeconds;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({

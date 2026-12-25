@@ -104,7 +104,7 @@ export class CreateCloudPermissionTemplateRequestCloudAccountResources extends $
 export class CreateCloudPermissionTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether users can apply for the template. Default value: true.
+   * Specifies whether users are allowed to apply for the permission template. Default value: true.
    * 
    * @example
    * true
@@ -117,7 +117,7 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
   applicableScope?: CreateCloudPermissionTemplateRequestApplicableScope;
   /**
    * @remarks
-   * The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
+   * The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
    * 
    * @example
    * disabled
@@ -125,7 +125,7 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
   approvalExemptStatus?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * client-token-example
@@ -182,6 +182,22 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
    * idaas_ue2jvisn35ea5lmthk267xxxxx
    */
   instanceId?: string;
+  /**
+   * @remarks
+   * The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.
+   * 
+   * @example
+   * 43200
+   */
+  roleMaxSessionDurationSeconds?: number;
+  /**
+   * @remarks
+   * The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.
+   * 
+   * @example
+   * 7200
+   */
+  stsTokenDefaultDurationSeconds?: number;
   static names(): { [key: string]: string } {
     return {
       allowRequest: 'AllowRequest',
@@ -194,6 +210,8 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
       cloudPermissionTemplateUsageType: 'CloudPermissionTemplateUsageType',
       description: 'Description',
       instanceId: 'InstanceId',
+      roleMaxSessionDurationSeconds: 'RoleMaxSessionDurationSeconds',
+      stsTokenDefaultDurationSeconds: 'StsTokenDefaultDurationSeconds',
     };
   }
 
@@ -209,6 +227,8 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
       cloudPermissionTemplateUsageType: 'string',
       description: 'string',
       instanceId: 'string',
+      roleMaxSessionDurationSeconds: 'number',
+      stsTokenDefaultDurationSeconds: 'number',
     };
   }
 

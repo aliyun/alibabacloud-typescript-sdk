@@ -76,7 +76,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesClo
    * The name of the creator.
    * 
    * @example
-   * Zhang San
+   * John Doe
    */
   creatorName?: string;
   /**
@@ -115,7 +115,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesClo
 export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult extends $dara.Model {
   /**
    * @remarks
-   * The error code returned when the initialization fails.
+   * The error code returned when initialization fails.
    * 
    * @example
    * CloudPermissionTemplate.AsyncInitError
@@ -123,7 +123,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesClo
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned when the initialization fails.
+   * The error message returned when initialization fails.
    * 
    * @example
    * Failed to initialize the permission template. Try again later
@@ -175,7 +175,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   applicableScope?: ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope;
   /**
    * @remarks
-   * The approval exemption status of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
+   * The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
    * 
    * @example
    * disabled
@@ -183,7 +183,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   approvalExemptStatus?: string;
   /**
    * @remarks
-   * The ID of the cloud account to which the template belongs.
+   * The ID of the associated cloud account.
    * 
    * @example
    * ca_01kmegjc11qa1txxxxx
@@ -289,12 +289,20 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   permissionEntityId?: string;
   /**
    * @remarks
-   * The type of the permission entity. Valid value: cloud_account_role.
+   * The type of the permission entity. Fixed value: cloud_account_role.
    * 
    * @example
    * cloud_account_role
    */
   permissionEntityType?: string;
+  /**
+   * @remarks
+   * The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.
+   * 
+   * @example
+   * 43200
+   */
+  roleMaxSessionDurationSeconds?: number;
   /**
    * @remarks
    * The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
@@ -305,7 +313,15 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   status?: string;
   /**
    * @remarks
-   * The last update time in UNIX timestamp format, in milliseconds.
+   * The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+   * 
+   * @example
+   * 7200
+   */
+  stsTokenDefaultDurationSeconds?: number;
+  /**
+   * @remarks
+   * The last update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830227000
@@ -331,7 +347,9 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
       permissionEntityExternalId: 'PermissionEntityExternalId',
       permissionEntityId: 'PermissionEntityId',
       permissionEntityType: 'PermissionEntityType',
+      roleMaxSessionDurationSeconds: 'RoleMaxSessionDurationSeconds',
       status: 'Status',
+      stsTokenDefaultDurationSeconds: 'StsTokenDefaultDurationSeconds',
       updateTime: 'UpdateTime',
     };
   }
@@ -356,7 +374,9 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
       permissionEntityExternalId: 'string',
       permissionEntityId: 'string',
       permissionEntityType: 'string',
+      roleMaxSessionDurationSeconds: 'number',
       status: 'string',
+      stsTokenDefaultDurationSeconds: 'number',
       updateTime: 'number',
     };
   }
@@ -382,12 +402,12 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
 export class ListCloudPermissionTemplatesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of permission templates.
+   * The list of cloud permission templates.
    */
   cloudPermissionTemplates?: ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates[];
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query.
+   * The maximum number of entries per page in a paged query.
    * 
    * @example
    * 20
@@ -395,7 +415,7 @@ export class ListCloudPermissionTemplatesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token returned by the current request for the next paged query.
+   * The pagination token returned by the current call for the next paged query.
    * 
    * @example
    * NTxxxexample
