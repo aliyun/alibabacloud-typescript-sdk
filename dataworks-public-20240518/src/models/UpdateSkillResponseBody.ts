@@ -6,6 +6,8 @@ export class UpdateSkillResponseBodySkillVisibilityScope extends $dara.Model {
   /**
    * @remarks
    * The list of visible project IDs.
+   * 
+   * @deprecated
    */
   projectIds?: string[];
   /**
@@ -69,7 +71,7 @@ export class UpdateSkillResponseBodySkill extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The creation time as a timestamp in milliseconds.
+   * The creation time in milliseconds.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -79,7 +81,7 @@ export class UpdateSkillResponseBodySkill extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The last modification time as a timestamp in milliseconds.
+   * The last modification time in milliseconds.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -105,7 +107,7 @@ export class UpdateSkillResponseBodySkill extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+   * The integer version pointed to by the current publish pointer. This parameter is empty if the skill has not been published. If PublishImmediately is set to true and the operation succeeds, this parameter points to the version saved in this request.
    * 
    * @example
    * 2

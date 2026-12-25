@@ -11,7 +11,7 @@ export class GetFileResponseBodyDataFile extends $dara.Model {
    * 
    * > Advanced parameters are not supported for EMR Shell nodes.
    * 
-   * For more information about the advanced metric description for different EMR nodes, see [Develop EMR nodes](https://help.aliyun.com/document_detail/473077.html).
+   * For more information about the advanced parameters for different EMR nodes, see [Develop EMR nodes](https://help.aliyun.com/document_detail/473077.html).
    * 
    * @example
    * {\"priority\":\"1\",\"ENABLE_SPARKSQL_JDBC\":false,\"FLOW_SKIP_SQL_ANALYZE\":false,\"queue\":\"default\"}
@@ -523,9 +523,9 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   cycleType?: string;
   /**
    * @remarks
-   * When the parameter settings for DependentType are USER_DEFINE, this parameter is used to specify the Settings for the node IDs on which the current file depends. Separate multiple node IDs with commas (,).
+   * The IDs of the nodes on which the current file depends when DependentType is set to USER_DEFINE. Separate multiple node IDs with commas (,).
    * 
-   * This parameter corresponds to the configuration when you select the previous epoch for Scheduling Dependencies and then select Other Nodes for the dependent item of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the settings for Other Nodes when you select Previous Cycle for Scheduling Dependencies of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * 5,10,15,20
@@ -614,7 +614,7 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
   rerunMode?: string;
   /**
    * @remarks
-   * The resource group used when the node is executed after the file is published as a node. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) operation to query the available resource groups in the workspace.
+   * The resource group used when the node is executed after the file is deployed as a node. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) operation to query the available resource groups in the workspace.
    * 
    * @example
    * 375827434852437
@@ -750,7 +750,7 @@ export class GetFileResponseBodyDataNodeConfiguration extends $dara.Model {
 export class GetFileResponseBodyDataResourceDownloadLink extends $dara.Model {
   /**
    * @remarks
-   * The link to the resource download URL.
+   * The resource download URL.
    * 
    * @example
    * http://xx

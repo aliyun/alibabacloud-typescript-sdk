@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys extends $dara.Model {
   /**
    * @remarks
-   * The name of the association field for the node corresponding to FromNodeId.
+   * The name of the join field for the node corresponding to FromNodeId.
    * 
    * @example
    * customer_id
@@ -13,7 +13,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys extends $da
   fromField?: string;
   /**
    * @remarks
-   * The name of the association field for the node corresponding to ToNodeId.
+   * The name of the join field for the node corresponding to ToNodeId.
    * 
    * @example
    * id
@@ -53,7 +53,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdgesJoin extends $dara.Model
   cardinality?: string;
   /**
    * @remarks
-   * The equivalent association field pairing of the nodes at both ends. Composite keys are returned in full.
+   * The pairs of equijoin fields for the nodes at both ends of the relationship. Composite keys are returned in full.
    */
   joinKeys?: GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys[];
   static names(): { [key: string]: string } {
@@ -88,7 +88,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdges extends $dara.Model {
    * The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.
    * 
    * @example
-   * Sales are calculated based on the actual paid amount of orders
+   * Sales revenue is calculated based on the actual amounts paid for orders.
    */
   description?: string;
   /**
@@ -109,7 +109,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdges extends $dara.Model {
   fromNodeId?: string;
   /**
    * @remarks
-   * The typed field association information of the verified relationship. This field is omitted when no reliable and complete field pairing is available.
+   * The typed join field information for a verified relationship. This field is omitted if no reliable and complete field pairing is available.
    */
   join?: GetKnowledgePointResponseBodyDataGraphEdgesJoin;
   /**
@@ -175,7 +175,7 @@ export class GetKnowledgePointResponseBodyDataGraphEdges extends $dara.Model {
 export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
   /**
    * @remarks
-   * The list of reliable aliases for the node. This field is omitted when no aliases are available.
+   * The list of reliable aliases for the node. This field may be omitted if no aliases are available.
    */
   aliases?: string[];
   /**
@@ -191,7 +191,7 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
    * The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.
    * 
    * @example
-   * Sales are calculated based on the actual paid amount of orders
+   * Sales revenue is calculated based on the actual amounts paid for orders.
    */
   description?: string;
   /**
@@ -212,7 +212,7 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
   expression?: string;
   /**
    * @remarks
-   * The language or dialect used for the metric calculation expression, such as SQL. Omitted when no dialect is specified.
+   * The language or dialect used for the metric calculation expression, such as sql. Omitted when no dialect is specified.
    * 
    * @example
    * sql
@@ -231,7 +231,7 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
    * The display name of the graph node.
    * 
    * @example
-   * Sales
+   * Sales revenue
    */
   name?: string;
   /**
@@ -252,7 +252,7 @@ export class GetKnowledgePointResponseBodyDataGraphNodes extends $dara.Model {
   semanticContext?: { [key: string]: any };
   /**
    * @remarks
-   * The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.
+   * The business category of the graph node. For example, TABLE indicates a data table. This is not the category used to retrieve the knowledge point.
    * 
    * @example
    * METRIC
@@ -428,10 +428,10 @@ export class GetKnowledgePointResponseBodyDataKnowledgeContentSources extends $d
 export class GetKnowledgePointResponseBodyDataKnowledgeContent extends $dara.Model {
   /**
    * @remarks
-   * The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+   * The Markdown content currently available for disclosure. The knowledge content may be a document fragment or a readable representation of structured knowledge. It is not guaranteed to contain the full text of the original file.
    * 
    * @example
-   * Sales are aggregated by the actual paid amount of paid orders
+   * Sales revenue is calculated as the sum of the actual amounts paid for paid orders.
    */
   content?: string;
   /**
@@ -444,7 +444,7 @@ export class GetKnowledgePointResponseBodyDataKnowledgeContent extends $dara.Mod
    * The display title of the current knowledge point.
    * 
    * @example
-   * Sales
+   * Sales revenue
    */
   title?: string;
   static names(): { [key: string]: string } {
@@ -478,7 +478,7 @@ export class GetKnowledgePointResponseBodyDataKnowledgeContent extends $dara.Mod
 export class GetKnowledgePointResponseBodyDataWarnings extends $dara.Model {
   /**
    * @remarks
-   * The truncation or degradation prompt code. For example, CONTENT_TRUNCATED indicates that the content is truncated, and SOURCE_UNAVAILABLE indicates that the original file download is temporarily unavailable.
+   * The truncation or degradation warning code. For example, CONTENT_TRUNCATED indicates that the content is truncated, and SOURCE_UNAVAILABLE indicates that the original file download is temporarily unavailable.
    * 
    * @example
    * CONTENT_TRUNCATED
@@ -486,7 +486,7 @@ export class GetKnowledgePointResponseBodyDataWarnings extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The sanitized and readable description of the current prompt. Use Code for programmatic judgment instead of relying on the text.
+   * The sanitized human-readable explanation of the current warning. Use Code for programmatic judgment instead of relying on the text.
    * 
    * @example
    * Some content exceeds the length limit and has been truncated
@@ -568,10 +568,10 @@ export class GetKnowledgePointResponseBodyDataWikiSources extends $dara.Model {
 export class GetKnowledgePointResponseBodyDataWiki extends $dara.Model {
   /**
    * @remarks
-   * The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+   * The Markdown content currently available for disclosure. The knowledge content may be a document fragment or a readable representation of structured knowledge. It is not guaranteed to contain the full text of the original file.
    * 
    * @example
-   * Sales are aggregated by the actual paid amount of paid orders
+   * Sales revenue is calculated as the sum of the actual amounts paid for paid orders.
    */
   content?: string;
   /**
@@ -584,7 +584,7 @@ export class GetKnowledgePointResponseBodyDataWiki extends $dara.Model {
    * The display title of the current knowledge point.
    * 
    * @example
-   * Sales
+   * Sales revenue
    */
   title?: string;
   static names(): { [key: string]: string } {
@@ -623,7 +623,7 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
   graph?: GetKnowledgePointResponseBodyDataGraph;
   /**
    * @remarks
-   * The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+   * The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
    * 
    * @example
    * node-sales
@@ -644,7 +644,7 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
   knowledgeContent?: GetKnowledgePointResponseBodyDataKnowledgeContent;
   /**
    * @remarks
-   * The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
+   * The pagination cursor. Omit this parameter when requesting the first page. For subsequent pages, use the exact NextToken value returned in the previous response. An empty NextToken in the response indicates that there are no more pages. If the current page is empty but NextToken is non-empty, continue requesting pages. This parameter is used only when Type is set to GRAPH. Keep the same knowledge base, entry point, and MaxResults values.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ
@@ -652,7 +652,7 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
+   * The category used to retrieve the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
    * 
    * @example
    * GRAPH
@@ -660,7 +660,7 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The truncation, scope limitation, or degradation prompts for the current call. Use Code for programmatic judgment. Message is for reading purposes only.
+   * The truncation, scope limitation, or degradation warnings for the current call. Use Code for programmatic judgment, and use Message only for human-readable explanations.
    */
   warnings?: GetKnowledgePointResponseBodyDataWarnings[];
   /**
@@ -718,7 +718,7 @@ export class GetKnowledgePointResponseBodyData extends $dara.Model {
 export class GetKnowledgePointResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business error code. This field is omitted when the request is successful. For failures, the common error response protocol applies.
+   * The business error code. This field may be omitted if the request is successful. If the request fails, the common error response protocol is followed.
    * 
    * @example
    * InvalidParameter
@@ -726,12 +726,12 @@ export class GetKnowledgePointResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The typed details of a single knowledge point. Only the item corresponding to the Type value is returned among Graph, Wiki, and KnowledgeContent.
+   * The type-specific details of a single knowledge point. Only the field corresponding to Type is returned among Graph, Wiki, and KnowledgeContent.
    */
   data?: GetKnowledgePointResponseBodyData;
   /**
    * @remarks
-   * The readable description of the business error. This field is omitted when the request is successful. Provide the RequestId when troubleshooting failures.
+   * The human-readable explanation of the business error. This field may be omitted if the request is successful. When troubleshooting a failure, provide RequestId as well.
    * 
    * @example
    * The request parameters are invalid.

@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataAssetsRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The custom tag key entered by the user.
+   * The custom tag key.
    * 
-   * The key can be up to 64 characters in length, cannot start with `dw:`, and supports only Chinese characters, letters, digits, and the following special characters: `-@#*<>|[]()+=&%$!~`.
+   * The key can be up to 64 characters long and cannot start with `dw:`. It can contain only Chinese characters, English letters, digits, and the following special characters: `-@#*<>|[]()+=&%$!~`.
    * 
    * @example
    * key
@@ -68,11 +68,10 @@ export class ListDataAssetsRequest extends $dara.Model {
   dataAssetIds?: string[];
   /**
    * @remarks
-   * The type of the data asset.
+   * The data asset type.
    * 
-   * - Data table (ACS::DataWorks::Table)
-   * 
-   * - Scheduling node (ACS::DataWorks::Task)
+   * - DataWorks table (`ACS::DataWorks::Table`)
+   * - DataWorks scheduled task (`ACS::DataWorks::Task`)
    * 
    * @example
    * ACS::DataWorks::Task
@@ -81,8 +80,8 @@ export class ListDataAssetsRequest extends $dara.Model {
   /**
    * @remarks
    * The workspace environment to which the data asset belongs. Valid values:
-   * - Dev: Development environment.
-   * - Prod: Production environment.
+   * - Dev: development environment.
+   * - Prod: production environment.
    * 
    * @example
    * Prod
@@ -98,7 +97,7 @@ export class ListDataAssetsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1. Default value: 1.
+   * The page number. Page numbers start at 1. The default value is 1.
    * 
    * @example
    * 1
@@ -122,9 +121,10 @@ export class ListDataAssetsRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The list of tags associated with the data assets. This parameter is used to filter query results based on tags:
-   * - Multiple values are evaluated with an OR logical operator. For example, `["key1:v1", "key2:v1", "key3:v1"]` queries data assets that contain any of the specified tags.
-   * - If this parameter is not specified or is left empty, no tag-based filtering is performed.
+   * The tags used to filter data assets.
+   * 
+   * - If you specify multiple tags, a data asset is returned if it has any of them. For example, `["key1:v1", "key2:v1", "key3:v1"]` matches assets that have at least one of these three tags.
+   * - If you omit this parameter or leave it empty, the results are not filtered by tag.
    */
   tags?: ListDataAssetsRequestTags[];
   static names(): { [key: string]: string } {

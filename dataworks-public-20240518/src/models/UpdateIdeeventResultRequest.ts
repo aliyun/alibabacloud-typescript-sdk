@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateIDEEventResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The check status of the extension for the current extension point event. Valid values:
+   * The result of the extension\"s check of the current extension point event. Valid values:
    * 
-   * - OK: The extension passes the check for the current extension point event.
-   * - FAIL: The extension fails the check for the current extension point event. You must view and handle the error promptly to avoid affecting the normal execution of subsequent programs.
-   * - WARN: The extension passes the check for the current extension point event, but a warning is generated.
+   * - OK: The event passes the extension\"s check.
+   * - FAIL: The event fails the extension\"s check. You must view and handle the error promptly to avoid affecting the normal execution of subsequent programs.
+   * - WARN: The event passes the extension\"s check, but a warning is generated.
    * 
    * @example
    * OK

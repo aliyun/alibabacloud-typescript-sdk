@@ -13,6 +13,14 @@ export class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult extend
   artifactContent?: string;
   /**
    * @remarks
+   * The artifact ID, which is consistent with the artifact ID returned by ListAgentSessionArtifacts.
+   * 
+   * @example
+   * artifact-example-id
+   */
+  artifactId?: string;
+  /**
+   * @remarks
    * The artifact name.
    * 
    * @example
@@ -27,19 +35,61 @@ export class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult extend
    * mock/mock_report.md
    */
   artifactPath?: string;
+  /**
+   * @remarks
+   * The artifact type, which is usually the file name extension.
+   * 
+   * @example
+   * csv
+   */
+  artifactType?: string;
+  /**
+   * @remarks
+   * The temporary HTTPS download URL issued only when IncludeDownloadUrl is set to true. The URL is valid for 10 minutes. Request a new URL after it expires. Use the URL as is. Do not log or forward it.
+   * 
+   * @example
+   * https://example-bucket.oss-cn-hangzhou.aliyuncs.com/example.csv?signature=example
+   */
+  downloadUrl?: string;
+  /**
+   * @remarks
+   * The expiration time of the download URL in ISO 8601 format in UTC. This parameter is provided only when a download URL is returned.
+   * 
+   * @example
+   * 2026-12-22T02:30:00Z
+   */
+  downloadUrlExpireTime?: string;
+  /**
+   * @remarks
+   * The size of the original file, in bytes.
+   * 
+   * @example
+   * 71
+   */
+  fileSize?: number;
   static names(): { [key: string]: string } {
     return {
       artifactContent: 'ArtifactContent',
+      artifactId: 'ArtifactId',
       artifactName: 'ArtifactName',
       artifactPath: 'ArtifactPath',
+      artifactType: 'ArtifactType',
+      downloadUrl: 'DownloadUrl',
+      downloadUrlExpireTime: 'DownloadUrlExpireTime',
+      fileSize: 'FileSize',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       artifactContent: 'string',
+      artifactId: 'string',
       artifactName: 'string',
       artifactPath: 'string',
+      artifactType: 'string',
+      downloadUrl: 'string',
+      downloadUrlExpireTime: 'string',
+      fileSize: 'number',
     };
   }
 

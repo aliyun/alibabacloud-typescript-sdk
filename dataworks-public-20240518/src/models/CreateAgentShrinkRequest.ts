@@ -26,7 +26,7 @@ export class CreateAgentShrinkRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+   * The optional workspace environment variables. They take effect for new managed sessions after the agent is published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
    * 
    * @example
    * {"reportMode":"compact"}

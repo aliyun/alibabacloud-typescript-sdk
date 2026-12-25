@@ -13,6 +13,22 @@ export class GetAgentSessionArtifactMetaRequestParams extends $dara.Model {
   artifactPath?: string;
   /**
    * @remarks
+   * Specifies whether to include the content. Default value: true. If both optional parameters are omitted, the original content reading method is retained. Set this parameter to false and omit IncludeDownloadUrl when only metadata is required.
+   * 
+   * @example
+   * false
+   */
+  includeContent?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to issue a temporary download URL for the current file. Default value: false. Set this parameter to true and set IncludeContent to false when downloading binary files.
+   * 
+   * @example
+   * true
+   */
+  includeDownloadUrl?: boolean;
+  /**
+   * @remarks
    * The session ID. This parameter is required.
    * 
    * @example
@@ -22,6 +38,8 @@ export class GetAgentSessionArtifactMetaRequestParams extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       artifactPath: 'ArtifactPath',
+      includeContent: 'IncludeContent',
+      includeDownloadUrl: 'IncludeDownloadUrl',
       sessionId: 'SessionId',
     };
   }
@@ -29,6 +47,8 @@ export class GetAgentSessionArtifactMetaRequestParams extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       artifactPath: 'string',
+      includeContent: 'boolean',
+      includeDownloadUrl: 'boolean',
       sessionId: 'string',
     };
   }

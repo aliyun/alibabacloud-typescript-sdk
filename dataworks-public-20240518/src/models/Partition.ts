@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Partition extends $dara.Model {
   /**
    * @remarks
-   * The creation time (millisecond timestamp).
+   * The creation time. This value is a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1700192563000
@@ -13,7 +13,7 @@ export class Partition extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The storage size of the partition, in bytes.
+   * The storage size of the partition. Unit: bytes.
    * 
    * @example
    * 4096
@@ -21,7 +21,7 @@ export class Partition extends $dara.Model {
   dataSize?: number;
   /**
    * @remarks
-   * The modification time (millisecond timestamp).
+   * The modification time. This value is a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1700192563000
@@ -29,7 +29,7 @@ export class Partition extends $dara.Model {
   modifyTime?: number;
   /**
    * @remarks
-   * The name.
+   * The partition name.
    * 
    * @example
    * ds=20250101
@@ -45,10 +45,10 @@ export class Partition extends $dara.Model {
   recordCount?: number;
   /**
    * @remarks
-   * The ID of the parent data table. Refer to the `Table` object.
+   * The ID of the table to which the partition belongs. You can configure this parameter by referring to the `Table` topic.
    * 
    * @example
-   * maxcompute-table:::project_name:[schema_name]:table_name
+   * maxcompute-table:accountId::project::table
    */
   tableId?: string;
   static names(): { [key: string]: string } {

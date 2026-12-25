@@ -136,7 +136,7 @@ export class GetDeploymentPackageResponseBodyDataDeployment extends $dara.Model 
   status?: number;
   /**
    * @remarks
-   * The target environment for publishing the file information. Valid values: 1 (Development environment) and 2 (Production environment).
+   * The target environment for file deployment. Valid values: 1 (Development environment) and 2 (Production environment).
    * 
    * @example
    * 1

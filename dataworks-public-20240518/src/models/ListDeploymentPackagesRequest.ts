@@ -37,7 +37,7 @@ export class ListDeploymentPackagesRequest extends $dara.Model {
   executor?: string;
   /**
    * @remarks
-   * The keyword in the name of the deployment package. DataWorks supports fuzzy match. You can enter a keyword to query deployment packages whose names contain the keyword.
+   * The keyword in the name of the deployment package. DataWorks supports fuzzy matching. You can enter a keyword to query deployment packages whose names contain the keyword.
    * 
    * @example
    * abc

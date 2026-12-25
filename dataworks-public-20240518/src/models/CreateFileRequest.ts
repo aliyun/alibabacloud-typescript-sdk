@@ -49,7 +49,7 @@ export class CreateFileRequest extends $dara.Model {
   autoRerunIntervalMillis?: number;
   /**
    * @remarks
-   * The maximum number of automatic reruns after an error occurs.
+   * The number of automatic reruns after an error occurs.
    * Maximum value: 10.
    * 
    * @example
@@ -77,10 +77,9 @@ export class CreateFileRequest extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * Specifies whether to enable automatic creation of the directory specified by the FileFolderPath parameter if it does not exist in the system. Valid values:
-   * 
-   * - true: Enables automatic creation of the directory if it does not exist.
-   * - false: The invoke failed if the directory does not exist.
+   * Specifies whether to automatically create the folder specified by FileFolderPath if it does not exist. Valid values:
+   * - true: Automatically creates the folder if it does not exist.
+   * - false: The call fails if the folder does not exist.
    * 
    * @example
    * false
@@ -88,7 +87,7 @@ export class CreateFileRequest extends $dara.Model {
   createFolderIfNotExists?: boolean;
   /**
    * @remarks
-   * The cron expression for periodic scheduling. This parameter corresponds to the Cron Expression setting in Schedule Configuration > Time Property > Cron Expression for a DataStudio node in the [DataWorks console](https://workbench.data.aliyun.com/console). After you configure the scheduling epoch and timed scheduling time, DataWorks automatically generates the corresponding cron expression.
+   * The cron expression for periodic scheduling. This parameter corresponds to the Cron Expression setting in Scheduling Configuration > Time Attributes > Cron Expression for a DataStudio node in the [DataWorks console](https://workbench.data.aliyun.com/console). After you configure the scheduling cycle and scheduled time, DataWorks automatically generates the corresponding cron expression.
    * 
    * Examples:
    * - Schedule the task at 05:30 every day: `00 30 05 * * ?`
@@ -127,9 +126,9 @@ export class CreateFileRequest extends $dara.Model {
   cycleType?: string;
   /**
    * @remarks
-   * The IDs of the nodes on which the current file depends. This parameter takes effect when the parameter settings of DependentType is USER_DEFINE. Separate multiple node IDs with commas (,).
+   * The IDs of the nodes on which the current file depends when DependentType is set to USER_DEFINE. Separate multiple node IDs with commas (,).
    * 
-   * This parameter corresponds to the Settings when you set Scheduling Dependency to Cross-epoch Dependency (formerly Previous Epoch) and select Other Nodes for a DataStudio node in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the settings for Other Nodes when you select Cross-cycle Dependencies (formerly Previous Cycle) under Scheduling Configuration > Scheduling Dependencies for a DataStudio node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * abc

@@ -13,7 +13,7 @@ export class DeployFileRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The ID of the file. You can invoke the [ListFiles](https://help.aliyun.com/document_detail/173942.html) operation to query the file ID. You only need to specify the parameter settings for either this parameter or NodeId.
+   * The ID of the file. You can call the [ListFiles](https://help.aliyun.com/document_detail/173942.html) operation to query the file ID. You need to specify only one of this parameter and NodeId.
    * 
    * @example
    * 10000001
@@ -21,7 +21,7 @@ export class DeployFileRequest extends $dara.Model {
   fileId?: number;
   /**
    * @remarks
-   * The ID of the node that corresponds to the file to be published in the scheduling system. You only need to specify the parameter settings for either this parameter or FileId.
+   * The ID of the node in the scheduling system that corresponds to the file to be deployed. You need to specify only one of this parameter and FileId.
    * 
    * @example
    * 2000001

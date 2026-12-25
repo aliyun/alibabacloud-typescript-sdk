@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts extends $dara.Model {
   /**
    * @remarks
+   * The stable artifact identifier, which remains unchanged for the same session and path. To download an artifact, pass SessionId and ArtifactPath to GetAgentSessionArtifactMeta and set IncludeDownloadUrl to true.
+   * 
+   * @example
+   * artifact-example-id
+   */
+  artifactId?: string;
+  /**
+   * @remarks
    * The name of the model artifact.
    * 
    * @example
@@ -27,19 +35,31 @@ export class ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts
    * md
    */
   artifactType?: string;
+  /**
+   * @remarks
+   * The size of the original file in bytes.
+   * 
+   * @example
+   * 71
+   */
+  fileSize?: number;
   static names(): { [key: string]: string } {
     return {
+      artifactId: 'ArtifactId',
       artifactName: 'ArtifactName',
       artifactPath: 'ArtifactPath',
       artifactType: 'ArtifactType',
+      fileSize: 'FileSize',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      artifactId: 'string',
       artifactName: 'string',
       artifactPath: 'string',
       artifactType: 'string',
+      fileSize: 'number',
     };
   }
 

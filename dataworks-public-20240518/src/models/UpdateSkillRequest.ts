@@ -6,6 +6,8 @@ export class UpdateSkillRequestVisibilityScope extends $dara.Model {
   /**
    * @remarks
    * The list of visible project IDs.
+   * 
+   * @deprecated
    */
   projectIds?: string[];
   /**

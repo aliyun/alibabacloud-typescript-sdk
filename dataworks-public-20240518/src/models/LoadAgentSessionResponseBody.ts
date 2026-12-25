@@ -21,7 +21,7 @@ export class LoadAgentSessionResponseBody extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The JSON-RPC version. The value is always `2.0`.
+   * The JSON-RPC version. Set the value to 2.0.
    * 
    * @example
    * 2.0

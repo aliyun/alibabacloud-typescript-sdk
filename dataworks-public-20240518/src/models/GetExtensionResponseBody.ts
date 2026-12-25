@@ -16,7 +16,7 @@ export class GetExtensionResponseBodyExtensionBindEventList extends $dara.Model 
    * The name of the extension point event.
    * 
    * @example
-   * Pre-event for file submission
+   * Pre-submission event for a file
    */
   eventName?: string;
   static names(): { [key: string]: string } {
@@ -151,7 +151,7 @@ export class GetExtensionResponseBodyExtension extends $dara.Model {
   parameterSetting?: string;
   /**
    * @remarks
-   * The ID of the test workspace specified when the extension is registered. To query the actual effective status, use the ID of the target workspace that you want to check.
+   * The ID of the test workspace specified during extension registration. To check whether the extension applies in a workspace, use the ID of the target workspace.
    * 
    * @example
    * 123457
@@ -160,14 +160,14 @@ export class GetExtensionResponseBodyExtension extends $dara.Model {
   /**
    * @remarks
    * The status of the extension. Valid values:
-   * - 0: Testing.
-   * - 1: Online.
-   * - 2: Disabled.
-   * - 3: Invalid.
-   * - 4: Pending approval.
-   * - 5: Approved.
-   * - 6: Rejected.
-   * To check the effective status of the extension in a workspace, call ListEnabledExtensionsForProject.
+   * - 0: testing.
+   * - 1: online.
+   * - 2: disabled.
+   * - 3: invalid.
+   * - 4: pending approval.
+   * - 5: approved.
+   * - 6: rejected.
+   * To check whether the extension is enabled in a workspace, call the ListEnabledExtensionsForProject operation.
    * 
    * @example
    * 1

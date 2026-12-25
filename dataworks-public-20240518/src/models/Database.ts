@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Database extends $dara.Model {
   /**
    * @remarks
-   * The comment.
+   * The comments.
    * 
    * @example
    * test comment
@@ -13,7 +13,7 @@ export class Database extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The creation time (millisecond-level timestamp).
+   * The creation time. This value is a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1736852168000
@@ -21,7 +21,25 @@ export class Database extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * ID
+   * The database ID. For more information, see [Concepts related to metadata entities](https://help.aliyun.com/document_detail/2880092.html).
+   * 
+   * The common format of this parameter is `${Entity type}:${Instance ID or escaped URL}:${Catalog identifier}:${Database name}`. If a level does not exist, specify an empty string as a placeholder.
+   * 
+   * >  For StarRocks data sources, specify a catalog name at the Catalog identifier level. For DLF data sources, specify a catalog ID at the Catalog identifier level. Other types of data sources do not support the Catalog identifier level. You can specify an empty string as a placeholder.
+   * 
+   * You can configure this parameter in one of the following formats based on your data source type:
+   * 
+   * `dlf-database::catalog_id:database_name`
+   * 
+   * `holo-database:instance_id::database_name`
+   * 
+   * `mysql-database:(instance_id|encoded_jdbc_url)::database_name`
+   * 
+   * > \
+   * `catalog_id`: the ID of a DLF catalog.\
+   * `instance_id`: the ID of an instance. If the related data source is added to DataWorks in Alibaba Cloud instance mode, you must configure this parameter.\
+   * `encoded_jdbc_url`: the JDBC connection string that is URL-encoded. If the related data source is added to DataWorks in connection string mode, you must configure this parameter.\
+   * `database_name`: the name of a database.
    * 
    * @example
    * holo-database:h-xxxx::test_db
@@ -29,7 +47,7 @@ export class Database extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The storage location URI.
+   * The uniform resource identifier (URI) of the storage location.
    * 
    * @example
    * oss://test-bucket/test_db
@@ -37,7 +55,7 @@ export class Database extends $dara.Model {
   locationUri?: string;
   /**
    * @remarks
-   * The update time (millisecond-level timestamp).
+   * The update time. This value is a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1736852168000
@@ -45,7 +63,7 @@ export class Database extends $dara.Model {
   modifyTime?: number;
   /**
    * @remarks
-   * The name.
+   * The database name.
    * 
    * @example
    * test_db
@@ -53,7 +71,25 @@ export class Database extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The parent metadata entity ID.
+   * The parent entity ID. For more information, see [Concepts related to metadata entities](https://help.aliyun.com/document_detail/2880092.html).
+   * 
+   * You can call the ListCrawlerTypes operation to query the parent entity types.
+   * 
+   * *   If the parent entity is a catalog, you can configure the `ParentMetaEntityId` parameter by referring to the `Catalog` topic.
+   * *   If the parent entity is a metadata crawler, you can configure the `ParentMetaEntityId` parameter in the `${Crawler type}:${Instance ID or escaped URL}` format.
+   * 
+   * You can configure the ParentMetaEntityId parameter in one of the following formats based on your data source type:
+   * 
+   * `dlf-catalog::catalog_id`
+   * 
+   * `holo:instance_id`
+   * 
+   * `mysql:(instance_id|encoded_jdbc_url)`
+   * 
+   * > \
+   * `catalog_id`: the ID of a DLF catalog.\
+   * `instance_id`: the ID of an instance. If the related data source is added to DataWorks in Alibaba Cloud instance mode, you must configure this parameter.\
+   * `encoded_jdbc_url`: the JDBC connection string that is URL-encoded. If the related data source is added to DataWorks in connection string mode, you must configure this parameter.
    * 
    * @example
    * holo:h-xxxx

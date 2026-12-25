@@ -13,12 +13,12 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   absoluteFolderPath?: string;
   /**
    * @remarks
-   * Specifies whether the automatic parsing feature is enabled for the file. Valid values:
+   * Indicates whether the automatic parsing feature is enabled for the file. Valid values:
    * 
-   * - true: The file automatically parses code.
-   * - false: The file does not automatically parse code.
+   * - true: The system automatically parses the code in the file.
+   * - false: The system does not automatically parse the code in the file.
    * 
-   * This parameter corresponds to the Code Parsing setting when you select Same Cycle for Schedule Dependencies in the Schedule section of the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+   * This parameter corresponds to the Code Parsing setting when you select Same Cycle for Scheduling Dependencies in the Scheduling Configuration section of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
    * 
    * @example
    * true
@@ -63,7 +63,7 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   connectionName?: string;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated. You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query the file content.
+   * **[Deprecated]** You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query the file content.
    * 
    * @example
    * SHOW TABLES;
@@ -188,11 +188,10 @@ export class ListFilesResponseBodyDataFiles extends $dara.Model {
   /**
    * @remarks
    * The functional module to which the file belongs. Valid values:
-   * 
-   * - NORMAL: Data Studio.
+   * - NORMAL: Data development.
    * - MANUAL: Manual task.
    * - MANUAL_BIZ: Manual workflow.
-   * - SKIP: Dry run in Data Studio.
+   * - SKIP: Dry-run scheduling in data development.
    * - ADHOCQUERY: Ad hoc query.
    * - COMPONENT: Component management.
    * 

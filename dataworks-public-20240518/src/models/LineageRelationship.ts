@@ -15,15 +15,15 @@ export class LineageRelationship extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The target entity.
+   * The destination entity.
    */
   dstEntity?: LineageEntity;
   /**
    * @remarks
-   * ID
+   * The ID.
    * 
    * @example
-   * as78d756asd
+   * maxcompute-table.p.table:custom-table.xxx:custom-sql.123
    */
   id?: string;
   /**

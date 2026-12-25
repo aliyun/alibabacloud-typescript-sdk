@@ -5,10 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class LineageTask extends $dara.Model {
   /**
    * @remarks
-   * The task properties.
-   * 
-   * @example
-   * {"key1": "value"}
+   * The properties of the task.
    */
   attributes?: { [key: string]: string };
   /**
@@ -21,7 +18,7 @@ export class LineageTask extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The task type.
+   * The type of the task.
    * 
    * @example
    * custom-sql

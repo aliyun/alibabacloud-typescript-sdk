@@ -249,7 +249,7 @@ export class GetAgentResponseBodyAgentModel extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * Specifies whether to use streaming output.
+   * Indicates whether streaming output is enabled.
    * 
    * @example
    * true
@@ -448,12 +448,12 @@ export class GetAgentResponseBodyAgentTools extends $dara.Model {
 export class GetAgentResponseBodyAgentVisibilityScope extends $dara.Model {
   /**
    * @remarks
-   * The list of visible project IDs.
+   * The list of IDs of projects to which the agent is visible.
    */
   projectIds?: string[];
   /**
    * @remarks
-   * The list of visible user IDs.
+   * The list of IDs of users to whom the agent is visible.
    */
   userIds?: string[];
   static names(): { [key: string]: string } {

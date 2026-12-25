@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateFolderRequest extends $dara.Model {
   /**
    * @remarks
-   * The full path of the folder to be created, separated by forward slashes (`/`). When you create a subfolder under a category directory in a business flow, you can call the `ListFolders` operation of the same version to query existing directories in the same workspace. Use the returned `Data.Folders[].FolderPath` as the parent directory path, and append a forward slash (`/`) and the new folder name. Example: `Business_process/System_Data/MaxCompute/import_layer`.
+   * The full path of the folder to be created, separated by forward slashes (`/`). When you create a subfolder under a category directory in a workflow, you can call the `ListFolders` operation of the same version to query existing directories in the same workspace. Use the returned `Data.Folders[].FolderPath` as the parent directory path, and append a forward slash (`/`) and the new folder name. Example: `Business_process/System_Data/MaxCompute/import_layer`.
    * 
    * This parameter is required.
    * 

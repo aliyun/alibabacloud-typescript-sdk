@@ -13,7 +13,7 @@ export class Schema extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The creation time (millisecond-level timestamp).
+   * The creation time. The value is a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1736852168000
@@ -21,15 +21,32 @@ export class Schema extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * ID
+   * The schema ID. For more information, see [Concepts related to metadata entities.](https://help.aliyun.com/document_detail/2880092.html).
+   * 
+   * The format is `${EntityType}:${Instance ID or escaped URL}:${Catalog name}:${Database name}`. Use empty strings as placeholders for levels that do not exist.
+   * 
+   * >  For the MaxCompute type, the instance ID level is represented by an empty string. The database name is the name of the MaxCompute project, which has enabled the schema feature.
+   * 
+   * Examples of common ID formats
+   * 
+   * `maxcompute-project:::project_name` (For MaxCompute projects schema enabled)
+   * 
+   * `holo-schema:instance_id::database_name:schema_name`
+   * 
+   * > \
+   * `instance_id`: The Hologres instance ID\
+   * . `database_name`: The database name\
+   * . `project_name`: The MaxCompute project name\
+   * . `schema_name`: The schema name.
    * 
    * @example
-   * maxcompute-schema:123456::test_project:default
+   * maxcompute-schema:123456XXX::test_project:default
+   * holo-schema:h-abc123xxx::test_db:test_schema
    */
   id?: string;
   /**
    * @remarks
-   * The update time (millisecond-level timestamp).
+   * The modification time. The value is a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1736852168000
@@ -45,10 +62,26 @@ export class Schema extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The parent metadata entity ID.
+   * The parent entity ID. For more information, see [Concepts related to metadata entities](https://help.aliyun.com/document_detail/2880092.html).
+   * 
+   * The format: `${EntityType}:${Instance ID or escaped URL}:${Catalog name}:${Database name}`. Use empty strings as placeholders for levels that do not exist.
+   * 
+   * >  For the MaxCompute type, the instance ID level is represented by an empty string. The database name is the name of the MaxCompute project with schema enabled.
+   * 
+   * Examples of common ParentMetaEntityId formats
+   * 
+   * `maxcompute-project:::project_name` (For MaxCompute projects with schema enabled)
+   * 
+   * `holo-database:instance_id::database_name`
+   * 
+   * > \
+   * `instance_id`: The Hologres instance ID\
+   * . `database_name`: The database name\
+   * . `project_name`: The MaxCompute project name.
    * 
    * @example
-   * maxcompute-project:123456::test_project
+   * maxcompute-project:123456XXX::test_project
+   * holo-database:h-abc123xxx::test_db
    */
   parentMetaEntityId?: string;
   /**

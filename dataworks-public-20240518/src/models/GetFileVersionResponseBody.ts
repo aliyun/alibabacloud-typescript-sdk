@@ -45,7 +45,7 @@ export class GetFileVersionResponseBodyData extends $dara.Model {
   fileContent?: string;
   /**
    * @remarks
-   * The name of the file that generated this file version.
+   * The name of the file for this version.
    * 
    * @example
    * ods_user_info_d
@@ -53,7 +53,7 @@ export class GetFileVersionResponseBodyData extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The basic information of the file that generated this file version.
+   * The basic information about the file for this version.
    * 
    * @example
    * {"fileName":"ods_user_info_d","fileType":10}
@@ -101,7 +101,7 @@ export class GetFileVersionResponseBodyData extends $dara.Model {
    * - PACKAGED: ready for deployment
    * - DEPLOYING: deploying
    * - DEPLOYED: deployed
-   * - CANCELLED: canceled
+   * - CANCELLED: deployment canceled
    * 
    * @example
    * COMMITTED

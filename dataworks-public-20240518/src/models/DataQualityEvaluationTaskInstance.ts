@@ -4,18 +4,11 @@ import * as $dara from '@darabonba/typescript';
 
 export class DataQualityEvaluationTaskInstanceTaskHooks extends $dara.Model {
   /**
-   * @remarks
-   * The trigger condition of the hook.
-   * 
    * @example
    * ${severity} == "High" AND ${status} == "Critical"
    */
   condition?: string;
   /**
-   * @remarks
-   * The type of the subsequent action. Valid values:
-   * - BlockTaskInstance: Blocks the execution of the DataWorks task instance.
-   * 
    * @example
    * BlockTaskInstance
    */
@@ -44,13 +37,6 @@ export class DataQualityEvaluationTaskInstanceTaskHooks extends $dara.Model {
 }
 
 export class DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificationChannels extends $dara.Model {
-  /**
-   * @remarks
-   * The notification channel.
-   * 
-   * @example
-   * ["Mail"]
-   */
   channels?: string[];
   static names(): { [key: string]: string } {
     return {
@@ -78,25 +64,15 @@ export class DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNoti
 
 export class DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificationReceivers extends $dara.Model {
   /**
-   * @remarks
-   * The extension information in JSON format. For example, DingTalk chatbots support mentioning all users.
-   * 
    * @example
    * {"atAll":"true"}
    */
   extension?: string;
   /**
-   * @remarks
-   * The notification recipient type.
-   * 
    * @example
    * AliUid
    */
   receiverType?: string;
-  /**
-   * @remarks
-   * The notification recipient values.
-   */
   receiverValues?: string[];
   static names(): { [key: string]: string } {
     return {
@@ -127,15 +103,7 @@ export class DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNoti
 }
 
 export class DataQualityEvaluationTaskInstanceTaskNotificationsNotifications extends $dara.Model {
-  /**
-   * @remarks
-   * The notification channel.
-   */
   notificationChannels?: DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificationChannels[];
-  /**
-   * @remarks
-   * The notification recipient configuration.
-   */
   notificationReceivers?: DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificationReceivers[];
   static names(): { [key: string]: string } {
     return {
@@ -168,17 +136,10 @@ export class DataQualityEvaluationTaskInstanceTaskNotificationsNotifications ext
 
 export class DataQualityEvaluationTaskInstanceTaskNotifications extends $dara.Model {
   /**
-   * @remarks
-   * The alert trigger condition.
-   * 
    * @example
    * ${blockType} == "Strong"
    */
   condition?: string;
-  /**
-   * @remarks
-   * The specific message notification settings.
-   */
   notifications?: DataQualityEvaluationTaskInstanceTaskNotificationsNotifications[];
   static names(): { [key: string]: string } {
     return {
@@ -208,41 +169,21 @@ export class DataQualityEvaluationTaskInstanceTaskNotifications extends $dara.Mo
 
 export class DataQualityEvaluationTaskInstanceTaskTarget extends $dara.Model {
   /**
-   * @remarks
-   * The database type to which the table belongs, applicable when the dataset is of the table type. Valid values:
-   * - maxcompute
-   * - emr
-   * - cdh
-   * - hologres
-   * - analyticdb_for_postgresql
-   * - analyticdb_for_mysql
-   * - starrocks
-   * 
    * @example
    * maxcompute
    */
   databaseType?: string;
   /**
-   * @remarks
-   * The partition settings of the partitioned table.
-   * 
    * @example
    * ds=$[yyyymmdd-1]
    */
   partitionSpec?: string;
   /**
-   * @remarks
-   * The unique ID of the table in DataWorks Data Map.
-   * 
    * @example
    * odps.unit_test.tb_unit_test
    */
   tableGuid?: string;
   /**
-   * @remarks
-   * The monitored object type.
-   * - Table
-   * 
    * @example
    * Table
    */
@@ -275,16 +216,8 @@ export class DataQualityEvaluationTaskInstanceTaskTarget extends $dara.Model {
 }
 
 export class DataQualityEvaluationTaskInstanceTaskTrigger extends $dara.Model {
-  /**
-   * @remarks
-   * The IDs of the scheduled nodes whose successful instance execution triggers the check. This parameter takes effect only when Type is set to ByScheduledTaskInstance.
-   */
   taskIds?: number[];
   /**
-   * @remarks
-   * The type of event that triggers the execution of the quality check task. Valid values:
-   * - ByScheduledTaskInstance: A scheduled instance completes successfully.
-   * 
    * @example
    * ByScheduledTaskInstance
    */
@@ -317,72 +250,30 @@ export class DataQualityEvaluationTaskInstanceTaskTrigger extends $dara.Model {
 
 export class DataQualityEvaluationTaskInstanceTask extends $dara.Model {
   /**
-   * @remarks
-   * The ID of the data source used to execute the data quality check task.
-   * 
    * @example
    * 201
    */
   dataSourceId?: number;
-  /**
-   * @remarks
-   * The callback settings for the lifecycle of the data quality check task instance. Currently, only one hook that blocks the scheduled task is supported.
-   */
   hooks?: DataQualityEvaluationTaskInstanceTaskHooks[];
   /**
-   * @remarks
-   * The ID of the data quality check task.
-   * 
    * @example
    * 10001
    */
   id?: number;
   /**
-   * @remarks
-   * The name of the data quality check task. The name can contain digits, letters, Chinese characters, and half-width or full-width punctuation marks, and can be up to 255 characters in length.
-   * 
    * @example
-   * Quality check task
+   * 质量校验任务
    */
   name?: string;
-  /**
-   * @remarks
-   * The alert subscription configuration of the data quality check task.
-   */
   notifications?: DataQualityEvaluationTaskInstanceTaskNotifications[];
-  /**
-   * @remarks
-   * The ID of the DataWorks workspace.
-   * 
-   * @example
-   * 2626
-   */
   projectId?: number;
   /**
-   * @remarks
-   * The settings used when the data source is accessed. Currently, you can only specify the YARN queue for EMR and set the SQL engine to SPARK_SQL, KYUUBI, PRESTO_SQL, or HIVE_SQL when collecting EMR tables.
-   * 
    * @example
    * { "queue": "default", "sqlEngine": "SPARK_SQL" }
    */
   runtimeConf?: string;
-  /**
-   * @remarks
-   * The monitored object of the data quality check task.
-   */
   target?: DataQualityEvaluationTaskInstanceTaskTarget;
-  /**
-   * @remarks
-   * The ID of the DataWorks tenant.
-   * 
-   * @example
-   * 195820716552192
-   */
   tenantId?: number;
-  /**
-   * @remarks
-   * The trigger configuration of the data quality check task.
-   */
   trigger?: DataQualityEvaluationTaskInstanceTaskTrigger;
   static names(): { [key: string]: string } {
     return {
@@ -437,41 +328,25 @@ export class DataQualityEvaluationTaskInstanceTask extends $dara.Model {
 
 export class DataQualityEvaluationTaskInstance extends $dara.Model {
   /**
-   * @remarks
-   * The creation time of the task instance.
-   * 
    * @example
    * 1710239005403
    */
   createTime?: number;
   /**
-   * @remarks
-   * The end time of the task instance.
-   * 
    * @example
    * 1710239005403
    */
   finishTime?: number;
   /**
-   * @remarks
-   * The task instance ID.
-   * 
    * @example
    * 10001
    */
   id?: number;
   /**
-   * @remarks
-   * The current running status.
-   * 
    * @example
    * Passed
    */
   status?: string;
-  /**
-   * @remarks
-   * The snapshot of the data quality check task at the start of the check.
-   */
   task?: DataQualityEvaluationTaskInstanceTask;
   static names(): { [key: string]: string } {
     return {

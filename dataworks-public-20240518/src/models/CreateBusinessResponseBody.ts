@@ -13,9 +13,9 @@ export class CreateBusinessResponseBody extends $dara.Model {
   businessId?: number;
   /**
    * @remarks
-   * The error code. Valid values:
-   * - If the request is successful, the ErrorCode parameter is not returned.
-   * - If the request fails, the ErrorCode parameter is returned.
+   * The error code.
+   * - If the request succeeds, the ErrorCode field is omitted.
+   * - If the request fails, the ErrorCode field is returned.
    * 
    * For more information, see the error code list in this topic.
    * 
@@ -49,7 +49,7 @@ export class CreateBusinessResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether the call was successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
    * - true: The call was successful.
    * - false: The call failed.

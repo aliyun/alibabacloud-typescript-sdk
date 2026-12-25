@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class LoadAgentSessionRequestParamsMeta extends $dara.Model {
   /**
    * @remarks
-   * The offset from which to retrieve subsequent SSE output when resuming an interrupted stream.
+   * In a resumable transfer scenario, pulls subsequent SSE output from the specified position.
    * 
    * @example
    * 10000
@@ -13,7 +13,15 @@ export class LoadAgentSessionRequestParamsMeta extends $dara.Model {
   beginLogOffset?: number;
   /**
    * @remarks
-   * Specifies whether to resume an interrupted SSE stream. For example, if an unstable network connection interrupts the stream, use this flag to retrieve the remaining data from the saved offset.
+   * Specifies whether to query the pending interaction status. If you set this parameter to true, the system attempts to return hasActivePrompt and pendingInteractions in the Result._meta of the final history frame to verify unanswered questions or pending approval requests when resuming a session. If this parameter is omitted or set to false, the original loading behavior applies. The history can still be returned when the status query is unavailable. The absence of status fields indicates that the status is unknown. An empty list in an archived snapshot does not indicate that there are no pending interaction requests.
+   * 
+   * @example
+   * true
+   */
+  includePendingInteractions?: boolean;
+  /**
+   * @remarks
+   * Specifies whether the scenario is a resumable transfer. In scenarios where the SSE stream is unstable, such as network instability causing the SSE stream to be interrupted, you can use this flag to indicate that SSE return data should be repulled from the breakpoint position.
    * 
    * @example
    * true
@@ -22,6 +30,7 @@ export class LoadAgentSessionRequestParamsMeta extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       beginLogOffset: 'BeginLogOffset',
+      includePendingInteractions: 'IncludePendingInteractions',
       isReload: 'IsReload',
     };
   }
@@ -29,6 +38,7 @@ export class LoadAgentSessionRequestParamsMeta extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       beginLogOffset: 'number',
+      includePendingInteractions: 'boolean',
       isReload: 'boolean',
     };
   }
@@ -93,7 +103,7 @@ export class LoadAgentSessionRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The JSON-RPC version. The value is always `2.0`.
+   * The JSON-RPC version. Set the value to 2.0.
    * 
    * @example
    * 2.0

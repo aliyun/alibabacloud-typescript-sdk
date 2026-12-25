@@ -6,11 +6,13 @@ export class CreateSkillResponseBodySkillVisibilityScope extends $dara.Model {
   /**
    * @remarks
    * The list of visible project IDs.
+   * 
+   * @deprecated
    */
   projectIds?: string[];
   /**
    * @remarks
-   * The list of visible user IDs. This field applies when `Visibility` is set to `USER`.
+   * The list of visible user IDs. This field is returned when Visibility is set to USER.
    */
   userIds?: string[];
   static names(): { [key: string]: string } {
@@ -112,7 +114,7 @@ export class CreateSkillResponseBodySkill extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+   * The integer version pointed to by the current publish pointer. This value is empty if the skill has not been published. If PublishImmediately is set to true and the publication succeeds, this value points to the version saved in this request.
    * 
    * @example
    * 1

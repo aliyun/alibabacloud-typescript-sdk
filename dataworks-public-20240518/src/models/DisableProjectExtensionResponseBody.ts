@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DisableProjectExtensionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID of the operation. The operation does not return the extension list. You can call ListEnabledExtensionsForProject to query the result.
+   * The request ID of the operation. This operation does not return the extension list. You can call ListEnabledExtensionsForProject to verify the result.
    * 
    * @example
    * 4BFA702A-9F6B-4ACF-81B5-0E6EF10EE824

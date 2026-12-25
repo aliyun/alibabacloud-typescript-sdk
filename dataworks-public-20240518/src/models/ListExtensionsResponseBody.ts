@@ -16,7 +16,7 @@ export class ListExtensionsResponseBodyPagingInfoExtensionsBindEventList extends
    * The name of the extension point event.
    * 
    * @example
-   * File submission pre-event
+   * Pre-submission event for a file
    */
   eventName?: string;
   static names(): { [key: string]: string } {
@@ -87,10 +87,10 @@ export class ListExtensionsResponseBodyPagingInfoExtensions extends $dara.Model 
    * - 1: online.
    * - 2: disabled.
    * - 3: invalid.
-   * - 4: under approval.
+   * - 4: pending approval.
    * - 5: approved.
    * - 6: rejected.
-   * To query the effective status in a workspace, call ListEnabledExtensionsForProject.
+   * To check whether the extension is enabled in a workspace, call the ListEnabledExtensionsForProject operation.
    * 
    * @example
    * 1
