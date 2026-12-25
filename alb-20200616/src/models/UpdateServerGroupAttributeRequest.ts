@@ -47,6 +47,50 @@ export class UpdateServerGroupAttributeRequestConnectionDrainConfig extends $dar
   }
 }
 
+export class UpdateServerGroupAttributeRequestConnectionSettings extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the supported setting. Maximum length: 256 characters. Valid values: 
+   * - **RequestTimeout**: The request timeout period. This specifies the timeout period for Application Load Balancer (ALB) to read a response from the backend server. This timeout period applies only between two consecutive read operations, not the entire response transmission procedure. If the backend server does not respond within the timeout period, the load balancer stops waiting and returns an HTTP 504 error code to the client.
+   * 
+   * > You can apply for a quota increase to extend the request timeout period to a maximum of 3,600 seconds.
+   * 
+   * @example
+   * RequestTimeout
+   */
+  key?: string;
+  /**
+   * @remarks
+   * The value of the setting. Maximum length: 1,024 characters. Valid values: 
+   * - **RequestTimeout**: 1 to 600. Unit: seconds. Default value: the request timeout period at the listener level.
+   * 
+   * @example
+   * 600
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      key: 'Key',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      key: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class UpdateServerGroupAttributeRequestHealthCheckConfig extends $dara.Model {
   /**
    * @remarks
@@ -440,6 +484,11 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
   connectionDrainConfig?: UpdateServerGroupAttributeRequestConnectionDrainConfig;
   /**
    * @remarks
+   * The server group connection settings.
+   */
+  connectionSettings?: UpdateServerGroupAttributeRequestConnectionSettings[];
+  /**
+   * @remarks
    * Specifies whether to enable cross-AZ load balancing for the server group. Valid values:
    * 
    * - **true**: enables cross-AZ load balancing (default).
@@ -562,6 +611,7 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
     return {
       clientToken: 'ClientToken',
       connectionDrainConfig: 'ConnectionDrainConfig',
+      connectionSettings: 'ConnectionSettings',
       crossZoneEnabled: 'CrossZoneEnabled',
       dryRun: 'DryRun',
       healthCheckConfig: 'HealthCheckConfig',
@@ -582,6 +632,7 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
     return {
       clientToken: 'string',
       connectionDrainConfig: UpdateServerGroupAttributeRequestConnectionDrainConfig,
+      connectionSettings: { 'type': 'array', 'itemType': UpdateServerGroupAttributeRequestConnectionSettings },
       crossZoneEnabled: 'boolean',
       dryRun: 'boolean',
       healthCheckConfig: UpdateServerGroupAttributeRequestHealthCheckConfig,
@@ -601,6 +652,9 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
   validate() {
     if(this.connectionDrainConfig && typeof (this.connectionDrainConfig as any).validate === 'function') {
       (this.connectionDrainConfig as any).validate();
+    }
+    if(Array.isArray(this.connectionSettings)) {
+      $dara.Model.validateArray(this.connectionSettings);
     }
     if(this.healthCheckConfig && typeof (this.healthCheckConfig as any).validate === 'function') {
       (this.healthCheckConfig as any).validate();

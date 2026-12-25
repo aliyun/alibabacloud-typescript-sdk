@@ -78,6 +78,7 @@ export { CreateRulesRequestRules } from './CreateRulesRequest';
 export { CreateRulesResponseBodyRuleIds } from './CreateRulesResponseBody';
 export { CreateSecurityPolicyRequestTag } from './CreateSecurityPolicyRequest';
 export { CreateServerGroupRequestConnectionDrainConfig } from './CreateServerGroupRequest';
+export { CreateServerGroupRequestConnectionSettings } from './CreateServerGroupRequest';
 export { CreateServerGroupRequestHealthCheckConfig } from './CreateServerGroupRequest';
 export { CreateServerGroupRequestSlowStartConfig } from './CreateServerGroupRequest';
 export { CreateServerGroupRequestStickySessionConfig } from './CreateServerGroupRequest';
@@ -187,6 +188,7 @@ export { ListServerGroupServersRequestTag } from './ListServerGroupServersReques
 export { ListServerGroupServersResponseBodyServers } from './ListServerGroupServersResponseBody';
 export { ListServerGroupsRequestTag } from './ListServerGroupsRequest';
 export { ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig } from './ListServerGroupsResponseBody';
+export { ListServerGroupsResponseBodyServerGroupsConnectionSettings } from './ListServerGroupsResponseBody';
 export { ListServerGroupsResponseBodyServerGroupsHealthCheckConfig } from './ListServerGroupsResponseBody';
 export { ListServerGroupsResponseBodyServerGroupsSlowStartConfig } from './ListServerGroupsResponseBody';
 export { ListServerGroupsResponseBodyServerGroupsStickySessionConfig } from './ListServerGroupsResponseBody';
@@ -271,6 +273,7 @@ export { UpdateRulesAttributeRequestRulesRuleConditionsSourceIpConfig } from './
 export { UpdateRulesAttributeRequestRulesRuleConditions } from './UpdateRulesAttributeRequest';
 export { UpdateRulesAttributeRequestRules } from './UpdateRulesAttributeRequest';
 export { UpdateServerGroupAttributeRequestConnectionDrainConfig } from './UpdateServerGroupAttributeRequest';
+export { UpdateServerGroupAttributeRequestConnectionSettings } from './UpdateServerGroupAttributeRequest';
 export { UpdateServerGroupAttributeRequestHealthCheckConfig } from './UpdateServerGroupAttributeRequest';
 export { UpdateServerGroupAttributeRequestSlowStartConfig } from './UpdateServerGroupAttributeRequest';
 export { UpdateServerGroupAttributeRequestStickySessionConfig } from './UpdateServerGroupAttributeRequest';

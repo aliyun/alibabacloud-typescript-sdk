@@ -515,16 +515,22 @@ export class UpdateListenerAttributeRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
+   * The connection timeout period. Unit: seconds. Valid values: 5 to 120. This is the connection timeout period between the Application Load Balancer (ALB) and backend servers. If the timeout period is exceeded, an HTTP 502 error code is recorded and the system retries the next backend server. Set this value greater than the health check timeout period.
+   * 
+   * @example
+   * 5
+   */
+  connectTimeout?: number;
+  /**
+   * @remarks
    * The list of default rule actions.
    */
   defaultActions?: UpdateListenerAttributeRequestDefaultActions[];
   /**
    * @remarks
    * Specifies whether to perform a dry run. Valid values:
-   * 
-   * - **true**: performs a dry run without updating the listener configurations. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-   * 
-   * - **false** (default): performs a dry run and sends the request. If the request passes the dry run, an `HTTP 2xx` status code is returned and the operation is performed.
+   * - **true**: sends a check request and does not update the listener configuration. The check items include whether required parameters are specified, the request format, and service limits. If the request fails the check, the corresponding error is returned. If the request passes the check, the `DryRunOperation` error code is returned.
+   * - **false** (default): sends a normal request. If the request passes the check, an `HTTP 2xx` status code is returned and the operation is performed.
    * 
    * @example
    * false
@@ -619,6 +625,7 @@ export class UpdateListenerAttributeRequest extends $dara.Model {
       caEnabled: 'CaEnabled',
       certificates: 'Certificates',
       clientToken: 'ClientToken',
+      connectTimeout: 'ConnectTimeout',
       defaultActions: 'DefaultActions',
       dryRun: 'DryRun',
       gzipEnabled: 'GzipEnabled',
@@ -639,6 +646,7 @@ export class UpdateListenerAttributeRequest extends $dara.Model {
       caEnabled: 'boolean',
       certificates: { 'type': 'array', 'itemType': UpdateListenerAttributeRequestCertificates },
       clientToken: 'string',
+      connectTimeout: 'number',
       defaultActions: { 'type': 'array', 'itemType': UpdateListenerAttributeRequestDefaultActions },
       dryRun: 'boolean',
       gzipEnabled: 'boolean',

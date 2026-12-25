@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListListenersRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+   * The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
    * 
    * @example
    * env
@@ -13,7 +13,7 @@ export class ListListenersRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+   * The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
    * 
    * @example
    * product
@@ -52,9 +52,9 @@ export class ListListenersRequest extends $dara.Model {
    * @remarks
    * The listener protocol used for filtering. Valid values:
    * 
-   * - **HTTP**: The protocol type is HTTP.
-   * - **HTTPS**: The protocol type is HTTPS.
-   * - **QUIC**: The protocol type is QUIC.
+   * - **HTTP**: The Protocol Type is HTTP.
+   * - **HTTPS**: The Protocol Type is HTTPS.
+   * - **QUIC**: The Protocol Type is QUIC.
    * 
    * @example
    * HTTP
@@ -67,7 +67,7 @@ export class ListListenersRequest extends $dara.Model {
   loadBalancerIds?: string[];
   /**
    * @remarks
-   * The maximum number of entries to return in a single call. This parameter is optional. Valid values: **1** to **100**. Default value: **20**.
+   * The maximum number of entries to return for a single request. This parameter is optional. Valid values: **1** to **100**. Default value: **20**.
    * 
    * @example
    * 50
@@ -75,9 +75,9 @@ export class ListListenersRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that indicates whether a subsequent query is available. Valid values:
-   * - Leave this parameter empty for the first query or when no subsequent query is required.
-   * - For a subsequent query, set this parameter to the **NextToken** value returned by the previous API call.
+   * The token for the next query. Valid values:
+   * - For the first query and when there is no next query, you do not need to specify this parameter.
+   * - If there is a next query, set the value to the **NextToken** value returned by the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I4FmYAXGKPd****

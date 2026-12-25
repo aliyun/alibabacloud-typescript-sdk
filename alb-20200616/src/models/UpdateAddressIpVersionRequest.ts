@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAddressIpVersionRequest extends $dara.Model {
   /**
    * @remarks
-   * The target IP address version. A value of `Ipv4` indicates IPv4 single-stack. A value of `DualStack` indicates IPv4/IPv6 dual-stack.
+   * The target IP address version. A value of `Ipv4` indicates IPv4 single-stack. A value of `DualStack` indicates IPv4 and IPv6 dual-stack.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class UpdateAddressIpVersionRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run. A value of `true` indicates that only the request parameters and business conditions are verified. If the verification passes, `DryRunOperation` is returned. If the verification fails, the corresponding error is returned. In both cases, the instance is not changed. A value of `false` is the default value and indicates that the change is submitted after the verification passes.
+   * Specifies whether to perform a dry run. A value of `true` indicates that only the request parameters and business conditions are verified. If the verification passes, `DryRunOperation` is returned. If the verification fails, a corresponding error is returned. In both cases, the instance is not changed. A value of `false` is the default value, which indicates that the change is submitted after the verification passes.
    * 
    * @example
    * true

@@ -45,6 +45,50 @@ export class ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig exten
   }
 }
 
+export class ListServerGroupsResponseBodyServerGroupsConnectionSettings extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the supported setting. Maximum length: 256 characters. Valid values: 
+   * - **RequestTimeout**: The request timeout period. This specifies the timeout period for Application Load Balancer (ALB) to read a response from the backend server. This timeout period applies only between two consecutive read operations, not the entire response transmission procedure. If the backend server does not respond within the timeout period, load balancing stops waiting and returns an HTTP 504 error code to the client.
+   * 
+   * > You can apply to increase the quota to extend the maximum request timeout period to 3,600 seconds.
+   * 
+   * @example
+   * RequestTimeout
+   */
+  key?: string;
+  /**
+   * @remarks
+   * The value of the setting. Maximum length: 1,024 characters. Valid values: 
+   * - **RequestTimeout**: 1 to 600. Unit: seconds. Default value: the request timeout period configured at the listener level.
+   * 
+   * @example
+   * 600
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      key: 'Key',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      key: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListServerGroupsResponseBodyServerGroupsHealthCheckConfig extends $dara.Model {
   /**
    * @remarks
@@ -439,6 +483,11 @@ export class ListServerGroupsResponseBodyServerGroups extends $dara.Model {
   connectionDrainConfig?: ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig;
   /**
    * @remarks
+   * The connection settings of the server group.
+   */
+  connectionSettings?: ListServerGroupsResponseBodyServerGroupsConnectionSettings[];
+  /**
+   * @remarks
    * The time when the resource was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
@@ -629,6 +678,7 @@ export class ListServerGroupsResponseBodyServerGroups extends $dara.Model {
     return {
       configManagedEnabled: 'ConfigManagedEnabled',
       connectionDrainConfig: 'ConnectionDrainConfig',
+      connectionSettings: 'ConnectionSettings',
       createTime: 'CreateTime',
       crossZoneEnabled: 'CrossZoneEnabled',
       healthCheckConfig: 'HealthCheckConfig',
@@ -657,6 +707,7 @@ export class ListServerGroupsResponseBodyServerGroups extends $dara.Model {
     return {
       configManagedEnabled: 'boolean',
       connectionDrainConfig: ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig,
+      connectionSettings: { 'type': 'array', 'itemType': ListServerGroupsResponseBodyServerGroupsConnectionSettings },
       createTime: 'string',
       crossZoneEnabled: 'boolean',
       healthCheckConfig: ListServerGroupsResponseBodyServerGroupsHealthCheckConfig,
@@ -684,6 +735,9 @@ export class ListServerGroupsResponseBodyServerGroups extends $dara.Model {
   validate() {
     if(this.connectionDrainConfig && typeof (this.connectionDrainConfig as any).validate === 'function') {
       (this.connectionDrainConfig as any).validate();
+    }
+    if(Array.isArray(this.connectionSettings)) {
+      $dara.Model.validateArray(this.connectionSettings);
     }
     if(this.healthCheckConfig && typeof (this.healthCheckConfig as any).validate === 'function') {
       (this.healthCheckConfig as any).validate();

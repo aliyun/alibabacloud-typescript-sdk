@@ -49,6 +49,50 @@ export class CreateServerGroupRequestConnectionDrainConfig extends $dara.Model {
   }
 }
 
+export class CreateServerGroupRequestConnectionSettings extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the supported setting. Maximum length: 256 characters. Valid values: 
+   * - **RequestTimeout**: The request timeout period. This specifies the timeout period for ALB to read a response from the backend server. This timeout period applies only between two consecutive read operations, not the entire response transmission process. If the backend server does not respond within the timeout period, the load balancer stops waiting and returns an HTTP 504 error code to the client.
+   * 
+   * > You can apply for a quota increase to extend the maximum request timeout period to 3,600 seconds.
+   * 
+   * @example
+   * RequestTimeout
+   */
+  key?: string;
+  /**
+   * @remarks
+   * The value of the setting. Maximum length: 1,024 characters. Valid values: 
+   * - **RequestTimeout**: 1 to 600. Unit: seconds. Default value: the request timeout period configured at the listener level.
+   * 
+   * @example
+   * 600
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      key: 'Key',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      key: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateServerGroupRequestHealthCheckConfig extends $dara.Model {
   /**
    * @remarks
@@ -495,6 +539,11 @@ export class CreateServerGroupRequest extends $dara.Model {
   connectionDrainConfig?: CreateServerGroupRequestConnectionDrainConfig;
   /**
    * @remarks
+   * The connection settings of the server group.
+   */
+  connectionSettings?: CreateServerGroupRequestConnectionSettings[];
+  /**
+   * @remarks
    * Specifies whether to enable cross-zone load balancing for the server group. Valid values:
    * 
    * - **true**: enables cross-zone load balancing (default).
@@ -512,10 +561,9 @@ export class CreateServerGroupRequest extends $dara.Model {
   crossZoneEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to only precheck the request. Valid values:
-   * 
-   * - **true**: prechecks the request without creating the server group. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
-   * - **false** (default): sends the normal request. After the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
+   * Specifies whether to only precheck this request. Valid values:
+   * - **true**: Sends a check request without creating the server group. Check items include required parameters, request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+   * - **false** (default): Sends a normal request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.
    * 
    * @example
    * false
@@ -526,9 +574,6 @@ export class CreateServerGroupRequest extends $dara.Model {
    * The health check configuration.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * rg-123
    */
   healthCheckConfig?: CreateServerGroupRequestHealthCheckConfig;
   /**
@@ -680,6 +725,7 @@ export class CreateServerGroupRequest extends $dara.Model {
     return {
       clientToken: 'ClientToken',
       connectionDrainConfig: 'ConnectionDrainConfig',
+      connectionSettings: 'ConnectionSettings',
       crossZoneEnabled: 'CrossZoneEnabled',
       dryRun: 'DryRun',
       healthCheckConfig: 'HealthCheckConfig',
@@ -704,6 +750,7 @@ export class CreateServerGroupRequest extends $dara.Model {
     return {
       clientToken: 'string',
       connectionDrainConfig: CreateServerGroupRequestConnectionDrainConfig,
+      connectionSettings: { 'type': 'array', 'itemType': CreateServerGroupRequestConnectionSettings },
       crossZoneEnabled: 'boolean',
       dryRun: 'boolean',
       healthCheckConfig: CreateServerGroupRequestHealthCheckConfig,
@@ -727,6 +774,9 @@ export class CreateServerGroupRequest extends $dara.Model {
   validate() {
     if(this.connectionDrainConfig && typeof (this.connectionDrainConfig as any).validate === 'function') {
       (this.connectionDrainConfig as any).validate();
+    }
+    if(Array.isArray(this.connectionSettings)) {
+      $dara.Model.validateArray(this.connectionSettings);
     }
     if(this.healthCheckConfig && typeof (this.healthCheckConfig as any).validate === 'function') {
       (this.healthCheckConfig as any).validate();

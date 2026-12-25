@@ -102,9 +102,6 @@ export class ListServerGroupsRequest extends $dara.Model {
   /**
    * @remarks
    * The list of tags that are added to the server group. You can specify up to 10 tags in a single request.
-   * 
-   * @example
-   * Instance
    */
   tag?: ListServerGroupsRequestTag[];
   /**

@@ -107,8 +107,8 @@ export class ListListenersResponseBodyListenersLogConfigAccessLogTracingConfig e
    * @remarks
    * Specifies whether to enable the Xtrace feature. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * > You can set this parameter to **true** only when the instance access log switch **AccessLogEnabled** is turned on.
    * 
@@ -118,7 +118,7 @@ export class ListListenersResponseBodyListenersLogConfigAccessLogTracingConfig e
   tracingEnabled?: boolean;
   /**
    * @remarks
-   * The Xtrace sampling rate. Valid values: **1** to **10000**.
+   * The sampling rate for Xtrace. Valid values: **1** to **10000**.
    * 
    * > This value takes effect only when **TracingEnabled** is set to **true**.
    * 
@@ -166,8 +166,8 @@ export class ListListenersResponseBodyListenersLogConfig extends $dara.Model {
    * @remarks
    * Specifies whether to include custom headers in access logs. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -175,7 +175,7 @@ export class ListListenersResponseBodyListenersLogConfig extends $dara.Model {
   accessLogRecordCustomizedHeadersEnabled?: boolean;
   /**
    * @remarks
-   * The Xtrace configuration for access logs.
+   * The configuration information for access log Xtrace.
    */
   accessLogTracingConfig?: ListListenersResponseBodyListenersLogConfigAccessLogTracingConfig;
   static names(): { [key: string]: string } {
@@ -219,8 +219,8 @@ export class ListListenersResponseBodyListenersQuicConfig extends $dara.Model {
    * @remarks
    * Specifies whether to enable QUIC upgrade. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * > This parameter takes effect only for HTTPS listeners.
    * 
@@ -254,7 +254,7 @@ export class ListListenersResponseBodyListenersQuicConfig extends $dara.Model {
 export class ListListenersResponseBodyListenersTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+   * The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
    * 
    * @example
    * env
@@ -262,7 +262,7 @@ export class ListListenersResponseBodyListenersTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+   * The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
    * 
    * @example
    * product
@@ -294,7 +294,7 @@ export class ListListenersResponseBodyListenersTags extends $dara.Model {
 export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara.Model {
   /**
    * @remarks
-   * The custom header field name. This value takes effect only when **XForwardedForClientCertClientVerifyEnabled** is set to **true**.
+   * The custom header field name. This value takes effect only when **XForwardedForClientCertClientVerifyEnabled** is set to **true**. Otherwise, this value does not take effect.
    * 
    * The value must be 1 to 40 characters in length and can contain lowercase letters, digits, hyphens (-), and underscores (_).
    * 
@@ -308,8 +308,8 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
    * @remarks
    * Specifies whether to use the `X-Forwarded-Clientcert-clientverify` header field to obtain the verification result of the client certificate that accesses the load balancing instance. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * > This parameter is supported only by HTTPS listeners.
    * 
@@ -333,8 +333,8 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
    * @remarks
    * Specifies whether to use the `X-Forwarded-Clientcert-fingerprint` header field to obtain the fingerprint of the client certificate that accesses the load balancing instance. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * > This parameter is supported only by HTTPS listeners.
    * 
@@ -358,8 +358,8 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
    * @remarks
    * Specifies whether to use the `X-Forwarded-Clientcert-issuerdn` header field to obtain the issuer information of the client certificate that accesses the load balancing instance. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * > This parameter is supported only by HTTPS listeners.
    * 
@@ -383,8 +383,8 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
    * @remarks
    * Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header field to obtain the subject information of the client certificate that accesses the load balancing instance. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * > This parameter is supported only by HTTPS listeners.
    * 
@@ -394,11 +394,11 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
   XForwardedForClientCertSubjectDNEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to allow ALB to retrieve the actual client IP address from the X-Forwarded-For header field. Valid values:
+   * Specifies whether to allow the ALB to retrieve the actual client IP address from the `X-Forwarded-For` header field. Valid values:
    * 
-   * - **true**: yes.
+   * - **true**: Yes.
    * 
-   * - **false**: no.
+   * - **false**: No.
    * 
    * > This parameter is supported by HTTP and HTTPS listeners.
    * 
@@ -410,7 +410,7 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
    * @remarks
    * Specifies the trusted proxy IP addresses.
    * 
-   * Application load balancing ALB traverses the `X-Forwarded-For` header field from back to front and selects the first IP address that is not in the trusted IP address list as the actual client IP address. This IP address is used for source IP address-based rate limiting.
+   * The load balancing instance traverses the `X-Forwarded-For` header field from back to front and selects the first IP address that is not in the trusted IP address list as the actual client IP address. This IP address is used for source IP address-based rate limiting.
    * 
    * @example
    * 10.1.1.0/24
@@ -418,12 +418,12 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
   XForwardedForClientSourceIpsTrusted?: string;
   /**
    * @remarks
-   * Specifies whether to use the `X-Forwarded-Client-Port` header to obtain the port of the client that accesses the load balancing instance. Valid values:
+   * Specifies whether to use the `X-Forwarded-Client-Port` header field to obtain the port of the client that accesses the load balancing instance. Valid values:
    * 
    * - **true**: Yes.
    * - **false**: No.
    * 
-   * > HTTP and HTTPS listeners support this parameter.
+   * > This parameter is supported by HTTP and HTTPS listeners.
    * 
    * @example
    * true
@@ -431,13 +431,13 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
   XForwardedForClientSrcPortEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to use the `X-Forwarded-For` header to obtain the real IP address of the client. Valid values:
+   * Specifies whether to use the `X-Forwarded-For` header field to obtain the real IP address of the client. Valid values:
    * - **true** (default): Yes.
    * - **false**: No.
    * 
    * > 1. If you set this parameter to **true**, the default value of **XForwardedForProcessingMode** is **append**, and you can change it to **remove**.
-   * > 2. If you set this parameter to **false**, the `X-Forwarded-For` header is retained without additional processing before the request is sent to the backend server.
-   * > 3. HTTP and HTTPS listeners support this parameter.
+   * > 2. If you set this parameter to **false**, the `X-Forwarded-For` header field is retained without additional processing before the request is sent to the backend server.
+   * > 3. This parameter is supported by HTTP and HTTPS listeners.
    * 
    * @example
    * true
@@ -445,11 +445,11 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
   XForwardedForEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to use the `X-Forwarded-Host` header to obtain the domain name of the client that accesses the load balancing instance. Valid values:
+   * Specifies whether to retrieve the domain name of the client that accesses the load balancing instance from the `X-Forwarded-Host` header field. Valid values:
    * - **true**: Yes.
    * - **false** (default): No.
    * 
-   * > HTTP, HTTPS, and QUIC listeners support this parameter.
+   * > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
    * 
    * @example
    * false
@@ -457,13 +457,13 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
   XForwardedForHostEnabled?: boolean;
   /**
    * @remarks
-   * The processing mode for the `X-Forwarded-For` header. This parameter takes effect only when **XForwardedForEnabled** is set to **true**. Valid values:
-   * - **append** (default): Append.
-   * - **remove**: Remove.
+   * The mode for processing the `X-Forwarded-For` header field. This value takes effect only when **XForwardedForEnabled** is set to **true**. Valid values:
+   * - **append** (default): appends the IP address.
+   * - **remove**: removes the header.
    * 
-   * > 1. If you set this parameter to **append**, the IP address of the last hop is added to the `X-Forwarded-For` header before the request is sent to the backend server.
-   * > 2. If you set this parameter to **remove**, the `X-Forwarded-For` header is deleted before the request is sent to the backend server, regardless of whether the request contains the `X-Forwarded-For` header.
-   * > 3. HTTP and HTTPS listeners support this parameter.
+   * > 1. If you set this parameter to **append**, the IP address of the last hop is added to the `X-Forwarded-For` header field before the request is sent to the backend server.
+   * > 2. If you set this parameter to **remove**, the `X-Forwarded-For` header is removed before the request is sent to the backend server, regardless of whether the request carries the `X-Forwarded-For` header field.
+   * > 3. This parameter is supported by HTTP and HTTPS listeners.
    * 
    * @example
    * append
@@ -471,12 +471,12 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
   XForwardedForProcessingMode?: string;
   /**
    * @remarks
-   * Specifies whether to use the `X-Forwarded-Proto` header to obtain the listener protocol of the load balancing instance. Valid values:
+   * Specifies whether to retrieve the listener protocol of the load balancing instance from the `X-Forwarded-Proto` header field. Valid values:
    * 
    * - **true**: Yes.
    * - **false**: No.
    * 
-   * > HTTP, HTTPS, and QUIC listeners support this parameter.
+   * > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
    * 
    * @example
    * true
@@ -484,12 +484,12 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
   XForwardedForProtoEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to use the `SLB-ID` header to obtain the load balancing instance ID. Valid values:
+   * Specifies whether to retrieve the load balancing instance ID from the `SLB-ID` header field. Valid values:
    * 
    * - **true**: Yes.
    * - **false**: No.
    * 
-   * > HTTP, HTTPS, and QUIC listeners support this parameter.
+   * > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
    * 
    * @example
    * true
@@ -497,12 +497,12 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
   XForwardedForSLBIdEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to use the `X-Forwarded-Port` header to obtain the listener port of the load balancing instance. Valid values:
+   * Specifies whether to retrieve the listener port of the load balancing instance from the `X-Forwarded-Port` header field. Valid values:
    * 
    * - **true**: Yes.
    * - **false**: No.
    * 
-   * > HTTP, HTTPS, and QUIC listeners support this parameter.
+   * > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
    * 
    * @example
    * true
@@ -564,6 +564,14 @@ export class ListListenersResponseBodyListenersXForwardedForConfig extends $dara
 export class ListListenersResponseBodyListeners extends $dara.Model {
   /**
    * @remarks
+   * The connection timeout period between the ALB and the backend server, in seconds. If the timeout period is exceeded, an HTTP 502 error code is recorded and the ALB retries the next backend server. Set this value to be greater than the health check timeout period.
+   * 
+   * @example
+   * 5
+   */
+  connectTimeout?: number;
+  /**
+   * @remarks
    * The list of default rule actions.
    */
   defaultActions?: ListListenersResponseBodyListenersDefaultActions[];
@@ -571,8 +579,8 @@ export class ListListenersResponseBodyListeners extends $dara.Model {
    * @remarks
    * Specifies whether to enable Gzip compression to compress specific file types. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -582,8 +590,8 @@ export class ListListenersResponseBodyListeners extends $dara.Model {
    * @remarks
    * Specifies whether to enable the HTTP/2 feature. Valid values:
    * 
-   * - **true**: yes.
-   * - **false**: no.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * > This parameter is supported only by HTTPS listeners.
    * 
@@ -595,7 +603,7 @@ export class ListListenersResponseBodyListeners extends $dara.Model {
    * @remarks
    * Specifies the idle connection timeout period. Unit: seconds. Valid values: **1** to **60**.
    * 
-   * If no access request is accepted within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request is accepted.
+   * If no access request is received within the timeout period, load balancing temporarily breaks the current connection until a new connection is established when the next request is accepted.
    * 
    * @example
    * 3
@@ -619,7 +627,7 @@ export class ListListenersResponseBodyListeners extends $dara.Model {
   listenerId?: string;
   /**
    * @remarks
-   * The frontend port used by the application load balancing instance. Valid values: **1** to **65535**.
+   * The frontend port used by the Application Load Balancing instance. Valid values: **1** to **65535**.
    * 
    * @example
    * 80
@@ -655,7 +663,7 @@ export class ListListenersResponseBodyListeners extends $dara.Model {
   listenerStatus?: string;
   /**
    * @remarks
-   * The instance ID of the application load balancing.
+   * The instance ID of the Application Load Balancing instance.
    * 
    * @example
    * alb-bd6oylbckp6k9x****
@@ -668,14 +676,14 @@ export class ListListenersResponseBodyListeners extends $dara.Model {
   logConfig?: ListListenersResponseBodyListenersLogConfig;
   /**
    * @remarks
-   * The configuration for associating a QUIC listener.
+   * The configuration information when an associated QUIC listener is enabled.
    */
   quicConfig?: ListListenersResponseBodyListenersQuicConfig;
   /**
    * @remarks
    * Specifies the request timeout period. Unit: seconds. Valid values: **1** to **180**.
    * 
-   * If a backend server does not send a response within the timeout period, load balancing stops waiting and returns an `HTTP 504` error code to the client.
+   * If the backend server does not send a response within the timeout period, load balancing stops waiting and returns an `HTTP 504` error code to the client.
    * 
    * @example
    * 34
@@ -698,11 +706,12 @@ export class ListListenersResponseBodyListeners extends $dara.Model {
   tags?: ListListenersResponseBodyListenersTags[];
   /**
    * @remarks
-   * The XForward header field configuration.
+   * The configuration information for the `XForward` header fields.
    */
   XForwardedForConfig?: ListListenersResponseBodyListenersXForwardedForConfig;
   static names(): { [key: string]: string } {
     return {
+      connectTimeout: 'ConnectTimeout',
       defaultActions: 'DefaultActions',
       gzipEnabled: 'GzipEnabled',
       http2Enabled: 'Http2Enabled',
@@ -724,6 +733,7 @@ export class ListListenersResponseBodyListeners extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      connectTimeout: 'number',
       defaultActions: { 'type': 'array', 'itemType': ListListenersResponseBodyListenersDefaultActions },
       gzipEnabled: 'boolean',
       http2Enabled: 'boolean',
@@ -770,12 +780,12 @@ export class ListListenersResponseBodyListeners extends $dara.Model {
 export class ListListenersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of application load balancing listeners.
+   * The list of Application Load Balancing listeners.
    */
   listeners?: ListListenersResponseBodyListeners[];
   /**
    * @remarks
-   * The maximum number of records returned for the request.
+   * The maximum number of records returned for the current request.
    * 
    * @example
    * 50
@@ -783,7 +793,7 @@ export class ListListenersResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that indicates the position where the current call starts to read data. An empty value indicates that all data has been read.
+   * The token that indicates the position where the current call reads data. An empty value indicates that all data has been read.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
