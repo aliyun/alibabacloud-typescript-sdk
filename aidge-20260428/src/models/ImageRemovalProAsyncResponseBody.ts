@@ -35,7 +35,7 @@ export class ImageRemovalProAsyncResponseBodyData extends $dara.Model {
 export class ImageRemovalProAsyncResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. This parameter is not returned for successful calls.
+   * The error code. This parameter is not returned for normal calls.
    * 
    * @example
    * success
@@ -48,7 +48,7 @@ export class ImageRemovalProAsyncResponseBody extends $dara.Model {
   data?: ImageRemovalProAsyncResponseBodyData;
   /**
    * @remarks
-   * The error message. This parameter is not returned for successful calls. Example: "The parameters contain sensitive information. Try other inputs."
+   * The error message. This parameter is not returned for normal calls. Example: "The parameters contain sensitive information. Try another input."
    * 
    * @example
    * OK
@@ -56,7 +56,7 @@ export class ImageRemovalProAsyncResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID, which is used to identify a unique request call.
+   * The request ID. It is used to identify a unique request.
    * 
    * @example
    * E1AD60F1-BAC7-546B-9533-E7AD02B16E3F

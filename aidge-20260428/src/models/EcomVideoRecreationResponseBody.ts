@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EcomVideoRecreationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the asynchronous task, which is used to query the task result by calling QueryAsyncTaskResult.
+   * The asynchronous task ID used for querying with QueryAsyncTaskResult.
    * 
    * @example
    * task_778fa8bd21804828a5d147050e30edac
@@ -35,7 +35,7 @@ export class EcomVideoRecreationResponseBodyData extends $dara.Model {
 export class EcomVideoRecreationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of `success` indicates success. If the call fails, the corresponding error code is returned.
+   * The result code. success indicates success. If the request fails, the corresponding error code is returned.
    * 
    * @example
    * success
@@ -43,12 +43,16 @@ export class EcomVideoRecreationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The submission result of the asynchronous task.
+   * The asynchronous task submission result.
+   * 
+   * @example
+   * "Data": {
+   *     "TaskId": "task_778fa8bd2180e30edac"
    */
   data?: EcomVideoRecreationResponseBodyData;
   /**
    * @remarks
-   * The return message. If the call fails, an error description is returned.
+   * The return message. If the request fails, an error description is returned.
    * 
    * @example
    * Task submitted
@@ -56,7 +60,7 @@ export class EcomVideoRecreationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID, which is used to identify a unique call.
+   * The request ID, used to identify a unique call.
    * 
    * @example
    * 70CBEFDF-BB17-1EB3-8A21-569F3124738F
@@ -64,7 +68,7 @@ export class EcomVideoRecreationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the submission was successful.
+   * Specifies whether the submission is successful.
    * 
    * @example
    * true

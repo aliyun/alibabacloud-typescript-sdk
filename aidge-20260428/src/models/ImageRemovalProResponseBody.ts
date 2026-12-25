@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ImageRemovalProResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The URL of the processed image. This parameter is returned in synchronous mode.
+   * The URL of the processed result image.
    * 
    * @example
    * https://aib-image.oss-ap-southeast-1.aliyuncs.com/ai_desc%2F250cc947-9cd5-4df0-9c23-44eba5d0dfc30.jpg?OSSAccessKeyId=LTAI5tSEGj****ixZgHLc3bV&Expires=4999655814&Signature=shvGNDmkyv9MLT*****OxYglJCpAE%3D
@@ -13,7 +13,7 @@ export class ImageRemovalProResponseBodyData extends $dara.Model {
   imageUrl?: string;
   /**
    * @remarks
-   * The ID of the asynchronous task. This parameter is returned in asynchronous mode and is used to query the task result.
+   * The asynchronous task ID, which is returned in asynchronous mode and used to query the task result.
    * 
    * @example
    * ed9d8504-6141-9fbb-8345-4fa36433483f
@@ -21,12 +21,12 @@ export class ImageRemovalProResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The usage details. This parameter is returned in synchronous mode.
+   * The usage details, which are returned in synchronous mode.
    * 
    * @example
    * {"ProcessedImageCount":1}
    */
-  usageMap?: { [key: string]: number };
+  usageMap?: { [key: string]: any };
   static names(): { [key: string]: string } {
     return {
       imageUrl: 'ImageUrl',
@@ -39,7 +39,7 @@ export class ImageRemovalProResponseBodyData extends $dara.Model {
     return {
       imageUrl: 'string',
       taskId: 'string',
-      usageMap: { 'type': 'map', 'keyType': 'string', 'valueType': 'number' },
+      usageMap: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
     };
   }
 
@@ -58,7 +58,7 @@ export class ImageRemovalProResponseBodyData extends $dara.Model {
 export class ImageRemovalProResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. This parameter is not returned when the call is successful.
+   * The status code, such as "success".
    * 
    * @example
    * 200
@@ -66,7 +66,7 @@ export class ImageRemovalProResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The result of Intelligent removal Pro.
+   * The Smart Erasure Pro result.
    */
   data?: ImageRemovalProResponseBodyData;
   /**
@@ -79,7 +79,7 @@ export class ImageRemovalProResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Id of the request
+   * The request ID, which is used to identify a unique API call.
    * 
    * @example
    * E1AD60F1-BAC7-546B-9533-E7AD02B16E3F

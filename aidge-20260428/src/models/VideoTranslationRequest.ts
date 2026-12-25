@@ -5,14 +5,30 @@ import * as $dara from '@darabonba/typescript';
 export class VideoTranslationRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of translation features. Valid values: `speech` and `visual`. You can select both. At least one feature must be specified. Duplicate values are not accepted.
+   * The font business code.
+   * 
+   * @example
+   * BizCode
+   */
+  bizCode?: string;
+  /**
+   * @remarks
+   * The list of translation capabilities. Valid values: speech and visual. You can select both. At least one capability must be specified. Duplicate values are not accepted.
    * 
    * This parameter is required.
    */
   capabilities?: string[];
   /**
    * @remarks
-   * Specifies whether to enable the quality check for on-screen text processing. This parameter takes effect only when `visual` is included and explicitly set to `true`. If only `speech` is selected, this parameter is ignored, no quality check is performed, no quality check fields are returned, and no error is reported due to this parameter. Enabling the quality check may increase the processing time. Do not enable it unless necessary. Default value: `false`.
+   * Specifies whether to enable lip sync. Default value: false.
+   * 
+   * @example
+   * false
+   */
+  enableLipSync?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to enable the quality check for on-screen text processing. This parameter takes effect only when the Capabilities parameter includes visual and is explicitly set to true. If only speech is selected, this parameter is ignored. The system does not perform quality checks, return quality check fields, or report errors due to this parameter. Enabling the quality check may increase the waiting time. Do not enable it unless necessary. Default value: false.
    * 
    * @example
    * false
@@ -20,10 +36,15 @@ export class VideoTranslationRequest extends $dara.Model {
   enableQualityCheck?: boolean;
   /**
    * @remarks
-   * Specifies whether to only erase on-screen text without translation. This parameter is valid only when `visual` is included. Valid values:
-   * - `true`: Erases the on-screen text without translation.
-   * - `false`: Translates the on-screen text.
-   * Default value: `false`.
+   * Specifies whether to enable speech clarity enhancement. Default value: false. This parameter takes effect only when Capabilities includes speech.
+   */
+  enhanceSpeechClarity?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to only erase on-screen text without translation. This parameter is valid only when the Capabilities parameter includes visual. Valid values:
+   * - true: Erases only the on-screen text without translation.
+   * - false: Translates the on-screen text.
+   * Default value: false.
    * 
    * @example
    * false
@@ -31,10 +52,10 @@ export class VideoTranslationRequest extends $dara.Model {
   eraseOnly?: boolean;
   /**
    * @remarks
-   * Specifies whether to erase brand logos. This parameter is valid only when `visual` is included. Valid values:
-   * - `true`: Erases brand logos.
-   * - `false`: Retains brand logos.
-   * Default value: `false`. This parameter is independent of `EraseOnly`.
+   * Specifies whether to erase brand logos. This parameter is valid only when the Capabilities parameter includes visual. Valid values:
+   * - true: Erases brand logos.
+   * - false: Retains brand logos.
+   * Default value: false. This parameter is independent of the EraseOnly parameter.
    * 
    * @example
    * false
@@ -42,7 +63,7 @@ export class VideoTranslationRequest extends $dara.Model {
   removeLogo?: boolean;
   /**
    * @remarks
-   * The original language of the video (source language). For supported languages, see Language support.
+   * The language of the original video (source language). For supported languages, see Language support.
    * 
    * @example
    * zh
@@ -50,10 +71,10 @@ export class VideoTranslationRequest extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * The subtitle processing mode. This parameter is valid only when `speech` is included. Valid values:
-   * - `erase`: Erases only the original subtitles.
-   * - `replace`: Replaces the original subtitles with translated subtitles. This erases the original subtitles and adds subtitles synchronized with the translated speech.
-   * - If this parameter is not specified, the original subtitles are not processed. This means the original subtitles are not erased and no new subtitles are added.
+   * Specifies the subtitle processing mode. This parameter is valid only when the Capabilities parameter includes speech. Valid values:
+   * - erase: Erases only the original subtitles.
+   * - replace: Replaces the original subtitles with translated subtitles. The original subtitles are erased and subtitles synchronized with the translated speech are added.
+   * - If this parameter is not specified, the original subtitles are not processed. The original subtitles are not erased and no new subtitles are added.
    * 
    * @example
    * replace
@@ -61,7 +82,7 @@ export class VideoTranslationRequest extends $dara.Model {
   subtitleMode?: string;
   /**
    * @remarks
-   * The target language. This parameter is required when `speech` is included. If only `visual` is included and `EraseOnly` is set to true, this parameter is optional and will be ignored if provided. In other cases, this parameter is required.
+   * Required when the Capabilities parameter includes speech. If only visual is included and EraseOnly is set to true, this parameter is optional and is ignored if provided. Required in all other cases.
    * 
    * @example
    * en
@@ -69,7 +90,7 @@ export class VideoTranslationRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * The URL of the video. Supported formats: MP4 and MOV. Maximum size: 200 MB.
+   * The URL of the video (MP4/MOV, ≤ 200 MB).
    * 
    * This parameter is required.
    * 
@@ -79,8 +100,11 @@ export class VideoTranslationRequest extends $dara.Model {
   videoUrl?: string;
   static names(): { [key: string]: string } {
     return {
+      bizCode: 'BizCode',
       capabilities: 'Capabilities',
+      enableLipSync: 'EnableLipSync',
       enableQualityCheck: 'EnableQualityCheck',
+      enhanceSpeechClarity: 'EnhanceSpeechClarity',
       eraseOnly: 'EraseOnly',
       removeLogo: 'RemoveLogo',
       sourceLanguage: 'SourceLanguage',
@@ -92,8 +116,11 @@ export class VideoTranslationRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      bizCode: 'string',
       capabilities: { 'type': 'array', 'itemType': 'string' },
+      enableLipSync: 'boolean',
       enableQualityCheck: 'boolean',
+      enhanceSpeechClarity: 'boolean',
       eraseOnly: 'boolean',
       removeLogo: 'boolean',
       sourceLanguage: 'string',

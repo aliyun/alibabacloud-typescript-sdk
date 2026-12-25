@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class EcomVideoRecreationRequestInputProductInfo extends $dara.Model {
   /**
    * @remarks
-   * The product category. Example: Women\"s clothing/Sun-protective clothing.
+   * The product category.  
+   * Example: Women\"s clothing/Sun protection clothing
    * 
    * @example
    * Women\"s clothing/sun protection clothing
@@ -13,7 +14,8 @@ export class EcomVideoRecreationRequestInputProductInfo extends $dara.Model {
   category?: string;
   /**
    * @remarks
-   * The actual product information, such as SKU, brand, color, material, size, specifications, logo, and usage instructions. This is used to constrain voiceover facts. Example: Pale yellow, cooling fabric, sun protection down to the back of the hand, UPF50+.
+   * The actual product information (such as SKU, brand, color, material, size, specifications, logo, and usage instructions), used to constrain voiceover facts.  
+   * Example: Pale yellow, cooling fabric, sun protection down to the back of the hand, UPF50+
    * 
    * @example
    * Light moon yellow, cool-touch fabric, sun protection extending to the back of the hand, UPF50+
@@ -21,7 +23,8 @@ export class EcomVideoRecreationRequestInputProductInfo extends $dara.Model {
   detail?: string;
   /**
    * @remarks
-   * Required for product replacement. The name of the target product to be replaced. Maximum length: 200 characters. Example: Pale yellow cooling sun-protective clothing.
+   * Required for product replacement. The name of the target product to be replaced. Maximum length: 200 characters.  
+   * Example: Pale yellow cooling sun protection clothing
    * 
    * @example
    * Light moon yellow cool-touch sun protection clothing
@@ -55,7 +58,8 @@ export class EcomVideoRecreationRequestInputProductInfo extends $dara.Model {
 export class EcomVideoRecreationRequestInput extends $dara.Model {
   /**
    * @remarks
-   * The description or supplementary constraints for the target character during character replacement. The length is 1 to 500 characters. This parameter is required if PersonReferenceImageUrls is not provided. Example: The target character is an adult male, retaining the original clothing and actions.
+   * The description or supplementary constraints for the target person during person replacement. Length: 1 to 500 characters. Required when PersonReferenceImageUrls is not provided.   
+   * Example: The target person is an adult male, retaining the original clothing and actions.
    * 
    * @example
    * The target character is an adult male, with the original costume and movements preserved.
@@ -63,7 +67,7 @@ export class EcomVideoRecreationRequestInput extends $dara.Model {
   changeDescription?: string;
   /**
    * @remarks
-   * The replacement mode. Valid values: `product_replacement` (default) and `person_replacement`.
+   * The replacement mode. Valid values: product_replacement (default) and person_replacement.
    * 
    * @example
    * product_replacement
@@ -71,22 +75,28 @@ export class EcomVideoRecreationRequestInput extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The URLs of the reference images for the target character during character replacement. You can provide 1 to 5 images, which must be of the same character. Arrange them in the order of facial close-up, front, 45-degree angle, side, and back. Example: `["https://example.com/person.jpg"]`.
+   * The URLs of the reference images for the target person during person replacement. You can provide 1 to 5 images, which must be of the same person. We recommend arranging them in the order of facial close-up, front, 45-degree angle, side, and back.
+   * 
+   * @example
+   * ["https://example.com/person.jpg"]
    */
   personReferenceImageUrls?: string[];
   /**
    * @remarks
-   * Required for product replacement. The URLs of the target product images. You can upload 1 to 8 images for the same SKU. Provide images with clear main subjects, no occlusions, and clean backgrounds. Example: `["https://example.com/product.png"]`.
+   * Required for product replacement. The URL of the target product image. You can upload 1 to 8 images for the same SKU. If more than 8 images are passed, only the first 8 images are used. We recommend that the subject is clear, unoccluded, and has a clean background.
+   * 
+   * @example
+   * ["https://example.com/product.png"]
    */
   productImageUrls?: string[];
   /**
    * @remarks
-   * The target product information. Providing this parameter is recommended to improve voiceover accuracy.
+   * The target product information. We recommend that you fill in this field to improve voiceover accuracy.
    */
   productInfo?: EcomVideoRecreationRequestInputProductInfo;
   /**
    * @remarks
-   * The generation method. Default value: `reference`. Valid values: `reference` (directly references the original video) and `rebuild` (breaks down the original video before regenerating).
+   * The generation mode. Default value: reference. Valid values: reference (directly references the original video) and rebuild (deconstructs the original video before regenerating). The reference mode only supports input videos up to 60 seconds.
    * 
    * @example
    * reference
@@ -94,7 +104,7 @@ export class EcomVideoRecreationRequestInput extends $dara.Model {
   recreateMode?: string;
   /**
    * @remarks
-   * The HTTP(S) URL of the reference video. The duration ranges from 2 to 360 seconds. The URL must remain accessible during task execution. A validity period of at least 24 hours is recommended.
+   * The HTTP(S) URL of the reference video. The duration ranges from 2 to 360 seconds. The URL must remain accessible during task execution. We recommend a validity period of no less than 24 hours.
    * 
    * This parameter is required.
    * 
@@ -144,44 +154,21 @@ export class EcomVideoRecreationRequestInput extends $dara.Model {
   }
 }
 
-export class EcomVideoRecreationRequestOutput extends $dara.Model {
+export class EcomVideoRecreationRequestOutputSubtitles extends $dara.Model {
   /**
    * @remarks
-   * The target duration in seconds. In `reference` mode, the input value is ignored and forced to -1, following the original video duration. In `rebuild` mode, you can pass an integer from 5 to 60, or -1 for automatic duration.
-   * 
-   * @example
-   * -1
+   * Specifies whether to enable subtitles.
    */
-  duration?: number;
-  /**
-   * @remarks
-   * The output resolution. Default value: `720p`.
-   * 
-   * @example
-   * 720p、1080p
-   */
-  quality?: string;
-  /**
-   * @remarks
-   * The output aspect ratio. Default value: `auto` (automatically matches the original video).
-   * 
-   * @example
-   * auto、9:16、3:4、1:1、4:3、16:9
-   */
-  ratio?: string;
+  enabled?: boolean;
   static names(): { [key: string]: string } {
     return {
-      duration: 'Duration',
-      quality: 'Quality',
-      ratio: 'Ratio',
+      enabled: 'Enabled',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
-      duration: 'number',
-      quality: 'string',
-      ratio: 'string',
+      enabled: 'boolean',
     };
   }
 
@@ -194,17 +181,77 @@ export class EcomVideoRecreationRequestOutput extends $dara.Model {
   }
 }
 
+export class EcomVideoRecreationRequestOutput extends $dara.Model {
+  /**
+   * @remarks
+   * The target duration in seconds. In reference mode, the input value is ignored and forced to -1, following the original video duration. In rebuild mode, you can pass an integer from 5 to 60 seconds, or pass -1 for automatic duration.
+   * 
+   * @example
+   * -1
+   */
+  duration?: number;
+  /**
+   * @remarks
+   * The output resolution. Default value: 720p.
+   * 
+   * @example
+   * 720p、1080p
+   */
+  quality?: string;
+  /**
+   * @remarks
+   * The output aspect ratio. Default value: auto (automatically matches the original video).
+   * 
+   * @example
+   * auto、9:16、3:4、1:1、4:3、16:9
+   */
+  ratio?: string;
+  /**
+   * @remarks
+   * The subtitle settings.
+   */
+  subtitles?: EcomVideoRecreationRequestOutputSubtitles;
+  static names(): { [key: string]: string } {
+    return {
+      duration: 'Duration',
+      quality: 'Quality',
+      ratio: 'Ratio',
+      subtitles: 'Subtitles',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      duration: 'number',
+      quality: 'string',
+      ratio: 'string',
+      subtitles: EcomVideoRecreationRequestOutputSubtitles,
+    };
+  }
+
+  validate() {
+    if(this.subtitles && typeof (this.subtitles as any).validate === 'function') {
+      (this.subtitles as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class EcomVideoRecreationRequest extends $dara.Model {
   /**
    * @remarks
-   * The input parameters for video variation generation.
+   * The input parameters for video recreation.
    * 
    * This parameter is required.
    */
   input?: EcomVideoRecreationRequestInput;
   /**
    * @remarks
-   * The output specifications for the final video.
+   * The output specifications and subtitle configuration for the final video.
    */
   output?: EcomVideoRecreationRequestOutput;
   static names(): { [key: string]: string } {

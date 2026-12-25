@@ -2,20 +2,97 @@
 import * as $dara from '@darabonba/typescript';
 
 
-export class MerchandisePlacementDetectionProResponseBodyDataData extends $dara.Model {
+export class MerchandisePlacementDetectionProResponseBodyDataDataTop1 extends $dara.Model {
   /**
-   * @remarks
-   * The normalized bounding box coordinates in the [x1,y1,x2,y2] format. Valid values: 0 to 1000.
-   */
-  bbox2d?: number[];
-  /**
-   * @remarks
-   * The recognized product name. If the name cannot be determined, the value is unknown.
-   * 
    * @example
-   * unknown
+   * 0.89
    */
-  detectedSkuName?: string;
+  score?: number;
+  /**
+   * @example
+   * 176079
+   */
+  skuId?: string;
+  /**
+   * @example
+   * 光明牛奶500ml
+   */
+  skuName?: string;
+  static names(): { [key: string]: string } {
+    return {
+      score: 'Score',
+      skuId: 'SkuId',
+      skuName: 'SkuName',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      score: 'number',
+      skuId: 'string',
+      skuName: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class MerchandisePlacementDetectionProResponseBodyDataDataTopk extends $dara.Model {
+  /**
+   * @example
+   * 2
+   */
+  rank?: number;
+  /**
+   * @example
+   * 0.82
+   */
+  score?: number;
+  /**
+   * @example
+   * 50032804
+   */
+  skuId?: string;
+  /**
+   * @example
+   * 王饺子
+   */
+  skuName?: string;
+  static names(): { [key: string]: string } {
+    return {
+      rank: 'Rank',
+      score: 'Score',
+      skuId: 'SkuId',
+      skuName: 'SkuName',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      rank: 'number',
+      score: 'number',
+      skuId: 'string',
+      skuName: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class MerchandisePlacementDetectionProResponseBodyDataData extends $dara.Model {
+  bbox?: number[];
   /**
    * @remarks
    * The index of the bounding box, starting from 1.
@@ -24,25 +101,39 @@ export class MerchandisePlacementDetectionProResponseBodyDataData extends $dara.
    * 1
    */
   idx?: number;
+  /**
+   * **if can be null:**
+   * true
+   */
+  top1?: MerchandisePlacementDetectionProResponseBodyDataDataTop1;
+  topk?: MerchandisePlacementDetectionProResponseBodyDataDataTopk[];
   static names(): { [key: string]: string } {
     return {
-      bbox2d: 'Bbox2d',
-      detectedSkuName: 'DetectedSkuName',
+      bbox: 'Bbox',
       idx: 'Idx',
+      top1: 'Top1',
+      topk: 'Topk',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
-      bbox2d: { 'type': 'array', 'itemType': 'number' },
-      detectedSkuName: 'string',
+      bbox: { 'type': 'array', 'itemType': 'number' },
       idx: 'number',
+      top1: MerchandisePlacementDetectionProResponseBodyDataDataTop1,
+      topk: { 'type': 'array', 'itemType': MerchandisePlacementDetectionProResponseBodyDataDataTopk },
     };
   }
 
   validate() {
-    if(Array.isArray(this.bbox2d)) {
-      $dara.Model.validateArray(this.bbox2d);
+    if(Array.isArray(this.bbox)) {
+      $dara.Model.validateArray(this.bbox);
+    }
+    if(this.top1 && typeof (this.top1 as any).validate === 'function') {
+      (this.top1 as any).validate();
+    }
+    if(Array.isArray(this.topk)) {
+      $dara.Model.validateArray(this.topk);
     }
     super.validate();
   }

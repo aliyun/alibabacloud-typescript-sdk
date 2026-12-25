@@ -14,6 +14,11 @@ export class MerchandisePlacementDetectionProRequest extends $dara.Model {
    */
   imageUrl?: string;
   /**
+   * @example
+   * kb-202609120001
+   */
+  ragId?: string;
+  /**
    * @remarks
    * The detection rule. If this parameter is not empty, it takes precedence as the model prompt.
    * 
@@ -21,6 +26,11 @@ export class MerchandisePlacementDetectionProRequest extends $dara.Model {
    * Recognize all Genki Forest beverages on the shelf and draw bounding boxes around their positions
    */
   rule?: string;
+  /**
+   * @example
+   * 5
+   */
+  topK?: number;
   /**
    * @remarks
    * The product type. If the Rule parameter is empty, you must set this parameter to Genki Forest.
@@ -32,7 +42,9 @@ export class MerchandisePlacementDetectionProRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       imageUrl: 'ImageUrl',
+      ragId: 'RagId',
       rule: 'Rule',
+      topK: 'TopK',
       type: 'Type',
     };
   }
@@ -40,7 +52,9 @@ export class MerchandisePlacementDetectionProRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       imageUrl: 'string',
+      ragId: 'string',
       rule: 'string',
+      topK: 'number',
       type: 'string',
     };
   }

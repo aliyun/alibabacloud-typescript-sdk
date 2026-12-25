@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ImageTranslationPlusAsyncRequest extends $dara.Model {
   /**
    * @remarks
-   * The business order number of the caller. This number is recorded when the request is accepted and returned as-is when you query the asynchronous task results.
+   * The business order ID of the caller. This ID is recorded when the task is accepted and returned as is when you query the asynchronous task results.
    * 
    * @example
    * order-20260928-001
@@ -13,7 +13,15 @@ export class ImageTranslationPlusAsyncRequest extends $dara.Model {
   bizId?: string;
   /**
    * @remarks
-   * The ID of the intervention glossary. You must create the intervention glossary separately and provide its ID in the input parameters. If the provided intervention glossary ID is empty, the translation results are not modified.
+   * The custom translation style prompt, which includes the translation domain, tone, expression style, and terminology preferences. This parameter is optional. The prompt must be in English and contain no more than 200 words.
+   * 
+   * @example
+   * DomainHint
+   */
+  domainHint?: string;
+  /**
+   * @remarks
+   * The ID of the intervention glossary. You must create the glossary in the console and provide its ID. If this parameter is left empty, the translation results are not modified.
    * 
    * @example
    * glossary_1
@@ -21,10 +29,10 @@ export class ImageTranslationPlusAsyncRequest extends $dara.Model {
   glossary?: string;
   /**
    * @remarks
-   * * Image URL: The URL must be publicly accessible.    
-   * * Format: PNG, JPEG, JPG, BMP, or WebP.    
-   * * Resolution: The width and height do not exceed 4,000 pixels.   
-   * * File size: The size of the original file is less than or equal to 10 MB.
+   * • Image URL: The URL must be publicly accessible.   
+   * • Format: PNG, JPEG, JPG, BMP, or WebP.   
+   * • Pixels: The aspect ratio must be less than or equal to 10, and the length of a single side must be between 15 pixels and 8,000 pixels.   
+   * • File size: The original file size must be less than or equal to 10 MB.
    * 
    * This parameter is required.
    * 
@@ -34,7 +42,7 @@ export class ImageTranslationPlusAsyncRequest extends $dara.Model {
   imageUrl?: string;
   /**
    * @remarks
-   * Specifies whether to translate the text on the product subject in the image. This helps you protect information and prevents embedded information such as product names from being translated. In the sample image, the text in the red box represents the text on the subject, and the text in the blue box represents the text not on the subject.
+   * Specifies whether to translate the text on the subject of the image. Default value: false. If you set this parameter to false, subject information such as the product name is protected from being translated.
    * 
    * @example
    * false
@@ -42,7 +50,7 @@ export class ImageTranslationPlusAsyncRequest extends $dara.Model {
   includingProductArea?: boolean;
   /**
    * @remarks
-   * The source language code. The value auto is supported for automatic detection.
+   * The source language code. Automatic detection is supported when this parameter is set to auto. For supported language pairs, see the sections below.
    * 
    * This parameter is required.
    * 
@@ -52,7 +60,7 @@ export class ImageTranslationPlusAsyncRequest extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * The target language code. We recommend that you use the 12 minor language pairs listed above.
+   * The target language code. For supported language pairs, see the section below.
    * 
    * This parameter is required.
    * 
@@ -62,7 +70,7 @@ export class ImageTranslationPlusAsyncRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * Specifies whether to translate the brand names in the image. This helps you protect the brand name information from being translated. Default value: false, which indicates that brand names are not translated. In the sample image, "Lazy Corner" represents the brand name.
+   * Specifies whether to translate the brand names in the image. Default value: false, which indicates that brand names are not translated.
    * 
    * @example
    * false
@@ -70,7 +78,7 @@ export class ImageTranslationPlusAsyncRequest extends $dara.Model {
   translatingBrandInTheProduct?: boolean;
   /**
    * @remarks
-   * Specifies whether to return layout information such as the position, font, and color of the text. This information can be used to obtain data when you integrate the image editor for secondary editing. You can call the API operation for querying image translation results to obtain the complete parameter information.
+   * Specifies whether to return layout information such as the position, font, and color of the text. If you set this parameter to true, layer information is returned, and you can connect to an image editor for secondary editing. Default value: false. If you set this parameter to true, the response additionally returns the editor protocol Data.GenFiles, which includes the source image SrcImage, editor details EditInfo, and translation results ResultList. For complete fields, refer to the image translation editor protocol.
    * 
    * @example
    * true
@@ -79,6 +87,7 @@ export class ImageTranslationPlusAsyncRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       bizId: 'BizId',
+      domainHint: 'DomainHint',
       glossary: 'Glossary',
       imageUrl: 'ImageUrl',
       includingProductArea: 'IncludingProductArea',
@@ -92,6 +101,7 @@ export class ImageTranslationPlusAsyncRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       bizId: 'string',
+      domainHint: 'string',
       glossary: 'string',
       imageUrl: 'string',
       includingProductArea: 'boolean',

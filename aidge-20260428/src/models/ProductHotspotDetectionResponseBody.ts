@@ -65,7 +65,7 @@ export class ProductHotspotDetectionResponseBodyDataProductsBoxes extends $dara.
 export class ProductHotspotDetectionResponseBodyDataProducts extends $dara.Model {
   /**
    * @remarks
-   * The detection boxes for product instances.
+   * The detection boxes of product instances.
    */
   boxes?: ProductHotspotDetectionResponseBodyDataProductsBoxes[];
   /**
@@ -166,7 +166,7 @@ export class ProductHotspotDetectionResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The product hot zone recognition results.
+   * The product hot zone recognition result.
    */
   data?: ProductHotspotDetectionResponseBodyData;
   /**
@@ -187,7 +187,7 @@ export class ProductHotspotDetectionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
+   * Indicates whether the call is successful.
    * 
    * @example
    * True

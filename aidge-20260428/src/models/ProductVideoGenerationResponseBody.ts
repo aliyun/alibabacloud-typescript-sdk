@@ -4,25 +4,16 @@ import * as $dara from '@darabonba/typescript';
 
 export class ProductVideoGenerationResponseBodyData extends $dara.Model {
   /**
-   * @remarks
-   * The planning path written upon acceptance. Valid values: DIRECT (with script) and AUTO_PLAN (automatic planning).
-   * 
    * @example
    * AUTO_PLAN
    */
   route?: string;
   /**
-   * @remarks
-   * The current status.
-   * 
    * @example
    * PENDING
    */
   status?: string;
   /**
-   * @remarks
-   * The task ID of this service.
-   * 
    * @example
    * task_778fa8bd21804828a5d147050e30edac
    */
@@ -54,38 +45,22 @@ export class ProductVideoGenerationResponseBodyData extends $dara.Model {
 
 export class ProductVideoGenerationResponseBody extends $dara.Model {
   /**
-   * @remarks
-   * The error code.
-   * 
    * @example
    * success
    */
   code?: string;
-  /**
-   * @remarks
-   * The task acceptance result.
-   */
   data?: ProductVideoGenerationResponseBodyData;
   /**
-   * @remarks
-   * The returned message or failure description.
-   * 
    * @example
    * Task submitted
    */
   message?: string;
   /**
-   * @remarks
-   * Id of the request
-   * 
    * @example
    * 70CBEFDF-BB17-1EB3-8A21-569F3124738F
    */
   requestId?: string;
   /**
-   * @remarks
-   * Indicates whether the call is successful.
-   * 
    * @example
    * True
    */

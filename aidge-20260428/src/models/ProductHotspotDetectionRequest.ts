@@ -20,7 +20,7 @@ export class ProductHotspotDetectionRequest extends $dara.Model {
   reqId?: string;
   /**
    * @remarks
-   * The HTTPS OSS or CDN URL of the target image to be annotated with bounding boxes.
+   * The HTTPS OSS or CDN URL of the target image for bounding box detection.
    * 
    * This parameter is required.
    * 

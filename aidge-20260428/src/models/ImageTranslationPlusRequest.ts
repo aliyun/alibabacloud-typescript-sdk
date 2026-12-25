@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ImageTranslationPlusRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the intervention glossary. This parameter is optional.
+   * The custom translation style prompt, which includes the translation domain, tone, expression style, and terminology preferences. The prompt must not exceed 200 words.
+   * 
+   * @example
+   * DomainHint
+   */
+  domainHint?: string;
+  /**
+   * @remarks
+   * The ID of the intervention glossary. You must create the glossary in the console and provide its ID. If this parameter is left empty, the translation results are not modified.
    * 
    * @example
    * glossary-001
@@ -13,7 +21,10 @@ export class ImageTranslationPlusRequest extends $dara.Model {
   glossary?: string;
   /**
    * @remarks
-   * The URL of the original image. This parameter is required.
+   * * Image URL: The image must be accessible over the Internet.   
+   * * Format: PNG, JPEG, JPG, BMP, or WebP.   
+   * * Pixels: The aspect ratio must be less than or equal to 10, and the length of a single side must be between 15 pixels and 8,000 pixels.   
+   * * File size: The original file size must be less than or equal to 10 MB.
    * 
    * This parameter is required.
    * 
@@ -23,7 +34,7 @@ export class ImageTranslationPlusRequest extends $dara.Model {
   imageUrl?: string;
   /**
    * @remarks
-   * Specifies whether to translate the text on the product subject. This parameter is optional. Default value: false.
+   * Specifies whether to translate the text on the image subject. Default value: false. If you set this parameter to false, the subject information such as the product name is not translated.
    * 
    * @example
    * false
@@ -31,7 +42,7 @@ export class ImageTranslationPlusRequest extends $dara.Model {
   includingProductArea?: boolean;
   /**
    * @remarks
-   * The source language. This parameter is required.
+   * The source language code. Automatic detection is supported when this parameter is set to auto. For supported language pairs, see the following sections.
    * 
    * This parameter is required.
    * 
@@ -41,7 +52,7 @@ export class ImageTranslationPlusRequest extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * The target language. This parameter is required.
+   * The target language code. For supported language pairs, see the following section.
    * 
    * This parameter is required.
    * 
@@ -51,7 +62,7 @@ export class ImageTranslationPlusRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * Specifies whether to translate the text on the brand. This parameter is optional. Default value: false.
+   * Specifies whether to translate brand names in the image. Default value: false, which indicates that brand names are not translated.
    * 
    * @example
    * false
@@ -59,14 +70,17 @@ export class ImageTranslationPlusRequest extends $dara.Model {
   translatingBrandInTheProduct?: boolean;
   /**
    * @remarks
-   * Specifies whether to use the image translation editor protocol. This parameter is optional.
+   * Specifies whether to return layout information such as the position, font, and color of the text.   
+   * If you set this parameter to true, layer information is returned, and you can connect to an image editor for secondary editing. Default value: false.   
+   * If you set this parameter to true, the response additionally returns the editor protocol Data.GenFiles, which includes the original image SrcImage, editor details EditInfo, and translation results ResultList. For complete field descriptions, see the image translation editor protocol.
    * 
    * @example
-   * true
+   * false
    */
   useImageEditor?: boolean;
   static names(): { [key: string]: string } {
     return {
+      domainHint: 'DomainHint',
       glossary: 'Glossary',
       imageUrl: 'ImageUrl',
       includingProductArea: 'IncludingProductArea',
@@ -79,6 +93,7 @@ export class ImageTranslationPlusRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      domainHint: 'string',
       glossary: 'string',
       imageUrl: 'string',
       includingProductArea: 'boolean',

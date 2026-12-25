@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class VideoGenerationRequestInputAssetBindings extends $dara.Model {
   /**
    * @remarks
-   * The asset index, such as 0, 1, 2, or 3. The index must be consistent with the number of the image URL.
+   * The asset index, such as 0, 1, 2, or 3. The value must be consistent with the index of the image URL.
    * 
    * @example
    * 0
@@ -17,9 +17,9 @@ export class VideoGenerationRequestInputAssetBindings extends $dara.Model {
    * 1. Description for look_reference: front full-body outfit reference image of the person.   
    * 2. Description for scene_reference: specified apparel display scene.   
    * 3. Description for garment_reference:   
-   * ● Front of the top.   
-   * ● Back of the bottom.   
-   * ● Side of the shoes.
+   * - Front of the top.   
+   * - Back of the bottom.   
+   * - Side of the shoes.
    * 
    * @example
    * Front full-body outfit reference image of the person
@@ -27,11 +27,10 @@ export class VideoGenerationRequestInputAssetBindings extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The asset usage. Select one of the following three values: look_reference, scene_reference, or garment_reference.   
-   * Description:   
-   * look_reference: corresponds to the full outfit effect image of the person wearing the clothes (overall visual).   
-   * scene_reference: corresponds to the scene reference image (usually the cover main image).   
-   * garment_reference: corresponds to all product detail images (including partial close-ups such as the front, back, and side of clothes, shoes, and skirts).
+   * The asset usage. Valid values:
+   * - look_reference: Corresponds to the full outfit effect image of the person wearing the clothes (overall vision).
+   * - scene_reference: Corresponds to the scene reference image (usually the cover main image).
+   * - garment_reference: Corresponds to all product detail images, including partial close-ups such as the front, back, and side of clothes, shoes, and skirts.
    * 
    * @example
    * look_reference
@@ -85,10 +84,10 @@ export class VideoGenerationRequestInput extends $dara.Model {
   images?: string[];
   /**
    * @remarks
-   * The 360-degree video camera movement mode. This parameter is optional and valid only when Intent.Goal is set to camera_motion. Valid values:
-   * - model-spin: model self-rotation.
-   * - camera-orbit: 360° camera orbit.
-   * If this parameter is not specified, two videos are generated simultaneously: one for model self-rotation and one for camera orbit, with each video lasting 5 seconds.
+   * Optional only when Intent.Goal is set to camera_motion. Valid values:
+   * - model-spin: The model spins.
+   * - camera-orbit: The camera orbits 360°.
+   * If this parameter is not passed, two videos are generated simultaneously: one for model spin and one for camera orbit, with each video lasting 5 seconds.
    * 
    * @example
    * model-spin
@@ -148,15 +147,15 @@ export class VideoGenerationRequestIntent extends $dara.Model {
    * The delivery channel.
    * 
    * @example
-   * -
+   * This parameter is currently not supported
    */
   channel?: string;
   /**
    * @remarks
    * The business goal. Valid values:
-   * - camera_motion: 360-degree display mode. Supports model self-rotation and camera orbit. You can use Input.OrbitProfile to select the generation method.
-   * - scripted_video: scripted mode. You provide a script or prompt, and the system generates the video according to the script.
-   * - auto_video: scriptless mode. You do not provide a script, and the system automatically plans the script and generates the video.
+   * - camera_motion: The 360° display mode, which supports model spin and camera orbit. You can use Input.OrbitProfile to select the generation method.
+   * - scripted_video: The scripted mode. You must provide a script that matches the product, and the system generates the video according to the script. **Non-apparel products must currently use this mode and fill in Script**.
+   * - auto_video: The automatic script mode. Currently, only apparel products are supported. You do not need to provide a script. The system automatically plans the script and generates the video. **This mode is not currently supported for non-apparel products. Use scripted_video and provide a script**.
    * 
    * @example
    * auto_video
@@ -222,7 +221,7 @@ export class VideoGenerationRequestIntent extends $dara.Model {
 export class VideoGenerationRequestOutput extends $dara.Model {
   /**
    * @remarks
-   * The video duration in seconds, which varies based on Intent.Goal. auto_video supports 5 to 15 seconds, and scripted_video supports 5 to 30 seconds. In camera_motion mode, effects for other durations cannot be guaranteed. Therefore, the video duration is not adjusted based on user input. The default duration of 5 seconds per stream is used, and no error is reported for this. If a single stream is selected through Input.OrbitProfile, one 5-second video is generated. If this parameter is not specified, two 5-second videos are generated, totaling 10 seconds, and they are not spliced into a single video.
+   * The duration varies by Intent.Goal: auto_video supports 5 to 15 seconds, and scripted_video supports 5 to 30 seconds. In camera_motion mode, the effects of other durations cannot be guaranteed, so the video duration is not adjusted according to the user input. The default duration of 5 seconds per route is used, and no error is reported. When a single route is selected through Input.OrbitProfile, one 5-second video is generated. If this parameter is not passed, two 5-second videos are generated, totaling 10 seconds, and they are not spliced into one video.
    * 
    * This parameter is required.
    * 
@@ -242,7 +241,7 @@ export class VideoGenerationRequestOutput extends $dara.Model {
   quality?: string;
   /**
    * @remarks
-   * The aspect ratio, which varies based on Intent.Goal. auto_video and scripted_video support only 9:16. camera_motion does not use this field to specify the aspect ratio. The output ratio follows the main image of the person, and no error is reported if the requested ratio differs from the recommended ratio. Upload a 3:4 main image of the person. Other ratios such as 9:16 cannot guarantee the effect and are not recommended.
+   * The aspect ratio varies by Intent.Goal: auto_video and scripted_video only support 9:16. camera_motion does not use this field to specify the aspect ratio. The output ratio follows the main image of the person, and no error is reported if the requested ratio differs from the recommended ratio. We recommend that you upload a 3:4 main image of the person. Other ratios such as 9:16 cannot guarantee the effect and are not recommended for now.
    * 
    * @example
    * 9:16

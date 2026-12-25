@@ -46,7 +46,14 @@ export class GeneralImageGenerationResponseBody extends $dara.Model {
    * The submission result of the asynchronous task.
    * 
    * @example
-   * []
+   * "Data": {
+   *     "Status": "COMPLETED",
+   *     "UsageMap": {
+   *       "OutputProcessedImageCount": 1,
+   *       "InputProcessedImageCount": 1,
+   *       "Mode": "lite",
+   *       "Resolution": "1K"
+   *     },
    */
   data?: GeneralImageGenerationResponseBodyData;
   /**

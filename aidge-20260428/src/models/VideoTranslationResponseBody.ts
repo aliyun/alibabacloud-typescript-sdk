@@ -43,7 +43,7 @@ export class VideoTranslationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The submission result of the asynchronous task.
+   * The result of the asynchronous task submission.
    */
   data?: VideoTranslationResponseBodyData;
   /**
@@ -65,8 +65,8 @@ export class VideoTranslationResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the call is successful. Valid values:
-   * - `true`: The call is successful.
-   * - `false`: The call fails.
+   * - true: The call is successful.
+   * - false: The call fails.
    * 
    * @example
    * True

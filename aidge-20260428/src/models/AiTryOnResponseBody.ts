@@ -13,7 +13,7 @@ export class AiTryOnResponseBodyDataUsageMap extends $dara.Model {
   processedImageCount?: number;
   /**
    * @remarks
-   * The image resolution.
+   * The resolution of the processed image.
    * 
    * @example
    * 1K
@@ -45,7 +45,7 @@ export class AiTryOnResponseBodyDataUsageMap extends $dara.Model {
 export class AiTryOnResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The actual height of the generated image.
+   * The actual height of the generated image in pixels.
    * 
    * @example
    * 1360
@@ -53,7 +53,7 @@ export class AiTryOnResponseBodyData extends $dara.Model {
   imageHeight?: string;
   /**
    * @remarks
-   * The recognition result of a single image.
+   * The URL of the generated result image.
    * 
    * @example
    * https://example.com/virtual-try-on-result.png
@@ -61,7 +61,7 @@ export class AiTryOnResponseBodyData extends $dara.Model {
   imageUrl?: string;
   /**
    * @remarks
-   * The actual width of the generated image.
+   * The actual width of the generated image in pixels.
    * 
    * @example
    * 768
@@ -108,7 +108,7 @@ export class AiTryOnResponseBodyData extends $dara.Model {
 export class AiTryOnResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. This parameter is not returned when the call is successful.
+   * The error code. This parameter is not returned if the call is successful.
    * 
    * @example
    * 200
@@ -117,14 +117,25 @@ export class AiTryOnResponseBody extends $dara.Model {
   /**
    * @remarks
    * The returned result struct.
+   * 
+   * @example
+   * "Data": {
+   *     "ImageUrl": "https://dashscope-a717.oss-accelerate.aliyuncs.com/1d/7a/20261109/2f0f/06ca433e-c997-9332-bfe1-2153b49dbca6_qwen_image3_serving_output_0.png?Expires=17942978&OSSAccessKeyId=LTAI5tPxpi****jmWrFXrym1&Signature=J2iuXQNt5dA0PR***%2FSTJyo3fEK58%3D",
+   *     "UsageMap": {
+   *       "ProcessedImageCount": 1,
+   *       "Resolution": "1K"
+   *     },
+   *     "ImageHeight": "1536",
+   *     "ImageWidth": "1024"
+   *   },
    */
   data?: AiTryOnResponseBodyData;
   /**
    * @remarks
-   * The error message. This parameter is not returned when the call is successful.
+   * The status message. If the call is successful, success is returned. If the call fails, the error message is returned.
    * 
    * @example
-   * OK
+   * success
    */
   message?: string;
   /**

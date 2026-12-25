@@ -87,52 +87,52 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates virtual try-on images by replacing the clothing on a model with specified garments based on AI algorithms. This service preserves the model\\"s original details, posture, and facial features while ensuring a realistic and well-fitted appearance. You only need to provide the URLs of the original product images to obtain the processed images.
+   * Generates virtual try-on images by using AI algorithms. This image generation API service replaces the clothing on a model with specified garments based on the provided clothing and model images. It preserves the model\\"s pose, facial features, and background details while ensuring a realistic and well-fitted appearance of the clothing. You only need to provide the URLs of the original product images to obtain the processed images.
    * 
    * @remarks
    * # Product overview
-   * Virtual try-on is an AI-based image generation API service that replaces the clothing on a model with specified garments based on user-provided clothing and model images. The service preserves the model\\"s other details and image details without changing the model\\"s posture or facial features, ensuring a realistic and well-fitted appearance. You only need to provide the URL of the original product image to obtain the processed image.
+   * Virtual try-on is an AI-based image generation API service that replaces the clothing on a model with specified garments based on the provided clothing and model images. It preserves the model\\"s pose, facial features, and background details while ensuring a realistic and well-fitted appearance of the clothing. You only need to provide the URLs of the original product images to obtain the processed images.
    * # Scenarios
-   * *   **Virtual try-on for clothing, shoes, and hats:**
+   * *   **Virtual try-on for clothing, footwear, and accessories:**
    *     
-   * Supports virtual try-on for 14 categories of clothing, shoes, and hats, including tops, coats, bottoms, dresses, jumpsuits, socks, shoes, hats, earrings, necklaces, bracelets, scarves, bags, and glasses. After you upload a person image and a product image, the system intelligently matches the product position and proportion based on the person\\"s posture and body parts. This generates natural and realistic try-on effects, intuitively displaying the on-body performance of the clothing and presenting a coordinated and realistic wearing effect.
+   * Supports virtual try-on for 14 categories, including tops, outerwear, bottoms, dresses, jumpsuits, socks, shoes, hats, earrings, necklaces, bracelets, scarves, bags, and glasses. After you upload a person image and product images, the system intelligently matches the product position and proportion based on the person\\"s pose and body parts. This generates natural and realistic try-on effects, visually demonstrating how the clothing looks when worn and presenting a coordinated and lifelike wearing effect.
    * *   **Model replacement (model skin or face replacement)**
    *     
-   *     You provide the original model scene image and the face or reference image of the target model to apply the target person\\"s face to the original model. This is suitable for customer-specified models, unified brand images, and character image adaptation for different markets. It also reduces the duplication of using the same model image as other merchants.
+   *     You provide an original model scene image and a face image or reference image of the target model to apply the target person\\"s face to the original model. This is suitable for customer-specified models, unified brand images, and adapting character images for different markets. It also reduces the duplication of using the same model image as other merchants.
    *     
-   * *   **Posture replacement (posture fission)**
+   * *   **Pose replacement (pose variation)**
    *     
-   * You provide the original model scene image and a posture reference image with a specified pose to generate the effect of the original person and outfit in the new posture. This displays the fit, silhouette, and on-body performance of the product in different postures such as standing, raising hands, and turning around.
+   * You provide an original model scene image and a pose reference image to generate the effect of the original person and outfit in the new pose. This demonstrates the fit, silhouette, and wearing effect of the product in different poses such as standing, raising arms, or turning around.
    * *   **E-commerce product display and marketing:**
    *     
-   * Helps merchants quickly generate model try-on images for different products, reducing the costs of traditional shooting, outfit changes, and post-production, and improving the production efficiency of product images.
+   * Helps merchants quickly generate model try-on images for different products, reducing the costs of traditional photography, outfit changes, and post-production, and improving the production efficiency of product images.
    * *   **Online shopping experience optimization:**
    *     
-   * Consumers can preview the wearing effect of products through virtual try-on, more intuitively understand the style, matching, and overall effect of the products, assist in purchase decisions, and enhance the shopping experience.
+   * Consumers can preview the wearing effect of products through virtual try-on, gaining a more intuitive understanding of the product\\"s style, matching, and overall effect. This assists in purchase decisions and enhances the shopping experience.
    * # Features 
    * | Feature | Supported scope | User input and specification method | Scenario value |
    * | --- | --- | --- | --- |
-   * | **Clothing replacement or product wearing** | *   Clothing: tops, bottoms (pants, skirts), coats, dresses, jumpsuits or rompers.
+   * | **Clothing replacement or product wearing** | *   Clothing: tops, bottoms (pants, skirts), outerwear, dresses, and jumpsuits or rompers.
    *     
-   * *   Shoes and hats: shoes, socks, hats.
+   * *   Footwear and headwear: shoes, socks, and hats.
    *     
-   * *   Accessories: earrings, necklaces, bracelets, scarves, bags, glasses. | Upload a model image and a product image, and the product is naturally worn on the model. The system automatically matches the wearing position based on the clothing category, ensuring that the posture, proportion, and wearing layers are consistent with real human effects, while maintaining the person scene and posture in the original image.
+   * *   Accessories: earrings, necklaces, bracelets, scarves, bags, and glasses. | Upload a model image and product images, and the products are naturally worn by the model. The system automatically matches the wearing position based on the clothing category, ensuring that the pose, proportion, and layering are consistent with real-life effects, while preserving the original scene and pose of the person in the image.
    * Try-on modes:
    * *   Supports single-item try-on.
    *     
-   * *   Supports multi-item outfit matching (multiple items in one image or multiple items across multiple images).
+   * *   Supports multi-item outfit matching (multiple items in one image or multiple images).
    *     
-   * Note: The multi-item outfit matching capability was launched in November. | Unifies the generation of wearing effects for clothing, shoes, hats, and accessories, reducing item-by-item outfit changes and real-life shooting. |
+   * Note: The multi-item outfit matching capability was launched in November. | Uniformly generates the wearing effects of clothing, footwear, and accessories, reducing the workload of item-by-item outfit changes and real-life photography. |
    * | **Model replacement or model skin replacement (face replacement)** | Supports user-specified target models.
-   * The original image can be a single-item try-on image or a multi-item outfit image. | Upload the original model scene image and provide one face photo or clear model reference image of the target person to replace the face and identity features of the model in the scene with those of the target person.
-   * The original outfit, posture, and scene are all preserved, and the generated result uses the person\\"s posture and background from the scene image. | Uses customer-specified or authorized model images to reduce duplication with existing model images and unify brand visuals. |
-   * | **Posture replacement or posture fission** | Generates images based on the user-specified pose.
-   * The original image can be a single-item try-on image or a multi-item outfit image. | Upload the original model scene image and one posture reference image to change the model\\"s posture to the action in the reference image. The person and outfit remain unchanged, and the wrinkles, drape, and layers of the clothing naturally adjust to the new posture. | Displays the fit, silhouette, and on-body style of the product in different postures, expanding the details page and marketing materials. |
+   * The original image can be a single-item try-on image or a multi-item outfit image. | Upload the original model scene image and provide one face photo or clear reference image of the target person to replace the face and identity features of the model in the scene with those of the target person.
+   * The original outfit, pose, and scene are all preserved, and the generated result retains the person\\"s pose and background from the scene image. | Uses customer-specified or authorized model images to reduce duplication with existing model images and unify brand visuals. |
+   * | **Pose replacement or pose variation** | Generates images based on a user-specified pose.
+   * The original image can be a single-item try-on image or a multi-item outfit image. | Upload the original model scene image and one pose reference image to change the model\\"s pose to the action in the reference image. The person and outfit remain unchanged, and the wrinkles, drape, and layering of the clothing naturally adjust to the new pose. | Demonstrates the fit, silhouette, and wearing style of the product in different poses, expanding the details page and marketing materials. |
    * # 4. Effect examples
    * | Scenario | Type or outfit description | Original model scene image | Product image or reference image | Effect image |
    * | --- | --- | --- | --- | --- |
    * | Single-item try-on | **Vest**
-   * Black buttoned sleeveless vest | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/b7810d3c-547d-44eb-8a4e-4ef7dc2db008.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/dc248e7a-48ba-4e13-a2f9-c5e25bbafdb3.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/bec2501d-698f-4bf8-9ed7-6d20bb2d2b70.png) |
+   * Black sleeveless vest with frog buttons | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/b7810d3c-547d-44eb-8a4e-4ef7dc2db008.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/dc248e7a-48ba-4e13-a2f9-c5e25bbafdb3.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/bec2501d-698f-4bf8-9ed7-6d20bb2d2b70.png) |
    * | Single-item try-on | Top | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/4ff4ce16-4069-4721-a77d-44afd0b6c839.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/0c63b027-95a0-4380-809c-dabdbeeae49f.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/933fa99c-2e75-417c-8ca1-ff8b89e8512d.png) |
    * | Single-item try-on | Bottom | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/71976528-8ccc-4583-a28e-fbd595c5eb83.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/abe67eeb-35f5-44a8-8701-c3e1b40cf0e4.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/f3705fa3-9458-4cd2-8ee9-57144898cf05.png) |
    * | Single-item try-on | Shoes | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/e60b4b54-16dc-4170-a2f4-6f9571c95048.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/0ece47ca-08d2-4f6e-b945-695592a49b09.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/46c2ca51-13f8-4e4b-93ae-fcdac30a9c99.png) |
@@ -147,8 +147,8 @@ export default class Client extends OpenApi {
    * Printed T-shirt, pants, hat, and bag | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/a6c3cc3f-1665-43c9-8891-cce00d58535c.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/1facf32c-1876-4858-8ae8-80a8d16bf8ed.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/e979c290-3593-49f2-926b-20be35a02872.png) |
    * | Model replacement | **Model skin or face replacement**
    * Preserves the original top, pants, and scene | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/983f7257-79f7-4100-9c49-a11d45d0f529.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/7d3f7a66-4865-4fde-a363-a202d6e2fc91.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/40519a91-bdfe-4712-a9a3-20d0bad0ed99.png) |
-   * | Posture replacement | **Specified pose**
-   * Preserves the original outfit and adjusts to the hand-raising posture in the reference image | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/1626981b-8fa2-4241-930c-db5d6dd0462b.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/3db8ad38-cd33-4ecb-aa99-a3362d7b20b0.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/3c2d424f-6ab5-43d4-92c1-c1510a498bb7.png) |
+   * | Pose replacement | **Specified pose**
+   * Preserves the original outfit and adjusts to the arm-raising pose in the reference image | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/1626981b-8fa2-4241-930c-db5d6dd0462b.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/3db8ad38-cd33-4ecb-aa99-a3362d7b20b0.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/3c2d424f-6ab5-43d4-92c1-c1510a498bb7.png) |
    * 
    * @param request - AiTryOnRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -181,6 +181,10 @@ export default class Client extends OpenApi {
       query["PoseTemplateUrl"] = request.poseTemplateUrl;
     }
 
+    if (!$dara.isNull(request.quality)) {
+      query["Quality"] = request.quality;
+    }
+
     if (!$dara.isNull(request.ratio)) {
       query["Ratio"] = request.ratio;
     }
@@ -211,52 +215,52 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates virtual try-on images by replacing the clothing on a model with specified garments based on AI algorithms. This service preserves the model\\"s original details, posture, and facial features while ensuring a realistic and well-fitted appearance. You only need to provide the URLs of the original product images to obtain the processed images.
+   * Generates virtual try-on images by using AI algorithms. This image generation API service replaces the clothing on a model with specified garments based on the provided clothing and model images. It preserves the model\\"s pose, facial features, and background details while ensuring a realistic and well-fitted appearance of the clothing. You only need to provide the URLs of the original product images to obtain the processed images.
    * 
    * @remarks
    * # Product overview
-   * Virtual try-on is an AI-based image generation API service that replaces the clothing on a model with specified garments based on user-provided clothing and model images. The service preserves the model\\"s other details and image details without changing the model\\"s posture or facial features, ensuring a realistic and well-fitted appearance. You only need to provide the URL of the original product image to obtain the processed image.
+   * Virtual try-on is an AI-based image generation API service that replaces the clothing on a model with specified garments based on the provided clothing and model images. It preserves the model\\"s pose, facial features, and background details while ensuring a realistic and well-fitted appearance of the clothing. You only need to provide the URLs of the original product images to obtain the processed images.
    * # Scenarios
-   * *   **Virtual try-on for clothing, shoes, and hats:**
+   * *   **Virtual try-on for clothing, footwear, and accessories:**
    *     
-   * Supports virtual try-on for 14 categories of clothing, shoes, and hats, including tops, coats, bottoms, dresses, jumpsuits, socks, shoes, hats, earrings, necklaces, bracelets, scarves, bags, and glasses. After you upload a person image and a product image, the system intelligently matches the product position and proportion based on the person\\"s posture and body parts. This generates natural and realistic try-on effects, intuitively displaying the on-body performance of the clothing and presenting a coordinated and realistic wearing effect.
+   * Supports virtual try-on for 14 categories, including tops, outerwear, bottoms, dresses, jumpsuits, socks, shoes, hats, earrings, necklaces, bracelets, scarves, bags, and glasses. After you upload a person image and product images, the system intelligently matches the product position and proportion based on the person\\"s pose and body parts. This generates natural and realistic try-on effects, visually demonstrating how the clothing looks when worn and presenting a coordinated and lifelike wearing effect.
    * *   **Model replacement (model skin or face replacement)**
    *     
-   *     You provide the original model scene image and the face or reference image of the target model to apply the target person\\"s face to the original model. This is suitable for customer-specified models, unified brand images, and character image adaptation for different markets. It also reduces the duplication of using the same model image as other merchants.
+   *     You provide an original model scene image and a face image or reference image of the target model to apply the target person\\"s face to the original model. This is suitable for customer-specified models, unified brand images, and adapting character images for different markets. It also reduces the duplication of using the same model image as other merchants.
    *     
-   * *   **Posture replacement (posture fission)**
+   * *   **Pose replacement (pose variation)**
    *     
-   * You provide the original model scene image and a posture reference image with a specified pose to generate the effect of the original person and outfit in the new posture. This displays the fit, silhouette, and on-body performance of the product in different postures such as standing, raising hands, and turning around.
+   * You provide an original model scene image and a pose reference image to generate the effect of the original person and outfit in the new pose. This demonstrates the fit, silhouette, and wearing effect of the product in different poses such as standing, raising arms, or turning around.
    * *   **E-commerce product display and marketing:**
    *     
-   * Helps merchants quickly generate model try-on images for different products, reducing the costs of traditional shooting, outfit changes, and post-production, and improving the production efficiency of product images.
+   * Helps merchants quickly generate model try-on images for different products, reducing the costs of traditional photography, outfit changes, and post-production, and improving the production efficiency of product images.
    * *   **Online shopping experience optimization:**
    *     
-   * Consumers can preview the wearing effect of products through virtual try-on, more intuitively understand the style, matching, and overall effect of the products, assist in purchase decisions, and enhance the shopping experience.
+   * Consumers can preview the wearing effect of products through virtual try-on, gaining a more intuitive understanding of the product\\"s style, matching, and overall effect. This assists in purchase decisions and enhances the shopping experience.
    * # Features 
    * | Feature | Supported scope | User input and specification method | Scenario value |
    * | --- | --- | --- | --- |
-   * | **Clothing replacement or product wearing** | *   Clothing: tops, bottoms (pants, skirts), coats, dresses, jumpsuits or rompers.
+   * | **Clothing replacement or product wearing** | *   Clothing: tops, bottoms (pants, skirts), outerwear, dresses, and jumpsuits or rompers.
    *     
-   * *   Shoes and hats: shoes, socks, hats.
+   * *   Footwear and headwear: shoes, socks, and hats.
    *     
-   * *   Accessories: earrings, necklaces, bracelets, scarves, bags, glasses. | Upload a model image and a product image, and the product is naturally worn on the model. The system automatically matches the wearing position based on the clothing category, ensuring that the posture, proportion, and wearing layers are consistent with real human effects, while maintaining the person scene and posture in the original image.
+   * *   Accessories: earrings, necklaces, bracelets, scarves, bags, and glasses. | Upload a model image and product images, and the products are naturally worn by the model. The system automatically matches the wearing position based on the clothing category, ensuring that the pose, proportion, and layering are consistent with real-life effects, while preserving the original scene and pose of the person in the image.
    * Try-on modes:
    * *   Supports single-item try-on.
    *     
-   * *   Supports multi-item outfit matching (multiple items in one image or multiple items across multiple images).
+   * *   Supports multi-item outfit matching (multiple items in one image or multiple images).
    *     
-   * Note: The multi-item outfit matching capability was launched in November. | Unifies the generation of wearing effects for clothing, shoes, hats, and accessories, reducing item-by-item outfit changes and real-life shooting. |
+   * Note: The multi-item outfit matching capability was launched in November. | Uniformly generates the wearing effects of clothing, footwear, and accessories, reducing the workload of item-by-item outfit changes and real-life photography. |
    * | **Model replacement or model skin replacement (face replacement)** | Supports user-specified target models.
-   * The original image can be a single-item try-on image or a multi-item outfit image. | Upload the original model scene image and provide one face photo or clear model reference image of the target person to replace the face and identity features of the model in the scene with those of the target person.
-   * The original outfit, posture, and scene are all preserved, and the generated result uses the person\\"s posture and background from the scene image. | Uses customer-specified or authorized model images to reduce duplication with existing model images and unify brand visuals. |
-   * | **Posture replacement or posture fission** | Generates images based on the user-specified pose.
-   * The original image can be a single-item try-on image or a multi-item outfit image. | Upload the original model scene image and one posture reference image to change the model\\"s posture to the action in the reference image. The person and outfit remain unchanged, and the wrinkles, drape, and layers of the clothing naturally adjust to the new posture. | Displays the fit, silhouette, and on-body style of the product in different postures, expanding the details page and marketing materials. |
+   * The original image can be a single-item try-on image or a multi-item outfit image. | Upload the original model scene image and provide one face photo or clear reference image of the target person to replace the face and identity features of the model in the scene with those of the target person.
+   * The original outfit, pose, and scene are all preserved, and the generated result retains the person\\"s pose and background from the scene image. | Uses customer-specified or authorized model images to reduce duplication with existing model images and unify brand visuals. |
+   * | **Pose replacement or pose variation** | Generates images based on a user-specified pose.
+   * The original image can be a single-item try-on image or a multi-item outfit image. | Upload the original model scene image and one pose reference image to change the model\\"s pose to the action in the reference image. The person and outfit remain unchanged, and the wrinkles, drape, and layering of the clothing naturally adjust to the new pose. | Demonstrates the fit, silhouette, and wearing style of the product in different poses, expanding the details page and marketing materials. |
    * # 4. Effect examples
    * | Scenario | Type or outfit description | Original model scene image | Product image or reference image | Effect image |
    * | --- | --- | --- | --- | --- |
    * | Single-item try-on | **Vest**
-   * Black buttoned sleeveless vest | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/b7810d3c-547d-44eb-8a4e-4ef7dc2db008.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/dc248e7a-48ba-4e13-a2f9-c5e25bbafdb3.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/bec2501d-698f-4bf8-9ed7-6d20bb2d2b70.png) |
+   * Black sleeveless vest with frog buttons | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/b7810d3c-547d-44eb-8a4e-4ef7dc2db008.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/dc248e7a-48ba-4e13-a2f9-c5e25bbafdb3.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/bec2501d-698f-4bf8-9ed7-6d20bb2d2b70.png) |
    * | Single-item try-on | Top | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/4ff4ce16-4069-4721-a77d-44afd0b6c839.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/0c63b027-95a0-4380-809c-dabdbeeae49f.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/933fa99c-2e75-417c-8ca1-ff8b89e8512d.png) |
    * | Single-item try-on | Bottom | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/71976528-8ccc-4583-a28e-fbd595c5eb83.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/abe67eeb-35f5-44a8-8701-c3e1b40cf0e4.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/f3705fa3-9458-4cd2-8ee9-57144898cf05.png) |
    * | Single-item try-on | Shoes | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/e60b4b54-16dc-4170-a2f4-6f9571c95048.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/0ece47ca-08d2-4f6e-b945-695592a49b09.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/46c2ca51-13f8-4e4b-93ae-fcdac30a9c99.png) |
@@ -271,8 +275,8 @@ export default class Client extends OpenApi {
    * Printed T-shirt, pants, hat, and bag | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/a6c3cc3f-1665-43c9-8891-cce00d58535c.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/1facf32c-1876-4858-8ae8-80a8d16bf8ed.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/e979c290-3593-49f2-926b-20be35a02872.png) |
    * | Model replacement | **Model skin or face replacement**
    * Preserves the original top, pants, and scene | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/983f7257-79f7-4100-9c49-a11d45d0f529.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/7d3f7a66-4865-4fde-a363-a202d6e2fc91.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/40519a91-bdfe-4712-a9a3-20d0bad0ed99.png) |
-   * | Posture replacement | **Specified pose**
-   * Preserves the original outfit and adjusts to the hand-raising posture in the reference image | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/1626981b-8fa2-4241-930c-db5d6dd0462b.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/3db8ad38-cd33-4ecb-aa99-a3362d7b20b0.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/3c2d424f-6ab5-43d4-92c1-c1510a498bb7.png) |
+   * | Pose replacement | **Specified pose**
+   * Preserves the original outfit and adjusts to the arm-raising pose in the reference image | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/1626981b-8fa2-4241-930c-db5d6dd0462b.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/3db8ad38-cd33-4ecb-aa99-a3362d7b20b0.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG0ZAjy0Gnpz/img/3c2d424f-6ab5-43d4-92c1-c1510a498bb7.png) |
    * 
    * @param request - AiTryOnRequest
    * @returns AiTryOnResponse
@@ -1065,45 +1069,81 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates multiple versions of e-commerce videos by replacing products or characters in a template video. This AI video service covers video understanding, element replacement, quality verification, and result delivery. It focuses on product and character consistency, detail restoration, conversion expression, and large-scale production. By retaining the original actions, camera rhythms, and marketing structures, it rapidly generates multi-version content to reduce shooting, editing, and adaptation costs.
+   * Provides an AI video service for e-commerce product content production, covering video understanding, element replacement, quality verification, and result delivery. The service focuses on product and person consistency, detail restoration, conversion expression, and large-scale production. It supports targeted replacement of products or persons based on popular video templates to quickly generate multiple content versions while preserving original actions, camera pacing, and marketing structures, which reduces shooting, editing, and adaptation costs.
    * 
    * @remarks
-   * ## **Product introduction**
-   * E-commerce video variation generation is an AI video service for product content production, covering video understanding, element replacement, quality verification, and result delivery. The service focuses on product and character consistency, detail restoration, conversion expression, and large-scale production. It supports targeted replacement of products or characters based on hit video templates. By retaining the original actions, camera rhythms, and marketing structures, it rapidly generates multi-version content to reduce shooting, editing, and adaptation costs.
-   * ## **Scenarios**
-   * - **Video material variation:** Uses an existing e-commerce video as a template and replaces only specified products or characters in the video, preserving the original camera angles, rhythms, and marketing expressions as much as possible. This is suitable for producing materials with multiple SKUs, models, regions, and versions.
-   * - **Rapid material generation for new products:** For centrally launched new products, it reduces the need for live-action shooting, studio setup, post-production editing, and repetitive production. It rapidly deploys video materials for new products, helping merchants shorten the launch cycle from spotting hit videos to breaking down scripts and shooting new content.
-   * - **Product explanation and selling point expression:** Suitable for products such as apparel, beauty and personal care, food and beverages, home and daily necessities, 3C digital products, and small home appliances. It can plan the explanation structure, display actions, and camera rhythms based on the selling points of the original video, and generate explanation videos tailored for the conversion of new products.
-   * - **Multi-selling point and multi-version testing:** Rapidly generates multiple versions based on different product selling points, target audiences, scripts, camera angles, and visual styles. This supports merchants in conducting content testing and iterating on delivered materials.
-   * ## **Product capabilities**
-   * ### **Core capabilities**
+   * ### 1. E-commerce video recreation API
+   * E-commerce video recreation is an AI video service for product content production, covering video understanding, element replacement, quality verification, and result delivery. The service focuses on product and person consistency, detail restoration, conversion expression, and large-scale production. It supports targeted replacement of products or persons based on popular video templates to quickly generate multiple content versions while preserving original actions, camera pacing, and marketing structures, which reduces shooting, editing, and adaptation costs.
+   * ### 2. Scenarios
+   * **Video material recreation**: Uses an existing e-commerce video as a template and replaces only specified products or persons in the video while preserving the original camera angles, pacing, and marketing expression. This is suitable for producing materials with multiple SKUs, models, regions, and versions.
+   * **Quick material generation for new products**: Reduces the need for live-action shooting, studio setup, post-production editing, and repetitive production for newly launched products. It helps merchants quickly deploy video materials for new products and shortens the launch cycle from analyzing popular videos to scripting and shooting new content.
+   * **Multi-selling-point and multi-version testing**: Quickly generates multiple versions based on different product selling points, target audiences, scripts, camera angles, and visual styles to support content testing and material iteration for ad campaigns.
+   * ### 3. Features.
+   * #### Core features
    * *   **Supports two replacement modes:**
    *     
-   *     *   **Product replacement (**`product_replacement`**)**: Retains the original video\\"s host identity, actions, scene, and sales structure, and replaces the original product with the target product.
+   *     *   **Product replacement (**product_replacement**)**: Preserves the original host identity, actions, scene, and sales structure, and replaces the original product with the target product.
    *         
-   *     *   **Character replacement (**`person_replacement`**)**: Retains the original video\\"s product, actions, scene, and sales structure, and replaces the on-screen character with the target character from reference images or descriptions.
+   *     *   **Person replacement (**person_replacement**)**: Preserves the original product, actions, scene, and sales structure, and replaces the person on screen with the target person from reference images or descriptions.
    *         
    * *   **Supports two generation modes:**
    *     
-   *     *   **Reference generation (**`reference`**)**: 1:1 replication. Uses the original video as a complete reference to automatically generate a new video with the same duration as the original video. It retains the original script, storyboard, actions, scene, and rhythm, and only performs targeted replacement of specified content such as characters or products.
+   *     *   **Reference generation (reference)**: Replicates the same product 1:1. It uses the original video as a complete reference and automatically **generates a new video with the same duration as the reference video (the reference video must be within 60 seconds)**. It does not change the original script, storyboard, actions, scene, or pacing, and only performs targeted replacement of specified content such as the person or **the same product**.
    *         
-   *     *   **Rebuild generation (**`rebuild`**)**: Breaks down the script, storyboard, and key elements of the original video, retains only core content such as specified characters or products, and then redesigns and generates a new video. It is not limited by the original video duration and supports inputting a target duration.
+   *     *   **Rebuild generation (**rebuild**)**: Deconstructs the script, storyboard, and key elements of the original video, retains only core content such as the specified person or product, and then redesigns and generates a new video. It is not limited by the original video duration **(the reference video must be 2 to 360 seconds)** and supports inputting the target video generation duration (within 60 seconds).
    *         
-   * *   **Fully automated end-to-end generation with zero prompt threshold**: Only requires passing in the reference video and target product or character images. The system automatically completes the entire process of video understanding, script planning, storyboard design, first-frame generation, and video synthesis.
+   * *   **Fully automated end-to-end generation with zero prompt threshold**: You only need to pass the reference video and the target product or person images. The system automatically completes the entire process of video understanding, script planning, storyboard design, first-frame generation, and video synthesis.
    *     
-   * *   **Product understanding and information structuring**: Identifies product categories, appearance, materials, colors, structures, and key components, and combines them with the titles, attributes, and selling points provided by merchants to generate usable video expression information.
+   * *   **Product understanding and information structuring**: Identifies the product category, appearance, material, color, structure, and key components, and combines the title, attributes, and selling points provided by the merchant to generate usable video expression information.
    *     
-   * *   **Template video element replacement**: Supports replacing products or characters within the authorized scope, and defines the replacement scope and protection scope to reduce changes in non-target areas.
+   * *   **Template video element replacement**: Supports replacing products or persons within the authorized scope, and defines the replacement scope and protection scope to minimize changes in non-target areas.
    *     
-   * *   **Product subject consistency**: Maintains the stability of the product\\"s shape, color, texture, pattern, packaging, and logo as much as possible across different camera angles, perspectives, actions, and scenes.
+   * *   **Product subject consistency**: Maintains the stability of the product\\"s shape, color, texture, pattern, packaging, and logo across different camera angles, perspectives, actions, and scenes as much as possible.
    *     
    * *   **Product fidelity**: Multi-round VL quality inspection locks the product state (color, texture, structure, print) throughout the process to prevent product feature drift.
    *     
-   * *   **Selling point script and storyboard replication**: Follows the selling point planning, video structure, camera sequence, display actions, voiceover content, and ending style of the original video.
+   * *   **Selling point script and storyboard replication**: Replicates the selling point planning, video structure, camera sequence, display actions, voiceover content, and ending style based on the original video.
    *     
-   * *   **Commercial model adaptation**: Supports matching corresponding model images and display methods based on product style, fit, target audience, and market demand.
+   * *   **Commercial model adaptation**: Supports matching the corresponding model image and display method based on the product style, fit, target audience, and market demand.
    *     
-   * *   **Quality verification and result feedback**: Conducts multi-dimensional checks on the product subject, characters, clothing, text, picture integrity, audio, and overall usability, and outputs result information for manual review.
+   * *   **Quality verification and result feedback**: Performs multi-dimensional checks on the product subject, person, clothing, text, picture integrity, audio, and overall usability, and outputs result information for manual review.
+   *     
+   * *   **Subtitle burning (optional)**: When enabled, automatically generates subtitles for the video and delivers three types of outputs: the base video, the video with subtitles, and the SRT subtitle file. The subtitle text is extracted from the video dialogue and aligned with the audio. Supports Chinese, English, and mixed Chinese-English. Both video versions are generated based on the same base video. Except for the added subtitles, the audio track, duration, aspect ratio, resolution, and frame timing remain consistent. Subtitles use a unified default style, and custom styles are not supported in the current version. Regardless of whether subtitles are enabled, the system automatically clears old subtitles, marketing titles, and sticker text from the original video. If the cleanup fails or the cleanup status is unconfirmed, the system skips burning to avoid overlapping text. Subtitles are not billed separately.
+   *     
+   * ---
+   * ### 4. Integration overview.
+   * #### How these API operations work
+   * The call involves two API operations. **Submission and result retrieval are two separate steps**. The submission operation does not return the video immediately. It only returns a task ID. You must query the result to get the video. This is like dropping off a file at a print shop: the clerk takes your order and gives you a pickup number, and you use the number to check if it is ready.
+   * | API operation (Action) | Purpose | Return value |
+   * | --- | --- | --- |
+   * | EcomVideoRecreation | Submits a video recreation task | Immediately returns a TaskId (task ID) |
+   * | QueryAsyncTaskResult | Queries the progress and result by using the task ID | Task status Data.Status. When completed, returns the final video URL VideoUrl, duration, and resolution |
+   * #### Five steps for integration
+   * | Step | Action | API operation | Output | Common pitfalls |
+   * | --- | --- | --- | --- | --- |
+   * | 1 | Prepare the template video and product or person images. All must be **publicly accessible URLs** | — | A set of URLs | The URL requires login, has expired, or is only accessible on an internal network |
+   * | 2 | Submit the task, specify what to replace, the desired specifications, **and whether subtitles are needed** | EcomVideoRecreation | TaskId | Missing parameters, which returns INVALID_PARAMETER |
+   * | 3 | Query the progress every 5 seconds or more (the official recommendation is about 20 seconds) | QueryAsyncTaskResult | Data.Status | Only checking the outer Success field and mistakenly assuming the task succeeded |
+   * | 4 | After the status becomes COMPLETED, parse Data.Result. **If subtitles are enabled, you will get two additional URLs** | QueryAsyncTaskResult | VideoUrl, Duration, and Resolution. If subtitles are enabled, VideoUrlWithSubtitles and SubtitleUrl are also returned | Forgetting that Result is a string and requires an additional JSON parsing step |
+   * | 5 | **Download or transfer** the final video immediately | — | Local video file | The URL has an expiration period and becomes inaccessible after a few hours |
+   * Four rules to remember for API calls
+   * 1.  **Material URLs must be public addresses** and remain accessible throughout the generation process. We recommend a validity period of no less than 24 hours.
+   *     
+   * 2.  **To determine whether the video is generated successfully, check only** Data.Status. The outer Success: true only means the query request succeeded, not that the task succeeded. It is normal for Success: true and Status: FAILED to appear at the same time. If the task fails but returns success, check Data.Status.
+   *     
+   * 3.  **The final video URL has an expiration period**. Download or transfer it to your own storage immediately upon receipt. Do not just save the URL.
+   *     
+   * 4.  **Subtitles are disabled by default**. To enable subtitles, pass true to Output.Subtitles.Enabled. When enabled, the response includes the video with subtitles and the SRT file.
+   * #### Prerequisites
+   * | Item | Description |
+   * | --- | --- |
+   * | Endpoint | China site: aidge.cn-beijing.aliyuncs.com (China North 2 - Beijing) |
+   * | AccessKey (AK/SK) | Use the AccessKey ID and AccessKey secret of a RAM user. The official documentation explicitly requires that you do not use the AccessKey pair of the Alibaba Cloud account. The RAM authorization code is aidge, and the operation-level authorization Action is aidge:EcomVideoRecreation. If permissions are not bound, NoPermission is returned. Check whether the RAM user is attached with policies such as AliyunAidgeFullAccess. |
+   * | Region | cn-beijing |
+   * | API version | 2026-04-28 |
+   * | Protocol and format | HTTPS, POST. Both requests and responses are in JSON format |
+   * **Time to completion**
+   * According to the official troubleshooting documentation: E-commerce video tasks are asynchronous. The console indicates about 20 minutes, but actual testing shows 10 to 25 minutes (including queueing). Complex scenarios may take longer. If asynchronous task is not completed after 1 hour, record asynchronous task ID and submission time and contact technical support. Do not repeatedly submit the same task during this period.
    * 
    * @param tmpReq - EcomVideoRecreationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1148,45 +1188,81 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates multiple versions of e-commerce videos by replacing products or characters in a template video. This AI video service covers video understanding, element replacement, quality verification, and result delivery. It focuses on product and character consistency, detail restoration, conversion expression, and large-scale production. By retaining the original actions, camera rhythms, and marketing structures, it rapidly generates multi-version content to reduce shooting, editing, and adaptation costs.
+   * Provides an AI video service for e-commerce product content production, covering video understanding, element replacement, quality verification, and result delivery. The service focuses on product and person consistency, detail restoration, conversion expression, and large-scale production. It supports targeted replacement of products or persons based on popular video templates to quickly generate multiple content versions while preserving original actions, camera pacing, and marketing structures, which reduces shooting, editing, and adaptation costs.
    * 
    * @remarks
-   * ## **Product introduction**
-   * E-commerce video variation generation is an AI video service for product content production, covering video understanding, element replacement, quality verification, and result delivery. The service focuses on product and character consistency, detail restoration, conversion expression, and large-scale production. It supports targeted replacement of products or characters based on hit video templates. By retaining the original actions, camera rhythms, and marketing structures, it rapidly generates multi-version content to reduce shooting, editing, and adaptation costs.
-   * ## **Scenarios**
-   * - **Video material variation:** Uses an existing e-commerce video as a template and replaces only specified products or characters in the video, preserving the original camera angles, rhythms, and marketing expressions as much as possible. This is suitable for producing materials with multiple SKUs, models, regions, and versions.
-   * - **Rapid material generation for new products:** For centrally launched new products, it reduces the need for live-action shooting, studio setup, post-production editing, and repetitive production. It rapidly deploys video materials for new products, helping merchants shorten the launch cycle from spotting hit videos to breaking down scripts and shooting new content.
-   * - **Product explanation and selling point expression:** Suitable for products such as apparel, beauty and personal care, food and beverages, home and daily necessities, 3C digital products, and small home appliances. It can plan the explanation structure, display actions, and camera rhythms based on the selling points of the original video, and generate explanation videos tailored for the conversion of new products.
-   * - **Multi-selling point and multi-version testing:** Rapidly generates multiple versions based on different product selling points, target audiences, scripts, camera angles, and visual styles. This supports merchants in conducting content testing and iterating on delivered materials.
-   * ## **Product capabilities**
-   * ### **Core capabilities**
+   * ### 1. E-commerce video recreation API
+   * E-commerce video recreation is an AI video service for product content production, covering video understanding, element replacement, quality verification, and result delivery. The service focuses on product and person consistency, detail restoration, conversion expression, and large-scale production. It supports targeted replacement of products or persons based on popular video templates to quickly generate multiple content versions while preserving original actions, camera pacing, and marketing structures, which reduces shooting, editing, and adaptation costs.
+   * ### 2. Scenarios
+   * **Video material recreation**: Uses an existing e-commerce video as a template and replaces only specified products or persons in the video while preserving the original camera angles, pacing, and marketing expression. This is suitable for producing materials with multiple SKUs, models, regions, and versions.
+   * **Quick material generation for new products**: Reduces the need for live-action shooting, studio setup, post-production editing, and repetitive production for newly launched products. It helps merchants quickly deploy video materials for new products and shortens the launch cycle from analyzing popular videos to scripting and shooting new content.
+   * **Multi-selling-point and multi-version testing**: Quickly generates multiple versions based on different product selling points, target audiences, scripts, camera angles, and visual styles to support content testing and material iteration for ad campaigns.
+   * ### 3. Features.
+   * #### Core features
    * *   **Supports two replacement modes:**
    *     
-   *     *   **Product replacement (**`product_replacement`**)**: Retains the original video\\"s host identity, actions, scene, and sales structure, and replaces the original product with the target product.
+   *     *   **Product replacement (**product_replacement**)**: Preserves the original host identity, actions, scene, and sales structure, and replaces the original product with the target product.
    *         
-   *     *   **Character replacement (**`person_replacement`**)**: Retains the original video\\"s product, actions, scene, and sales structure, and replaces the on-screen character with the target character from reference images or descriptions.
+   *     *   **Person replacement (**person_replacement**)**: Preserves the original product, actions, scene, and sales structure, and replaces the person on screen with the target person from reference images or descriptions.
    *         
    * *   **Supports two generation modes:**
    *     
-   *     *   **Reference generation (**`reference`**)**: 1:1 replication. Uses the original video as a complete reference to automatically generate a new video with the same duration as the original video. It retains the original script, storyboard, actions, scene, and rhythm, and only performs targeted replacement of specified content such as characters or products.
+   *     *   **Reference generation (reference)**: Replicates the same product 1:1. It uses the original video as a complete reference and automatically **generates a new video with the same duration as the reference video (the reference video must be within 60 seconds)**. It does not change the original script, storyboard, actions, scene, or pacing, and only performs targeted replacement of specified content such as the person or **the same product**.
    *         
-   *     *   **Rebuild generation (**`rebuild`**)**: Breaks down the script, storyboard, and key elements of the original video, retains only core content such as specified characters or products, and then redesigns and generates a new video. It is not limited by the original video duration and supports inputting a target duration.
+   *     *   **Rebuild generation (**rebuild**)**: Deconstructs the script, storyboard, and key elements of the original video, retains only core content such as the specified person or product, and then redesigns and generates a new video. It is not limited by the original video duration **(the reference video must be 2 to 360 seconds)** and supports inputting the target video generation duration (within 60 seconds).
    *         
-   * *   **Fully automated end-to-end generation with zero prompt threshold**: Only requires passing in the reference video and target product or character images. The system automatically completes the entire process of video understanding, script planning, storyboard design, first-frame generation, and video synthesis.
+   * *   **Fully automated end-to-end generation with zero prompt threshold**: You only need to pass the reference video and the target product or person images. The system automatically completes the entire process of video understanding, script planning, storyboard design, first-frame generation, and video synthesis.
    *     
-   * *   **Product understanding and information structuring**: Identifies product categories, appearance, materials, colors, structures, and key components, and combines them with the titles, attributes, and selling points provided by merchants to generate usable video expression information.
+   * *   **Product understanding and information structuring**: Identifies the product category, appearance, material, color, structure, and key components, and combines the title, attributes, and selling points provided by the merchant to generate usable video expression information.
    *     
-   * *   **Template video element replacement**: Supports replacing products or characters within the authorized scope, and defines the replacement scope and protection scope to reduce changes in non-target areas.
+   * *   **Template video element replacement**: Supports replacing products or persons within the authorized scope, and defines the replacement scope and protection scope to minimize changes in non-target areas.
    *     
-   * *   **Product subject consistency**: Maintains the stability of the product\\"s shape, color, texture, pattern, packaging, and logo as much as possible across different camera angles, perspectives, actions, and scenes.
+   * *   **Product subject consistency**: Maintains the stability of the product\\"s shape, color, texture, pattern, packaging, and logo across different camera angles, perspectives, actions, and scenes as much as possible.
    *     
    * *   **Product fidelity**: Multi-round VL quality inspection locks the product state (color, texture, structure, print) throughout the process to prevent product feature drift.
    *     
-   * *   **Selling point script and storyboard replication**: Follows the selling point planning, video structure, camera sequence, display actions, voiceover content, and ending style of the original video.
+   * *   **Selling point script and storyboard replication**: Replicates the selling point planning, video structure, camera sequence, display actions, voiceover content, and ending style based on the original video.
    *     
-   * *   **Commercial model adaptation**: Supports matching corresponding model images and display methods based on product style, fit, target audience, and market demand.
+   * *   **Commercial model adaptation**: Supports matching the corresponding model image and display method based on the product style, fit, target audience, and market demand.
    *     
-   * *   **Quality verification and result feedback**: Conducts multi-dimensional checks on the product subject, characters, clothing, text, picture integrity, audio, and overall usability, and outputs result information for manual review.
+   * *   **Quality verification and result feedback**: Performs multi-dimensional checks on the product subject, person, clothing, text, picture integrity, audio, and overall usability, and outputs result information for manual review.
+   *     
+   * *   **Subtitle burning (optional)**: When enabled, automatically generates subtitles for the video and delivers three types of outputs: the base video, the video with subtitles, and the SRT subtitle file. The subtitle text is extracted from the video dialogue and aligned with the audio. Supports Chinese, English, and mixed Chinese-English. Both video versions are generated based on the same base video. Except for the added subtitles, the audio track, duration, aspect ratio, resolution, and frame timing remain consistent. Subtitles use a unified default style, and custom styles are not supported in the current version. Regardless of whether subtitles are enabled, the system automatically clears old subtitles, marketing titles, and sticker text from the original video. If the cleanup fails or the cleanup status is unconfirmed, the system skips burning to avoid overlapping text. Subtitles are not billed separately.
+   *     
+   * ---
+   * ### 4. Integration overview.
+   * #### How these API operations work
+   * The call involves two API operations. **Submission and result retrieval are two separate steps**. The submission operation does not return the video immediately. It only returns a task ID. You must query the result to get the video. This is like dropping off a file at a print shop: the clerk takes your order and gives you a pickup number, and you use the number to check if it is ready.
+   * | API operation (Action) | Purpose | Return value |
+   * | --- | --- | --- |
+   * | EcomVideoRecreation | Submits a video recreation task | Immediately returns a TaskId (task ID) |
+   * | QueryAsyncTaskResult | Queries the progress and result by using the task ID | Task status Data.Status. When completed, returns the final video URL VideoUrl, duration, and resolution |
+   * #### Five steps for integration
+   * | Step | Action | API operation | Output | Common pitfalls |
+   * | --- | --- | --- | --- | --- |
+   * | 1 | Prepare the template video and product or person images. All must be **publicly accessible URLs** | — | A set of URLs | The URL requires login, has expired, or is only accessible on an internal network |
+   * | 2 | Submit the task, specify what to replace, the desired specifications, **and whether subtitles are needed** | EcomVideoRecreation | TaskId | Missing parameters, which returns INVALID_PARAMETER |
+   * | 3 | Query the progress every 5 seconds or more (the official recommendation is about 20 seconds) | QueryAsyncTaskResult | Data.Status | Only checking the outer Success field and mistakenly assuming the task succeeded |
+   * | 4 | After the status becomes COMPLETED, parse Data.Result. **If subtitles are enabled, you will get two additional URLs** | QueryAsyncTaskResult | VideoUrl, Duration, and Resolution. If subtitles are enabled, VideoUrlWithSubtitles and SubtitleUrl are also returned | Forgetting that Result is a string and requires an additional JSON parsing step |
+   * | 5 | **Download or transfer** the final video immediately | — | Local video file | The URL has an expiration period and becomes inaccessible after a few hours |
+   * Four rules to remember for API calls
+   * 1.  **Material URLs must be public addresses** and remain accessible throughout the generation process. We recommend a validity period of no less than 24 hours.
+   *     
+   * 2.  **To determine whether the video is generated successfully, check only** Data.Status. The outer Success: true only means the query request succeeded, not that the task succeeded. It is normal for Success: true and Status: FAILED to appear at the same time. If the task fails but returns success, check Data.Status.
+   *     
+   * 3.  **The final video URL has an expiration period**. Download or transfer it to your own storage immediately upon receipt. Do not just save the URL.
+   *     
+   * 4.  **Subtitles are disabled by default**. To enable subtitles, pass true to Output.Subtitles.Enabled. When enabled, the response includes the video with subtitles and the SRT file.
+   * #### Prerequisites
+   * | Item | Description |
+   * | --- | --- |
+   * | Endpoint | China site: aidge.cn-beijing.aliyuncs.com (China North 2 - Beijing) |
+   * | AccessKey (AK/SK) | Use the AccessKey ID and AccessKey secret of a RAM user. The official documentation explicitly requires that you do not use the AccessKey pair of the Alibaba Cloud account. The RAM authorization code is aidge, and the operation-level authorization Action is aidge:EcomVideoRecreation. If permissions are not bound, NoPermission is returned. Check whether the RAM user is attached with policies such as AliyunAidgeFullAccess. |
+   * | Region | cn-beijing |
+   * | API version | 2026-04-28 |
+   * | Protocol and format | HTTPS, POST. Both requests and responses are in JSON format |
+   * **Time to completion**
+   * According to the official troubleshooting documentation: E-commerce video tasks are asynchronous. The console indicates about 20 minutes, but actual testing shows 10 to 25 minutes (including queueing). Complex scenarios may take longer. If asynchronous task is not completed after 1 hour, record asynchronous task ID and submission time and contact technical support. Do not repeatedly submit the same task during this period.
    * 
    * @param request - EcomVideoRecreationRequest
    * @returns EcomVideoRecreationResponse
@@ -1197,80 +1273,80 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates e-commerce-ready images based on large AI models by using a text prompt or a text prompt combined with a reference image. It covers general, product, and apparel, footwear, and accessories scenarios, and supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variations, subject extraction, and recoloring. During generation, the color, material, style, and text of the product remain unchanged, allowing a single image to be expanded into a complete set of promotional assets ready for listing.
+   * Generates e-commerce-ready image assets powered by large AI models from a single prompt or a prompt combined with a reference image. It covers three scenarios: general, product, and apparel, footwear, and accessories. Supported features include scene images, model images, detail images, selling point images, outpainting, product replacement, scene variations, subject extraction, and recoloring. During generation, the color, material, style, and text of the product remain unchanged. This allows a single image to be expanded into a complete set of listing-ready advertising assets.
    * 
    * @remarks
    * # Product introduction
-   * General image generation is an image generation API based on AI foundation models. A single prompt or a prompt with reference images can produce e-commerce-ready image assets. It covers three scenarios: general, product, and apparel and accessories. It supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variation, subject extraction, and recoloring. During generation, the color, material, pattern, and text of the product remain unchanged. A single image can be expanded into a complete set of ready-to-list advertising materials.
+   * General image generation is an image generation API powered by AI foundation models. It generates e-commerce-ready image assets from a single prompt or a prompt combined with a reference image. It covers three scenarios: general, products, and apparel and accessories. It supports scene images, model images, detail images, highlight images, image outpainting, product replacement, scene variations, subject extraction, and recoloring. The color, material, style, and text of the product remain unchanged during generation. A single image can be expanded into a complete set of ad creatives ready for immediate listing.
    * # Scenarios  
-   * *   **General scenario display**: Enter only a prompt to generate an image from scratch, or provide a reference image to retain its composition and atmosphere. An existing single image can also be extended outwards or resized to the required aspect ratio, allowing you to quickly obtain usable images when materials are unavailable or insufficient.
+   * *   **General scenario display**: Generate images from scratch by entering only a prompt, or provide a reference image to retain its composition and atmosphere. You can also extend an existing image outward and adjust it to the required aspect ratio, quickly obtaining usable images when materials are insufficient or unavailable.
    *     
-   * *   **Product scenario display**: Naturally place products in real-world usage scenarios such as indoor, outdoor, or handheld settings. You can change scenes, replace products in the image, and zoom in to display materials and details. This allows a single product to have multiple sets of usable images without the need for separate shooting and designing for each scene.
+   * *   **Product scenario display**: Place products naturally in real-world usage scenarios such as indoor, outdoor, or handheld settings. You can change scenes, replace products in the image, and zoom in to display materials and details. This allows a single product to have multiple sets of usable images without the need for separate shooting and design for each scene.
    *     
-   * *   **Apparel scenario display**: Put clothing and accessories on real human models. You can change models, poses, and scenes, zoom in on fabric stitching, extract single items with white backgrounds, and batch recolor based on color cards. A single style can be expanded into try-on images, detail images, and multi-color materials without the need for booking photoshoots and reshooting for each color.
+   * *   **Apparel scenario display**: Dress real human models with clothing and accessories. You can change models, poses, and scenes, zoom in on fabric stitching, extract single items with white backgrounds, and batch recolor based on color cards. A single style can be expanded into try-on images, detail images, and multi-color materials without scheduling photoshoots or reshooting for each color.
    *     
-   * *   **Multi-platform product image production**: Enter product information once to generate main images, scene images, detail images, selling point images, A+ content, and detail page images. This saves the time spent on designing and revising images one by one.
+   * *   **Multi-platform product image production**: Enter product information once to generate main images, scene images, detail images, selling point images, A+ content, and detail page images. This eliminates the time spent on designing and revising images one by one.
    *     
    * *   **Holiday marketing and cross-market localization**: Generate corresponding campaign main images and banners based on different countries, languages, holidays, and brand guidelines. Visual elements, copy placement, and local aesthetics are adjusted according to the market, helping cross-border sellers and brands cover multiple markets with the same set of products.
    * # Features
-   * General image generation is designed for e-commerce product image production. It covers ten capabilities: general generation, outpainting, scene generation, model generation, detail generation, selling point generation, product replacement, scene variation, subject extraction, and recoloring. With a single prompt and a reference image, you can produce product images that are ready for listing and advertising. The platform provides a rich library of reference images and high-quality cases. For more information, go to the [Aidge E-commerce Operations Assistant](https://ecoa.console.aliyun.com/content-generation?sceneType=CommerceVideoApparelShowcase) to try it out.
+   * General image generation is designed for e-commerce product image production, covering ten capabilities: general generation, outpainting, scene generation, model generation, detail generation, selling point generation, product replacement, scene variation, subject extraction, and recoloring. A single prompt combined with a reference image produces product images ready for listing and advertising. The platform provides a rich library of reference images and high-quality cases. For details, visit the [Aidge E-commerce Operations Assistant](https://ecoa.console.aliyun.com/content-generation?sceneType=CommerceVideoApparelShowcase) to experience the features.
    * | **Feature** | **Scenario** | **User input and specification method** | **Scenario value** |
    * | --- | --- | --- | --- |
    * | **General generation** | General scenario | Enter a prompt and provide a reference image to generate a new image based on the reference image.
-   * The plus mode supports 1 to 9 input images.
-   * The lite mode supports 1 to 3 input images.
-   * Users can upload their own prompts and generate images. | Zero-barrier image generation: No real-world shooting is required. A single prompt can generate a usable image.
-   * Close to expectations: Retains the composition, atmosphere, and layout of the reference image, reducing trial and error and regeneration.
+   * Plus mode supports 1 to 9 input images.
+   * Lite mode supports 1 to 3 input images.
+   * Users can upload their own prompts and generate images. | Zero-barrier image generation: Generate usable images with a single prompt without relying on real-world photography.
+   * Close to expectations: Retain the composition, atmosphere, and layout of the reference image to reduce trial and error and regeneration.
    * Batch creativity: Quickly generate multiple versions with the same prompt for easy image selection and advertising testing. |
-   * | **AI outpainting** | General scenario | Pass in the original image to extend and complete the content outwards, resulting in a larger, complete image. | Flexible image size: Supports aspect ratios and custom sizes (such as 1920×1440). A single image can be adapted for main images, detail pages, and off-site advertising without re-layout.
+   * | **AI outpainting** | General scenario | Pass in the original image to extend and complete the content outward, obtaining a larger, complete image. | Flexible image size: Supports aspect ratios and custom sizes (such as 1920×1440). Adapts a single image for main images, detail pages, and off-site advertising without re-layout.
    * Details remain unchanged: Text, portraits, and overall style remain unchanged. Historical materials can be reused directly without reshooting or retouching.
-   * Reasonable element layout: Instead of mechanically expanding the image, it intelligently rearranges elements based on the relationship between text and images, automatically leaving safe margins so that adding titles later will not cause cropping. |
-   * | **Scene image generation** | General product scenario | Pass in a product image, optionally with a scene reference image, to generate a display image of the product placed in a real environment. | Quick scene creation: A single white-background image can place the product in real environments such as living rooms, kitchens, or outdoors, enhancing the expressiveness of detail pages.
-   * No set construction for shooting: Saves the cost of set construction, props, and photography. Scene images for new products can be produced on the same day.
+   * Reasonable element layout: Intelligently rearranges based on the relationship between text and images instead of mechanically extending the image. Automatically leaves safe margins so that adding titles later does not cause cropping. |
+   * | **Scene image generation** | General product scenario | Pass in a product image and optionally attach a scene reference image to generate a display image of the product placed in a real environment. | Quick scene creation: Place a product from a white-background image into real environments such as living rooms, kitchens, or outdoors to enhance the expressiveness of detail pages.
+   * No physical set construction: Save costs on set construction, props, and photography. Generate scene images for new products on the same day.
    * Scene reference: Attach a scene reference image to retain its lighting and furnishings, keeping the style consistent across multiple images. |
-   * | **Model image generation** | Apparel scenario | Pass in an apparel/accessory image and a model reference image to generate a real-person try-on display effect. | No real-person commercial shooting: Generates a real-person try-on effect from a single apparel image, reducing the cost of booking models, photography, and reshooting.
+   * | **Model image generation** | Apparel scenario | Pass in clothing or accessory images and a model reference image to generate real human try-on display effects. | No real human photoshoot: Generate real human try-on effects from a single apparel image, reducing costs for model booking, photography, and reshooting.
    * Intuitive try-on effect: Pattern, drape, and matching are clear at a glance, reducing misjudgments of size and style.
-   * Quick model change: The same piece of clothing can be displayed on different models, in different poses, and in different scenes, allowing batch material production. |
-   * | **Detail image generation** | General product scenario, Apparel scenario | General product: Pass in a product image to focus on and zoom in on local structures, obtaining a detail image that showcases materials and craftsmanship.
-   * Apparel: Pass in an apparel image to zoom in on fabrics, stitching, and fasteners, obtaining a close-up image that reflects texture and craftsmanship. | Completes detail images and material close-ups for detail pages, enhancing both product craftsmanship and apparel texture.
-   * Zoom in on details: Directly generates close-ups of handles, rubber coatings, stitching, or fabrics and seams from a single product image without supplementary shooting.
-   * Completes detail pages: Detail images seamlessly connect with main images and scene images, maintaining a unified style without discontinuity.
-   * Reduces expectation gap: Materials and craftsmanship are clearly visible in advance, reducing returns and negative reviews caused by discrepancies between images and actual products for both general products and apparel. |
-   * | **Selling point image generation** | General product scenario, Apparel scenario | General product: Pass in a product image (optionally with a layout reference image) to automatically arrange titles and selling point copy, obtaining an e-commerce selling point image with a complete design sense.
-   * Apparel: Pass in an apparel image and a reference layout to generate title selling points around styling and usage scenarios, obtaining an apparel selling point display image. | One image carries selling points: Titles, selling points, and layouts are generated at once, ready for direct use in main images, detail pages, and information flow materials.
+   * Quick model change: Generate different models, poses, and scenes for the same piece of clothing to batch produce materials. |
+   * | **Detail image generation** | General product scenario, apparel scenario | General product: Pass in a product image to focus on and zoom in on local structures, obtaining detail images that display materials and craftsmanship.
+   * Apparel: Pass in an apparel image to zoom in on fabrics, stitching, and fasteners, obtaining close-up images that reflect texture and craftsmanship. | Complete detail images and material close-ups for detail pages, enhancing product craftsmanship and apparel texture.
+   * Zoom in on details: Generate close-ups of handles, rubber coatings, stitching, fabrics, or seams directly from a single product image without supplementary shooting.
+   * Complete detail pages: Detail images seamlessly connect with main images and scene images, maintaining a unified style without discontinuity.
+   * Reduce expectation gap: Materials and craftsmanship are clearly visible in advance, reducing returns and negative reviews caused by discrepancies between images and actual products for both general products and apparel. |
+   * | **Selling point image generation** | General product scenario, apparel scenario | General product: Pass in a product image (optionally with a layout reference image) to automatically arrange titles and selling point copy, obtaining an e-commerce selling point image with a complete design sense.
+   * Apparel: Pass in an apparel image and a reference layout to generate title selling points around styling and usage scenarios, obtaining an apparel selling point display image. | One image for selling points: Generate titles, selling points, and layouts at once. Main images, detail pages, and information flow materials can be used directly for advertising.
    * Layout reference: Attach a reference image to use the same style, maintaining visual consistency across the store for general products and apparel.
-   * Speeds up new product launches: A single product image or flat-lay image can generate a selling point image, saving design and copywriting scheduling time. |
+   * Speed up new product launch: Generate selling point images from a single product image or flat-lay image, saving time on design and copywriting scheduling. |
    * | **Product replacement** | General product scenario | General product: Pass in a background image and a new product image to replace the original object in the image, obtaining a scene image where the environment and lighting remain unchanged but the product is replaced.
-   * Apparel: Pass in a styling background image and an apparel/accessory image to replace a single item, obtaining a style-change display image in the same scene. | Direct scene reuse: Lighting, props, and composition are all retained, only the main product or styling item is replaced.
-   * Batch style change: A batch of SKUs share a single high-quality background image, eliminating the need for set construction and shooting for each style.
-   * Natural blending: Placed according to the product\\"s own shape and size, with no ghosting or discordant lighting. |
-   * | **Scene variation** | General product scenario, Apparel scenario | General product: Pass in a single scene image to batch derive versions with different environments and angles, obtaining a set of multi-scene materials.
-   * Apparel: Pass in a model styling image to generate versions with different scenes and poses, obtaining a set of apparel display images. | Multiple scenes at once: Derives multiple sets of environments and matches from the same subject, preparing materials for main images, detail pages, and ad placements at once.
-   * Differentiated distribution: Generates different versions for multiple channels and stores, reducing the risk of duplicate materials.
+   * Apparel: Pass in a styling background image and clothing or accessory images to replace single items, obtaining a style-change display image in the same scene. | Direct scene reuse: Retain lighting, props, and composition, only changing the main product or styling item.
+   * Batch style change: Share a single high-quality background image for a batch of SKUs, eliminating the need for set construction and shooting for each style.
+   * Natural blending: Place the product according to its own shape and size, without ghosting or discordant lighting. |
+   * | **Scene variation** | General product scenario, apparel scenario | General product: Pass in a single scene image to batch derive versions with different environments and angles, obtaining a set of multi-scene materials.
+   * Apparel: Pass in a model styling image to generate versions with different scenes and poses, obtaining a set of apparel display images. | Multiple scenes at once: Derive multiple sets of environments and matches from the same subject, preparing main images, detail pages, and advertising slots at once.
+   * Differentiated distribution: Generate different versions for multiple channels and stores to reduce the risk of duplicate materials.
    * Stable subject: The product does not deform or change color. The multiple generated images still represent the same product. |
-   * | **Subject extraction** | General product scenario, Apparel scenario | General product: Pass in a product image with a background to extract the subject and place it on a white background, obtaining a clean white-background main image.
-   * Apparel: Pass in a model image to extract all clothing and shoes/accessories on the body, obtaining a pure white-background flat-lay display image. | One-click white-background image: Directly converts an image with a background into a white-background main image, meeting platform listing specifications.
-   * One image splits into multiple products: Splits a model image into top, bottom, and shoe/accessory single-item images, eliminating the need for flat-lay shooting of each item.
-   * Reusable subject: The extracted product has clean edges and can be continued to be used for other scene images and selling point images. |
-   * | **Recolor** | General product scenario, Apparel scenario | General product: Pass in a product image and a reference color image to change only the surface color, obtaining multi-color product images of the same style.
-   * Apparel: Pass in an apparel image and a reference color to replace the fabric color, obtaining a color-changed version that retains the pattern and details. | One image generates multiple colors: Batch generates based on color cards or reference colors. Multiple SKUs and color schemes do not require shooting for each color.
-   * Try colors in advance: See the effect before deciding to produce, reducing the risk of new product launches and inventory preparation.
-   * Texture is not lost: Only the color is changed. Materials, textures, lighting, logos, and stitching remain the same. |
+   * | **Subject extraction** | General product scenario, apparel scenario | General product: Pass in a product image with a background to extract the subject and place it on a white background, obtaining a clean white-background main image.
+   * Apparel: Pass in a model image to extract all clothing, shoes, and accessories on the model, obtaining a pure white-background flat-lay display image. | One-click white-background image: Directly convert an image with a background into a white-background main image, meeting platform listing specifications.
+   * Split one image into multiple products: Split a model image into top, bottom, and shoe and accessory single-item images, eliminating the need for flat-lay shooting for each item.
+   * Reusable subject: The extracted product has clean edges and can be reused for other scene images and selling point images. |
+   * | **Recolor** | General product scenario, apparel scenario | General product: Pass in a product image and a reference color image to change only the surface color, obtaining multi-color product images of the same style.
+   * Apparel: Pass in an apparel image and a reference color to replace the fabric color, obtaining a color-changed version that retains the pattern and details. | Multiple colors from one image: Batch generate based on color cards or reference colors. Multiple SKUs and color schemes do not require shooting for each color.
+   * Try colors in advance: View the effect before deciding on production, reducing the risk of new product launches and inventory preparation.
+   * Texture retained: Only change the color. Material, texture, lighting, logo, and stitching remain the same. |
    * # Effect comparison
-   * | **Feature** | **Scenario** | **Short product description** | **Original user prompt** | **Original image** | **Generated result image** |
+   * | **Feature** | Scenario | **Short product description** | **Original user prompt** | **Original image** | **Generated result image** |
    * | --- | --- | --- | --- | --- | --- |
    * | General generation | General scenario | \\- | Generate a square high-end footwear brand product scene image, studio-grade commercial still life photography.
-   * *   Product: A pair of cream white low-top retro casual sneakers, with a fabric upper paired with light beige short suede, cream white leather heel, and light gum rubber outsole. Presents fine fuzz, fabric texture, precise stitching, and natural lace structure, with realistic shoe proportions.
+   * *   Product: A pair of cream white low-top retro casual sneakers, featuring a fabric upper paired with light beige short-pile suede, a cream white leather heel, and a light gum rubber outsole. Present fine fuzz, fabric texture, precise stitching, and a natural lace structure, with realistic shoe proportions.
    *     
-   * *   Scene and placement: Boutique footwear showroom style, warm gray background paired with light beige matte stone steps. The foreground main shoe is displayed at a three-quarter side-front angle, fully exposing the toe, outer logo, and sole; the other paired shoe is placed on a higher step in the background to form layers without blocking the main subject. The sole naturally touches the surface, and the shadow conforms to real gravity and lighting.
+   * *   Scene and placement: Boutique footwear showroom style, with a warm gray background paired with light beige matte stone steps. The main shoe in the foreground is displayed at a three-quarter front-side angle, fully exposing the toe, side logo, and sole. The other matching shoe is placed on a higher step in the background to create depth without blocking the main subject. The sole naturally contacts the surface, and the shadow conforms to real gravity and lighting.
    *     
-   * *   Photography and lighting: 85mm lens perspective, large softbox lighting from the upper left, slight fill light on the right, and soft contour light outlining the heel. White materials are not overexposed, main shoe details are clear, and the background is soft. Cream white, warm gray, and light beige are the main colors, with brand gradient colors as accents.
+   * *   Photography and lighting: 85mm lens perspective, illuminated by a large softbox from the upper left, with slight fill light on the right, and soft rim light outlining the heel. White materials are not overexposed, main shoe details are clear, and the background is soft. Cream white, warm gray, and light beige are the main colors, with brand gradient colors as accents.
    *     
-   * *   Restrictions: No people, no ad copy, no prices, no watermarks; avoid shoe deformation, floating, duplicate laces, plastic texture, and cluttered props. | \\- | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/aec9a71d-a41b-48e4-b0b9-92e59827b324.png) |
-   * | AI outpainting | General scenario | Pink lip balm | Extend this product image to a 1920×1440 landscape format, continuing the original background, lighting, and texture to complete the surroundings; the product, people, and existing text remain unchanged, no irrelevant objects are added, there are no splicing traces, and blank space is left around for adding titles. | \\- | ![EV0035-1.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5d321cfb-3def-46e2-98a5-ee2933c2028d.png) |
-   * | Scene image generation | General product scenario | Transparent acrylic remote control storage rack | This is a remote control storage rack. Please place it on the coffee table in a light-colored living room to show what the product looks like in the scene. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/1687aa20-3a3f-4c97-af9e-ced2215e62b5.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/592810f2-8977-4f59-b922-a719100993ca.png) |
-   * | Model image generation | Apparel scenario | Light yellow long-sleeve cardigan paired with a white inner top | Have an adult model naturally wear the light yellow long-sleeve cardigan paired with a white inner top from Image 1, and take an apparel display photo in a bright and simple indoor setting. Stand naturally facing forward, with hands on both sides. Keep other matches simple, and do not change the color, texture, and decorations of the original product. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a238a8a0-7cee-4860-8b21-1162afbd4cb6.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/476ad957-86fe-4d4c-badf-a25e7093b523.png) |
-   * | Detail image generation | General product scenario | Green hexagonal rubber-coated dumbbell | This is a dumbbell. Take a closer shot to see the texture of the handle and surface. Refer to the windowing and detail layout in Image 2, and use the product angle from Image 1. Keep the product background as is. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/075e7d34-58ce-40a5-8689-0f15d9620de6.png)
+   * *   Restrictions: No people, no advertising copy, no prices, no watermarks. Avoid shoe deformation, floating, duplicate laces, plastic texture, and cluttered props. | \\- | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/aec9a71d-a41b-48e4-b0b9-92e59827b324.png) |
+   * | AI outpainting | General scenario | Pink lip balm | Extend this product image to a 1920×1440 landscape format, continuing the original background, lighting, and texture to complete the surroundings. The product, people, and existing text remain unchanged. Do not add irrelevant objects or leave splicing traces. Leave blank space around the edges for adding titles. | \\- | ![EV0035-1.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5d321cfb-3def-46e2-98a5-ee2933c2028d.png) |
+   * | Scene image generation | General product scenario | Transparent acrylic remote control storage rack | This is a remote control storage rack. Place it on a coffee table in a light-colored living room to show what the product looks like in the scene. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/1687aa20-3a3f-4c97-af9e-ced2215e62b5.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/592810f2-8977-4f59-b922-a719100993ca.png) |
+   * | Model image generation | Apparel scenario | Light yellow long-sleeve cardigan paired with a white inner top | Have an adult model naturally wear the light yellow long-sleeve cardigan and white inner top from Image 1, and take an apparel display photo in a bright, simple indoor setting. Stand naturally facing forward with hands on both sides. Keep other matches simple. Do not change the color, texture, and decorations of the original product. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a238a8a0-7cee-4860-8b21-1162afbd4cb6.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/476ad957-86fe-4d4c-badf-a25e7093b523.png) |
+   * | Detail image generation | General product scenario | Green hexagonal rubber-coated dumbbell | This is a dumbbell. Take a closer shot to see the texture of the handle and surface. Refer to the windowing and detail layout in Image 2. The product angle follows Image 1. Keep the product background as is. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/075e7d34-58ce-40a5-8689-0f15d9620de6.png)
    * Image 1
    * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/49825bf2-058a-40f9-9f09-be7460db1285.png)
    * Image 2 | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/3f484068-4e15-4096-9586-f750ce9513da.png) |
@@ -1279,11 +1355,11 @@ export default class Client extends OpenApi {
    * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/3b58612f-1b5d-4f93-ae28-cc2dc73149ba.png)
    * Image 2 | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/21cbe9aa-1968-421d-829d-877e3b9277ad.png) |
    * | Selling point image generation | General product scenario | Fog blue wall-mounted small drum washing machine | General product scenario:
-   * Create a selling point display image for the light lavender purple neckband earphones in Image 1. Retain the full view of the subject, and place a partial zoom-in window on one side of the image without marking numbers or dimensions. The product should be easily recognizable, making it an e-commerce selling point image with a complete design sense. Refer to the selling point image layout in Image 2. Use the product from Image 1, and do not use the product, brand, and specific effects from the reference image. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/c621bf49-668b-4fd7-bc9f-fbeda55265e6.png)
+   * Create a selling point display image for the light lavender purple neckband earphones in Image 1. Retain the full view of the subject, and place a partial zoom-in window on one side of the image without marking numbers or dimensions. The product should be easily recognizable, creating an e-commerce selling point image with a complete design sense. Refer to the selling point image layout in Image 2. Use the product from Image 1, and do not follow the product, brand, and specific effects in the reference image. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/c621bf49-668b-4fd7-bc9f-fbeda55265e6.png)
    * Image 1
    * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/9d2efcbf-c061-4b84-8d88-194a6812b2e3.png)
    * Image 2 | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/7c9a9ae8-61e5-452b-adbc-825575cc4e08.png) |
-   * |  | Apparel scenario | Off-white stand-collar knot-button vest | Help me create a product selling point image for this off-white stand-collar knot-button vest. You can arrange the title and copy, just make it look good overall. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a7663e6d-6295-4f90-b61d-bbda22cfa524.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/85ba57f1-b944-4400-b48d-2fce030375e2.png) |
+   * |  | Apparel scenario | Off-white stand-collar frog-button vest | Create a product selling point image for this off-white stand-collar frog-button vest. You can arrange the title and copy. Make it look good overall. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a7663e6d-6295-4f90-b61d-bbda22cfa524.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/85ba57f1-b944-4400-b48d-2fce030375e2.png) |
    * | Product replacement | General product scenario | Background image: Silver-gray desktop laminator; New product: White desktop laser printer | Image 1 is the background image. Replace the round wall clock in it with the terracotta orange wall fan from Image 2. Place it in the original position according to the shape and natural size of the product in Image 2. Retain the surrounding environment and props. The lighting and placement should be natural, and do not leave ghosting of the original object. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/d69cfa22-1486-4652-afa3-e90b44d9df4e.png)
    *  Image 1
    * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/dabd86e7-f80a-49a6-9f0d-d51f72634127.png)
@@ -1291,8 +1367,8 @@ export default class Client extends OpenApi {
    * | Scene variation | General product scenario | Dark brown wood top, silver frame, off-white solid drawer double-column four-tier rolling storage cabinet | Perform scene variation on Image 1, keeping the original style of the image and keeping the product unchanged. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5559ee78-f354-4783-a039-23cdc80336f5.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/19e2bd71-278f-47d9-9f1f-de10b6279ca9.png) |
    * |  | Apparel scenario | ### Dark blue top, off-white layered midi skirt, and floral sandals | Perform scene variation on Image 1, keeping the original style of the image and keeping the product unchanged. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/0801afdd-f06b-46cb-a1b1-34c948c6eb25.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/e5755fdb-30ea-4d39-a8d2-a8afae4b0db0.png) |
    * | Subject extraction | General product scenario | Gray cylindrical speaker | Extract the gray cylindrical speaker from the image separately and place it on a white background. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/fc77334b-e5c7-4709-abea-312c2566227a.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/8fe1d4e3-09d5-4edd-959b-f548d2ec51ce.png?x-oss-process=image/crop,x_157,y_141,w_718,h_787/ignore-error,1) |
-   * |  | Apparel scenario | ### White crop top, beige long pants, and white shoes | Help me extract the entire outfit on this model, display it flat-lay on a white background, keep the original color and style of each piece, and remove the person and background. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/76b2536e-170c-4670-bf5e-e834d8f8539a.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/062f599e-6361-42ac-bb2b-dcf7df415dc1.png) |
-   * | Recolor | General product scenario | Caramel round soft-padded storage ottoman | Change the soft-padded surface of the storage stool in Image 1 to the light pink color of the bag in Image 2. | ![EV0340-8d60df612c02.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b30e2889-bb74-4110-8a82-2021d74bee3c.png)
+   * |  | Apparel scenario | ### White crop top, beige long pants, and white shoes | Extract the entire outfit on this model, display it flat-lay on a white background, keep the original color and style of each piece, and remove the person and background. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/76b2536e-170c-4670-bf5e-e834d8f8539a.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/062f599e-6361-42ac-bb2b-dcf7df415dc1.png) |
+   * | Recolor | General product scenario | Caramel round soft-padded storage ottoman | Change the soft-padded surface of the storage ottoman in Image 1 to the light pink color of the bag in Image 2. | ![EV0340-8d60df612c02.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b30e2889-bb74-4110-8a82-2021d74bee3c.png)
    * Image 1
    * ![BG05-38b5aadd7aac.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/ce688dc4-475b-4780-a16f-45d50d540dd7.png)
    * Image 2 | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b02ed1e4-0474-4736-a214-b1592d77e183.png) |
@@ -1375,80 +1451,80 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates e-commerce-ready images based on large AI models by using a text prompt or a text prompt combined with a reference image. It covers general, product, and apparel, footwear, and accessories scenarios, and supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variations, subject extraction, and recoloring. During generation, the color, material, style, and text of the product remain unchanged, allowing a single image to be expanded into a complete set of promotional assets ready for listing.
+   * Generates e-commerce-ready image assets powered by large AI models from a single prompt or a prompt combined with a reference image. It covers three scenarios: general, product, and apparel, footwear, and accessories. Supported features include scene images, model images, detail images, selling point images, outpainting, product replacement, scene variations, subject extraction, and recoloring. During generation, the color, material, style, and text of the product remain unchanged. This allows a single image to be expanded into a complete set of listing-ready advertising assets.
    * 
    * @remarks
    * # Product introduction
-   * General image generation is an image generation API based on AI foundation models. A single prompt or a prompt with reference images can produce e-commerce-ready image assets. It covers three scenarios: general, product, and apparel and accessories. It supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variation, subject extraction, and recoloring. During generation, the color, material, pattern, and text of the product remain unchanged. A single image can be expanded into a complete set of ready-to-list advertising materials.
+   * General image generation is an image generation API powered by AI foundation models. It generates e-commerce-ready image assets from a single prompt or a prompt combined with a reference image. It covers three scenarios: general, products, and apparel and accessories. It supports scene images, model images, detail images, highlight images, image outpainting, product replacement, scene variations, subject extraction, and recoloring. The color, material, style, and text of the product remain unchanged during generation. A single image can be expanded into a complete set of ad creatives ready for immediate listing.
    * # Scenarios  
-   * *   **General scenario display**: Enter only a prompt to generate an image from scratch, or provide a reference image to retain its composition and atmosphere. An existing single image can also be extended outwards or resized to the required aspect ratio, allowing you to quickly obtain usable images when materials are unavailable or insufficient.
+   * *   **General scenario display**: Generate images from scratch by entering only a prompt, or provide a reference image to retain its composition and atmosphere. You can also extend an existing image outward and adjust it to the required aspect ratio, quickly obtaining usable images when materials are insufficient or unavailable.
    *     
-   * *   **Product scenario display**: Naturally place products in real-world usage scenarios such as indoor, outdoor, or handheld settings. You can change scenes, replace products in the image, and zoom in to display materials and details. This allows a single product to have multiple sets of usable images without the need for separate shooting and designing for each scene.
+   * *   **Product scenario display**: Place products naturally in real-world usage scenarios such as indoor, outdoor, or handheld settings. You can change scenes, replace products in the image, and zoom in to display materials and details. This allows a single product to have multiple sets of usable images without the need for separate shooting and design for each scene.
    *     
-   * *   **Apparel scenario display**: Put clothing and accessories on real human models. You can change models, poses, and scenes, zoom in on fabric stitching, extract single items with white backgrounds, and batch recolor based on color cards. A single style can be expanded into try-on images, detail images, and multi-color materials without the need for booking photoshoots and reshooting for each color.
+   * *   **Apparel scenario display**: Dress real human models with clothing and accessories. You can change models, poses, and scenes, zoom in on fabric stitching, extract single items with white backgrounds, and batch recolor based on color cards. A single style can be expanded into try-on images, detail images, and multi-color materials without scheduling photoshoots or reshooting for each color.
    *     
-   * *   **Multi-platform product image production**: Enter product information once to generate main images, scene images, detail images, selling point images, A+ content, and detail page images. This saves the time spent on designing and revising images one by one.
+   * *   **Multi-platform product image production**: Enter product information once to generate main images, scene images, detail images, selling point images, A+ content, and detail page images. This eliminates the time spent on designing and revising images one by one.
    *     
    * *   **Holiday marketing and cross-market localization**: Generate corresponding campaign main images and banners based on different countries, languages, holidays, and brand guidelines. Visual elements, copy placement, and local aesthetics are adjusted according to the market, helping cross-border sellers and brands cover multiple markets with the same set of products.
    * # Features
-   * General image generation is designed for e-commerce product image production. It covers ten capabilities: general generation, outpainting, scene generation, model generation, detail generation, selling point generation, product replacement, scene variation, subject extraction, and recoloring. With a single prompt and a reference image, you can produce product images that are ready for listing and advertising. The platform provides a rich library of reference images and high-quality cases. For more information, go to the [Aidge E-commerce Operations Assistant](https://ecoa.console.aliyun.com/content-generation?sceneType=CommerceVideoApparelShowcase) to try it out.
+   * General image generation is designed for e-commerce product image production, covering ten capabilities: general generation, outpainting, scene generation, model generation, detail generation, selling point generation, product replacement, scene variation, subject extraction, and recoloring. A single prompt combined with a reference image produces product images ready for listing and advertising. The platform provides a rich library of reference images and high-quality cases. For details, visit the [Aidge E-commerce Operations Assistant](https://ecoa.console.aliyun.com/content-generation?sceneType=CommerceVideoApparelShowcase) to experience the features.
    * | **Feature** | **Scenario** | **User input and specification method** | **Scenario value** |
    * | --- | --- | --- | --- |
    * | **General generation** | General scenario | Enter a prompt and provide a reference image to generate a new image based on the reference image.
-   * The plus mode supports 1 to 9 input images.
-   * The lite mode supports 1 to 3 input images.
-   * Users can upload their own prompts and generate images. | Zero-barrier image generation: No real-world shooting is required. A single prompt can generate a usable image.
-   * Close to expectations: Retains the composition, atmosphere, and layout of the reference image, reducing trial and error and regeneration.
+   * Plus mode supports 1 to 9 input images.
+   * Lite mode supports 1 to 3 input images.
+   * Users can upload their own prompts and generate images. | Zero-barrier image generation: Generate usable images with a single prompt without relying on real-world photography.
+   * Close to expectations: Retain the composition, atmosphere, and layout of the reference image to reduce trial and error and regeneration.
    * Batch creativity: Quickly generate multiple versions with the same prompt for easy image selection and advertising testing. |
-   * | **AI outpainting** | General scenario | Pass in the original image to extend and complete the content outwards, resulting in a larger, complete image. | Flexible image size: Supports aspect ratios and custom sizes (such as 1920×1440). A single image can be adapted for main images, detail pages, and off-site advertising without re-layout.
+   * | **AI outpainting** | General scenario | Pass in the original image to extend and complete the content outward, obtaining a larger, complete image. | Flexible image size: Supports aspect ratios and custom sizes (such as 1920×1440). Adapts a single image for main images, detail pages, and off-site advertising without re-layout.
    * Details remain unchanged: Text, portraits, and overall style remain unchanged. Historical materials can be reused directly without reshooting or retouching.
-   * Reasonable element layout: Instead of mechanically expanding the image, it intelligently rearranges elements based on the relationship between text and images, automatically leaving safe margins so that adding titles later will not cause cropping. |
-   * | **Scene image generation** | General product scenario | Pass in a product image, optionally with a scene reference image, to generate a display image of the product placed in a real environment. | Quick scene creation: A single white-background image can place the product in real environments such as living rooms, kitchens, or outdoors, enhancing the expressiveness of detail pages.
-   * No set construction for shooting: Saves the cost of set construction, props, and photography. Scene images for new products can be produced on the same day.
+   * Reasonable element layout: Intelligently rearranges based on the relationship between text and images instead of mechanically extending the image. Automatically leaves safe margins so that adding titles later does not cause cropping. |
+   * | **Scene image generation** | General product scenario | Pass in a product image and optionally attach a scene reference image to generate a display image of the product placed in a real environment. | Quick scene creation: Place a product from a white-background image into real environments such as living rooms, kitchens, or outdoors to enhance the expressiveness of detail pages.
+   * No physical set construction: Save costs on set construction, props, and photography. Generate scene images for new products on the same day.
    * Scene reference: Attach a scene reference image to retain its lighting and furnishings, keeping the style consistent across multiple images. |
-   * | **Model image generation** | Apparel scenario | Pass in an apparel/accessory image and a model reference image to generate a real-person try-on display effect. | No real-person commercial shooting: Generates a real-person try-on effect from a single apparel image, reducing the cost of booking models, photography, and reshooting.
+   * | **Model image generation** | Apparel scenario | Pass in clothing or accessory images and a model reference image to generate real human try-on display effects. | No real human photoshoot: Generate real human try-on effects from a single apparel image, reducing costs for model booking, photography, and reshooting.
    * Intuitive try-on effect: Pattern, drape, and matching are clear at a glance, reducing misjudgments of size and style.
-   * Quick model change: The same piece of clothing can be displayed on different models, in different poses, and in different scenes, allowing batch material production. |
-   * | **Detail image generation** | General product scenario, Apparel scenario | General product: Pass in a product image to focus on and zoom in on local structures, obtaining a detail image that showcases materials and craftsmanship.
-   * Apparel: Pass in an apparel image to zoom in on fabrics, stitching, and fasteners, obtaining a close-up image that reflects texture and craftsmanship. | Completes detail images and material close-ups for detail pages, enhancing both product craftsmanship and apparel texture.
-   * Zoom in on details: Directly generates close-ups of handles, rubber coatings, stitching, or fabrics and seams from a single product image without supplementary shooting.
-   * Completes detail pages: Detail images seamlessly connect with main images and scene images, maintaining a unified style without discontinuity.
-   * Reduces expectation gap: Materials and craftsmanship are clearly visible in advance, reducing returns and negative reviews caused by discrepancies between images and actual products for both general products and apparel. |
-   * | **Selling point image generation** | General product scenario, Apparel scenario | General product: Pass in a product image (optionally with a layout reference image) to automatically arrange titles and selling point copy, obtaining an e-commerce selling point image with a complete design sense.
-   * Apparel: Pass in an apparel image and a reference layout to generate title selling points around styling and usage scenarios, obtaining an apparel selling point display image. | One image carries selling points: Titles, selling points, and layouts are generated at once, ready for direct use in main images, detail pages, and information flow materials.
+   * Quick model change: Generate different models, poses, and scenes for the same piece of clothing to batch produce materials. |
+   * | **Detail image generation** | General product scenario, apparel scenario | General product: Pass in a product image to focus on and zoom in on local structures, obtaining detail images that display materials and craftsmanship.
+   * Apparel: Pass in an apparel image to zoom in on fabrics, stitching, and fasteners, obtaining close-up images that reflect texture and craftsmanship. | Complete detail images and material close-ups for detail pages, enhancing product craftsmanship and apparel texture.
+   * Zoom in on details: Generate close-ups of handles, rubber coatings, stitching, fabrics, or seams directly from a single product image without supplementary shooting.
+   * Complete detail pages: Detail images seamlessly connect with main images and scene images, maintaining a unified style without discontinuity.
+   * Reduce expectation gap: Materials and craftsmanship are clearly visible in advance, reducing returns and negative reviews caused by discrepancies between images and actual products for both general products and apparel. |
+   * | **Selling point image generation** | General product scenario, apparel scenario | General product: Pass in a product image (optionally with a layout reference image) to automatically arrange titles and selling point copy, obtaining an e-commerce selling point image with a complete design sense.
+   * Apparel: Pass in an apparel image and a reference layout to generate title selling points around styling and usage scenarios, obtaining an apparel selling point display image. | One image for selling points: Generate titles, selling points, and layouts at once. Main images, detail pages, and information flow materials can be used directly for advertising.
    * Layout reference: Attach a reference image to use the same style, maintaining visual consistency across the store for general products and apparel.
-   * Speeds up new product launches: A single product image or flat-lay image can generate a selling point image, saving design and copywriting scheduling time. |
+   * Speed up new product launch: Generate selling point images from a single product image or flat-lay image, saving time on design and copywriting scheduling. |
    * | **Product replacement** | General product scenario | General product: Pass in a background image and a new product image to replace the original object in the image, obtaining a scene image where the environment and lighting remain unchanged but the product is replaced.
-   * Apparel: Pass in a styling background image and an apparel/accessory image to replace a single item, obtaining a style-change display image in the same scene. | Direct scene reuse: Lighting, props, and composition are all retained, only the main product or styling item is replaced.
-   * Batch style change: A batch of SKUs share a single high-quality background image, eliminating the need for set construction and shooting for each style.
-   * Natural blending: Placed according to the product\\"s own shape and size, with no ghosting or discordant lighting. |
-   * | **Scene variation** | General product scenario, Apparel scenario | General product: Pass in a single scene image to batch derive versions with different environments and angles, obtaining a set of multi-scene materials.
-   * Apparel: Pass in a model styling image to generate versions with different scenes and poses, obtaining a set of apparel display images. | Multiple scenes at once: Derives multiple sets of environments and matches from the same subject, preparing materials for main images, detail pages, and ad placements at once.
-   * Differentiated distribution: Generates different versions for multiple channels and stores, reducing the risk of duplicate materials.
+   * Apparel: Pass in a styling background image and clothing or accessory images to replace single items, obtaining a style-change display image in the same scene. | Direct scene reuse: Retain lighting, props, and composition, only changing the main product or styling item.
+   * Batch style change: Share a single high-quality background image for a batch of SKUs, eliminating the need for set construction and shooting for each style.
+   * Natural blending: Place the product according to its own shape and size, without ghosting or discordant lighting. |
+   * | **Scene variation** | General product scenario, apparel scenario | General product: Pass in a single scene image to batch derive versions with different environments and angles, obtaining a set of multi-scene materials.
+   * Apparel: Pass in a model styling image to generate versions with different scenes and poses, obtaining a set of apparel display images. | Multiple scenes at once: Derive multiple sets of environments and matches from the same subject, preparing main images, detail pages, and advertising slots at once.
+   * Differentiated distribution: Generate different versions for multiple channels and stores to reduce the risk of duplicate materials.
    * Stable subject: The product does not deform or change color. The multiple generated images still represent the same product. |
-   * | **Subject extraction** | General product scenario, Apparel scenario | General product: Pass in a product image with a background to extract the subject and place it on a white background, obtaining a clean white-background main image.
-   * Apparel: Pass in a model image to extract all clothing and shoes/accessories on the body, obtaining a pure white-background flat-lay display image. | One-click white-background image: Directly converts an image with a background into a white-background main image, meeting platform listing specifications.
-   * One image splits into multiple products: Splits a model image into top, bottom, and shoe/accessory single-item images, eliminating the need for flat-lay shooting of each item.
-   * Reusable subject: The extracted product has clean edges and can be continued to be used for other scene images and selling point images. |
-   * | **Recolor** | General product scenario, Apparel scenario | General product: Pass in a product image and a reference color image to change only the surface color, obtaining multi-color product images of the same style.
-   * Apparel: Pass in an apparel image and a reference color to replace the fabric color, obtaining a color-changed version that retains the pattern and details. | One image generates multiple colors: Batch generates based on color cards or reference colors. Multiple SKUs and color schemes do not require shooting for each color.
-   * Try colors in advance: See the effect before deciding to produce, reducing the risk of new product launches and inventory preparation.
-   * Texture is not lost: Only the color is changed. Materials, textures, lighting, logos, and stitching remain the same. |
+   * | **Subject extraction** | General product scenario, apparel scenario | General product: Pass in a product image with a background to extract the subject and place it on a white background, obtaining a clean white-background main image.
+   * Apparel: Pass in a model image to extract all clothing, shoes, and accessories on the model, obtaining a pure white-background flat-lay display image. | One-click white-background image: Directly convert an image with a background into a white-background main image, meeting platform listing specifications.
+   * Split one image into multiple products: Split a model image into top, bottom, and shoe and accessory single-item images, eliminating the need for flat-lay shooting for each item.
+   * Reusable subject: The extracted product has clean edges and can be reused for other scene images and selling point images. |
+   * | **Recolor** | General product scenario, apparel scenario | General product: Pass in a product image and a reference color image to change only the surface color, obtaining multi-color product images of the same style.
+   * Apparel: Pass in an apparel image and a reference color to replace the fabric color, obtaining a color-changed version that retains the pattern and details. | Multiple colors from one image: Batch generate based on color cards or reference colors. Multiple SKUs and color schemes do not require shooting for each color.
+   * Try colors in advance: View the effect before deciding on production, reducing the risk of new product launches and inventory preparation.
+   * Texture retained: Only change the color. Material, texture, lighting, logo, and stitching remain the same. |
    * # Effect comparison
-   * | **Feature** | **Scenario** | **Short product description** | **Original user prompt** | **Original image** | **Generated result image** |
+   * | **Feature** | Scenario | **Short product description** | **Original user prompt** | **Original image** | **Generated result image** |
    * | --- | --- | --- | --- | --- | --- |
    * | General generation | General scenario | \\- | Generate a square high-end footwear brand product scene image, studio-grade commercial still life photography.
-   * *   Product: A pair of cream white low-top retro casual sneakers, with a fabric upper paired with light beige short suede, cream white leather heel, and light gum rubber outsole. Presents fine fuzz, fabric texture, precise stitching, and natural lace structure, with realistic shoe proportions.
+   * *   Product: A pair of cream white low-top retro casual sneakers, featuring a fabric upper paired with light beige short-pile suede, a cream white leather heel, and a light gum rubber outsole. Present fine fuzz, fabric texture, precise stitching, and a natural lace structure, with realistic shoe proportions.
    *     
-   * *   Scene and placement: Boutique footwear showroom style, warm gray background paired with light beige matte stone steps. The foreground main shoe is displayed at a three-quarter side-front angle, fully exposing the toe, outer logo, and sole; the other paired shoe is placed on a higher step in the background to form layers without blocking the main subject. The sole naturally touches the surface, and the shadow conforms to real gravity and lighting.
+   * *   Scene and placement: Boutique footwear showroom style, with a warm gray background paired with light beige matte stone steps. The main shoe in the foreground is displayed at a three-quarter front-side angle, fully exposing the toe, side logo, and sole. The other matching shoe is placed on a higher step in the background to create depth without blocking the main subject. The sole naturally contacts the surface, and the shadow conforms to real gravity and lighting.
    *     
-   * *   Photography and lighting: 85mm lens perspective, large softbox lighting from the upper left, slight fill light on the right, and soft contour light outlining the heel. White materials are not overexposed, main shoe details are clear, and the background is soft. Cream white, warm gray, and light beige are the main colors, with brand gradient colors as accents.
+   * *   Photography and lighting: 85mm lens perspective, illuminated by a large softbox from the upper left, with slight fill light on the right, and soft rim light outlining the heel. White materials are not overexposed, main shoe details are clear, and the background is soft. Cream white, warm gray, and light beige are the main colors, with brand gradient colors as accents.
    *     
-   * *   Restrictions: No people, no ad copy, no prices, no watermarks; avoid shoe deformation, floating, duplicate laces, plastic texture, and cluttered props. | \\- | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/aec9a71d-a41b-48e4-b0b9-92e59827b324.png) |
-   * | AI outpainting | General scenario | Pink lip balm | Extend this product image to a 1920×1440 landscape format, continuing the original background, lighting, and texture to complete the surroundings; the product, people, and existing text remain unchanged, no irrelevant objects are added, there are no splicing traces, and blank space is left around for adding titles. | \\- | ![EV0035-1.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5d321cfb-3def-46e2-98a5-ee2933c2028d.png) |
-   * | Scene image generation | General product scenario | Transparent acrylic remote control storage rack | This is a remote control storage rack. Please place it on the coffee table in a light-colored living room to show what the product looks like in the scene. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/1687aa20-3a3f-4c97-af9e-ced2215e62b5.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/592810f2-8977-4f59-b922-a719100993ca.png) |
-   * | Model image generation | Apparel scenario | Light yellow long-sleeve cardigan paired with a white inner top | Have an adult model naturally wear the light yellow long-sleeve cardigan paired with a white inner top from Image 1, and take an apparel display photo in a bright and simple indoor setting. Stand naturally facing forward, with hands on both sides. Keep other matches simple, and do not change the color, texture, and decorations of the original product. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a238a8a0-7cee-4860-8b21-1162afbd4cb6.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/476ad957-86fe-4d4c-badf-a25e7093b523.png) |
-   * | Detail image generation | General product scenario | Green hexagonal rubber-coated dumbbell | This is a dumbbell. Take a closer shot to see the texture of the handle and surface. Refer to the windowing and detail layout in Image 2, and use the product angle from Image 1. Keep the product background as is. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/075e7d34-58ce-40a5-8689-0f15d9620de6.png)
+   * *   Restrictions: No people, no advertising copy, no prices, no watermarks. Avoid shoe deformation, floating, duplicate laces, plastic texture, and cluttered props. | \\- | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/aec9a71d-a41b-48e4-b0b9-92e59827b324.png) |
+   * | AI outpainting | General scenario | Pink lip balm | Extend this product image to a 1920×1440 landscape format, continuing the original background, lighting, and texture to complete the surroundings. The product, people, and existing text remain unchanged. Do not add irrelevant objects or leave splicing traces. Leave blank space around the edges for adding titles. | \\- | ![EV0035-1.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5d321cfb-3def-46e2-98a5-ee2933c2028d.png) |
+   * | Scene image generation | General product scenario | Transparent acrylic remote control storage rack | This is a remote control storage rack. Place it on a coffee table in a light-colored living room to show what the product looks like in the scene. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/1687aa20-3a3f-4c97-af9e-ced2215e62b5.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/592810f2-8977-4f59-b922-a719100993ca.png) |
+   * | Model image generation | Apparel scenario | Light yellow long-sleeve cardigan paired with a white inner top | Have an adult model naturally wear the light yellow long-sleeve cardigan and white inner top from Image 1, and take an apparel display photo in a bright, simple indoor setting. Stand naturally facing forward with hands on both sides. Keep other matches simple. Do not change the color, texture, and decorations of the original product. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a238a8a0-7cee-4860-8b21-1162afbd4cb6.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/476ad957-86fe-4d4c-badf-a25e7093b523.png) |
+   * | Detail image generation | General product scenario | Green hexagonal rubber-coated dumbbell | This is a dumbbell. Take a closer shot to see the texture of the handle and surface. Refer to the windowing and detail layout in Image 2. The product angle follows Image 1. Keep the product background as is. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/075e7d34-58ce-40a5-8689-0f15d9620de6.png)
    * Image 1
    * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/49825bf2-058a-40f9-9f09-be7460db1285.png)
    * Image 2 | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/3f484068-4e15-4096-9586-f750ce9513da.png) |
@@ -1457,11 +1533,11 @@ export default class Client extends OpenApi {
    * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/3b58612f-1b5d-4f93-ae28-cc2dc73149ba.png)
    * Image 2 | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/21cbe9aa-1968-421d-829d-877e3b9277ad.png) |
    * | Selling point image generation | General product scenario | Fog blue wall-mounted small drum washing machine | General product scenario:
-   * Create a selling point display image for the light lavender purple neckband earphones in Image 1. Retain the full view of the subject, and place a partial zoom-in window on one side of the image without marking numbers or dimensions. The product should be easily recognizable, making it an e-commerce selling point image with a complete design sense. Refer to the selling point image layout in Image 2. Use the product from Image 1, and do not use the product, brand, and specific effects from the reference image. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/c621bf49-668b-4fd7-bc9f-fbeda55265e6.png)
+   * Create a selling point display image for the light lavender purple neckband earphones in Image 1. Retain the full view of the subject, and place a partial zoom-in window on one side of the image without marking numbers or dimensions. The product should be easily recognizable, creating an e-commerce selling point image with a complete design sense. Refer to the selling point image layout in Image 2. Use the product from Image 1, and do not follow the product, brand, and specific effects in the reference image. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/c621bf49-668b-4fd7-bc9f-fbeda55265e6.png)
    * Image 1
    * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/9d2efcbf-c061-4b84-8d88-194a6812b2e3.png)
    * Image 2 | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/7c9a9ae8-61e5-452b-adbc-825575cc4e08.png) |
-   * |  | Apparel scenario | Off-white stand-collar knot-button vest | Help me create a product selling point image for this off-white stand-collar knot-button vest. You can arrange the title and copy, just make it look good overall. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a7663e6d-6295-4f90-b61d-bbda22cfa524.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/85ba57f1-b944-4400-b48d-2fce030375e2.png) |
+   * |  | Apparel scenario | Off-white stand-collar frog-button vest | Create a product selling point image for this off-white stand-collar frog-button vest. You can arrange the title and copy. Make it look good overall. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a7663e6d-6295-4f90-b61d-bbda22cfa524.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/85ba57f1-b944-4400-b48d-2fce030375e2.png) |
    * | Product replacement | General product scenario | Background image: Silver-gray desktop laminator; New product: White desktop laser printer | Image 1 is the background image. Replace the round wall clock in it with the terracotta orange wall fan from Image 2. Place it in the original position according to the shape and natural size of the product in Image 2. Retain the surrounding environment and props. The lighting and placement should be natural, and do not leave ghosting of the original object. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/d69cfa22-1486-4652-afa3-e90b44d9df4e.png)
    *  Image 1
    * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/dabd86e7-f80a-49a6-9f0d-d51f72634127.png)
@@ -1469,8 +1545,8 @@ export default class Client extends OpenApi {
    * | Scene variation | General product scenario | Dark brown wood top, silver frame, off-white solid drawer double-column four-tier rolling storage cabinet | Perform scene variation on Image 1, keeping the original style of the image and keeping the product unchanged. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5559ee78-f354-4783-a039-23cdc80336f5.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/19e2bd71-278f-47d9-9f1f-de10b6279ca9.png) |
    * |  | Apparel scenario | ### Dark blue top, off-white layered midi skirt, and floral sandals | Perform scene variation on Image 1, keeping the original style of the image and keeping the product unchanged. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/0801afdd-f06b-46cb-a1b1-34c948c6eb25.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/e5755fdb-30ea-4d39-a8d2-a8afae4b0db0.png) |
    * | Subject extraction | General product scenario | Gray cylindrical speaker | Extract the gray cylindrical speaker from the image separately and place it on a white background. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/fc77334b-e5c7-4709-abea-312c2566227a.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/8fe1d4e3-09d5-4edd-959b-f548d2ec51ce.png?x-oss-process=image/crop,x_157,y_141,w_718,h_787/ignore-error,1) |
-   * |  | Apparel scenario | ### White crop top, beige long pants, and white shoes | Help me extract the entire outfit on this model, display it flat-lay on a white background, keep the original color and style of each piece, and remove the person and background. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/76b2536e-170c-4670-bf5e-e834d8f8539a.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/062f599e-6361-42ac-bb2b-dcf7df415dc1.png) |
-   * | Recolor | General product scenario | Caramel round soft-padded storage ottoman | Change the soft-padded surface of the storage stool in Image 1 to the light pink color of the bag in Image 2. | ![EV0340-8d60df612c02.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b30e2889-bb74-4110-8a82-2021d74bee3c.png)
+   * |  | Apparel scenario | ### White crop top, beige long pants, and white shoes | Extract the entire outfit on this model, display it flat-lay on a white background, keep the original color and style of each piece, and remove the person and background. | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/76b2536e-170c-4670-bf5e-e834d8f8539a.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/062f599e-6361-42ac-bb2b-dcf7df415dc1.png) |
+   * | Recolor | General product scenario | Caramel round soft-padded storage ottoman | Change the soft-padded surface of the storage ottoman in Image 1 to the light pink color of the bag in Image 2. | ![EV0340-8d60df612c02.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b30e2889-bb74-4110-8a82-2021d74bee3c.png)
    * Image 1
    * ![BG05-38b5aadd7aac.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/ce688dc4-475b-4780-a16f-45d50d540dd7.png)
    * Image 2 | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b02ed1e4-0474-4736-a214-b1592d77e183.png) |
@@ -2453,31 +2529,38 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes unwanted elements from e-commerce images by automatically identifying and eliminating text, specific names, transparent text blocks, and watermarks. Allows you to specify objects to remove as needed to efficiently and accurately process large batches of images and simplify image editing in synchronous or asynchronous mode.
+   * The intelligent image erasure service is tailored for e-commerce images. It automatically identifies and removes text, specific names, transparent text blocks, and unwanted watermarks from e-commerce images. You can specify the objects to remove as needed to efficiently and accurately process large batches of images and simplify image editing. Both synchronous and asynchronous modes are supported. The asynchronous API is recommended.
    * 
    * @remarks
-   * ## Product introduction
-   * The intelligent image removal product is customized for e-commerce images. It automatically identifies and removes text, specific names, transparent text blocks, and watermarks. You can specify objects to remove as needed to efficiently and accurately process large batches of images and simplify image editing. (Synchronous/asynchronous)
-   * ## Scenarios
-   * *   **Efficient processing of e-commerce images:**
+   * # Product introduction
+   * The intelligent image erasure service is tailored for e-commerce images. It automatically identifies and removes text, specific names, transparent text blocks, and unwanted watermarks from e-commerce images. You can specify the objects to remove as needed to efficiently and accurately process large batches of images and simplify image editing. Synchronous and asynchronous modes are supported. The asynchronous API is recommended.
+   * # Scenarios
+   * *   **Efficient e-commerce image processing:**
    *     
-   * Clears irrelevant visual elements to provide clearer and more focused product displays, enhancing the shopping experience for customers.
+   * Removes irrelevant visual elements to provide clearer and more focused product displays, enhancing the customer shopping experience.
    * *   **Multi-platform product information synchronization:**
    *     
-   * When merchants synchronize product listings across different e-commerce platforms, they can quickly remove specific text and watermarks to comply with the image specifications of different platforms.
-   * ## Features
-   * 1.  First, clarify the definitions of the image subject and the image background. In actual use, when specifying the objects to remove, you can select the removal scope as either the image subject or the image background area. Both API and editor integration methods are supported to meet different types of requirements.
+   * When merchants list products on different e-commerce platforms, they can quickly remove specific text and watermarks to comply with the image specifications of different platforms.
+   * *   **User-specified element retention:**
+   *     
+   * You can customize the elements to retain in the image, such as text, logos, or other image elements. The model retains these elements while removing other redundant elements in the image.
+   * # Features
+   * 1.  First, the image subject and image background are defined as follows. When specifying the objects to remove, you can set the removal scope to the image subject or the image background. Both API and editor integration methods are supported to meet different requirements.
    *     
    *     1.  Image subject: the core product area in the image.
    *         
-   *     2.  Image background: the rest of the image excluding the product subject.
+   *     2.  Image background: the rest of the image other than the product subject.
    *         
-   * 2.  Second, the objects to be removed support the following four types: text, specific names, transparent text blocks, and watermarks. You can refer to the following examples to clarify your usage requirements and perform targeted operations:
-   * ## Effect comparison
-   * | **Original image** | **Processed image** |
+   * 2.  Second, the following four types of objects can be removed: text, specific names, transparent text blocks, and watermarks. Refer to the following examples to clarify your requirements and perform targeted operations.
+   *     
+   * 3.  You can customize the information to retain in the image, such as size rulers and size codes, or all non-brand logo text. The model retains these elements.
+   * # Effect comparison
+   * | **Original image** | **Erased image** |
    * | --- | --- |
-   * | ![Main image 1 - Leopard print large capacity millennium single shoulder crossbody canvas bag.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/AJdl65AyryVZyOke/img/4bd2c812-ed3c-45da-8a86-ebd29102f4b1.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/eff0eb1b-36df-431d-a010-3bb3b7348ff9.png) |
-   * | ![Main image 1 - Handled ultra-short half-cover round-tip French press-on nails.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/c44ac17b-3fa4-4a6f-b411-90f1062b183b.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/af779684-4aa5-49b0-8668-34ab8bd4bcc1.png) |
+   * | ![Main image 1 - Leopard print large capacity millennium shoulder crossbody canvas bag.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/AJdl65AyryVZyOke/img/4bd2c812-ed3c-45da-8a86-ebd29102f4b1.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/eff0eb1b-36df-431d-a010-3bb3b7348ff9.png) |
+   * | ![Main image 1 - Short half-cover round-tip French false nails with handle.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/c44ac17b-3fa4-4a6f-b411-90f1062b183b.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/af779684-4aa5-49b0-8668-34ab8bd4bcc1.png) |
+   * | Retained: size rulers and size codes
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/Pd6l2Z7RjXEvMl7M/img/c337bb76-f20b-47b7-945b-bd97e75b8d09.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/Pd6l2Z7RjXEvMl7M/img/b04755bf-0771-4e5f-bb25-0231db8bc1a3.png) |
    * 
    * @param request - ImageRemovalProRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2492,6 +2575,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.imageUrl)) {
       query["ImageUrl"] = request.imageUrl;
+    }
+
+    if (!$dara.isNull(request.mode)) {
+      query["Mode"] = request.mode;
+    }
+
+    if (!$dara.isNull(request.prompt)) {
+      query["Prompt"] = request.prompt;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -2512,31 +2603,38 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes unwanted elements from e-commerce images by automatically identifying and eliminating text, specific names, transparent text blocks, and watermarks. Allows you to specify objects to remove as needed to efficiently and accurately process large batches of images and simplify image editing in synchronous or asynchronous mode.
+   * The intelligent image erasure service is tailored for e-commerce images. It automatically identifies and removes text, specific names, transparent text blocks, and unwanted watermarks from e-commerce images. You can specify the objects to remove as needed to efficiently and accurately process large batches of images and simplify image editing. Both synchronous and asynchronous modes are supported. The asynchronous API is recommended.
    * 
    * @remarks
-   * ## Product introduction
-   * The intelligent image removal product is customized for e-commerce images. It automatically identifies and removes text, specific names, transparent text blocks, and watermarks. You can specify objects to remove as needed to efficiently and accurately process large batches of images and simplify image editing. (Synchronous/asynchronous)
-   * ## Scenarios
-   * *   **Efficient processing of e-commerce images:**
+   * # Product introduction
+   * The intelligent image erasure service is tailored for e-commerce images. It automatically identifies and removes text, specific names, transparent text blocks, and unwanted watermarks from e-commerce images. You can specify the objects to remove as needed to efficiently and accurately process large batches of images and simplify image editing. Synchronous and asynchronous modes are supported. The asynchronous API is recommended.
+   * # Scenarios
+   * *   **Efficient e-commerce image processing:**
    *     
-   * Clears irrelevant visual elements to provide clearer and more focused product displays, enhancing the shopping experience for customers.
+   * Removes irrelevant visual elements to provide clearer and more focused product displays, enhancing the customer shopping experience.
    * *   **Multi-platform product information synchronization:**
    *     
-   * When merchants synchronize product listings across different e-commerce platforms, they can quickly remove specific text and watermarks to comply with the image specifications of different platforms.
-   * ## Features
-   * 1.  First, clarify the definitions of the image subject and the image background. In actual use, when specifying the objects to remove, you can select the removal scope as either the image subject or the image background area. Both API and editor integration methods are supported to meet different types of requirements.
+   * When merchants list products on different e-commerce platforms, they can quickly remove specific text and watermarks to comply with the image specifications of different platforms.
+   * *   **User-specified element retention:**
+   *     
+   * You can customize the elements to retain in the image, such as text, logos, or other image elements. The model retains these elements while removing other redundant elements in the image.
+   * # Features
+   * 1.  First, the image subject and image background are defined as follows. When specifying the objects to remove, you can set the removal scope to the image subject or the image background. Both API and editor integration methods are supported to meet different requirements.
    *     
    *     1.  Image subject: the core product area in the image.
    *         
-   *     2.  Image background: the rest of the image excluding the product subject.
+   *     2.  Image background: the rest of the image other than the product subject.
    *         
-   * 2.  Second, the objects to be removed support the following four types: text, specific names, transparent text blocks, and watermarks. You can refer to the following examples to clarify your usage requirements and perform targeted operations:
-   * ## Effect comparison
-   * | **Original image** | **Processed image** |
+   * 2.  Second, the following four types of objects can be removed: text, specific names, transparent text blocks, and watermarks. Refer to the following examples to clarify your requirements and perform targeted operations.
+   *     
+   * 3.  You can customize the information to retain in the image, such as size rulers and size codes, or all non-brand logo text. The model retains these elements.
+   * # Effect comparison
+   * | **Original image** | **Erased image** |
    * | --- | --- |
-   * | ![Main image 1 - Leopard print large capacity millennium single shoulder crossbody canvas bag.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/AJdl65AyryVZyOke/img/4bd2c812-ed3c-45da-8a86-ebd29102f4b1.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/eff0eb1b-36df-431d-a010-3bb3b7348ff9.png) |
-   * | ![Main image 1 - Handled ultra-short half-cover round-tip French press-on nails.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/c44ac17b-3fa4-4a6f-b411-90f1062b183b.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/af779684-4aa5-49b0-8668-34ab8bd4bcc1.png) |
+   * | ![Main image 1 - Leopard print large capacity millennium shoulder crossbody canvas bag.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/AJdl65AyryVZyOke/img/4bd2c812-ed3c-45da-8a86-ebd29102f4b1.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/eff0eb1b-36df-431d-a010-3bb3b7348ff9.png) |
+   * | ![Main image 1 - Short half-cover round-tip French false nails with handle.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/c44ac17b-3fa4-4a6f-b411-90f1062b183b.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/af779684-4aa5-49b0-8668-34ab8bd4bcc1.png) |
+   * | Retained: size rulers and size codes
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/Pd6l2Z7RjXEvMl7M/img/c337bb76-f20b-47b7-945b-bd97e75b8d09.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/Pd6l2Z7RjXEvMl7M/img/b04755bf-0771-4e5f-bb25-0231db8bc1a3.png) |
    * 
    * @param request - ImageRemovalProRequest
    * @returns ImageRemovalProResponse
@@ -2547,27 +2645,27 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Intelligently removes unwanted elements from e-commerce images by automatically identifying and erasing text, specific names, transparent text blocks, and intrusive watermarks. It supports on-demand object removal, enabling efficient and accurate processing of large image batches and simplifying image editing.
+   * Removes unwanted elements from e-commerce images by automatically identifying and erasing text, specific names, transparent text blocks, and watermarks. It allows you to specify objects to remove as needed, enabling efficient and accurate processing of large batches of images and simplifying image editing.
    * 
    * @remarks
    * ## Scenarios
    * *   **Efficient processing of e-commerce images:**
    *     Removes irrelevant visual elements to provide clearer and more focused product displays, enhancing the customer shopping experience.
    * *   **Synchronization of product information across multiple platforms:**
-   *     When merchants list products on different e-commerce platforms, they can quickly remove specific text and promotional text to comply with the image specifications of different platforms.
+   *     When merchants list products across different e-commerce platforms, they can quickly remove specific text and watermarks to comply with the image specifications of different platforms.
    * ## Features
-   * 1.  First, clarify the definitions of the image subject and the image background. In actual use, when specifying the object to remove, you can choose whether the removal scope is the image subject or the image background. Both API and editor integration methods are supported to meet different requirements.
+   * 1.  First, understand the definitions of the image subject and the image background. In actual use, when specifying the objects to remove, you can choose whether the removal scope is the image subject or the image background. Both API and editor integration methods are supported to meet different requirements.
    *     
    *     1.  Image subject: the core product area in the image.
    *         
-   *     2.  Image background: the rest of the image other than the product subject.
+   *     2.  Image background: the rest of the image excluding the product subject.
    *         
-   * 2.  Second, the objects to be removed support the following four types: text, specific names, transparent text blocks, and promotional text. You can refer to the following examples to clarify your requirements and perform targeted operations:
+   * 2.  Second, you can remove the following four types of objects: text, specific names, transparent text blocks, and watermarks. Refer to the following examples to clarify your requirements and perform targeted operations:
    * ## Effect comparison
    * | **Original image** | **Processed image** |
    * | --- | --- |
-   * | ![Main image 1 - Leopard print large-capacity millennium single-shoulder crossbody canvas bag.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/AJdl65AyryVZyOke/img/4bd2c812-ed3c-45da-8a86-ebd29102f4b1.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/eff0eb1b-36df-431d-a010-3bb3b7348ff9.png) |
-   * | ![Main image 1 - Handled ultra-short half-cover round-tip French artificial nails.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/c44ac17b-3fa4-4a6f-b411-90f1062b183b.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/af779684-4aa5-49b0-8668-34ab8bd4bcc1.png) |
+   * | ![主图1-豹纹大容量千禧单肩斜跨帆布包.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/AJdl65AyryVZyOke/img/4bd2c812-ed3c-45da-8a86-ebd29102f4b1.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/eff0eb1b-36df-431d-a010-3bb3b7348ff9.png) |
+   * | ![主图1-带柄超短半贴圆头法式假指甲.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/c44ac17b-3fa4-4a6f-b411-90f1062b183b.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/af779684-4aa5-49b0-8668-34ab8bd4bcc1.png) |
    * 
    * @param request - ImageRemovalProAsyncRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2582,6 +2680,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.imageUrl)) {
       query["ImageUrl"] = request.imageUrl;
+    }
+
+    if (!$dara.isNull(request.mode)) {
+      query["Mode"] = request.mode;
+    }
+
+    if (!$dara.isNull(request.prompt)) {
+      query["Prompt"] = request.prompt;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -2602,27 +2708,27 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Intelligently removes unwanted elements from e-commerce images by automatically identifying and erasing text, specific names, transparent text blocks, and intrusive watermarks. It supports on-demand object removal, enabling efficient and accurate processing of large image batches and simplifying image editing.
+   * Removes unwanted elements from e-commerce images by automatically identifying and erasing text, specific names, transparent text blocks, and watermarks. It allows you to specify objects to remove as needed, enabling efficient and accurate processing of large batches of images and simplifying image editing.
    * 
    * @remarks
    * ## Scenarios
    * *   **Efficient processing of e-commerce images:**
    *     Removes irrelevant visual elements to provide clearer and more focused product displays, enhancing the customer shopping experience.
    * *   **Synchronization of product information across multiple platforms:**
-   *     When merchants list products on different e-commerce platforms, they can quickly remove specific text and promotional text to comply with the image specifications of different platforms.
+   *     When merchants list products across different e-commerce platforms, they can quickly remove specific text and watermarks to comply with the image specifications of different platforms.
    * ## Features
-   * 1.  First, clarify the definitions of the image subject and the image background. In actual use, when specifying the object to remove, you can choose whether the removal scope is the image subject or the image background. Both API and editor integration methods are supported to meet different requirements.
+   * 1.  First, understand the definitions of the image subject and the image background. In actual use, when specifying the objects to remove, you can choose whether the removal scope is the image subject or the image background. Both API and editor integration methods are supported to meet different requirements.
    *     
    *     1.  Image subject: the core product area in the image.
    *         
-   *     2.  Image background: the rest of the image other than the product subject.
+   *     2.  Image background: the rest of the image excluding the product subject.
    *         
-   * 2.  Second, the objects to be removed support the following four types: text, specific names, transparent text blocks, and promotional text. You can refer to the following examples to clarify your requirements and perform targeted operations:
+   * 2.  Second, you can remove the following four types of objects: text, specific names, transparent text blocks, and watermarks. Refer to the following examples to clarify your requirements and perform targeted operations:
    * ## Effect comparison
    * | **Original image** | **Processed image** |
    * | --- | --- |
-   * | ![Main image 1 - Leopard print large-capacity millennium single-shoulder crossbody canvas bag.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/AJdl65AyryVZyOke/img/4bd2c812-ed3c-45da-8a86-ebd29102f4b1.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/eff0eb1b-36df-431d-a010-3bb3b7348ff9.png) |
-   * | ![Main image 1 - Handled ultra-short half-cover round-tip French artificial nails.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/c44ac17b-3fa4-4a6f-b411-90f1062b183b.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/af779684-4aa5-49b0-8668-34ab8bd4bcc1.png) |
+   * | ![主图1-豹纹大容量千禧单肩斜跨帆布包.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/AJdl65AyryVZyOke/img/4bd2c812-ed3c-45da-8a86-ebd29102f4b1.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/eff0eb1b-36df-431d-a010-3bb3b7348ff9.png) |
+   * | ![主图1-带柄超短半贴圆头法式假指甲.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/c44ac17b-3fa4-4a6f-b411-90f1062b183b.jpeg) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/5VLqXLbGJZd3VqX1/img/af779684-4aa5-49b0-8668-34ab8bd4bcc1.png) |
    * 
    * @param request - ImageRemovalProAsyncRequest
    * @returns ImageRemovalProAsyncResponse
@@ -3131,35 +3237,117 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Translates e-commerce images by using the Mixture of Experts (MOE) architecture. Compared with the Lite and Pro editions, the Plus edition delivers higher translation accuracy for multiple minor languages. We recommend that you use this edition for the following 12 language pairs. More language pairs will be supported in the future.
+   * Provides AIGC image translation. Designed specifically for image translation, this product integrates multimodal foundation model technology to achieve more accurate image understanding, significantly improve translation quality, and continuously expand and optimize multilingual translation capabilities.
    * 
    * @remarks
    * ## Product introduction
-   * The Plus edition of image translation is designed for e-commerce images and uses the Mixture of Experts (MOE) architecture. Compared with the Lite and Pro editions, it delivers higher translation accuracy for multiple minor languages. We recommend that you use it for the following 12 language pairs. More language pairs will be supported in the future.
-   * Supported language pairs:
-   * | **No.** | **Source language** |  | **Target language** |  |
-   * | --- | --- | --- | --- | --- |
-   * |  | Language code | Language name | Language code | Language name |
-   * | 1 | en | English | ar | Arabic |
-   * | 2 | en | English | id | Indonesian |
-   * | 3 | en | English | th | Thai |
-   * | 4 | en | English | ko | Korean |
-   * | 5 | en | English | ja | Japanese |
-   * | 6 | en | English | vi | Vietnamese |
-   * | 7 | en | English | ru | Russian |
-   * | 8 | en | English | tl | Filipino |
-   * | 9 | en | English | es | Spanish |
-   * | 10 | en | English | fr | French |
-   * | 11 | en | English | de | German |
-   * | 12 | en | English | pl | Polish |
+   * The AIGC image translation product is designed specifically for **image translation**. It integrates multimodal large language model technology to achieve more accurate image understanding, significantly improve translation quality, and continuously expand and optimize multilingual translation capabilities.
    * ## Scenarios
-   * Main images and detail images for cross-border e-commerce.
+   * E-commerce product images, marketing images, and images for various other industries and scenarios.
    * ## Features
-   * *   **Product subject information protection**: Allows you to specify whether to translate the text on the product subject. This helps protect the subject information, such as the embedded product name, from being translated.
+   * *   **Product subject information protection**: Allows you to specify whether to translate the text on the product subject. This helps protect subject information such as embedded product names from being translated.
    *     
-   * *   **Brand name protection**: Allows you to specify whether to translate the brand name in the image. This helps protect the brand name from being translated.
+   * *   **Brand name protection**: Allows you to specify whether to translate brand names in the image. This helps protect brand name information from being translated.
    *     
-   * *   **Translation intervention**: Allows you to customize translation results, including keeping the original text (ABC-ABC), specifying a translation (ABC-DEF), and skipping translation (ABC-null). This is commonly used in scenarios such as brand word protection. You can implement this by passing the corresponding intervention glossary ID when calling the API operation, which meets your translation needs in different scenarios. Generally, you can upload up to 100,000 intervention words. If you need more, contact the platform.
+   * *   **Translation intervention**: Allows you to customize translation results, including keeping the original text (ABC-ABC), specifying a translation (ABC-DEF), and removing the translated text (ABC-null). This is commonly used in scenarios such as brand word protection. You can implement this by passing the corresponding intervention glossary ID when calling the API operation, which meets your translation needs in different scenarios. Generally, you can upload up to 100,000 intervention entries. If you need more, contact the platform. For detailed operations on translation intervention, see [Omni-modal translation - Translation intervention manual](https://www.alibabacloud.com/help/en/aidge/full-modal-translation-translation-intervention-instruction-manual).
+   *     
+   * *   **Custom translation style**: Allows you to customize translation style prompts, such as the translation domain, tone, expression style, and terminology preferences.
+   * 
+   * @param request - ImageTranslationGenerativeAsyncRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ImageTranslationGenerativeAsyncResponse
+   */
+  async imageTranslationGenerativeAsyncWithOptions(request: $_model.ImageTranslationGenerativeAsyncRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ImageTranslationGenerativeAsyncResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.domainHint)) {
+      query["DomainHint"] = request.domainHint;
+    }
+
+    if (!$dara.isNull(request.glossary)) {
+      query["Glossary"] = request.glossary;
+    }
+
+    if (!$dara.isNull(request.imageUrl)) {
+      query["ImageUrl"] = request.imageUrl;
+    }
+
+    if (!$dara.isNull(request.includingProductArea)) {
+      query["IncludingProductArea"] = request.includingProductArea;
+    }
+
+    if (!$dara.isNull(request.sourceLanguage)) {
+      query["SourceLanguage"] = request.sourceLanguage;
+    }
+
+    if (!$dara.isNull(request.targetLanguage)) {
+      query["TargetLanguage"] = request.targetLanguage;
+    }
+
+    if (!$dara.isNull(request.translatingBrandInTheProduct)) {
+      query["TranslatingBrandInTheProduct"] = request.translatingBrandInTheProduct;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ImageTranslationGenerativeAsync",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ImageTranslationGenerativeAsyncResponse>(await this.callApi(params, req, runtime), new $_model.ImageTranslationGenerativeAsyncResponse({}));
+  }
+
+  /**
+   * Provides AIGC image translation. Designed specifically for image translation, this product integrates multimodal foundation model technology to achieve more accurate image understanding, significantly improve translation quality, and continuously expand and optimize multilingual translation capabilities.
+   * 
+   * @remarks
+   * ## Product introduction
+   * The AIGC image translation product is designed specifically for **image translation**. It integrates multimodal large language model technology to achieve more accurate image understanding, significantly improve translation quality, and continuously expand and optimize multilingual translation capabilities.
+   * ## Scenarios
+   * E-commerce product images, marketing images, and images for various other industries and scenarios.
+   * ## Features
+   * *   **Product subject information protection**: Allows you to specify whether to translate the text on the product subject. This helps protect subject information such as embedded product names from being translated.
+   *     
+   * *   **Brand name protection**: Allows you to specify whether to translate brand names in the image. This helps protect brand name information from being translated.
+   *     
+   * *   **Translation intervention**: Allows you to customize translation results, including keeping the original text (ABC-ABC), specifying a translation (ABC-DEF), and removing the translated text (ABC-null). This is commonly used in scenarios such as brand word protection. You can implement this by passing the corresponding intervention glossary ID when calling the API operation, which meets your translation needs in different scenarios. Generally, you can upload up to 100,000 intervention entries. If you need more, contact the platform. For detailed operations on translation intervention, see [Omni-modal translation - Translation intervention manual](https://www.alibabacloud.com/help/en/aidge/full-modal-translation-translation-intervention-instruction-manual).
+   *     
+   * *   **Custom translation style**: Allows you to customize translation style prompts, such as the translation domain, tone, expression style, and terminology preferences.
+   * 
+   * @param request - ImageTranslationGenerativeAsyncRequest
+   * @returns ImageTranslationGenerativeAsyncResponse
+   */
+  async imageTranslationGenerativeAsync(request: $_model.ImageTranslationGenerativeAsyncRequest): Promise<$_model.ImageTranslationGenerativeAsyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.imageTranslationGenerativeAsyncWithOptions(request, runtime);
+  }
+
+  /**
+   * Provides the Plus edition of image translation, which is specifically designed for **image translation**, integrates multimodal large model technology for more accurate image understanding, significantly improves translation quality, and continuously expands and optimizes multilingual translation capabilities.
+   * 
+   * @remarks
+   * ## Product introduction
+   * Image Translation Plus is specifically designed for **image translation**. It integrates multimodal large model technology to achieve more accurate image understanding, significantly improves translation quality, and continuously expands and optimizes multilingual translation capabilities.
+   * ## Scenarios
+   * E-commerce product images, marketing images, and images for various other industries and scenarios.
+   * ## Features
+   * *   Product subject information protection: Allows you to specify whether to translate the text on the product subject. This helps protect the subject information, such as embedded product names, from being translated.
+   *     
+   * *   Post-translation editing: Allows you to specify whether to return layout information such as the position, font, and color of the text by using the UseImageEditor parameter. This facilitates secondary editing of the translated text. For complete field descriptions, see [Image translation editor protocol](https://www.alibabacloud.com/help/en/aidge/image-translation-editinfo).
+   *     
+   * *   Brand name protection: Allows you to specify whether to translate brand names in the image. This helps protect brand name information from being translated.
+   *     
+   * *   Translation intervention: Allows you to customize translation results, including keeping the original text (ABC-ABC), specifying a translation (ABC-DEF), or skipping translation (ABC-null value). This is commonly used in scenarios such as brand word protection. You can pass the intervention glossary ID when you call the API operation to make it take effect. Generally, you can upload up to 100,000 intervention terms. If you need more, contact the platform.
+   *     
+   * *   Custom translation style: Allows you to customize translation style prompts, such as the translation domain, tone, expression style, and terminology preferences.
    * 
    * @param request - ImageTranslationPlusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3168,6 +3356,10 @@ export default class Client extends OpenApi {
   async imageTranslationPlusWithOptions(request: $_model.ImageTranslationPlusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ImageTranslationPlusResponse> {
     request.validate();
     let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.domainHint)) {
+      body["DomainHint"] = request.domainHint;
+    }
+
     if (!$dara.isNull(request.glossary)) {
       body["Glossary"] = request.glossary;
     }
@@ -3214,35 +3406,23 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Translates e-commerce images by using the Mixture of Experts (MOE) architecture. Compared with the Lite and Pro editions, the Plus edition delivers higher translation accuracy for multiple minor languages. We recommend that you use this edition for the following 12 language pairs. More language pairs will be supported in the future.
+   * Provides the Plus edition of image translation, which is specifically designed for **image translation**, integrates multimodal large model technology for more accurate image understanding, significantly improves translation quality, and continuously expands and optimizes multilingual translation capabilities.
    * 
    * @remarks
    * ## Product introduction
-   * The Plus edition of image translation is designed for e-commerce images and uses the Mixture of Experts (MOE) architecture. Compared with the Lite and Pro editions, it delivers higher translation accuracy for multiple minor languages. We recommend that you use it for the following 12 language pairs. More language pairs will be supported in the future.
-   * Supported language pairs:
-   * | **No.** | **Source language** |  | **Target language** |  |
-   * | --- | --- | --- | --- | --- |
-   * |  | Language code | Language name | Language code | Language name |
-   * | 1 | en | English | ar | Arabic |
-   * | 2 | en | English | id | Indonesian |
-   * | 3 | en | English | th | Thai |
-   * | 4 | en | English | ko | Korean |
-   * | 5 | en | English | ja | Japanese |
-   * | 6 | en | English | vi | Vietnamese |
-   * | 7 | en | English | ru | Russian |
-   * | 8 | en | English | tl | Filipino |
-   * | 9 | en | English | es | Spanish |
-   * | 10 | en | English | fr | French |
-   * | 11 | en | English | de | German |
-   * | 12 | en | English | pl | Polish |
+   * Image Translation Plus is specifically designed for **image translation**. It integrates multimodal large model technology to achieve more accurate image understanding, significantly improves translation quality, and continuously expands and optimizes multilingual translation capabilities.
    * ## Scenarios
-   * Main images and detail images for cross-border e-commerce.
+   * E-commerce product images, marketing images, and images for various other industries and scenarios.
    * ## Features
-   * *   **Product subject information protection**: Allows you to specify whether to translate the text on the product subject. This helps protect the subject information, such as the embedded product name, from being translated.
+   * *   Product subject information protection: Allows you to specify whether to translate the text on the product subject. This helps protect the subject information, such as embedded product names, from being translated.
    *     
-   * *   **Brand name protection**: Allows you to specify whether to translate the brand name in the image. This helps protect the brand name from being translated.
+   * *   Post-translation editing: Allows you to specify whether to return layout information such as the position, font, and color of the text by using the UseImageEditor parameter. This facilitates secondary editing of the translated text. For complete field descriptions, see [Image translation editor protocol](https://www.alibabacloud.com/help/en/aidge/image-translation-editinfo).
    *     
-   * *   **Translation intervention**: Allows you to customize translation results, including keeping the original text (ABC-ABC), specifying a translation (ABC-DEF), and skipping translation (ABC-null). This is commonly used in scenarios such as brand word protection. You can implement this by passing the corresponding intervention glossary ID when calling the API operation, which meets your translation needs in different scenarios. Generally, you can upload up to 100,000 intervention words. If you need more, contact the platform.
+   * *   Brand name protection: Allows you to specify whether to translate brand names in the image. This helps protect brand name information from being translated.
+   *     
+   * *   Translation intervention: Allows you to customize translation results, including keeping the original text (ABC-ABC), specifying a translation (ABC-DEF), or skipping translation (ABC-null value). This is commonly used in scenarios such as brand word protection. You can pass the intervention glossary ID when you call the API operation to make it take effect. Generally, you can upload up to 100,000 intervention terms. If you need more, contact the platform.
+   *     
+   * *   Custom translation style: Allows you to customize translation style prompts, such as the translation domain, tone, expression style, and terminology preferences.
    * 
    * @param request - ImageTranslationPlusRequest
    * @returns ImageTranslationPlusResponse
@@ -3253,36 +3433,23 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Translates e-commerce images by using the Image Translation Plus edition, which adopts the Mixture of Experts (MoE) architecture and delivers higher translation accuracy for multiple minor languages than the Lite and Pro editions.
+   * Provides the Image Translation Plus edition specifically designed for **image translation**, which integrates multimodal large model technology to achieve more accurate image understanding, significantly improves translation quality, and continuously expands and optimizes multilingual translation capabilities.
    * 
    * @remarks
+   * ## Product introduction
+   * The Image Translation Plus edition is specifically designed for **image translation**. It integrates multimodal large model technology to achieve more precise image understanding, significantly improves translation quality, and continuously expands and optimizes multilingual translation capabilities.
    * ## Scenarios
-   * Main images and detail images for cross-border e-commerce.
+   * E-commerce product images, marketing images, and images for various other industries and scenarios.
    * ## Features
-   * *   **Product subject information protection**: You can specify whether to translate the text on the product subject. This helps you protect the subject information, such as the embedded product name, from being translated.
+   * *   Product subject information protection: You can specify whether to translate the text on the product subject. This helps protect subject information such as embedded product names from being translated.
    *     
-   * *   **Brand name protection**: You can specify whether to translate the brand names in the image. This helps you protect the brand name information from being translated.
+   * *   Secondary editing after translation: You can specify whether to return layout information such as the position, font, and color of the text by setting `UseImageEditor`. This facilitates secondary editing of the translated text. For complete field descriptions, refer to [Image translation editor protocol](https://www.alibabacloud.com/help/en/aidge/image-translation-editinfo).
    *     
-   * *   **Translation intervention**: You can customize translation results, including keeping the original text (ABC-ABC), specifying a translation (ABC-DEF), and skipping translation (ABC-null value). This feature is commonly used in scenarios such as brand word protection. You can implement this feature by passing the corresponding intervention glossary ID when you call the API operation. This meets your translation requirements in different scenarios. Generally, you can upload up to 100,000 intervention words. If you need more, contact the platform for assistance.
-   * ## Supported language pairs
-   * | **No.** | **Source language** |  | **Target language** |  |
-   * | --- | --- | --- | --- | --- |
-   * |  | Language code | Language name | Language code | Language name |
-   * | 1 | en | English | ar | Arabic |
-   * | 2 | en | English | id | Indonesian |
-   * | 3 | en | English | th | Thai |
-   * | 4 | en | English | ko | Korean |
-   * | 5 | en | English | ja | Japanese |
-   * | 6 | en | English | vi | Vietnamese |
-   * | 7 | en | English | ru | Russian |
-   * | 8 | en | English | tl | Filipino |
-   * | 9 | en | English | es | Spanish |
-   * | 10 | en | English | fr | French |
-   * | 11 | en | English | de | German |
-   * | 12 | en | English | pl | Polish |
-   * ## Preparations and call process
-   * The asynchronous API operations for Image Translation Plus and other features share the same result retrieval process, RocketMQ subscription rules, message encryption protocols, dependency configurations, and Java consumption and decryption code.
-   * For the integration process of asynchronous calls, subscription rules, message formats and encryption protocols, and detailed integration solutions, refer to [Asynchronous API operation call instructions](https://www.alibabacloud.com/help/en/aidge/asynchronous-interface-call-instructions).
+   * *   Brand name protection: You can specify whether to translate brand names in the image. This helps protect brand name information and prevents it from being translated.
+   *     
+   * *   Translation intervention: You can customize translation results, including keeping the original text (ABC-ABC), specifying a translation (ABC-DEF), or omitting the translation (ABC-null value). This is commonly used in scenarios such as brand word protection. You can pass the intervention glossary ID during the call to make it take effect. Generally, up to 100,000 intervention words can be uploaded. If you need more, contact the platform.
+   *     
+   * *   Custom translation style: You can customize translation style prompts, such as the translation domain, tone, expression style, and terminology preferences.
    * 
    * @param request - ImageTranslationPlusAsyncRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3293,6 +3460,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.bizId)) {
       query["BizId"] = request.bizId;
+    }
+
+    if (!$dara.isNull(request.domainHint)) {
+      query["DomainHint"] = request.domainHint;
     }
 
     if (!$dara.isNull(request.glossary)) {
@@ -3341,36 +3512,23 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Translates e-commerce images by using the Image Translation Plus edition, which adopts the Mixture of Experts (MoE) architecture and delivers higher translation accuracy for multiple minor languages than the Lite and Pro editions.
+   * Provides the Image Translation Plus edition specifically designed for **image translation**, which integrates multimodal large model technology to achieve more accurate image understanding, significantly improves translation quality, and continuously expands and optimizes multilingual translation capabilities.
    * 
    * @remarks
+   * ## Product introduction
+   * The Image Translation Plus edition is specifically designed for **image translation**. It integrates multimodal large model technology to achieve more precise image understanding, significantly improves translation quality, and continuously expands and optimizes multilingual translation capabilities.
    * ## Scenarios
-   * Main images and detail images for cross-border e-commerce.
+   * E-commerce product images, marketing images, and images for various other industries and scenarios.
    * ## Features
-   * *   **Product subject information protection**: You can specify whether to translate the text on the product subject. This helps you protect the subject information, such as the embedded product name, from being translated.
+   * *   Product subject information protection: You can specify whether to translate the text on the product subject. This helps protect subject information such as embedded product names from being translated.
    *     
-   * *   **Brand name protection**: You can specify whether to translate the brand names in the image. This helps you protect the brand name information from being translated.
+   * *   Secondary editing after translation: You can specify whether to return layout information such as the position, font, and color of the text by setting `UseImageEditor`. This facilitates secondary editing of the translated text. For complete field descriptions, refer to [Image translation editor protocol](https://www.alibabacloud.com/help/en/aidge/image-translation-editinfo).
    *     
-   * *   **Translation intervention**: You can customize translation results, including keeping the original text (ABC-ABC), specifying a translation (ABC-DEF), and skipping translation (ABC-null value). This feature is commonly used in scenarios such as brand word protection. You can implement this feature by passing the corresponding intervention glossary ID when you call the API operation. This meets your translation requirements in different scenarios. Generally, you can upload up to 100,000 intervention words. If you need more, contact the platform for assistance.
-   * ## Supported language pairs
-   * | **No.** | **Source language** |  | **Target language** |  |
-   * | --- | --- | --- | --- | --- |
-   * |  | Language code | Language name | Language code | Language name |
-   * | 1 | en | English | ar | Arabic |
-   * | 2 | en | English | id | Indonesian |
-   * | 3 | en | English | th | Thai |
-   * | 4 | en | English | ko | Korean |
-   * | 5 | en | English | ja | Japanese |
-   * | 6 | en | English | vi | Vietnamese |
-   * | 7 | en | English | ru | Russian |
-   * | 8 | en | English | tl | Filipino |
-   * | 9 | en | English | es | Spanish |
-   * | 10 | en | English | fr | French |
-   * | 11 | en | English | de | German |
-   * | 12 | en | English | pl | Polish |
-   * ## Preparations and call process
-   * The asynchronous API operations for Image Translation Plus and other features share the same result retrieval process, RocketMQ subscription rules, message encryption protocols, dependency configurations, and Java consumption and decryption code.
-   * For the integration process of asynchronous calls, subscription rules, message formats and encryption protocols, and detailed integration solutions, refer to [Asynchronous API operation call instructions](https://www.alibabacloud.com/help/en/aidge/asynchronous-interface-call-instructions).
+   * *   Brand name protection: You can specify whether to translate brand names in the image. This helps protect brand name information and prevents it from being translated.
+   *     
+   * *   Translation intervention: You can customize translation results, including keeping the original text (ABC-ABC), specifying a translation (ABC-DEF), or omitting the translation (ABC-null value). This is commonly used in scenarios such as brand word protection. You can pass the intervention glossary ID during the call to make it take effect. Generally, up to 100,000 intervention words can be uploaded. If you need more, contact the platform.
+   *     
+   * *   Custom translation style: You can customize translation style prompts, such as the translation domain, tone, expression style, and terminology preferences.
    * 
    * @param request - ImageTranslationPlusAsyncRequest
    * @returns ImageTranslationPlusAsyncResponse
@@ -3915,6 +4073,220 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Generates a set of coherent and stylistically consistent product display images for e-commerce based on provided product images, titles, descriptions, suite types, target languages, and image specifications. Supports main image suites, detail image suites, and Amazon A+ image suites. Automatically breaks down product information to distribute appearance, core selling points, usage scenarios, and details across different images, reducing repetitive planning, copywriting, and layout design, and improving efficiency for new product launches and multi-market material creation.
+   * 
+   * @remarks
+   * # Scenarios  
+   * *   **Multi-language scenarios**: Applicable to cross-border product launches, overseas store operations, and multi-language product material creation. You can select a target language to generate image suites containing product introductions and selling point copy in the corresponding language. Supports 16 languages: Chinese, English, German, French, Russian, Italian, Spanish, Korean, Thai, Portuguese, Malay, Dutch, Polish, Swedish, Turkish, and Japanese. You can select one target language per generation, and generate different language versions for the same product.
+   *     
+   * *   **Multi-platform adaptation with a focus on Amazon A+ images**: Meets the display requirements of domestic and cross-border e-commerce by supporting the generation of main images, detail images, and Amazon A+ images. You can select the suite type based on the image purpose, and set the aspect ratio and resolution for main and detail images. For Amazon product detail displays, it focuses on standard A+ images and premium A+ images for desktop, generating them in fixed sizes according to the corresponding types to help merchants organize product selling points, usage scenarios, and detail introductions.
+   *     
+   * *   **Diversified templates (automatic matching with multiple template types)**: Automatically matches suitable templates based on product information and the selected suite type, covering various content formats such as product display, usage scenarios, detail display, and selling point introduction, allowing each image to undertake different information expression tasks. You can also provide reference images to guide the structure and layout of each page. Under various layout combinations, the entire set of images maintains a coordinated visual style, balancing content richness and overall consistency.
+   * # Features
+   * *   **Simple input**: Simply upload product images and fill in basic information such as the title. The system automatically plans and generates a complete suite of main images, detail images, or A+ images covering product display, scenario presentation, detail description, and selling point introduction.
+   *     
+   * *   **Different content planning and diverse styles**
+   *     
+   *     *   **Generate image suites**: Simply input product information, and the system automatically breaks down selling points, plans the content focus of each image, and unifies the color scheme and copy style to produce a coherent and stylistically consistent set of product images. This eliminates the cost of planning each image individually and repeatedly aligning styles.
+   *         
+   *     *   **Generate single images**: Simply lock on a clear display goal to quickly generate scenario images, detail images, or selling point images. This allows you to flexibly supplement existing materials, highlight a single feature, or try new visual ideas in a lightweight, efficient, and ready-to-use manner.
+   *         
+   * *   **Support for multiple image types**
+   *     
+   *     *   **(1) Main image suites**: Supports domestic and overseas product displays.
+   *         
+   *         *   A set of main images combines product appearance, core selling points, usage scenarios, and key details. For domestic markets, it can highlight selling points; for overseas markets, it can combine target languages for materials. It also supports one-click configuration of a white-background first image, allowing consumers to understand the product at a glance.
+   *             
+   *     *   **(2) Detail image suites**: Mainly for domestic e-commerce detail displays.
+   *         
+   *         *   Automatically organizes information based on the title, description, and images, and generates a series of detail images focusing on overall introduction, core selling points, materials and craftsmanship, local details, and usage scenarios, helping you quickly build a detail page with coherent content and unified visuals.
+   *             
+   *     *   **(3) A+ image suites**: For Amazon product detail displays.
+   *         
+   *         *   Meets Amazon A+ requirements by organizing selling points, scenarios, and details into modular images. Both standard and premium A+ desktop images can be generated with unified styles and fixed sizes, ready for direct use in A+ content layout.
+   * # Effect comparison
+   * | **Feature** | **Product title** | **Product description** | **Original image** | **Generated image** |
+   * | --- | --- | --- | --- | --- |
+   * | Main image | Labour Protection Welding Welder Sunglasses Glasses Goggles Working Protector | It is suitable for working at someplace that must protect your eyes from dazzling spark. Are you still feel annoy when you are working such as electric welding? Wear this dark glasses, you will enjoy your work more(unspecialized glasses, please be prudent if your require is relatively higher before your bidding)
+   * Features:
+   * Brand new and high quality.
+   * Main material: poly carbon ate.
+   * Comfortable face shape, convenient to wear.
+   * Dustproof, splash-proof, windproof.
+   * Wide temple design, protect your eyes from harmful liquid and dust edgewise.
+   * Specifications:
+   * Gender: unisex
+   * Lens height: 50mm
+   * Lens width: 60mm
+   * Frame width: 150mm
+   * Temple length: 130mm
+   * Quantity: 1 pc | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/93df1f50-ecd5-48a2-b8f8-d34d2c332224.png?x-oss-process=image/crop,x_24,y_0,w_766,h_776/ignore-error,1) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/3b679cdc-c9f4-4e5b-92fa-21f4371246ad.png)![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/c88c378b-0851-4007-b033-ba1d0b66c1b8.png)![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/e6424ef7-0b01-4c95-a54f-e71466c238ba.png)![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/c1f6856e-9212-42b7-a371-8861b3b7fa28.png)![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/3943c28f-172f-4c18-bb57-774acf0521da.png) |
+   * | Detail image | Yellow lapel slim-fit split knit sweater autumn 2026 new long-sleeve versatile slim-fit design top | - | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/a4b13579-588d-4dde-a840-996aec0863d3.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oLl9ZeJ9zVG40nap/img/b0c9b170-85cd-4f33-86ff-81f0c46ac479.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oLl9ZeJ9zVG40nap/img/abcb45e4-9428-4600-9a26-e0f7264d8488.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oLl9ZeJ9zVG40nap/img/b1302e12-2232-4695-bea9-a9d1d674b2d2.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oLl9ZeJ9zVG40nap/img/310ff10e-a6f3-4f50-8439-fb1c6a008dde.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oLl9ZeJ9zVG40nap/img/5821ac5a-6c8e-48c7-9c04-9383b47906b3.png) |
+   * | Premium A+ | Industrial Earmuffs Noise Reduction Hearing Protection NRR 31DB Portable Ear Muffs for Learning Shooting Rose Red | Industrial Earmuffs Noise Reduction Hearing Protection NRR 31DB Portable Ear Muffs for Learning Shooting Rose Red
+   * Item Type: Earmuffs
+   * Material: Shell ABS, Sound Absorbing Cotton
+   * Style: 116 Rose Red
+   * Rated Noise Reduction Value: SNR26DB, NRR31DB | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/bae6e54e-97cd-474c-986f-9ebb1fc1c4a6.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/99cf5105-4aa1-4920-ae62-08f1626621af.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/0e97a68a-5ba6-4d45-a1ca-9bbda23c3cbb.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/f7228fdb-149a-4bf3-9afa-ea65c2a12667.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/bea4b289-a165-4895-ac7d-8ea25cf7e547.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/72455bd6-7c89-4941-9ffd-1c8689b5f310.png) |
+   * 
+   * @param tmpReq - ListingImagesGenerationRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListingImagesGenerationResponse
+   */
+  async listingImagesGenerationWithOptions(tmpReq: $_model.ListingImagesGenerationRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListingImagesGenerationResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListingImagesGenerationShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.imageUrl)) {
+      request.imageUrlShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.imageUrl, "ImageUrl", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.referenceImageUrl)) {
+      request.referenceImageUrlShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.referenceImageUrl, "ReferenceImageUrl", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.firstImageWhiteBackground)) {
+      query["FirstImageWhiteBackground"] = request.firstImageWhiteBackground;
+    }
+
+    if (!$dara.isNull(request.imageUrlShrink)) {
+      query["ImageUrl"] = request.imageUrlShrink;
+    }
+
+    if (!$dara.isNull(request.mode)) {
+      query["Mode"] = request.mode;
+    }
+
+    if (!$dara.isNull(request.productDescription)) {
+      query["ProductDescription"] = request.productDescription;
+    }
+
+    if (!$dara.isNull(request.productTitle)) {
+      query["ProductTitle"] = request.productTitle;
+    }
+
+    if (!$dara.isNull(request.ratio)) {
+      query["Ratio"] = request.ratio;
+    }
+
+    if (!$dara.isNull(request.referenceImageUrlShrink)) {
+      query["ReferenceImageUrl"] = request.referenceImageUrlShrink;
+    }
+
+    if (!$dara.isNull(request.requestedImageCount)) {
+      query["RequestedImageCount"] = request.requestedImageCount;
+    }
+
+    if (!$dara.isNull(request.resolution)) {
+      query["Resolution"] = request.resolution;
+    }
+
+    if (!$dara.isNull(request.suiteType)) {
+      query["SuiteType"] = request.suiteType;
+    }
+
+    if (!$dara.isNull(request.targetLanguage)) {
+      query["TargetLanguage"] = request.targetLanguage;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListingImagesGeneration",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListingImagesGenerationResponse>(await this.callApi(params, req, runtime), new $_model.ListingImagesGenerationResponse({}));
+  }
+
+  /**
+   * Generates a set of coherent and stylistically consistent product display images for e-commerce based on provided product images, titles, descriptions, suite types, target languages, and image specifications. Supports main image suites, detail image suites, and Amazon A+ image suites. Automatically breaks down product information to distribute appearance, core selling points, usage scenarios, and details across different images, reducing repetitive planning, copywriting, and layout design, and improving efficiency for new product launches and multi-market material creation.
+   * 
+   * @remarks
+   * # Scenarios  
+   * *   **Multi-language scenarios**: Applicable to cross-border product launches, overseas store operations, and multi-language product material creation. You can select a target language to generate image suites containing product introductions and selling point copy in the corresponding language. Supports 16 languages: Chinese, English, German, French, Russian, Italian, Spanish, Korean, Thai, Portuguese, Malay, Dutch, Polish, Swedish, Turkish, and Japanese. You can select one target language per generation, and generate different language versions for the same product.
+   *     
+   * *   **Multi-platform adaptation with a focus on Amazon A+ images**: Meets the display requirements of domestic and cross-border e-commerce by supporting the generation of main images, detail images, and Amazon A+ images. You can select the suite type based on the image purpose, and set the aspect ratio and resolution for main and detail images. For Amazon product detail displays, it focuses on standard A+ images and premium A+ images for desktop, generating them in fixed sizes according to the corresponding types to help merchants organize product selling points, usage scenarios, and detail introductions.
+   *     
+   * *   **Diversified templates (automatic matching with multiple template types)**: Automatically matches suitable templates based on product information and the selected suite type, covering various content formats such as product display, usage scenarios, detail display, and selling point introduction, allowing each image to undertake different information expression tasks. You can also provide reference images to guide the structure and layout of each page. Under various layout combinations, the entire set of images maintains a coordinated visual style, balancing content richness and overall consistency.
+   * # Features
+   * *   **Simple input**: Simply upload product images and fill in basic information such as the title. The system automatically plans and generates a complete suite of main images, detail images, or A+ images covering product display, scenario presentation, detail description, and selling point introduction.
+   *     
+   * *   **Different content planning and diverse styles**
+   *     
+   *     *   **Generate image suites**: Simply input product information, and the system automatically breaks down selling points, plans the content focus of each image, and unifies the color scheme and copy style to produce a coherent and stylistically consistent set of product images. This eliminates the cost of planning each image individually and repeatedly aligning styles.
+   *         
+   *     *   **Generate single images**: Simply lock on a clear display goal to quickly generate scenario images, detail images, or selling point images. This allows you to flexibly supplement existing materials, highlight a single feature, or try new visual ideas in a lightweight, efficient, and ready-to-use manner.
+   *         
+   * *   **Support for multiple image types**
+   *     
+   *     *   **(1) Main image suites**: Supports domestic and overseas product displays.
+   *         
+   *         *   A set of main images combines product appearance, core selling points, usage scenarios, and key details. For domestic markets, it can highlight selling points; for overseas markets, it can combine target languages for materials. It also supports one-click configuration of a white-background first image, allowing consumers to understand the product at a glance.
+   *             
+   *     *   **(2) Detail image suites**: Mainly for domestic e-commerce detail displays.
+   *         
+   *         *   Automatically organizes information based on the title, description, and images, and generates a series of detail images focusing on overall introduction, core selling points, materials and craftsmanship, local details, and usage scenarios, helping you quickly build a detail page with coherent content and unified visuals.
+   *             
+   *     *   **(3) A+ image suites**: For Amazon product detail displays.
+   *         
+   *         *   Meets Amazon A+ requirements by organizing selling points, scenarios, and details into modular images. Both standard and premium A+ desktop images can be generated with unified styles and fixed sizes, ready for direct use in A+ content layout.
+   * # Effect comparison
+   * | **Feature** | **Product title** | **Product description** | **Original image** | **Generated image** |
+   * | --- | --- | --- | --- | --- |
+   * | Main image | Labour Protection Welding Welder Sunglasses Glasses Goggles Working Protector | It is suitable for working at someplace that must protect your eyes from dazzling spark. Are you still feel annoy when you are working such as electric welding? Wear this dark glasses, you will enjoy your work more(unspecialized glasses, please be prudent if your require is relatively higher before your bidding)
+   * Features:
+   * Brand new and high quality.
+   * Main material: poly carbon ate.
+   * Comfortable face shape, convenient to wear.
+   * Dustproof, splash-proof, windproof.
+   * Wide temple design, protect your eyes from harmful liquid and dust edgewise.
+   * Specifications:
+   * Gender: unisex
+   * Lens height: 50mm
+   * Lens width: 60mm
+   * Frame width: 150mm
+   * Temple length: 130mm
+   * Quantity: 1 pc | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/93df1f50-ecd5-48a2-b8f8-d34d2c332224.png?x-oss-process=image/crop,x_24,y_0,w_766,h_776/ignore-error,1) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/3b679cdc-c9f4-4e5b-92fa-21f4371246ad.png)![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/c88c378b-0851-4007-b033-ba1d0b66c1b8.png)![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/e6424ef7-0b01-4c95-a54f-e71466c238ba.png)![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/c1f6856e-9212-42b7-a371-8861b3b7fa28.png)![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/3943c28f-172f-4c18-bb57-774acf0521da.png) |
+   * | Detail image | Yellow lapel slim-fit split knit sweater autumn 2026 new long-sleeve versatile slim-fit design top | - | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/a4b13579-588d-4dde-a840-996aec0863d3.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oLl9ZeJ9zVG40nap/img/b0c9b170-85cd-4f33-86ff-81f0c46ac479.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oLl9ZeJ9zVG40nap/img/abcb45e4-9428-4600-9a26-e0f7264d8488.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oLl9ZeJ9zVG40nap/img/b1302e12-2232-4695-bea9-a9d1d674b2d2.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oLl9ZeJ9zVG40nap/img/310ff10e-a6f3-4f50-8439-fb1c6a008dde.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oLl9ZeJ9zVG40nap/img/5821ac5a-6c8e-48c7-9c04-9383b47906b3.png) |
+   * | Premium A+ | Industrial Earmuffs Noise Reduction Hearing Protection NRR 31DB Portable Ear Muffs for Learning Shooting Rose Red | Industrial Earmuffs Noise Reduction Hearing Protection NRR 31DB Portable Ear Muffs for Learning Shooting Rose Red
+   * Item Type: Earmuffs
+   * Material: Shell ABS, Sound Absorbing Cotton
+   * Style: 116 Rose Red
+   * Rated Noise Reduction Value: SNR26DB, NRR31DB | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/bae6e54e-97cd-474c-986f-9ebb1fc1c4a6.png) | ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/99cf5105-4aa1-4920-ae62-08f1626621af.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/0e97a68a-5ba6-4d45-a1ca-9bbda23c3cbb.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/f7228fdb-149a-4bf3-9afa-ea65c2a12667.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/bea4b289-a165-4895-ac7d-8ea25cf7e547.png)
+   * ![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/GXn4ZWg3jPDyDODQ/img/72455bd6-7c89-4941-9ffd-1c8689b5f310.png) |
+   * 
+   * @param request - ListingImagesGenerationRequest
+   * @returns ListingImagesGenerationResponse
+   */
+  async listingImagesGeneration(request: $_model.ListingImagesGenerationRequest): Promise<$_model.ListingImagesGenerationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listingImagesGenerationWithOptions(request, runtime);
+  }
+
+  /**
    * Detects the compliance of store marketing materials based on a multimodal large language model (MLLM) for offline retail and channel store inspection scenarios. Evaluates standard materials such as functional table cards, posters, and door display stands, as well as long-tail materials like light box cloths, KT boards, floor stickers, and light boxes in actual store photos against inspection rules at the natural language level, and outputs structured conclusions and Chinese evidence descriptions that can be directly integrated with business systems. This is a **synchronous** API operation that returns results in a single request.
    * 
    * @remarks
@@ -4199,8 +4571,16 @@ export default class Client extends OpenApi {
       query["ImageUrl"] = request.imageUrl;
     }
 
+    if (!$dara.isNull(request.ragId)) {
+      query["RagId"] = request.ragId;
+    }
+
     if (!$dara.isNull(request.rule)) {
       query["Rule"] = request.rule;
+    }
+
+    if (!$dara.isNull(request.topK)) {
+      query["TopK"] = request.topK;
     }
 
     if (!$dara.isNull(request.type)) {
@@ -4749,18 +5129,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Identifies and locates specified products in images based on multimodal large models.
+   * Identifies and locates specified products in images based on multimodal foundation models.
    * 
    * @remarks
    * ## Request description
-   * **Before you call this operation, make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the product hot zone recognition service.**
-   * This API automatically identifies and locates specified products in a target scene image based on the provided target scene image and product reference images, and outputs the product names and normalized bounding boxes. Pass one target scene image and a set of product reference images in each request. If a case contains multiple target images, call the API once for each target image.
+   * **Make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the product hot zone recognition service before you call this operation.**
+   * This API operation automatically identifies and locates specified products in a target scene image based on the provided target scene image and product reference images, and outputs the product names and normalized bounding boxes. Pass one target scene image and a set of product reference images in each request. If a case contains multiple target images, call the operation once for each target image.
    * ### Precautions
    * - Image URLs must use HTTPS and be accessible by the server.
    * - Common image formats such as JPEG, PNG, and WebP are supported.
    * - The size of a single image should not exceed 2 MB.
-   * - When using signed URLs, set the validity period to at least 30 minutes.
-   * - If a case contains multiple target scene images, call the API once for each target image. The list of reference images can be reused.
+   * - When you use signed URLs, set the validity period to at least 30 minutes.
+   * - If a case contains multiple target scene images, call the operation once for each target image. The list of reference images can be reused.
    * 
    * @param tmpReq - ProductHotspotDetectionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4805,18 +5185,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Identifies and locates specified products in images based on multimodal large models.
+   * Identifies and locates specified products in images based on multimodal foundation models.
    * 
    * @remarks
    * ## Request description
-   * **Before you call this operation, make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the product hot zone recognition service.**
-   * This API automatically identifies and locates specified products in a target scene image based on the provided target scene image and product reference images, and outputs the product names and normalized bounding boxes. Pass one target scene image and a set of product reference images in each request. If a case contains multiple target images, call the API once for each target image.
+   * **Make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the product hot zone recognition service before you call this operation.**
+   * This API operation automatically identifies and locates specified products in a target scene image based on the provided target scene image and product reference images, and outputs the product names and normalized bounding boxes. Pass one target scene image and a set of product reference images in each request. If a case contains multiple target images, call the operation once for each target image.
    * ### Precautions
    * - Image URLs must use HTTPS and be accessible by the server.
    * - Common image formats such as JPEG, PNG, and WebP are supported.
    * - The size of a single image should not exceed 2 MB.
-   * - When using signed URLs, set the validity period to at least 30 minutes.
-   * - If a case contains multiple target scene images, call the API once for each target image. The list of reference images can be reused.
+   * - When you use signed URLs, set the validity period to at least 30 minutes.
+   * - If a case contains multiple target scene images, call the operation once for each target image. The list of reference images can be reused.
    * 
    * @param request - ProductHotspotDetectionRequest
    * @returns ProductHotspotDetectionResponse
@@ -4830,19 +5210,60 @@ export default class Client extends OpenApi {
    * Generates a single-product showcase video by using the E-commerce Video Basic Edition for e-commerce merchants and platforms. Based on a product title and multiple images of the same product, with an optional storyboard script, the API automatically selects reference images, plans a three-shot storyboard, and generates the video. This API uses asynchronous tasks, supports 720p and 1080p resolutions and four aspect ratios, and is suitable for product content production in non-apparel categories. For apparel categories, use the E-commerce Video Enhanced Edition.
    * 
    * @remarks
-   * # Product Introduction
-   * The basic e-commerce video edition is designed for e-commerce merchants and platforms. It generates a single-product showcase video based on the product title and multiple images of the same product. You can optionally provide a storyboard script. The system automatically selects reference images, plans a three-shot storyboard, and generates the video. This API uses asynchronous tasks, supports 720P and 1080P resolutions and four aspect ratios, and applies to product content production for non-apparel categories. For apparel categories, use the e-commerce enhanced edition.
-   * # Scenarios
-   * * New product material generation: Provide the product title and images to automatically plan storyboards such as product debut, details, or usage demonstrations.
-   * * Video production with existing scripts: Provide a storyboard script or creative description. The system optimizes the storyboard script based on the product images and retains shot intentions that are supported by the images.
-   * * Adaptation to different video display positions: Use the aspect ratio parameter to adapt to vertical short videos, main product images, detail pages, and horizontal displays. During batch production, each request corresponds to one product and one video.
-   * # Features
-   * * Automatic image selection and storyboard planning: When no script is provided, the system generates a storyboard based on the product title and images. When a script is provided, the system still performs image selection and planning, eliminating the need for callers to organize video prompts.
-   * * Product appearance consistency constraint: The system uses the selected complete product image as the appearance baseline, checks the color scheme, structure, proportion, texture, version, and specifications of other images, and selects only reference images that can be confirmed to belong to the same SKU.
-   * * Flexible video specifications: Without a script, the duration is 5 to 15 seconds. With a script, the duration is 5 to 30 seconds. It supports four aspect ratios (16:9, 1:1, 3:4, and 9:16) and two resolutions (720P and 1080P).
-   * * Asynchronous generation and task query: After a task is created, a task ID is returned. The caller uses the query API to obtain the result. The final video includes background music, no voiceover, and no additional subtitles or marketing text.
-   * # Examples
-   * [View the attachment Digital_040_WiFi6_Gigabit_Router.mp4 in the DingTalk document.](https://alidocs.dingtalk.com/i/nodes/gwva2dxOW4vRkd9DUn1g1p6kJbkz3BRL?cid=6760411388:7016395022&corpId=dingd8e1123006514592&iframeQuery=anchorId%3DX02mvsyycduj3nepwoeush&utm_medium=im_card&utm_scene=person_space&utm_source=im)
+   * #  产品简介
+   * 电商视频生成基础版覆盖**全品类商品**。提供商品标题和一张或多张同款商品图，即可生成一条商品展示或口播带货视频。
+   * 系统会根据商品信息自动规划视频脚本，您无需提前撰写文案或设计分镜。
+   * # 适用场景
+   * | **场景** | **建议的输入方式** | **适合的声音模式** |
+   * | --- | --- | --- |
+   * | 新品上架 | 提供标题、整体图和细节图，省略脚本 | 智能匹配 |
+   * | 主图展示 | 用一句话指定展示顺序，突出外观和材质 | 静音或仅配乐 |
+   * | 商品演示 | 写清操作步骤和镜头要展示的变化 | 画外音旁白 |
+   * | 口播带货 | 在脚本中注明讲解语言、卖点和示范动作 | 真人口播 |
+   * | 广告素材测试 | 固定商品图，每次只调整开场或卖点，分别提交 | 按投放渠道选择 |
+   * # 功能介绍
+   * ## 自动规划电商视频脚本
+   * 系统根据商品标题和图片提炼核心卖点，结合视频时长安排展示顺序、镜头节奏和讲解内容。商家无需编写提示词，也无需逐个设计镜头。
+   * 制作商品主图视频时，系统通过整体展示和局部特写突出商品的外观与细节。制作真人口播视频时，系统围绕消费者关心的选购问题组织讲解，配合商品展示或使用演示。
+   * 如需突出某个卖点，您可以用一句话说明，也可以直接提供已有脚本。
+   * ## 声音模式
+   * | **audio_mode** | **模式** | **成片效果** |
+   * | --- | --- | --- |
+   * | `auto` | 智能匹配 | 优先参考脚本中的声音要求，未指定时由系统选择。 |
+   * | `talking_head` | 真人口播 | 出镜人物面对镜头讲解商品。 |
+   * | `voiceover` | 画外音旁白 | 展示商品或操作过程，配合旁白。 |
+   * | `bgm_only` | 仅配乐 | 保留器乐配乐，可包含环境音效，无人声。 |
+   * | `mute` | 静音 | 视频不含音轨。 |
+   * ## 档位与输出规格
+   * | **档位** | **视频时长** | **适用场景** |
+   * | --- | --- | --- |
+   * | 经济档（lite） | 5～30 秒 | 多商品上新、批量测款 |
+   * | 标准档（standard） | 5～45 秒 | 默认档位，兼顾成本和成片效果。 |
+   * | 高级档（pro） | 5～45 秒 | 适合对画面品质要求较高的场景。 |   
+   *    
+   * # 效果示例
+   * | **视频类型** | **商品标题** | **入参脚本（摘要）** | **入参图** | **生成视频** |
+   * | --- | --- | --- | --- | --- |
+   * | 营销带货 | aidge 浅黄色镂空针织开衫 | 模特先展示开衫下摆与裤腰的位置，再走近镜头展示镂空织纹和白背心叠穿效果。 | ![01-镂空针织开衫-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/085fabec-26b1-4f9c-8a32-1a17ef4ac08e.jpeg) | [01-镂空针织开衫.mp4](https://cloud.video.taobao.com/vod/lenw_EXuFsbG1wYIdO-1ytPtuIP9xawyln9GSajZ60Y.mp4) |
+   * |  | aidge 白灰色单手弹盖保温杯 500 mL | 通勤途中，一手提包，一手拨开安全环、按键开盖。合盖后扣回安全环，讲解如何避免误触。 | ![02-单手弹盖保温杯-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/0711cd2b-f7d8-4b8f-ac35-5221de26c835.jpeg)
+   * ![02-单手弹盖保温杯-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/8c4b2103-c038-4bed-8a73-4e1828c0c92b.jpeg) | [02-单手弹盖保温杯.mp4](https://cloud.video.taobao.com/vod/5ucGXtGpQgB2Vk6wAfqE36YscA76qeEUiZmVMA_b-EE.mp4) |
+   * | 商品广告 | aidge 透明质酸 2% + B5 滴管精华 30 mL | 保留瓶身和标签，去掉外围促销文字与价格牌。近景展示精华滴在手背上、用指腹推开的过程。 | ![03-滴管精华-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/11064f30-61bc-4f6d-95f1-65638f1c500e.jpeg) | [03-滴管精华.mp4](https://cloud.video.taobao.com/vod/KRFEAvaLLryTX9ZKootBVUpLDTmaWwIOPCp4BWGuIa4.mp4) |
+   * |  | aidge 鼠尾草灰扫地机器人 | 先展示机身和前保险杠，再切换到底部，近距离展示边刷、驱动轮和螺旋滚刷。 | ![04-扫地机器人-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/6a36a952-67b8-4ef7-81ed-033e0c2f1cdc.jpeg)
+   * ![04-扫地机器人-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/0300916e-343b-4f32-88af-fc7ba23f0f07.jpeg) | [04-扫地机器人.mp4](https://cloud.video.taobao.com/vod/JeFnJFoSkq2SayDrFGwMDerTt2RO7zYBAcxj-dL2pM8.mp4) |
+   * |  | aidge 无线头戴耳机（白色、蓝色、黑色） | 依次特写白色头梁、深蓝色耳垫和黑色耳罩，最后将三款配色并排展示。 | ![05-三色头戴耳机-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/31308474-67b9-468e-90e4-48363d8913cf.jpeg)
+   * ![05-三色头戴耳机-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/4f3e467a-a74e-4e9d-b7ce-852595abf4c1.jpeg)
+   * ![05-三色头戴耳机-3.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/a41a072c-67b1-489b-809f-8b9d7a370a58.jpeg) | [05-三色头戴耳机.mp4](https://cloud.video.taobao.com/vod/onnBWo4CW6xdQREPdmpe_tVGatqwKmV78pU9iXt6360.mp4) |
+   * | 商品演示 | aidge 杏色旋盖洁面软管 | 近景展示旋开瓶盖、轻压软管、挤出洁面乳的过程，再用指腹推开膏体，展示质地。 | ![06-旋盖洁面乳-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/f89dc5f1-1b32-43b3-ad9c-ca785ecc78c4.jpeg)
+   * ![06-旋盖洁面乳-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/f5fcca10-a119-43f4-a083-be02f7303230.jpeg) | [06-旋盖洁面乳.mp4](https://cloud.video.taobao.com/vod/5VTmvDABEwfNhpjv37ToZ7D7oUsWs5yjBhVa2b18vNo.mp4) |
+   * |  | aidge 透明玻璃电热水壶 1.7 L | 从侧面展示壶身刻度，提壶向白杯中倒水，同时呈现水流和壶内液面变化，最后将壶放回底座。 | ![07-玻璃电热水壶-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/87494e56-538d-4dae-bb35-5ca9e2b01e21.jpeg)
+   * ![07-玻璃电热水壶-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/e500a4ae-44b4-47cc-bc08-b17e806be753.jpeg) | [07-玻璃电热水壶.mp4](https://cloud.video.taobao.com/vod/zF_n0ytr9dmVCphRHmVCrdk-gnNLnXu4L9wrqV2Ch-4.mp4) |
+   * |  | aidge 深灰织物方形慢回弹坐垫 | 从侧面拍摄坐下时坐垫厚度的变化。人物起身后，镜头停留在坐垫上，展示凹陷逐渐恢复的过程。 | ![08-慢回弹坐垫-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/01033645-5cdb-4f42-a1f9-19d29919da7c.jpeg)
+   * ![08-慢回弹坐垫-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/562ff500-496b-4a5b-9493-503c9d026e3e.jpeg) | [08-慢回弹坐垫.mp4](https://cloud.video.taobao.com/vod/YnIam-b5OhSQAOEpU-A5SPcQL-0Ywl9dc0j9XnV_opQ.mp4) |
+   * | 多语言口播 | aidge 灰褐色旋钮加湿器 | 在办公桌前用中文介绍加湿器。转动旋钮展示出雾效果，再指向侧面水位窗，讲解如何查看剩余水量。 | ![09-旋钮加湿器-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/ee731b02-3deb-4c03-9820-fd381e86f2de.jpeg)
+   * ![09-旋钮加湿器-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/7a929e11-a09a-438e-bd2b-62bc8aff3947.jpeg) | [09-旋钮加湿器.mp4](https://cloud.video.taobao.com/vod/FkZonKJ1KIu3H_UJAx5FTicNGnxAPIqS46QuDI060DU.mp4) |
+   * |  | aidge 藏蓝双层帆布笔袋 | 用英语介绍笔袋的双层收纳设计。拉开拉链展示两个隔层，演示文具分类收纳，再展示正面布标。 | ![10-双层帆布笔袋-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/44a048c8-27b7-43c1-a142-0c660aa7588d.jpeg)
+   * ![10-双层帆布笔袋-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/c05c0b5c-d719-42f7-ba74-dd4fb6825dbf.jpeg) | [10-双层帆布笔袋.mp4](https://cloud.video.taobao.com/vod/022lS-nVC-wcLfw4Ou3NuW-tdugPg1AChDbagtzGwJ4.mp4) |
+   * |  | aidge 便携口腔喷雾 | 在健身房用马来语介绍口腔喷雾。从包里取出喷雾展示大小，演示使用时暂停口播，随后继续讲解。 | ![11-便携口腔喷雾-1.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/eb485731-cc34-4cdc-8c62-c7d24621ce85.png) | [11-便携口腔喷雾.mp4](https://cloud.video.taobao.com/vod/wQA2e4fjAdnxjzB2TOIzrzyBt90NUk7DNY4Vp9I6OXQ.mp4) |
    * 
    * @param tmpReq - ProductVideoGenerationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4902,19 +5323,60 @@ export default class Client extends OpenApi {
    * Generates a single-product showcase video by using the E-commerce Video Basic Edition for e-commerce merchants and platforms. Based on a product title and multiple images of the same product, with an optional storyboard script, the API automatically selects reference images, plans a three-shot storyboard, and generates the video. This API uses asynchronous tasks, supports 720p and 1080p resolutions and four aspect ratios, and is suitable for product content production in non-apparel categories. For apparel categories, use the E-commerce Video Enhanced Edition.
    * 
    * @remarks
-   * # Product Introduction
-   * The basic e-commerce video edition is designed for e-commerce merchants and platforms. It generates a single-product showcase video based on the product title and multiple images of the same product. You can optionally provide a storyboard script. The system automatically selects reference images, plans a three-shot storyboard, and generates the video. This API uses asynchronous tasks, supports 720P and 1080P resolutions and four aspect ratios, and applies to product content production for non-apparel categories. For apparel categories, use the e-commerce enhanced edition.
-   * # Scenarios
-   * * New product material generation: Provide the product title and images to automatically plan storyboards such as product debut, details, or usage demonstrations.
-   * * Video production with existing scripts: Provide a storyboard script or creative description. The system optimizes the storyboard script based on the product images and retains shot intentions that are supported by the images.
-   * * Adaptation to different video display positions: Use the aspect ratio parameter to adapt to vertical short videos, main product images, detail pages, and horizontal displays. During batch production, each request corresponds to one product and one video.
-   * # Features
-   * * Automatic image selection and storyboard planning: When no script is provided, the system generates a storyboard based on the product title and images. When a script is provided, the system still performs image selection and planning, eliminating the need for callers to organize video prompts.
-   * * Product appearance consistency constraint: The system uses the selected complete product image as the appearance baseline, checks the color scheme, structure, proportion, texture, version, and specifications of other images, and selects only reference images that can be confirmed to belong to the same SKU.
-   * * Flexible video specifications: Without a script, the duration is 5 to 15 seconds. With a script, the duration is 5 to 30 seconds. It supports four aspect ratios (16:9, 1:1, 3:4, and 9:16) and two resolutions (720P and 1080P).
-   * * Asynchronous generation and task query: After a task is created, a task ID is returned. The caller uses the query API to obtain the result. The final video includes background music, no voiceover, and no additional subtitles or marketing text.
-   * # Examples
-   * [View the attachment Digital_040_WiFi6_Gigabit_Router.mp4 in the DingTalk document.](https://alidocs.dingtalk.com/i/nodes/gwva2dxOW4vRkd9DUn1g1p6kJbkz3BRL?cid=6760411388:7016395022&corpId=dingd8e1123006514592&iframeQuery=anchorId%3DX02mvsyycduj3nepwoeush&utm_medium=im_card&utm_scene=person_space&utm_source=im)
+   * #  产品简介
+   * 电商视频生成基础版覆盖**全品类商品**。提供商品标题和一张或多张同款商品图，即可生成一条商品展示或口播带货视频。
+   * 系统会根据商品信息自动规划视频脚本，您无需提前撰写文案或设计分镜。
+   * # 适用场景
+   * | **场景** | **建议的输入方式** | **适合的声音模式** |
+   * | --- | --- | --- |
+   * | 新品上架 | 提供标题、整体图和细节图，省略脚本 | 智能匹配 |
+   * | 主图展示 | 用一句话指定展示顺序，突出外观和材质 | 静音或仅配乐 |
+   * | 商品演示 | 写清操作步骤和镜头要展示的变化 | 画外音旁白 |
+   * | 口播带货 | 在脚本中注明讲解语言、卖点和示范动作 | 真人口播 |
+   * | 广告素材测试 | 固定商品图，每次只调整开场或卖点，分别提交 | 按投放渠道选择 |
+   * # 功能介绍
+   * ## 自动规划电商视频脚本
+   * 系统根据商品标题和图片提炼核心卖点，结合视频时长安排展示顺序、镜头节奏和讲解内容。商家无需编写提示词，也无需逐个设计镜头。
+   * 制作商品主图视频时，系统通过整体展示和局部特写突出商品的外观与细节。制作真人口播视频时，系统围绕消费者关心的选购问题组织讲解，配合商品展示或使用演示。
+   * 如需突出某个卖点，您可以用一句话说明，也可以直接提供已有脚本。
+   * ## 声音模式
+   * | **audio_mode** | **模式** | **成片效果** |
+   * | --- | --- | --- |
+   * | `auto` | 智能匹配 | 优先参考脚本中的声音要求，未指定时由系统选择。 |
+   * | `talking_head` | 真人口播 | 出镜人物面对镜头讲解商品。 |
+   * | `voiceover` | 画外音旁白 | 展示商品或操作过程，配合旁白。 |
+   * | `bgm_only` | 仅配乐 | 保留器乐配乐，可包含环境音效，无人声。 |
+   * | `mute` | 静音 | 视频不含音轨。 |
+   * ## 档位与输出规格
+   * | **档位** | **视频时长** | **适用场景** |
+   * | --- | --- | --- |
+   * | 经济档（lite） | 5～30 秒 | 多商品上新、批量测款 |
+   * | 标准档（standard） | 5～45 秒 | 默认档位，兼顾成本和成片效果。 |
+   * | 高级档（pro） | 5～45 秒 | 适合对画面品质要求较高的场景。 |   
+   *    
+   * # 效果示例
+   * | **视频类型** | **商品标题** | **入参脚本（摘要）** | **入参图** | **生成视频** |
+   * | --- | --- | --- | --- | --- |
+   * | 营销带货 | aidge 浅黄色镂空针织开衫 | 模特先展示开衫下摆与裤腰的位置，再走近镜头展示镂空织纹和白背心叠穿效果。 | ![01-镂空针织开衫-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/085fabec-26b1-4f9c-8a32-1a17ef4ac08e.jpeg) | [01-镂空针织开衫.mp4](https://cloud.video.taobao.com/vod/lenw_EXuFsbG1wYIdO-1ytPtuIP9xawyln9GSajZ60Y.mp4) |
+   * |  | aidge 白灰色单手弹盖保温杯 500 mL | 通勤途中，一手提包，一手拨开安全环、按键开盖。合盖后扣回安全环，讲解如何避免误触。 | ![02-单手弹盖保温杯-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/0711cd2b-f7d8-4b8f-ac35-5221de26c835.jpeg)
+   * ![02-单手弹盖保温杯-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/8c4b2103-c038-4bed-8a73-4e1828c0c92b.jpeg) | [02-单手弹盖保温杯.mp4](https://cloud.video.taobao.com/vod/5ucGXtGpQgB2Vk6wAfqE36YscA76qeEUiZmVMA_b-EE.mp4) |
+   * | 商品广告 | aidge 透明质酸 2% + B5 滴管精华 30 mL | 保留瓶身和标签，去掉外围促销文字与价格牌。近景展示精华滴在手背上、用指腹推开的过程。 | ![03-滴管精华-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/11064f30-61bc-4f6d-95f1-65638f1c500e.jpeg) | [03-滴管精华.mp4](https://cloud.video.taobao.com/vod/KRFEAvaLLryTX9ZKootBVUpLDTmaWwIOPCp4BWGuIa4.mp4) |
+   * |  | aidge 鼠尾草灰扫地机器人 | 先展示机身和前保险杠，再切换到底部，近距离展示边刷、驱动轮和螺旋滚刷。 | ![04-扫地机器人-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/6a36a952-67b8-4ef7-81ed-033e0c2f1cdc.jpeg)
+   * ![04-扫地机器人-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/0300916e-343b-4f32-88af-fc7ba23f0f07.jpeg) | [04-扫地机器人.mp4](https://cloud.video.taobao.com/vod/JeFnJFoSkq2SayDrFGwMDerTt2RO7zYBAcxj-dL2pM8.mp4) |
+   * |  | aidge 无线头戴耳机（白色、蓝色、黑色） | 依次特写白色头梁、深蓝色耳垫和黑色耳罩，最后将三款配色并排展示。 | ![05-三色头戴耳机-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/31308474-67b9-468e-90e4-48363d8913cf.jpeg)
+   * ![05-三色头戴耳机-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/4f3e467a-a74e-4e9d-b7ce-852595abf4c1.jpeg)
+   * ![05-三色头戴耳机-3.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/a41a072c-67b1-489b-809f-8b9d7a370a58.jpeg) | [05-三色头戴耳机.mp4](https://cloud.video.taobao.com/vod/onnBWo4CW6xdQREPdmpe_tVGatqwKmV78pU9iXt6360.mp4) |
+   * | 商品演示 | aidge 杏色旋盖洁面软管 | 近景展示旋开瓶盖、轻压软管、挤出洁面乳的过程，再用指腹推开膏体，展示质地。 | ![06-旋盖洁面乳-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/f89dc5f1-1b32-43b3-ad9c-ca785ecc78c4.jpeg)
+   * ![06-旋盖洁面乳-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/f5fcca10-a119-43f4-a083-be02f7303230.jpeg) | [06-旋盖洁面乳.mp4](https://cloud.video.taobao.com/vod/5VTmvDABEwfNhpjv37ToZ7D7oUsWs5yjBhVa2b18vNo.mp4) |
+   * |  | aidge 透明玻璃电热水壶 1.7 L | 从侧面展示壶身刻度，提壶向白杯中倒水，同时呈现水流和壶内液面变化，最后将壶放回底座。 | ![07-玻璃电热水壶-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/87494e56-538d-4dae-bb35-5ca9e2b01e21.jpeg)
+   * ![07-玻璃电热水壶-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/e500a4ae-44b4-47cc-bc08-b17e806be753.jpeg) | [07-玻璃电热水壶.mp4](https://cloud.video.taobao.com/vod/zF_n0ytr9dmVCphRHmVCrdk-gnNLnXu4L9wrqV2Ch-4.mp4) |
+   * |  | aidge 深灰织物方形慢回弹坐垫 | 从侧面拍摄坐下时坐垫厚度的变化。人物起身后，镜头停留在坐垫上，展示凹陷逐渐恢复的过程。 | ![08-慢回弹坐垫-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/01033645-5cdb-4f42-a1f9-19d29919da7c.jpeg)
+   * ![08-慢回弹坐垫-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/562ff500-496b-4a5b-9493-503c9d026e3e.jpeg) | [08-慢回弹坐垫.mp4](https://cloud.video.taobao.com/vod/YnIam-b5OhSQAOEpU-A5SPcQL-0Ywl9dc0j9XnV_opQ.mp4) |
+   * | 多语言口播 | aidge 灰褐色旋钮加湿器 | 在办公桌前用中文介绍加湿器。转动旋钮展示出雾效果，再指向侧面水位窗，讲解如何查看剩余水量。 | ![09-旋钮加湿器-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/ee731b02-3deb-4c03-9820-fd381e86f2de.jpeg)
+   * ![09-旋钮加湿器-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/7a929e11-a09a-438e-bd2b-62bc8aff3947.jpeg) | [09-旋钮加湿器.mp4](https://cloud.video.taobao.com/vod/FkZonKJ1KIu3H_UJAx5FTicNGnxAPIqS46QuDI060DU.mp4) |
+   * |  | aidge 藏蓝双层帆布笔袋 | 用英语介绍笔袋的双层收纳设计。拉开拉链展示两个隔层，演示文具分类收纳，再展示正面布标。 | ![10-双层帆布笔袋-1.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/44a048c8-27b7-43c1-a142-0c660aa7588d.jpeg)
+   * ![10-双层帆布笔袋-2.jpeg](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/c05c0b5c-d719-42f7-ba74-dd4fb6825dbf.jpeg) | [10-双层帆布笔袋.mp4](https://cloud.video.taobao.com/vod/022lS-nVC-wcLfw4Ou3NuW-tdugPg1AChDbagtzGwJ4.mp4) |
+   * |  | aidge 便携口腔喷雾 | 在健身房用马来语介绍口腔喷雾。从包里取出喷雾展示大小，演示使用时暂停口播，随后继续讲解。 | ![11-便携口腔喷雾-1.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/YVOLrG09gpQW4npz/img/eb485731-cc34-4cdc-8c62-c7d24621ce85.png) | [11-便携口腔喷雾.mp4](https://cloud.video.taobao.com/vod/wQA2e4fjAdnxjzB2TOIzrzyBt90NUk7DNY4Vp9I6OXQ.mp4) |
    * 
    * @param request - ProductVideoGenerationRequest
    * @returns ProductVideoGenerationResponse
@@ -6331,25 +6793,71 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates 5- to 30-second short videos for product showcases through the e-commerce AI video generation agent based on product main images, titles, and selling points, helping e-commerce merchants and platforms efficiently produce and distribute content. This service supports multiple resolutions such as 720p and 1080p, and allows users to quickly invoke single-product generation and batch generate multiple products to meet the needs of daily operations and large-scale content production. It can overwrite all apparel categories, including tops, pants, skirts, sets, underwear, and swimwear, and is gradually expanding to core e-commerce categories such as skincare, cosmetics, food and beverages, and home appliances.
+   * Detects empty spaces synchronously.
+   * 
+   * @param request - VacancyDetectionSyncRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns VacancyDetectionSyncResponse
+   */
+  async vacancyDetectionSyncWithOptions(request: $_model.VacancyDetectionSyncRequest, runtime: $dara.RuntimeOptions): Promise<$_model.VacancyDetectionSyncResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.image)) {
+      body["Image"] = request.image;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      body["Type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "VacancyDetectionSync",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.VacancyDetectionSyncResponse>(await this.callApi(params, req, runtime), new $_model.VacancyDetectionSyncResponse({}));
+  }
+
+  /**
+   * Detects empty spaces synchronously.
+   * 
+   * @param request - VacancyDetectionSyncRequest
+   * @returns VacancyDetectionSyncResponse
+   */
+  async vacancyDetectionSync(request: $_model.VacancyDetectionSyncRequest): Promise<$_model.VacancyDetectionSyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.vacancyDetectionSyncWithOptions(request, runtime);
+  }
+
+  /**
+   * The e-commerce AI video generation agent is designed for e-commerce merchants and platforms. Based on product main images, titles, and selling points, it automatically generates 5- to 30-second product showcase short videos to help customers efficiently produce and distribute e-commerce content. This service supports multiple resolutions, such as 720P and 1080P, and allows you to quickly invoke single products and batch generate multiple products to meet the needs of daily operations and large-scale content production. It can currently overwrite all apparel categories, including tops, pants, skirts, sets, underwear, and swimwear, and is gradually expanding to core e-commerce categories such as skincare, cosmetics, food and beverages, and home appliances.
    * 
    * @remarks
    * # Scenarios
-   * - Batch generation of product short videos for sellers and platforms: Supports multiple video aspect ratios and sizes (3:4, 9:16), adapting to scenarios such as product detail page video slots, product homepage displays, feed ad placements, short video promotions, and campaign venue materials.
-   * - Quick generation of initial video materials for new product launches: When merchants have a large number of new products to list, they can simply upload basic information such as product images and titles to quickly generate product showcase videos, model try-on videos, and voiceover explanation videos, helping merchants rapidly deploy materials during the launch phase.
-   * - High-fidelity apparel showcase: Generates model showcase videos based on product main images that closely resemble real commercial shooting effects. It focuses on optimizing capabilities such as pattern restoration, fabric texture retention, accurate color presentation, and consistent details. It supports common e-commerce display methods such as clothing try-on, turning, walking, close-up shots, and multi-angle switching.
-   * - Generation of high-quality commercial shooting models: Includes a built-in target audience model library covering plus-size women, plus-size men, swimwear, girl style, light mature commute, youth casual, business menswear, sports and fitness, and other body types, skin colors, and races. It supports various commercial shooting expressions such as standing display, side display, walking display, and partial close-ups.
-   * - High-frequency e-commerce scenarios such as standard product explanations: Applicable to standardized product categories such as skincare, cosmetics, personal care small appliances, food and beverages, home cleaning and daily necessities, and 3C digital products. It can quickly generate product explanation videos based on product main images, titles, selling point information, and explanation scripts.
-   * - Multi-product and multi-selling point testing to improve delivery efficiency: For feed ads, short video placements, and content promotion scenarios, it can quickly generate multiple versions of video materials, enabling enterprises to verify the conversion effects of different selling points and presentation formats at a low cost and improve delivery ROI.
+   * - Batch generation of product short videos for sellers and platforms: Supports multiple video aspect ratios and sizes (3:4, 9:16), adapting to product detail page video slots, product homepage displays, information feed placements, short video promotions, and campaign venue materials.
+   * - Quick generation of the first batch of video materials for new product launches: When merchants have a large number of new products to launch, they only need to upload basic information such as product images and titles to quickly generate product showcase videos, model wearing videos, and voiceover explanation videos, helping merchants quickly complete material deployment during the launch phase.
+   * - High-fidelity apparel display: Generates model display videos that are closer to real commercial shooting effects based on product main images, focusing on optimizing capabilities such as pattern restoration, fabric texture retention, accurate color presentation, and stable and consistent details. It supports common e-commerce display methods such as wearing, turning, walking, close-up shots, and multi-angle switching.
+   * - Generation of high-quality commercial shooting models: Built-in target audience model library, covering plus-size women, plus-size men, swimwear, girl style, light mature commuting, youth casual, business menswear, sports and fitness, and other body types, skin colors, and races. It supports various commercial shooting expressions such as standing display, side display, walking display, and partial close-ups.
+   * - High-frequency e-commerce scenarios such as standard product explanations: Applicable to standardized product categories such as skincare, cosmetics, personal care small appliances, food and beverages, home cleaning daily necessities, and 3C digital products. It can quickly generate product explanation videos based on product main images, titles, selling point information, and explanation scripts.
+   * - Multi-product and multi-selling point testing to improve delivery efficiency: For information feed advertising, short video placement, and content promotion scenarios, it can quickly generate multiple versions of video materials, making it easy for enterprises to verify the conversion effects of different selling points and presentation forms at a low cost and improve delivery ROI.
    * # Features
-   * - Fully automated end-to-end batch generation with zero prompt threshold: Callers only need to pass in the product image URL and title. The system automatically completes the entire process from product understanding and storyboard planning to video generation, without the need for manual prompt writing, template selection, or repeated parameter tuning. Built-in agents for product understanding, image quality inspection, script planning, and director camera movement significantly lower the barrier to entry.
+   * - Fully automated end-to-end batch generation with zero prompt threshold: Callers only need to pass in the product image URL and title, and the system automatically completes the entire process from product understanding and storyboard planning to video generation, without the need to manually write prompts, select templates, or repeatedly adjust parameters. Built-in agents for product understanding, image quality inspection, script planning, and director camera movement greatly lower the threshold for use.
    * - Highly stable generation with a low waste rate: Adopts a deterministic generation process and multi-layer quality control mechanisms to output usable materials with fewer retries, reducing invalid generation and resource waste, and making the overall production cost more controllable.
-   * - E-commerce exclusive product fidelity capability: Built-in multi-round quality inspection agents lock the product state throughout the video generation process (e.g., zippers will not be unzipped, sleeves will not be rolled down, and prints will not disappear). It ensures product consistency through multi-layer defense including script rewriting, explicit constraint injection, and failure-aware retries.
-   * - Reference image first + 6-axis consistency check: Adopts the Reference-Image-First generation paradigm, using the original product image as the sole visual source of truth. It automatically performs 6-dimensional VL diagnostics (color drift, pattern missing, contour deviation, structure addition or reduction, model matching, and dirt detection) to fundamentally eliminate the issue of generated images not resembling the product.
-   * - Flexible storyboard arrangement and duration control: Supports adjustable video durations of 5 to 30 seconds. Agents independently plan storyboards to showcase the product in different scenarios. It also supports a fixed scene mode to deeply showcase the product tone under a unified visual style.
-   * - Cinematic camera movement capabilities: Built-in advanced camera movement modes such as bullet time, Grammy slow motion, 360° orbit rotation, and full-body model rotation display. It achieves deterministic output through precise segmented control.
-   * - Model library and customization services: Includes a built-in multi-type model resource library, supporting merchants to specify fixed models, customize exclusive model images, and bind brand visual personas for the long term to ensure brand visual consistency.
-   * - Adaptation to high-frequency e-commerce content scenarios: Supports multiple resolutions such as 720p and 1080p, and various aspect ratios such as 3:4 and 9:16. It adapts to product detail page video slots, product homepage video displays, waterfall or feed ad placements, campaign venue materials, and new product and promotional video generation.
+   * - E-commerce exclusive product fidelity capability: Built-in multi-round quality inspection agents lock the product state throughout the video generation process (such as zippers not being unzipped, sleeves not being rolled down, and prints not disappearing), ensuring product consistency through multi-layer defense of script rewriting, explicit constraint injection, and failure-aware retries.
+   * - Reference image first + 6-axis consistency verification: Adopts the Reference-Image-First generation paradigm, using the original product image as the only visual source of truth, and automatically performs 6-dimensional VL diagnosis (color drift, pattern missing, contour deviation, structure addition or reduction, model matching, and dirt detection) to fundamentally eliminate the problem of generated images not looking like the product.
+   * - Flexible storyboard arrangement and duration control: Supports adjustable video duration of 5 to 30 seconds. Agents independently plan independent storyboards to display the product effects in different scenarios. It also supports a fixed scene mode to deeply display the product tone under a unified visual style.
+   * - Cinematic camera movement capabilities: Built-in advanced camera movement modes such as bullet time, Grammy slow motion, 360° surround rotation, and full-body model rotation display, achieving deterministic output through segmented precise control.
+   * - Model library and customization services: Built-in multi-type model resource library, supporting merchants to specify fixed models, customize exclusive model images, and bind brand visual personas for the long term to ensure brand visual consistency.
+   * - Adaptation to high-frequency e-commerce content scenarios: Supports multiple resolutions such as 720P and 1080P and multiple aspect ratios such as 3:4 and 9:16, adapting to product detail page video slots, product homepage video displays, waterfall or information feed placements, campaign venue materials, and new product and promotional video generation.
    * 
    * @param tmpReq - VideoGenerationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6402,25 +6910,25 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates 5- to 30-second short videos for product showcases through the e-commerce AI video generation agent based on product main images, titles, and selling points, helping e-commerce merchants and platforms efficiently produce and distribute content. This service supports multiple resolutions such as 720p and 1080p, and allows users to quickly invoke single-product generation and batch generate multiple products to meet the needs of daily operations and large-scale content production. It can overwrite all apparel categories, including tops, pants, skirts, sets, underwear, and swimwear, and is gradually expanding to core e-commerce categories such as skincare, cosmetics, food and beverages, and home appliances.
+   * The e-commerce AI video generation agent is designed for e-commerce merchants and platforms. Based on product main images, titles, and selling points, it automatically generates 5- to 30-second product showcase short videos to help customers efficiently produce and distribute e-commerce content. This service supports multiple resolutions, such as 720P and 1080P, and allows you to quickly invoke single products and batch generate multiple products to meet the needs of daily operations and large-scale content production. It can currently overwrite all apparel categories, including tops, pants, skirts, sets, underwear, and swimwear, and is gradually expanding to core e-commerce categories such as skincare, cosmetics, food and beverages, and home appliances.
    * 
    * @remarks
    * # Scenarios
-   * - Batch generation of product short videos for sellers and platforms: Supports multiple video aspect ratios and sizes (3:4, 9:16), adapting to scenarios such as product detail page video slots, product homepage displays, feed ad placements, short video promotions, and campaign venue materials.
-   * - Quick generation of initial video materials for new product launches: When merchants have a large number of new products to list, they can simply upload basic information such as product images and titles to quickly generate product showcase videos, model try-on videos, and voiceover explanation videos, helping merchants rapidly deploy materials during the launch phase.
-   * - High-fidelity apparel showcase: Generates model showcase videos based on product main images that closely resemble real commercial shooting effects. It focuses on optimizing capabilities such as pattern restoration, fabric texture retention, accurate color presentation, and consistent details. It supports common e-commerce display methods such as clothing try-on, turning, walking, close-up shots, and multi-angle switching.
-   * - Generation of high-quality commercial shooting models: Includes a built-in target audience model library covering plus-size women, plus-size men, swimwear, girl style, light mature commute, youth casual, business menswear, sports and fitness, and other body types, skin colors, and races. It supports various commercial shooting expressions such as standing display, side display, walking display, and partial close-ups.
-   * - High-frequency e-commerce scenarios such as standard product explanations: Applicable to standardized product categories such as skincare, cosmetics, personal care small appliances, food and beverages, home cleaning and daily necessities, and 3C digital products. It can quickly generate product explanation videos based on product main images, titles, selling point information, and explanation scripts.
-   * - Multi-product and multi-selling point testing to improve delivery efficiency: For feed ads, short video placements, and content promotion scenarios, it can quickly generate multiple versions of video materials, enabling enterprises to verify the conversion effects of different selling points and presentation formats at a low cost and improve delivery ROI.
+   * - Batch generation of product short videos for sellers and platforms: Supports multiple video aspect ratios and sizes (3:4, 9:16), adapting to product detail page video slots, product homepage displays, information feed placements, short video promotions, and campaign venue materials.
+   * - Quick generation of the first batch of video materials for new product launches: When merchants have a large number of new products to launch, they only need to upload basic information such as product images and titles to quickly generate product showcase videos, model wearing videos, and voiceover explanation videos, helping merchants quickly complete material deployment during the launch phase.
+   * - High-fidelity apparel display: Generates model display videos that are closer to real commercial shooting effects based on product main images, focusing on optimizing capabilities such as pattern restoration, fabric texture retention, accurate color presentation, and stable and consistent details. It supports common e-commerce display methods such as wearing, turning, walking, close-up shots, and multi-angle switching.
+   * - Generation of high-quality commercial shooting models: Built-in target audience model library, covering plus-size women, plus-size men, swimwear, girl style, light mature commuting, youth casual, business menswear, sports and fitness, and other body types, skin colors, and races. It supports various commercial shooting expressions such as standing display, side display, walking display, and partial close-ups.
+   * - High-frequency e-commerce scenarios such as standard product explanations: Applicable to standardized product categories such as skincare, cosmetics, personal care small appliances, food and beverages, home cleaning daily necessities, and 3C digital products. It can quickly generate product explanation videos based on product main images, titles, selling point information, and explanation scripts.
+   * - Multi-product and multi-selling point testing to improve delivery efficiency: For information feed advertising, short video placement, and content promotion scenarios, it can quickly generate multiple versions of video materials, making it easy for enterprises to verify the conversion effects of different selling points and presentation forms at a low cost and improve delivery ROI.
    * # Features
-   * - Fully automated end-to-end batch generation with zero prompt threshold: Callers only need to pass in the product image URL and title. The system automatically completes the entire process from product understanding and storyboard planning to video generation, without the need for manual prompt writing, template selection, or repeated parameter tuning. Built-in agents for product understanding, image quality inspection, script planning, and director camera movement significantly lower the barrier to entry.
+   * - Fully automated end-to-end batch generation with zero prompt threshold: Callers only need to pass in the product image URL and title, and the system automatically completes the entire process from product understanding and storyboard planning to video generation, without the need to manually write prompts, select templates, or repeatedly adjust parameters. Built-in agents for product understanding, image quality inspection, script planning, and director camera movement greatly lower the threshold for use.
    * - Highly stable generation with a low waste rate: Adopts a deterministic generation process and multi-layer quality control mechanisms to output usable materials with fewer retries, reducing invalid generation and resource waste, and making the overall production cost more controllable.
-   * - E-commerce exclusive product fidelity capability: Built-in multi-round quality inspection agents lock the product state throughout the video generation process (e.g., zippers will not be unzipped, sleeves will not be rolled down, and prints will not disappear). It ensures product consistency through multi-layer defense including script rewriting, explicit constraint injection, and failure-aware retries.
-   * - Reference image first + 6-axis consistency check: Adopts the Reference-Image-First generation paradigm, using the original product image as the sole visual source of truth. It automatically performs 6-dimensional VL diagnostics (color drift, pattern missing, contour deviation, structure addition or reduction, model matching, and dirt detection) to fundamentally eliminate the issue of generated images not resembling the product.
-   * - Flexible storyboard arrangement and duration control: Supports adjustable video durations of 5 to 30 seconds. Agents independently plan storyboards to showcase the product in different scenarios. It also supports a fixed scene mode to deeply showcase the product tone under a unified visual style.
-   * - Cinematic camera movement capabilities: Built-in advanced camera movement modes such as bullet time, Grammy slow motion, 360° orbit rotation, and full-body model rotation display. It achieves deterministic output through precise segmented control.
-   * - Model library and customization services: Includes a built-in multi-type model resource library, supporting merchants to specify fixed models, customize exclusive model images, and bind brand visual personas for the long term to ensure brand visual consistency.
-   * - Adaptation to high-frequency e-commerce content scenarios: Supports multiple resolutions such as 720p and 1080p, and various aspect ratios such as 3:4 and 9:16. It adapts to product detail page video slots, product homepage video displays, waterfall or feed ad placements, campaign venue materials, and new product and promotional video generation.
+   * - E-commerce exclusive product fidelity capability: Built-in multi-round quality inspection agents lock the product state throughout the video generation process (such as zippers not being unzipped, sleeves not being rolled down, and prints not disappearing), ensuring product consistency through multi-layer defense of script rewriting, explicit constraint injection, and failure-aware retries.
+   * - Reference image first + 6-axis consistency verification: Adopts the Reference-Image-First generation paradigm, using the original product image as the only visual source of truth, and automatically performs 6-dimensional VL diagnosis (color drift, pattern missing, contour deviation, structure addition or reduction, model matching, and dirt detection) to fundamentally eliminate the problem of generated images not looking like the product.
+   * - Flexible storyboard arrangement and duration control: Supports adjustable video duration of 5 to 30 seconds. Agents independently plan independent storyboards to display the product effects in different scenarios. It also supports a fixed scene mode to deeply display the product tone under a unified visual style.
+   * - Cinematic camera movement capabilities: Built-in advanced camera movement modes such as bullet time, Grammy slow motion, 360° surround rotation, and full-body model rotation display, achieving deterministic output through segmented precise control.
+   * - Model library and customization services: Built-in multi-type model resource library, supporting merchants to specify fixed models, customize exclusive model images, and bind brand visual personas for the long term to ensure brand visual consistency.
+   * - Adaptation to high-frequency e-commerce content scenarios: Supports multiple resolutions such as 720P and 1080P and multiple aspect ratios such as 3:4 and 9:16, adapting to product detail page video slots, product homepage video displays, waterfall or information feed placements, campaign venue materials, and new product and promotional video generation.
    * 
    * @param request - VideoGenerationRequest
    * @returns VideoGenerationResponse
@@ -6431,28 +6939,32 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Translates the speech and on-screen text in a video into a target language. You can select speech subtitle translation, on-screen text translation, or both. This API applies to scenarios such as multilingual distribution of e-commerce videos, international social media marketing, and global brand advertising. The API uses an asynchronous invocation mode. After you submit a translation task, you can obtain the task ID and poll the task status by calling the query API until the task is completed and the result is returned.
+   * Translates speech and on-screen text in a video into a target language. You can select speech subtitle translation, on-screen text translation, or both. This API is applicable to scenarios such as multilingual distribution of e-commerce videos, international social media marketing, and global brand advertising. The API uses an asynchronous invocation mode. After you submit a translation task, you obtain a TaskId and poll the task status through the query API until the task is completed and the result is returned.
    * 
    * @remarks
    * ## Product introduction
-   * The video translation API translates the speech and on-screen text in a video into a target language. You can select speech subtitle translation, on-screen text translation, or both. This API applies to scenarios such as multilingual distribution of e-commerce videos, international social media marketing, and global brand advertising.
-   * The API uses an asynchronous invocation mode. After you submit a translation task, you can obtain the `TaskId` and poll the task status by calling the query API until the task is completed and the result is returned.
+   * The video translation API translates speech and on-screen text in a video into a target language. You can select speech subtitle translation, on-screen text translation, or both. This API is applicable to scenarios such as multilingual distribution of e-commerce videos, international social media marketing, and global brand advertising.
+   * The API uses an asynchronous invocation mode. After you submit a translation task, you obtain a `TaskId` and poll the task status through the query API until the task is completed and the result is returned.
    * ## Scenarios
-   * *   **Cross-border e-commerce video localization**: Translates the speech subtitles and selling point text in product introduction videos into the language of the target market to facilitate promotion on overseas platforms.
+   * *   **Cross-border e-commerce video localization**: Translates speech subtitles and selling point text in product introduction videos into the language of the target market to promote products on overseas platforms.
    *     
-   * *   **International social media marketing**: Localizes speech subtitles and on-screen text for platforms such as TikTok, Instagram, and YouTube with a single click to improve comprehension and conversion rates among overseas users.
+   * *   **International social media marketing**: Localizes speech subtitles and on-screen text for platforms such as TikTok, Instagram, and YouTube with one click to improve comprehension and conversion rates among overseas users.
    *     
-   * *   **Global brand advertising**: Automatically generates video versions in the languages of the target regions to reduce manual production costs.
+   * *   **Global brand advertising**: Automatically generates video versions in the corresponding languages based on the delivery regions to reduce manual production costs.
    *     
-   * *   **Training and product instructions**: Translates the speech subtitles and on-screen text in training courses or product demo videos into multiple languages for global teams.
+   * *   **Training and product instructions**: Translates speech subtitles and on-screen text in training courses or product demonstration videos into multiple languages for global teams.
    * ## Features
-   * | Feature | Identifier | Description |
+   * | Capability | Identifier | Description |
    * | --- | --- | --- |
-   * | Speech subtitle translation | `speech` | Translates the video speech into target language dubbing. You can choose to only erase the original subtitles or replace them with translated subtitles. By default, the original subtitles are not processed and no new subtitles are added. |
+   * | Speech subtitle translation | `speech` | Translates the video speech into target language dubbing. You can choose to erase only the original subtitles or replace them with translated subtitles. By default, the original subtitles are not processed and no new subtitles are added. |
    * | On-screen text translation | `visual` | Translates the source language text in the video frames, or only erases the on-screen text without translation. You can choose to erase brand logos. |
-   * Speech subtitle translation (`speech`) generates target language dubbing based on the spoken content in the video, processes the subtitles according to the original subtitle processing option, and synthesizes the final video. Original subtitles refer to the existing subtitles in the video frames that correspond to the spoken content. Replacing with translated subtitles first erases the original subtitles and then adds subtitles synchronized with the translated speech.
-   * On-screen text translation (`visual`) targets recognizable original video language text in the video frames, such as titles, product selling points, and descriptive text. It can be used independently without selecting speech subtitle translation first, and does not require the text to appear in the speech. Original subtitles within the processing scope may also be processed.
-   * When both `speech` and `visual` are selected, the speech subtitle translation is completed and the video is synthesized first. Then, on-screen text processing is performed on this video, retaining the translated dubbing, and a final video is output. The order of features in the array does not affect the execution order. Therefore, not processing original subtitles only means that no subtitles are erased or added during the speech subtitle phase, and subsequent on-screen text processing may still alter the original subtitles. Subtitles that have been replaced with translated ones will be retained during subsequent on-screen text processing.
+   * Speech subtitle translation (speech) generates target language dubbing based on the spoken content in the video, processes the subtitles according to the original subtitle processing option, and synthesizes the final video. Original subtitles refer to the existing subtitles in the video frames that correspond to the spoken content. Replacing with translated subtitles first erases the original subtitles and then adds subtitles synchronized with the translated speech.
+   * On-screen text translation (visual) targets recognizable original video language text in the video frames, such as titles, product selling points, and descriptive text. It can be used independently without selecting speech subtitle translation first, and does not require the text to appear in the speech. Original subtitles within the processing scope may also be processed.
+   * When both speech and visual are selected, the speech subtitle translation is completed and the video is synthesized first, and then the on-screen text processing is performed on this video. The translated dubbing is retained, and a final video is output. The order of capabilities in the array does not affect the execution order. Therefore, not processing original subtitles only means that no subtitles are erased or added during the speech subtitle phase, and subsequent on-screen text processing may still change the original subtitles. Subtitles that have been replaced with translated subtitles are retained during subsequent on-screen text processing.
+   * ## Examples
+   * | Original video | Translated video |
+   * | :---: | :---: |
+   * | <video src="https://cloud.video.taobao.com/vod/2g0ncu2fVXWmG7xkSSNlEvcD5Xv4vuPhDetDqrjxkGs.mp4" poster="https://img.alicdn.com/imgextra/i4/6000000004737/O1CN01vPViEHvrypL1SdfM_!!6000000004737-0-tbvideo.jpg" controls playsinline preload="none" width="340" style="max-width:100%;border-radius:12px;"></video> | <video src="https://cloud.video.taobao.com/vod/O6btEDn6W0zvaCJagAGsvFUmuJMtRfk1vfEkHOHtuuM.mp4" poster="https://img.alicdn.com/imgextra/i1/6000000004980/O1CN01Fe0n7eWWhNC1SdfM_!!6000000004980-0-tbvideo.jpg" controls playsinline preload="none" width="340" style="max-width:100%;border-radius:12px;"></video> |
    * 
    * @param tmpReq - VideoTranslationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6467,6 +6979,18 @@ export default class Client extends OpenApi {
     }
 
     let query = { };
+    if (!$dara.isNull(request.bizCode)) {
+      query["BizCode"] = request.bizCode;
+    }
+
+    if (!$dara.isNull(request.enableLipSync)) {
+      query["EnableLipSync"] = request.enableLipSync;
+    }
+
+    if (!$dara.isNull(request.enhanceSpeechClarity)) {
+      query["EnhanceSpeechClarity"] = request.enhanceSpeechClarity;
+    }
+
     if (!$dara.isNull(request.eraseOnly)) {
       query["EraseOnly"] = request.eraseOnly;
     }
@@ -6519,28 +7043,32 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Translates the speech and on-screen text in a video into a target language. You can select speech subtitle translation, on-screen text translation, or both. This API applies to scenarios such as multilingual distribution of e-commerce videos, international social media marketing, and global brand advertising. The API uses an asynchronous invocation mode. After you submit a translation task, you can obtain the task ID and poll the task status by calling the query API until the task is completed and the result is returned.
+   * Translates speech and on-screen text in a video into a target language. You can select speech subtitle translation, on-screen text translation, or both. This API is applicable to scenarios such as multilingual distribution of e-commerce videos, international social media marketing, and global brand advertising. The API uses an asynchronous invocation mode. After you submit a translation task, you obtain a TaskId and poll the task status through the query API until the task is completed and the result is returned.
    * 
    * @remarks
    * ## Product introduction
-   * The video translation API translates the speech and on-screen text in a video into a target language. You can select speech subtitle translation, on-screen text translation, or both. This API applies to scenarios such as multilingual distribution of e-commerce videos, international social media marketing, and global brand advertising.
-   * The API uses an asynchronous invocation mode. After you submit a translation task, you can obtain the `TaskId` and poll the task status by calling the query API until the task is completed and the result is returned.
+   * The video translation API translates speech and on-screen text in a video into a target language. You can select speech subtitle translation, on-screen text translation, or both. This API is applicable to scenarios such as multilingual distribution of e-commerce videos, international social media marketing, and global brand advertising.
+   * The API uses an asynchronous invocation mode. After you submit a translation task, you obtain a `TaskId` and poll the task status through the query API until the task is completed and the result is returned.
    * ## Scenarios
-   * *   **Cross-border e-commerce video localization**: Translates the speech subtitles and selling point text in product introduction videos into the language of the target market to facilitate promotion on overseas platforms.
+   * *   **Cross-border e-commerce video localization**: Translates speech subtitles and selling point text in product introduction videos into the language of the target market to promote products on overseas platforms.
    *     
-   * *   **International social media marketing**: Localizes speech subtitles and on-screen text for platforms such as TikTok, Instagram, and YouTube with a single click to improve comprehension and conversion rates among overseas users.
+   * *   **International social media marketing**: Localizes speech subtitles and on-screen text for platforms such as TikTok, Instagram, and YouTube with one click to improve comprehension and conversion rates among overseas users.
    *     
-   * *   **Global brand advertising**: Automatically generates video versions in the languages of the target regions to reduce manual production costs.
+   * *   **Global brand advertising**: Automatically generates video versions in the corresponding languages based on the delivery regions to reduce manual production costs.
    *     
-   * *   **Training and product instructions**: Translates the speech subtitles and on-screen text in training courses or product demo videos into multiple languages for global teams.
+   * *   **Training and product instructions**: Translates speech subtitles and on-screen text in training courses or product demonstration videos into multiple languages for global teams.
    * ## Features
-   * | Feature | Identifier | Description |
+   * | Capability | Identifier | Description |
    * | --- | --- | --- |
-   * | Speech subtitle translation | `speech` | Translates the video speech into target language dubbing. You can choose to only erase the original subtitles or replace them with translated subtitles. By default, the original subtitles are not processed and no new subtitles are added. |
+   * | Speech subtitle translation | `speech` | Translates the video speech into target language dubbing. You can choose to erase only the original subtitles or replace them with translated subtitles. By default, the original subtitles are not processed and no new subtitles are added. |
    * | On-screen text translation | `visual` | Translates the source language text in the video frames, or only erases the on-screen text without translation. You can choose to erase brand logos. |
-   * Speech subtitle translation (`speech`) generates target language dubbing based on the spoken content in the video, processes the subtitles according to the original subtitle processing option, and synthesizes the final video. Original subtitles refer to the existing subtitles in the video frames that correspond to the spoken content. Replacing with translated subtitles first erases the original subtitles and then adds subtitles synchronized with the translated speech.
-   * On-screen text translation (`visual`) targets recognizable original video language text in the video frames, such as titles, product selling points, and descriptive text. It can be used independently without selecting speech subtitle translation first, and does not require the text to appear in the speech. Original subtitles within the processing scope may also be processed.
-   * When both `speech` and `visual` are selected, the speech subtitle translation is completed and the video is synthesized first. Then, on-screen text processing is performed on this video, retaining the translated dubbing, and a final video is output. The order of features in the array does not affect the execution order. Therefore, not processing original subtitles only means that no subtitles are erased or added during the speech subtitle phase, and subsequent on-screen text processing may still alter the original subtitles. Subtitles that have been replaced with translated ones will be retained during subsequent on-screen text processing.
+   * Speech subtitle translation (speech) generates target language dubbing based on the spoken content in the video, processes the subtitles according to the original subtitle processing option, and synthesizes the final video. Original subtitles refer to the existing subtitles in the video frames that correspond to the spoken content. Replacing with translated subtitles first erases the original subtitles and then adds subtitles synchronized with the translated speech.
+   * On-screen text translation (visual) targets recognizable original video language text in the video frames, such as titles, product selling points, and descriptive text. It can be used independently without selecting speech subtitle translation first, and does not require the text to appear in the speech. Original subtitles within the processing scope may also be processed.
+   * When both speech and visual are selected, the speech subtitle translation is completed and the video is synthesized first, and then the on-screen text processing is performed on this video. The translated dubbing is retained, and a final video is output. The order of capabilities in the array does not affect the execution order. Therefore, not processing original subtitles only means that no subtitles are erased or added during the speech subtitle phase, and subsequent on-screen text processing may still change the original subtitles. Subtitles that have been replaced with translated subtitles are retained during subsequent on-screen text processing.
+   * ## Examples
+   * | Original video | Translated video |
+   * | :---: | :---: |
+   * | <video src="https://cloud.video.taobao.com/vod/2g0ncu2fVXWmG7xkSSNlEvcD5Xv4vuPhDetDqrjxkGs.mp4" poster="https://img.alicdn.com/imgextra/i4/6000000004737/O1CN01vPViEHvrypL1SdfM_!!6000000004737-0-tbvideo.jpg" controls playsinline preload="none" width="340" style="max-width:100%;border-radius:12px;"></video> | <video src="https://cloud.video.taobao.com/vod/O6btEDn6W0zvaCJagAGsvFUmuJMtRfk1vfEkHOHtuuM.mp4" poster="https://img.alicdn.com/imgextra/i1/6000000004980/O1CN01Fe0n7eWWhNC1SdfM_!!6000000004980-0-tbvideo.jpg" controls playsinline preload="none" width="340" style="max-width:100%;border-radius:12px;"></video> |
    * 
    * @param request - VideoTranslationRequest
    * @returns VideoTranslationResponse
