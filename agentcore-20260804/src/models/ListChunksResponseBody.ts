@@ -2,6 +2,132 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class ListChunksResponseBodyItemsLocation extends $dara.Model {
+  /**
+   * @remarks
+   * The left, top, right, and bottom boundaries relative to the upper-left corner of the page. This parameter is omitted if the image cannot be located.
+   * 
+   * @example
+   * [50,80,850,620]
+   */
+  boxPx?: number[];
+  /**
+   * @remarks
+   * The start time in milliseconds relative to the beginning of the original media.
+   * 
+   * @example
+   * 768000
+   */
+  endMs?: number;
+  /**
+   * @remarks
+   * The sequence number of the image at the corresponding location, starting from 1.
+   * 
+   * @example
+   * 1
+   */
+  figure?: number;
+  /**
+   * @remarks
+   * page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
+   * 
+   * @example
+   * page
+   */
+  kind?: string;
+  /**
+   * @remarks
+   * The time in milliseconds of the video frame matched by visual search.
+   * 
+   * @example
+   * 754000
+   */
+  matchedFrameMs?: number;
+  /**
+   * @remarks
+   * The page number starting from 1. This parameter is returned only when kind is set to page.
+   * 
+   * @example
+   * 3
+   */
+  page?: number;
+  /**
+   * @remarks
+   * The width and height of the page in pixels. This parameter is omitted if the page cannot be located.
+   * 
+   * @example
+   * [1200,1600]
+   */
+  pageSizePx?: number[];
+  /**
+   * @remarks
+   * The paragraph number starting from 1. This parameter is returned only when kind is set to paragraph.
+   * 
+   * @example
+   * 5
+   */
+  paragraph?: number;
+  /**
+   * @remarks
+   * The slide number starting from 1. This parameter is returned only when kind is set to slide.
+   * 
+   * @example
+   * 2
+   */
+  slide?: number;
+  /**
+   * @remarks
+   * The start time in milliseconds relative to the beginning of the original media.
+   * 
+   * @example
+   * 750000
+   */
+  startMs?: number;
+  static names(): { [key: string]: string } {
+    return {
+      boxPx: 'boxPx',
+      endMs: 'endMs',
+      figure: 'figure',
+      kind: 'kind',
+      matchedFrameMs: 'matchedFrameMs',
+      page: 'page',
+      pageSizePx: 'pageSizePx',
+      paragraph: 'paragraph',
+      slide: 'slide',
+      startMs: 'startMs',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      boxPx: { 'type': 'array', 'itemType': 'number' },
+      endMs: 'number',
+      figure: 'number',
+      kind: 'string',
+      matchedFrameMs: 'number',
+      page: 'number',
+      pageSizePx: { 'type': 'array', 'itemType': 'number' },
+      paragraph: 'number',
+      slide: 'number',
+      startMs: 'number',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.boxPx)) {
+      $dara.Model.validateArray(this.boxPx);
+    }
+    if(Array.isArray(this.pageSizePx)) {
+      $dara.Model.validateArray(this.pageSizePx);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListChunksResponseBodyItems extends $dara.Model {
   /**
    * @remarks
@@ -13,7 +139,7 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   assetId?: string;
   /**
    * @remarks
-   * The logical sequence number starting from 1 within the published asset. Re-chunking may change the sequence number. When editing, you must pass back the chunkToken of this item at the same time.
+   * The logical sequence number starting from 1 within the published asset. Re-chunking may change the sequence number. You must pass back the chunkToken of this item when editing.
    * 
    * @example
    * 1
@@ -21,7 +147,7 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   chunkSeq?: number;
   /**
    * @remarks
-   * The number of UTF-16 code units in the chunk content. This uses the same ChunkSize metric as EB.
+   * The number of UTF-16 code units in the chunk content, following the ChunkSize metric of EB.
    * 
    * @example
    * 512
@@ -29,12 +155,20 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   chunkSize?: number;
   /**
    * @remarks
-   * The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token.
+   * The opaque token that must be passed back exactly as received during updates. The token is validated against the current published results at the beginning of the request. An error is returned if the token has expired. The token does not track new concurrently published results after a simple start or stop operation. Do not parse or generate this token.
    * 
    * @example
    * ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
    */
   chunkToken?: string;
+  /**
+   * @remarks
+   * TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video clips.
+   * 
+   * @example
+   * IMAGE
+   */
+  chunkType?: string;
   /**
    * @remarks
    * The content of the currently published chunk.
@@ -45,6 +179,14 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   content?: string;
   /**
    * @remarks
+   * OCR indicates recognized text, CAPTION indicates an image caption, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates a subtitle, MIXED indicates multiple sources, and NONE indicates no text.
+   * 
+   * @example
+   * OCR
+   */
+  contentSource?: string;
+  /**
+   * @remarks
    * The creation time in ISO 8601 UTC format.
    * 
    * @example
@@ -53,7 +195,7 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
+   * Disabled chunks are not included in searches. Administrative permissions are still required for chunk O&M queries.
    * 
    * @example
    * true
@@ -69,7 +211,20 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * Uses the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
+   * The document page number, paragraph, full image, or the start and end time of the audio or video.
+   */
+  location?: ListChunksResponseBodyItemsLocation;
+  /**
+   * @remarks
+   * The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token exactly as received to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again if the token expires.
+   * 
+   * @example
+   * mt-example
+   */
+  mediaToken?: string;
+  /**
+   * @remarks
+   * The location in the original file, following the EB format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
    * 
    * @example
    * p.3
@@ -77,7 +232,7 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   sourceLocation?: string;
   /**
    * @remarks
-   * The hierarchical title path where the chunk is located. This parameter is not returned if the path cannot be located.
+   * The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.
    * 
    * @example
    * Product Guide > Configuration
@@ -97,10 +252,14 @@ export class ListChunksResponseBodyItems extends $dara.Model {
       chunkSeq: 'chunkSeq',
       chunkSize: 'chunkSize',
       chunkToken: 'chunkToken',
+      chunkType: 'chunkType',
       content: 'content',
+      contentSource: 'contentSource',
       createdAt: 'createdAt',
       enabled: 'enabled',
       fileName: 'fileName',
+      location: 'location',
+      mediaToken: 'mediaToken',
       sourceLocation: 'sourceLocation',
       titlePath: 'titlePath',
       updatedAt: 'updatedAt',
@@ -113,10 +272,14 @@ export class ListChunksResponseBodyItems extends $dara.Model {
       chunkSeq: 'number',
       chunkSize: 'number',
       chunkToken: 'string',
+      chunkType: 'string',
       content: 'string',
+      contentSource: 'string',
       createdAt: 'string',
       enabled: 'boolean',
       fileName: 'string',
+      location: ListChunksResponseBodyItemsLocation,
+      mediaToken: 'string',
       sourceLocation: 'string',
       titlePath: 'string',
       updatedAt: 'string',
@@ -124,6 +287,9 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   }
 
   validate() {
+    if(this.location && typeof (this.location as any).validate === 'function') {
+      (this.location as any).validate();
+    }
     super.validate();
   }
 
@@ -151,12 +317,12 @@ export class ListChunksResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The currently published chunks. Chunks within a single asset are sorted by chunkSeq. Chunks across assets are sorted by assetId and chunkSeq.
+   * The currently published chunks. Chunks are sorted by chunkSeq within a single asset, and by assetId and chunkSeq across multiple assets.
    */
   items?: ListChunksResponseBodyItems[];
   /**
    * @remarks
-   * The page size used for the current request.
+   * The page size used for this request.
    * 
    * @example
    * 20
@@ -164,7 +330,7 @@ export class ListChunksResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The description of the data masking result.
+   * The description of the masking result.
    * 
    * @example
    * success
@@ -172,7 +338,7 @@ export class ListChunksResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The token for the next page. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.
+   * The token used to retrieve the next page of results. Pass the nextToken value from the previous response to continue pagination. If the value is empty, all results have been returned.
    * 
    * @example
    * opaque-next-token
@@ -180,7 +346,7 @@ export class ListChunksResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request tracking ID.
+   * The request trace ID.
    * 
    * @example
    * 01A00000-0000-0000-0000-000000000001
@@ -193,7 +359,7 @@ export class ListChunksResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * Returned only when assetId is specified. This parameter indicates the total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is not returned for cross-asset queries.
+   * The total number of chunks that match the filter conditions in the currently published generation of the asset. This parameter is returned only when assetId is specified and is not returned for cross-asset queries.
    * 
    * @example
    * 1

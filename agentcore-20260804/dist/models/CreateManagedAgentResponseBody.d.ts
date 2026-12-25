@@ -1,6 +1,16 @@
 import * as $dara from '@darabonba/typescript';
 export declare class CreateManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Model {
     /**
+     * @example
+     * ap-0123456789abcdef0
+     */
+    accessPointId?: string;
+    /**
+     * @example
+     * 0123456789
+     */
+    fileSystemId?: string;
+    /**
      * @remarks
      * The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
      *

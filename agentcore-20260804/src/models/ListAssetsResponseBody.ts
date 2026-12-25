@@ -45,7 +45,7 @@ export class ListAssetsResponseBodyItemsChunkConfigurationPreprocessRules extend
 export class ListAssetsResponseBodyItemsChunkConfiguration extends $dara.Model {
   /**
    * @remarks
-   * This parameter is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+   * Required when the strategy is BY_HEADING, with a range of 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class ListAssetsResponseBodyItemsChunkConfiguration extends $dara.Model {
   headingLevel?: number;
   /**
    * @remarks
-   * The value ranges from 1 to 6,000 characters, following the character length standard of EB, not the number of tokens. If omitted, the server-side default value is used.
+   * Ranges from 1 to 6,000 characters. This follows the character length metric of EB and is not the token count. If omitted, the server default value is used.
    * 
    * @example
    * 512
@@ -61,7 +61,7 @@ export class ListAssetsResponseBodyItemsChunkConfiguration extends $dara.Model {
   maxChunkSize?: number;
   /**
    * @remarks
-   * This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+   * Takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The length after overlapping must not exceed the maximum chunk length. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
    * 
    * @example
    * 40
@@ -74,7 +74,7 @@ export class ListAssetsResponseBodyItemsChunkConfiguration extends $dara.Model {
   preprocessRules?: ListAssetsResponseBodyItemsChunkConfigurationPreprocessRules;
   /**
    * @remarks
-   * This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.
+   * Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.
    * 
    * @example
    * \n\n
@@ -82,7 +82,7 @@ export class ListAssetsResponseBodyItemsChunkConfiguration extends $dara.Model {
   separator?: string;
   /**
    * @remarks
-   * The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the first phase.
+   * The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the current phase.
    * 
    * This parameter is required.
    * 
@@ -127,7 +127,7 @@ export class ListAssetsResponseBodyItemsChunkConfiguration extends $dara.Model {
 export class ListAssetsResponseBodyItemsLastError extends $dara.Model {
   /**
    * @remarks
-   * The stable product error code. This code does not return internal task IDs, stack traces, or storage addresses.
+   * The stable product error code. Internal task identifiers, stack traces, and storage addresses are not returned.
    * 
    * @example
    * ProcessingFailed
@@ -135,7 +135,7 @@ export class ListAssetsResponseBodyItemsLastError extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The masked error summary that can be displayed to users.
+   * The sanitized error summary that can be displayed to users.
    * 
    * @example
    * File parsing failed
@@ -167,7 +167,7 @@ export class ListAssetsResponseBodyItemsLastError extends $dara.Model {
 export class ListAssetsResponseBodyItemsMetadata extends $dara.Model {
   /**
    * @remarks
-   * The field name declared in the metadataSchema. It must not be duplicated within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by clients.
+   * The field name declared in metadataSchema. It must not be duplicated in the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by the client.
    * 
    * This parameter is required.
    * 
@@ -177,7 +177,7 @@ export class ListAssetsResponseBodyItemsMetadata extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and the value is populated by the schema. In UpdateAsset, omitting the field, setting it to null, or providing an empty string deletes the key, and unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with a time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
+   * The string parsed according to the schema type. If omitted or empty during upload, it indicates no value is assigned and is populated by the schema. In UpdateAsset, omitting, null, or an empty string indicates the deletion of the key, while unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
    * 
    * @example
    * engineering
@@ -209,7 +209,7 @@ export class ListAssetsResponseBodyItemsMetadata extends $dara.Model {
 export class ListAssetsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The stable ID of the asset. You can specify this ID when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives the ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. Setting overwrite=true allows you to register a new upload session for the same asset, and the previously published version continues to be used until the new result is published.
+   * The stable ID of the asset. You can specify it during creation. If assetId is not specified but clientToken is provided, the platform stably derives it based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. Setting overwrite=true allows you to register a new upload session for the same asset, and the old published version continues to be used before the new result is published.
    * 
    * @example
    * asset-001
@@ -217,12 +217,20 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   assetId?: string;
   /**
    * @remarks
-   * The effective chunking configuration used for processing this asset. Explicitly uploaded configurations take precedence over the knowledge base defaults. Subsequent modifications to the knowledge base configuration do not change this snapshot.
+   * The number of currently published audio chunks.
+   * 
+   * @example
+   * 0
+   */
+  audioChunkCount?: number;
+  /**
+   * @remarks
+   * The effective chunk configuration used for the current asset processing. Explicit upload configurations take precedence over knowledge base defaults. Subsequent modifications to the knowledge base configuration do not change this snapshot.
    */
   chunkConfiguration?: ListAssetsResponseBodyItemsChunkConfiguration;
   /**
    * @remarks
-   * The total number of chunks in the currently published result. This value is 0 before the first publication. During re-chunking or editing, the count still reflects the published result.
+   * The total number of chunks in the currently published result. This value is 0 before the first publication. It still counts the published result during rechunking or editing.
    * 
    * @example
    * 20
@@ -230,7 +238,7 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   chunkCount?: number;
   /**
    * @remarks
-   * The MIME type of the uploaded original file for this asset.
+   * The MIME type of the uploaded original file for the asset.
    * 
    * @example
    * application/pdf
@@ -246,7 +254,15 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.
+   * The total duration of the audio or video in milliseconds.
+   * 
+   * @example
+   * 3600000
+   */
+  durationMs?: number;
+  /**
+   * @remarks
+   * When disabled, the item is excluded from regular viewing, search, and download operations. Management APIs remain subject to administrative permissions.
    * 
    * @example
    * true
@@ -262,6 +278,14 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
+   * The number of chunks for standalone images and document-embedded images in the currently published result. This value is 0 when no images are published.
+   * 
+   * @example
+   * 2
+   */
+  imageChunkCount?: number;
+  /**
+   * @remarks
    * The knowledge base to which the asset belongs.
    * 
    * @example
@@ -270,12 +294,12 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The masked error for the current upload or processing. This error does not contain internal credentials, paths, or run IDs.
+   * The sanitized error for the current upload or processing operation. Internal credentials, paths, and run identifiers are excluded.
    */
   lastError?: ListAssetsResponseBodyItemsLastError;
   /**
    * @remarks
-   * The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving retrieval projections do not overwrite previous effective values until new results are published.
+   * The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving search projections do not overwrite old effective values until new results are published.
    * 
    * @example
    * [{"key":"department","value":"engineering"}]
@@ -283,7 +307,7 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   metadata?: ListAssetsResponseBodyItemsMetadata[];
   /**
    * @remarks
-   * The default name is the uploaded file name. You can modify the display name by calling UpdateAsset.
+   * The default value is the uploaded file name. You can modify the display name by calling UpdateAsset.
    * 
    * @example
    * guide.pdf
@@ -291,7 +315,7 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Indicates whether a published version exists and the asset is neither disabled nor deleted. This value may still be true if re-chunking or editing fails, and is false if the first processing fails.
+   * Indicates whether the published result is available. The value is true when a published version exists and the asset is neither disabled nor deleted. The value may remain true if rechunking or editing fails, and is false if the initial processing fails.
    * 
    * @example
    * true
@@ -315,7 +339,7 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   sourceModifiedTime?: number;
   /**
    * @remarks
-   * The import channel of the asset, such as UPLOAD or OSS. This value is recorded by the platform based on the trusted access path and is not used to grant access permissions.
+   * The asset import channel, such as UPLOAD or OSS. This is recorded by the platform based on the trusted access path and is not used to grant access permissions.
    * 
    * @example
    * UPLOAD
@@ -323,7 +347,7 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The URI of the original file source. This value is used only for tracing, does not authorize downloads, and does not trigger server-side fetching.
+   * The URI of the original source. This is used only for tracing, does not authorize downloads, and does not trigger server-side fetching.
    * 
    * @example
    * oss://source-bucket/path/guide.pdf
@@ -331,12 +355,20 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   sourceUri?: string;
   /**
    * @remarks
-   * The current upload or processing status of the document. Uploads, rebuilds, and chunk body edits are polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing is in progress, COMPLETED indicates the result is published, and FAILED indicates a final failure with lastError returned. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite uploads, rebuilds, or edits, and after failures, the published result remains readable if the enabled and deletion statuses allow it.
+   * The current upload or processing status of the document. Uploads, rebuilds, and chunk body edits are polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing, COMPLETED indicates successful publication, and FAILED indicates final failure with lastError returned. This does not represent the result of a specific historical request. There are no readable results if the first processing fails. During overwrite uploads, rebuilds, or edits, and after failures, published results remain readable if the enabled and deletion statuses allow.
    * 
    * @example
    * PROCESSING
    */
   status?: string;
+  /**
+   * @remarks
+   * The currently published asset tags. This is an empty array if no tags are applied.
+   * 
+   * @example
+   * ["设备维护"]
+   */
+  tags?: string[];
   /**
    * @remarks
    * The creation time in ISO 8601 UTC format.
@@ -345,6 +377,14 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
    * 2026-10-27T02:05:00Z
    */
   updatedAt?: string;
+  /**
+   * @remarks
+   * The number of published video chunks. Representative frames are not counted separately.
+   * 
+   * @example
+   * 120
+   */
+  videoChunkCount?: number;
   /**
    * @remarks
    * The workspace to which the asset belongs.
@@ -356,12 +396,15 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       assetId: 'assetId',
+      audioChunkCount: 'audioChunkCount',
       chunkConfiguration: 'chunkConfiguration',
       chunkCount: 'chunkCount',
       contentType: 'contentType',
       createdAt: 'createdAt',
+      durationMs: 'durationMs',
       enabled: 'enabled',
       fileName: 'fileName',
+      imageChunkCount: 'imageChunkCount',
       knowledgeBaseId: 'knowledgeBaseId',
       lastError: 'lastError',
       metadata: 'metadata',
@@ -372,7 +415,9 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
       sourceType: 'sourceType',
       sourceUri: 'sourceUri',
       status: 'status',
+      tags: 'tags',
       updatedAt: 'updatedAt',
+      videoChunkCount: 'videoChunkCount',
       workspaceId: 'workspaceId',
     };
   }
@@ -380,12 +425,15 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       assetId: 'string',
+      audioChunkCount: 'number',
       chunkConfiguration: ListAssetsResponseBodyItemsChunkConfiguration,
       chunkCount: 'number',
       contentType: 'string',
       createdAt: 'string',
+      durationMs: 'number',
       enabled: 'boolean',
       fileName: 'string',
+      imageChunkCount: 'number',
       knowledgeBaseId: 'string',
       lastError: ListAssetsResponseBodyItemsLastError,
       metadata: { 'type': 'array', 'itemType': ListAssetsResponseBodyItemsMetadata },
@@ -396,7 +444,9 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
       sourceType: 'string',
       sourceUri: 'string',
       status: 'string',
+      tags: { 'type': 'array', 'itemType': 'string' },
       updatedAt: 'string',
+      videoChunkCount: 'number',
       workspaceId: 'string',
     };
   }
@@ -410,6 +460,9 @@ export class ListAssetsResponseBodyItems extends $dara.Model {
     }
     if(Array.isArray(this.metadata)) {
       $dara.Model.validateArray(this.metadata);
+    }
+    if(Array.isArray(this.tags)) {
+      $dara.Model.validateArray(this.tags);
     }
     super.validate();
   }
@@ -438,12 +491,12 @@ export class ListAssetsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The asset details on the current page, sorted in descending order by the most recent upload acceptance time and assetId. Asynchronous index updates may cause brief sorting delays after new uploads or overwrites.
+   * The asset details on the current page, sorted in descending order by the latest upload acceptance time and assetId. Asynchronous index updates may cause brief delays in sorting after new uploads or overwrites.
    */
   items?: ListAssetsResponseBodyItems[];
   /**
    * @remarks
-   * The page size used for this request.
+   * The page size used for the current request.
    * 
    * @example
    * 20
@@ -451,7 +504,7 @@ export class ListAssetsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The description of the masked result.
+   * The description of the data masking result.
    * 
    * @example
    * success
@@ -459,7 +512,7 @@ export class ListAssetsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Pass this value as is to continue pagination. If this value is empty, pagination ends. Do not use totalCount to determine the next page. Cross-page snapshots are not guaranteed during concurrent uploads, overwrites, deletions, or status changes.
+   * Pass this value as is to continue pagination. If it is empty, pagination ends. Do not use totalCount to determine the next page. Cross-page snapshots are not guaranteed during concurrent uploads, overwrites, deletions, or status changes.
    * 
    * @example
    * opaque-next-token
@@ -480,7 +533,7 @@ export class ListAssetsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The number of undeleted assets that meet the file name prefix and status filter conditions for this request. This count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. The first request after a cold cache or expiration synchronously scans the count. Concurrent scans do not guarantee transactional snapshots or exact consistency with the current page, and cannot be used for quota validation or determining the next page.
+   * The count of undeleted assets that meet the file name prefix and status filter conditions of the current request. This count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. The first request after a cold cache or expiration synchronously scans the count. Concurrent scans do not guarantee transactional snapshots or exact consistency with the current page, and cannot be used for quota verification or determining the next page.
    * 
    * @example
    * 120

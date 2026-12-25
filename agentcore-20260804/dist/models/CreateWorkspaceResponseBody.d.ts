@@ -51,7 +51,7 @@ export declare class CreateWorkspaceResponseBodyDataNetworkConfigurationVpc exte
 export declare class CreateWorkspaceResponseBodyDataNetworkConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The configuration value of the private ingress switch.
+     * The configuration value for the private ingress switch.
      *
      * @example
      * true
@@ -75,7 +75,7 @@ export declare class CreateWorkspaceResponseBodyDataNetworkConfiguration extends
     publicIngressEnabled?: boolean;
     /**
      * @remarks
-     * The VPC network configuration of the user.
+     * The network configuration of the user VPC.
      */
     vpc?: CreateWorkspaceResponseBodyDataNetworkConfigurationVpc;
     static names(): {
@@ -124,7 +124,7 @@ export declare class CreateWorkspaceResponseBodyDataTags extends $dara.Model {
 export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The AI Registry namespace ID. This value is returned after the related resources are bound and may be empty during initialization.
+     * The AI Registry namespace ID. This value is returned after related resources are bound and may be empty during initialization.
      *
      * @example
      * namespace-0123456789abcdef
@@ -151,7 +151,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     bucketName?: string;
     /**
      * @remarks
-     * The CloudMonitor workspace ID. This value is returned after the related resources are bound and may be empty during initialization.
+     * The CloudMonitor workspace ID. This value is returned after related resources are bound and may be empty during initialization.
      *
      * @example
      * cms-ws-0123456789abcdef
@@ -162,7 +162,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     cmsWorkspaceId?: string;
     /**
      * @remarks
-     * The time when the workspace was created. The time is in the ISO 8601 format.
+     * The time when the workspace was created, in ISO 8601 format.
      *
      * This parameter is required.
      *
@@ -185,7 +185,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     networkConfiguration?: CreateWorkspaceResponseBodyDataNetworkConfiguration;
     /**
      * @remarks
-     * The ID of the region where the workspace is located.
+     * The region ID of the workspace.
      *
      * @example
      * cn-hangzhou
@@ -238,7 +238,7 @@ export declare class CreateWorkspaceResponseBodyData extends $dara.Model {
     tags?: CreateWorkspaceResponseBodyDataTags[];
     /**
      * @remarks
-     * The ID of the tenant to which the workspace belongs.
+     * The ID of the tenant.
      *
      * @example
      * tenant-123456

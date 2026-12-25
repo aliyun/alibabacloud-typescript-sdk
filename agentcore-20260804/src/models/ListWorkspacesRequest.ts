@@ -13,7 +13,7 @@ export class ListWorkspacesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The cursor used to query the next page.
+   * The cursor for querying the next page.
    * 
    * @example
    * d29ya3NwYWNlLW9mZnNldDoyMA
@@ -21,7 +21,7 @@ export class ListWorkspacesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * If specified, only workspaces that belong to the resource group are returned.
+   * If specified, only workspaces that belong to this resource group are returned.
    * 
    * @example
    * rg-acfm1234567890

@@ -5,7 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCustomAgentRequestBodyAgenticFsMounts extends $dara.Model {
   /**
    * @remarks
-   * The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.
+   * The ID of the NAS access point. It is optional and provided in pairs with fileSystemId. It must correspond to the server and is used for form population and RAM authorization.
+   * 
+   * @example
+   * ap-0123456789abcdef0
+   */
+  accessPointId?: string;
+  /**
+   * @remarks
+   * The ID of the NAS file system. It is optional and provided in pairs with accessPointId. It must correspond to the server and is used for form population and RAM authorization.
+   * 
+   * @example
+   * 0123456789
+   */
+  fileSystemId?: string;
+  /**
+   * @remarks
+   * The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.
    * 
    * @example
    * /mnt/agenticfs/data
@@ -13,7 +29,7 @@ export class UpdateCustomAgentRequestBodyAgenticFsMounts extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The existing non-empty relative directory under the access point. This parameter is required for each mount item. Root directories, absolute paths, or parent directory traversals are not allowed.
+   * An existing non-empty relative directory under the access point. It is required for each mount item and verified by the backend. Root directories, absolute paths, or parent directory jumps are not allowed.
    * 
    * @example
    * workspace/data
@@ -21,7 +37,7 @@ export class UpdateCustomAgentRequestBodyAgenticFsMounts extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write. If omitted, the default value is false.
+   * Specifies whether the mount is read-only. true indicates read-only, and false indicates read and write. The default value is false when omitted.
    * 
    * @example
    * false
@@ -29,7 +45,7 @@ export class UpdateCustomAgentRequestBodyAgenticFsMounts extends $dara.Model {
   readOnly?: boolean;
   /**
    * @remarks
-   * The domain name of the access point. This parameter is required for each mount item. It is the DomainName in the response of the NAS ListAccessPoints operation and does not include a protocol, port, or path.
+   * The domain name of the access point. It is required for each mount item and verified by the backend. It is the DomainName from the NAS ListAccessPoints response and does not include a protocol, port, or path.
    * 
    * @example
    * ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com
@@ -37,6 +53,8 @@ export class UpdateCustomAgentRequestBodyAgenticFsMounts extends $dara.Model {
   server?: string;
   static names(): { [key: string]: string } {
     return {
+      accessPointId: 'accessPointId',
+      fileSystemId: 'fileSystemId',
       mountPath: 'mountPath',
       path: 'path',
       readOnly: 'readOnly',
@@ -46,6 +64,8 @@ export class UpdateCustomAgentRequestBodyAgenticFsMounts extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      accessPointId: 'string',
+      fileSystemId: 'string',
       mountPath: 'string',
       path: 'string',
       readOnly: 'boolean',
@@ -73,7 +93,7 @@ export class UpdateCustomAgentRequestBodyArtifactCode extends $dara.Model {
   entrypoint?: string;
   /**
    * @remarks
-   * The identifier of the code runtime environment, such as python3.12. When you create or switch the environment, use the identifier returned by ListAgentCodeRuntimes. The identifier is verified by the current version catalog and is not a fixed enum value.
+   * The identifier of the code runtime environment, such as python3.12. When you create or switch the environment, use the identifier returned by ListAgentCodeRuntimes. The identifier is verified by the current version catalog and is not a fixed enumeration.
    * 
    * @example
    * python3.12
@@ -123,7 +143,7 @@ export class UpdateCustomAgentRequestBodyArtifactContainer extends $dara.Model {
   accountType?: string;
   /**
    * @remarks
-   * The optional executable program and startup parameters. If specified, this parameter must be a non-empty string. If you submit the container object but do not specify entrypoint, the default startup method of the image is used. Quotes and escape characters are supported. Variables, pipes, and logical operations are not automatically expanded.
+   * The optional executable program and startup parameters. If specified, this parameter must be a non-empty string. If you submit the container object without specifying entrypoint, the default startup method of the image is used. Quotes and escape characters are supported. Variables, pipes, and logical operations are not automatically expanded.
    * 
    * @example
    * python app.py
@@ -171,10 +191,7 @@ export class UpdateCustomAgentRequestBodyArtifactContainer extends $dara.Model {
   tag?: string;
   /**
    * @remarks
-   * The type of the image source. Valid values:
-   * - acr: ACR image.
-   * - custom: Custom image source.
-   * For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
+   * The type of the image source. A value of acr indicates an ACR image. A value of custom indicates a custom image source. For the configuration of the corresponding source, see the descriptions of artifact.container and customImage.
    * 
    * @example
    * acr
@@ -218,7 +235,7 @@ export class UpdateCustomAgentRequestBodyArtifactContainer extends $dara.Model {
 export class UpdateCustomAgentRequestBodyArtifact extends $dara.Model {
   /**
    * @remarks
-   * The code package deployment configuration. This parameter is mutually exclusive with container. You must specify sourceUri, languageRuntime, and entrypoint at the same time, and fill in artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be provided by the caller within the package.
+   * The code package deployment configuration. This parameter is mutually exclusive with container. You must specify sourceUri, languageRuntime, and entrypoint at the same time, and specify artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be provided by the caller within the package.
    */
   code?: UpdateCustomAgentRequestBodyArtifactCode;
   /**
@@ -268,7 +285,7 @@ export class UpdateCustomAgentRequestBodyArtifact extends $dara.Model {
 export class UpdateCustomAgentRequestBodyCustomImagePullNetwork extends $dara.Model {
   /**
    * @remarks
-   * The vSwitch ID. This parameter is required when type is set to vpc. It must belong to the selected VPC.
+   * Required when type=vpc. It must belong to the selected VPC.
    * 
    * @example
    * sg-example
@@ -276,7 +293,7 @@ export class UpdateCustomAgentRequestBodyCustomImagePullNetwork extends $dara.Mo
   securityGroupId?: string;
   /**
    * @remarks
-   * The type of the pull network. This parameter is required and verified by the backend when submitting `pullNetwork`. The default value for new creations is public network, which is independent of the agent runtime network.
+   * Required when submitting pullNetwork and verified by the backend. The default is the public network for new creations. It is independent of the agent runtime network.
    * 
    * @example
    * public
@@ -284,7 +301,7 @@ export class UpdateCustomAgentRequestBodyCustomImagePullNetwork extends $dara.Mo
   type?: string;
   /**
    * @remarks
-   * The vSwitch ID. This parameter is required when type is set to vpc. It must belong to the selected VPC.
+   * Required when type=vpc. It must belong to the selected VPC.
    * 
    * @example
    * vsw-example
@@ -292,7 +309,7 @@ export class UpdateCustomAgentRequestBodyCustomImagePullNetwork extends $dara.Mo
   vSwitchId?: string;
   /**
    * @remarks
-   * The VPC ID. This parameter is required when type is set to vpc. The associated account and region are verified by the backend.
+   * Required when type=vpc. The associated account and region are verified by the backend.
    * 
    * @example
    * vpc-example
@@ -328,7 +345,7 @@ export class UpdateCustomAgentRequestBodyCustomImagePullNetwork extends $dara.Mo
 export class UpdateCustomAgentRequestBodyCustomImage extends $dara.Model {
   /**
    * @remarks
-   * The image address. This parameter is required and verified by the backend when submitting `customImage`. It must be a complete registry[:port]/repository:tag or registry[:port]/repository@sha256:digest format. Multi-level paths are supported. It does not include a protocol or user information.
+   * Required when submitting customImage and verified by the backend. It is the complete registry[:port]/repository:tag or registry[:port]/repository@sha256:digest. It supports multi-level paths and does not include a protocol or user information.
    * 
    * @example
    * registry.example.com/team/agent:v1
@@ -336,7 +353,7 @@ export class UpdateCustomAgentRequestBodyCustomImage extends $dara.Model {
   image?: string;
   /**
    * @remarks
-   * The password or token for the repository.
+   * The password or token for the current repository.
    * 
    * @example
    * example-registry-token
@@ -344,7 +361,7 @@ export class UpdateCustomAgentRequestBodyCustomImage extends $dara.Model {
   password?: string;
   /**
    * @remarks
-   * The independent pull network configuration. This parameter is required and verified by the backend when submitting `customImage`. For public networks, only pass type=public.
+   * Required when submitting customImage and verified by the backend. It is the complete independent pull network configuration. For the public network, only pass type=public.
    */
   pullNetwork?: UpdateCustomAgentRequestBodyCustomImagePullNetwork;
   /**
@@ -357,7 +374,7 @@ export class UpdateCustomAgentRequestBodyCustomImage extends $dara.Model {
   skipTlsVerify?: boolean;
   /**
    * @remarks
-   * The username for the repository.
+   * The username for the current repository.
    * 
    * @example
    * reader
@@ -442,7 +459,7 @@ export class UpdateCustomAgentRequestBodyEnvironmentVariables extends $dara.Mode
 export class UpdateCustomAgentRequestBodyEnvironment extends $dara.Model {
   /**
    * @remarks
-   * The complete list of user environment variables. A non-empty list replaces the original list entirely, and an empty array clears the list. The name of each item must be non-empty and unique in the list. The value must be a string, and empty strings are allowed.
+   * The complete list of user environment variables. A non-empty list replaces the original list as a whole, and an empty array clears the list. The name of each item must be non-empty and unique in the list. The value must be a string, and empty strings are allowed.
    */
   variables?: UpdateCustomAgentRequestBodyEnvironmentVariables[];
   static names(): { [key: string]: string } {
@@ -472,7 +489,7 @@ export class UpdateCustomAgentRequestBodyEnvironment extends $dara.Model {
 export class UpdateCustomAgentRequestBodyHealthCheck extends $dara.Model {
   /**
    * @remarks
-   * This parameter does not take effect. Omit this parameter.
+   * This parameter is currently invalid. Omit this field.
    * 
    * @example
    * 1
@@ -498,7 +515,7 @@ export class UpdateCustomAgentRequestBodyHealthCheck extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The port accessed for health checks. This parameter is required when health checks are configured. Valid values: 1 to 65535.
+   * The port accessed for health checks. This field is required when configuring a health check. Valid values: 1 to 65535.
    * 
    * @example
    * 8080
@@ -506,7 +523,7 @@ export class UpdateCustomAgentRequestBodyHealthCheck extends $dara.Model {
   port?: number;
   /**
    * @remarks
-   * The timeout period for a single health check, in seconds. It must be a positive integer and less than intervalSeconds. If omitted, the default value is 2.
+   * The timeout for a single health check, in seconds. It must be a positive integer and less than intervalSeconds. If omitted, the default value is 2.
    * 
    * @example
    * 2
@@ -514,7 +531,7 @@ export class UpdateCustomAgentRequestBodyHealthCheck extends $dara.Model {
   timeoutSeconds?: number;
   /**
    * @remarks
-   * The number of consecutive health check failures required to mark the target as unhealthy. It must be a positive integer. If omitted, the default value is 3.
+   * The number of consecutive health check failures required to mark the instance as unhealthy. It must be a positive integer. If omitted, the default value is 3.
    * 
    * @example
    * 3
@@ -594,7 +611,7 @@ export class UpdateCustomAgentRequestBodyLoggingSls extends $dara.Model {
 export class UpdateCustomAgentRequestBodyLogging extends $dara.Model {
   /**
    * @remarks
-   * The Simple Log Service log delivery destination. When you update this object, project and logstore must be provided at the same time and cannot be empty.
+   * The Simple Log Service log delivery destination. When you update this object, you must specify both project and logstore, and they cannot be empty.
    */
   sls?: UpdateCustomAgentRequestBodyLoggingSls;
   static names(): { [key: string]: string } {
@@ -651,7 +668,7 @@ export class UpdateCustomAgentRequestBodyNetworkAccessInternet extends $dara.Mod
 export class UpdateCustomAgentRequestBodyNetworkAccessVpc extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow the agent to access the user VPC configured in the workspace. A Boolean value must be provided when you configure accessVpc. For this configuration to take effect, the workspace must also allow VPC access.
+   * Specifies whether to allow the agent to access the user VPC configured for the workspace. A Boolean value must be provided when you configure accessVpc. For this configuration to take effect, the workspace must also allow VPC access.
    */
   enabled?: boolean;
   static names(): { [key: string]: string } {
@@ -745,7 +762,7 @@ export class UpdateCustomAgentRequestBodyObservability extends $dara.Model {
 export class UpdateCustomAgentRequestBodyOssMounts extends $dara.Model {
   /**
    * @remarks
-   * The name of the OSS bucket. This parameter is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.
+   * The name of the OSS bucket. This field is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.
    * 
    * @example
    * my-agent-data
@@ -753,7 +770,7 @@ export class UpdateCustomAgentRequestBodyOssMounts extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.
+   * The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.
    * 
    * @example
    * /mnt/oss/train
@@ -761,7 +778,7 @@ export class UpdateCustomAgentRequestBodyOssMounts extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.
+   * This field is required for each OSS mount item. Pass / to mount the entire bucket, or pass a non-empty object prefix such as datasets/train. Path segments like .. are not supported.
    * 
    * @example
    * datasets/train
@@ -769,7 +786,7 @@ export class UpdateCustomAgentRequestBodyOssMounts extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write. If omitted, the default value is false.
+   * Specifies whether the mount is read-only. true indicates read-only, and false indicates read and write. The default value is false when omitted.
    */
   readOnly?: boolean;
   static names(): { [key: string]: string } {
@@ -802,7 +819,7 @@ export class UpdateCustomAgentRequestBodyOssMounts extends $dara.Model {
 export class UpdateCustomAgentRequestBodyProtocolPaths extends $dara.Model {
   /**
    * @remarks
-   * The usage description of the current API path.
+   * The purpose description of the current API path.
    * 
    * @example
    * AG-UI conversation API
@@ -855,9 +872,9 @@ export class UpdateCustomAgentRequestBodyProtocol extends $dara.Model {
   /**
    * @remarks
    * The invocation protocol type. Valid values:
-   * - agui: AG-UI protocol
-   * - openai-chat-completion: OpenAI Chat Completions compatible protocol
-   * - custom: custom protocol
+   * - agui: AG-UI protocol.
+   * - openai-chat-completion: OpenAI Chat Completions compatible protocol.
+   * - custom: Custom protocol.
    * 
    * This parameter is required.
    * 
@@ -899,10 +916,7 @@ export class UpdateCustomAgentRequestBodyProtocol extends $dara.Model {
 export class UpdateCustomAgentRequestBodyRuntimeCompute extends $dara.Model {
   /**
    * @remarks
-   * The computing specification. Valid values:
-   * - INTERACTIVE: 1 vCPU and 2 GiB of memory.
-   * - STANDARD: 2 vCPUs and 4 GiB of memory.
-   * - HEAVY: 4 vCPUs and 8 GiB of memory.
+   * The compute specification. Valid values: INTERACTIVE: 1 vCPU and 2 GiB of memory; STANDARD: 2 vCPUs and 4 GiB of memory; HEAVY: 4 vCPUs and 8 GiB of memory.
    * 
    * This parameter is required.
    * 
@@ -934,22 +948,26 @@ export class UpdateCustomAgentRequestBodyRuntimeCompute extends $dara.Model {
 export class UpdateCustomAgentRequestBodyRuntimeHpa extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable elastic scaling. Default value: false.
+   * The elasticity switch. For Router and hybrid ingress, omit this field or keep the original value, and use UpdateServiceEndpoint to switch the switch. Direct switching returns InvalidParameter.Runtime.Hpa.Enabled. For compatibility with legacy forms, if you submit runtime.compute.computeClass, enabled=true, and the other four non-empty HPA fields at the same time, the original switch is retained. If the original value is false, the return value and query result remain false even if the update is successful. For pure GATEWAY_API default ingress, you can modify the switch by using this operation.
    * 
-   * This parameter is required.
+   * @example
+   * false
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The maximum number of concurrent sessions allowed for a single instance. Valid values: 1 to 20. Default value: 20.
+   * The upper limit of concurrent sessions per instance. Valid values: 1 to 100. If omitted, the original value is retained. If you explicitly pass null, the value is restored to 20. For example, if the original value is 5 and you only update the idle timeout, the value remains 5.
    * 
    * @example
    * 20
+   * 
+   * **if can be null:**
+   * true
    */
   maxConcurrentSessionsPerSandbox?: number;
   /**
    * @remarks
-   * The upper limit of the number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.
+   * The upper limit of the instance count. Valid values: 0 to 100. The value cannot be less than the updated lower limit. If omitted, the original value is retained. You can modify this parameter when the default endpoint inherits the agent configuration. If an independent elastic policy already exists, use UpdateServiceEndpoint to modify it.
    * 
    * @example
    * 10
@@ -957,7 +975,7 @@ export class UpdateCustomAgentRequestBodyRuntimeHpa extends $dara.Model {
   maxSandboxCount?: number;
   /**
    * @remarks
-   * The lower limit of the number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.
+   * The lower limit of the instance count. Valid values: 0 to 100. The value cannot exceed the updated upper limit. If omitted, the original value is retained. You can modify this parameter when the default endpoint inherits the agent configuration. If an independent elastic policy already exists, use UpdateServiceEndpoint to modify it.
    * 
    * @example
    * 1
@@ -965,10 +983,13 @@ export class UpdateCustomAgentRequestBodyRuntimeHpa extends $dara.Model {
   minSandboxCount?: number;
   /**
    * @remarks
-   * The maximum idle time of a session, in seconds. Valid values: 60 to 86400. Default value: 600.
+   * The session idle timeout, in seconds. Valid values: 20 to 86400. If omitted, the original value is retained. If you explicitly pass null, the value is restored to 600 seconds. For example, if the original value is 3600 and you only update the concurrency limit, the value remains 3600.
    * 
    * @example
    * 600
+   * 
+   * **if can be null:**
+   * true
    */
   sessionTtlSeconds?: number;
   static names(): { [key: string]: string } {
@@ -1003,7 +1024,7 @@ export class UpdateCustomAgentRequestBodyRuntimeHpa extends $dara.Model {
 export class UpdateCustomAgentRequestBodyRuntimeSessionPolicy extends $dara.Model {
   /**
    * @remarks
-   * The name of the request header for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.
+   * The name of the request header used for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.
    * 
    * @example
    * X-Session-Id
@@ -1011,11 +1032,7 @@ export class UpdateCustomAgentRequestBodyRuntimeSessionPolicy extends $dara.Mode
   headerName?: string;
   /**
    * @remarks
-   * The session policy type. Valid values:
-   * - AFFINITY: Session affinity.
-   * - ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified by headerName.
-   * - ISOLATED_COOKIE: Not recommended.
-   * - DISABLED: A compatibility option. The response returns AFFINITY.
+   * The type of the session policy. Valid values: AFFINITY: session affinity; ISOLATED_HEADER_FIELD: uses the request header specified by headerName to associate sessions; ISOLATED_COOKIE: not recommended; DISABLED: compatibility option, where the response returns AFFINITY.
    * 
    * This parameter is required.
    * 
@@ -1049,21 +1066,17 @@ export class UpdateCustomAgentRequestBodyRuntimeSessionPolicy extends $dara.Mode
 export class UpdateCustomAgentRequestBodyRuntime extends $dara.Model {
   /**
    * @remarks
-   * The compute resource configuration of the agent runtime instance.
-   * 
-   * This parameter is required.
+   * The compute specification. If a complete runtime configuration already exists, you can update this parameter individually. If omitted, the original value is retained. When you submit compute, you must specify computeClass.
    */
   compute?: UpdateCustomAgentRequestBodyRuntimeCompute;
   /**
    * @remarks
-   * The elastic and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.
+   * The elasticity and session configuration. Fields are merged, and omitted items retain their original values. You can update the concurrency limit or idle timeout individually without submitting enabled or the upper and lower limits of the instance count. For the default endpoints of Router and hybrid ingress, use UpdateServiceEndpoint to switch elasticity.
    */
   hpa?: UpdateCustomAgentRequestBodyRuntimeHpa;
   /**
    * @remarks
-   * The session policy configuration, which is used to set the session association method for requests.
-   * 
-   * This parameter is required.
+   * The session policy. If a complete runtime configuration already exists, you can update this parameter individually. If omitted, the original value is retained. When you submit sessionPolicy, you must specify type.
    */
   sessionPolicy?: UpdateCustomAgentRequestBodyRuntimeSessionPolicy;
   static names(): { [key: string]: string } {
@@ -1119,7 +1132,7 @@ export class UpdateCustomAgentRequestBody extends $dara.Model {
   accessScope?: string;
   /**
    * @remarks
-   * The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list and `ossMounts` can contain a maximum of 10 items in total. If omitted or set to `[]` during creation, it indicates no mounts. If omitted during an update, the original value is retained. If set to `[]`, the list is cleared. `null` is not accepted.
+   * The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list and ossMounts can have a total of up to 10 items. Omitting it or passing [] during creation indicates no mounts. Omitting it during an update retains the original value, and passing [] clears it. It does not accept null.
    */
   agenticFsMounts?: UpdateCustomAgentRequestBodyAgenticFsMounts[];
   /**
@@ -1129,12 +1142,12 @@ export class UpdateCustomAgentRequestBody extends $dara.Model {
   artifact?: UpdateCustomAgentRequestBodyArtifact;
   /**
    * @remarks
-   * If omitted, the original source is retained. A complete submission indicates that the custom image is actively updated. You do not need to submit this parameter if only the port and startup command are changed.
+   * Omitting it retains the source. Submitting it completely indicates actively updating the custom image. You do not need to submit it if only the port and startup command change.
    */
   customImage?: UpdateCustomAgentRequestBodyCustomImage;
   /**
    * @remarks
-   * The description of the agent purpose. The maximum length is 1024 characters after leading and trailing spaces are removed. If omitted, the original value is retained. Pass null to clear the description.
+   * The description of the agent purpose. The maximum length is 1024 characters after removing leading and trailing spaces. Omitting it retains the original value. Passing null clears the description.
    * 
    * @example
    * Custom agent that provides conversation services
@@ -1142,22 +1155,22 @@ export class UpdateCustomAgentRequestBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The user environment variable configuration for the agent process. If the entire environment object is omitted, the original values are retained. If variables is provided, the entire list is replaced, and the variables to be retained must be submitted together. Setting variables to an empty array [], setting environment to null, or providing environment but omitting variables clears the user-configured environment variables.
+   * The user environment variable configuration for the agent process. If the entire environment object is omitted, the original value is retained. If variables is provided, the list is replaced as a whole, and the variables to be retained must be submitted together. Setting variables to an empty array, setting environment to null, or providing environment but omitting variables clears the user-configured environment variables.
    */
   environment?: UpdateCustomAgentRequestBodyEnvironment;
   /**
    * @remarks
-   * The optional HTTP health check configuration. When this object is provided, port is required, and unspecified items use default values. Omitting this field during creation means no configuration is applied. During an update, omitting this top-level field retains the original configuration, and passing null removes the health check.
+   * The optional HTTP health check configuration. If this object is provided, the port field is required, and other unspecified fields use default values. Omitting this field during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, while passing null removes the health check.
    */
   healthCheck?: UpdateCustomAgentRequestBodyHealthCheck;
   /**
    * @remarks
-   * The agent log delivery configuration. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether logs are delivered normally.
+   * The agent log delivery configuration. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether logs are delivered properly.
    */
   logging?: UpdateCustomAgentRequestBodyLogging;
   /**
    * @remarks
-   * The name of the custom code or image agent. The length is 1 to 128 characters after leading and trailing spaces are removed. The name must be unique within the same workspace. If omitted, the original value is retained. It cannot be null or a blank name.
+   * The name of the custom code or image agent. The length is 1 to 128 characters after removing leading and trailing spaces. It cannot be duplicated in the same workspace. Omitting it retains the original value. It cannot be null or a blank name.
    * 
    * @example
    * my-custom-agent
@@ -1165,7 +1178,7 @@ export class UpdateCustomAgentRequestBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The network access configuration of the agent. When this object is provided, omitted access items are treated as allowed. The actual accessible range is still limited by the network configuration of the workspace. To retain the original restrictions during an update, specify both accessInternet and accessVpc.
+   * The network access configuration of the agent. When this object is provided, omitted access items are processed as allowed. The actual accessible range is still limited by the network configuration of the workspace. To retain the original restrictions during an update, specify both accessInternet and accessVpc.
    */
   network?: UpdateCustomAgentRequestBodyNetwork;
   /**
@@ -1185,7 +1198,7 @@ export class UpdateCustomAgentRequestBody extends $dara.Model {
   protocol?: UpdateCustomAgentRequestBodyProtocol[];
   /**
    * @remarks
-   * The ARN of the RAM role that the agent uses to access user cloud resources. The role must have the permissions to access the cloud resources.
+   * The ARN of the RAM role used by the agent to access user cloud resources. The role must have the permissions to access the cloud resources.
    * 
    * @example
    * acs:ram::1234567890123456:role/agentcore-runtime-role
@@ -1193,12 +1206,15 @@ export class UpdateCustomAgentRequestBody extends $dara.Model {
   roleArn?: string;
   /**
    * @remarks
-   * The runtime configuration. If the entire object is omitted, the original configuration is retained. If this object is provided, specify compute and sessionPolicy at the same time. Omitted fields in hpa use default values.
+   * The runtime configuration. If a complete configuration already exists, the server merges the submitted fields with the original configuration for verification. You can specify only compute, sessionPolicy, or hpa. Omitted fields retain their original values. When you set the configuration for the first time or reset it after clearing, you must specify both compute and sessionPolicy. To clear the entire configuration, explicitly set runtime to null. You cannot clear compute or sessionPolicy individually.
+   * 
+   * **if can be null:**
+   * true
    */
   runtime?: UpdateCustomAgentRequestBodyRuntime;
   /**
    * @remarks
-   * Specifies whether to use the image cache. If not passed during an update, the original value is retained. Explicit true or false settings do not automatically default to false. The new contract rejects null and invalid types. Existing compatible endpoints are processed according to migration agreements.
+   * If not passed during an update, the original value is retained. Explicit true or false settings do not automatically default to false. New contracts reject null and invalid types. Existing compatible entry points are processed according to migration agreements. In the current phase, the custom source is normalized to false by the console and omitted by the frontend. Explicit true is rejected. Platform copies are still retained.
    * 
    * @example
    * true
@@ -1206,7 +1222,7 @@ export class UpdateCustomAgentRequestBody extends $dara.Model {
   useImageCache?: boolean;
   /**
    * @remarks
-   * Specifies whether to mount workspace storage. If omitted, the original value is retained. A value of true indicates that the platform or private OSS configured for the current workspace is mounted. A value of false indicates that mounting is disabled and existing files are retained. The configuration takes effect when the corresponding version is deployed.
+   * Specifies whether to mount the workspace storage.
    * 
    * @example
    * true
@@ -1303,12 +1319,12 @@ export class UpdateCustomAgentRequestBody extends $dara.Model {
 export class UpdateCustomAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * The update configuration for the custom code or image agent. You must provide at least one top-level field. Omitted top-level fields retain their original values. When submitting `artifact`, specify `port` and the required fields for the corresponding artifact source. When submitting `runtime`, specify `compute` and `sessionPolicy`, and include the complete `hpa` that you want to retain. `environment.variables` and other arrays are replaced as complete lists.
+   * The update configuration of the custom code or image agent. You must provide at least one top-level field. Omitted top-level fields retain their original values. When submitting artifact, specify port and the required fields for the corresponding artifact source. If a complete runtime configuration already exists, you only need to submit the fields to be modified for runtime. environment.variables and other arrays are replaced as complete lists.
    */
   body?: UpdateCustomAgentRequestBody;
   /**
    * @remarks
-   * The idempotency token passed as a query parameter. This parameter is required when explicitly submitting customImage or container.type=custom, and is optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token for different parameters will be rejected.
+   * The idempotency token passed as a query parameter. This field is required when explicitly submitting customImage or container.type=custom, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token with different parameters will be rejected.
    * 
    * @example
    * custom-agent-request-20261010-001

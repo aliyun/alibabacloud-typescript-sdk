@@ -45,7 +45,7 @@ export class BeginAssetUploadRequestBodyChunkConfigurationPreprocessRules extend
 export class BeginAssetUploadRequestBodyChunkConfiguration extends $dara.Model {
   /**
    * @remarks
-   * BY_HEADING 下必填且范围为 1 至 6。小于等于此级数的标题均作为边界；更深标题保留在正文，超长节按段落或句子回退，无标题文档退化为智能切分。其他策略忽略，由后端按策略校验。
+   * 仅 BY_HEADING 生效。标题层级为 1 至 6，层级数字小于或等于该值的标题作为分块边界。
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class BeginAssetUploadRequestBodyChunkConfiguration extends $dara.Model {
   headingLevel?: number;
   /**
    * @remarks
-   * 1 至 6000 字符，沿用 EB 的字符长度口径，不是 Token 数；省略使用服务端默认值。
+   * 分块的最大字符数，取值为 1 至 6000。
    * 
    * @example
    * 512
@@ -61,7 +61,7 @@ export class BeginAssetUploadRequestBodyChunkConfiguration extends $dara.Model {
   maxChunkSize?: number;
   /**
    * @remarks
-   * 仅 BY_LENGTH 生效，单位为字符，缺省为 0；有效值须大于等于 0 且小于有效 maxChunkSize，重叠后仍不超过最大分块长度。其他策略忽略，由后端按策略校验。
+   * 仅 BY_LENGTH 生效。相邻分块的重叠字符数，取值大于等于 0 且小于 maxChunkSize，默认为 0。
    * 
    * @example
    * 40
@@ -82,7 +82,7 @@ export class BeginAssetUploadRequestBodyChunkConfiguration extends $dara.Model {
   separator?: string;
   /**
    * @remarks
-   * 返回已保存的分块策略。AUTO 为自动分块，BY_SEPARATOR 为分隔符分块；BY_LENGTH 和 BY_HEADING 仅为历史配置兼容返回，新建或更新配置时一期仅接受 AUTO 和 BY_SEPARATOR。
+   * 分块策略。AUTO 表示自动分块，BY_SEPARATOR 表示按分隔符分块。
    * 
    * This parameter is required.
    * 
@@ -169,7 +169,7 @@ export class BeginAssetUploadRequestBodyMetadata extends $dara.Model {
 export class BeginAssetUploadRequestBody extends $dara.Model {
   /**
    * @remarks
-   * 可选的稳定资产标识，限定在当前租户、工作空间和知识库内。未指定 assetId 但提供 clientToken 时，按完整资源范围和 clientToken 稳定派生；两者均未提供时，每次请求创建新资产。指定已有资产且开始新会话时必须设置 overwrite=true；来源版本去重也要求指定稳定 assetId 和 overwrite=true。
+   * 资产标识。省略时自动生成。如果同时省略 clientToken，每次请求都将创建新资产。覆盖上传时请指定已有资产的 ID。
    * 
    * @example
    * asset-001
@@ -177,7 +177,7 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
   assetId?: string;
   /**
    * @remarks
-   * 仅对本次资产内容生效的分块策略快照；省略时使用知识库默认配置。maxChunkSize 以字符计，范围 1 至 6000，一期仅支持 AUTO 和 BY_SEPARATOR，其他限制见 KnowledgeBaseChunkConfigurationInput。
+   * 智能模式下请省略。自定义模式可设置本次上传的文档分块策略。支持 AUTO 和 BY_SEPARATOR。maxChunkSize 为 1 至 6000 个字符。省略时使用知识库默认配置。
    * 
    * @example
    * {"strategy":"AUTO","maxChunkSize":1000}
@@ -185,7 +185,7 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
   chunkConfiguration?: BeginAssetUploadRequestBodyChunkConfiguration;
   /**
    * @remarks
-   * 可选的原件 MIME 类型；省略时平台根据 fileName 推导。有效类型通过响应 contentType 和签名 headers 返回，上传时必须原样携带 Content-Type；CompleteAssetUpload 再与 OSS 对象核验。
+   * 原件 MIME 类型，省略时根据 fileName 推断。PUT 请求须原样携带响应 headers 中的 Content-Type。
    * 
    * @example
    * application/pdf
@@ -193,7 +193,7 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * 原件文件名，最长 255 个字符；不得包含由客户端控制的 OSS 路径。
+   * 原件文件名，最长 255 个字符，不得携带路径。新增和覆盖时，文件类型必须在知识库允许的上传范围内。多模态库的允许类型可通过 GetKnowledgeBase 返回的 multimodal.assetTypes 查看。图片支持 png、jpg、jpeg，音频支持 mp3、wav、m4a，视频支持 mp4、mov、webm。文档内嵌图片不受独立图片上传限制。
    * 
    * This parameter is required.
    * 
@@ -211,7 +211,7 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
   metadata?: BeginAssetUploadRequestBodyMetadata[];
   /**
    * @remarks
-   * 默认 false。true 授权覆盖同一 assetId，但不强制重新导入；满足 sourceETag 去重条件时复用当前会话，否则创建新的上传会话和加工代次。旧发布结果在新结果处理成功前保持可用，不会原地覆盖旧会话的 OSS 对象。
+   * 是否允许覆盖同一 assetId 的资产，默认为 false。设置为 true 时，若满足 sourceETag 的复用条件，则复用上传会话。
    * 
    * @example
    * false
@@ -219,7 +219,7 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
   overwrite?: boolean;
   /**
    * @remarks
-   * 可选的上游来源不透明版本标记，最长 1024 个字符；非 null 时不得为空字符串或仅包含空白，由后端校验。OSS 来源使用源对象 ETag，飞书来源可使用毫秒更新时间字符串。仅用于来源版本相等判断，不与目标 OSS 对象 ETag 比较，也不用于版本排序。指定稳定 assetId、overwrite=true 且来源身份及版本、导入参数和有效处理配置均未变化时可复用当前会话，是否提供 clientToken 不影响此规则；显式提供且命中最近 clientToken 时仍要求完整规范化请求相同。未提供 sourceETag 时不启用来源版本去重。
+   * 来源文件的版本标识，如源对象的 ETag，最长 1024 个字符，不能为空或仅包含空白。指定 assetId 和 overwrite=true 时，如果来源、版本、导入参数及处理配置均未改变，可复用当前有效会话。省略该字段则不按来源版本去重。
    * 
    * @example
    * source-etag-v1
@@ -241,6 +241,14 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
    * oss://my-bucket/docs/guide.pdf
    */
   sourceUri?: string;
+  /**
+   * @remarks
+   * 当前资产的标签，最多 64 个，每个为 1 至 128 个字符。重复标签会去重。覆盖上传时省略则保留已发布的标签。
+   * 
+   * @example
+   * ["设备维护"]
+   */
+  tags?: string[];
   static names(): { [key: string]: string } {
     return {
       assetId: 'assetId',
@@ -252,6 +260,7 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
       sourceETag: 'sourceETag',
       sourceModifiedTime: 'sourceModifiedTime',
       sourceUri: 'sourceUri',
+      tags: 'tags',
     };
   }
 
@@ -266,6 +275,7 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
       sourceETag: 'string',
       sourceModifiedTime: 'number',
       sourceUri: 'string',
+      tags: { 'type': 'array', 'itemType': 'string' },
     };
   }
 
@@ -275,6 +285,9 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
     }
     if(Array.isArray(this.metadata)) {
       $dara.Model.validateArray(this.metadata);
+    }
+    if(Array.isArray(this.tags)) {
+      $dara.Model.validateArray(this.tags);
     }
     super.validate();
   }
@@ -287,14 +300,14 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
 export class BeginAssetUploadRequest extends $dara.Model {
   /**
    * @remarks
-   * 登记新资产，或为指定资产创建、复用上传会话。覆盖授权、最近 token 幂等检查、来源版本去重与加工代次分配由管控层原子完成。
+   * 新建资产或为已有资产申请上传地址。
    * 
    * This parameter is required.
    */
   body?: BeginAssetUploadRequestBody;
   /**
    * @remarks
-   * 可选。提供时须为非空白字符串，最长 128 个字符；仅对该资产最近一次 Begin 保存的 token 幂等，后续 Begin（包括省略 clientToken 的请求）会替换最近请求标识。命中时必须使用相同规范化请求，包括 sourceETag，否则返回幂等冲突。未提供时按新的上传意图处理，不保证跨请求重试幂等；同时未指定 assetId 时每次请求创建新资产。与来源版本去重独立：被后续 Begin 替换的旧 token 再次到来时按新意图处理；覆盖已有资产仍须 overwrite=true，并可在指定稳定 assetId 时按 sourceETag 规则复用当前会话。
+   * 可选的幂等标识，最长 128 个字符，不能仅包含空白。仅对该资产最近一次上传请求有效。以相同标识重试时，请保持所有参数一致，否则返回 409。再次发起上传会替换前一次标识。
    * 
    * @example
    * asset-upload-001

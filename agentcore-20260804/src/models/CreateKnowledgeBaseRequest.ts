@@ -45,7 +45,7 @@ export class CreateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules ext
 export class CreateKnowledgeBaseRequestBodyChunkConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The heading level. This parameter is required when the strategy is BY_HEADING, and the valid values range from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and is verified by the backend according to the strategy.
+   * The heading level. Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. Ignored for other strategies and validated by the backend based on the strategy.
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class CreateKnowledgeBaseRequestBodyChunkConfiguration extends $dara.Mode
   headingLevel?: number;
   /**
    * @remarks
-   * The maximum chunk size. Valid values: 1 to 6000 characters. This uses the character length metric of EB, not the token count. If omitted, the server-side default value is used.
+   * The maximum chunk size. Valid values: 1 to 6000 characters. This follows the character length metric of EB, not the token count. If omitted, the server-side default value is used.
    * 
    * @example
    * 512
@@ -61,7 +61,7 @@ export class CreateKnowledgeBaseRequestBodyChunkConfiguration extends $dara.Mode
   maxChunkSize?: number;
   /**
    * @remarks
-   * The overlap size. This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is verified by the backend according to the strategy.
+   * The overlap size. Takes effect only when the strategy is BY_LENGTH. Unit: characters. Default value: 0. Valid values: greater than or equal to 0 and less than the effective maxChunkSize, ensuring the chunk size does not exceed the maximum limit after overlapping. Ignored for other strategies and validated by the backend based on the strategy.
    * 
    * @example
    * 40
@@ -69,12 +69,12 @@ export class CreateKnowledgeBaseRequestBodyChunkConfiguration extends $dara.Mode
   overlapSize?: number;
   /**
    * @remarks
-   * The text preprocessing rules before chunking.
+   * The text preprocessing rules applied before chunking.
    */
   preprocessRules?: CreateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules;
   /**
    * @remarks
-   * The separator. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. This parameter is ignored for other strategies.
+   * The separator. Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. Ignored for other strategies.
    * 
    * @example
    * \n\n
@@ -82,7 +82,7 @@ export class CreateKnowledgeBaseRequestBodyChunkConfiguration extends $dara.Mode
   separator?: string;
   /**
    * @remarks
-   * The chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.
+   * The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the current phase.
    * 
    * This parameter is required.
    * 
@@ -127,7 +127,7 @@ export class CreateKnowledgeBaseRequestBodyChunkConfiguration extends $dara.Mode
 export class CreateKnowledgeBaseRequestBodyEncryption extends $dara.Model {
   /**
    * @remarks
-   * The KMS instance ID. Provide this parameter only when the KMS instance to which the bound key belongs needs to be explicitly located.
+   * The ID of the KMS instance. Provide this parameter only when you need to explicitly locate the KMS instance to which the bound key belongs.
    * 
    * @example
    * kst-example
@@ -135,7 +135,7 @@ export class CreateKnowledgeBaseRequestBodyEncryption extends $dara.Model {
   kmsInstanceRef?: string;
   /**
    * @remarks
-   * The customer key ID. This parameter is required when you select a customer-managed key. The value must be the ID or ARN of an immutable KMS key in the same account and region.
+   * Key ID of the customer-managed key. This parameter is required when you select a customer-managed key. The value must be key ID or ARN of an immutable KMS key in the same account and region.
    * 
    * @example
    * key-example
@@ -143,7 +143,7 @@ export class CreateKnowledgeBaseRequestBodyEncryption extends $dara.Model {
   kmsKeyId?: string;
   /**
    * @remarks
-   * NONE indicates that resource-level KMS encryption is not enabled, and the default configurations of the shared OSS bucket are used. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys. You can pass the key parameter only in the customer-managed mode.
+   * The encryption pattern. NONE indicates that resource-level KMS encryption is not enabled, and the default configurations of the shared OSS bucket are used. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys. You can pass the key parameter only in the CUSTOMER_MANAGED pattern.
    * 
    * @example
    * NONE
@@ -177,7 +177,7 @@ export class CreateKnowledgeBaseRequestBodyEncryption extends $dara.Model {
 export class CreateKnowledgeBaseRequestBodyMetadataSchema extends $dara.Model {
   /**
    * @remarks
-   * The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.
+   * The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system-controlled fields.
    * 
    * This parameter is required.
    * 
@@ -187,7 +187,7 @@ export class CreateKnowledgeBaseRequestBodyMetadataSchema extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.
+   * The type of the field. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. The string values uploaded and updated are parsed by the backend based on this type. Nested objects are not accepted.
    * 
    * This parameter is required.
    * 
@@ -205,7 +205,7 @@ export class CreateKnowledgeBaseRequestBodyMetadataSchema extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The value mode. CONSTANT indicates a constant value. If the value is not empty, the system uses a fixed value. If you do not configure a value, the system assigns it during upload. SYSTEM_VARIABLE indicates a system-generated value that you cannot overwrite. You cannot modify the schema after creation.
+   * CONSTANT indicates a constant value. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by the user. You cannot modify the schema after creation.
    * 
    * This parameter is required.
    * 
@@ -240,10 +240,353 @@ export class CreateKnowledgeBaseRequestBodyMetadataSchema extends $dara.Model {
   }
 }
 
+export class CreateKnowledgeBaseRequestBodyMultimodalImage extends $dara.Model {
+  /**
+   * @remarks
+   * The image chunking strategy. AUTO allows the system to chunk images automatically. SINGLE_IMAGE creates one chunk per image. The default value is AUTO in intelligent mode and SINGLE_IMAGE in custom mode.
+   * 
+   * @example
+   * SINGLE_IMAGE
+   */
+  chunkStrategy?: string;
+  /**
+   * @remarks
+   * The image embedding dimension. If omitted, the system selects the dimension, and the current default value is 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
+   * 
+   * @example
+   * 1024
+   */
+  embeddingDimension?: number;
+  /**
+   * @remarks
+   * The embedding model shared by embedded images in documents and standalone images. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.
+   * 
+   * @example
+   * qwen3-vl-embedding
+   */
+  embeddingModel?: string;
+  static names(): { [key: string]: string } {
+    return {
+      chunkStrategy: 'chunkStrategy',
+      embeddingDimension: 'embeddingDimension',
+      embeddingModel: 'embeddingModel',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      chunkStrategy: 'string',
+      embeddingDimension: 'number',
+      embeddingModel: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to remove URLs and email addresses during parsing.
+   * 
+   * @example
+   * false
+   */
+  removeUrlsAndEmails?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to replace consecutive spaces, line breaks, and tabs with a single space.
+   * 
+   * @example
+   * true
+   */
+  replaceConsecutiveWhitespace?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      removeUrlsAndEmails: 'removeUrlsAndEmails',
+      replaceConsecutiveWhitespace: 'replaceConsecutiveWhitespace',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      removeUrlsAndEmails: 'boolean',
+      replaceConsecutiveWhitespace: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration extends $dara.Model {
+  /**
+   * @remarks
+   * The heading level for chunking. Takes effect only when the strategy is BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as chunk boundaries.
+   * 
+   * @example
+   * 2
+   */
+  headingLevel?: number;
+  /**
+   * @remarks
+   * The maximum number of characters per chunk. Valid values: 1 to 6000. Default value: 512.
+   * 
+   * @example
+   * 1024
+   */
+  maxChunkSize?: number;
+  /**
+   * @remarks
+   * The overlap size. Takes effect only when the strategy is BY_LENGTH. The number of overlapping characters between adjacent chunks. Valid values: greater than or equal to 0 and less than maxChunkSize. Default value: 0.
+   * 
+   * @example
+   * 40
+   */
+  overlapSize?: number;
+  /**
+   * @remarks
+   * The text preprocessing rules applied before chunking.
+   */
+  preprocessRules?: CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules;
+  /**
+   * @remarks
+   * The separator. Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. Ignored for other strategies.
+   * 
+   * @example
+   * \n\n
+   */
+  separator?: string;
+  /**
+   * @remarks
+   * The chunking strategy. If omitted, the default value is AUTO, which chunks text automatically based on content. BY_SEPARATOR chunks text based on separators.
+   * 
+   * @example
+   * AUTO
+   */
+  strategy?: string;
+  static names(): { [key: string]: string } {
+    return {
+      headingLevel: 'headingLevel',
+      maxChunkSize: 'maxChunkSize',
+      overlapSize: 'overlapSize',
+      preprocessRules: 'preprocessRules',
+      separator: 'separator',
+      strategy: 'strategy',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      headingLevel: 'number',
+      maxChunkSize: 'number',
+      overlapSize: 'number',
+      preprocessRules: CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules,
+      separator: 'string',
+      strategy: 'string',
+    };
+  }
+
+  validate() {
+    if(this.preprocessRules && typeof (this.preprocessRules as any).validate === 'function') {
+      (this.preprocessRules as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateKnowledgeBaseRequestBodyMultimodalText extends $dara.Model {
+  /**
+   * @remarks
+   * The text chunking configuration. Automatic chunking is used by default. Modifications apply to newly uploaded or reprocessed documents.
+   */
+  chunkConfiguration?: CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration;
+  /**
+   * @remarks
+   * The text embedding dimension. The default value is 1024. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This parameter cannot be modified after creation.
+   * 
+   * @example
+   * 1024
+   */
+  embeddingDimension?: number;
+  /**
+   * @remarks
+   * The text embedding model. Optional in custom mode. If omitted, the default value is text-embedding-v4. Omit this parameter in intelligent mode. This parameter cannot be modified after creation.
+   * 
+   * @example
+   * text-embedding-v4
+   */
+  embeddingModel?: string;
+  static names(): { [key: string]: string } {
+    return {
+      chunkConfiguration: 'chunkConfiguration',
+      embeddingDimension: 'embeddingDimension',
+      embeddingModel: 'embeddingModel',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      chunkConfiguration: CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration,
+      embeddingDimension: 'number',
+      embeddingModel: 'string',
+    };
+  }
+
+  validate() {
+    if(this.chunkConfiguration && typeof (this.chunkConfiguration as any).validate === 'function') {
+      (this.chunkConfiguration as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateKnowledgeBaseRequestBodyMultimodalVideo extends $dara.Model {
+  /**
+   * @remarks
+   * The video chunking strategy. The default value is AUTO, which chunks videos automatically based on content. If FIXED_DURATION is explicitly specified, videos are chunked by a fixed duration, and the last chunk retains the remaining duration.
+   * 
+   * @example
+   * AUTO
+   */
+  chunkStrategy?: string;
+  /**
+   * @remarks
+   * The image embedding dimension. If omitted, the system selects the dimension, and the current default value is 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
+   * 
+   * @example
+   * 1024
+   */
+  embeddingDimension?: number;
+  /**
+   * @remarks
+   * The embedding model used for video chunk frames. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.
+   * 
+   * @example
+   * qwen3-vl-embedding
+   */
+  embeddingModel?: string;
+  /**
+   * @remarks
+   * The video chunk duration in seconds. Required only when chunkStrategy is set to FIXED_DURATION. Valid values: integers from 1 to 600. Do not pass this parameter when automatic chunking is used.
+   * 
+   * @example
+   * 6
+   */
+  segmentSeconds?: number;
+  static names(): { [key: string]: string } {
+    return {
+      chunkStrategy: 'chunkStrategy',
+      embeddingDimension: 'embeddingDimension',
+      embeddingModel: 'embeddingModel',
+      segmentSeconds: 'segmentSeconds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      chunkStrategy: 'string',
+      embeddingDimension: 'number',
+      embeddingModel: 'string',
+      segmentSeconds: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateKnowledgeBaseRequestBodyMultimodal extends $dara.Model {
+  /**
+   * @remarks
+   * The allowed file types for upload. If this parameter is omitted or an empty array is passed during creation, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass ["DOCUMENT"] to allow only documents, or ["IMAGE"] to allow only standalone images. If document upload is allowed, omitting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actual allowed upload types.
+   * 
+   * @example
+   * ["IMAGE","VIDEO"]
+   */
+  assetTypes?: string[];
+  /**
+   * @remarks
+   * The image processing configuration. Applies to both embedded images in documents and standalone images. Omit the image parameter to use the default configurations.
+   */
+  image?: CreateKnowledgeBaseRequestBodyMultimodalImage;
+  /**
+   * @remarks
+   * The text embedding model, dimensions, and chunking configuration in custom mode. This parameter can be omitted during creation. This field is not returned in intelligent mode.
+   */
+  text?: CreateKnowledgeBaseRequestBodyMultimodalText;
+  /**
+   * @remarks
+   * The video processing configuration. Settings can be configured only when VIDEO upload is allowed. Omit the video parameter to use the default configurations.
+   */
+  video?: CreateKnowledgeBaseRequestBodyMultimodalVideo;
+  static names(): { [key: string]: string } {
+    return {
+      assetTypes: 'assetTypes',
+      image: 'image',
+      text: 'text',
+      video: 'video',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      assetTypes: { 'type': 'array', 'itemType': 'string' },
+      image: CreateKnowledgeBaseRequestBodyMultimodalImage,
+      text: CreateKnowledgeBaseRequestBodyMultimodalText,
+      video: CreateKnowledgeBaseRequestBodyMultimodalVideo,
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.assetTypes)) {
+      $dara.Model.validateArray(this.assetTypes);
+    }
+    if(this.image && typeof (this.image as any).validate === 'function') {
+      (this.image as any).validate();
+    }
+    if(this.text && typeof (this.text as any).validate === 'function') {
+      (this.text as any).validate();
+    }
+    if(this.video && typeof (this.video as any).validate === 'function') {
+      (this.video as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateKnowledgeBaseRequestBodySearchConfiguration extends $dara.Model {
   /**
    * @remarks
-   * KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The value specified in the request takes precedence over the knowledge base configuration. If neither is specified, HYBRID is used.
+   * Specifies how to retrieve data: KEYWORD retrieves by keyword, VECTOR uses AISearch, and HYBRID retrieves by a hybrid method. The request parameter takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
    * 
    * @example
    * HYBRID
@@ -251,7 +594,7 @@ export class CreateKnowledgeBaseRequestBodySearchConfiguration extends $dara.Mod
   mode?: string;
   /**
    * @remarks
-   * The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.
+   * The rank fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.
    * 
    * @example
    * RRF
@@ -259,7 +602,7 @@ export class CreateKnowledgeBaseRequestBodySearchConfiguration extends $dara.Mod
   rankAlgorithm?: string;
   /**
    * @remarks
-   * Specifies whether to enable reranking by default. This parameter applies to all three search modes. The value specified in the request overrides this configuration. If neither is specified, the default value is false.
+   * Specifies whether reranking is enabled by default. This parameter applies to all three search modes. If explicitly specified in the request, the request parameter overrides this configuration. If neither is configured, the default value is false.
    * 
    * @example
    * false
@@ -267,7 +610,7 @@ export class CreateKnowledgeBaseRequestBodySearchConfiguration extends $dara.Mod
   rerankEnabled?: boolean;
   /**
    * @remarks
-   * The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The value specified in the request takes precedence over this configuration. If neither is specified, qwen3-rerank is used.
+   * The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request parameter takes precedence over this configuration. If neither is configured, qwen3-rerank is used.
    * 
    * @example
    * qwen3-rerank
@@ -283,7 +626,7 @@ export class CreateKnowledgeBaseRequestBodySearchConfiguration extends $dara.Mod
   rrfK?: number;
   /**
    * @remarks
-   * The default number of results to return. A maximum of 100 results can be returned. The value specified in the request takes precedence over the knowledge base configuration. If neither is specified, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.
+   * The maximum number of results to return. Up to 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is configured, the default value is 10. The actual number of returned results may be less than this value after filtering by permissions and published versions.
    * 
    * @example
    * 20
@@ -291,7 +634,7 @@ export class CreateKnowledgeBaseRequestBodySearchConfiguration extends $dara.Mod
   topK?: number;
   /**
    * @remarks
-   * The vector path weight for WEIGHTED. The default value is 0.7. The keyword path weight is 1 minus this value.
+   * The vector weight for the WEIGHTED algorithm. The default value is 0.7. The keyword weight is calculated by subtracting this value from 1.
    * 
    * @example
    * 0.7
@@ -333,9 +676,19 @@ export class CreateKnowledgeBaseRequestBodySearchConfiguration extends $dara.Mod
 export class CreateKnowledgeBaseRequestBody extends $dara.Model {
   /**
    * @remarks
-   * The valid configuration with parsed default values. This only affects subsequently newly uploaded or explicitly reprocessed assets.
+   * The default text chunking configuration. This is the effective configuration with parsed default values, which only affects subsequently newly uploaded or explicitly reprocessed assets.
+   * 
+   * @deprecated
    */
   chunkConfiguration?: CreateKnowledgeBaseRequestBodyChunkConfiguration;
+  /**
+   * @remarks
+   * If set to AUTO, the system selects the model, dimensions, chunking, and retrieval strategies, and you can specify the upload type, metadata, and number of returned results. If set to CUSTOM, you can configure each parameter separately. If omitted, CUSTOM is used. The mode cannot be changed after creation.
+   * 
+   * @example
+   * AUTO
+   */
+  configurationMode?: string;
   /**
    * @remarks
    * The description of the knowledge base.
@@ -349,23 +702,27 @@ export class CreateKnowledgeBaseRequestBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The embedding vector dimensions. If omitted, the default model dimension of 1024 is used. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This cannot be modified after creation.
+   * If omitted, the default model dimension of 1024 is used. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This cannot be modified after creation.
    * 
    * @example
    * 1024
+   * 
+   * @deprecated
    */
   embeddingDimension?: number;
   /**
    * @remarks
-   * The embedding model. Only the listed Model Studio Qwen models are supported. If omitted, the default value is text-embedding-v4. This cannot be modified after creation. To change the model, you must rebuild the knowledge base.
+   * Only the listed Model Studio Qwen series models are supported. If omitted, text-embedding-v4 is used by default. This cannot be modified after creation. To change the model, you must rebuild the knowledge base.
    * 
    * @example
    * text-embedding-v4
+   * 
+   * @deprecated
    */
   embeddingModel?: string;
   /**
    * @remarks
-   * The data encryption configuration. When creating a knowledge base, you can choose no encryption, platform-managed encryption, or customer-managed keys. If the encryption parameter is omitted, the default value is NONE, which means KMS encryption is not enabled for the knowledge base. The customer-managed key must belong to the same account and region as the workspace.
+   * The data encryption configuration. When creating a knowledge base, you can choose no encryption, platform-managed encryption, or customer-managed keys. If the encryption parameter is omitted, the default value is NONE, and KMS encryption for the knowledge base is not enabled. The customer-managed key must belong to the same account and region as the workspace.
    */
   encryption?: CreateKnowledgeBaseRequestBodyEncryption;
   /**
@@ -373,6 +730,11 @@ export class CreateKnowledgeBaseRequestBody extends $dara.Model {
    * Declares the metadata fields that can be used by assets. This cannot be modified after creation. If omitted, user metadata is not used.
    */
   metadataSchema?: CreateKnowledgeBaseRequestBodyMetadataSchema[];
+  /**
+   * @remarks
+   * The multimodal configuration. Standard platform knowledge bases extract images from documents by default. If multimodal is omitted, uploading documents, images, audio, and videos is supported by default. If assetTypes is omitted or an empty array is passed, all four types are supported. If a non-empty array is passed, only the listed types can be uploaded. In custom mode, text, image, and video are used to configure text, image, and video processing respectively. In intelligent mode, only assetTypes can be configured. Queries for TEXT, IMAGE, AUDIO, and VIDEO are not restricted by assetTypes. The upload types, embedding models, and dimensions cannot be modified after creation. In custom mode, you can modify the chunking configurations for text, images, and videos by calling UpdateKnowledgeBase.
+   */
+  multimodal?: CreateKnowledgeBaseRequestBodyMultimodal;
   /**
    * @remarks
    * The name of the knowledge base within the workspace.
@@ -385,17 +747,19 @@ export class CreateKnowledgeBaseRequestBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The default search configuration at the knowledge base level. This configuration takes effect when the corresponding parameters are not specified in the search request. You can modify it by calling UpdateKnowledgeBase.
+   * The default search configuration at the knowledge base level. This configuration takes effect when the corresponding parameters are not provided in a search request. You can modify this configuration by calling UpdateKnowledgeBase.
    */
   searchConfiguration?: CreateKnowledgeBaseRequestBodySearchConfiguration;
   static names(): { [key: string]: string } {
     return {
       chunkConfiguration: 'chunkConfiguration',
+      configurationMode: 'configurationMode',
       description: 'description',
       embeddingDimension: 'embeddingDimension',
       embeddingModel: 'embeddingModel',
       encryption: 'encryption',
       metadataSchema: 'metadataSchema',
+      multimodal: 'multimodal',
       name: 'name',
       searchConfiguration: 'searchConfiguration',
     };
@@ -404,11 +768,13 @@ export class CreateKnowledgeBaseRequestBody extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       chunkConfiguration: CreateKnowledgeBaseRequestBodyChunkConfiguration,
+      configurationMode: 'string',
       description: 'string',
       embeddingDimension: 'number',
       embeddingModel: 'string',
       encryption: CreateKnowledgeBaseRequestBodyEncryption,
       metadataSchema: { 'type': 'array', 'itemType': CreateKnowledgeBaseRequestBodyMetadataSchema },
+      multimodal: CreateKnowledgeBaseRequestBodyMultimodal,
       name: 'string',
       searchConfiguration: CreateKnowledgeBaseRequestBodySearchConfiguration,
     };
@@ -423,6 +789,9 @@ export class CreateKnowledgeBaseRequestBody extends $dara.Model {
     }
     if(Array.isArray(this.metadataSchema)) {
       $dara.Model.validateArray(this.metadataSchema);
+    }
+    if(this.multimodal && typeof (this.multimodal as any).validate === 'function') {
+      (this.multimodal as any).validate();
     }
     if(this.searchConfiguration && typeof (this.searchConfiguration as any).validate === 'function') {
       (this.searchConfiguration as any).validate();
@@ -445,7 +814,7 @@ export class CreateKnowledgeBaseRequest extends $dara.Model {
   body?: CreateKnowledgeBaseRequestBody;
   /**
    * @remarks
-   * The optional idempotency token for the creation request. If provided, it must be a non-blank string with a maximum length of 128 characters. Within the same workspace, the same token and identical request return the original result, while a different request returns IdempotencyConflict. If not provided, each request is processed as a new request, and idempotency across request retries is not guaranteed. Creation with the same name is still subject to the name uniqueness constraint.
+   * The optional idempotency token for the creation request. If provided, it must be a non-blank string with a maximum length of 128 characters. Within the same workspace, the same token and the same request return the original result, while different requests return IdempotencyConflict. If not provided, each request is processed as a new request, and idempotency across request retries is not guaranteed. Creation with the same name is still subject to the name uniqueness constraint.
    * 
    * @example
    * kb-create-001

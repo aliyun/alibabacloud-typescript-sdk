@@ -17,8 +17,11 @@ export declare class CreateSkillDraftRequestBody extends $dara.Model {
      */
     commitMsg?: string;
     /**
+     * @remarks
+     * The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.
+     *
      * @example
-     * 代码审查助手
+     * Code Review Assistant
      */
     displayName?: string;
     /**

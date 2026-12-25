@@ -217,6 +217,14 @@ export class CompleteAssetUploadResponseBodyData extends $dara.Model {
   assetId?: string;
   /**
    * @remarks
+   * 当前已发布的音频片段数量。
+   * 
+   * @example
+   * 0
+   */
+  audioChunkCount?: number;
+  /**
+   * @remarks
    * The effective chunking configuration used for processing this asset. Explicitly uploaded configurations take precedence over the default knowledge base values. Subsequent modifications to the knowledge base configuration do not change this snapshot.
    */
   chunkConfiguration?: CompleteAssetUploadResponseBodyDataChunkConfiguration;
@@ -246,6 +254,14 @@ export class CompleteAssetUploadResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
+   * 音频或视频总时长，单位为毫秒。
+   * 
+   * @example
+   * 3600000
+   */
+  durationMs?: number;
+  /**
+   * @remarks
    * Specifies whether the asset is enabled. If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.
    * 
    * @example
@@ -260,6 +276,14 @@ export class CompleteAssetUploadResponseBodyData extends $dara.Model {
    * guide.pdf
    */
   fileName?: string;
+  /**
+   * @remarks
+   * 当前已发布结果中独立图片和文档内嵌图片的切片数。无已发布图片时为 0。
+   * 
+   * @example
+   * 2
+   */
+  imageChunkCount?: number;
   /**
    * @remarks
    * The ID of the knowledge base to which the asset belongs.
@@ -339,12 +363,28 @@ export class CompleteAssetUploadResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
+   * 当前已发布的资产标签，未打标签时为空数组。
+   * 
+   * @example
+   * ["设备维护"]
+   */
+  tags?: string[];
+  /**
+   * @remarks
    * The creation time in ISO 8601 UTC format.
    * 
    * @example
    * 2026-10-27T02:05:00Z
    */
   updatedAt?: string;
+  /**
+   * @remarks
+   * 已发布的视频片段数量，代表帧不单独计数。
+   * 
+   * @example
+   * 120
+   */
+  videoChunkCount?: number;
   /**
    * @remarks
    * The workspace to which the asset belongs.
@@ -356,12 +396,15 @@ export class CompleteAssetUploadResponseBodyData extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       assetId: 'assetId',
+      audioChunkCount: 'audioChunkCount',
       chunkConfiguration: 'chunkConfiguration',
       chunkCount: 'chunkCount',
       contentType: 'contentType',
       createdAt: 'createdAt',
+      durationMs: 'durationMs',
       enabled: 'enabled',
       fileName: 'fileName',
+      imageChunkCount: 'imageChunkCount',
       knowledgeBaseId: 'knowledgeBaseId',
       lastError: 'lastError',
       metadata: 'metadata',
@@ -372,7 +415,9 @@ export class CompleteAssetUploadResponseBodyData extends $dara.Model {
       sourceType: 'sourceType',
       sourceUri: 'sourceUri',
       status: 'status',
+      tags: 'tags',
       updatedAt: 'updatedAt',
+      videoChunkCount: 'videoChunkCount',
       workspaceId: 'workspaceId',
     };
   }
@@ -380,12 +425,15 @@ export class CompleteAssetUploadResponseBodyData extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       assetId: 'string',
+      audioChunkCount: 'number',
       chunkConfiguration: CompleteAssetUploadResponseBodyDataChunkConfiguration,
       chunkCount: 'number',
       contentType: 'string',
       createdAt: 'string',
+      durationMs: 'number',
       enabled: 'boolean',
       fileName: 'string',
+      imageChunkCount: 'number',
       knowledgeBaseId: 'string',
       lastError: CompleteAssetUploadResponseBodyDataLastError,
       metadata: { 'type': 'array', 'itemType': CompleteAssetUploadResponseBodyDataMetadata },
@@ -396,7 +444,9 @@ export class CompleteAssetUploadResponseBodyData extends $dara.Model {
       sourceType: 'string',
       sourceUri: 'string',
       status: 'string',
+      tags: { 'type': 'array', 'itemType': 'string' },
       updatedAt: 'string',
+      videoChunkCount: 'number',
       workspaceId: 'string',
     };
   }
@@ -410,6 +460,9 @@ export class CompleteAssetUploadResponseBodyData extends $dara.Model {
     }
     if(Array.isArray(this.metadata)) {
       $dara.Model.validateArray(this.metadata);
+    }
+    if(Array.isArray(this.tags)) {
+      $dara.Model.validateArray(this.tags);
     }
     super.validate();
   }

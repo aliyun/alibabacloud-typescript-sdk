@@ -109,8 +109,11 @@ export declare class GetSkillDetailResponseBodyData extends $dara.Model {
      */
     description?: string;
     /**
+     * @remarks
+     * The display name of the skill. This value is null if not configured.
+     *
      * @example
-     * 代码审查助手
+     * Code Review Assistant
      *
      * **if can be null:**
      * true

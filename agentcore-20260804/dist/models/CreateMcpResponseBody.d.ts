@@ -212,7 +212,7 @@ export declare class CreateMcpResponseBodyDataAuth extends $dara.Model {
 export declare class CreateMcpResponseBodyDataDeploymentConfigAccessControl extends $dara.Model {
     /**
      * @remarks
-     * The AgentCore Credential referenced when the mode is CREDENTIAL.
+     * The AgentCore credential referenced when mode is CREDENTIAL.
      *
      * @example
      * credential-id
@@ -229,7 +229,7 @@ export declare class CreateMcpResponseBodyDataDeploymentConfigAccessControl exte
     enabled?: boolean;
     /**
      * @remarks
-     * ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.
+     * The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
      *
      * @example
      * CREDENTIAL
@@ -310,7 +310,7 @@ export declare class CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration 
     language?: string;
     /**
      * @remarks
-     * 当前阿里云账号下与工作空间同地域且以 agentcore- 开头的 OSS Bucket 名称（匹配 AliyunServiceRoleForAgentCore 默认 oss:GetObject 授权范围），需与 ossObjectName 成对提供，与 codePackageToken 互斥；更新时显式传入会触发新部署代次，查询时原样回显，平台不留存副本
+     * The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. This parameter must be provided in pairs with ossObjectName and is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The original value is returned as is during a query, and the platform does not retain a copy.
      *
      * @example
      * agentcore-my-bucket-hz
@@ -318,7 +318,7 @@ export declare class CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration 
     ossBucketName?: string;
     /**
      * @remarks
-     * 客户自有同地域 OSS Bucket 中的 ZIP 代码包相对对象键（.zip 结尾，不以 / 或 \\ 开头），需与 ossBucketName 成对提供；更新时显式传入会触发新部署代次，查询时原样回显
+     * The relative object key of the ZIP code package in the customer-owned same-region OSS bucket. The key must end with .zip and cannot start with / or \. This parameter must be provided in pairs with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation, and the original value is returned as is during a query.
      *
      * @example
      * mcp/releases/server-v1.zip
@@ -1001,7 +1001,7 @@ export declare class CreateMcpResponseBodyDataDeploymentConfigRuntimeConfigurati
 export declare class CreateMcpResponseBodyDataDeploymentConfig extends $dara.Model {
     /**
      * @remarks
-     * The MCP entry access control configuration.
+     * The MCP entry access control.
      *
      * @deprecated
      */

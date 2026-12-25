@@ -21,7 +21,7 @@ export class GetAssetDownloadUrlResponseBodyData extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The short-term presigned GET URL authorized only for downloading the published original object. A unified OSS public endpoint is used. Long-term credentials are not returned, and the URL is not recorded in common logs.
+   * The short-term presigned GET URL authorized only for downloading the published original object. A unified OSS public endpoint is used. Long-term credentials are not returned, and the URL is not recorded in standard logs.
    * 
    * @example
    * https://example.com/tenants/1234567890123456/workspaces/ws-001/kb/kb-001/assets/asset-001/original/upload-001/source?signature=REDACTED
@@ -83,7 +83,7 @@ export class GetAssetDownloadUrlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The time-limited presigned GET URL and file information for the published original file. A status conflict is returned if no published result is available.
+   * The time-limited presigned GET URL and file information for the published original file. Returns a status conflict if no published result is available.
    */
   data?: GetAssetDownloadUrlResponseBodyData;
   /**

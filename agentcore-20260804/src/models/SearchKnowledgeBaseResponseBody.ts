@@ -2,6 +2,132 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Model {
+  /**
+   * @remarks
+   * 相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。
+   * 
+   * @example
+   * [50,80,850,620]
+   */
+  boxPx?: number[];
+  /**
+   * @remarks
+   * 相对原始媒体起点的毫秒数。
+   * 
+   * @example
+   * 768000
+   */
+  endMs?: number;
+  /**
+   * @remarks
+   * 图片在对应位置的序号，从 1 开始。
+   * 
+   * @example
+   * 1
+   */
+  figure?: number;
+  /**
+   * @remarks
+   * page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。
+   * 
+   * @example
+   * page
+   */
+  kind?: string;
+  /**
+   * @remarks
+   * 视觉检索命中视频画面的毫秒位置。
+   * 
+   * @example
+   * 754000
+   */
+  matchedFrameMs?: number;
+  /**
+   * @remarks
+   * 从 1 开始，仅在 kind 为 page 时返回。
+   * 
+   * @example
+   * 3
+   */
+  page?: number;
+  /**
+   * @remarks
+   * 依次为宽和高，无法定位页面时省略。
+   * 
+   * @example
+   * [1200,1600]
+   */
+  pageSizePx?: number[];
+  /**
+   * @remarks
+   * 从 1 开始，仅在 kind 为 paragraph 时返回。
+   * 
+   * @example
+   * 5
+   */
+  paragraph?: number;
+  /**
+   * @remarks
+   * 从 1 开始，仅在 kind 为 slide 时返回。
+   * 
+   * @example
+   * 2
+   */
+  slide?: number;
+  /**
+   * @remarks
+   * 相对原始媒体起点的毫秒数。
+   * 
+   * @example
+   * 750000
+   */
+  startMs?: number;
+  static names(): { [key: string]: string } {
+    return {
+      boxPx: 'boxPx',
+      endMs: 'endMs',
+      figure: 'figure',
+      kind: 'kind',
+      matchedFrameMs: 'matchedFrameMs',
+      page: 'page',
+      pageSizePx: 'pageSizePx',
+      paragraph: 'paragraph',
+      slide: 'slide',
+      startMs: 'startMs',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      boxPx: { 'type': 'array', 'itemType': 'number' },
+      endMs: 'number',
+      figure: 'number',
+      kind: 'string',
+      matchedFrameMs: 'number',
+      page: 'number',
+      pageSizePx: { 'type': 'array', 'itemType': 'number' },
+      paragraph: 'number',
+      slide: 'number',
+      startMs: 'number',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.boxPx)) {
+      $dara.Model.validateArray(this.boxPx);
+    }
+    if(Array.isArray(this.pageSizePx)) {
+      $dara.Model.validateArray(this.pageSizePx);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class SearchKnowledgeBaseResponseBodyDataChunksScores extends $dara.Model {
   /**
    * @remarks
@@ -35,12 +161,21 @@ export class SearchKnowledgeBaseResponseBodyDataChunksScores extends $dara.Model
    * 0.9
    */
   vector?: number;
+  /**
+   * @remarks
+   * 图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。
+   * 
+   * @example
+   * 0.85
+   */
+  visual?: number;
   static names(): { [key: string]: string } {
     return {
       fusion: 'fusion',
       keyword: 'keyword',
       rerank: 'rerank',
       vector: 'vector',
+      visual: 'visual',
     };
   }
 
@@ -50,6 +185,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksScores extends $dara.Model
       keyword: 'number',
       rerank: 'number',
       vector: 'number',
+      visual: 'number',
     };
   }
 
@@ -97,6 +233,14 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   chunkToken?: string;
   /**
    * @remarks
+   * TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。
+   * 
+   * @example
+   * IMAGE
+   */
+  chunkType?: string;
+  /**
+   * @remarks
    * The chunk content that has passed permission, enablement status, and published version validations.
    * 
    * @example
@@ -105,12 +249,57 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   content?: string;
   /**
    * @remarks
+   * OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。
+   * 
+   * @example
+   * OCR
+   */
+  contentSource?: string;
+  /**
+   * @remarks
+   * 签名地址对应媒体文件的 MIME 类型。
+   * 
+   * @example
+   * video/mp4
+   */
+  contentType?: string;
+  /**
+   * @remarks
+   * 媒体签名地址过期的 UTC 时间。
+   * 
+   * @example
+   * 2026-12-17T10:00:45Z
+   */
+  expiresAt?: string;
+  /**
+   * @remarks
    * The file name that matches the published original file. It is not affected by changes to the asset display name.
    * 
    * @example
    * guide.pdf
    */
   fileName?: string;
+  /**
+   * @remarks
+   * 文档页码、段落、整图或音视频起止时间。
+   */
+  location?: SearchKnowledgeBaseResponseBodyDataChunksLocation;
+  /**
+   * @remarks
+   * 有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。
+   * 
+   * @example
+   * mt-example
+   */
+  mediaToken?: string;
+  /**
+   * @remarks
+   * URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。
+   * 
+   * @example
+   * https://example.com/media/clip.mp4
+   */
+  mediaUrl?: string;
   /**
    * @remarks
    * The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.
@@ -146,8 +335,15 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
       assetName: 'assetName',
       chunkSeq: 'chunkSeq',
       chunkToken: 'chunkToken',
+      chunkType: 'chunkType',
       content: 'content',
+      contentSource: 'contentSource',
+      contentType: 'contentType',
+      expiresAt: 'expiresAt',
       fileName: 'fileName',
+      location: 'location',
+      mediaToken: 'mediaToken',
+      mediaUrl: 'mediaUrl',
       score: 'score',
       scores: 'scores',
       sourceLocation: 'sourceLocation',
@@ -161,8 +357,15 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
       assetName: 'string',
       chunkSeq: 'number',
       chunkToken: 'string',
+      chunkType: 'string',
       content: 'string',
+      contentSource: 'string',
+      contentType: 'string',
+      expiresAt: 'string',
       fileName: 'string',
+      location: SearchKnowledgeBaseResponseBodyDataChunksLocation,
+      mediaToken: 'string',
+      mediaUrl: 'string',
       score: 'number',
       scores: SearchKnowledgeBaseResponseBodyDataChunksScores,
       sourceLocation: 'string',
@@ -171,6 +374,9 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   }
 
   validate() {
+    if(this.location && typeof (this.location as any).validate === 'function') {
+      (this.location as any).validate();
+    }
     if(this.scores && typeof (this.scores as any).validate === 'function') {
       (this.scores as any).validate();
     }

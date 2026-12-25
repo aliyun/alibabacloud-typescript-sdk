@@ -17,8 +17,11 @@ export declare class ListSkillsResponseBodyDataPageItems extends $dara.Model {
      */
     description?: string;
     /**
+     * @remarks
+     * The display name of the skill. The value is null if not configured.
+     *
      * @example
-     * 代码审查助手
+     * Code Review Assistant
      *
      * **if can be null:**
      * true

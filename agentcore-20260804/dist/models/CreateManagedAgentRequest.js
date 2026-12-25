@@ -29,6 +29,8 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
     static names() {
         return {
+            accessPointId: 'accessPointId',
+            fileSystemId: 'fileSystemId',
             mountPath: 'mountPath',
             path: 'path',
             readOnly: 'readOnly',
@@ -37,6 +39,8 @@ class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
     }
     static types() {
         return {
+            accessPointId: 'string',
+            fileSystemId: 'string',
             mountPath: 'string',
             path: 'string',
             readOnly: 'boolean',

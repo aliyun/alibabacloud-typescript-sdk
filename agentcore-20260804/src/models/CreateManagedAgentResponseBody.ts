@@ -4,6 +4,16 @@ import * as $dara from '@darabonba/typescript';
 
 export class CreateManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Model {
   /**
+   * @example
+   * ap-0123456789abcdef0
+   */
+  accessPointId?: string;
+  /**
+   * @example
+   * 0123456789
+   */
+  fileSystemId?: string;
+  /**
    * @remarks
    * The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
    * 
@@ -37,6 +47,8 @@ export class CreateManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Mod
   server?: string;
   static names(): { [key: string]: string } {
     return {
+      accessPointId: 'accessPointId',
+      fileSystemId: 'fileSystemId',
       mountPath: 'mountPath',
       path: 'path',
       readOnly: 'readOnly',
@@ -46,6 +58,8 @@ export class CreateManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Mod
 
   static types(): { [key: string]: any } {
     return {
+      accessPointId: 'string',
+      fileSystemId: 'string',
       mountPath: 'string',
       path: 'string',
       readOnly: 'boolean',

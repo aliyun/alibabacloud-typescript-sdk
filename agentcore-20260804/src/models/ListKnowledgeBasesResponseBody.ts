@@ -45,7 +45,7 @@ export class ListKnowledgeBasesResponseBodyItemsChunkConfigurationPreprocessRule
 export class ListKnowledgeBasesResponseBodyItemsChunkConfiguration extends $dara.Model {
   /**
    * @remarks
-   * This parameter is required when the strategy is set to BY_HEADING, and the valid values range from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+   * Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and validated by the backend based on the strategy.
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class ListKnowledgeBasesResponseBodyItemsChunkConfiguration extends $dara
   headingLevel?: number;
   /**
    * @remarks
-   * The maximum chunk size ranges from 1 to 6,000 characters. This value follows the character length metric of EB and is not the number of tokens. If this parameter is omitted, the server-side default value is used.
+   * Valid values: 1 to 6000 characters. This parameter measures character length rather than token count. If omitted, the server default value is used.
    * 
    * @example
    * 512
@@ -61,7 +61,7 @@ export class ListKnowledgeBasesResponseBodyItemsChunkConfiguration extends $dara
   maxChunkSize?: number;
   /**
    * @remarks
-   * This parameter takes effect only when the strategy is set to BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+   * Takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. Valid values must be greater than or equal to 0 and less than the effective maxChunkSize. The chunk length after overlapping must not exceed the maximum chunk length. This parameter is ignored for other strategies and validated by the backend based on the strategy.
    * 
    * @example
    * 40
@@ -69,12 +69,12 @@ export class ListKnowledgeBasesResponseBodyItemsChunkConfiguration extends $dara
   overlapSize?: number;
   /**
    * @remarks
-   * The text preprocessing rules applied before splitting.
+   * The text preprocessing rules applied before chunking.
    */
   preprocessRules?: ListKnowledgeBasesResponseBodyItemsChunkConfigurationPreprocessRules;
   /**
    * @remarks
-   * This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This parameter is ignored for other strategies.
+   * Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.
    * 
    * @example
    * \n\n
@@ -82,7 +82,7 @@ export class ListKnowledgeBasesResponseBodyItemsChunkConfiguration extends $dara
   separator?: string;
   /**
    * @remarks
-   * The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.
+   * Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.
    * 
    * This parameter is required.
    * 
@@ -135,7 +135,7 @@ export class ListKnowledgeBasesResponseBodyItemsEncryption extends $dara.Model {
   coverageVersion?: string;
   /**
    * @remarks
-   * The details return AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE based on the current key usage probe. If real-time probing is not performed, PENDING_VERIFICATION is returned.
+   * Based on the current key probe, the detailed status is AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the status is PENDING_VERIFICATION.
    * 
    * @example
    * AVAILABLE
@@ -151,7 +151,7 @@ export class ListKnowledgeBasesResponseBodyItemsEncryption extends $dara.Model {
   maskedKeyId?: string;
   /**
    * @remarks
-   * NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys.
+   * NONE indicates that resource-level KMS encryption is disabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys.
    * 
    * @example
    * CUSTOMER_MANAGED
@@ -164,7 +164,7 @@ export class ListKnowledgeBasesResponseBodyItemsEncryption extends $dara.Model {
   protectedProcessingEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether the published version of the knowledge base can be queried through the existing search endpoint. This is independent of the verification status of the physical encryption of index replicas.
+   * Indicates whether the published version of the knowledge base can be queried through existing search endpoints. This is independent of the verification status of physical encryption for index replicas.
    */
   protectedSearchEnabled?: boolean;
   /**
@@ -219,7 +219,7 @@ export class ListKnowledgeBasesResponseBodyItemsLastError extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The masked error summary that can be displayed to users.
+   * The desensitized error summary that can be displayed to users.
    * 
    * @example
    * File parsing failed
@@ -251,7 +251,7 @@ export class ListKnowledgeBasesResponseBodyItemsLastError extends $dara.Model {
 export class ListKnowledgeBasesResponseBodyItemsMetadataSchema extends $dara.Model {
   /**
    * @remarks
-   * The metadata field name of the knowledge base in the workspace. It must be unique within the same schema and cannot occupy system-reserved fields.
+   * The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.
    * 
    * This parameter is required.
    * 
@@ -261,7 +261,7 @@ export class ListKnowledgeBasesResponseBodyItemsMetadataSchema extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.
+   * The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, and DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.
    * 
    * This parameter is required.
    * 
@@ -271,7 +271,7 @@ export class ListKnowledgeBasesResponseBodyItemsMetadataSchema extends $dara.Mod
   type?: string;
   /**
    * @remarks
-   * The fixed value or system variable name. The following variables are retained: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names are retained for EB compatibility.
+   * The fixed value or system variable name. The following variables are used: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. In this operation, DOCUMENT_* refers to the original asset. The variable names are retained for EB compatibility.
    * 
    * @example
    * engineering
@@ -279,7 +279,7 @@ export class ListKnowledgeBasesResponseBodyItemsMetadataSchema extends $dara.Mod
   value?: string;
   /**
    * @remarks
-   * CONSTANT indicates a constant: a fixed value is used when the value is not empty, and the value is assigned by the upload when no value is configured. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by the customer. The schema cannot be modified after creation.
+   * The value mode. CONSTANT indicates a constant: a fixed value is used when the value is not empty, and the value is assigned during upload if no value is configured. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by users. This mode cannot be modified after the schema is created.
    * 
    * This parameter is required.
    * 
@@ -314,6 +314,349 @@ export class ListKnowledgeBasesResponseBodyItemsMetadataSchema extends $dara.Mod
   }
 }
 
+export class ListKnowledgeBasesResponseBodyItemsMultimodalImage extends $dara.Model {
+  /**
+   * @remarks
+   * AUTO indicates automatic slicing by the system. SINGLE_IMAGE indicates one slice per image. The default value is AUTO in intelligent mode and SINGLE_IMAGE in custom mode.
+   * 
+   * @example
+   * SINGLE_IMAGE
+   */
+  chunkStrategy?: string;
+  /**
+   * @remarks
+   * If omitted, the value is selected by the system. Current default value: 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
+   * 
+   * @example
+   * 1024
+   */
+  embeddingDimension?: number;
+  /**
+   * @remarks
+   * The vector model shared by embedded images in documents and standalone images. If omitted, the model is selected based on the region where the knowledge base is located. Select a model available in the current region.
+   * 
+   * @example
+   * qwen3-vl-embedding
+   */
+  embeddingModel?: string;
+  static names(): { [key: string]: string } {
+    return {
+      chunkStrategy: 'chunkStrategy',
+      embeddingDimension: 'embeddingDimension',
+      embeddingModel: 'embeddingModel',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      chunkStrategy: 'string',
+      embeddingDimension: 'number',
+      embeddingModel: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfigurationPreprocessRules extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to remove URLs and email addresses during parsing.
+   * 
+   * @example
+   * false
+   */
+  removeUrlsAndEmails?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to replace consecutive spaces, line breaks, and tabs with a single space.
+   * 
+   * @example
+   * true
+   */
+  replaceConsecutiveWhitespace?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      removeUrlsAndEmails: 'removeUrlsAndEmails',
+      replaceConsecutiveWhitespace: 'replaceConsecutiveWhitespace',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      removeUrlsAndEmails: 'boolean',
+      replaceConsecutiveWhitespace: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfiguration extends $dara.Model {
+  /**
+   * @remarks
+   * This parameter takes effect only when the strategy is BY_HEADING. The heading level ranges from 1 to 6. Headings with a level number less than or equal to this value are used as chunk boundaries.
+   * 
+   * @example
+   * 2
+   */
+  headingLevel?: number;
+  /**
+   * @remarks
+   * The maximum number of characters per chunk. Valid values: 1 to 6000. Default value: 512.
+   * 
+   * @example
+   * 1024
+   */
+  maxChunkSize?: number;
+  /**
+   * @remarks
+   * This parameter takes effect only when the strategy is BY_LENGTH. The number of overlapping characters between adjacent chunks. Valid values: greater than or equal to 0 and less than maxChunkSize. Default value: 0.
+   * 
+   * @example
+   * 40
+   */
+  overlapSize?: number;
+  /**
+   * @remarks
+   * The text preprocessing rules applied before chunking.
+   */
+  preprocessRules?: ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfigurationPreprocessRules;
+  /**
+   * @remarks
+   * Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.
+   * 
+   * @example
+   * \n\n
+   */
+  separator?: string;
+  /**
+   * @remarks
+   * If omitted, the default value is AUTO, which indicates automatic chunking based on content. BY_SEPARATOR indicates chunking based on separators.
+   * 
+   * @example
+   * AUTO
+   */
+  strategy?: string;
+  static names(): { [key: string]: string } {
+    return {
+      headingLevel: 'headingLevel',
+      maxChunkSize: 'maxChunkSize',
+      overlapSize: 'overlapSize',
+      preprocessRules: 'preprocessRules',
+      separator: 'separator',
+      strategy: 'strategy',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      headingLevel: 'number',
+      maxChunkSize: 'number',
+      overlapSize: 'number',
+      preprocessRules: ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfigurationPreprocessRules,
+      separator: 'string',
+      strategy: 'string',
+    };
+  }
+
+  validate() {
+    if(this.preprocessRules && typeof (this.preprocessRules as any).validate === 'function') {
+      (this.preprocessRules as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListKnowledgeBasesResponseBodyItemsMultimodalText extends $dara.Model {
+  /**
+   * @remarks
+   * Automatic chunking is used by default. Modifications apply to newly uploaded or reprocessed documents.
+   */
+  chunkConfiguration?: ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfiguration;
+  /**
+   * @remarks
+   * Default value: 1024. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This parameter cannot be modified after creation.
+   * 
+   * @example
+   * 1024
+   */
+  embeddingDimension?: number;
+  /**
+   * @remarks
+   * Optional in custom mode. If omitted, the default value is text-embedding-v4. Omit this parameter in intelligent mode. This parameter cannot be modified after creation.
+   * 
+   * @example
+   * text-embedding-v4
+   */
+  embeddingModel?: string;
+  static names(): { [key: string]: string } {
+    return {
+      chunkConfiguration: 'chunkConfiguration',
+      embeddingDimension: 'embeddingDimension',
+      embeddingModel: 'embeddingModel',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      chunkConfiguration: ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfiguration,
+      embeddingDimension: 'number',
+      embeddingModel: 'string',
+    };
+  }
+
+  validate() {
+    if(this.chunkConfiguration && typeof (this.chunkConfiguration as any).validate === 'function') {
+      (this.chunkConfiguration as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListKnowledgeBasesResponseBodyItemsMultimodalVideo extends $dara.Model {
+  /**
+   * @remarks
+   * Default value: AUTO. Chunks the video automatically based on its content. If explicitly set to FIXED_DURATION, chunks the video by a fixed duration, and the last chunk retains the remaining duration.
+   * 
+   * @example
+   * AUTO
+   */
+  chunkStrategy?: string;
+  /**
+   * @remarks
+   * If omitted, the value is selected by the system. Current default value: 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
+   * 
+   * @example
+   * 1024
+   */
+  embeddingDimension?: number;
+  /**
+   * @remarks
+   * The embedding model used for video chunk frames. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.
+   * 
+   * @example
+   * qwen3-vl-embedding
+   */
+  embeddingModel?: string;
+  /**
+   * @remarks
+   * Required only when chunkStrategy is set to FIXED_DURATION. Valid values: integers from 1 to 600, in seconds. Do not specify this parameter for automatic chunking.
+   * 
+   * @example
+   * 6
+   */
+  segmentSeconds?: number;
+  static names(): { [key: string]: string } {
+    return {
+      chunkStrategy: 'chunkStrategy',
+      embeddingDimension: 'embeddingDimension',
+      embeddingModel: 'embeddingModel',
+      segmentSeconds: 'segmentSeconds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      chunkStrategy: 'string',
+      embeddingDimension: 'number',
+      embeddingModel: 'string',
+      segmentSeconds: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListKnowledgeBasesResponseBodyItemsMultimodal extends $dara.Model {
+  /**
+   * @remarks
+   * If this parameter is omitted or an empty array is passed during creation, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass ["DOCUMENT"] to allow only documents, or ["IMAGE"] to allow only standalone images. When documents are allowed, not selecting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actual allowed upload types.
+   * 
+   * @example
+   * ["IMAGE","VIDEO"]
+   */
+  assetTypes?: string[];
+  /**
+   * @remarks
+   * Applies to embedded images in documents and standalone images. Omit the image parameter when using the default configurations.
+   */
+  image?: ListKnowledgeBasesResponseBodyItemsMultimodalImage;
+  /**
+   * @remarks
+   * The text embedding model, dimension, and chunking configuration in custom mode. This parameter can be omitted during creation. This field is not returned in intelligent mode.
+   */
+  text?: ListKnowledgeBasesResponseBodyItemsMultimodalText;
+  /**
+   * @remarks
+   * This parameter can be set in Settings only when VIDEO upload is allowed. Omit the video parameter when using the default configurations.
+   */
+  video?: ListKnowledgeBasesResponseBodyItemsMultimodalVideo;
+  static names(): { [key: string]: string } {
+    return {
+      assetTypes: 'assetTypes',
+      image: 'image',
+      text: 'text',
+      video: 'video',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      assetTypes: { 'type': 'array', 'itemType': 'string' },
+      image: ListKnowledgeBasesResponseBodyItemsMultimodalImage,
+      text: ListKnowledgeBasesResponseBodyItemsMultimodalText,
+      video: ListKnowledgeBasesResponseBodyItemsMultimodalVideo,
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.assetTypes)) {
+      $dara.Model.validateArray(this.assetTypes);
+    }
+    if(this.image && typeof (this.image as any).validate === 'function') {
+      (this.image as any).validate();
+    }
+    if(this.text && typeof (this.text as any).validate === 'function') {
+      (this.text as any).validate();
+    }
+    if(this.video && typeof (this.video as any).validate === 'function') {
+      (this.video as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dara.Model {
   /**
    * @remarks
@@ -325,7 +668,7 @@ export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dar
   mode?: string;
   /**
    * @remarks
-   * The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The system default value is RRF.
+   * RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only for HYBRID search. The system default value is RRF.
    * 
    * @example
    * RRF
@@ -333,7 +676,7 @@ export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dar
   rankAlgorithm?: string;
   /**
    * @remarks
-   * This parameter applies to all three search modes. An explicit specification in the request overrides this configuration. If neither is configured, the value is false.
+   * Applies to all three search modes. This configuration is overridden if explicitly specified in the request. If neither is configured, the value is false.
    * 
    * @example
    * false
@@ -341,7 +684,7 @@ export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dar
   rerankEnabled?: boolean;
   /**
    * @remarks
-   * Supports qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.
+   * Supported models: qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.
    * 
    * @example
    * qwen3-rerank
@@ -357,7 +700,7 @@ export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dar
   rrfK?: number;
   /**
    * @remarks
-   * The maximum number of results to return is 100. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after filtering by permissions and published versions.
+   * A maximum of 100 results are returned. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and published version filtering.
    * 
    * @example
    * 20
@@ -365,7 +708,7 @@ export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dar
   topK?: number;
   /**
    * @remarks
-   * The vector branch weight for WEIGHTED. The system default value is 0.7. The keyword branch weight is 1 minus this value.
+   * The vector weight for WEIGHTED fusion. The system default value is 0.7. The keyword weight is 1 minus this value.
    * 
    * @example
    * 0.7
@@ -407,12 +750,30 @@ export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dar
 export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The valid configuration with parsed default values. This configuration only affects subsequently uploaded or explicitly reprocessed assets.
+   * Specifies whether asset tags can be set and used for filtering through the tags parameter of SearchKnowledgeBase.
+   * 
+   * @example
+   * true
+   */
+  assetTagsEnabled?: boolean;
+  /**
+   * @remarks
+   * The valid configuration with default values resolved. This configuration only affects subsequently uploaded or explicitly reprocessed assets.
+   * 
+   * @deprecated
    */
   chunkConfiguration?: ListKnowledgeBasesResponseBodyItemsChunkConfiguration;
   /**
    * @remarks
-   * The ISO 8601 UTC time.
+   * The configuration mode selected during creation. AUTO indicates intelligent configuration, and CUSTOM indicates custom configuration. This mode cannot be changed after creation.
+   * 
+   * @example
+   * AUTO
+   */
+  configurationMode?: string;
+  /**
+   * @remarks
+   * The time in ISO 8601 UTC format.
    * 
    * @example
    * 2026-10-27T02:00:00Z
@@ -431,28 +792,32 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The effective vector dimensions. Default value: 1024. This value cannot be modified after creation.
+   * The vector dimensions that actually take effect. Default value: 1024. This parameter cannot be modified after creation.
    * 
    * @example
    * 1024
+   * 
+   * @deprecated
    */
   embeddingDimension?: number;
   /**
    * @remarks
-   * The name of the effective model. This value cannot be modified after creation. Default value: text-embedding-v4.
+   * The name of the model that actually takes effect. This parameter cannot be modified after creation. Default value: text-embedding-v4.
    * 
    * @example
    * text-embedding-v4
+   * 
+   * @deprecated
    */
   embeddingModel?: string;
   /**
    * @remarks
-   * The masked configuration for the customer-managed key knowledge base. Query the details for the real-time key usage status.
+   * The encryption configuration of the knowledge base. To query the real-time key usage status, call GetKnowledgeBase.
    */
   encryption?: ListKnowledgeBasesResponseBodyItemsEncryption;
   /**
    * @remarks
-   * The stable knowledge base ID generated by the platform. This ID is persistently bound to the tenantId and workspaceId. Queries and modifications must validate all three identifiers simultaneously. Access based solely on the ID is not allowed.
+   * The stable knowledge base ID generated by the platform. It is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three identifiers simultaneously. Access based solely on the ID is not allowed.
    * 
    * @example
    * kb-001
@@ -460,7 +825,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The masked error summary when a lifecycle operation fails.
+   * The desensitized error summary when a lifecycle operation fails.
    * 
    * **if can be null:**
    * true
@@ -468,9 +833,14 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   lastError?: ListKnowledgeBasesResponseBodyItemsLastError;
   /**
    * @remarks
-   * The metadata schema is determined upon creation and cannot be modified after creation. It includes constant or system variable configurations.
+   * The metadata field definitions. These are determined upon creation and cannot be modified afterward. They include configurations for constants or system variables.
    */
   metadataSchema?: ListKnowledgeBasesResponseBodyItemsMetadataSchema[];
+  /**
+   * @remarks
+   * In intelligent mode, only the actually allowed file types (assetTypes) are returned. In custom mode, text configurations are returned through multimodal.text, and enabled image and video configurations are also returned. When creating a multimodal knowledge base, if any of embeddingModel, embeddingDimension, or chunkConfiguration is passed at the top level, the response also returns these three items at the top level. Updates do not change the return location.
+   */
+  multimodal?: ListKnowledgeBasesResponseBodyItemsMultimodal;
   /**
    * @remarks
    * The display name of the knowledge base.
@@ -481,7 +851,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The region where the knowledge base is located. It is consistent with the workspace to which it belongs and is maintained by the server.
+   * The region where the knowledge base is located. This matches the region of the associated workspace and is maintained by the server.
    * 
    * @example
    * cn-hangzhou
@@ -489,12 +859,12 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The valid search configuration with parsed platform default values. This configuration can be overridden by a single search request.
+   * The valid search configuration with platform default values resolved. This configuration can be overridden by a single search request.
    */
   searchConfiguration?: ListKnowledgeBasesResponseBodyItemsSearchConfiguration;
   /**
    * @remarks
-   * The lifecycle status. You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress: Creating indicates that the creation is in progress, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. A deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion is accepted, GetKnowledgeBase returns a resource not found error, ListKnowledgeBases no longer displays the resource, and the backend continues the cleanup process. For the cause of a creation failure, refer to lastError.
+   * You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns a resource not found error, ListKnowledgeBases no longer displays the resource, and the backend continues cleanup. For the cause of a creation failure, see lastError.
    * 
    * @example
    * Active
@@ -502,7 +872,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The read-only tenant ownership. This value is parsed by Magic based on the trusted gateway call identity and bound during creation. It matches the tenant of the associated workspace. Client-specified values or modifications are not accepted.
+   * The read-only tenant to which the resource belongs. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It matches the tenant of the associated workspace. Client-specified or modified values are not accepted.
    * 
    * @example
    * 1234567890123456
@@ -510,7 +880,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The ISO 8601 UTC time.
+   * The time in ISO 8601 UTC format.
    * 
    * @example
    * 2026-10-27T02:05:00Z
@@ -526,7 +896,9 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   workspaceId?: string;
   static names(): { [key: string]: string } {
     return {
+      assetTagsEnabled: 'assetTagsEnabled',
       chunkConfiguration: 'chunkConfiguration',
+      configurationMode: 'configurationMode',
       createdAt: 'createdAt',
       description: 'description',
       embeddingDimension: 'embeddingDimension',
@@ -535,6 +907,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
       knowledgeBaseId: 'knowledgeBaseId',
       lastError: 'lastError',
       metadataSchema: 'metadataSchema',
+      multimodal: 'multimodal',
       name: 'name',
       regionId: 'regionId',
       searchConfiguration: 'searchConfiguration',
@@ -547,7 +920,9 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      assetTagsEnabled: 'boolean',
       chunkConfiguration: ListKnowledgeBasesResponseBodyItemsChunkConfiguration,
+      configurationMode: 'string',
       createdAt: 'string',
       description: 'string',
       embeddingDimension: 'number',
@@ -556,6 +931,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
       knowledgeBaseId: 'string',
       lastError: ListKnowledgeBasesResponseBodyItemsLastError,
       metadataSchema: { 'type': 'array', 'itemType': ListKnowledgeBasesResponseBodyItemsMetadataSchema },
+      multimodal: ListKnowledgeBasesResponseBodyItemsMultimodal,
       name: 'string',
       regionId: 'string',
       searchConfiguration: ListKnowledgeBasesResponseBodyItemsSearchConfiguration,
@@ -578,6 +954,9 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
     }
     if(Array.isArray(this.metadataSchema)) {
       $dara.Model.validateArray(this.metadataSchema);
+    }
+    if(this.multimodal && typeof (this.multimodal as any).validate === 'function') {
+      (this.multimodal as any).validate();
     }
     if(this.searchConfiguration && typeof (this.searchConfiguration as any).validate === 'function') {
       (this.searchConfiguration as any).validate();
@@ -614,7 +993,7 @@ export class ListKnowledgeBasesResponseBody extends $dara.Model {
   items?: ListKnowledgeBasesResponseBodyItems[];
   /**
    * @remarks
-   * The page size used in the current request.
+   * The page size used for this request.
    * 
    * @example
    * 20
@@ -630,7 +1009,7 @@ export class ListKnowledgeBasesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The token used to retrieve the next page of results. Pass the nextToken value from the previous response to continue pagination. An empty value indicates that no more results are available.
+   * The token used to retrieve the next page of results. Pass the nextToken value from the previous response as is to continue pagination. An empty value indicates that no more results are available.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ==
@@ -638,7 +1017,7 @@ export class ListKnowledgeBasesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request tracking ID.
    * 
    * @example
    * 01A00000-0000-0000-0000-000000000001
@@ -651,7 +1030,7 @@ export class ListKnowledgeBasesResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of knowledge bases in the current workspace. Pagination ends when the nextToken value is empty.
+   * The total number of knowledge bases in the current workspace. Pagination ends when nextToken is empty.
    * 
    * @example
    * 1
