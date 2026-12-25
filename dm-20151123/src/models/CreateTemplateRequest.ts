@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and retained for backward compatibility.
+   * **[Deprecated]** This parameter is retained for backward compatibility.
    * 
    * @example
    * 1
@@ -14,7 +14,7 @@ export class CreateTemplateRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and retained for backward compatibility.
+   * **[Deprecated]** This parameter is retained for backward compatibility.
    * 
    * @example
    * Abandoned, historical reasons for compatibility
@@ -24,7 +24,7 @@ export class CreateTemplateRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and retained for backward compatibility.
+   * **[Deprecated]** This parameter is retained for backward compatibility.
    * 
    * @example
    * Abandoned, historical reasons for compatibility
@@ -32,7 +32,7 @@ export class CreateTemplateRequest extends $dara.Model {
   smsContent?: string;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and retained for backward compatibility.
+   * **[Deprecated]** This parameter is retained for backward compatibility.
    * 
    * @example
    * 0

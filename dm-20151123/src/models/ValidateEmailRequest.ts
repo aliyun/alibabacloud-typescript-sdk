@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ValidateEmailRequest extends $dara.Model {
   /**
    * @remarks
+   * Specifies whether to allow requests to be transferred to an asynchronous queue for delayed processing when the IP pool rate limit is reached.
+   * 
+   * @example
+   * false
+   */
+  asyncOnRateLimit?: boolean;
+  /**
+   * @remarks
    * Specifies whether to check the graylist. Default value: false. The result is asynchronously notified through EventBridge.
    * 
    * @example
@@ -42,6 +50,7 @@ export class ValidateEmailRequest extends $dara.Model {
   timeout?: number;
   static names(): { [key: string]: string } {
     return {
+      asyncOnRateLimit: 'AsyncOnRateLimit',
       checkGraylist: 'CheckGraylist',
       email: 'Email',
       probeType: 'ProbeType',
@@ -51,6 +60,7 @@ export class ValidateEmailRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      asyncOnRateLimit: 'boolean',
       checkGraylist: 'boolean',
       email: 'string',
       probeType: 'string',

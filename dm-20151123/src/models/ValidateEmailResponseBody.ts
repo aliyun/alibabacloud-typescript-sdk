@@ -13,6 +13,14 @@ export class ValidateEmailResponseBody extends $dara.Model {
   domainPart?: string;
   /**
    * @remarks
+   * Indicates whether the request has been transferred to the server-side asynchronous processing workflow.
+   * 
+   * @example
+   * false
+   */
+  isAsync?: boolean;
+  /**
+   * @remarks
    * Indicates whether the address is a free email address.
    * 
    * @example
@@ -24,7 +32,7 @@ export class ValidateEmailResponseBody extends $dara.Model {
    * The local part of the email address parsed through syntax validation. The value is converted to lowercase and the plus sign part is removed.
    * 
    * @example
-   * xxx
+   * bsldzpdfugo734
    */
   localPart?: string;
   /**
@@ -66,6 +74,7 @@ export class ValidateEmailResponseBody extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       domainPart: 'DomainPart',
+      isAsync: 'IsAsync',
       isFreeMail: 'IsFreeMail',
       localPart: 'LocalPart',
       provider: 'Provider',
@@ -78,6 +87,7 @@ export class ValidateEmailResponseBody extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       domainPart: 'string',
+      isAsync: 'boolean',
       isFreeMail: 'boolean',
       localPart: 'string',
       provider: 'string',
