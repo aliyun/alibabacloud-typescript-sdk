@@ -9837,10 +9837,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the active license information for an instance.
+   * Queries the active license information of an instance.
    * 
    * @remarks
-   * Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+   * Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
    * 
    * @param request - GetInstanceLicenseRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9871,10 +9871,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the active license information for an instance.
+   * Queries the active license information of an instance.
    * 
    * @remarks
-   * Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+   * Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
    * 
    * @param request - GetInstanceLicenseRequest
    * @returns GetInstanceLicenseResponse
@@ -11179,7 +11179,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more EIAM applications by using paging.
+   * Queries the information of one or more EIAM applications by paging.
    * 
    * @param request - ListApplicationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11270,7 +11270,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more EIAM applications by using paging.
+   * Queries the information of one or more EIAM applications by paging.
    * 
    * @param request - ListApplicationsRequest
    * @returns ListApplicationsResponse
@@ -12214,6 +12214,14 @@ export default class Client extends OpenApi {
       query["CloudAccountId"] = request.cloudAccountId;
     }
 
+    if (!$dara.isNull(request.cloudAccountRoleHealth)) {
+      query["CloudAccountRoleHealth"] = request.cloudAccountRoleHealth;
+    }
+
+    if (!$dara.isNull(request.cloudAccountRoleNameStartsWith)) {
+      query["CloudAccountRoleNameStartsWith"] = request.cloudAccountRoleNameStartsWith;
+    }
+
     if (!$dara.isNull(request.filter)) {
       query["Filter"] = request.filter;
     }
@@ -12228,6 +12236,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.nextToken)) {
       query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -12268,6 +12280,14 @@ export default class Client extends OpenApi {
   async listCloudAccountsWithOptions(request: $_model.ListCloudAccountsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListCloudAccountsResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.cloudAccountHealth)) {
+      query["CloudAccountHealth"] = request.cloudAccountHealth;
+    }
+
+    if (!$dara.isNull(request.cloudAccountNameStartsWith)) {
+      query["CloudAccountNameStartsWith"] = request.cloudAccountNameStartsWith;
+    }
+
     if (!$dara.isNull(request.filter)) {
       query["Filter"] = request.filter;
     }
@@ -12282,6 +12302,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.nextToken)) {
       query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.privilegeStatus)) {
+      query["PrivilegeStatus"] = request.privilegeStatus;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -12322,6 +12346,10 @@ export default class Client extends OpenApi {
   async listCloudPermissionTemplatesWithOptions(request: $_model.ListCloudPermissionTemplatesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListCloudPermissionTemplatesResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.approvalExemptStatus)) {
+      query["ApprovalExemptStatus"] = request.approvalExemptStatus;
+    }
+
     if (!$dara.isNull(request.cloudAccountId)) {
       query["CloudAccountId"] = request.cloudAccountId;
     }
@@ -12352,6 +12380,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.nextToken)) {
       query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({

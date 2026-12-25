@@ -48,6 +48,22 @@ export class ListCloudAccountsRequestFilter extends $dara.Model {
 export class ListCloudAccountsRequest extends $dara.Model {
   /**
    * @remarks
+   * The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+   * 
+   * @example
+   * healthy
+   */
+  cloudAccountHealth?: string;
+  /**
+   * @remarks
+   * The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+   * 
+   * @example
+   * prod
+   */
+  cloudAccountNameStartsWith?: string;
+  /**
+   * @remarks
    * The filter conditions.
    */
   filter?: ListCloudAccountsRequestFilter[];
@@ -80,21 +96,35 @@ export class ListCloudAccountsRequest extends $dara.Model {
    * NTxxxxxexample
    */
   nextToken?: string;
+  /**
+   * @remarks
+   * The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+   * 
+   * @example
+   * enabled
+   */
+  privilegeStatus?: string;
   static names(): { [key: string]: string } {
     return {
+      cloudAccountHealth: 'CloudAccountHealth',
+      cloudAccountNameStartsWith: 'CloudAccountNameStartsWith',
       filter: 'Filter',
       instanceId: 'InstanceId',
       maxResults: 'MaxResults',
       nextToken: 'NextToken',
+      privilegeStatus: 'PrivilegeStatus',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      cloudAccountHealth: 'string',
+      cloudAccountNameStartsWith: 'string',
       filter: { 'type': 'array', 'itemType': ListCloudAccountsRequestFilter },
       instanceId: 'string',
       maxResults: 'number',
       nextToken: 'string',
+      privilegeStatus: 'string',
     };
   }
 

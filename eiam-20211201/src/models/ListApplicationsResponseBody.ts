@@ -37,7 +37,7 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
   applicationName?: string;
   /**
    * @remarks
-   * The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.
+   * The scenarios of the application. A value of standard indicates a standard application, and a value of model_service indicates a model service application.
    * 
    * @example
    * standard
@@ -87,11 +87,11 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The features supported by the application. The value is returned as a JSON array string. Valid values:
+   * The features supported by the application, returned as a JSON array string. Valid values:
    * - sso: single sign-on.
    * - slo: single logout.
    * - provision: account synchronization.
-   * - api_invoke: API publication. 
+   * - api_invoke: API invocation. 
    * - m2m_client: M2M client capability.
    * - resource_server: API service capability.
    * - other: fallback.
@@ -118,7 +118,7 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
   logoUrl?: string;
   /**
    * @remarks
-   * The ServiceCode of the cloud service that manages the application template.
+   * The service code of the cloud service that manages the application template.
    * 
    * @example
    * rpa

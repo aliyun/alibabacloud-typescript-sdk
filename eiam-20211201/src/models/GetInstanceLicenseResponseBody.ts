@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends $dara.Model {
   /**
    * @remarks
-   * The conditional access license status.
+   * The license status of conditional access.
    * 
    * @example
    * enabled
@@ -13,7 +13,7 @@ export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends 
   conditionalAccessPolicyLicenseStatus?: string;
   /**
    * @remarks
-   * 一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。
+   * The license status of the identity security gateway.
    * 
    * @example
    * enabled
@@ -69,7 +69,7 @@ export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends 
   pamActiveUserPurchasedQuota?: number;
   /**
    * @remarks
-   * Specifies whether elastic billing for PAM is enabled.
+   * Specifies whether elastic billing is enabled for PAM.
    * 
    * @example
    * true
@@ -77,7 +77,7 @@ export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends 
   pamElasticBillingEnabled?: boolean;
   /**
    * @remarks
-   * The Privileged Access Management (PAM) license status.
+   * The license status of Privileged Access Management (PAM).
    * 
    * @example
    * enabled
@@ -85,7 +85,7 @@ export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends 
   pamLicenseStatus?: string;
   /**
    * @remarks
-   * The number of active users in the subscription plan.
+   * The number of active subscription users.
    * 
    * @example
    * 100
@@ -285,7 +285,7 @@ export class GetInstanceLicenseResponseBodyLicense extends $dara.Model {
 export class GetInstanceLicenseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The license information.
+   * The returned result.
    */
   license?: GetInstanceLicenseResponseBodyLicense;
   /**

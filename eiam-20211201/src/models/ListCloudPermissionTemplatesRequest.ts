@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ListCloudPermissionTemplatesRequest extends $dara.Model {
   /**
    * @remarks
+   * The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+   * 
+   * @example
+   * enabled
+   */
+  approvalExemptStatus?: string;
+  /**
+   * @remarks
    * The ID of the cloud account.
    * 
    * This parameter is required.
@@ -71,8 +79,17 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
    * NTxxxxxexample
    */
   nextToken?: string;
+  /**
+   * @remarks
+   * The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+   * 
+   * @example
+   * initializing
+   */
+  status?: string;
   static names(): { [key: string]: string } {
     return {
+      approvalExemptStatus: 'ApprovalExemptStatus',
       cloudAccountId: 'CloudAccountId',
       cloudPermissionTemplateNamePrefix: 'CloudPermissionTemplateNamePrefix',
       cloudPermissionTemplateSharingMode: 'CloudPermissionTemplateSharingMode',
@@ -81,11 +98,13 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
       instanceId: 'InstanceId',
       maxResults: 'MaxResults',
       nextToken: 'NextToken',
+      status: 'Status',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      approvalExemptStatus: 'string',
       cloudAccountId: 'string',
       cloudPermissionTemplateNamePrefix: 'string',
       cloudPermissionTemplateSharingMode: 'string',
@@ -94,6 +113,7 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
       instanceId: 'string',
       maxResults: 'number',
       nextToken: 'string',
+      status: 'string',
     };
   }
 

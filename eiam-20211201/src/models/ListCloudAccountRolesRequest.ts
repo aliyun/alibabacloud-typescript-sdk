@@ -59,6 +59,22 @@ export class ListCloudAccountRolesRequest extends $dara.Model {
   cloudAccountId?: string;
   /**
    * @remarks
+   * The health status of the cloud role. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+   * 
+   * @example
+   * healthy
+   */
+  cloudAccountRoleHealth?: string;
+  /**
+   * @remarks
+   * The prefix of the cloud role name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+   * 
+   * @example
+   * prod
+   */
+  cloudAccountRoleNameStartsWith?: string;
+  /**
+   * @remarks
    * The filter conditions.
    */
   filter?: ListCloudAccountRolesRequestFilter[];
@@ -94,23 +110,37 @@ export class ListCloudAccountRolesRequest extends $dara.Model {
    * NTxxxxxexample
    */
   nextToken?: string;
+  /**
+   * @remarks
+   * The status of the cloud role. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+   * 
+   * @example
+   * enabled
+   */
+  status?: string;
   static names(): { [key: string]: string } {
     return {
       cloudAccountId: 'CloudAccountId',
+      cloudAccountRoleHealth: 'CloudAccountRoleHealth',
+      cloudAccountRoleNameStartsWith: 'CloudAccountRoleNameStartsWith',
       filter: 'Filter',
       instanceId: 'InstanceId',
       maxResults: 'MaxResults',
       nextToken: 'NextToken',
+      status: 'Status',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       cloudAccountId: 'string',
+      cloudAccountRoleHealth: 'string',
+      cloudAccountRoleNameStartsWith: 'string',
       filter: { 'type': 'array', 'itemType': ListCloudAccountRolesRequestFilter },
       instanceId: 'string',
       maxResults: 'number',
       nextToken: 'string',
+      status: 'string',
     };
   }
 

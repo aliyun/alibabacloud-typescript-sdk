@@ -70,7 +70,7 @@ export class ListApplicationsRequest extends $dara.Model {
   applicationIds?: string[];
   /**
    * @remarks
-   * The application name. Only left-side fuzzy matching is supported.
+   * The application name. Only left fuzzy matching is supported.
    * 
    * @example
    * Ram Account SSO
@@ -87,7 +87,7 @@ export class ListApplicationsRequest extends $dara.Model {
   /**
    * @remarks
    * The application access authorization type. Valid values:
-   * - authorize_required: Explicit authorization is required for access.
+   * - authorize_required: Explicit authorization is required.
    * - default_all: All members have access permissions by default.
    * 
    * @example
@@ -119,7 +119,7 @@ export class ListApplicationsRequest extends $dara.Model {
   m2MClientStatus?: string;
   /**
    * @remarks
-   * The ServiceCode of the cloud service that manages the application template.
+   * The service code of the cloud service that manages the application template.
    * 
    * @example
    * waf
@@ -159,7 +159,7 @@ export class ListApplicationsRequest extends $dara.Model {
   serviceManaged?: boolean;
   /**
    * @remarks
-   * The SSO type search condition. Multiple types can be separated by commas (example: oauth2/m2m,oidc+oauth2/m2m).
+   * The SSO type search condition. Multiple types can be separated by commas (,). Example: oauth2/m2m,oidc+oauth2/m2m.
    * 
    * @example
    * oauth2/m2m
